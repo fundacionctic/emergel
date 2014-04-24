@@ -11,14 +11,15 @@
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
     xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_ES">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_ES"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Tetãvore Espírito Santo</skos:prefLabel>
     <skos:prefLabel xml:lang="pt">Espírito Santo</skos:prefLabel>
     <skos:prefLabel>Espírito Santo</skos:prefLabel>
     <rdfs:label>Espírito Santo</rdfs:label>
+    <skos:prefLabel xml:lang="gn">Tetãvore Espírito Santo</skos:prefLabel>
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR08"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MG">
@@ -42,27 +43,24 @@
     <rdfs:label>BR-RJ</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_AP">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AP"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Tetãvore Amapa</skos:prefLabel>
-    <skos:prefLabel xml:lang="pt">Amapá</skos:prefLabel>
-    <skos:prefLabel>Amapá</skos:prefLabel>
-    <rdfs:label>Amapá</rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR05">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_BA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR05</skos:prefLabel>
+    <rdfs:label>BR05</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_DF">
-    <skos:note xml:lang="en">federal district</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_DF"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Vrasil Distrito Federal</skos:prefLabel>
-    <skos:prefLabel xml:lang="pt">Distrito Federal</skos:prefLabel>
-    <skos:prefLabel>Distrito Federal</skos:prefLabel>
-    <rdfs:label>Distrito Federal</rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_AP">
+    <rdfs:label>Amapá</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AP"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="pt">Amapá</skos:prefLabel>
+    <skos:prefLabel>Amapá</skos:prefLabel>
+    <skos:prefLabel xml:lang="gn">Tetãvore Amapa</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RN">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RN"/>
@@ -71,37 +69,59 @@
     <rdfs:label>BR-RN</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_AL">
-    <skos:note xml:lang="en">state</skos:note>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_DF">
+    <skos:note xml:lang="en">federal district</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR07"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AL"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_DF"/>
+    <skos:prefLabel xml:lang="gn">Vrasil Distrito Federal</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Tetãvore Alagoas</skos:prefLabel>
-    <skos:prefLabel xml:lang="pt">Alagoas</skos:prefLabel>
-    <skos:prefLabel>Alagoas</skos:prefLabel>
-    <rdfs:label>Alagoas</rdfs:label>
+    <skos:prefLabel xml:lang="pt">Distrito Federal</skos:prefLabel>
+    <skos:prefLabel>Distrito Federal</skos:prefLabel>
+    <rdfs:label>Distrito Federal</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_MA">
-    <skos:note xml:lang="en">state</skos:note>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_AL">
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MA"/>
+    <skos:prefLabel xml:lang="gn">Tetãvore Alagoas</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <rdfs:label>Alagoas</rdfs:label>
+    <skos:note xml:lang="en">state</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AL"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR02"/>
+    <skos:prefLabel xml:lang="pt">Alagoas</skos:prefLabel>
+    <skos:prefLabel>Alagoas</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_MA">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="gn">Tetãvore Maranhão</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR13"/>
+    <skos:note xml:lang="en">state</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MA"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
     <skos:prefLabel xml:lang="pt">Maranhão</skos:prefLabel>
     <skos:prefLabel>Maranhão</skos:prefLabel>
     <rdfs:label>Maranhão</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_MG">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MG"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MG"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
     <skos:prefLabel xml:lang="gn">Tetãvore Minas Gerais</skos:prefLabel>
+    <skos:note xml:lang="en">state</skos:note>
+    <rdfs:label>Minas Gerais</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR15"/>
     <skos:prefLabel xml:lang="pt">Minas Gerais</skos:prefLabel>
     <skos:prefLabel>Minas Gerais</skos:prefLabel>
-    <rdfs:label>Minas Gerais</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR01">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_AC"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR01</skos:prefLabel>
+    <rdfs:label>BR01</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_DF">
@@ -111,31 +131,45 @@
     <rdfs:label>BR-DF</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_PI">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PI"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Tetãvore Piaui</skos:prefLabel>
-    <skos:prefLabel xml:lang="pt">Piauí</skos:prefLabel>
-    <skos:prefLabel>Piauí</skos:prefLabel>
-    <rdfs:label>Piauí</rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR18">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR18</skos:prefLabel>
+    <rdfs:label>BR18</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_SC">
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_PI">
     <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_SC"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="gn">Tetãvore Piaui</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Tetãvore Santa Catarina</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">Piauí</skos:prefLabel>
+    <skos:prefLabel>Piauí</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PI"/>
+    <rdfs:label>Piauí</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR20"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_SC">
     <skos:prefLabel xml:lang="pt">Santa Catarina</skos:prefLabel>
     <skos:prefLabel>Santa Catarina</skos:prefLabel>
+    <skos:note xml:lang="en">state</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR26"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_SC"/>
+    <skos:prefLabel xml:lang="gn">Tetãvore Santa Catarina</skos:prefLabel>
     <rdfs:label>Santa Catarina</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR14">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_MT"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR14</skos:prefLabel>
+    <rdfs:label>BR14</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_CE">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_CE"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
     <skos:prefLabel xml:lang="gn">Tetãvore Ceara</skos:prefLabel>
@@ -143,40 +177,61 @@
     <skos:prefLabel>Ceará</skos:prefLabel>
     <rdfs:label>Ceará</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_MT">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR06"/>
     <skos:note xml:lang="en">state</skos:note>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MT"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Tetãvore Mato Grosso</skos:prefLabel>
-    <skos:prefLabel xml:lang="pt">Mato Grosso</skos:prefLabel>
-    <skos:prefLabel>Mato Grosso</skos:prefLabel>
-    <rdfs:label>Mato Grosso</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR20">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PI"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR20</skos:prefLabel>
+    <rdfs:label>BR20</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_PA">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PA"/>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_MT">
+    <rdfs:label>Mato Grosso</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MT"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR14"/>
+    <skos:prefLabel xml:lang="gn">Tetãvore Mato Grosso</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:prefLabel xml:lang="pt">Mato Grosso</skos:prefLabel>
+    <skos:prefLabel>Mato Grosso</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_PA">
     <skos:prefLabel xml:lang="gn">Tetãvore Pará</skos:prefLabel>
     <skos:prefLabel xml:lang="pt">Pará</skos:prefLabel>
     <skos:prefLabel>Pará</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR16"/>
     <rdfs:label>Pará</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PA"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BRStatesList">
+    <skos:prefLabel xml:lang="gn">Tetãvorekuéra Vrasilgui</skos:prefLabel>
+    <rdfs:label xml:lang="gn">Tetãvorekuéra Vrasilgui</rdfs:label>
+    <skos:prefLabel xml:lang="pt">Estados do Brasil</skos:prefLabel>
+    <rdfs:label xml:lang="pt">Estados do Brasil</rdfs:label>
+    <skos:prefLabel xml:lang="en">States of Brazil</skos:prefLabel>
+    <rdfs:label xml:lang="en">States of Brazil</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BRStatesISOCodeList">
     <skos:prefLabel>Brazil state ISO codes</skos:prefLabel>
     <rdfs:label>Brazil state ISO codes</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BRStatesList">
-    <skos:prefLabel xml:lang="gn">Tetãvorekuéra Vrasilgui</skos:prefLabel>
-    <rdfs:label xml:lang="gn">Tetãvorekuéra Vrasilgui</rdfs:label>
-    <skos:prefLabel xml:lang="pt">States of Brazil</skos:prefLabel>
-    <rdfs:label xml:lang="pt">States of Brazil</rdfs:label>
-    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR24">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RO"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR24</skos:prefLabel>
+    <rdfs:label>BR24</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RR">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RR"/>
@@ -185,16 +240,24 @@
     <rdfs:label>BR-RR</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR28">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_SE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR28</skos:prefLabel>
+    <rdfs:label>BR28</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_BA">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_BA"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR05"/>
     <skos:prefLabel xml:lang="gn">Tetãvore Bahia</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
     <skos:prefLabel xml:lang="pt">Bahia</skos:prefLabel>
     <skos:prefLabel>Bahia</skos:prefLabel>
-    <rdfs:label>Bahia</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_BA"/>
+    <skos:note xml:lang="en">state</skos:note>
+    <rdfs:label>Bahia</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AM">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_AM"/>
@@ -203,38 +266,53 @@
     <rdfs:label>BR-AM</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BRStatesFIPSCodeList">
+    <skos:prefLabel>Brazil state FIPS codes</skos:prefLabel>
+    <rdfs:label>Brazil state FIPS codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_RN">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RN"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Tetãvore Rio Grande do Norte</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR22"/>
     <skos:prefLabel xml:lang="pt">Rio Grande do Norte</skos:prefLabel>
     <skos:prefLabel>Rio Grande do Norte</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RN"/>
     <rdfs:label>Rio Grande do Norte</rdfs:label>
+    <skos:prefLabel xml:lang="gn">Tetãvore Rio Grande do Norte</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_RR">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RR"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <rdfs:label>Roraima</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR25"/>
     <skos:prefLabel xml:lang="gn">Tetãvore Roraima</skos:prefLabel>
+    <skos:note xml:lang="en">state</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RR"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
     <skos:prefLabel xml:lang="pt">Roraima</skos:prefLabel>
     <skos:prefLabel>Roraima</skos:prefLabel>
-    <rdfs:label>Roraima</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR06">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_CE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR06</skos:prefLabel>
+    <rdfs:label>BR06</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_PR">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PR"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Tetãvore Paraná</skos:prefLabel>
     <skos:prefLabel xml:lang="pt">Paraná</skos:prefLabel>
     <skos:prefLabel>Paraná</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR18"/>
+    <skos:prefLabel xml:lang="gn">Tetãvore Paraná</skos:prefLabel>
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
     <rdfs:label>Paraná</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PR"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RO">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RO"/>
@@ -243,16 +321,24 @@
     <rdfs:label>BR-RO</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR02">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_AL"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR02</skos:prefLabel>
+    <rdfs:label>BR02</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_PE">
-    <skos:note xml:lang="en">state</skos:note>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PE"/>
+    <rdfs:label>Pernambuco</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
     <skos:prefLabel xml:lang="gn">Tetãvore Pernambuco</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PE"/>
     <skos:prefLabel xml:lang="pt">Pernambuco</skos:prefLabel>
     <skos:prefLabel>Pernambuco</skos:prefLabel>
-    <rdfs:label>Pernambuco</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR30"/>
+    <skos:note xml:lang="en">state</skos:note>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_SE">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_SE"/>
@@ -268,17 +354,6 @@
     <rdfs:label>BR-SP</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_TO">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_TO"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Tetãvore Tukãtĩ</skos:prefLabel>
-    <skos:prefLabel xml:lang="pt">Tocantins</skos:prefLabel>
-    <skos:prefLabel>Tocantins</skos:prefLabel>
-    <rdfs:label>Tocantins</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PB">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PB"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
@@ -286,16 +361,50 @@
     <rdfs:label>BR-PB</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_MS">
-    <skos:note xml:lang="en">state</skos:note>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_TO">
+    <rdfs:label>Tocantins</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR31"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MS"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_TO"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Tetãvore Mato Grosso do Sul</skos:prefLabel>
+    <skos:prefLabel xml:lang="gn">Tetãvore Tukãtĩ</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">Tocantins</skos:prefLabel>
+    <skos:prefLabel>Tocantins</skos:prefLabel>
+    <skos:note xml:lang="en">state</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR17">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PB"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR17</skos:prefLabel>
+    <rdfs:label>BR17</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR30">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR30</skos:prefLabel>
+    <rdfs:label>BR30</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR13">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_MA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR13</skos:prefLabel>
+    <rdfs:label>BR13</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_MS">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
     <skos:prefLabel xml:lang="pt">Mato Grosso do Sul</skos:prefLabel>
     <skos:prefLabel>Mato Grosso do Sul</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MS"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR11"/>
     <rdfs:label>Mato Grosso do Sul</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="gn">Tetãvore Mato Grosso do Sul</skos:prefLabel>
+    <skos:note xml:lang="en">state</skos:note>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_GO">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_GO"/>
@@ -311,6 +420,13 @@
     <rdfs:label>BR-ES</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR23">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RS"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR23</skos:prefLabel>
+    <rdfs:label>BR23</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RS">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RS"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
@@ -318,44 +434,68 @@
     <rdfs:label>BR-RS</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR27">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_SP"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR27</skos:prefLabel>
+    <rdfs:label>BR27</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_RJ">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RJ"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
     <skos:prefLabel xml:lang="gn">Tetãvore Rio de Janeiro</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="pt">Rio de Janeiro</skos:prefLabel>
     <skos:prefLabel>Rio de Janeiro</skos:prefLabel>
+    <skos:note xml:lang="en">state</skos:note>
     <rdfs:label>Rio de Janeiro</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR21"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR07">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_DF"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR07</skos:prefLabel>
+    <rdfs:label>BR07</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_RS">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RS"/>
+    <rdfs:label>Rio Grande do Sul</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Tetãvore Rio Grande do Sul</skos:prefLabel>
+    <skos:note xml:lang="en">state</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR23"/>
     <skos:prefLabel xml:lang="pt">Rio Grande do Sul</skos:prefLabel>
     <skos:prefLabel>Rio Grande do Sul</skos:prefLabel>
-    <rdfs:label>Rio Grande do Sul</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RS"/>
+    <skos:prefLabel xml:lang="gn">Tetãvore Rio Grande do Sul</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_RO">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RO"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Tetãvore Rondônia</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR24"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="pt">Rondônia</skos:prefLabel>
     <skos:prefLabel>Rondônia</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="gn">Tetãvore Rondônia</skos:prefLabel>
     <rdfs:label>Rondônia</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RO"/>
+    <skos:note xml:lang="en">state</skos:note>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_TO">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_TO"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
     <skos:prefLabel>BR-TO</skos:prefLabel>
     <rdfs:label>BR-TO</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR22">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RN"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR22</skos:prefLabel>
+    <rdfs:label>BR22</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PE">
@@ -368,19 +508,34 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_SE">
     <skos:note xml:lang="en">state</skos:note>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <skos:prefLabel xml:lang="pt">Sergipe</skos:prefLabel>
+    <rdfs:label>Sergipe</rdfs:label>
+    <skos:prefLabel>Sergipe</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_SE"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
     <skos:prefLabel xml:lang="gn">Tetãvore Sergipe</skos:prefLabel>
-    <skos:prefLabel xml:lang="pt">Sergipe</skos:prefLabel>
-    <skos:prefLabel>Sergipe</skos:prefLabel>
-    <rdfs:label>Sergipe</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR28"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MA">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_MA"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
     <skos:prefLabel>BR-MA</skos:prefLabel>
     <rdfs:label>BR-MA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR03">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_AP"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR03</skos:prefLabel>
+    <rdfs:label>BR03</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR16">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR16</skos:prefLabel>
+    <rdfs:label>BR16</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/BRA">
@@ -420,14 +575,15 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_AC">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AC"/>
+    <rdfs:label>Acre</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR01"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Tetãvore Akre</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AC"/>
     <skos:prefLabel xml:lang="pt">Acre</skos:prefLabel>
     <skos:prefLabel>Acre</skos:prefLabel>
-    <rdfs:label>Acre</rdfs:label>
+    <skos:prefLabel xml:lang="gn">Tetãvore Akre</skos:prefLabel>
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PA">
@@ -437,15 +593,37 @@
     <rdfs:label>BR-PA</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR26">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_SC"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR26</skos:prefLabel>
+    <rdfs:label>BR26</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_SP">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_SP"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_SP"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
     <skos:prefLabel xml:lang="gn">Tetãvore São Paulo</skos:prefLabel>
     <skos:prefLabel xml:lang="pt">São Paulo</skos:prefLabel>
     <skos:prefLabel>São Paulo</skos:prefLabel>
+    <skos:note xml:lang="en">state</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR27"/>
     <rdfs:label>São Paulo</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR08">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_ES"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR08</skos:prefLabel>
+    <rdfs:label>BR08</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR15">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_MG"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR15</skos:prefLabel>
+    <rdfs:label>BR15</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_CE">
@@ -463,14 +641,22 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_AM">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AM"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Tetãvore Amazonas</skos:prefLabel>
-    <skos:prefLabel xml:lang="pt">Amazonas</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
     <skos:prefLabel>Amazonas</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt">Amazonas</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR04"/>
+    <skos:prefLabel xml:lang="gn">Tetãvore Amazonas</skos:prefLabel>
+    <skos:note xml:lang="en">state</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <rdfs:label>Amazonas</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR31">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_TO"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR31</skos:prefLabel>
+    <rdfs:label>BR31</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AL">
@@ -480,11 +666,25 @@
     <rdfs:label>BR-AL</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR04">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_AM"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR04</skos:prefLabel>
+    <rdfs:label>BR04</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PI">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PI"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
     <skos:prefLabel>BR-PI</skos:prefLabel>
     <rdfs:label>BR-PI</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR21">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RJ"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR21</skos:prefLabel>
+    <rdfs:label>BR21</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_SC">
@@ -509,32 +709,55 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_GO">
-    <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_GO"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Tetãvore Goiás</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
     <skos:prefLabel xml:lang="pt">Goiás</skos:prefLabel>
     <skos:prefLabel>Goiás</skos:prefLabel>
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="gn">Tetãvore Goiás</skos:prefLabel>
     <rdfs:label>Goiás</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR29"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR11">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_MS"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR11</skos:prefLabel>
+    <rdfs:label>BR11</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR29">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_GO"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR29</skos:prefLabel>
+    <rdfs:label>BR29</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_PB">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:note xml:lang="en">state</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PB"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
-    <skos:prefLabel xml:lang="gn">Tetãvore Parayva</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR17"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PB"/>
     <skos:prefLabel xml:lang="pt">Paraíba</skos:prefLabel>
     <skos:prefLabel>Paraíba</skos:prefLabel>
     <rdfs:label>Paraíba</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="gn">Tetãvore Parayva</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_BA">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_BA"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
     <skos:prefLabel>BR-BA</skos:prefLabel>
     <rdfs:label>BR-BA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_FIPS_CODE_BR25">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesFIPSCodeList"/>
+    <skos:prefLabel>BR25</skos:prefLabel>
+    <rdfs:label>BR25</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
 </rdf:RDF>
