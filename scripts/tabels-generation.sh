@@ -31,11 +31,20 @@ do
   fi
   
   if [ -f $File_path_tabular_data ]; then
-	  java -Xmx1024m -Dlog4j.configuration=file:"$PWD"/log4j.properties -jar tabels-core-assembly-0.6-SNAPSHOT.jar -t ${File_path_tabels} -o ${File_path_rdf} ${File_path_tabular_data}
+	  java -Xmx1024m -Dlog4j.configuration=file:"$PWD"/tabels-log4j.properties -jar tabels-core-assembly-0.6-SNAPSHOT.jar -t ${File_path_tabels} -o ${File_path_rdf} ${File_path_tabular_data}
+	  return_code=$?
+	  if [ $return_code -ne 0 ]; then
+	    ERROR_FLAG=true
+	  fi
   else
 	  echo "Problem obtaining the source tabular data of the tabels program ${File_path_tabels}"
   fi
 done
+
+# Check previous problems
+if ($ERROR_FLAG); then
+	exit_error #send non-zero value
+fi
 
 
 ############## END TABELS GENERATION ###################### 

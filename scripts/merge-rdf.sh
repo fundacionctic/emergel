@@ -4,6 +4,7 @@
 # see https://jena.apache.org/documentation/javadoc/jena/jena/rdfcat.html
 
 source ./utils.sh
+	
 ############## BEGIN RDF MERGE AND ZIP (RDFCAT) ###################### 
 
 List_of_files_xml=""
@@ -50,9 +51,32 @@ done
 
 #JENA_HOME=/Users/dayures/Documents/projects/jena/apache-jena/
 
-export LOGGING="-Dlog4j.configuration=file:"$PWD"/system-err.properties"
+export LOGGING="-Dlog4j.configuration=file:"$PWD"/rdfcat-log4j.properties"
 
 $PWD/apache-jena-2.11.1/bin/rdfcat -out RDF/XML ${List_of_files_ttl} ${List_of_files_xml} > ${OUTPUT_FILE}
+return_code=$?
+if [ $return_code -ne 0 ]; then
+  ERROR_FLAG=true
+fi
+
+
+# Check previous problems
+if ($ERROR_FLAG); then
+	exit_error #send non-zero value
+fi
+
+#gzip the output RDF file
 gzip ${OUTPUT_FILE}
+return_code=$?
+if [ $return_code -ne 0 ]; then
+  ERROR_FLAG=true
+fi
+
+# Check previous problems
+if ($ERROR_FLAG); then
+	exit_error #send non-zero value
+fi
+
+
 
 ############## END RDF MERGE AND ZIP (RDFCAT) ###################### 
