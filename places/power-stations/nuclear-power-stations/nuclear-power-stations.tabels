@@ -1,0 +1,61 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/nuclear/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/nuclear/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?station,?country,?ISOCode,?isoregion,?nuts3,?status,?reactorUnits,?capacity,?location] IN horizontal 
+  
+	LET	?stationResource = resource (concat("POWER_STATION_",replace(?station,"[^a-zA-Z0-9]","")),emergelModules)
+ 	LET ?ISOResource = resource(?ISOCode,euCountry)
+	WHEN not matches(?reactorUnits, "") DO
+		LET ?units = ?reactorUnits
+
+  WHEN not matches(?isoregion, "") DO
+    LET ?isoregion = ?isoregion
+
+  WHEN not matches(?nuts3, "") DO
+    LET ?nuts3 = ?nuts3
+    
+CONSTRUCT {
+  emergelModules:PowerStationList a emergelModules:Facility;
+                              rdfs:label "Power stations";
+                              skos:prefLabel "Power stations".
+  
+  emergelModules:NuclearPowerStationList a emergelModules:Facility;
+                              rdfs:label "Nuclear power stations";
+                              skos:prefLabel "Nuclear power stations".
+  
+  
+}
+CONSTRUCT {
+  ?stationResource a skos:Concept ;
+                   rdfs:label ?station;
+                   skos:prefLabel ?station ;
+                   skos:inScheme emergelModules:PowerStationList ;
+                   skos:inScheme emergelModules:NuclearPowerStationList ;
+                   emergel:inCountry ?ISOResource ;
+                   emergel:status ?status ;
+                   skos:note ?location ;
+                   emergel:powerCapacityMW ?capacity .
+}
+
+CONSTRUCT {
+  ?stationResource emergel:reactorUnits ?units.
+}
+
+CONSTRUCT {
+  ?stationResource emergel:reactorUnits ?units.
+}
+
+CONSTRUCT {
+  ?stationResource emergel:reactorUnits ?units.
+}

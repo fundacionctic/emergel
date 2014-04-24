@@ -1,0 +1,54 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/manned-spacecrafts/"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/classification-societies/resource/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SPACECRAFT_Tiangong1">
+    <skos:note xml:lang="en">(2011–present)</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
+    <skos:prefLabel>Tiangong 1</skos:prefLabel>
+    <rdfs:label>Tiangong 1</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#MannedSpacecraftNameList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SPACECRAFT_InternationalSpaceStation">
+    <skos:note xml:lang="en">(1998–present)</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/International"/>
+    <skos:prefLabel>International Space Station</skos:prefLabel>
+    <rdfs:label>International Space Station</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#MannedSpacecraftNameList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SPACECRAFT_Soyuz">
+    <skos:note xml:lang="en">(1967–present) 2 or 3 person Earth orbital;[1] fourth and fifth generations continued operation by Russian Federation.</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/RUS"/>
+    <skos:prefLabel>Soyuz</skos:prefLabel>
+    <rdfs:label>Soyuz</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#MannedSpacecraftNameList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#MannedSpacecraftNameList">
+    <skos:prefLabel>Manned spacecrafts</skos:prefLabel>
+    <rdfs:label>Manned spacecrafts</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#MannedSpacecraft"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SPACECRAFT_Shenzhou">
+    <skos:note xml:lang="en">(2003–present) 3 person Earth orbital craft</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
+    <skos:prefLabel>Shenzhou</skos:prefLabel>
+    <rdfs:label>Shenzhou</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#MannedSpacecraftNameList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

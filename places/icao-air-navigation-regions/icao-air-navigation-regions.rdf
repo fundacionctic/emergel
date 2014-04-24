@@ -1,0 +1,157 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/MKregions/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/MKregions/resource/" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_MID">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_MID"/>
+    <rdfs:label>MID</rdfs:label>
+    <skos:prefLabel>MID</skos:prefLabel>
+    <skos:notation>MID</skos:notation>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_MID">
+    <rdfs:label xml:lang="en">Middle East region</rdfs:label>
+    <skos:prefLabel xml:lang="en">Middle East region</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_MID"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_NAT">
+    <rdfs:label xml:lang="en">North Atlantic region</rdfs:label>
+    <skos:prefLabel xml:lang="en">North Atlantic region</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_NAT"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_SAM">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_SAM"/>
+    <rdfs:label>SAM</rdfs:label>
+    <skos:prefLabel>SAM</skos:prefLabel>
+    <skos:notation>SAM</skos:notation>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_PAC">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_PAC"/>
+    <rdfs:label>PAC</rdfs:label>
+    <skos:prefLabel>PAC</skos:prefLabel>
+    <skos:notation>PAC</skos:notation>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_ASIA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_ASIA"/>
+    <rdfs:label>ASIA</rdfs:label>
+    <skos:prefLabel>ASIA</skos:prefLabel>
+    <skos:notation>ASIA</skos:notation>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAOAirNavigationRegionCodeList">
+    <rdfs:label>ICAO Air Navigation Regions designators</rdfs:label>
+    <skos:prefLabel>ICAO Air Navigation Regions designators</skos:prefLabel>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#FIR"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_AFI">
+    <rdfs:label xml:lang="en">African &amp; Indian Ocean region</rdfs:label>
+    <skos:prefLabel xml:lang="en">African &amp; Indian Ocean region</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_AFI"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_EUR">
+    <rdfs:label xml:lang="en">European region</rdfs:label>
+    <skos:prefLabel xml:lang="en">European region</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_EUR"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_NAT">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_NAT"/>
+    <rdfs:label>NAT</rdfs:label>
+    <skos:prefLabel>NAT</skos:prefLabel>
+    <skos:notation>NAT</skos:notation>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_EUR">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_EUR"/>
+    <rdfs:label>EUR</rdfs:label>
+    <skos:prefLabel>EUR</skos:prefLabel>
+    <skos:notation>EUR</skos:notation>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_SAM">
+    <rdfs:label xml:lang="en">South American region</rdfs:label>
+    <skos:prefLabel xml:lang="en">South American region</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_SAM"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_PAC">
+    <rdfs:label xml:lang="en">Pacific region</rdfs:label>
+    <skos:prefLabel xml:lang="en">Pacific region</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_PAC"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CAR">
+    <rdfs:label xml:lang="en">Caribbean region</rdfs:label>
+    <skos:prefLabel xml:lang="en">Caribbean region</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_CAR"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAOAirNavigationRegionList">
+    <rdfs:label>ICAO Air Navigation Regions</rdfs:label>
+    <skos:prefLabel>ICAO Air Navigation Regions</skos:prefLabel>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#FIR"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_CAR">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CAR"/>
+    <rdfs:label>CAR</rdfs:label>
+    <skos:prefLabel>CAR</skos:prefLabel>
+    <skos:notation>CAR</skos:notation>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_NAM">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_NAM"/>
+    <rdfs:label>NAM</rdfs:label>
+    <skos:prefLabel>NAM</skos:prefLabel>
+    <skos:notation>NAM</skos:notation>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_ASIA">
+    <rdfs:label xml:lang="en">Asia region</rdfs:label>
+    <skos:prefLabel xml:lang="en">Asia region</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_ASIA"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_AFI">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_AFI"/>
+    <rdfs:label>AFI</rdfs:label>
+    <skos:prefLabel>AFI</skos:prefLabel>
+    <skos:notation>AFI</skos:notation>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_NAM">
+    <rdfs:label xml:lang="en">North American region</rdfs:label>
+    <skos:prefLabel xml:lang="en">North American region</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ICAOAirNavigationRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ICAO_AIR_NAVIGATION_REGION_CODE_NAM"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

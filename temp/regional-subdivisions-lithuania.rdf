@@ -1,0 +1,225 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/LTregions/resource/"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/LTregions/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_TE">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_TE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyISOCodeList"/>
+    <skos:prefLabel>LT-TE</skos:prefLabel>
+    <rdfs:label>LT-TE</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_LT_AL">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_AL"/>
+    <skos:prefLabel xml:lang="lv">Alītas apriņķis</skos:prefLabel>
+    <rdfs:label>Alytaus Apskritis</rdfs:label>
+    <skos:prefLabel xml:lang="lt">Alytaus Apskritis</skos:prefLabel>
+    <skos:prefLabel>Alytaus Apskritis</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/LTU"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="ru">Алитусский уезд</skos:prefLabel>
+    <skos:prefLabel xml:lang="pl">Okręg olicki</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_KL">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_KL"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyISOCodeList"/>
+    <skos:prefLabel>LT-KL</skos:prefLabel>
+    <rdfs:label>LT-KL</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_KU">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_KU"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyISOCodeList"/>
+    <skos:prefLabel>LT-KU</skos:prefLabel>
+    <rdfs:label>LT-KU</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_LT_SA">
+    <skos:prefLabel xml:lang="lv">Šauļu apriņķis</skos:prefLabel>
+    <skos:prefLabel xml:lang="ru">Шяуляйский уезд</skos:prefLabel>
+    <skos:prefLabel xml:lang="lt">Šiaulių Apskritis</skos:prefLabel>
+    <skos:prefLabel>Šiaulių Apskritis</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_SA"/>
+    <skos:prefLabel xml:lang="pl">Okręg szawelski</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyList"/>
+    <rdfs:label>Šiaulių Apskritis</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/LTU"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/LTU">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_MR"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_UT"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_VL"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_KU"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_SA"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_AL"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_TA"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_PN"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_TE"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_KL"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_LT_TA">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyList"/>
+    <rdfs:label>Tauragės Apskritis</rdfs:label>
+    <skos:prefLabel xml:lang="ru">Таурагский уезд</skos:prefLabel>
+    <skos:prefLabel xml:lang="lt">Tauragės Apskritis</skos:prefLabel>
+    <skos:prefLabel>Tauragės Apskritis</skos:prefLabel>
+    <skos:prefLabel xml:lang="lv">Tauraģes apriņķis</skos:prefLabel>
+    <skos:prefLabel xml:lang="pl">Okręg tauroski</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_TA"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/LTU"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_UT">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_UT"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyISOCodeList"/>
+    <skos:prefLabel>LT-UT</skos:prefLabel>
+    <rdfs:label>LT-UT</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_TA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_TA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyISOCodeList"/>
+    <skos:prefLabel>LT-TA</skos:prefLabel>
+    <rdfs:label>LT-TA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_LT_UT">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_UT"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/LTU"/>
+    <skos:prefLabel xml:lang="ru">Утенский уезд</skos:prefLabel>
+    <skos:prefLabel xml:lang="lv">Utenas apriņķis</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="pl">Okręg uciański</skos:prefLabel>
+    <rdfs:label>Utenos Apskritis</rdfs:label>
+    <skos:prefLabel xml:lang="lt">Utenos Apskritis</skos:prefLabel>
+    <skos:prefLabel>Utenos Apskritis</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_LT_KU">
+    <rdfs:label>Kauno Apskritis</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="lt">Kauno Apskritis</skos:prefLabel>
+    <skos:prefLabel>Kauno Apskritis</skos:prefLabel>
+    <skos:prefLabel xml:lang="pl">Okręg kowieński</skos:prefLabel>
+    <skos:prefLabel xml:lang="lv">Kauņas apriņķis</skos:prefLabel>
+    <skos:prefLabel xml:lang="ru">Каунасский уезд</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_KU"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/LTU"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_LT_TE">
+    <rdfs:label>Telšių Apskritis</rdfs:label>
+    <skos:prefLabel xml:lang="pl">Okręg telszański</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/LTU"/>
+    <skos:prefLabel xml:lang="ru">Тельшяйский уезд</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="lv">Telšu apriņķis</skos:prefLabel>
+    <skos:prefLabel xml:lang="lt">Telšių Apskritis</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_TE"/>
+    <skos:prefLabel>Telšių Apskritis</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_AL">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_AL"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyISOCodeList"/>
+    <skos:prefLabel>LT-AL</skos:prefLabel>
+    <rdfs:label>LT-AL</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_LT_KL">
+    <skos:prefLabel xml:lang="pl">Okręg kłajpedzki</skos:prefLabel>
+    <skos:prefLabel xml:lang="ru">Клайпедский уезд</skos:prefLabel>
+    <skos:prefLabel xml:lang="lv">Klaipēdas apriņķis</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_KL"/>
+    <rdfs:label>Klaipėdos Apskritis</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/LTU"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyList"/>
+    <skos:prefLabel xml:lang="lt">Klaipėdos Apskritis</skos:prefLabel>
+    <skos:prefLabel>Klaipėdos Apskritis</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_SA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_SA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyISOCodeList"/>
+    <skos:prefLabel>LT-SA</skos:prefLabel>
+    <rdfs:label>LT-SA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LTCountyISOCodeList">
+    <skos:prefLabel>Lithuanian-county ISO codes</skos:prefLabel>
+    <rdfs:label>Lithuanian-county ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_LT_PN">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_PN"/>
+    <skos:prefLabel xml:lang="lv">Panevēžas apriņķis</skos:prefLabel>
+    <rdfs:label>Panevėžio Apskritis</rdfs:label>
+    <skos:prefLabel xml:lang="lt">Panevėžio Apskritis</skos:prefLabel>
+    <skos:prefLabel>Panevėžio Apskritis</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/LTU"/>
+    <skos:prefLabel xml:lang="ru">Паневежский уезд</skos:prefLabel>
+    <skos:prefLabel xml:lang="pl">Okręg poniewieski</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_VL">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_VL"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyISOCodeList"/>
+    <skos:prefLabel>LT-VL</skos:prefLabel>
+    <rdfs:label>LT-VL</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_MR">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_MR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyISOCodeList"/>
+    <skos:prefLabel>LT-MR</skos:prefLabel>
+    <rdfs:label>LT-MR</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_PN">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_LT_PN"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyISOCodeList"/>
+    <skos:prefLabel>LT-PN</skos:prefLabel>
+    <rdfs:label>LT-PN</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LTCountyList">
+    <skos:prefLabel>Counties of Lithuania</skos:prefLabel>
+    <rdfs:label>Counties of Lithuania</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_LT_MR">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/LTU"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyList"/>
+    <skos:prefLabel xml:lang="lv">Marijampoles apriņķis</skos:prefLabel>
+    <skos:prefLabel>Marijampolės Apskritis</skos:prefLabel>
+    <skos:prefLabel xml:lang="pl">Okręg mariampolski</skos:prefLabel>
+    <skos:prefLabel xml:lang="lt">Marijampolės Apskritis</skos:prefLabel>
+    <skos:prefLabel xml:lang="ru">Мариямпольский уезд</skos:prefLabel>
+    <rdfs:label>Marijampolės Apskritis</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_MR"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LT_COUNTY_LT_VL">
+    <rdfs:label>Vilniaus Apskritis</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/LTU"/>
+    <skos:prefLabel xml:lang="pl">Okręg wileński</skos:prefLabel>
+    <skos:prefLabel xml:lang="lt">Vilniaus Apskritis</skos:prefLabel>
+    <skos:prefLabel>Vilniaus Apskritis</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LTCountyList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#LT_COUNTY_ISO_CODE_LT_VL"/>
+    <skos:prefLabel xml:lang="ru">Вильнюсский уезд</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="lv">Viļņas apriņķis</skos:prefLabel>
+  </rdf:Description>
+</rdf:RDF>

@@ -1,0 +1,169 @@
+<rdf:RDF
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/regionsIL/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/regionsIL/resource/" > 
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/ISR">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_IL_JM"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_IL_TA"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_IL_HA"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_IL_Z"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_IL_M"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_IL_D"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#IL_DISTRICT_ISO_CODE_IL_D">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_IL_D"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ILDistrictISOCodeList"/>
+    <skos:prefLabel>IL-D</skos:prefLabel>
+    <rdfs:label>IL-D</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#IL_DISTRICT_IL_D">
+    <skos:altLabel xml:lang="ar">El Janūbī</skos:altLabel>
+    <skos:altLabel>El Janūbī</skos:altLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ISR"/>
+    <rdfs:label>מחוז הדרום</rdfs:label>
+    <rdfs:label xml:lang="he">מחוז הדרום</rdfs:label>
+    <skos:prefLabel xml:lang="he">מחוז הדרום</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_ISO_CODE_IL_D"/>
+    <skos:prefLabel>מחוז הדרום</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ILDistrictList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="ar">لواء الجنوب</skos:prefLabel>
+    <skos:prefLabel>لواء الجنوب</skos:prefLabel>
+    <skos:altLabel xml:lang="he">HaDarom</skos:altLabel>
+    <skos:altLabel>HaDarom</skos:altLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#IL_DISTRICT_ISO_CODE_IL_Z">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_IL_Z"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ILDistrictISOCodeList"/>
+    <skos:prefLabel>IL-Z</skos:prefLabel>
+    <rdfs:label>IL-Z</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ILDistrictISOCodeList">
+    <skos:prefLabel>Israeli district ISO codes</skos:prefLabel>
+    <rdfs:label>Israeli district ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ILDistrictList">
+    <skos:prefLabel>Districts of Israel</skos:prefLabel>
+    <rdfs:label>Districts of Israel</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#IL_DISTRICT_ISO_CODE_IL_JM">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_IL_JM"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ILDistrictISOCodeList"/>
+    <skos:prefLabel>IL-JM</skos:prefLabel>
+    <rdfs:label>IL-JM</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#IL_DISTRICT_ISO_CODE_IL_TA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_IL_TA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ILDistrictISOCodeList"/>
+    <skos:prefLabel>IL-TA</skos:prefLabel>
+    <rdfs:label>IL-TA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#IL_DISTRICT_ISO_CODE_IL_HA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_IL_HA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ILDistrictISOCodeList"/>
+    <skos:prefLabel>IL-HA</skos:prefLabel>
+    <rdfs:label>IL-HA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#IL_DISTRICT_IL_JM">
+    <skos:prefLabel xml:lang="ar">منطقة القدس</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel>منطقة القدس</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_ISO_CODE_IL_JM"/>
+    <rdfs:label>מחוז ירושלים</rdfs:label>
+    <rdfs:label xml:lang="he">מחוז ירושלים</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ISR"/>
+    <skos:altLabel xml:lang="he">Yerushalayim</skos:altLabel>
+    <skos:altLabel>Yerushalayim</skos:altLabel>
+    <skos:altLabel xml:lang="ar">Al Quds</skos:altLabel>
+    <skos:altLabel>Al Quds</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ILDistrictList"/>
+    <skos:prefLabel xml:lang="he">מחוז ירושלים</skos:prefLabel>
+    <skos:prefLabel>מחוז ירושלים</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#IL_DISTRICT_IL_Z">
+    <skos:altLabel xml:lang="he">HaẔafon</skos:altLabel>
+    <rdfs:label>מחוז הצפון</rdfs:label>
+    <rdfs:label xml:lang="he">מחוז הצפון</rdfs:label>
+    <skos:altLabel>HaẔafon</skos:altLabel>
+    <skos:prefLabel xml:lang="ar">منطقة الشمال</skos:prefLabel>
+    <skos:prefLabel>منطقة الشمال</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ILDistrictList"/>
+    <skos:altLabel xml:lang="ar">Esh Shamālī</skos:altLabel>
+    <skos:altLabel>Esh Shamālī</skos:altLabel>
+    <skos:prefLabel xml:lang="he">מחוז הצפון</skos:prefLabel>
+    <skos:prefLabel>מחוז הצפון</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ISR"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_ISO_CODE_IL_Z"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#IL_DISTRICT_IL_TA">
+    <skos:altLabel xml:lang="ar">Tell Abīb</skos:altLabel>
+    <skos:prefLabel xml:lang="he">מָחוֹז תֵּל אָבִיב</skos:prefLabel>
+    <skos:altLabel>Tell Abīb</skos:altLabel>
+    <skos:prefLabel>מָחוֹז תֵּל אָבִיב</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_ISO_CODE_IL_TA"/>
+    <rdfs:label>מָחוֹז תֵּל אָבִיב</rdfs:label>
+    <rdfs:label xml:lang="he">מָחוֹז תֵּל אָבִיב</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ILDistrictList"/>
+    <skos:prefLabel xml:lang="ar">منطقة تل أبيب</skos:prefLabel>
+    <skos:prefLabel>منطقة تل أبيب</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ISR"/>
+    <skos:altLabel xml:lang="he">Tel-Aviv</skos:altLabel>
+    <skos:altLabel>Tel-Aviv</skos:altLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#IL_DISTRICT_IL_HA">
+    <skos:altLabel xml:lang="he">H̱efa</skos:altLabel>
+    <skos:altLabel>H̱efa</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ILDistrictList"/>
+    <skos:prefLabel xml:lang="ar">منطقة حيفا</skos:prefLabel>
+    <skos:prefLabel>منطقة حيفا</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="he">מחוז חיפה</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_ISO_CODE_IL_HA"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ISR"/>
+    <skos:prefLabel>מחוז חיפה</skos:prefLabel>
+    <skos:altLabel xml:lang="ar">Heifā</skos:altLabel>
+    <skos:altLabel>Heifā</skos:altLabel>
+    <rdfs:label>מחוז חיפה</rdfs:label>
+    <rdfs:label xml:lang="he">מחוז חיפה</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#IL_DISTRICT_IL_M">
+    <skos:prefLabel>المنطقة الوسطى</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ILDistrictList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ISR"/>
+    <skos:altLabel xml:lang="ar">El Awsat</skos:altLabel>
+    <skos:altLabel>El Awsat</skos:altLabel>
+    <skos:prefLabel xml:lang="he">מָחוֹז הַמֶרְכָּז</skos:prefLabel>
+    <skos:prefLabel>מָחוֹז הַמֶרְכָּז</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_ISO_CODE_IL_M"/>
+    <rdfs:label>מָחוֹז הַמֶרְכָּז</rdfs:label>
+    <rdfs:label xml:lang="he">מָחוֹז הַמֶרְכָּז</rdfs:label>
+    <skos:altLabel xml:lang="he">HaMerkaz</skos:altLabel>
+    <skos:altLabel>HaMerkaz</skos:altLabel>
+    <skos:prefLabel xml:lang="ar">المنطقة الوسطى</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#IL_DISTRICT_ISO_CODE_IL_M">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#IL_DISTRICT_IL_M"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ILDistrictISOCodeList"/>
+    <skos:prefLabel>IL-M</skos:prefLabel>
+    <rdfs:label>IL-M</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

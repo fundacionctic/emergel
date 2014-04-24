@@ -1,0 +1,43 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/MKregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/MKregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ICAOCode,?ICAORegion] IN horizontal 
+    LET ?ICAOResource = resource(concat("ICAO_AIR_NAVIGATION_REGION_",?ICAOCode),emergelModules)
+    LET ?ICAOCodeResource = resource(concat("ICAO_AIR_NAVIGATION_REGION_CODE_",?ICAOCode),emergelModules)
+    LET ?regionLabel = setLangTag(?ICAORegion,"en")
+
+CONSTRUCT {
+     
+    emergelModules:ICAOAirNavigationRegionList a emergelModules:FIR ;
+                              skos:prefLabel "ICAO Air Navigation Regions";
+                               rdfs:label "ICAO Air Navigation Regions" .
+  
+    emergelModules:ICAOAirNavigationRegionCodeList a emergelModules:FIR ;
+                               skos:prefLabel "ICAO Air Navigation Regions designators";
+                               rdfs:label "ICAO Air Navigation Regions designators" .
+}
+  
+
+CONSTRUCT{
+    ?ICAOCodeResource a skos:Concept ;
+                      skos:inScheme emergelModules:ICAOAirNavigationRegionCodeList ;
+                      skos:notation ?ICAOCode ;
+                      skos:prefLabel ?ICAOCode ;
+                      rdfs:label ?ICAOCode ;
+                      emergel:codeOf ?ICAOResource.
+  
+    ?ICAOResource a skos:Concept ;
+                  emergel:hasCode ?ICAOCodeResource ;
+                  skos:inScheme emergelModules:ICAOAirNavigationRegionList ;
+                  skos:prefLabel ?regionLabel ;
+                  rdfs:label ?regionLabel
+}

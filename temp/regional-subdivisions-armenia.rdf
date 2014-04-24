@@ -1,0 +1,289 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/regionsAM/resource/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/regionsAM/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_AM_AV">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceList"/>
+    <rdfs:label>Արմավիր</rdfs:label>
+    <rdfs:label xml:lang="hy">Արմավիր</rdfs:label>
+    <skos:prefLabel xml:lang="hy">Արմավիր</skos:prefLabel>
+    <skos:prefLabel>Արմավիր</skos:prefLabel>
+    <skos:note xml:lang="hy">մարզ</skos:note>
+    <skos:note>մարզ</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_AV"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:note xml:lang="en">region</skos:note>
+    <skos:note>region</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ARM"/>
+    <skos:altLabel xml:lang="hy">Armavir</skos:altLabel>
+    <skos:altLabel>Armavir</skos:altLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_AR">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_AR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceISOCodeList"/>
+    <skos:prefLabel>AM-AR</skos:prefLabel>
+    <rdfs:label>AM-AR</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/ARM">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_KT"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_GR"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_LO"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_TV"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_SH"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_AV"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_AG"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_ER"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_SU"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_AR"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_VD"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_KT">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_KT"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceISOCodeList"/>
+    <skos:prefLabel>AM-KT</skos:prefLabel>
+    <rdfs:label>AM-KT</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_AM_SH">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceList"/>
+    <skos:altLabel xml:lang="hy">Širak</skos:altLabel>
+    <skos:altLabel>Širak</skos:altLabel>
+    <skos:note xml:lang="hy">մարզ</skos:note>
+    <skos:prefLabel xml:lang="hy">Շիրակ</skos:prefLabel>
+    <skos:note>մարզ</skos:note>
+    <skos:prefLabel>Շիրակ</skos:prefLabel>
+    <rdfs:label>Շիրակ</rdfs:label>
+    <rdfs:label xml:lang="hy">Շիրակ</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_SH"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ARM"/>
+    <skos:note xml:lang="en">region</skos:note>
+    <skos:note>region</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_AG">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_AG"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceISOCodeList"/>
+    <skos:prefLabel>AM-AG</skos:prefLabel>
+    <rdfs:label>AM-AG</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_SU">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_SU"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceISOCodeList"/>
+    <skos:prefLabel>AM-SU</skos:prefLabel>
+    <rdfs:label>AM-SU</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_AM_GR">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:note>մարզ</skos:note>
+    <skos:note xml:lang="en">region</skos:note>
+    <skos:note>region</skos:note>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceList"/>
+    <skos:prefLabel xml:lang="hy">Գեղարքունիք</skos:prefLabel>
+    <skos:prefLabel>Գեղարքունիք</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ARM"/>
+    <rdfs:label>Գեղարքունիք</rdfs:label>
+    <rdfs:label xml:lang="hy">Գեղարքունիք</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_GR"/>
+    <skos:note xml:lang="hy">մարզ</skos:note>
+    <skos:altLabel xml:lang="hy">Geġark'unik'</skos:altLabel>
+    <skos:altLabel>Geġark'unik'</skos:altLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AMProvinceList">
+    <skos:prefLabel>Regions of Armenia</skos:prefLabel>
+    <rdfs:label>Regions of Armenia</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_AM_ER">
+    <skos:prefLabel xml:lang="hy">Երևան</skos:prefLabel>
+    <skos:prefLabel>Երևան</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ARM"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceList"/>
+    <skos:altLabel xml:lang="hy">Erevan</skos:altLabel>
+    <skos:altLabel>Erevan</skos:altLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:note xml:lang="en">city</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_ER"/>
+    <skos:note>city</skos:note>
+    <skos:note xml:lang="hy">քաղաք</skos:note>
+    <rdfs:label>Երևան</rdfs:label>
+    <rdfs:label xml:lang="hy">Երևան</rdfs:label>
+    <skos:note>քաղաք</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_AM_VD">
+    <skos:note xml:lang="en">region</skos:note>
+    <skos:note>region</skos:note>
+    <skos:note xml:lang="hy">մարզ</skos:note>
+    <skos:note>մարզ</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="hy">Վայոց Ձոր</skos:prefLabel>
+    <skos:prefLabel>Վայոց Ձոր</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_VD"/>
+    <rdfs:label>Վայոց Ձոր</rdfs:label>
+    <rdfs:label xml:lang="hy">Վայոց Ձոր</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ARM"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceList"/>
+    <skos:altLabel xml:lang="hy">Vayoc Jor</skos:altLabel>
+    <skos:altLabel>Vayoc Jor</skos:altLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_VD">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_VD"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceISOCodeList"/>
+    <skos:prefLabel>AM-VD</skos:prefLabel>
+    <rdfs:label>AM-VD</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_AM_AG">
+    <skos:note xml:lang="en">region</skos:note>
+    <skos:note>region</skos:note>
+    <skos:altLabel xml:lang="hy">Aragac̣otn</skos:altLabel>
+    <skos:prefLabel xml:lang="hy">Արագածոտն</skos:prefLabel>
+    <skos:altLabel>Aragac̣otn</skos:altLabel>
+    <skos:prefLabel>Արագածոտն</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ARM"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:note xml:lang="hy">մարզ</skos:note>
+    <skos:note>մարզ</skos:note>
+    <rdfs:label>Արագածոտն</rdfs:label>
+    <rdfs:label xml:lang="hy">Արագածոտն</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_AG"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_GR">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_GR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceISOCodeList"/>
+    <skos:prefLabel>AM-GR</skos:prefLabel>
+    <rdfs:label>AM-GR</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_AM_TV">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ARM"/>
+    <skos:note xml:lang="hy">մարզ</skos:note>
+    <skos:note>մարզ</skos:note>
+    <skos:altLabel xml:lang="hy">Tavuš</skos:altLabel>
+    <skos:altLabel>Tavuš</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceList"/>
+    <skos:prefLabel xml:lang="hy">Տավուշ</skos:prefLabel>
+    <skos:prefLabel>Տավուշ</skos:prefLabel>
+    <skos:note xml:lang="en">region</skos:note>
+    <skos:note>region</skos:note>
+    <rdfs:label>Տավուշ</rdfs:label>
+    <rdfs:label xml:lang="hy">Տավուշ</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_TV"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_ER">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_ER"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceISOCodeList"/>
+    <skos:prefLabel>AM-ER</skos:prefLabel>
+    <rdfs:label>AM-ER</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_AM_AR">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_AR"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ARM"/>
+    <skos:note xml:lang="hy">մարզ</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:note>մարզ</skos:note>
+    <skos:prefLabel xml:lang="hy">Արարատ</skos:prefLabel>
+    <skos:prefLabel>Արարատ</skos:prefLabel>
+    <rdfs:label>Արարատ</rdfs:label>
+    <rdfs:label xml:lang="hy">Արարատ</rdfs:label>
+    <skos:altLabel xml:lang="hy">Ararat</skos:altLabel>
+    <skos:altLabel>Ararat</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceList"/>
+    <skos:note xml:lang="en">region</skos:note>
+    <skos:note>region</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_AM_LO">
+    <skos:note>մարզ</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="hy">Լոռու մարզ</skos:prefLabel>
+    <skos:prefLabel>Լոռու մարզ</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_LO"/>
+    <skos:note xml:lang="en">region</skos:note>
+    <skos:note>region</skos:note>
+    <skos:altLabel xml:lang="hy">Loṙy</skos:altLabel>
+    <skos:altLabel>Loṙy</skos:altLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ARM"/>
+    <rdfs:label xml:lang="hy">Լոռու մարզ</rdfs:label>
+    <rdfs:label>Լոռու մարզ</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceList"/>
+    <skos:note xml:lang="hy">մարզ</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_LO">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_LO"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceISOCodeList"/>
+    <skos:prefLabel>AM-LO</skos:prefLabel>
+    <rdfs:label>AM-LO</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_TV">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_TV"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceISOCodeList"/>
+    <skos:prefLabel>AM-TV</skos:prefLabel>
+    <rdfs:label>AM-TV</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_AV">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_AV"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceISOCodeList"/>
+    <skos:prefLabel>AM-AV</skos:prefLabel>
+    <rdfs:label>AM-AV</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_AM_KT">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ARM"/>
+    <skos:note xml:lang="en">region</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_KT"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceList"/>
+    <skos:note>region</skos:note>
+    <skos:altLabel xml:lang="hy">Kotayk'</skos:altLabel>
+    <skos:altLabel>Kotayk'</skos:altLabel>
+    <skos:note xml:lang="hy">մարզ</skos:note>
+    <skos:note>մարզ</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label>Կոտայք</rdfs:label>
+    <rdfs:label xml:lang="hy">Կոտայք</rdfs:label>
+    <skos:prefLabel xml:lang="hy">Կոտայք</skos:prefLabel>
+    <skos:prefLabel>Կոտայք</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_SH">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AM_REGION_AM_SH"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceISOCodeList"/>
+    <skos:prefLabel>AM-SH</skos:prefLabel>
+    <rdfs:label>AM-SH</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AMProvinceISOCodeList">
+    <skos:prefLabel>Armenian province ISO codes</skos:prefLabel>
+    <rdfs:label>Armenian province ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AM_REGION_AM_SU">
+    <skos:note xml:lang="en">region</skos:note>
+    <skos:note>region</skos:note>
+    <skos:prefLabel xml:lang="hy">Սյունիք</skos:prefLabel>
+    <rdfs:label>Սյունիք</rdfs:label>
+    <rdfs:label xml:lang="hy">Սյունիք</rdfs:label>
+    <skos:prefLabel>Սյունիք</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ARM"/>
+    <skos:altLabel xml:lang="hy">Syunik'</skos:altLabel>
+    <skos:altLabel>Syunik'</skos:altLabel>
+    <skos:note xml:lang="hy">մարզ</skos:note>
+    <skos:note>մարզ</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AM_REGION_ISO_CODE_AM_SU"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#AMProvinceList"/>
+  </rdf:Description>
+</rdf:RDF>

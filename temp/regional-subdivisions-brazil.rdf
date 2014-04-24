@@ -1,0 +1,551 @@
+<rdf:RDF
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/BRStates/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/BRStates/resource/"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_ES">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_ES"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Espírito Santo</skos:prefLabel>
+    <skos:prefLabel> Espírito Santo</skos:prefLabel>
+    <rdfs:label> Espírito Santo</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_Code">
+    <skos:note xml:lang="en">note</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/country name"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_Code"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt">Subdivision name</skos:prefLabel>
+    <skos:prefLabel>Subdivision name</skos:prefLabel>
+    <rdfs:label>Subdivision name</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MG">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_MG"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-MG</skos:prefLabel>
+    <rdfs:label>BR-MG</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PR">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-PR</skos:prefLabel>
+    <rdfs:label>BR-PR</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_Code">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_Code"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>Code</skos:prefLabel>
+    <rdfs:label>Code</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RJ">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RJ"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-RJ</skos:prefLabel>
+    <rdfs:label>BR-RJ</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_AP">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AP"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Amapá</skos:prefLabel>
+    <skos:prefLabel> Amapá</skos:prefLabel>
+    <rdfs:label> Amapá</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_DF">
+    <skos:note xml:lang="en">federal district</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_DF"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Distrito Federal</skos:prefLabel>
+    <skos:prefLabel> Distrito Federal</skos:prefLabel>
+    <rdfs:label> Distrito Federal</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RN">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RN"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-RN</skos:prefLabel>
+    <rdfs:label>BR-RN</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_AL">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AL"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Alagoas</skos:prefLabel>
+    <skos:prefLabel> Alagoas</skos:prefLabel>
+    <rdfs:label> Alagoas</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_MA">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Maranhão</skos:prefLabel>
+    <skos:prefLabel> Maranhão</skos:prefLabel>
+    <rdfs:label> Maranhão</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_MG">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MG"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Minas Gerais</skos:prefLabel>
+    <skos:prefLabel> Minas Gerais</skos:prefLabel>
+    <rdfs:label> Minas Gerais</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_DF">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_DF"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-DF</skos:prefLabel>
+    <rdfs:label>BR-DF</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_PI">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PI"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Piauí</skos:prefLabel>
+    <skos:prefLabel> Piauí</skos:prefLabel>
+    <rdfs:label> Piauí</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_SC">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_SC"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Santa Catarina</skos:prefLabel>
+    <skos:prefLabel> Santa Catarina</skos:prefLabel>
+    <rdfs:label> Santa Catarina</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_CE">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_CE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Ceará</skos:prefLabel>
+    <skos:prefLabel> Ceará</skos:prefLabel>
+    <rdfs:label> Ceará</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_MT">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MT"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Mato Grosso</skos:prefLabel>
+    <skos:prefLabel> Mato Grosso</skos:prefLabel>
+    <rdfs:label> Mato Grosso</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/country name">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_Code"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_PA">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Pará</skos:prefLabel>
+    <skos:prefLabel> Pará</skos:prefLabel>
+    <rdfs:label> Pará</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BRStatesISOCodeList">
+    <skos:prefLabel>Brazil state ISO codes</skos:prefLabel>
+    <rdfs:label>Brazil state ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BRStatesList">
+    <skos:prefLabel>States of Brazil</skos:prefLabel>
+    <rdfs:label>States of Brazil</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RR">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-RR</skos:prefLabel>
+    <rdfs:label>BR-RR</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_BA">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_BA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Bahia</skos:prefLabel>
+    <skos:prefLabel> Bahia</skos:prefLabel>
+    <rdfs:label> Bahia</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AM">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_AM"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-AM</skos:prefLabel>
+    <rdfs:label>BR-AM</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_RN">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RN"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Rio Grande do Norte</skos:prefLabel>
+    <skos:prefLabel> Rio Grande do Norte</skos:prefLabel>
+    <rdfs:label> Rio Grande do Norte</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_RR">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Roraima</skos:prefLabel>
+    <skos:prefLabel> Roraima</skos:prefLabel>
+    <rdfs:label> Roraima</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_PR">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Paraná</skos:prefLabel>
+    <skos:prefLabel> Paraná</skos:prefLabel>
+    <rdfs:label> Paraná</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RO">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RO"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-RO</skos:prefLabel>
+    <rdfs:label>BR-RO</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_PE">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Pernambuco</skos:prefLabel>
+    <skos:prefLabel> Pernambuco</skos:prefLabel>
+    <rdfs:label> Pernambuco</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_SE">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_SE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-SE</skos:prefLabel>
+    <rdfs:label>BR-SE</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_SP">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_SP"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-SP</skos:prefLabel>
+    <rdfs:label>BR-SP</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_TO">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_TO"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Tocantins</skos:prefLabel>
+    <skos:prefLabel> Tocantins</skos:prefLabel>
+    <rdfs:label> Tocantins</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PB">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PB"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-PB</skos:prefLabel>
+    <rdfs:label>BR-PB</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_MS">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MS"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Mato Grosso do Sul</skos:prefLabel>
+    <skos:prefLabel> Mato Grosso do Sul</skos:prefLabel>
+    <rdfs:label> Mato Grosso do Sul</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_GO">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_GO"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-GO</skos:prefLabel>
+    <rdfs:label>BR-GO</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_ES">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_ES"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-ES</skos:prefLabel>
+    <rdfs:label>BR-ES</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RS">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RS"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-RS</skos:prefLabel>
+    <rdfs:label>BR-RS</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_RJ">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RJ"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Rio de Janeiro</skos:prefLabel>
+    <skos:prefLabel> Rio de Janeiro</skos:prefLabel>
+    <rdfs:label> Rio de Janeiro</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_RS">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RS"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Rio Grande do Sul</skos:prefLabel>
+    <skos:prefLabel> Rio Grande do Sul</skos:prefLabel>
+    <rdfs:label> Rio Grande do Sul</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_RO">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_RO"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Rondônia</skos:prefLabel>
+    <skos:prefLabel> Rondônia</skos:prefLabel>
+    <rdfs:label> Rondônia</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_TO">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_TO"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-TO</skos:prefLabel>
+    <rdfs:label>BR-TO</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PE">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-PE</skos:prefLabel>
+    <rdfs:label>BR-PE</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_SE">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_SE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Sergipe</skos:prefLabel>
+    <skos:prefLabel> Sergipe</skos:prefLabel>
+    <rdfs:label> Sergipe</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_MA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-MA</skos:prefLabel>
+    <rdfs:label>BR-MA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/BRA">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PA"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_ES"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_AM"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_DF"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RJ"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_TO"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_AL"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RR"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_GO"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PR"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PI"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PE"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_MT"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_SC"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_AP"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_SE"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_SP"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RO"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_MA"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_AC"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_CE"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_BA"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PB"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_MS"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RN"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_MG"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_RS"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AC">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_AC"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-AC</skos:prefLabel>
+    <rdfs:label>BR-AC</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_AC">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AC"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Acre</skos:prefLabel>
+    <skos:prefLabel> Acre</skos:prefLabel>
+    <rdfs:label> Acre</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-PA</skos:prefLabel>
+    <rdfs:label>BR-PA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_">
+    <skos:note xml:lang="en"></skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"></skos:prefLabel>
+    <skos:prefLabel></skos:prefLabel>
+    <rdfs:label></rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_SP">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_SP"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> São Paulo</skos:prefLabel>
+    <skos:prefLabel> São Paulo</skos:prefLabel>
+    <rdfs:label> São Paulo</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BR_STATE_"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel></skos:prefLabel>
+    <rdfs:label></rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_CE">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_CE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-CE</skos:prefLabel>
+    <rdfs:label>BR-CE</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MS">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_MS"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-MS</skos:prefLabel>
+    <rdfs:label>BR-MS</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_AM">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AM"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Amazonas</skos:prefLabel>
+    <skos:prefLabel> Amazonas</skos:prefLabel>
+    <rdfs:label> Amazonas</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AL">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_AL"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-AL</skos:prefLabel>
+    <rdfs:label>BR-AL</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PI">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_PI"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-PI</skos:prefLabel>
+    <rdfs:label>BR-PI</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_SC">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_SC"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-SC</skos:prefLabel>
+    <rdfs:label>BR-SC</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_MT">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_MT"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-MT</skos:prefLabel>
+    <rdfs:label>BR-MT</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_AP">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_AP"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-AP</skos:prefLabel>
+    <rdfs:label>BR-AP</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_GO">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_GO"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Goiás</skos:prefLabel>
+    <skos:prefLabel> Goiás</skos:prefLabel>
+    <rdfs:label> Goiás</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_BR_PB">
+    <skos:note xml:lang="en">state</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BRA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_PB"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesList"/>
+    <skos:prefLabel xml:lang="pt"> Paraíba</skos:prefLabel>
+    <skos:prefLabel> Paraíba</skos:prefLabel>
+    <rdfs:label> Paraíba</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BR_STATE_ISO_CODE_BR_BA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BR_STATE_BR_BA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BRStatesISOCodeList"/>
+    <skos:prefLabel>BR-BA</skos:prefLabel>
+    <rdfs:label>BR-BA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

@@ -1,0 +1,631 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/FIregions/"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/FIregions/resource/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_09">
+    <rdfs:label>Kymenlaakso</rdfs:label>
+    <skos:prefLabel xml:lang="en">Kymenlaakso</skos:prefLabel>
+    <skos:prefLabel xml:lang="fi">Kymenlaakso</skos:prefLabel>
+    <skos:prefLabel>Kymenlaakso</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_09"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI186"/>
+    <skos:prefLabel xml:lang="sv">Kymmenedalen</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_12">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_12"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-12</skos:prefLabel>
+    <rdfs:label>FI-12</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI131">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI13"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_04"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_16">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_16"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-16</skos:prefLabel>
+    <rdfs:label>FI-16</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_06">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_06"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-06</skos:prefLabel>
+    <rdfs:label>FI-06</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_19">
+    <skos:prefLabel xml:lang="sv">Egentliga Finland</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Finland Proper</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label>Varsinais-Suomi</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_19"/>
+    <skos:prefLabel xml:lang="fi">Varsinais-Suomi</skos:prefLabel>
+    <skos:prefLabel>Varsinais-Suomi</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI183"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_02">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_02"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-02</skos:prefLabel>
+    <rdfs:label>FI-02</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FIRegionList">
+    <skos:prefLabel>Regions of Finland</skos:prefLabel>
+    <rdfs:label>Regions of Finland</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI1A3">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI1A"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_10"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI184">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI18"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_06"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_05">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <rdfs:label>Kainuu</rdfs:label>
+    <skos:prefLabel xml:lang="sv">Kajanaland</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Kainuu</skos:prefLabel>
+    <skos:prefLabel xml:lang="fi">Kainuu</skos:prefLabel>
+    <skos:prefLabel>Kainuu</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI134"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_05"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI187">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI18"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_02"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_11">
+    <skos:prefLabel xml:lang="sv">Birkaland</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI192"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="en">Pirkanmaa</skos:prefLabel>
+    <skos:prefLabel xml:lang="fi">Pirkanmaa</skos:prefLabel>
+    <skos:prefLabel>Pirkanmaa</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <rdfs:label>Pirkanmaa</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_11"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI194">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI19"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_03"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_15">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_15"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="fi">Pohjois-Savo</skos:prefLabel>
+    <skos:prefLabel>Pohjois-Savo</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <rdfs:label>Pohjois-Savo</rdfs:label>
+    <skos:prefLabel xml:lang="sv">Norra Savolax</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Northern Savonia</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI132"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_01">
+    <rdfs:label>Ahvenanmaan maakunta</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_01"/>
+    <skos:prefLabel xml:lang="en">Åland</skos:prefLabel>
+    <skos:prefLabel xml:lang="sv">Landskapet Åland</skos:prefLabel>
+    <skos:prefLabel xml:lang="fi">Ahvenanmaan maakunta</skos:prefLabel>
+    <skos:prefLabel>Ahvenanmaan maakunta</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI200"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ALA"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FIRegionISOCodeList">
+    <skos:prefLabel>Finish-region ISO codes</skos:prefLabel>
+    <rdfs:label>Finish-region ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI1A">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI1A2"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI1A3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI1A1"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI19">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI191"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI195"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI192"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI193"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI194"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_11">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_11"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-11</skos:prefLabel>
+    <rdfs:label>FI-11</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_15">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_15"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-15</skos:prefLabel>
+    <rdfs:label>FI-15</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI132">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI13"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_15"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_09">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_09"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-09</skos:prefLabel>
+    <rdfs:label>FI-09</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/FIN">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_14"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_07"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_13"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_19"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_06"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_18"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_12"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_17"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_11"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_05"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_04"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_10"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_03"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_02"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_09"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_16"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_08"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_15"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_05">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_05"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-05</skos:prefLabel>
+    <rdfs:label>FI-05</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_19">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_19"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-19</skos:prefLabel>
+    <rdfs:label>FI-19</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_01">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_01"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-01</skos:prefLabel>
+    <rdfs:label>FI-01</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI183">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI18"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_19"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_12">
+    <skos:prefLabel xml:lang="en">Ostrobothnia</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label>Pohjanmaa</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:prefLabel xml:lang="fi">Pohjanmaa</skos:prefLabel>
+    <skos:prefLabel>Pohjanmaa</skos:prefLabel>
+    <skos:prefLabel xml:lang="sv">Österbotten</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI195"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_12"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_16">
+    <rdfs:label>Päijät-Häme</rdfs:label>
+    <skos:prefLabel xml:lang="fi">Päijät-Häme</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel>Päijät-Häme</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:prefLabel xml:lang="en">Päijänne Tavastia</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_16"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <skos:prefLabel xml:lang="sv">Päijänne-Tavastland</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI185"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI193">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI19"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_08"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_06">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label>Kanta-Häme</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:prefLabel xml:lang="en">Tavastia Proper</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI184"/>
+    <skos:prefLabel xml:lang="sv">Egentliga Tavastland</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_06"/>
+    <skos:prefLabel xml:lang="fi">Kanta-Häme</skos:prefLabel>
+    <skos:prefLabel>Kanta-Häme</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI2">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI20"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS1CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI200"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_02">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI187"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="en">South Karelia</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_02"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:prefLabel xml:lang="fi">Etelä-Karjala</skos:prefLabel>
+    <skos:prefLabel>Etelä-Karjala</skos:prefLabel>
+    <rdfs:label>Etelä-Karjala</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <skos:prefLabel xml:lang="sv">Södra Karelen</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_08">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_08"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-08</skos:prefLabel>
+    <rdfs:label>FI-08</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_18">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_18"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-18</skos:prefLabel>
+    <rdfs:label>FI-18</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI195"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI1A2"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI1A3"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS1CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI187"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI1A1"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI185"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI186"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI194"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI192"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI134"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI193"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI13"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI191"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI133"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI132"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI184"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI131"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI19"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI1A"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI183"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI181"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI18"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_14">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_14"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-14</skos:prefLabel>
+    <rdfs:label>FI-14</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI18">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI183"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI181"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI185"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI186"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI184"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI187"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_07">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_07"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="sv">Mellersta Österbotten</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI1A1"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:prefLabel xml:lang="fi">Keski-Pohjanmaa</skos:prefLabel>
+    <skos:prefLabel>Keski-Pohjanmaa</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Central Ostrobothnia</skos:prefLabel>
+    <rdfs:label>Keski-Pohjanmaa</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_10">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_10"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-10</skos:prefLabel>
+    <rdfs:label>FI-10</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_10">
+    <skos:prefLabel xml:lang="fi">Lappi</skos:prefLabel>
+    <skos:prefLabel>Lappi</skos:prefLabel>
+    <rdfs:label>Lappi</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI1A3"/>
+    <skos:prefLabel xml:lang="en">Lapland</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_10"/>
+    <skos:prefLabel xml:lang="sv">Lappland</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_04">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_04"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-04</skos:prefLabel>
+    <rdfs:label>FI-04</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI185">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI18"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_16"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_03">
+    <skos:prefLabel xml:lang="fi">Etelä-Pohjanmaa</skos:prefLabel>
+    <skos:prefLabel>Etelä-Pohjanmaa</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Southern Ostrobothnia</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_03"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label>Etelä-Pohjanmaa</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI194"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:prefLabel xml:lang="sv">Södra Österbotten</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_17">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <rdfs:label>Satakunta</rdfs:label>
+    <skos:prefLabel xml:lang="sv">Satakunda</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI191"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="fi">Satakunta</skos:prefLabel>
+    <skos:prefLabel>Satakunta</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_17"/>
+    <skos:prefLabel xml:lang="en">Satakunta</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI192">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI19"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_11"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI20">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI2"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI200"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_13">
+    <skos:prefLabel xml:lang="fi">Pohjois-Karjala</skos:prefLabel>
+    <skos:prefLabel>Pohjois-Karjala</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:prefLabel xml:lang="en">North Karelia</skos:prefLabel>
+    <skos:prefLabel xml:lang="sv">Norra Karelen</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI133"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_13"/>
+    <rdfs:label>Pohjois-Karjala</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI1A1">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI1A"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_07"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI133">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI13"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_13"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_17">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_17"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-17</skos:prefLabel>
+    <rdfs:label>FI-17</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_07">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_07"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-07</skos:prefLabel>
+    <rdfs:label>FI-07</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_08">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_08"/>
+    <rdfs:label>Keski-Suomi</rdfs:label>
+    <skos:prefLabel xml:lang="fi">Keski-Suomi</skos:prefLabel>
+    <skos:prefLabel>Keski-Suomi</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Central Finland</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="sv">Mellersta Finland</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI193"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_13">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_13"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-13</skos:prefLabel>
+    <rdfs:label>FI-13</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI200">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI2"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI20"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_01"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI13">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI132"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI133"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI134"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI131"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_04">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_04"/>
+    <skos:prefLabel xml:lang="en">Southern Savonia</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI131"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="fi">Etelä-Savo</skos:prefLabel>
+    <skos:prefLabel>Etelä-Savo</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <rdfs:label>Etelä-Savo</rdfs:label>
+    <skos:prefLabel xml:lang="sv">Södra Savolax</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI186">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI18"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_09"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_03">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionISOCodeList"/>
+    <skos:prefLabel>FI-03</skos:prefLabel>
+    <rdfs:label>FI-03</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_18">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <skos:prefLabel xml:lang="sv">Nyland</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_18"/>
+    <rdfs:label>Uusimaa</rdfs:label>
+    <skos:prefLabel xml:lang="en">Uusimaa</skos:prefLabel>
+    <skos:prefLabel xml:lang="fi">Uusimaa</skos:prefLabel>
+    <skos:prefLabel>Uusimaa</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI181"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI191">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI19"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_17"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI181">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI18"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_18"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FI_REGION_FI_14">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#FI_REGION_ISO_CODE_FI_14"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:prefLabel xml:lang="fi">Pohjois-Pohjanmaa</skos:prefLabel>
+    <skos:prefLabel>Pohjois-Pohjanmaa</skos:prefLabel>
+    <rdfs:label>Pohjois-Pohjanmaa</rdfs:label>
+    <skos:prefLabel xml:lang="en">Northern Ostrobothnia</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#FIRegionList"/>
+    <skos:prefLabel xml:lang="sv">Norra Österbotten</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI1A2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI134">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI13"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_05"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI1A2">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI1A"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_14"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/ALA">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_01"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_FI195">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_FI1"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_FI19"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#FI_REGION_FI_12"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

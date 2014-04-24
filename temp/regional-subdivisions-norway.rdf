@@ -1,0 +1,699 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/NOregions/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/NOregions/resource/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_02">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="no">Akershus</skos:prefLabel>
+    <skos:prefLabel>Akershus</skos:prefLabel>
+    <skos:prefLabel xml:lang="nn">Akershus fylke</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:note xml:lang="en">county</skos:note>
+    <skos:prefLabel xml:lang="se">Akershusa fylka</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO012"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_02"/>
+    <rdfs:label>Akershus</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO053">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO05"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_15"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_22">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_22"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-22</skos:prefLabel>
+    <rdfs:label>NO-22</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NORegionISOCodeList">
+    <skos:prefLabel>Norwegian-county ISO codes</skos:prefLabel>
+    <rdfs:label>Norwegian-county ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_06">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_06"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <rdfs:label>Buskerud</rdfs:label>
+    <skos:note xml:lang="en">county</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="nn">Buskerud fylke</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO032"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <skos:prefLabel xml:lang="no">Buskerud</skos:prefLabel>
+    <skos:prefLabel>Buskerud</skos:prefLabel>
+    <skos:prefLabel xml:lang="se">Buskeruda fylka</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_18">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_18"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-18</skos:prefLabel>
+    <rdfs:label>NO-18</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_12">
+    <skos:prefLabel xml:lang="nn">Hordaland fylke</skos:prefLabel>
+    <skos:prefLabel xml:lang="se">Hordalándda fylka</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO051"/>
+    <skos:prefLabel xml:lang="no">Hordaland</skos:prefLabel>
+    <skos:prefLabel>Hordaland</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_12"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:note xml:lang="en">county</skos:note>
+    <rdfs:label>Hordaland</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO03">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO031"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO033"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO034"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO032"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/NOR">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_05"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_12"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_08"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_18"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_03"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_15"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_10"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_06"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_09"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_20"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_01"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_16"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_14"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_07"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_19"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_04"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_02"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_11"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_17"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO04">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO042"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO043"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO041"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_16">
+    <skos:prefLabel>Sør-Trøndelag</skos:prefLabel>
+    <skos:note xml:lang="en">county</skos:note>
+    <skos:prefLabel xml:lang="nn">Sør-Trøndelag fylke</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO061"/>
+    <rdfs:label>Sør-Trøndelag</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_16"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:prefLabel xml:lang="se">Lulli-Trøndelága fylka</skos:prefLabel>
+    <skos:prefLabel xml:lang="no">Sør-Trøndelag</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_19">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_19"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-19</skos:prefLabel>
+    <rdfs:label>NO-19</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_09">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_09"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-09</skos:prefLabel>
+    <rdfs:label>NO-09</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO034">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO03"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_08"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_03">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-03</skos:prefLabel>
+    <rdfs:label>NO-03</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_22">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_22"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label>Jan Mayen</rdfs:label>
+    <skos:prefLabel xml:lang="no">Jan Mayen</skos:prefLabel>
+    <skos:prefLabel>Jan Mayen</skos:prefLabel>
+    <skos:prefLabel xml:lang="se"></skos:prefLabel>
+    <skos:prefLabel xml:lang="nn"></skos:prefLabel>
+    <skos:note xml:lang="en">separated from metropolitan Norway</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/SJM"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_19">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="se">Romssa fylka</skos:prefLabel>
+    <skos:prefLabel xml:lang="nn">Troms fylke</skos:prefLabel>
+    <skos:note xml:lang="en">county</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO072"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:prefLabel xml:lang="no">Troms</skos:prefLabel>
+    <skos:prefLabel>Troms</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_19"/>
+    <rdfs:label>Troms</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_01">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO031"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="nn">Østfold fylke</skos:prefLabel>
+    <skos:note xml:lang="en">county</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:prefLabel xml:lang="no">Østfold</skos:prefLabel>
+    <skos:prefLabel>Østfold</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_01"/>
+    <skos:prefLabel xml:lang="se">Østfolda fylka</skos:prefLabel>
+    <rdfs:label>Østfold</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_07">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_07"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-07</skos:prefLabel>
+    <rdfs:label>NO-07</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_11">
+    <rdfs:label>Rogaland</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO043"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_11"/>
+    <skos:prefLabel xml:lang="nn">Rogaland fylke</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <skos:prefLabel xml:lang="no">Rogaland</skos:prefLabel>
+    <skos:prefLabel>Rogaland</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="se">Rogalándda fylka</skos:prefLabel>
+    <skos:note xml:lang="en">county</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_17">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_17"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-17</skos:prefLabel>
+    <rdfs:label>NO-17</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_21">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_21"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-21</skos:prefLabel>
+    <rdfs:label>NO-21</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_09">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <skos:note xml:lang="en">county</skos:note>
+    <rdfs:label>Aust-Agder</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:prefLabel xml:lang="nn">Aust-Agder fylke</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_09"/>
+    <skos:prefLabel xml:lang="se">Nuorta-Agdera fylka</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO041"/>
+    <skos:prefLabel xml:lang="no">Aust-Agder</skos:prefLabel>
+    <skos:prefLabel>Aust-Agder</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO02">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO022"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO021"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_14">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_14"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-14</skos:prefLabel>
+    <rdfs:label>NO-14</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO073">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO07"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_20"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_10">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_10"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-10</skos:prefLabel>
+    <rdfs:label>NO-10</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_15">
+    <skos:prefLabel xml:lang="se">Møre ja Romsdála fylka</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label>Møre og Romsdal</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:prefLabel xml:lang="no">Møre og Romsdal</skos:prefLabel>
+    <skos:prefLabel>Møre og Romsdal</skos:prefLabel>
+    <skos:note xml:lang="en">county</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO053"/>
+    <skos:prefLabel xml:lang="nn">Møre og Romsdal fylke</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_15"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO033">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO03"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_07"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_08">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_08"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-08</skos:prefLabel>
+    <rdfs:label>NO-08</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_04">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_04"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-04</skos:prefLabel>
+    <rdfs:label>NO-04</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_05">
+    <skos:prefLabel xml:lang="nn">Oppland fylke</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO022"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:note xml:lang="en">county</skos:note>
+    <skos:prefLabel xml:lang="no">Oppland</skos:prefLabel>
+    <skos:prefLabel>Oppland</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_05"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <skos:prefLabel xml:lang="se">Opplándda fylka</skos:prefLabel>
+    <rdfs:label>Oppland</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_21">
+    <skos:prefLabel xml:lang="nn"></skos:prefLabel>
+    <skos:prefLabel xml:lang="se"></skos:prefLabel>
+    <rdfs:label>Svalbard</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <skos:note xml:lang="en">separated from metropolitan Norway</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/SJM"/>
+    <skos:prefLabel xml:lang="no">Svalbard</skos:prefLabel>
+    <skos:prefLabel>Svalbard</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_21"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO043">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO04"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_11"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_06">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_06"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-06</skos:prefLabel>
+    <rdfs:label>NO-06</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO022">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO02"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_05"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO01">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO011"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO012"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_10">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO042"/>
+    <skos:prefLabel xml:lang="no">Vest-Agder</skos:prefLabel>
+    <skos:prefLabel>Vest-Agder</skos:prefLabel>
+    <skos:prefLabel xml:lang="nn">Vest-Agder fylke</skos:prefLabel>
+    <rdfs:label>Vest-Agder</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:prefLabel xml:lang="se">Oarjel-Agdera fylka</skos:prefLabel>
+    <skos:note xml:lang="en">county</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_10"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO052">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO05"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_14"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO062">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO06"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_17"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_14">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO052"/>
+    <skos:prefLabel xml:lang="nn">Sogn og Fjordane fylke</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:note xml:lang="en">county</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_14"/>
+    <rdfs:label>Sogn og Fjordane</rdfs:label>
+    <skos:prefLabel xml:lang="se">Sogn ja Fjordane fylka</skos:prefLabel>
+    <skos:prefLabel xml:lang="no">Sogn og Fjordane</skos:prefLabel>
+    <skos:prefLabel>Sogn og Fjordane</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_08">
+    <skos:prefLabel xml:lang="se">Telemárkku fylka</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_08"/>
+    <skos:note xml:lang="en">county</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="nn">Telemark fylke</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO034"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <rdfs:label>Telemark</rdfs:label>
+    <skos:prefLabel xml:lang="no">Telemark</skos:prefLabel>
+    <skos:prefLabel>Telemark</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_18">
+    <skos:prefLabel xml:lang="no">Nordland</skos:prefLabel>
+    <skos:prefLabel>Nordland</skos:prefLabel>
+    <skos:prefLabel xml:lang="se">Nordlándda fylka</skos:prefLabel>
+    <skos:note xml:lang="en">county</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_18"/>
+    <skos:prefLabel xml:lang="nn">Nordland fylke</skos:prefLabel>
+    <rdfs:label>Nordland</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO071"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO012">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO01"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_02"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_20">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_20"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-20</skos:prefLabel>
+    <rdfs:label>NO-20</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_15">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_15"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-15</skos:prefLabel>
+    <rdfs:label>NO-15</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO032">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO03"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_06"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO06">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO061"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO062"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO042">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO04"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_10"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_20">
+    <skos:prefLabel xml:lang="nn">Finnmark fylke</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <skos:prefLabel xml:lang="se">Finnmárkku fylka</skos:prefLabel>
+    <rdfs:label>Finnmark</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO073"/>
+    <skos:note xml:lang="en">county</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_20"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:prefLabel xml:lang="no">Finnmark</skos:prefLabel>
+    <skos:prefLabel>Finnmark</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_01">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_01"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-01</skos:prefLabel>
+    <rdfs:label>NO-01</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_04">
+    <skos:prefLabel xml:lang="nn">Hedmark fylke</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO021"/>
+    <rdfs:label>Hedmark</rdfs:label>
+    <skos:prefLabel xml:lang="se">Hedmárkku fylka</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <skos:note xml:lang="en">county</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_04"/>
+    <skos:prefLabel xml:lang="no">Hedmark</skos:prefLabel>
+    <skos:prefLabel>Hedmark</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO072">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO07"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_19"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_11">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_11"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-11</skos:prefLabel>
+    <rdfs:label>NO-11</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NORegionList">
+    <skos:prefLabel>Counties of Norway</skos:prefLabel>
+    <rdfs:label>Counties of Norway</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO07"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO034"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO05"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO072"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO061"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO073"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO053"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO041"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO032"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO033"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO052"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO021"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO071"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO012"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO03"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO06"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO031"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO042"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO051"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO062"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS1CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO043"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO01"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO011"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO022"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO02"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO04"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_05">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_05"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-05</skos:prefLabel>
+    <rdfs:label>NO-05</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO021">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO02"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_04"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO041">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO04"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_09"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO051">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO05"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_12"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_07">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_07"/>
+    <skos:prefLabel xml:lang="no">Vestfold</skos:prefLabel>
+    <skos:prefLabel>Vestfold</skos:prefLabel>
+    <rdfs:label>Vestfold</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO033"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <skos:prefLabel xml:lang="se">Vestfolda fylka</skos:prefLabel>
+    <skos:prefLabel xml:lang="nn">Vestfold fylke</skos:prefLabel>
+    <skos:note xml:lang="en">county</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO061">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO06"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_16"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_17">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO062"/>
+    <skos:prefLabel xml:lang="se">Davvi-Trøndelága fylka</skos:prefLabel>
+    <skos:prefLabel xml:lang="no">Nord-Trøndelag</skos:prefLabel>
+    <skos:prefLabel>Nord-Trøndelag</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_17"/>
+    <skos:prefLabel xml:lang="nn">Nord-Trøndelag fylke</skos:prefLabel>
+    <skos:note xml:lang="en">county</skos:note>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <rdfs:label>Nord-Trøndelag</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO011">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO01"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/SJM">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_21"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_22"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_16">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_16"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-16</skos:prefLabel>
+    <rdfs:label>NO-16</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO07">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO072"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO071"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO073"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO05">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO052"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO053"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO051"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO031">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO03"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_01"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_02">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_02"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-02</skos:prefLabel>
+    <rdfs:label>NO-02</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_NO_03">
+    <skos:note xml:lang="en">county</skos:note>
+    <rdfs:label>Oslo</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionList"/>
+    <skos:prefLabel xml:lang="se">Oslo</skos:prefLabel>
+    <skos:prefLabel xml:lang="nn">Oslo</skos:prefLabel>
+    <skos:prefLabel xml:lang="no">Oslo</skos:prefLabel>
+    <skos:prefLabel>Oslo</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO011"/>
+    <skos:prefLabel xml:lang="fkv">Uslu</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO071">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_NO0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_NO07"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_18"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NO_COUNTIES_ISO_CODE_NO_12">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#NO_COUNTIES_NO_12"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NORegionISOCodeList"/>
+    <skos:prefLabel>NO-12</skos:prefLabel>
+    <rdfs:label>NO-12</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

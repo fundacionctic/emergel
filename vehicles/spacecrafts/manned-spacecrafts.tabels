@@ -1,0 +1,46 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/manned-spacecrafts/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/classification-societies/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?MannedSpacecraftName,?Status,?Country,?Note] IN horizontal 
+    LET ?MannedSpacecraftResource = resource(concat("SPACECRAFT_",replace(?MannedSpacecraftName,"[ -]","")),emergelModules)
+    LET ?CountryResource = resource(replace(?Country,"[ '-]",""),euCountry)
+  {
+    WHEN not matches(?Note,"") DO
+    LET ?NoteLabel = setLangTag(?Note,"en")
+  }
+
+CONSTRUCT {
+  
+    
+    emergelModules:MannedSpacecraftNameList a emergelModules:MannedSpacecraft ;
+                               rdfs:label "Manned spacecrafts" ;
+                               skos:prefLabel "Manned spacecrafts".
+  
+  
+}
+
+CONSTRUCT {
+  ?MannedSpacecraftResource a skos:Concept ;
+                      skos:inScheme emergelModules:MannedSpacecraftNameList ;
+                      emergel:status ?Status ;
+                      rdfs:label ?MannedSpacecraftName ;
+                      skos:prefLabel ?MannedSpacecraftName .
+}
+
+CONSTRUCT {
+  ?MannedSpacecraftResource emergel:country ?CountryResource .
+}                  
+
+CONSTRUCT {
+  ?MannedSpacecraftResource skos:note ?NoteLabel .
+} 

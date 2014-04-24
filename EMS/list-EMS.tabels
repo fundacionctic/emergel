@@ -1,0 +1,69 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/pictogramClassification/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/pictogramClassification/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?Country,?EMS,?altLabel,?es,?dk,?nl,?de,?URL] IN horizontal 
+    LET ?EMSResource = resource(concat("EMS_",replace(?EMS,"[ -]","")),emergelModules)
+    LET ?enLabel = setLangTag(?EMS,"en")
+	LET ?CountryResource = resource(replace(concat("COUNTRY_",?Country),"[ '-]",""),emergelModules)
+	LET ?urlRes = resource(?URL,<>)
+  {
+    WHEN not matches(?altLabel, "") DO
+    LET ?acron = ?altLabel
+  ;
+    WHEN not matches(?es,"") DO
+    LET ?esLabel = setLangTag(?es,"es")
+    ;
+    WHEN not matches(?dk,"") DO
+    LET ?dkLabel = setLangTag(?dk,"da")
+    ;
+    WHEN not matches(?nl,"") DO
+    LET ?nlLabel = setLangTag(?nl,"nl")
+    ;
+    WHEN not matches(?de,"") DO
+    LET ?deLabel = setLangTag(?de,"de")
+  }
+
+CONSTRUCT {
+  
+    
+    emergelModules:EMSList a emergelModules:ITResource ;
+                               rdfs:label "Emergency management systems" ;
+                               skos:prefLabel "Emergency management systems".
+  
+  
+}
+
+CONSTRUCT {
+  ?EMSResource a skos:Concept ;
+       skos:inScheme emergelModules:EMSList ;
+       emergel:inCountry ?CountryResource ;
+       rdfs:label ?enLabel ;
+       skos:prefLabel ?enLabel ;
+       rdfs:seeAlso ?urlRes.
+}
+
+CONSTRUCT {
+  ?EMSResource skos:altLabel ?acron .
+}                  
+
+CONSTRUCT {
+  ?EMSResource skos:prefLabel ?esLabel .
+}
+CONSTRUCT {
+  ?EMSResource skos:prefLabel ?dkLabel .
+}
+CONSTRUCT {
+  ?EMSResource skos:prefLabel ?nlLabel .
+}
+CONSTRUCT {
+  ?EMSResource skos:prefLabel ?deLabel .
+}

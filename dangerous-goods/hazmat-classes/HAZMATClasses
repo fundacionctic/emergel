@@ -1,0 +1,75 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/HAZMAT/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/HAZMAT/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/>
+
+LET ?mappingGemet = resource("", <http://www.eionet.europa.eu/gemet/concept/3065>)
+FOR ?rowId IN rows FILTER get-row(?rowId)
+  MATCH [?hAZMATnotation,?classLabel,?storagePictogram,?storagePictogramNote,?transportationPictogram,?optionalTransportationPictogram,?comment,?transportationPictogramNote] IN horizontal 
+  LET ?hAZMATClass = replace(?hAZMATnotation,"","")
+  LET ?resourceHAZMATClass = resource(concat("HAZMAT_CLASS_CODE_",?hAZMATClass),emergelModules)
+  LET ?langLabel = setLangTag(?classLabel, "en")
+  {
+      WHEN not matches(?comment,"") DO
+           LET ?commentLiteral = setLangTag(?comment,"en")
+      ;
+      WHEN not matches(?storagePictogram,"") DO
+           LET ?resourceStoragePictogram = resource(?storagePictogram,symbol)                              
+      WHEN not matches(?storagePictogramNote,"") DO
+           LET ?pictogramNoteLabel = setLangTag(?storagePictogramNote,"en")
+      ;
+      WHEN not matches(?transportationPictogram,"") DO
+           LET ?resourceTransportPictogram = resource(?transportationPictogram,symbol)
+      WHEN not matches(?transportationPictogramNote,"") DO
+           LET ?pictogramNoteLabel = setLangTag(?transportationPictogramNote,"en")
+      ;
+      WHEN not matches(?optionalTransportationPictogram,"") DO
+           LET ?resourceOptionalPictogram = resource(?optionalTransportationPictogram,symbol)
+      
+    }
+
+CONSTRUCT {
+    emergelModules:HAZMATClassClassification a emergelModules:DangerousGood ;
+                       skos:prefLabel "HAZMAT classes" ;
+                       rdfs:label "HAZMAT classes" .   
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass a skos:Concept ;
+                         skos:notation ?hAZMATnotation ;
+                         rdfs:label ?langLabel ;
+                         skos:inScheme emergelModules:HAZMATClassClassification ;
+                         skos:related ?mappingGemet.
+}
+
+CONSTRUCT{
+    ?resourceHAZMATClass skos:note ?commentLiteral.
+}
+
+CONSTRUCT{
+    ?resourceHAZMATClass emergel:prefStyle ?resourceStoragePictogram .
+}
+
+CONSTRUCT{
+    ?resourceHAZMATClass emergel:prefStyle ?resourceTransportPictogram .
+}
+
+CONSTRUCT{
+    ?resourceHAZMATClass emergel:altStyle ?resourceOptionalPictogram .
+}
+
+
+CONSTRUCT{
+    ?resourceStoragePictogram skos:note ?pictogramNoteLabel .
+}
+
+CONSTRUCT{
+    ?resourceTransportPictogram skos:note ?pictogramNoteLabel .
+}

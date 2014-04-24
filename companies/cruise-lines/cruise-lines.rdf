@@ -1,0 +1,805 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/cruise-lines/"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/cruise-lines/resource/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_SeabournCruiseLine">
+    <skos:note xml:lang="en">Owned by Carnival Corporation &amp; plc</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Seabourn Cruise Line</skos:prefLabel>
+    <rdfs:label>Seabourn Cruise Line</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_AIDACruises">
+    <skos:note xml:lang="en">Owned by Carnival Corporation &amp; plc</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel>AIDA Cruises</skos:prefLabel>
+    <rdfs:label>AIDA Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_IslandCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GBR"/>
+    <skos:prefLabel>Island Cruises</skos:prefLabel>
+    <rdfs:label>Island Cruises</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_DisneyCruiseLine">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Disney Cruise Line</skos:prefLabel>
+    <rdfs:label>Disney Cruise Line</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_HomeLines">
+    <skos:note xml:lang="en">Merged into Holland America Line</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/ITA"/>
+    <skos:prefLabel>Home Lines</skos:prefLabel>
+    <rdfs:label>Home Lines</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_SiljaLine">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:prefLabel>Silja Line</skos:prefLabel>
+    <rdfs:label>Silja Line</rdfs:label>
+    <emergel:status>No longer operates cruise ships</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_PremierCruiseLine">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Premier Cruise Line</skos:prefLabel>
+    <rdfs:label>Premier Cruise Line</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_KristinaCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:prefLabel>Kristina Cruises</skos:prefLabel>
+    <rdfs:label>Kristina Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_Effoa">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:prefLabel>Effoa</skos:prefLabel>
+    <rdfs:label>Effoa</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_StarCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/MYS"/>
+    <skos:prefLabel>Star Cruises</skos:prefLabel>
+    <rdfs:label>Star Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_CommodoreCruiseLine">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Commodore Cruise Line</skos:prefLabel>
+    <rdfs:label>Commodore Cruise Line</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_SilverseaCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/ITA"/>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Silversea Cruises</skos:prefLabel>
+    <rdfs:label>Silversea Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_UnCruiseAdventures">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Un-Cruise Adventures</skos:prefLabel>
+    <rdfs:label>Un-Cruise Adventures</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_P%2526OCruisesAustralia">
+    <skos:note xml:lang="en">Owned by Carnival Corporation &amp; plc</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/AUS"/>
+    <skos:prefLabel>P&amp;O Cruises Australia</skos:prefLabel>
+    <rdfs:label>P&amp;O Cruises Australia</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_Cruise%2526MaritimeVoyages">
+    <skos:note xml:lang="en">Started by Cruise &amp; Maritime Services International, after German based Transocean Tours (for whom they were the United Kingdom representative) filed for Bankruptcy.</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GBR"/>
+    <skos:prefLabel>Cruise &amp; Maritime Voyages</skos:prefLabel>
+    <rdfs:label>Cruise &amp; Maritime Voyages</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_RegentSevenSeasCruises">
+    <skos:note xml:lang="en">Previously Radisson Seven Seas Cruises</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Regent Seven Seas Cruises</skos:prefLabel>
+    <rdfs:label>Regent Seven Seas Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_CruiseWest">
+    <skos:note xml:lang="en">Ceased operations September 18, 2010</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Cruise West</skos:prefLabel>
+    <rdfs:label>Cruise West</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_GermanAtlanticLine">
+    <skos:note xml:lang="en">Merged into Hapag-Lloyd Cruises</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel>German Atlantic Line</skos:prefLabel>
+    <rdfs:label>German Atlantic Line</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_CrownCruiseLine">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Crown Cruise Line</skos:prefLabel>
+    <rdfs:label>Crown Cruise Line</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_CunardLine">
+    <skos:note xml:lang="en">Owned by Carnival Corporation &amp; plc</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GBR"/>
+    <skos:prefLabel>Cunard Line</skos:prefLabel>
+    <rdfs:label>Cunard Line</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_OrientLines">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Orient Lines</skos:prefLabel>
+    <rdfs:label>Orient Lines</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_DolphinCruiseLine">
+    <skos:note xml:lang="en">Merged into Premier Cruise Line</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GRC"/>
+    <skos:prefLabel>Dolphin Cruise Line</skos:prefLabel>
+    <rdfs:label>Dolphin Cruise Line</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_HanseaticTours">
+    <skos:note xml:lang="en">Merged into Hapag-Lloyd Cruises</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel>Hanseatic Tours</skos:prefLabel>
+    <rdfs:label>Hanseatic Tours</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_MajestyCruiseLine">
+    <skos:note xml:lang="en">Merged into Norwegian Cruise Line</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:prefLabel>Majesty Cruise Line</skos:prefLabel>
+    <rdfs:label>Majesty Cruise Line</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_OceanVillage">
+    <skos:note xml:lang="en">Operations ceased in 2010.</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GBR"/>
+    <skos:prefLabel>Ocean Village</skos:prefLabel>
+    <rdfs:label>Ocean Village</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_ThomsonCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GBR"/>
+    <skos:prefLabel>Thomson Cruises</skos:prefLabel>
+    <rdfs:label>Thomson Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_OceanStarCruises">
+    <skos:note xml:lang="en">MV Ocean Star Pacific laid up, as of 2012.</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/MEX"/>
+    <skos:prefLabel>Ocean Star Cruises</skos:prefLabel>
+    <rdfs:label>Ocean Star Cruises</rdfs:label>
+    <emergel:status>No ships in operation.</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_TUICruises">
+    <skos:note xml:lang="en">Owned by Royal Caribbean Cruises Ltd.</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel>TUI Cruises</skos:prefLabel>
+    <rdfs:label>TUI Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_NorwegianAmericaLine">
+    <skos:note xml:lang="en">Merged into Cunard Line</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:prefLabel>Norwegian America Line</skos:prefLabel>
+    <rdfs:label>Norwegian America Line</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_CelebrationCruiseLine">
+    <skos:note xml:lang="en">Operates the MS Bahamas Celebration</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Celebration Cruise Line</skos:prefLabel>
+    <rdfs:label>Celebration Cruise Line</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_HollandAmericaLine">
+    <skos:note xml:lang="en">Owned by Carnival Corporation &amp; plc (originally  Netherlands)</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Holland America Line</skos:prefLabel>
+    <rdfs:label>Holland America Line</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_SwanHellenic">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GBR"/>
+    <skos:prefLabel>Swan Hellenic</skos:prefLabel>
+    <rdfs:label>Swan Hellenic</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_WhiteStarLine">
+    <skos:note xml:lang="en">Merged with Cunard Line</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GBR"/>
+    <skos:prefLabel>White Star Line</skos:prefLabel>
+    <rdfs:label>White Star Line</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_NorwegianCapricornLine">
+    <skos:note xml:lang="en">Merged into Star Cruises</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/AUS"/>
+    <skos:prefLabel>Norwegian Capricorn Line</skos:prefLabel>
+    <rdfs:label>Norwegian Capricorn Line</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_CrystalCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/JPN"/>
+    <skos:prefLabel>Crystal Cruises</skos:prefLabel>
+    <rdfs:label>Crystal Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_ManoMaritime">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/ISR"/>
+    <skos:prefLabel>Mano Maritime</skos:prefLabel>
+    <rdfs:label>Mano Maritime</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_HapagLloydCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel>Hapag-Lloyd Cruises</skos:prefLabel>
+    <rdfs:label>Hapag-Lloyd Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_CDFCroisi%25C3%25A8resdeFrance">
+    <skos:note xml:lang="en">Owned by Royal Caribbean Cruises Ltd.</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/FRA"/>
+    <skos:prefLabel>CDF Croisières de France</skos:prefLabel>
+    <rdfs:label>CDF Croisières de France</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_RoyalVikingLine">
+    <skos:note xml:lang="en">Merged into Cunard Line</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:prefLabel>Royal Viking Line</skos:prefLabel>
+    <rdfs:label>Royal Viking Line</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_ClassicInternationalCruises">
+    <skos:note xml:lang="en">Liquidated on 20 December 2012[1]</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/AUS"/>
+    <skos:prefLabel>Classic International Cruises</skos:prefLabel>
+    <rdfs:label>Classic International Cruises</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_PullmanturCruises">
+    <skos:note xml:lang="en">Owned by Royal Caribbean Cruises Ltd.</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel>Pullmantur Cruises</skos:prefLabel>
+    <rdfs:label>Pullmantur Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_Finnlines">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:prefLabel>Finnlines</skos:prefLabel>
+    <rdfs:label>Finnlines</rdfs:label>
+    <emergel:status>No longer operates cruise ships</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_SitmarCruises">
+    <skos:note xml:lang="en">Merged into P&amp;O Cruises/Princess Cruises</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/ITA"/>
+    <skos:prefLabel>Sitmar Cruises</skos:prefLabel>
+    <rdfs:label>Sitmar Cruises</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_CompagnieduPonant">
+    <skos:note xml:lang="en">Based in Marseille, operates yacht cruises</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/FRA"/>
+    <skos:prefLabel>Compagnie du Ponant</skos:prefLabel>
+    <rdfs:label>Compagnie du Ponant</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_CarnivalCruiseLines">
+    <skos:note xml:lang="en">Owned by Carnival Corporation &amp; plc</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Carnival Cruise Lines</skos:prefLabel>
+    <rdfs:label>Carnival Cruise Lines</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_VanGoghCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GBR"/>
+    <skos:prefLabel>Van Gogh Cruises</skos:prefLabel>
+    <rdfs:label>Van Gogh Cruises</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_BlueStarLine">
+    <skos:note xml:lang="en">Owner of the Liner "Titanic 2" coming in 2016</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GBR"/>
+    <skos:prefLabel>Blue Star Line</skos:prefLabel>
+    <rdfs:label>Blue Star Line</rdfs:label>
+    <emergel:status>No Ships so far, Getting The Next One in 2016</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_HamburgAtlanticLine">
+    <skos:note xml:lang="en">Merged into Hapag-Lloyd Cruises</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel>Hamburg Atlantic Line</skos:prefLabel>
+    <rdfs:label>Hamburg Atlantic Line</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CruiseLineList">
+    <skos:prefLabel>Cruise lines</skos:prefLabel>
+    <rdfs:label>Cruise lines</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#PassengerShipCompany"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_AzamaraClubCruises">
+    <skos:note xml:lang="en">Owned by Royal Caribbean Cruises Ltd.</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Azamara Club Cruises</skos:prefLabel>
+    <rdfs:label>Azamara Club Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_SwedishAmericanLine">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/SWE"/>
+    <skos:prefLabel>Swedish American Line</skos:prefLabel>
+    <rdfs:label>Swedish American Line</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_Iberocruceros">
+    <skos:note xml:lang="en">Owned by Carnival Corporation &amp; plc and Orizonia Corporation</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel>Iberocruceros</skos:prefLabel>
+    <rdfs:label>Iberocruceros</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_AmaWaterways">
+    <skos:note xml:lang="en">River cruises in Europe, Asia and Africa</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>AmaWaterways</skos:prefLabel>
+    <rdfs:label>AmaWaterways</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_QuarkExpeditions">
+    <skos:note xml:lang="en">Expedition cruising</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Quark Expeditions</skos:prefLabel>
+    <rdfs:label>Quark Expeditions</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_PeterDeilmannCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel>Peter Deilmann Cruises</skos:prefLabel>
+    <rdfs:label>Peter Deilmann Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_FarEastShippingCompany">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/SUN"/>
+    <skos:prefLabel>Far East Shipping Company</skos:prefLabel>
+    <rdfs:label>Far East Shipping Company</rdfs:label>
+    <emergel:status>No longer operates cruise ships</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_BalticShippingCompany">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/SUN"/>
+    <skos:prefLabel>Baltic Shipping Company</skos:prefLabel>
+    <rdfs:label>Baltic Shipping Company</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_ItalianLine%252FItalianCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/ITA"/>
+    <skos:prefLabel>Italian Line / Italian Cruises</skos:prefLabel>
+    <rdfs:label>Italian Line / Italian Cruises</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_PaulGauguinCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Paul Gauguin Cruises</skos:prefLabel>
+    <rdfs:label>Paul Gauguin Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_WindstarCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Windstar Cruises</skos:prefLabel>
+    <rdfs:label>Windstar Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_EuropeanWaterways">
+    <skos:note xml:lang="en">River cruises</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GBR"/>
+    <skos:prefLabel>European Waterways</skos:prefLabel>
+    <rdfs:label>European Waterways</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_ClubCruise">
+    <skos:note xml:lang="en">Continues to charter cruise ships to other companies</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/NLD"/>
+    <skos:prefLabel>Club Cruise</skos:prefLabel>
+    <rdfs:label>Club Cruise</rdfs:label>
+    <emergel:status>No longer operates cruise ships</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_Hurtigruten">
+    <skos:note xml:lang="en">Also marketed as Norwegian Coastal Express</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:prefLabel>Hurtigruten</skos:prefLabel>
+    <rdfs:label>Hurtigruten</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_OceaniaCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Oceania Cruises</skos:prefLabel>
+    <rdfs:label>Oceania Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_CostaCruises">
+    <skos:note xml:lang="en">Owned by Carnival Corporation &amp; plc</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/ITA"/>
+    <skos:prefLabel>Costa Cruises</skos:prefLabel>
+    <rdfs:label>Costa Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_BlackSeaShippingCompany">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/SUN"/>
+    <skos:prefLabel>Black Sea Shipping Company</skos:prefLabel>
+    <rdfs:label>Black Sea Shipping Company</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_PolarStarExpeditions">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
+    <skos:prefLabel>Polar Star Expeditions</skos:prefLabel>
+    <rdfs:label>Polar Star Expeditions</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_RenaissanceCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Renaissance Cruises</skos:prefLabel>
+    <rdfs:label>Renaissance Cruises</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_Shaw%252CSavill%2526AlbionLine">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GBR"/>
+    <skos:prefLabel>Shaw, Savill &amp; Albion Line</skos:prefLabel>
+    <rdfs:label>Shaw, Savill &amp; Albion Line</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_OrionExpeditionCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/AUS"/>
+    <skos:prefLabel>Orion Expedition Cruises</skos:prefLabel>
+    <rdfs:label>Orion Expedition Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_SallyCruise">
+    <skos:note xml:lang="en">Merged into Silja Line</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:prefLabel>Sally Cruise</skos:prefLabel>
+    <rdfs:label>Sally Cruise</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_MSCCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/CHE"/>
+    <skos:prefLabel>MSC Cruises</skos:prefLabel>
+    <rdfs:label>MSC Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_PhoenixReisen">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel>Phoenix Reisen</skos:prefLabel>
+    <rdfs:label>Phoenix Reisen</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_EasyCruise">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GRC"/>
+    <skos:prefLabel>EasyCruise</skos:prefLabel>
+    <rdfs:label>EasyCruise</rdfs:label>
+    <emergel:status>No ships in operation.</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_ChandrisCruises">
+    <skos:note xml:lang="en">Was merged and re-branded into Celebrity Cruises in 1988</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GRC"/>
+    <skos:prefLabel>Chandris Cruises</skos:prefLabel>
+    <rdfs:label>Chandris Cruises</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_SagaCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GBR"/>
+    <skos:prefLabel>Saga Cruises</skos:prefLabel>
+    <rdfs:label>Saga Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_ImperialMajestyCruiseLine">
+    <skos:note xml:lang="en">Became Celebration Cruise Line in 2009.</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Imperial Majesty Cruise Line</skos:prefLabel>
+    <rdfs:label>Imperial Majesty Cruise Line</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_LouisCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/CYP"/>
+    <skos:prefLabel>Louis Cruises</skos:prefLabel>
+    <rdfs:label>Louis Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_TransoceanTours">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel>Transocean Tours</skos:prefLabel>
+    <rdfs:label>Transocean Tours</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_P%2526OCruises">
+    <skos:note xml:lang="en">Owned by Carnival Corporation &amp; plc</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GBR"/>
+    <skos:prefLabel>P&amp;O Cruises</skos:prefLabel>
+    <rdfs:label>P&amp;O Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_AmericanClassicVoyages">
+    <skos:note xml:lang="en">Bankruptcy</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>American Classic Voyages</skos:prefLabel>
+    <rdfs:label>American Classic Voyages</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_CelebrityCruises">
+    <skos:note xml:lang="en">Owned by Royal Caribbean Cruises Ltd.</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Celebrity Cruises</skos:prefLabel>
+    <rdfs:label>Celebrity Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_UniworldRiverCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Uniworld River Cruises</skos:prefLabel>
+    <rdfs:label>Uniworld River Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_RoyalCaribbeanInternational">
+    <skos:note xml:lang="en">Owned by Royal Caribbean Cruises Ltd. (originally  Norway)</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Royal Caribbean International</skos:prefLabel>
+    <rdfs:label>Royal Caribbean International</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_AmericanCruiseLines">
+    <skos:note xml:lang="en">Based in Guilford, Connecticut, operates six ships</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>American Cruise Lines</skos:prefLabel>
+    <rdfs:label>American Cruise Lines</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_Fred.OlsenCruiseLines">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GBR"/>
+    <skos:prefLabel>Fred. Olsen Cruise Lines</skos:prefLabel>
+    <rdfs:label>Fred. Olsen Cruise Lines</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_NorwegianCruiseLine">
+    <skos:note xml:lang="en">Partially owned by Star Cruises  (originally  Norway)</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Norwegian Cruise Line</skos:prefLabel>
+    <rdfs:label>Norwegian Cruise Line</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_BirkaLine">
+    <skos:note xml:lang="en">Subsidiary of Rederiaktiebolaget Eckerö, operates the Birka Paradise</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/FIN"/>
+    <skos:prefLabel>Birka Line</skos:prefLabel>
+    <rdfs:label>Birka Line</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_AvalonWaterways">
+    <skos:note xml:lang="en">River cruises in Europe, Asia, Africa and South America</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>AvalonWaterways</skos:prefLabel>
+    <rdfs:label>AvalonWaterways</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_PrincessCruises">
+    <skos:note xml:lang="en">Owned by Carnival Corporation &amp; plc</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Princess Cruises</skos:prefLabel>
+    <rdfs:label>Princess Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_WindjammerBarefootCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Windjammer Barefoot Cruises</skos:prefLabel>
+    <rdfs:label>Windjammer Barefoot Cruises</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_VikingCruises">
+    <skos:note xml:lang="en">Formerly known as Viking River Cruises until May 2013 and since then, offering ocean cruises embarking in 2015</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/USA"/>
+    <skos:prefLabel>Viking Cruises</skos:prefLabel>
+    <rdfs:label>Viking Cruises</rdfs:label>
+    <emergel:status>Operational</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CRUISE_LINE_FestivalCruises">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/GRC"/>
+    <skos:prefLabel>Festival Cruises</skos:prefLabel>
+    <rdfs:label>Festival Cruises</rdfs:label>
+    <emergel:status>Defunct</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CruiseLineList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

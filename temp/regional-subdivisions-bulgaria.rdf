@@ -1,0 +1,926 @@
+<rdf:RDF
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/BGregions/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/BGregions/resource/"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG331">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG33"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_03"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG342">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG42"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_20"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_02">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_02"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-02</skos:prefLabel>
+    <rdfs:label>BG-02</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG321">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG32"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_04"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_11">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_11"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-11</skos:prefLabel>
+    <rdfs:label>BG-11</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_17">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_17"/>
+    <skos:altLabel xml:lang="bg">Razgrad</skos:altLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <rdfs:label>Област Разград</rdfs:label>
+    <skos:altLabel xml:lang="bg">Разград</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <skos:prefLabel xml:lang="bg">Област Разград</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel>Област Разград</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG324"/>
+    <skos:prefLabel xml:lang="tr">Razgrad</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_18">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_18"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-18</skos:prefLabel>
+    <rdfs:label>BG-18</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/BGR">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_02"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_11"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_16"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_03"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_08"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_20"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_23"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_06"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_09"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_21"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_14"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_15"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_26"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_07"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_27"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_01"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_18"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_13"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_24"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_12"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_04"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_19"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_25"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_10"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_05"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_17"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_28"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_22"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_02">
+    <skos:altLabel xml:lang="bg">Burgas</skos:altLabel>
+    <rdfs:label>Област Бургас</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG341"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <skos:prefLabel xml:lang="tr">Burgaz</skos:prefLabel>
+    <skos:altLabel xml:lang="bg">Бургас</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_02"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="bg">Област Бургас</skos:prefLabel>
+    <skos:prefLabel>Област Бургас</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_27">
+    <skos:prefLabel xml:lang="tr">Şumnu</skos:prefLabel>
+    <skos:altLabel xml:lang="bg">Шумен</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:altLabel xml:lang="bg">Shumen</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_27"/>
+    <skos:prefLabel xml:lang="bg">Област Шумен</skos:prefLabel>
+    <skos:prefLabel>Област Шумен</skos:prefLabel>
+    <rdfs:label>Област Шумен</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG333"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_21">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_21"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-21</skos:prefLabel>
+    <rdfs:label>BG-21</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG314">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG31"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_15"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG31">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG313"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG311"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG314"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG312"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG315"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_08">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_08"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-08</skos:prefLabel>
+    <rdfs:label>BG-08</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_09">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG425"/>
+    <skos:prefLabel xml:lang="bg">Област Кърджали</skos:prefLabel>
+    <skos:altLabel xml:lang="bg">Kardzhali</skos:altLabel>
+    <skos:prefLabel xml:lang="tr">Kırcaali</skos:prefLabel>
+    <skos:prefLabel>Област Кърджали</skos:prefLabel>
+    <skos:altLabel xml:lang="bg">Кърджали</skos:altLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_09"/>
+    <rdfs:label>Област Кърджали</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG332">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG33"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_08"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_01">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_01"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-01</skos:prefLabel>
+    <rdfs:label>BG-01</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_01">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG413"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_01"/>
+    <skos:prefLabel xml:lang="tr">Yukarı Cuma</skos:prefLabel>
+    <skos:prefLabel xml:lang="bg">Област Благоевградска</skos:prefLabel>
+    <skos:prefLabel>Област Благоевградска</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <rdfs:label>Област Благоевградска</rdfs:label>
+    <skos:altLabel xml:lang="bg">Blagoevgrad</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <skos:altLabel xml:lang="bg">Благоевград</skos:altLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG322">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG32"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_07"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_18">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_18"/>
+    <skos:prefLabel xml:lang="bg">Област Русе</skos:prefLabel>
+    <skos:prefLabel>Област Русе</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG323"/>
+    <skos:altLabel xml:lang="bg">Русе</skos:altLabel>
+    <skos:altLabel xml:lang="bg">Ruse</skos:altLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <skos:prefLabel xml:lang="tr">Rusçuk</skos:prefLabel>
+    <rdfs:label>Област Русе</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG411">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG4"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG41"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_22"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_12">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_12"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-12</skos:prefLabel>
+    <rdfs:label>BG-12</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_20">
+    <skos:prefLabel xml:lang="bg">Област Сливен</skos:prefLabel>
+    <skos:prefLabel>Област Сливен</skos:prefLabel>
+    <skos:altLabel xml:lang="bg">Sliven</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG342"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_20"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:altLabel xml:lang="bg">Сливен</skos:altLabel>
+    <skos:prefLabel xml:lang="tr">İslimiye</skos:prefLabel>
+    <rdfs:label>Област Сливен</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_17">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_17"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-17</skos:prefLabel>
+    <rdfs:label>BG-17</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG313">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG31"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_06"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_07">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_07"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-07</skos:prefLabel>
+    <rdfs:label>BG-07</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_10">
+    <rdfs:label>Област Кюстендил</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_10"/>
+    <skos:prefLabel xml:lang="tr">Köstendil</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:altLabel xml:lang="bg">Kyustendil</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG415"/>
+    <skos:altLabel xml:lang="bg">Кюстендил</skos:altLabel>
+    <skos:prefLabel xml:lang="bg">Област Кюстендил</skos:prefLabel>
+    <skos:prefLabel>Област Кюстендил</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG42">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG422"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG4"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG421"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG424"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG423"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG425"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG342"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG421">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG4"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG42"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_16"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_22">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_22"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-22</skos:prefLabel>
+    <rdfs:label>BG-22</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG341">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG34"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_02"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_28">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="bg">Област Ямбол</skos:prefLabel>
+    <skos:prefLabel>Област Ямбол</skos:prefLabel>
+    <skos:altLabel xml:lang="bg">Ямбол</skos:altLabel>
+    <rdfs:label>Област Ямбол</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_28"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG343"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <skos:prefLabel xml:lang="tr">Yambol</skos:prefLabel>
+    <skos:altLabel xml:lang="bg">Yambol</skos:altLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG333">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG33"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_27"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG34">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG343"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG344"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG341"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_08">
+    <skos:prefLabel xml:lang="tr">Dobriç</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG332"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <skos:prefLabel xml:lang="bg">Област Добрич</skos:prefLabel>
+    <skos:prefLabel>Област Добрич</skos:prefLabel>
+    <skos:altLabel xml:lang="bg">Добрич</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_08"/>
+    <rdfs:label>Област Добрич</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <skos:altLabel xml:lang="bg">Dobrich</skos:altLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_15">
+    <skos:prefLabel xml:lang="tr">Plevne</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_15"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:altLabel xml:lang="bg">Pleven</skos:altLabel>
+    <rdfs:label>Област Плевен</rdfs:label>
+    <skos:altLabel xml:lang="bg">Плевен</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG314"/>
+    <skos:prefLabel xml:lang="bg">Област Плевен</skos:prefLabel>
+    <skos:prefLabel>Област Плевен</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_21">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="bg">Област Смолян</skos:prefLabel>
+    <skos:prefLabel>Област Смолян</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_21"/>
+    <rdfs:label>Област Смолян</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <skos:altLabel xml:lang="bg">Смолян</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG424"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <skos:altLabel xml:lang="bg">Smolyan</skos:altLabel>
+    <skos:prefLabel xml:lang="tr">Paşmaklı</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG312">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG31"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_12"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_23">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_23"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-23</skos:prefLabel>
+    <rdfs:label>BG-23</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG422">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG4"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG42"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_26"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_04">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_04"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-04</skos:prefLabel>
+    <rdfs:label>BG-04</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_06">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_06"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-06</skos:prefLabel>
+    <rdfs:label>BG-06</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_03">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-03</skos:prefLabel>
+    <rdfs:label>BG-03</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG33">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG331"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG334"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG333"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG332"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_07">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_07"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="bg">Област Габрово</skos:prefLabel>
+    <skos:prefLabel>Област Габрово</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <skos:altLabel xml:lang="bg">Gabrovo</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG322"/>
+    <rdfs:label>Област Габрово</rdfs:label>
+    <skos:prefLabel xml:lang="tr">Gabrovo</skos:prefLabel>
+    <skos:altLabel xml:lang="bg">Габрово</skos:altLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG334">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG33"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_25"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_16">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG421"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_16"/>
+    <skos:prefLabel xml:lang="tr">Filibe</skos:prefLabel>
+    <skos:altLabel xml:lang="bg">Plovdiv</skos:altLabel>
+    <skos:prefLabel xml:lang="bg">Област Пловдив</skos:prefLabel>
+    <skos:prefLabel>Област Пловдив</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <rdfs:label>Област Пловдив</rdfs:label>
+    <skos:altLabel xml:lang="bg">Пловдив</skos:altLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_10">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_10"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-10</skos:prefLabel>
+    <rdfs:label>BG-10</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_22">
+    <skos:altLabel xml:lang="bg">София</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG411"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <skos:prefLabel xml:lang="tr">Sofya (Başkent)</skos:prefLabel>
+    <skos:prefLabel xml:lang="bg">София-Град</skos:prefLabel>
+    <skos:prefLabel>София-Град</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_22"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <skos:altLabel xml:lang="bg">Sofia-Grad</skos:altLabel>
+    <rdfs:label>София-Град</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_19">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_19"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-19</skos:prefLabel>
+    <rdfs:label>BG-19</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_24">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_24"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-24</skos:prefLabel>
+    <rdfs:label>BG-24</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG311">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG31"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_05"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG32">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG321"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG325"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG323"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG324"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG322"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG423">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG4"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG42"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_13"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_05">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_05"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-05</skos:prefLabel>
+    <rdfs:label>BG-05</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG424">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG4"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG42"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_21"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG325">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG32"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_19"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_15">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_15"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-15</skos:prefLabel>
+    <rdfs:label>BG-15</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_06">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <skos:altLabel xml:lang="bg">Враца</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG313"/>
+    <skos:altLabel xml:lang="bg">Vratsa</skos:altLabel>
+    <skos:prefLabel xml:lang="tr">Vratsa</skos:prefLabel>
+    <skos:prefLabel xml:lang="bg">Област Враца</skos:prefLabel>
+    <skos:prefLabel>Област Враца</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <rdfs:label>Област Враца</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_06"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_13">
+    <skos:altLabel xml:lang="bg">Pazardzhik</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_13"/>
+    <skos:altLabel xml:lang="bg">Пазарджик</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG423"/>
+    <skos:prefLabel xml:lang="bg">Област Пазарджик</skos:prefLabel>
+    <skos:prefLabel>Област Пазарджик</skos:prefLabel>
+    <rdfs:label>Област Пазарджик</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="tr">Pazarcık</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BGRegionISOCodeList">
+    <skos:prefLabel>Bulgarian-region ISO codes</skos:prefLabel>
+    <rdfs:label>Bulgarian-region ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG414">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG4"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG41"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_14"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_25">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_25"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-25</skos:prefLabel>
+    <rdfs:label>BG-25</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG4">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS1CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG425"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG412"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG423"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG421"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG422"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG415"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG424"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG411"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG414"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG413"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG42"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG41"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_23">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel>Област Софийска</skos:prefLabel>
+    <skos:prefLabel xml:lang="bg">Област Софийска</skos:prefLabel>
+    <skos:altLabel xml:lang="bg">Софийска</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG412"/>
+    <skos:prefLabel xml:lang="tr">Sofya</skos:prefLabel>
+    <rdfs:label>Област Софийска</rdfs:label>
+    <skos:altLabel xml:lang="bg">Sofia</skos:altLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_23"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_24">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_24"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG344"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:altLabel xml:lang="bg">Стара Загора</skos:altLabel>
+    <skos:altLabel xml:lang="bg">Stara Zagora</skos:altLabel>
+    <skos:prefLabel xml:lang="bg">Област Стара Загора</skos:prefLabel>
+    <skos:prefLabel>Област Стара Загора</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <rdfs:label>Област Стара Загора</rdfs:label>
+    <skos:prefLabel xml:lang="tr">Eski Zağra</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG425">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG4"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG42"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_09"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_16">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_16"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-16</skos:prefLabel>
+    <rdfs:label>BG-16</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_26">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_26"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-26</skos:prefLabel>
+    <rdfs:label>BG-26</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG415">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG4"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG41"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_10"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_05">
+    <skos:prefLabel>Област Видин</skos:prefLabel>
+    <skos:prefLabel xml:lang="tr">Vidin</skos:prefLabel>
+    <rdfs:label>Област Видин</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_05"/>
+    <skos:altLabel xml:lang="bg">Видин</skos:altLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:altLabel xml:lang="bg">Vidin</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG311"/>
+    <skos:prefLabel xml:lang="bg">Област Видин</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_14">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG414"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_14"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="tr">Pernik</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <rdfs:label>Област Перник</rdfs:label>
+    <skos:altLabel xml:lang="bg">Pernik</skos:altLabel>
+    <skos:altLabel xml:lang="bg">Перник</skos:altLabel>
+    <skos:prefLabel xml:lang="bg">Област Перник</skos:prefLabel>
+    <skos:prefLabel>Област Перник</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG323">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG32"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_18"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_25">
+    <skos:altLabel xml:lang="bg">Targovishte</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_25"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG334"/>
+    <skos:altLabel xml:lang="bg">Търговище</skos:altLabel>
+    <skos:prefLabel xml:lang="bg">Област Търговище</skos:prefLabel>
+    <skos:prefLabel>Област Търговище</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <rdfs:label>Област Търговище</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="tr">Eski Cuma</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BGRegionList">
+    <skos:prefLabel>Regions of Bulgaria</skos:prefLabel>
+    <rdfs:label>Regions of Bulgaria</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG412">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG4"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG41"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_23"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_04">
+    <skos:altLabel xml:lang="bg">Велико Търново</skos:altLabel>
+    <skos:altLabel xml:lang="bg">Veliko Tarnovo</skos:altLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <skos:prefLabel xml:lang="bg">Област Велико Търново</skos:prefLabel>
+    <skos:prefLabel>Област Велико Търново</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG321"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_04"/>
+    <skos:prefLabel xml:lang="tr">Tırnova</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <rdfs:label>Област Велико Търново</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_27">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_27"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-27</skos:prefLabel>
+    <rdfs:label>BG-27</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_11">
+    <skos:prefLabel xml:lang="tr">Lofça</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:altLabel xml:lang="bg">Ловеч</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_11"/>
+    <rdfs:label>Област Ловеч</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG315"/>
+    <skos:prefLabel xml:lang="bg">Област Ловеч</skos:prefLabel>
+    <skos:prefLabel>Област Ловеч</skos:prefLabel>
+    <skos:altLabel xml:lang="bg">Lovech</skos:altLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG41">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG411"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG412"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG414"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG415"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG4"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG413"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG343">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG34"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_28"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_19">
+    <rdfs:label>Област Силистра</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <skos:prefLabel xml:lang="bg">Област Силистра</skos:prefLabel>
+    <skos:prefLabel>Област Силистра</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG325"/>
+    <skos:altLabel xml:lang="bg">Silistra</skos:altLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="tr">Silistre</skos:prefLabel>
+    <skos:altLabel xml:lang="bg">Силистра</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_19"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_13">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_13"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-13</skos:prefLabel>
+    <rdfs:label>BG-13</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG324">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG32"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_17"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG315">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG31"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_11"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_26">
+    <skos:prefLabel xml:lang="bg">Област Хасково</skos:prefLabel>
+    <skos:prefLabel>Област Хасково</skos:prefLabel>
+    <skos:altLabel xml:lang="bg">Хасково</skos:altLabel>
+    <skos:altLabel xml:lang="bg">Haskovo</skos:altLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG422"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="tr">Hasköy</skos:prefLabel>
+    <rdfs:label>Област Хасково</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_26"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_20">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_20"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-20</skos:prefLabel>
+    <rdfs:label>BG-20</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG413">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG4"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG41"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_01"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_03">
+    <rdfs:label>Област Варна</rdfs:label>
+    <skos:prefLabel xml:lang="tr">Varna</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_03"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <skos:altLabel xml:lang="bg">Varna</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG331"/>
+    <skos:altLabel xml:lang="bg">Варна</skos:altLabel>
+    <skos:prefLabel xml:lang="bg">Област Варна</skos:prefLabel>
+    <skos:prefLabel>Област Варна</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_28">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_28"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-28</skos:prefLabel>
+    <rdfs:label>BG-28</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_09">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_09"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-09</skos:prefLabel>
+    <rdfs:label>BG-09</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_BG_12">
+    <skos:prefLabel xml:lang="bg">Област Монтана</skos:prefLabel>
+    <skos:prefLabel>Област Монтана</skos:prefLabel>
+    <skos:prefLabel xml:lang="tr">Montana</skos:prefLabel>
+    <skos:altLabel xml:lang="bg">Montana</skos:altLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BGR"/>
+    <rdfs:label>Област Монтана</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:altLabel xml:lang="bg">Монтана</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG312"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_12"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG344">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG34"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_24"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BG_REGION_ISO_CODE_BG_14">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BG_REGION_BG_14"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BGRegionISOCodeList"/>
+    <skos:prefLabel>BG-14</skos:prefLabel>
+    <rdfs:label>BG-14</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1_CODE_LIST_BG3">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG343"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG324"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG341"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG34"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG322"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG313"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG325"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG331"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG311"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG323"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG31"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG33"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG32"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG334"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG321"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG344"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_BG42"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG342"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG314"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG333"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG332"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG312"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS1CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_BG315"/>
+  </rdf:Description>
+</rdf:RDF>

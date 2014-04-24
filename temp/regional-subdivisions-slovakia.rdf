@@ -1,0 +1,292 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/SKregions/resource/"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/SKregions/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK021">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_SK0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_SK02"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_TA"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SK_REGION_SK_KI">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK042"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/SVK"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#SK_REGION_ISO_CODE_SK_KI"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#SKRegionList"/>
+    <skos:prefLabel xml:lang="hu">Kassai</skos:prefLabel>
+    <skos:prefLabel xml:lang="sk">Košický kraj</skos:prefLabel>
+    <skos:prefLabel>Košický kraj</skos:prefLabel>
+    <rdfs:label>Košický kraj</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_SK02">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK021"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK022"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_SK0"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK023"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_SK04">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK041"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_SK0"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK042"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SK_REGION_SK_BL">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK010"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/SVK"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#SK_REGION_ISO_CODE_SK_BL"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#SKRegionList"/>
+    <skos:prefLabel xml:lang="hu">Pozsonyi</skos:prefLabel>
+    <skos:prefLabel xml:lang="sk">Bratislavský kraj</skos:prefLabel>
+    <skos:prefLabel>Bratislavský kraj</skos:prefLabel>
+    <rdfs:label>Bratislavský kraj</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SK_REGION_SK_NI">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK023"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/SVK"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#SK_REGION_ISO_CODE_SK_NI"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#SKRegionList"/>
+    <skos:prefLabel xml:lang="hu">Nyitrai</skos:prefLabel>
+    <skos:prefLabel xml:lang="sk">Nitriansky kraj</skos:prefLabel>
+    <skos:prefLabel>Nitriansky kraj</skos:prefLabel>
+    <rdfs:label>Nitriansky kraj</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SK_REGION_SK_PV">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK041"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/SVK"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#SK_REGION_ISO_CODE_SK_PV"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#SKRegionList"/>
+    <skos:prefLabel xml:lang="hu">Eperjesi</skos:prefLabel>
+    <skos:prefLabel xml:lang="sk">Prešovský kraj</skos:prefLabel>
+    <skos:prefLabel>Prešovský kraj</skos:prefLabel>
+    <rdfs:label>Prešovský kraj</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SK_REGION_ISO_CODE_SK_TA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_TA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#SKRegionISOCodeList"/>
+    <skos:prefLabel>SK-TA</skos:prefLabel>
+    <rdfs:label>SK-TA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SK_REGION_SK_BC">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK032"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/SVK"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#SK_REGION_ISO_CODE_SK_BC"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#SKRegionList"/>
+    <skos:prefLabel xml:lang="hu">Besztercebányai</skos:prefLabel>
+    <skos:prefLabel xml:lang="sk">Banskobystrický kraj</skos:prefLabel>
+    <skos:prefLabel>Banskobystrický kraj</skos:prefLabel>
+    <rdfs:label>Banskobystrický kraj</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK041">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_SK0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_SK04"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_PV"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK031">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_SK0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_SK03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_ZI"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SK_REGION_ISO_CODE_SK_BL">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_BL"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#SKRegionISOCodeList"/>
+    <skos:prefLabel>SK-BL</skos:prefLabel>
+    <rdfs:label>SK-BL</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SKRegionISOCodeList">
+    <skos:prefLabel>Slovakian-region ISO codes</skos:prefLabel>
+    <rdfs:label>Slovakian-region ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SK_REGION_SK_TC">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK022"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/SVK"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#SK_REGION_ISO_CODE_SK_TC"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#SKRegionList"/>
+    <skos:prefLabel xml:lang="hu">Trencséni</skos:prefLabel>
+    <skos:prefLabel xml:lang="sk">Trenčiansky kraj</skos:prefLabel>
+    <skos:prefLabel>Trenčiansky kraj</skos:prefLabel>
+    <rdfs:label>Trenčiansky kraj</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_SK03">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK031"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_SK0"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK032"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK022">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_SK0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_SK02"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_TC"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SK_REGION_SK_ZI">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK031"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/SVK"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#SK_REGION_ISO_CODE_SK_ZI"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#SKRegionList"/>
+    <skos:prefLabel xml:lang="hu">Zsolnai</skos:prefLabel>
+    <skos:prefLabel xml:lang="sk">Žilinský kraj</skos:prefLabel>
+    <skos:prefLabel>Žilinský kraj</skos:prefLabel>
+    <rdfs:label>Žilinský kraj</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SK_REGION_ISO_CODE_SK_PV">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_PV"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#SKRegionISOCodeList"/>
+    <skos:prefLabel>SK-PV</skos:prefLabel>
+    <rdfs:label>SK-PV</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SK_REGION_ISO_CODE_SK_KI">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_KI"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#SKRegionISOCodeList"/>
+    <skos:prefLabel>SK-KI</skos:prefLabel>
+    <rdfs:label>SK-KI</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK010">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_SK0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_SK01"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_BL"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_SK01">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_SK0"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK010"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SK_REGION_SK_TA">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK021"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/SVK"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#SK_REGION_ISO_CODE_SK_TA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#SKRegionList"/>
+    <skos:prefLabel xml:lang="hu">Nagyszombati</skos:prefLabel>
+    <skos:prefLabel xml:lang="sk">Trnavský kraj</skos:prefLabel>
+    <skos:prefLabel>Trnavský kraj</skos:prefLabel>
+    <rdfs:label>Trnavský kraj</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/SVK">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_ZI"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_TA"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_TC"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_PV"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_NI"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_KI"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_BL"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_BC"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1_CODE_LIST_SK0">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK031"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_SK02"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK021"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK023"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_SK04"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_SK01"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK042"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK032"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK010"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_SK03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS1CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK022"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK041"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SK_REGION_ISO_CODE_SK_NI">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_NI"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#SKRegionISOCodeList"/>
+    <skos:prefLabel>SK-NI</skos:prefLabel>
+    <rdfs:label>SK-NI</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SK_REGION_ISO_CODE_SK_TC">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_TC"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#SKRegionISOCodeList"/>
+    <skos:prefLabel>SK-TC</skos:prefLabel>
+    <rdfs:label>SK-TC</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SK_REGION_ISO_CODE_SK_ZI">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_ZI"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#SKRegionISOCodeList"/>
+    <skos:prefLabel>SK-ZI</skos:prefLabel>
+    <rdfs:label>SK-ZI</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SKRegionList">
+    <skos:prefLabel>Regions of Slovakia</skos:prefLabel>
+    <rdfs:label>Regions of Slovakia</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#SK_REGION_ISO_CODE_SK_BC">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_BC"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#SKRegionISOCodeList"/>
+    <skos:prefLabel>SK-BC</skos:prefLabel>
+    <rdfs:label>SK-BC</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK042">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_SK0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_SK04"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_KI"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK023">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_SK0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_SK02"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_NI"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_SK032">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_SK0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_SK03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#SK_REGION_SK_BC"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

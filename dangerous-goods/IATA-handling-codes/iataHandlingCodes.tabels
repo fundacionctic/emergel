@@ -1,0 +1,44 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#> 
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?IATACode,?IATALabel,?HAZMATClass,?compatibilityGroup] IN horizontal 
+  
+  LET ?IATACodeResource = resource(concat("IATA_HANDLING_CODE_",?IATACode),emergelModules)
+  LET ?langLabel = setLangTag(?IATALabel, "en")
+  WHEN not matches(?HAZMATClass,"") DO
+    LET ?HAZMATRes = resource(concat("HAZMAT_CLASS_CODE_",?HAZMATClass),emergelModules)
+  
+  WHEN not matches(?compatibilityGroup,"") DO
+    LET ?compatibilityResource = resource(concat("COMPATIBILITY_CLASS_CODE_",?compatibilityGroup),emergelModules)
+    
+CONSTRUCT {
+    emergelModules:IATAHandlingCode a emergelModules:DangerousGood ;
+                               skos:prefLabel "IATA handling codes" ;
+                               rdfs:label "IATA handling codes" .
+  }
+  
+CONSTRUCT {
+   ?IATACodeResource a skos:Concept ;
+                      skos:inScheme emergelModules:IATAHandlingCode ;
+                      skos:notation ?IATACode ;
+                      rdfs:label ?langLabel ;
+                      skos:prefLabel ?langLabel.
+}
+
+CONSTRUCT
+{
+  ?IATACodeResource skos:exactMatch ?HAZMATRes .
+}
+
+CONSTRUCT
+{
+  ?IATACodeResource emergel:storageCompatibility ?compatibilityResource .
+}

@@ -1,0 +1,248 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:symbol="http://idi.fundacionctic.org/map-styles/symbols/" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_Threat(general)">
+    <skos:description>Incident (Complete with color coding and pictograms)</skos:description>
+    <skos:prefLabel xml:lang="da">Hændelse</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_Threat(general)"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_Threat(general)"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/Incident.JPG"/>
+    <rdfs:label xml:lang="en">Threat (general)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_Policevehicle">
+    <skos:description>Police unit (PO)</skos:description>
+    <skos:prefLabel xml:lang="da">Politibil</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_Policevehicle"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_Policevehicle"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/police%20unit.JPG"/>
+    <rdfs:label xml:lang="en">Police vehicle</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_Threat(urgent)">
+    <skos:description>Special hazards or damage marker the type indicated in the triangle</skos:description>
+    <skos:prefLabel xml:lang="da">Særlige hændelser</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_Threat(urgent)"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_Threat(urgent)"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/special%20incident.JPG"/>
+    <rdfs:label xml:lang="en">Threat (urgent)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/Blockage.JPG">
+    <skos:prefLabel xml:lang="da">Danish symbol for Vejblokering</skos:prefLabel>
+    <rdfs:label xml:lang="da">Danish symbol for Vejblokering</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/Fire%20unit.JPG">
+    <skos:prefLabel xml:lang="da">Danish symbol for Brandbil</skos:prefLabel>
+    <rdfs:label xml:lang="da">Danish symbol for Brandbil</rdfs:label>
+    <skos:prefLabel xml:lang="da">Danish symbol for Brandvæsen</skos:prefLabel>
+    <rdfs:label xml:lang="da">Danish symbol for Brandvæsen</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_InitialFire">
+    <skos:description>initial fire</skos:description>
+    <skos:prefLabel xml:lang="da">Hændelse brand</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_InitialFire"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_InitialFire"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/fire.png"/>
+    <rdfs:label xml:lang="en">Initial Fire</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/Ambulance.JPG">
+    <skos:prefLabel xml:lang="da">Danish symbol for Ambulance</skos:prefLabel>
+    <rdfs:label xml:lang="da">Danish symbol for Ambulance</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/Unit.JPG">
+    <skos:prefLabel xml:lang="da">Danish symbol for Støtte</skos:prefLabel>
+    <rdfs:label xml:lang="da">Danish symbol for Støtte</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/fire.png">
+    <skos:prefLabel xml:lang="da">Danish symbol for Brand</skos:prefLabel>
+    <rdfs:label xml:lang="da">Danish symbol for Brand</rdfs:label>
+    <skos:prefLabel xml:lang="da">Danish symbol for Hændelse brand</skos:prefLabel>
+    <rdfs:label xml:lang="da">Danish symbol for Hændelse brand</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/KST%20Command%20point.JPG">
+    <skos:prefLabel xml:lang="da">Danish symbol for KST</skos:prefLabel>
+    <rdfs:label xml:lang="da">Danish symbol for KST</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_FirefightingCompany">
+    <skos:description>Local firebrigade (BRA)</skos:description>
+    <skos:prefLabel xml:lang="da">Brandvæsen</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_FirefightingCompany"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_FirefightingCompany"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/Fire%20unit.JPG"/>
+    <rdfs:label xml:lang="en">Firefighting Company</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/Incident.JPG">
+    <skos:prefLabel xml:lang="da">Danish symbol for Hændelse</skos:prefLabel>
+    <rdfs:label xml:lang="da">Danish symbol for Hændelse</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_FullFire">
+    <skos:description>Fire</skos:description>
+    <skos:prefLabel xml:lang="da">Brand</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_FullFire"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_FullFire"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/fire.png"/>
+    <rdfs:label xml:lang="en">Full Fire</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_Ambulance">
+    <skos:description>Ambulance (AMB)</skos:description>
+    <skos:prefLabel xml:lang="da">Ambulance</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_Ambulance"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_Ambulance"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/Ambulance.JPG"/>
+    <rdfs:label xml:lang="en">Ambulance</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/special%20incident.JPG">
+    <skos:prefLabel xml:lang="da">Danish symbol for Særlige hændelser</skos:prefLabel>
+    <rdfs:label xml:lang="da">Danish symbol for Særlige hændelser</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/Water%20supply.JPG">
+    <skos:prefLabel xml:lang="da">Danish symbol for Forsyningsselskab</skos:prefLabel>
+    <rdfs:label xml:lang="da">Danish symbol for Forsyningsselskab</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/HQ(KSN).JPG">
+    <skos:prefLabel xml:lang="da">Danish symbol for KSN</skos:prefLabel>
+    <rdfs:label xml:lang="da">Danish symbol for KSN</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_RoadBlock">
+    <skos:description>Blockage</skos:description>
+    <skos:prefLabel xml:lang="da">Vejblokering</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_RoadBlock"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_RoadBlock"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/Blockage.JPG"/>
+    <rdfs:label xml:lang="en">Road Block</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_Technical/materialsupport">
+    <skos:description>Support unit (STPKT)</skos:description>
+    <skos:prefLabel xml:lang="da">Støtte</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_Technical/materialsupport"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_Technical/materialsupport"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/Unit.JPG"/>
+    <rdfs:label xml:lang="en">Technical/material  support</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/police%20unit.JPG">
+    <skos:prefLabel xml:lang="da">Danish symbol for Politibil</skos:prefLabel>
+    <rdfs:label xml:lang="da">Danish symbol for Politibil</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_IncidentCommandPoint">
+    <skos:description>Incident command point</skos:description>
+    <skos:prefLabel xml:lang="da">KST</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_IncidentCommandPoint"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_IncidentCommandPoint"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/DK_EMERGENCY_SYMBOL_dk/classification-1/KST%20Command%20point.JPG"/>
+    <rdfs:label xml:lang="en">Incident Command Point</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_CompanyforWaterSupply">
+    <skos:description>Water supply</skos:description>
+    <skos:prefLabel xml:lang="da">Forsyningsselskab</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_CompanyforWaterSupply"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_CompanyforWaterSupply"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/Water%20supply.JPG"/>
+    <rdfs:label xml:lang="en">Company for Water Supply</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_HelipadHelicopertHelicopterlandingarea">
+    <skos:description>Helipad</skos:description>
+    <skos:prefLabel xml:lang="da">Helikopterlandingsplads</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_HelipadHelicopertHelicopterlandingarea"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_HelipadHelicopertHelicopterlandingarea"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/Helipad.JPG"/>
+    <rdfs:label xml:lang="en">Helipad, Helicopert Helicopter landing area</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_CommandRoomanddispatchroom">
+    <skos:description>Headquarters (HQ)</skos:description>
+    <skos:prefLabel xml:lang="da">KSN</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_CommandRoomanddispatchroom"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_CommandRoomanddispatchroom"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/HQ(KSN).JPG"/>
+    <rdfs:label xml:lang="en">Command Room and dispatch room</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/pumping%20station.JPG">
+    <skos:prefLabel xml:lang="da">Danish symbol for Pumpeposition</skos:prefLabel>
+    <rdfs:label xml:lang="da">Danish symbol for Pumpeposition</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DKEmergencyConcept">
+    <rdfs:label>Danish emergency concepts</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DKEmergencySymbol">
+    <rdfs:label>Danish emergency symbols</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_PositionofPump">
+    <skos:description>Pumping station</skos:description>
+    <skos:prefLabel xml:lang="da">Pumpeposition</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_PositionofPump"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_PositionofPump"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/pumping%20station.JPG"/>
+    <rdfs:label xml:lang="en">Position of Pump</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/Helipad.JPG">
+    <skos:prefLabel xml:lang="da">Danish symbol for Helikopterlandingsplads</skos:prefLabel>
+    <rdfs:label xml:lang="da">Danish symbol for Helikopterlandingsplads</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_FiretruckFoam">
+    <skos:description>Fire unit (BRA)</skos:description>
+    <skos:prefLabel xml:lang="da">Brandbil</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_FiretruckFoam"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_FiretruckFoam"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/dk/poc/Fire%20unit.JPG"/>
+    <rdfs:label xml:lang="en">Fire truck Foam</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

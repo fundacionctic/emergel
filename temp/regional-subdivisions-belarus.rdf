@@ -1,0 +1,235 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/regionsBY/resource/"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/regionsBY/"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BY_PROVINCE_ISO_CODE_BY_HR">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_BY_HR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BYProvinceISOCodeList"/>
+    <skos:prefLabel>BY-HR</skos:prefLabel>
+    <rdfs:label>BY-HR</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BY_PROVINCE_BY_VI">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="be">Віцебская вобласць</skos:prefLabel>
+    <skos:prefLabel>Віцебская вобласць</skos:prefLabel>
+    <skos:note xml:lang="be">во́бласць</skos:note>
+    <skos:note>во́бласць</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BLR"/>
+    <skos:altLabel xml:lang="be">Vitsyebskaya voblasts'</skos:altLabel>
+    <skos:altLabel>Vitsyebskaya voblasts'</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BYProvinceList"/>
+    <skos:note xml:lang="en">province</skos:note>
+    <skos:note>province</skos:note>
+    <skos:note xml:lang="ru">область</skos:note>
+    <skos:altLabel xml:lang="ru">Vitebskaya oblast'</skos:altLabel>
+    <skos:note>область</skos:note>
+    <skos:altLabel>Vitebskaya oblast'</skos:altLabel>
+    <rdfs:label xml:lang="be">Віцебская вобласць</rdfs:label>
+    <rdfs:label>Віцебская вобласць</rdfs:label>
+    <skos:prefLabel xml:lang="ru">Витебская область</skos:prefLabel>
+    <skos:prefLabel>Витебская область</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_ISO_CODE_BY_VI"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BY_PROVINCE_BY_MA">
+    <skos:altLabel xml:lang="be">Mahilyowskaya voblasts'</skos:altLabel>
+    <skos:prefLabel xml:lang="be">Магілёўская вобласць</skos:prefLabel>
+    <skos:prefLabel>Магілёўская вобласць</skos:prefLabel>
+    <skos:altLabel>Mahilyowskaya voblasts'</skos:altLabel>
+    <skos:note xml:lang="en">province</skos:note>
+    <skos:note xml:lang="ru">область</skos:note>
+    <skos:note xml:lang="be">во́бласць</skos:note>
+    <skos:note>во́бласць</skos:note>
+    <skos:prefLabel xml:lang="ru">Могилёвская область</skos:prefLabel>
+    <skos:prefLabel>Могилёвская область</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_ISO_CODE_BY_MA"/>
+    <skos:note>область</skos:note>
+    <skos:note>province</skos:note>
+    <skos:altLabel xml:lang="ru">Mogilevskaya oblast'</skos:altLabel>
+    <skos:altLabel>Mogilevskaya oblast'</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BYProvinceList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BLR"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label xml:lang="be">Магілёўская вобласць</rdfs:label>
+    <rdfs:label>Магілёўская вобласць</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BY_PROVINCE_ISO_CODE_BY_MI">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_BY_MI"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BYProvinceISOCodeList"/>
+    <skos:prefLabel>BY-MI</skos:prefLabel>
+    <rdfs:label>BY-MI</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/BLR">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_BY_HM"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_BY_VI"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_BY_MI"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_BY_MA"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_BY_HR"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_BY_HO"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_BY_BR"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BYProvinceISOCodeList">
+    <skos:prefLabel>Belarussian province ISO codes</skos:prefLabel>
+    <rdfs:label>Belarussian province ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BY_PROVINCE_ISO_CODE_BY_HO">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_BY_HO"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BYProvinceISOCodeList"/>
+    <skos:prefLabel>BY-HO</skos:prefLabel>
+    <rdfs:label>BY-HO</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BY_PROVINCE_BY_MI">
+    <skos:prefLabel xml:lang="ru">Минская область</skos:prefLabel>
+    <skos:prefLabel>Минская область</skos:prefLabel>
+    <skos:prefLabel xml:lang="be">Мінская вобласць</skos:prefLabel>
+    <skos:prefLabel>Мінская вобласць</skos:prefLabel>
+    <rdfs:label xml:lang="be">Мінская вобласць</rdfs:label>
+    <rdfs:label>Мінская вобласць</rdfs:label>
+    <skos:note xml:lang="en">province</skos:note>
+    <skos:note>province</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BLR"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:altLabel xml:lang="be">Minskaya voblasts'</skos:altLabel>
+    <skos:altLabel>Minskaya voblasts'</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BYProvinceList"/>
+    <skos:note xml:lang="ru">область</skos:note>
+    <skos:note>область</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_ISO_CODE_BY_MI"/>
+    <skos:altLabel xml:lang="ru">Minskaya oblast'</skos:altLabel>
+    <skos:altLabel>Minskaya oblast'</skos:altLabel>
+    <skos:note xml:lang="be">во́бласць</skos:note>
+    <skos:note>во́бласць</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BY_PROVINCE_ISO_CODE_BY_MA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_BY_MA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BYProvinceISOCodeList"/>
+    <skos:prefLabel>BY-MA</skos:prefLabel>
+    <rdfs:label>BY-MA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BY_PROVINCE_ISO_CODE_BY_HM">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_BY_HM"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BYProvinceISOCodeList"/>
+    <skos:prefLabel>BY-HM</skos:prefLabel>
+    <rdfs:label>BY-HM</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BY_PROVINCE_BY_HO">
+    <skos:prefLabel xml:lang="ru">Гомельская область</skos:prefLabel>
+    <skos:prefLabel>Гомельская область</skos:prefLabel>
+    <skos:altLabel xml:lang="ru">Gomel'skaya oblast'</skos:altLabel>
+    <skos:prefLabel xml:lang="be">Гомельская вобласць</skos:prefLabel>
+    <skos:prefLabel>Гомельская вобласць</skos:prefLabel>
+    <skos:altLabel xml:lang="be">Homyel'skaya voblasts'</skos:altLabel>
+    <skos:altLabel>Gomel'skaya oblast'</skos:altLabel>
+    <skos:altLabel>Homyel'skaya voblasts'</skos:altLabel>
+    <rdfs:label xml:lang="be">Гомельская вобласць</rdfs:label>
+    <rdfs:label>Гомельская вобласць</rdfs:label>
+    <skos:note xml:lang="en">province</skos:note>
+    <skos:note>province</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:note xml:lang="be">во́бласць</skos:note>
+    <skos:note>во́бласць</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_ISO_CODE_BY_HO"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BLR"/>
+    <skos:note xml:lang="ru">область</skos:note>
+    <skos:note>область</skos:note>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BYProvinceList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BY_PROVINCE_ISO_CODE_BY_BR">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_BY_BR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BYProvinceISOCodeList"/>
+    <skos:prefLabel>BY-BR</skos:prefLabel>
+    <rdfs:label>BY-BR</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BY_PROVINCE_BY_HR">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_ISO_CODE_BY_HR"/>
+    <skos:prefLabel xml:lang="ru">Гродненская область</skos:prefLabel>
+    <skos:prefLabel>Гродненская область</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:altLabel xml:lang="ru">Grodnenskaya oblast'</skos:altLabel>
+    <rdfs:label xml:lang="be">Гродзенская вобласць</rdfs:label>
+    <rdfs:label>Гродзенская вобласць</rdfs:label>
+    <skos:altLabel>Grodnenskaya oblast'</skos:altLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BLR"/>
+    <skos:note xml:lang="en">province</skos:note>
+    <skos:note xml:lang="ru">область</skos:note>
+    <skos:prefLabel xml:lang="be">Гродзенская вобласць</skos:prefLabel>
+    <skos:prefLabel>Гродзенская вобласць</skos:prefLabel>
+    <skos:note>province</skos:note>
+    <skos:note>область</skos:note>
+    <skos:altLabel xml:lang="be">Hrodzenskaya voblasts'</skos:altLabel>
+    <skos:altLabel>Hrodzenskaya voblasts'</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BYProvinceList"/>
+    <skos:note xml:lang="be">во́бласць</skos:note>
+    <skos:note>во́бласць</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BY_PROVINCE_BY_BR">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BLR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BYProvinceList"/>
+    <skos:note xml:lang="be">во́бласць</skos:note>
+    <skos:note>во́бласць</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="ru">Брестская область</skos:prefLabel>
+    <skos:prefLabel>Брестская область</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_ISO_CODE_BY_BR"/>
+    <rdfs:label xml:lang="be">Брэ́сцкая во́бласць</rdfs:label>
+    <rdfs:label>Брэ́сцкая во́бласць</rdfs:label>
+    <skos:note xml:lang="en">province</skos:note>
+    <skos:note>province</skos:note>
+    <skos:altLabel xml:lang="be">Brestskaya voblasts'</skos:altLabel>
+    <skos:altLabel>Brestskaya voblasts'</skos:altLabel>
+    <skos:prefLabel xml:lang="be">Брэ́сцкая во́бласць</skos:prefLabel>
+    <skos:prefLabel>Брэ́сцкая во́бласць</skos:prefLabel>
+    <skos:note xml:lang="ru">область</skos:note>
+    <skos:note>область</skos:note>
+    <skos:altLabel xml:lang="ru">Brestskaya oblast'</skos:altLabel>
+    <skos:altLabel>Brestskaya oblast'</skos:altLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BY_PROVINCE_BY_HM">
+    <skos:prefLabel xml:lang="be">Горад Мінск</skos:prefLabel>
+    <skos:prefLabel>Горад Мінск</skos:prefLabel>
+    <skos:altLabel xml:lang="be">Horad Minsk</skos:altLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BLR"/>
+    <skos:altLabel>Horad Minsk</skos:altLabel>
+    <skos:note xml:lang="en">city</skos:note>
+    <rdfs:label xml:lang="be">Горад Мінск</rdfs:label>
+    <skos:note>city</skos:note>
+    <rdfs:label>Горад Мінск</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:altLabel xml:lang="ru">Gorod Minsk</skos:altLabel>
+    <skos:prefLabel xml:lang="ru">Город Минск</skos:prefLabel>
+    <skos:prefLabel>Город Минск</skos:prefLabel>
+    <skos:altLabel>Gorod Minsk</skos:altLabel>
+    <skos:note xml:lang="ru">город</skos:note>
+    <skos:note>город</skos:note>
+    <skos:note xml:lang="be">горад</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_ISO_CODE_BY_HM"/>
+    <skos:note>горад</skos:note>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BYProvinceList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BY_PROVINCE_ISO_CODE_BY_VI">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BY_PROVINCE_BY_VI"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BYProvinceISOCodeList"/>
+    <skos:prefLabel>BY-VI</skos:prefLabel>
+    <rdfs:label>BY-VI</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BYProvinceList">
+    <skos:prefLabel>Provinces of Belarus</skos:prefLabel>
+    <rdfs:label>Provinces of Belarus</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+</rdf:RDF>

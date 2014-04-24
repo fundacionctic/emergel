@@ -1,0 +1,45 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/UN_HAZMAT/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/UN_HAZMAT/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#> 
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?number,?hAZMATClass,?en] IN horizontal 
+  LET ?resourceUNNumber = if contains(replace(replace(?number,"to","+"),"-","+"),"+") then resource(concat("UN_NUMBER_CODE_",int(replace(substring-before(replace(replace(?number,"to","+"),"-","+"),"+")," ",""))),emergelModules) else resource(replace(concat("UN_NUMBER_CODE_",?number)," ",""),emergelModules)
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?numberLabel = setLangTag(concat("UN ", ?number),"en")
+  WHEN not matches(replace(trim(?hAZMATClass),"NA",""),"") do
+    LET ?resourceHAZMATClass = resource(concat("HAZMAT_CLASS_CODE_",replace(replace(replace(?hAZMATClass,"[A-Z]*",""),"-","")," ","")),emergelModules)
+    LET ?HAZMATLabel = setLangTag(replace(replace(?hAZMATClass,"[A-Z]*",""),"-",""),"en")
+    WHEN not matches(replace(replace(?hAZMATClass,"-",""),"([0-9].)*[0-9]",""),"") DO
+      LET ?storageCompatibility = resource(concat("COMPATIBILITY_CLASS_CODE_",replace(replace(?hAZMATClass,"-",""),"([0-9].)*[0-9]","")),emergelModules)
+
+CONSTRUCT {
+    emergelModules:UNNumberClassification a emergelModules:DangerousGood ;
+                       skos:prefLabel "UN numbers for hazardous substances" ;
+                       rdfs:label "UN numbers for hazardous substances" .
+  
+}
+
+CONSTRUCT {
+    ?resourceUNNumber a skos:Concept ;
+                      rdfs:label ?numberLabel ;
+                      skos:notation ?numberLabel ;
+                      skos:inScheme emergelModules:UNNumberClassification;
+                      skos:prefLabel ?enLabel .
+}
+CONSTRUCT{
+  ?resourceUNNumber emergel:storageCompatibility ?storageCompatibility .
+}
+
+CONSTRUCT {
+  ?resourceUNNumber skos:broadMatch ?resourceHAZMATClass .
+  ?resourceHAZMATClass skos:narrowMatch ?resourceUNNumber .
+} 

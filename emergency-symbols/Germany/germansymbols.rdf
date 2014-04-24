@@ -1,0 +1,241 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:symbol="http://idi.fundacionctic.org/map-styles/symbols/" > 
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/de/poc/polizeiwagen.png">
+    <skos:prefLabel xml:lang="en">German symbol for Polizeiwagen</skos:prefLabel>
+    <rdfs:label xml:lang="en">German symbol for Polizeiwagen</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DEEmergencySymbol">
+    <rdfs:label>German emergency symbols</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_RoadBlock">
+    <skos:prefLabel xml:lang="de">Blockiert</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_RoadBlock"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_RoadBlock"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/de/poc/blockiert.png"/>
+    <rdfs:label xml:lang="en">Road Block</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_IncidentCommandPoint">
+    <skos:prefLabel xml:lang="de">BefehlsstellederEinsatzleitung</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_IncidentCommandPoint"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_IncidentCommandPoint"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/de/poc/befehlsstelle.png"/>
+    <rdfs:label xml:lang="en">Incident Command Point</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_Ambulance">
+    <skos:prefLabel xml:lang="de">Rettungstransportwagen</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_Ambulance"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_Ambulance"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/de/poc/rettungstransportwagen.png"/>
+    <rdfs:label xml:lang="en">Ambulance</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/de/poc/pumpen.png">
+    <skos:prefLabel xml:lang="en">German symbol for Stelle/Ort der Pumpen</skos:prefLabel>
+    <rdfs:label xml:lang="en">German symbol for Stelle/Ort der Pumpen</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_PositionofPump">
+    <skos:prefLabel xml:lang="de">Stelle/Ort der Pumpen</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_PositionofPump"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_PositionofPump"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/de/poc/pumpen.png"/>
+    <rdfs:label xml:lang="en">Position of Pump</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_FullFire">
+    <skos:prefLabel xml:lang="de">Brand: Vollbrand</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_FullFire"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_FullFire"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/de/poc/vollbrand.png"/>
+    <rdfs:label xml:lang="en">Full Fire</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_CommandRoomanddispatchroom">
+    <skos:prefLabel xml:lang="de">Leitstelle/einsatzcentrale</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_CommandRoomanddispatchroom"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_CommandRoomanddispatchroom"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/de/poc/leitstelle_einsatzzentrale.png"/>
+    <rdfs:label xml:lang="en">Command Room and dispatch room</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/de/poc/befehlsstelle.png">
+    <skos:prefLabel xml:lang="en">German symbol for BefehlsstellederEinsatzleitung</skos:prefLabel>
+    <rdfs:label xml:lang="en">German symbol for BefehlsstellederEinsatzleitung</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/de/poc/ger%C3%A4tewagen.png">
+    <skos:prefLabel xml:lang="en">German symbol for Gerätewagen</skos:prefLabel>
+    <rdfs:label xml:lang="en">German symbol for Gerätewagen</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/de/poc/gefahr.png">
+    <skos:prefLabel xml:lang="en">German symbol for Gefahr (allgemein)</skos:prefLabel>
+    <rdfs:label xml:lang="en">German symbol for Gefahr (allgemein)</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/de/poc/schauml%C3%B6schfahrzeug.png">
+    <skos:prefLabel xml:lang="en">German symbol for Schaumlöschfahrzeug</skos:prefLabel>
+    <rdfs:label xml:lang="en">German symbol for Schaumlöschfahrzeug</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DEEmergencyConcept">
+    <rdfs:label>German emergency concepts</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_HelipadHelicopertHelicopterlandingarea">
+    <skos:prefLabel xml:lang="de">Hubschrauberlandeplatz</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_HelipadHelicopertHelicopterlandingarea"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_HelipadHelicopertHelicopterlandingarea"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/de/poc/hubschrauberlandeplatz.png"/>
+    <rdfs:label xml:lang="en">Helipad, Helicopert Helicopter landing area</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/de/poc/wasserversorgung.png">
+    <skos:prefLabel xml:lang="en">German symbol for Löschzug Wasserversorgung</skos:prefLabel>
+    <rdfs:label xml:lang="en">German symbol for Löschzug Wasserversorgung</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_FirefightingCompany">
+    <skos:prefLabel xml:lang="de">Löschzug</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_FirefightingCompany"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_FirefightingCompany"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/de/poc/l%c3%b6schzug.png"/>
+    <rdfs:label xml:lang="en">Firefighting Company</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/de/poc/blockiert.png">
+    <skos:prefLabel xml:lang="en">German symbol for Blockiert</skos:prefLabel>
+    <rdfs:label xml:lang="en">German symbol for Blockiert</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_Threat(urgent)">
+    <skos:prefLabel xml:lang="de">Gefahr: akut</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_Threat(urgent)"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_Threat(urgent)"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/de/poc/gefahr_akut.png"/>
+    <rdfs:label xml:lang="en">Threat (urgent)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_Policevehicle">
+    <skos:prefLabel xml:lang="de">Polizeiwagen</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_Policevehicle"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_Policevehicle"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/de/poc/polizeiwagen.png"/>
+    <rdfs:label xml:lang="en">Police vehicle</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_Technical/materialsupport">
+    <skos:prefLabel xml:lang="de">Gerätewagen</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_Technical/materialsupport"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_Technical/materialsupport"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/de/poc/ger%C3%A4tewagen.png"/>
+    <rdfs:label xml:lang="en">Technical/material  support</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/de/poc/leitstelle_einsatzzentrale.png">
+    <skos:prefLabel xml:lang="en">German symbol for Leitstelle/einsatzcentrale</skos:prefLabel>
+    <rdfs:label xml:lang="en">German symbol for Leitstelle/einsatzcentrale</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/de/poc/vollbrand.png">
+    <skos:prefLabel xml:lang="en">German symbol for Brand: Vollbrand</skos:prefLabel>
+    <rdfs:label xml:lang="en">German symbol for Brand: Vollbrand</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/de/poc/rettungstransportwagen.png">
+    <skos:prefLabel xml:lang="en">German symbol for Rettungstransportwagen</skos:prefLabel>
+    <rdfs:label xml:lang="en">German symbol for Rettungstransportwagen</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_CompanyforWaterSupply">
+    <skos:prefLabel xml:lang="de">Löschzug Wasserversorgung</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_CompanyforWaterSupply"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_CompanyforWaterSupply"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/de/poc/wasserversorgung.png"/>
+    <rdfs:label xml:lang="en">Company for Water Supply</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_Threat(general)">
+    <skos:prefLabel xml:lang="de">Gefahr (allgemein)</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_Threat(general)"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_Threat(general)"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/de/poc/gefahr.png"/>
+    <rdfs:label xml:lang="en">Threat (general)</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/de/poc/gefahr_akut.png">
+    <skos:prefLabel xml:lang="en">German symbol for Gefahr: akut</skos:prefLabel>
+    <rdfs:label xml:lang="en">German symbol for Gefahr: akut</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/de/poc/l%c3%b6schzug.png">
+    <skos:prefLabel xml:lang="en">German symbol for Löschzug</skos:prefLabel>
+    <rdfs:label xml:lang="en">German symbol for Löschzug</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_FiretruckFoam">
+    <skos:prefLabel xml:lang="de">Schaumlöschfahrzeug</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_FiretruckFoam"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_FiretruckFoam"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/de/poc/schauml%C3%B6schfahrzeug.png"/>
+    <rdfs:label xml:lang="en">Fire truck Foam</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/de/poc/entstehungsbrand.png">
+    <skos:prefLabel xml:lang="en">German symbol for Brand: Entstehungsbrand</skos:prefLabel>
+    <rdfs:label xml:lang="en">German symbol for Brand: Entstehungsbrand</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_EMERGENCY_CONCEPT_InitialFire">
+    <skos:prefLabel xml:lang="de">Brand: Entstehungsbrand</skos:prefLabel>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#DK_EMERGENCY_CONCEPT_InitialFire"/>
+    <skos:exactMatch rdf:resource="http://purl.org/emergel/modules#NL_EMERGENCY_CONCEPT_InitialFire"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencyConcept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/de/poc/entstehungsbrand.png"/>
+    <rdfs:label xml:lang="en">Initial Fire</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/de/poc/hubschrauberlandeplatz.png">
+    <skos:prefLabel xml:lang="en">German symbol for Hubschrauberlandeplatz</skos:prefLabel>
+    <rdfs:label xml:lang="en">German symbol for Hubschrauberlandeplatz</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEEmergencySymbol"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Symbol"/>
+  </rdf:Description>
+</rdf:RDF>

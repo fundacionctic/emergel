@@ -1,0 +1,144 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/regionsAND/"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/regionsAND/resource/"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AD_PARISH_AD_04">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/AND"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AD_PARISH_ISO_CODE_AD_04"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ADParishList"/>
+    <skos:prefLabel xml:lang="ca">La Massana</skos:prefLabel>
+    <skos:prefLabel>La Massana</skos:prefLabel>
+    <rdfs:label>La Massana</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AD_PARISH_ISO_CODE_AD_04">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AD_PARISH_AD_04"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ADParishISOCodeList"/>
+    <skos:prefLabel>AD-04</skos:prefLabel>
+    <rdfs:label>AD-04</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AD_PARISH_ISO_CODE_AD_05">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AD_PARISH_AD_05"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ADParishISOCodeList"/>
+    <skos:prefLabel>AD-05</skos:prefLabel>
+    <rdfs:label>AD-05</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ADParishList">
+    <skos:prefLabel>Andorran parishes</skos:prefLabel>
+    <rdfs:label>Andorran parishes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/AND">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AD_PARISH_AD_06"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AD_PARISH_AD_05"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AD_PARISH_AD_04"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AD_PARISH_AD_08"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AD_PARISH_AD_03"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AD_PARISH_AD_02"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AD_PARISH_AD_07"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AD_PARISH_ISO_CODE_AD_03">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AD_PARISH_AD_03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ADParishISOCodeList"/>
+    <skos:prefLabel>AD-03</skos:prefLabel>
+    <rdfs:label>AD-03</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AD_PARISH_ISO_CODE_AD_06">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AD_PARISH_AD_06"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ADParishISOCodeList"/>
+    <skos:prefLabel>AD-06</skos:prefLabel>
+    <rdfs:label>AD-06</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AD_PARISH_ISO_CODE_AD_08">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AD_PARISH_AD_08"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ADParishISOCodeList"/>
+    <skos:prefLabel>AD-08</skos:prefLabel>
+    <rdfs:label>AD-08</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AD_PARISH_ISO_CODE_AD_02">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AD_PARISH_AD_02"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ADParishISOCodeList"/>
+    <skos:prefLabel>AD-02</skos:prefLabel>
+    <rdfs:label>AD-02</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AD_PARISH_ISO_CODE_AD_07">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AD_PARISH_AD_07"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ADParishISOCodeList"/>
+    <skos:prefLabel>AD-07</skos:prefLabel>
+    <rdfs:label>AD-07</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AD_PARISH_AD_02">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/AND"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AD_PARISH_ISO_CODE_AD_02"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ADParishList"/>
+    <skos:prefLabel xml:lang="ca">Canillo</skos:prefLabel>
+    <skos:prefLabel>Canillo</skos:prefLabel>
+    <rdfs:label>Canillo</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AD_PARISH_AD_03">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/AND"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AD_PARISH_ISO_CODE_AD_03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ADParishList"/>
+    <skos:prefLabel xml:lang="ca">Encamp</skos:prefLabel>
+    <skos:prefLabel>Encamp</skos:prefLabel>
+    <rdfs:label>Encamp</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AD_PARISH_AD_06">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/AND"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AD_PARISH_ISO_CODE_AD_06"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ADParishList"/>
+    <skos:prefLabel xml:lang="ca">Sant Julià de Lòria</skos:prefLabel>
+    <skos:prefLabel>Sant Julià de Lòria</skos:prefLabel>
+    <rdfs:label>Sant Julià de Lòria</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ADParishISOCodeList">
+    <skos:prefLabel>Andorran parish ISO codes</skos:prefLabel>
+    <rdfs:label>Andorran parish ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AD_PARISH_AD_05">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/AND"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AD_PARISH_ISO_CODE_AD_05"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ADParishList"/>
+    <skos:prefLabel xml:lang="ca">Ordino</skos:prefLabel>
+    <skos:prefLabel>Ordino</skos:prefLabel>
+    <rdfs:label>Ordino</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AD_PARISH_AD_07">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/AND"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AD_PARISH_ISO_CODE_AD_07"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ADParishList"/>
+    <skos:prefLabel xml:lang="ca">Andorra la Vella</skos:prefLabel>
+    <skos:prefLabel>Andorra la Vella</skos:prefLabel>
+    <rdfs:label>Andorra la Vella</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AD_PARISH_AD_08">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/AND"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AD_PARISH_ISO_CODE_AD_08"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ADParishList"/>
+    <skos:prefLabel xml:lang="ca">Escaldes-Engordany</skos:prefLabel>
+    <skos:prefLabel>Escaldes-Engordany</skos:prefLabel>
+    <rdfs:label>Escaldes-Engordany</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

@@ -1,0 +1,250 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/hazmat_multi/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/hazmat_multi/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/>
+
+
+FOR ?rowId IN rows
+  
+
+FOR ?rowId IN rows
+    MATCH [?hAZMATClass,?bsLatn,?bsCyrl,?ca,?gl,?hr,?it,?pl,?ru,?sk,?srCyrl,?srLatn,?sh,?pt,?fr,?ro,?da,?nl,?ast,?en,?de,?el,?lv,?lt,?sv,?tr,?bg,?et,?fi,?no,?sl,?cs,?hu] IN horizontal 
+    LET ?resourceHAZMATClass = resource(concat("HAZMAT_CLASS_CODE_",?hAZMATClass),emergelModules)
+
+    {
+     WHEN not matches(?bsLatn,"") DO 
+        LET ?bsLatnLabel = setLangTag(?bsLatn, "bs-Latn")
+    ;
+     WHEN not matches(?bsCyrl,"") DO 
+        LET ?bsCyrlLabel = setLangTag(?bsCyrl, "bs-Cyrl")
+    ;   
+     WHEN not matches(?ca,"") DO                           
+        LET ?caLabel = setLangTag(?ca, "ca")
+    ;
+     WHEN not matches(?gl,"") DO                          
+        LET ?glLabel = setLangTag(?gl, "gl")
+    ;
+     WHEN not matches(?hr,"") DO                           
+        LET ?hrLabel = setLangTag(?hr, "hr")
+    ;
+     WHEN not matches(?pl,"") DO                          
+        LET ?plLabel = setLangTag(?pl, "pl")
+    ;
+     WHEN not matches(?sk,"") DO                          
+        LET ?skLabel = setLangTag(?sk, "sk")
+    ;
+     WHEN not matches(?ru,"") DO                          
+        LET ?ruLabel = setLangTag(?ru, "ru")
+    ;
+     WHEN not matches(?it,"") DO                          
+        LET ?itLabel = setLangTag(?it, "it")
+    ;
+     WHEN not matches(?pt,"") DO                          
+        LET ?ptLabel = setLangTag(?pt, "pt")
+    ;
+     WHEN not matches(?fr,"") DO                          
+        LET ?frLabel = setLangTag(?fr, "fr")
+    ;
+     WHEN not matches(?sh,"") DO                          
+        LET ?shLabel = setLangTag(?sh, "sh")
+    ;
+     WHEN not matches(?srCyrl,"") DO                          
+        LET ?srCyrlLabel = setLangTag(?srCyrl, "sr-Cyrl")
+    ;
+     WHEN not matches(?srLatn,"") DO                          
+        LET ?srLatnLabel = setLangTag(?srLatn, "sr-Latn")
+    
+    ;
+     WHEN not matches(?ro,"") DO                           
+        LET ?roLabel = setLangTag(?ro, "ro")
+    ;
+     WHEN not matches(?da,"") DO                           
+        LET ?daLabel = setLangTag(?da, "da")
+    ;
+     WHEN not matches(?nl,"") DO                           
+        LET ?nlLabel = setLangTag(?nl, "nl")
+    ;
+     WHEN not matches(?cs,"") DO                           
+        LET ?csLabel = setLangTag(?cs, "cs")
+    ;
+     WHEN not matches(?sl,"") DO                           
+        LET ?slLabel = setLangTag(?sl, "sl")
+    ;
+     WHEN not matches(?hu,"") DO                           
+        LET ?huLabel = setLangTag(?hu, "hu")
+    ;
+     WHEN not matches(?ast,"") DO                           
+        LET ?astLabel = setLangTag(?ast, "ast")
+    ;
+     WHEN not matches(?en,"") DO                           
+        LET ?enLabel = setLangTag(?en, "en")
+    ;
+     WHEN not matches(?de,"") DO                           
+        LET ?deLabel = setLangTag(?de, "de")
+    ;
+     WHEN not matches(?el,"") DO                           
+        LET ?elLabel = setLangTag(?el, "el")
+    ;
+     WHEN not matches(?lv,"") DO                           
+        LET ?lvLabel = setLangTag(?lv, "lv")
+    ;
+     WHEN not matches(?lt,"") DO                           
+        LET ?ltLabel = setLangTag(?lt, "lt")
+    ;
+     WHEN not matches(?sv,"") DO                           
+        LET ?svLabel = setLangTag(?sv, "sv")
+    ;
+     WHEN not matches(?tr,"") DO                           
+        LET ?trLabel = setLangTag(?tr, "tr")
+    ;
+     WHEN not matches(?bg,"") DO                           
+        LET ?bgLabel = setLangTag(?bg, "bg")
+    ;
+     WHEN not matches(?et,"") DO                           
+        LET ?etLabel = setLangTag(?et, "et")
+    ;
+     WHEN not matches(?fi,"") DO                           
+        LET ?fiLabel = setLangTag(?fi, "fi")
+    ;
+     WHEN not matches(?no,"") DO                           
+        LET ?noLabel = setLangTag(?no, "no")
+    
+    }
+    
+    
+
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?bsLatnLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?bsCyrlLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?caLabel  
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?glLabel  
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?plLabel  
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?hrLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?skLabel  
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?ruLabel  
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?itLabel  
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?ptLabel  
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?frLabel  
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?shLabel  
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?srCyrlLabel  
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?srLatnLabel 
+}
+
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?roLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?daLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?nlLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?csLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?slLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?huLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?astLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?enLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?deLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?elLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?lvLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?ltLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?svLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?trLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?bgLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?etLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?fiLabel 
+}
+
+CONSTRUCT {
+    ?resourceHAZMATClass skos:prefLabel ?noLabel 
+}

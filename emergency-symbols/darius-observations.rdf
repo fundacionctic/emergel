@@ -1,0 +1,142 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/darius-observations/"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:symbol="http://idi.fundacionctic.org/map-styles/symbols/pictograms/"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/darius-observations/resource/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_OBSERVATION_videofile">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectObservationClassification"/>
+    <rdfs:label xml:lang="en">video file</rdfs:label>
+    <skos:prefLabel xml:lang="fr">vidéo</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A12VID"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="en">video file</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">vídeo</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">vídeo</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Video</skos:prefLabel>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/observation-video.png"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/observation-video.png">
+    <rdfs:label xml:lang="en">video file</rdfs:label>
+    <skos:prefLabel xml:lang="pt">vídeo</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">vidéo</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Video</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">video file</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">vídeo</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_OBSERVATION_audiofile">
+    <rdfs:label xml:lang="en">audio file</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectObservationClassification"/>
+    <skos:prefLabel xml:lang="fr">audio</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">audio file</skos:prefLabel>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/observation-audio.png"/>
+    <skos:prefLabel xml:lang="pt">áudio</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A12AUD"/>
+    <skos:prefLabel xml:lang="ca">àudio</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Audio</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUSprojectObservationClassification">
+    <skos:prefLabel>DARIUS project observations</skos:prefLabel>
+    <rdfs:label>DARIUS project observations</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_OBSERVATION_imagefile">
+    <rdfs:label xml:lang="en">image file</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A12IMA"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="de">Bilddatei</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">image</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">image file</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectObservationClassification"/>
+    <skos:prefLabel xml:lang="pt">imagem</skos:prefLabel>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/observation-image.png"/>
+    <skos:prefLabel xml:lang="ca">imatge</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/observation-victim.png">
+    <rdfs:label xml:lang="en">victim</rdfs:label>
+    <skos:prefLabel xml:lang="pt">víctima</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">victime</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Verunglückte</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">victim</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">víctima</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A12VID">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_OBSERVATION_videofile"/>
+    <rdfs:label>A12VID</rdfs:label>
+    <skos:prefLabel>A12VID</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A12VIC">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_OBSERVATION_victim"/>
+    <rdfs:label>A12VIC</rdfs:label>
+    <skos:prefLabel>A12VIC</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/observation-audio.png">
+    <rdfs:label xml:lang="en">audio file</rdfs:label>
+    <skos:prefLabel xml:lang="pt">áudio</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">audio</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Audio</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">audio file</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">àudio</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUSprojectSymbolset">
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A12AUD">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_OBSERVATION_audiofile"/>
+    <rdfs:label>A12AUD</rdfs:label>
+    <skos:prefLabel>A12AUD</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/observation-image.png">
+    <rdfs:label xml:lang="en">image file</rdfs:label>
+    <skos:prefLabel xml:lang="pt">imagem</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">image</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Bilddatei</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">image file</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">imatge</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_OBSERVATION_victim">
+    <skos:prefLabel xml:lang="fr">victime</skos:prefLabel>
+    <rdfs:label xml:lang="en">victim</rdfs:label>
+    <skos:prefLabel xml:lang="en">victim</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A12VIC"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="pt">víctima</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">víctima</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Verunglückte</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectObservationClassification"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/observation-victim.png"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUSprojectCodeList">
+    <skos:prefLabel>DARIUS project codes</skos:prefLabel>
+    <rdfs:label>DARIUS project codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A12IMA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_OBSERVATION_imagefile"/>
+    <rdfs:label>A12IMA</rdfs:label>
+    <skos:prefLabel>A12IMA</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

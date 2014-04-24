@@ -1,0 +1,122 @@
+<rdf:RDF
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/compatibilitygroups/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/compatibilitygroups/resource/"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:symbol="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#COMPATIBILITY_CLASS_CODE_K">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CompatibilityGroupsClassification"/>
+    <skos:description>Article containing both an explosive substance and a toxic chemical agent (1.2K, 1.3K)</skos:description>
+    <skos:notation>K</skos:notation>
+    <rdfs:label xml:lang="en">Article, both explosive substance and a toxic chemical agent</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#COMPATIBILITY_CLASS_CODE_L">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CompatibilityGroupsClassification"/>
+    <skos:description>Explosive substance or article containing an explosive substance and 
+presenting a special risk (e.g., due to water-activation or presence of 
+hypergolic liquids, phosphides, or pyrophoric substances) needing 
+isolation of each type (1.1L, 1.2L, 1.3L). Damaged or suspect ammunition
+ of any group belongs in this group.</skos:description>
+    <skos:notation>L</skos:notation>
+    <rdfs:label xml:lang="en">Explosive substance or article, explosive substance amd presenting a special risk</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#COMPATIBILITY_CLASS_CODE_A">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CompatibilityGroupsClassification"/>
+    <skos:description>Primary explosive substance (1.1A).</skos:description>
+    <skos:notation>A</skos:notation>
+    <rdfs:label xml:lang="en">Primary explosive substance</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CompatibilityGroupsClassification">
+    <rdfs:label>Explosives compatibility groups</rdfs:label>
+    <skos:prefLabel>Explosives compatibility groups</skos:prefLabel>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#DangerousGood"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#COMPATIBILITY_CLASS_CODE_B">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CompatibilityGroupsClassification"/>
+    <skos:description>An article containing a primary explosive substance and not containing two or more effective protective features. Some articles, such as detonator assemblies for blasting and primers, cap-type, are included. (1.1B, 1.2B, 1.4B).</skos:description>
+    <skos:notation>B</skos:notation>
+    <rdfs:label xml:lang="en">Article, primary explosive, without two protective features</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#COMPATIBILITY_CLASS_CODE_J">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CompatibilityGroupsClassification"/>
+    <skos:description>Article containing both an explosive substance and flammable liquid or 
+gel (1.1J, 1.2J, 1.3J). This excludes liquids or gels which are 
+spontaneously flammable when exposed to water or the atmosphere, which 
+belong in group H. Examples include liquid or gel filled incendiary 
+ammunition, fuel-air explosive (FAE) devices, and flammable liquid 
+fueled missiles.</skos:description>
+    <skos:notation>J</skos:notation>
+    <rdfs:label xml:lang="en">Article, both explosive substance and flammable liquid or gel</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#COMPATIBILITY_CLASS_CODE_N">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CompatibilityGroupsClassification"/>
+    <skos:description>Articles containing only extremely insensitive detonating substances (1.6N).</skos:description>
+    <skos:notation>N</skos:notation>
+    <rdfs:label xml:lang="en">Extremely insensitive </rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#COMPATIBILITY_CLASS_CODE_E">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CompatibilityGroupsClassification"/>
+    <skos:description>Article containing a secondary detonating explosive substance without means of initiation, with a propelling charge (other than one containing flammable liquid, gel or hypergolic liquid) (1.1E, 1.2E, 1.4E).</skos:description>
+    <skos:notation>E</skos:notation>
+    <rdfs:label xml:lang="en">Article, secondary detonating explosive substance without means of initiation</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#COMPATIBILITY_CLASS_CODE_H">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CompatibilityGroupsClassification"/>
+    <skos:description>Article containing both an explosive substance and white phosphorus 
+(1.2H, 1.3H). These articles will spontaneously combust when exposed to 
+the atmosphere.</skos:description>
+    <skos:notation>H</skos:notation>
+    <rdfs:label xml:lang="en">Article, both explosive substance and white phosphorus</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#COMPATIBILITY_CLASS_CODE_G">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CompatibilityGroupsClassification"/>
+    <skos:description>Pyrotechnic substance or article containing a pyrotechnic substance, or article containing both an explosive substance and an illuminating, incendiary, tear-producing or smoke-producing substance (other than a water-activated article or one containing white phosphorus, phosphide or flammable liquid or gel or hypergolic liquid) (1.1G, 1.2G, 1.3G, 1.4G). Examples include Flares, signals, incendiary or illuminating ammunition and other smoke and tear producing devices.</skos:description>
+    <skos:notation>G</skos:notation>
+    <rdfs:label xml:lang="en">Pyrotechnics</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#COMPATIBILITY_CLASS_CODE_S">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CompatibilityGroupsClassification"/>
+    <skos:description>Substance or article so packed or designed that any hazardous effects 
+arising from accidental functioning are limited to the extent that they 
+do not significantly hinder or prohibit fire fighting or other emergency
+ response efforts in the immediate vicinity of the package (1.4S).</skos:description>
+    <skos:notation>S</skos:notation>
+    <rdfs:label xml:lang="en">Packed so as to not hinder nearby firefighters</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#COMPATIBILITY_CLASS_CODE_F">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CompatibilityGroupsClassification"/>
+    <skos:description>Article containing a secondary detonating explosive substance with its means of initiation, with a propelling charge (other than one containing flammable liquid, gel or hypergolic liquid) or without a propelling charge (1.1F, 1.2F, 1.3F, 1.4F).</skos:description>
+    <skos:notation>F</skos:notation>
+    <rdfs:label xml:lang="en">Article, secondary detonating explosive substance with its means of initiation</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#COMPATIBILITY_CLASS_CODE_D">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CompatibilityGroupsClassification"/>
+    <skos:description>Secondary detonating explosive substance or black powder or article containing a secondary detonating explosive substance, in each case without means of initiation and without a propelling charge, or article containing a primary explosive substance and containing two or more effective protective features. (1.1D, 1.2D, 1.4D, 1.5D).</skos:description>
+    <skos:notation>D</skos:notation>
+    <rdfs:label xml:lang="en">Article, secondary explosive or primary explosive with two protective features</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#COMPATIBILITY_CLASS_CODE_C">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CompatibilityGroupsClassification"/>
+    <skos:description>Propellant explosive substance or other deflagrating explosive substance or article containing such explosive substance (1.1C, 1.2C, 1.3C, 1.4C). These are bulk propellants, propelling charges, and devices containing propellants with or without means of ignition. Examples include single-, double-, triple-based, and composite propellants, solid propellant rocket motors and ammunition with inert projectiles.</skos:description>
+    <skos:notation>C</skos:notation>
+    <rdfs:label xml:lang="en">Propellant</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

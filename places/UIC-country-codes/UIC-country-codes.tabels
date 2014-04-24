@@ -1,0 +1,39 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/uic_country_codes/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/uic_country_codes/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#> 
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?UICcode,?country] IN horizontal 
+    LET ?ISOResource = resource(?country,euCountry)
+    WHEN not matches(?UICcode,"") DO
+    LET ?UICCodeResource = resource(concat("UIC_COUNTRY_CODE_",?UICcode),emergelModules)
+   
+
+CONSTRUCT {
+     
+    emergelModules:UICCountryClassification a emergelModules:Country ;
+                                      skos:prefLabel "UIC Country designators";
+                                      rdfs:label "UIC Country designators" .
+     
+}
+  
+CONSTRUCT {
+    ?UICCodeResource a skos:Concept ;
+                      skos:inScheme emergelModules:UICCountryClassification ;
+                      skos:notation ?UICcode ;
+                      skos:prefLabel ?UICcode ;
+                      rdfs:label ?UICcode ;
+                      emergel:codeOf ?ISOResource.
+  
+    ?ISOResource emergel:hasCode ?UICCodeResource.
+   
+}

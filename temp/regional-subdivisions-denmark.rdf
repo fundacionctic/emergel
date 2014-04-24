@@ -1,0 +1,110 @@
+<rdf:RDF
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/regionsDEU/resource/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/regionsDEU/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DKRegionISOCodeList">
+    <skos:prefLabel>Danish region ISO codes</skos:prefLabel>
+    <rdfs:label>Danish region ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_REGION_DK_85">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DNK"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DK_REGION_ISO_CODE_DK_85"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKRegionList"/>
+    <skos:prefLabel xml:lang="da">Sjælland</skos:prefLabel>
+    <skos:prefLabel>Sjælland</skos:prefLabel>
+    <rdfs:label>Sjælland</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_REGION_DK_84">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DNK"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DK_REGION_ISO_CODE_DK_84"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKRegionList"/>
+    <skos:prefLabel xml:lang="da">Hovedstaden</skos:prefLabel>
+    <skos:prefLabel>Hovedstaden</skos:prefLabel>
+    <rdfs:label>Hovedstaden</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_REGION_DK_83">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DNK"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DK_REGION_ISO_CODE_DK_83"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKRegionList"/>
+    <skos:prefLabel xml:lang="da">Syddanmark</skos:prefLabel>
+    <skos:prefLabel>Syddanmark</skos:prefLabel>
+    <rdfs:label>Syddanmark</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DKRegionList">
+    <skos:prefLabel>Danish regions</skos:prefLabel>
+    <rdfs:label>Danish regions</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/DNK">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#DK_REGION_DK_83"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#DK_REGION_DK_85"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#DK_REGION_DK_81"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#DK_REGION_DK_82"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#DK_REGION_DK_84"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_REGION_ISO_CODE_DK_85">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DK_REGION_DK_85"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKRegionISOCodeList"/>
+    <skos:prefLabel>DK-85</skos:prefLabel>
+    <rdfs:label>DK-85</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_REGION_ISO_CODE_DK_84">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DK_REGION_DK_84"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKRegionISOCodeList"/>
+    <skos:prefLabel>DK-84</skos:prefLabel>
+    <rdfs:label>DK-84</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_REGION_ISO_CODE_DK_82">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DK_REGION_DK_82"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKRegionISOCodeList"/>
+    <skos:prefLabel>DK-82</skos:prefLabel>
+    <rdfs:label>DK-82</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_REGION_ISO_CODE_DK_81">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DK_REGION_DK_81"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKRegionISOCodeList"/>
+    <skos:prefLabel>DK-81</skos:prefLabel>
+    <rdfs:label>DK-81</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_REGION_ISO_CODE_DK_83">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DK_REGION_DK_83"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKRegionISOCodeList"/>
+    <skos:prefLabel>DK-83</skos:prefLabel>
+    <rdfs:label>DK-83</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_REGION_DK_82">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DNK"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DK_REGION_ISO_CODE_DK_82"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKRegionList"/>
+    <skos:prefLabel xml:lang="da">Midtjylland</skos:prefLabel>
+    <skos:prefLabel>Midtjylland</skos:prefLabel>
+    <rdfs:label>Midtjylland</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DK_REGION_DK_81">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DNK"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DK_REGION_ISO_CODE_DK_81"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DKRegionList"/>
+    <skos:prefLabel xml:lang="da">Nordjylland</skos:prefLabel>
+    <skos:prefLabel>Nordjylland</skos:prefLabel>
+    <rdfs:label>Nordjylland</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

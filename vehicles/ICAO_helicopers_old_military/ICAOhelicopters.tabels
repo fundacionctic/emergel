@@ -1,0 +1,42 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/ICAO_aircraft_helicopters/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/ICAO_aircraft_helicopters/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#> 
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ICAOCode,?manufacturer,?rawModel,?wC] IN horizontal 
+  LET ?aircraftResource = resource(concat("AIRCRAFT_MODEL_",replace(?rawModel,"[ 'áéíóúýćàèìòùäëïöüâêîôûãõůžřčšěđñ\"-]","")), emergelModules)
+  LET ?ICAOResource = resource(concat("ICAO_AIRCRAFT_CODE_",replace(?ICAOCode," ","")), emergelModules)
+      
+
+CONSTRUCT {
+    emergelModules:ICAOHelicopterClassification a emergelModules:Rotorcraft ;
+                                      skos:prefLabel "ICAO helicopter designators" ;
+                                       rdfs:label "ICAO helicopter designators" .
+  
+    emergelModules:HelicopterList a emergelModules:Rotorcraft ;
+                        skos:prefLabel "Helicopters" ;
+                        rdfs:label "Helicopters" .
+    
+    emergelModules:ManufacturerClassification a emergelModules:Manufacturer ;
+                             skos:prefLabel "Manufacturers";
+                             rdfs:label "Manufacturers" .
+}
+
+CONSTRUCT {
+    ?aircraftResource a skos:Concept ;
+              skos:inScheme emergelModules:HelicopterList .
+}
+
+CONSTRUCT{
+    ?ICAOResource a skos:Concept ;
+                  skos:inScheme emergelModules:ICAOHelicopterClassification .
+                        
+}
+

@@ -1,0 +1,56 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/cruise-lines/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/cruise-lines/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?CruiseLineName,?Status,?Country,?Note] IN horizontal
+ WHEN not matches(?CruiseLineName, "") DO
+    LET ?CruiseResource = resource(concat("CRUISE_LINE_",replace(?CruiseLineName,"[ -]","")),emergelModules)
+    {
+      WHEN not matches(?Country, "") DO
+        LET ?CountryResource = resource(replace(if not matches(substring-before(?Country, " - "),"") then substring-before(?Country, " - ") else ?Country,"[ -]",""),euCountry)
+        LET ?country2 = if not matches(substring-after(?Country, " - "),"") then substring-after(?Country, " - ") else ""
+        WHEN not matches(?country2, "") DO
+          LET ?ScndCountryRes = resource(replace(?country2,"[ -]",""),euCountry)
+    ;
+      WHEN not matches(?Note,"") DO
+        LET ?NoteLabel = setLangTag(?Note,"en")
+    }
+
+CONSTRUCT {
+  
+    
+    emergelModules:CruiseLineList a emergelModules:PassengerShipCompany ;
+                               rdfs:label "Cruise lines" ;
+                               skos:prefLabel "Cruise lines".
+  
+  
+}
+
+CONSTRUCT {
+  ?CruiseResource a skos:Concept ;
+                      skos:inScheme emergelModules:CruiseLineList ;
+                      emergel:status ?Status ;
+                      rdfs:label ?CruiseLineName ;
+                      skos:prefLabel ?CruiseLineName .
+}
+
+CONSTRUCT {
+  ?CruiseResource emergel:country ?CountryResource .
+}                  
+CONSTRUCT {
+  ?CruiseResource emergel:country ?ScndCountryRes .
+}
+
+CONSTRUCT {
+  ?CruiseResource skos:note ?NoteLabel .
+  
+}

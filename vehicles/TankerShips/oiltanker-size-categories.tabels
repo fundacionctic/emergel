@@ -1,0 +1,42 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/CargoShip/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/CargoShip/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/other/>
+
+FOR ?rowId IN rows
+    MATCH [?ship,?tonnage,?pictogram] IN horizontal 
+    LET ?resourceShip = resource(concat("OIL_TANKER_",replace(?ship,"[ )(]","")),emergelModules)
+    LET ?shipLabel = setLangTag(?ship, "en")
+    When not matches(?pictogram,"") do
+        LET ?resourcePictogram = resource(?pictogram,symbol)
+    
+CONSTRUCT{
+  emergelModules:OilTankersClassification a emergelModules:Ship;
+                                          skos:prefLabel "Oil tankers classification" ;
+                                          rdfs:label "Oil tankers classification" .
+}
+
+CONSTRUCT{
+  ?resourceShip a skos:Concept;
+                skos:inScheme emergelModules:OilTankersClassification ;
+                rdfs:label ?shipLabel ;
+                skos:prefLabel ?shipLabel ;
+                emergel:deadweightTonnage ?tonnage .
+}
+
+CONSTRUCT{
+  ?resourceShip emergel:prefStyle ?resourcePictogram .
+}
+
+CONSTRUCT{
+    ?resourcePictogram a emergel:Style ;
+                         skos:prefLabel ?ship ;
+                         rdfs:label ?ship .
+}

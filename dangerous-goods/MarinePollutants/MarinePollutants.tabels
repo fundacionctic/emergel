@@ -1,0 +1,58 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/MarinePollutants/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/MarinePollutants/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/>
+
+FOR ?rowId IN rows
+    MATCH [?severityLevel,?marinePollutant,?unNumber] IN horizontal 
+    LET ?pollutantLabel = setLangTag(?marinePollutant,"en")
+    LET ?resMarineP = resource(concat("MARINE_POLLUTANT_",replace(?marinePollutant,"[ 'áéíóúýćàèìòùäëïöüâêîôûãõůžřčšěđñ\"-,]","")), emergelModules)
+    {
+    WHEN not matches(?unNumber, "") DO
+        LET ?resUNNumber = resource(concat("UN_NUMBER_CODE_",?unNumber), emergelModules)
+    ;
+    WHEN not matches(?severityLevel,"") DO
+        LET ?severityLabel = setLangTag(?severityLevel,"en")
+    }
+
+CONSTRUCT{
+    emergelModules:IMDGMarinePollutantsClassification a emergelModules:DangerousGood ;
+                                                 skos:prefLabel "IMDG Marine pollutants" ;
+                                                 rdfs:label "IMDG Marine pollutants" .
+}
+
+CONSTRUCT{
+    ?resMarineP a skos:Concept;
+                 skos:inScheme emergelModules:IMDGMarinePollutantsClassification;
+                 rdfs:label ?marinePollutant ;
+                 skos:prefLabel ?pollutantLabel.
+}
+
+CONSTRUCT{
+    ?resMarineP skos:exactMatch ?resUNNumber .
+}
+
+CONSTRUCT{
+    ?resMarineP emergel:severePollutant ?severityLabel .
+}
+
+//GEMET realllations
+construct{
+  
+    ?resMarineP skos:related <http://www.eionet.europa.eu/gemet/concept/2823> ;
+    skos:related <http://www.eionet.europa.eu/gemet/concept/2921> ;
+    skos:related <http://www.eionet.europa.eu/gemet/concept/12790> ;
+    skos:related <http://www.eionet.europa.eu/gemet/concept/3853> ;
+    skos:related <http://www.eionet.europa.eu/gemet/concept/4731> ;
+    skos:related <http://www.eionet.europa.eu/gemet/concept/5831> ;
+    skos:related <http://www.eionet.europa.eu/gemet/concept/5852> ;
+    skos:broader <http://www.eionet.europa.eu/gemet/concept/2869> .
+                
+}

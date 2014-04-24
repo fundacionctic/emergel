@@ -1,0 +1,405 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/EEregions/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/EEregions/resource/"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_74">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_74"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyISOCodeList"/>
+    <skos:prefLabel>EE-74</skos:prefLabel>
+    <rdfs:label>EE-74</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_EE_44">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE007"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/EST"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_44"/>
+    <skos:prefLabel xml:lang="vro">Hummogu-Viro maakund</skos:prefLabel>
+    <skos:prefLabel xml:lang="et">Ida-Virumaa</skos:prefLabel>
+    <skos:prefLabel>Ida-Virumaa</skos:prefLabel>
+    <skos:prefLabel xml:lang="ru">Ида-Вирумаа</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label>Ida-Virumaa</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_EE_82">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/EST"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_82"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="et">Valgamaa</skos:prefLabel>
+    <skos:prefLabel>Valgamaa</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE008"/>
+    <skos:prefLabel xml:lang="ru">Валгамаа</skos:prefLabel>
+    <skos:prefLabel xml:lang="vro">Valga maakund</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyList"/>
+    <rdfs:label>Valgamaa</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_44">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_44"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyISOCodeList"/>
+    <skos:prefLabel>EE-44</skos:prefLabel>
+    <rdfs:label>EE-44</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1_CODE_LIST_EE0">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE006"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE008"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE007"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE004"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_EE00"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS1CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE001"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE007">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_EE0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_EE00"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_44"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/EST">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_74"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_57"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_82"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_49"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_67"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_86"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_78"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_39"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_44"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_51"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_65"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_84"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_37"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_59"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_70"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_78">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_78"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyISOCodeList"/>
+    <skos:prefLabel>EE-78</skos:prefLabel>
+    <rdfs:label>EE-78</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_49">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_49"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyISOCodeList"/>
+    <skos:prefLabel>EE-49</skos:prefLabel>
+    <rdfs:label>EE-49</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EECountyList">
+    <skos:prefLabel>Counties of Estonia</skos:prefLabel>
+    <rdfs:label>Counties of Estonia</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE001">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_EE0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_EE00"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_37"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_70">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_70"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyISOCodeList"/>
+    <skos:prefLabel>EE-70</skos:prefLabel>
+    <rdfs:label>EE-70</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_EE_51">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/EST"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE006"/>
+    <skos:prefLabel xml:lang="vro">Järvä maakund</skos:prefLabel>
+    <skos:prefLabel xml:lang="ru">Ярвамаа</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyList"/>
+    <rdfs:label>Järvamaa</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_51"/>
+    <skos:prefLabel xml:lang="et">Järvamaa</skos:prefLabel>
+    <skos:prefLabel>Järvamaa</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_57">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_57"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyISOCodeList"/>
+    <skos:prefLabel>EE-57</skos:prefLabel>
+    <rdfs:label>EE-57</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_EE_65">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_65"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE008"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/EST"/>
+    <skos:prefLabel xml:lang="et">Põlvamaa</skos:prefLabel>
+    <skos:prefLabel>Põlvamaa</skos:prefLabel>
+    <skos:prefLabel xml:lang="ru">Пылвамаа</skos:prefLabel>
+    <skos:prefLabel xml:lang="vro">Põlva maakund</skos:prefLabel>
+    <rdfs:label>Põlvamaa</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_59">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_59"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyISOCodeList"/>
+    <skos:prefLabel>EE-59</skos:prefLabel>
+    <rdfs:label>EE-59</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_EE_67">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/EST"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyList"/>
+    <rdfs:label>Pärnumaa</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_67"/>
+    <skos:prefLabel xml:lang="vro">Pärno maakund</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE004"/>
+    <skos:prefLabel xml:lang="et">Pärnumaa</skos:prefLabel>
+    <skos:prefLabel>Pärnumaa</skos:prefLabel>
+    <skos:prefLabel xml:lang="ru">Пярнумаа</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EECountyISOCodeList">
+    <skos:prefLabel>Estonian-county ISO codes</skos:prefLabel>
+    <rdfs:label>Estonian-county ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_EE_59">
+    <skos:prefLabel xml:lang="ru">Ляэне-Вирумаа </skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label>Lääne-Virumaa</rdfs:label>
+    <skos:prefLabel xml:lang="vro">Õdagu-Viro maakund</skos:prefLabel>
+    <skos:prefLabel xml:lang="et">Lääne-Virumaa</skos:prefLabel>
+    <skos:prefLabel>Lääne-Virumaa</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE006"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/EST"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_59"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_EE_57">
+    <rdfs:label>Läänemaa</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE004"/>
+    <skos:prefLabel xml:lang="ru">Ляэнемаа</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/EST"/>
+    <skos:prefLabel xml:lang="et">Läänemaa</skos:prefLabel>
+    <skos:prefLabel>Läänemaa</skos:prefLabel>
+    <skos:prefLabel xml:lang="vro">Lääne maakund</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_57"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE006">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_70"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_59"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_EE0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_EE00"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_51"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_37">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_37"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyISOCodeList"/>
+    <skos:prefLabel>EE-37</skos:prefLabel>
+    <rdfs:label>EE-37</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE008">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_65"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_86"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_49"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_EE00"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_82"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_84"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_78"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_EE0"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_EE00">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE006"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE008"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE007"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE004"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_EE0"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE001"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_39">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_39"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyISOCodeList"/>
+    <skos:prefLabel>EE-39</skos:prefLabel>
+    <rdfs:label>EE-39</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE004">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_74"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_67"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_57"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_EE0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_EE00"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_39"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_EE_74">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/EST"/>
+    <skos:prefLabel xml:lang="et">Saaremaa</skos:prefLabel>
+    <skos:prefLabel>Saaremaa</skos:prefLabel>
+    <skos:prefLabel xml:lang="ru">Сааремаа</skos:prefLabel>
+    <rdfs:label>Saaremaa</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_74"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyList"/>
+    <skos:prefLabel xml:lang="vro">Saarõ maakund</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE004"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_EE_39">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE004"/>
+    <skos:prefLabel xml:lang="ru">Хийумаа</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/EST"/>
+    <skos:prefLabel xml:lang="et">Hiiumaa</skos:prefLabel>
+    <skos:prefLabel>Hiiumaa</skos:prefLabel>
+    <rdfs:label>Hiiumaa</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_39"/>
+    <skos:prefLabel xml:lang="vro">Hiiu maakund</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_86">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_86"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyISOCodeList"/>
+    <skos:prefLabel>EE-86</skos:prefLabel>
+    <rdfs:label>EE-86</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_EE_37">
+    <skos:prefLabel xml:lang="vro">Harjo maakund</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE001"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/EST"/>
+    <rdfs:label>Harjumaa</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_37"/>
+    <skos:prefLabel xml:lang="ru">Харьюмаа</skos:prefLabel>
+    <skos:prefLabel xml:lang="et">Harjumaa</skos:prefLabel>
+    <skos:prefLabel>Harjumaa</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_EE_84">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE008"/>
+    <skos:prefLabel xml:lang="vro">Viljandi maakund</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/EST"/>
+    <skos:prefLabel xml:lang="et">Viljandimaa</skos:prefLabel>
+    <skos:prefLabel>Viljandimaa</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_84"/>
+    <skos:prefLabel xml:lang="ru">Вильяндимаа</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label>Viljandimaa</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_EE_78">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/EST"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE008"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_78"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyList"/>
+    <skos:prefLabel xml:lang="vro">Tarto maakund</skos:prefLabel>
+    <skos:prefLabel xml:lang="ru">Тартумаа</skos:prefLabel>
+    <skos:prefLabel xml:lang="et">Tartumaa</skos:prefLabel>
+    <skos:prefLabel>Tartumaa</skos:prefLabel>
+    <rdfs:label>Tartumaa</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_EE_70">
+    <skos:prefLabel xml:lang="ru">Рапламаа</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE006"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label>Raplamaa</rdfs:label>
+    <skos:prefLabel xml:lang="et">Raplamaa</skos:prefLabel>
+    <skos:prefLabel>Raplamaa</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_70"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/EST"/>
+    <skos:prefLabel xml:lang="vro">Rapla maakund</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_67">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_67"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyISOCodeList"/>
+    <skos:prefLabel>EE-67</skos:prefLabel>
+    <rdfs:label>EE-67</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_EE_86">
+    <skos:prefLabel xml:lang="vro">Võro maakund</skos:prefLabel>
+    <skos:prefLabel xml:lang="ru">Вырумаа</skos:prefLabel>
+    <rdfs:label>Võrumaa</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_86"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE008"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/EST"/>
+    <skos:prefLabel xml:lang="et">Võrumaa</skos:prefLabel>
+    <skos:prefLabel>Võrumaa</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_82">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_82"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyISOCodeList"/>
+    <skos:prefLabel>EE-82</skos:prefLabel>
+    <rdfs:label>EE-82</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_84">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_84"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyISOCodeList"/>
+    <skos:prefLabel>EE-84</skos:prefLabel>
+    <rdfs:label>EE-84</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_EE_49">
+    <rdfs:label>Jõgevamaa</rdfs:label>
+    <skos:prefLabel xml:lang="vro">Jõgõva maakund</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/EST"/>
+    <skos:prefLabel xml:lang="et">Jõgevamaa</skos:prefLabel>
+    <skos:prefLabel>Jõgevamaa</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_EE008"/>
+    <skos:prefLabel xml:lang="ru">Йыгевамаа</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_49"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_65">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_65"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyISOCodeList"/>
+    <skos:prefLabel>EE-65</skos:prefLabel>
+    <rdfs:label>EE-65</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EE_COUNTY_ISO_CODE_EE_51">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EE_COUNTY_EE_51"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#EECountyISOCodeList"/>
+    <skos:prefLabel>EE-51</skos:prefLabel>
+    <rdfs:label>EE-51</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

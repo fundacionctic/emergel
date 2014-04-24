@@ -1,0 +1,82 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/regionsLUX/resource/"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/regionsLUX/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LU_REGION_ISO_CODE_LU_L">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#LU_REGION_LU_L"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LURegionISOCodeList"/>
+    <skos:prefLabel>LU-L</skos:prefLabel>
+    <rdfs:label>LU-L</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LU_REGION_LU_D">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/LUX"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#LU_REGION_ISO_CODE_LU_D"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LURegionList"/>
+    <skos:prefLabel xml:lang="de">Diekirch</skos:prefLabel>
+    <skos:prefLabel xml:lang="lb">Dikrech</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">Diekirch</skos:prefLabel>
+    <skos:prefLabel>Diekirch</skos:prefLabel>
+    <rdfs:label>Diekirch</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/LUX">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#LU_REGION_LU_L"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#LU_REGION_LU_G"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#LU_REGION_LU_D"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LU_REGION_LU_G">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/LUX"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#LU_REGION_ISO_CODE_LU_G"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LURegionList"/>
+    <skos:prefLabel xml:lang="de">Grevenmacher</skos:prefLabel>
+    <skos:prefLabel xml:lang="lb">Gréiwemaacher</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">Grevenmacher</skos:prefLabel>
+    <skos:prefLabel>Grevenmacher</skos:prefLabel>
+    <rdfs:label>Grevenmacher</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LU_REGION_ISO_CODE_LU_D">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#LU_REGION_LU_D"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LURegionISOCodeList"/>
+    <skos:prefLabel>LU-D</skos:prefLabel>
+    <rdfs:label>LU-D</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LURegionList">
+    <skos:prefLabel>Regions of Luxembourg</skos:prefLabel>
+    <rdfs:label>Regions of Luxembourg</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LU_REGION_LU_L">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/LUX"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#LU_REGION_ISO_CODE_LU_L"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LURegionList"/>
+    <skos:prefLabel xml:lang="de">Luxemburg</skos:prefLabel>
+    <skos:prefLabel xml:lang="lb">Lëtzebuerg</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">Luxembourg</skos:prefLabel>
+    <skos:prefLabel>Luxembourg</skos:prefLabel>
+    <rdfs:label>Luxembourg</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LURegionISOCodeList">
+    <skos:prefLabel>Luxembourg region ISO codes</skos:prefLabel>
+    <rdfs:label>Luxembourg region ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#LU_REGION_ISO_CODE_LU_G">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#LU_REGION_LU_G"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#LURegionISOCodeList"/>
+    <skos:prefLabel>LU-G</skos:prefLabel>
+    <rdfs:label>LU-G</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

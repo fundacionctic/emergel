@@ -1,0 +1,344 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/regionsat/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/regionsat/resource/"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_6">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_6"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionISOCodeList"/>
+    <skos:prefLabel>AT-6</skos:prefLabel>
+    <rdfs:label>AT-6</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT21">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_AT2"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_2"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_AT_7">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_7"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="eo">Tirolo</skos:prefLabel>
+    <rdfs:label>Tirol</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT33"/>
+    <skos:prefLabel xml:lang="sl">Tirolska</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/AUT"/>
+    <skos:prefLabel xml:lang="sk">Tirolsko</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionList"/>
+    <skos:prefLabel xml:lang="cs">Tyrolsko</skos:prefLabel>
+    <skos:prefLabel xml:lang="sr">Тирол</skos:prefLabel>
+    <skos:prefLabel xml:lang="sh">Tirol</skos:prefLabel>
+    <skos:prefLabel xml:lang="hu">Tirol</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr">Tirol</skos:prefLabel>
+    <skos:prefLabel xml:lang="bs">Tirol</skos:prefLabel>
+    <skos:prefLabel>Tirol</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1_CODE_LIST_AT1">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT13"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT12"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT11"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS1CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_AT_5">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_5"/>
+    <skos:prefLabel xml:lang="eo">Salcburgio</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="sk">Salzbursko</skos:prefLabel>
+    <rdfs:label>Salzburg</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT32"/>
+    <skos:prefLabel xml:lang="sl">Solnograška</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/AUT"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionList"/>
+    <skos:prefLabel xml:lang="sr">Салзбург</skos:prefLabel>
+    <skos:prefLabel xml:lang="sh">Salzburg</skos:prefLabel>
+    <skos:prefLabel xml:lang="hu">Salzburg</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr">Salzburg</skos:prefLabel>
+    <skos:prefLabel xml:lang="bs">Salzburg</skos:prefLabel>
+    <skos:prefLabel>Salzburg</skos:prefLabel>
+    <skos:prefLabel xml:lang="cs">Salcbursko</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_4">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_4"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionISOCodeList"/>
+    <skos:prefLabel>AT-4</skos:prefLabel>
+    <rdfs:label>AT-4</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1_CODE_LIST_AT3">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT34"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT33"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT32"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT31"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS1CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT33">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_AT3"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_7"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/AUT">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_9"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_8"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_7"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_6"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_5"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_4"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_3"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_2"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT13">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_AT1"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_9"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_8">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_8"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionISOCodeList"/>
+    <skos:prefLabel>AT-8</skos:prefLabel>
+    <rdfs:label>AT-8</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ATRegionISOCodeList">
+    <skos:prefLabel>Austrian region ISO codes</skos:prefLabel>
+    <rdfs:label>Austrian region ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT31">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_AT3"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_4"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_AT_2">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT21"/>
+    <skos:prefLabel xml:lang="sr">Корушка</skos:prefLabel>
+    <skos:prefLabel>Kärnten</skos:prefLabel>
+    <skos:prefLabel xml:lang="sl">Koroška</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/AUT"/>
+    <rdfs:label>Kärnten</rdfs:label>
+    <skos:prefLabel xml:lang="eo">Karintio</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_2"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionList"/>
+    <skos:prefLabel xml:lang="sh">Koruška</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr">Koruška</skos:prefLabel>
+    <skos:prefLabel xml:lang="bs">Koruška</skos:prefLabel>
+    <skos:prefLabel xml:lang="sk">Korutánsko</skos:prefLabel>
+    <skos:prefLabel xml:lang="cs">Korutany</skos:prefLabel>
+    <skos:prefLabel xml:lang="hu">Karintia</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_2">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_2"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionISOCodeList"/>
+    <skos:prefLabel>AT-2</skos:prefLabel>
+    <rdfs:label>AT-2</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_AT_8">
+    <skos:prefLabel xml:lang="sr">Ворарлберг</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/AUT"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionList"/>
+    <skos:prefLabel xml:lang="sh">Vorarlberg</skos:prefLabel>
+    <skos:prefLabel xml:lang="hu">Vorarlberg</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr">Vorarlberg</skos:prefLabel>
+    <rdfs:label>Vorarlberg</rdfs:label>
+    <skos:prefLabel xml:lang="bs">Vorarlberg</skos:prefLabel>
+    <skos:prefLabel>Vorarlberg</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT34"/>
+    <skos:prefLabel xml:lang="sl">Predarlska</skos:prefLabel>
+    <skos:prefLabel xml:lang="cs">Vorarlbersko</skos:prefLabel>
+    <skos:prefLabel xml:lang="sk">Vorarlbersko</skos:prefLabel>
+    <skos:prefLabel xml:lang="eo">Vorarlbergo</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_8"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT11">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_AT1"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_1"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_AT_6">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT22"/>
+    <skos:prefLabel xml:lang="sr">Штајерска</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/AUT"/>
+    <skos:prefLabel>Steiermark</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionList"/>
+    <skos:prefLabel xml:lang="sl">Štajerska</skos:prefLabel>
+    <skos:prefLabel xml:lang="hu">Stájerország</skos:prefLabel>
+    <skos:prefLabel xml:lang="sh">Štajerska</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr">Štajerska</skos:prefLabel>
+    <skos:prefLabel xml:lang="bs">Štajerska</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_6"/>
+    <rdfs:label>Steiermark</rdfs:label>
+    <skos:prefLabel xml:lang="cs">Štýrsko</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="eo">Stirio</skos:prefLabel>
+    <skos:prefLabel xml:lang="sk">Štajersko</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT22">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_AT2"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_6"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_AT_4">
+    <skos:prefLabel xml:lang="sh">Gornja Austrija</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr">Gornja Austrija</skos:prefLabel>
+    <skos:prefLabel xml:lang="bs">Gornja Austrija</skos:prefLabel>
+    <skos:prefLabel xml:lang="eo">Aŭstrio Supra</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT31"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_4"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/AUT"/>
+    <rdfs:label>Oberösterreich</rdfs:label>
+    <skos:prefLabel xml:lang="hu">Felső-Ausztria</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionList"/>
+    <skos:prefLabel xml:lang="sr">Горња Аустрија</skos:prefLabel>
+    <skos:prefLabel>Oberösterreich</skos:prefLabel>
+    <skos:prefLabel xml:lang="sl">Gornja Avstrija</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="sk">Horné Rakúsko</skos:prefLabel>
+    <skos:prefLabel xml:lang="cs">Horní Rakousko</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1_CODE_LIST_AT2">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT22"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT21"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS1CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_9">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_9"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionISOCodeList"/>
+    <skos:prefLabel>AT-9</skos:prefLabel>
+    <rdfs:label>AT-9</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT32">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_AT3"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_5"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ATRegionList">
+    <skos:prefLabel>Regions of Austria</skos:prefLabel>
+    <rdfs:label>Regions of Austria</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_3">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_3"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionISOCodeList"/>
+    <skos:prefLabel>AT-3</skos:prefLabel>
+    <rdfs:label>AT-3</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT34">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_AT3"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_8"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_5">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_5"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionISOCodeList"/>
+    <skos:prefLabel>AT-5</skos:prefLabel>
+    <rdfs:label>AT-5</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_7">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_7"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionISOCodeList"/>
+    <skos:prefLabel>AT-7</skos:prefLabel>
+    <rdfs:label>AT-7</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT12">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_AT1"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_3"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_1">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#AT_REGION_AT_1"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionISOCodeList"/>
+    <skos:prefLabel>AT-1</skos:prefLabel>
+    <rdfs:label>AT-1</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_AT_1">
+    <skos:prefLabel xml:lang="hu">Burgenland</skos:prefLabel>
+    <skos:prefLabel xml:lang="cs">Burgenland</skos:prefLabel>
+    <skos:prefLabel>Burgenland</skos:prefLabel>
+    <skos:prefLabel xml:lang="sk">Burgenland</skos:prefLabel>
+    <skos:prefLabel xml:lang="eo">Burgenlando</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT11"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="sr">Градишће</skos:prefLabel>
+    <rdfs:label>Burgenland</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/AUT"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionList"/>
+    <skos:prefLabel xml:lang="sh">Gradišće</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr">Gradišće</skos:prefLabel>
+    <skos:prefLabel xml:lang="bs">Gradišće</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_1"/>
+    <skos:prefLabel xml:lang="sl">Gradiščanska</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_AT_3">
+    <skos:prefLabel xml:lang="sr">Доња Аустрија</skos:prefLabel>
+    <skos:prefLabel>Niederösterreich</skos:prefLabel>
+    <skos:prefLabel xml:lang="hu">Alsó-Ausztria</skos:prefLabel>
+    <skos:prefLabel xml:lang="sh">Donja Austrija</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr">Donja Austrija</skos:prefLabel>
+    <skos:prefLabel xml:lang="bs">Donja Austrija</skos:prefLabel>
+    <rdfs:label>Niederösterreich</rdfs:label>
+    <skos:prefLabel xml:lang="cs">Dolní Rakousko</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="sk">Dolné Rakúsko</skos:prefLabel>
+    <skos:prefLabel xml:lang="eo">Aŭstrio Malsupra</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT12"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/AUT"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_3"/>
+    <skos:prefLabel xml:lang="sl">Spodnja Avstrija</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#AT_REGION_AT_9">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#AT_REGION_ISO_CODE_AT_9"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_AT13"/>
+    <skos:prefLabel>Wien</skos:prefLabel>
+    <skos:prefLabel xml:lang="sk">Viedeň</skos:prefLabel>
+    <skos:prefLabel xml:lang="cs">Vídeň</skos:prefLabel>
+    <skos:prefLabel xml:lang="sl">Dunaj</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/AUT"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ATRegionList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="sr">Беч</skos:prefLabel>
+    <skos:prefLabel xml:lang="eo">Vieno</skos:prefLabel>
+    <rdfs:label>Wien</rdfs:label>
+    <skos:prefLabel xml:lang="hu">Bécs</skos:prefLabel>
+    <skos:prefLabel xml:lang="sh">Beč</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr">Beč</skos:prefLabel>
+    <skos:prefLabel xml:lang="bs">Beč</skos:prefLabel>
+  </rdf:Description>
+</rdf:RDF>

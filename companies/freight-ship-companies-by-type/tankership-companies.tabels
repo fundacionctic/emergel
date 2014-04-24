@@ -1,0 +1,56 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/freightshipCompanies/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/freightshipCompanies/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?FreightShipCompanyName,?Country,?Status,?Note,?Callsign] IN horizontal 
+    LET ?FreightshipResource = resource(concat("FREIGHT_SHIP_COMPANY_",replace(?FreightShipCompanyName,"[ \".->)(&/]","")),emergelModules)
+    LET ?CountryResource = resource(replace(?Country,"[ '-]",""),euCountry)
+  LET ?FreightShipCompanyLabel = setLangTag(?FreightShipCompanyName,"en")
+    {
+    WHEN not matches(?Note,"") DO
+      LET ?NoteLabel = setLangTag(?Note,"en")
+    ;
+    WHEN not matches(?Callsign,"") DO
+      LET ?CallsignLabel = setLangTag(?Callsign,"en")  
+    }
+CONSTRUCT {
+  
+    
+    emergelModules:TankerShipCompanyList a emergelModules:FreightShipCompany ;
+                               rdfs:label "Tanker ship companies" ;
+                               skos:prefLabel "Tanker ship companies".
+  
+  
+}
+
+CONSTRUCT {
+  ?FreightshipResource a skos:Concept ;
+                      skos:inScheme emergelModules:TankerShipCompanyList ;
+                      emergel:status ?Status ;
+                      rdfs:label ?FreightShipCompanyLabel ;
+                      skos:prefLabel ?FreightShipCompanyLabel .
+}
+
+CONSTRUCT {
+  ?FreightshipResource emergel:country ?CountryResource .
+}                  
+
+
+CONSTRUCT {
+  ?FreightshipResource skos:note ?NoteLabel .
+  
+}
+
+CONSTRUCT {
+  ?FreightshipResource emergel:callSign ?CallsignLabel .
+  
+}

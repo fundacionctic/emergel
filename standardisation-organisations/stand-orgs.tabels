@@ -1,0 +1,308 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/classification-societies/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/classification-societies/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?standOrg,?note,?en,?altlabel,?ar,?ast,?az,?be,?bg,?bs,?ca,?cs,?da,?de,?et,?eo,?el,?es,?eu,?fi,?fr,?gl,?he,?hr,?hu,?hy,?is,?it,?ja,?ka,?kk,?ko,?lt,?lv,?mk,?nl,?no,?pl,?pt,?ro,?ru,?sh,?sk,?sl,?sq,?sr,?sv,?tk,?tr,?uk,?zh] IN horizontal 
+    LET ?standOrgResource = resource(concat("STANDARDIZATION_ORGANIZATION_",replace(?altlabel,"[ ,'-]","")),emergelModules)
+   LET ?enlabel = setLangTag (?en, "en")
+   LET ?calabel = setLangTag (?ca, "ca")
+   LET ?astlabel = setLangTag (?ast, "ast")
+
+  
+  { 
+    WHEN not matches(?ar, "") DO
+      LET ?arLabelLang= setLangTag(?ar, "ar")
+  ;
+   WHEN not matches(?az, "") DO
+      LET ?azLabelLang= setLangTag(?az, "az")
+  ;
+   WHEN not matches(?be, "") DO
+      LET ?beLabelLang= setLangTag(?be, "be")
+  ;
+   WHEN not matches(?bg, "") DO
+      LET ?bgLabelLang= setLangTag(?bg, "bg")
+  ;
+   WHEN not matches(?bs, "") DO
+      LET ?bsLabelLang= setLangTag(?bs, "bs")
+  ;
+   WHEN not matches(?cs, "") DO
+      LET ?csLabelLang= setLangTag(?cs, "cs")
+  ;
+   WHEN not matches(?da, "") DO
+      LET ?daLabelLang= setLangTag(?da, "da")
+  ;
+   WHEN not matches(?et, "") DO
+      LET ?etLabelLang= setLangTag(?et, "et")
+  ;
+   WHEN not matches(?eo, "") DO
+      LET ?eoLabelLang= setLangTag(?eo, "eo")
+  ;
+   WHEN not matches(?el, "") DO
+      LET ?elLabelLang= setLangTag(?el, "el")
+  ;
+   WHEN not matches(?es, "") DO
+      LET ?esLabelLang= setLangTag(?es, "es")
+  ;
+   WHEN not matches(?eu, "") DO
+      LET ?euLabelLang= setLangTag(?eu, "eu")
+  ;
+   WHEN not matches(?fi, "") DO
+      LET ?fiLabelLang= setLangTag(?fi, "fi")
+  ;
+   WHEN not matches(?fr, "") DO
+      LET ?frLabelLang= setLangTag(?fr, "fr")
+  ;
+   WHEN not matches(?gl, "") DO
+      LET ?glLabelLang= setLangTag(?gl, "gl")
+  ;
+   WHEN not matches(?he, "") DO
+      LET ?heLabelLang= setLangTag(?he, "he")
+  ;
+   WHEN not matches(?hr, "") DO
+      LET ?hrLabelLang= setLangTag(?hr, "hr")
+  ;
+   WHEN not matches(?hu, "") DO
+      LET ?huLabelLang= setLangTag(?hu, "hu")
+  ;
+   WHEN not matches(?hy, "") DO
+      LET ?hyLabelLang= setLangTag(?hy, "hy")
+  ;
+   WHEN not matches(?is, "") DO
+      LET ?isLabelLang= setLangTag(?is, "is")
+  ;
+   WHEN not matches(?it, "") DO
+      LET ?itLabelLang= setLangTag(?it, "it")
+  ;
+   WHEN not matches(?ja, "") DO
+      LET ?jaLabelLang= setLangTag(?ja, "ja")
+  ;
+   WHEN not matches(?ka, "") DO
+      LET ?kaLabelLang= setLangTag(?ka, "ka")
+  ;
+   WHEN not matches(?kk, "") DO
+      LET ?kkLabelLang= setLangTag(?kk, "kk")
+  ;
+    WHEN not matches(?ko, "") DO
+      LET ?koLabelLang= setLangTag(?ko, "ko")
+  ;
+    WHEN not matches(?lt, "") DO
+      LET ?ltLabelLang= setLangTag(?lt, "lt")
+  ;
+    WHEN not matches(?lv, "") DO
+      LET ?lvLabelLang= setLangTag(?lv, "lv")
+  ;
+    WHEN not matches(?ru, "") DO
+      LET ?ruLabelLang= setLangTag(?ru, "ru")
+  ;
+    WHEN not matches(?mk, "") DO
+      LET ?mkLabelLang= setLangTag(?mk, "mk")
+  ;
+    WHEN not matches(?nl, "") DO
+      LET ?nlLabelLang= setLangTag(?nl, "nl")
+  ;
+    WHEN not matches(?no, "") DO
+      LET ?noLabelLang= setLangTag(?no, "no")
+  ;
+   WHEN not matches(?ro, "") DO
+      LET ?roLabelLang= setLangTag(?ro, "ro")
+  ;
+   WHEN not matches(?pl, "") DO
+      LET ?plLabelLang= setLangTag(?pl, "pl")
+  ;
+   WHEN not matches(?pt, "") DO
+      LET ?ptLabelLang= setLangTag(?pt, "pt")
+  ;
+   WHEN not matches(?sh, "") DO
+      LET ?shLabelLang= setLangTag(?sh, "sh")
+  ;
+   WHEN not matches(?sk, "") DO
+      LET ?skLabelLang= setLangTag(?sk, "sk")
+  ;
+   WHEN not matches(?sl, "") DO
+      LET ?slLabelLang= setLangTag(?sl, "sl")
+  ;
+   WHEN not matches(?sr, "") DO
+      LET ?srLabelLang= setLangTag(?sr, "sr")
+  ;
+   WHEN not matches(?sv, "") DO
+      LET ?svLabelLang= setLangTag(?sv, "sv")
+  ;
+   WHEN not matches(?tk, "") DO
+      LET ?tkLabelLang= setLangTag(?tk, "tk")
+  ;
+   WHEN not matches(?tr, "") DO
+      LET ?trLabelLang= setLangTag(?tr, "tr")
+  ;
+   WHEN not matches(?zh, "") DO
+      LET ?zhLabelLang= setLangTag(?zh, "zh")
+  ;
+    WHEN not matches(?uk, "") DO
+      LET ?ukLabelLang= setLangTag(?uk, "uk")
+  ;
+    WHEN not matches(?sq, "") DO
+      LET ?sqLabelLang= setLangTag(?sq, "sq")                                 
+}
+
+CONSTRUCT {
+  
+    
+    emergelModules:StandOrg a emergelModules:StandardizationOrganization ;
+                               rdfs:label "Standardization organizations" ;
+                               skos:prefLabel "Standardization organizations".          
+  
+  
+}
+
+CONSTRUCT {
+  ?standOrgResource a skos:Concept ;
+                      skos:inScheme emergelModules:StandOrg ;
+                      rdfs:label ?altlabel ;
+                      skos:prefLabel ?enlabel ;
+                      skos:prefLabel ?astlabel ;
+                      skos:prefLabel ?calabel ;
+                      skos:prefLabel ?altlabel ;
+                      skos:altLabel ?standOrg .
+}
+
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?arLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?azLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?beLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?bgLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?bsLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?csLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?daLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?etLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?eoLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?elLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?euLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?fiLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?frLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?glLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?heLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?huLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?hyLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?isLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?itLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?jaLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?kaLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?kkLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?koLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?ltLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?lvLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?mkLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?nlLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?noLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?roLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?ruLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?shLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?skLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?slLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?srLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?svLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?tkLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?trLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?plLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?hrLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?zhLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?ptLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?esLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?ukLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?sqLabelLang .
+}
+
+

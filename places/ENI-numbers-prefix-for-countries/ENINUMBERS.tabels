@@ -1,0 +1,50 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/uic_country_codes/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/uic_country_codes/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#> 
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ENICode,?country,?note] IN horizontal 
+    LET ?ENICodeResource = resource(concat("ENI_PREFIX_",?ENICode),emergelModules)
+    {
+  WHEN not matches(?country,"") DO
+    LET ?countryResource = resource(?country,euCountry)
+    ;
+    WHEN not matches(?note,"") DO
+    LET ?noteLabel= setLangTag(?note,"en")
+    }
+   
+
+CONSTRUCT {
+     
+    emergelModules:ENIPrefixList a emergelModules:Country ;
+                                      skos:prefLabel "ENI Country prefixes";
+                                      rdfs:label "ENI Country prefixes" .
+     
+}
+  
+CONSTRUCT {
+    ?ENICodeResource a skos:Concept ;
+                      skos:inScheme emergelModules:ENIPrefixList ;
+                      skos:notation ?ENICode ;
+                      skos:prefLabel ?ENICode ;
+                      rdfs:label ?ENICode ;
+                      emergel:codeOf ?countryResource.
+}
+CONSTRUCT {  
+    ?ENICodeResource emergel:codeOf ?countryResource.
+    ?countryResource emergel:hasCode ?ENICodeResource.
+   
+}
+
+CONSTRUCT{
+  ?ENICodeResource skos:note ?noteLabel.
+}

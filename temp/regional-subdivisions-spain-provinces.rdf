@@ -1,0 +1,1837 @@
+<rdf:RDF
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/regionsDEU/resource/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/regionsDEU/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_HU">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Huesca"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-HU</skos:prefLabel>
+    <rdfs:label>ES-HU</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_GU">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Guadalajara"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-GU</skos:prefLabel>
+    <rdfs:label>ES-GU</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_CC">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Cceres"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-CC</skos:prefLabel>
+    <rdfs:label>ES-CC</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_SE">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Sevilla"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-SE</skos:prefLabel>
+    <rdfs:label>ES-SE</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Zaragoza">
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="ca">Saragossa</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Saragossa</skos:prefLabel>
+    <rdfs:label>Zaragoza</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_Z"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES243"/>
+    <skos:prefLabel xml:lang="an">Zaragoza</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Zaragoza</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Zaragoza</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Zaragoza</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Zaragoza</skos:prefLabel>
+    <skos:prefLabel>Zaragoza</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_AR"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_PV">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_VizcayaBizkaia"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_GuipzcoaGipuzkoa"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_lavaAraba"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_M">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Madrid"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-M</skos:prefLabel>
+    <rdfs:label>ES-M</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES242">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES24"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Teruel"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES61">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES614"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES618"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES611"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES615"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES613"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES617"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES612"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES616"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES415">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES41"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Salamanca"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES421">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES42"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Albacete"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES11">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES114"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES113"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES112"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES111"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_V">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ValenciaValncia"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-V</skos:prefLabel>
+    <rdfs:label>ES-V</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_CR">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_CiudadReal"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-CR</skos:prefLabel>
+    <rdfs:label>ES-CR</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_MD">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Madrid"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Len">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_LE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel xml:lang="an">Leyón</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">León</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">León</skos:prefLabel>
+    <skos:prefLabel>León</skos:prefLabel>
+    <rdfs:label>León</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="ca">Lleó</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CL"/>
+    <skos:prefLabel xml:lang="eu">Leon</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Leon</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES413"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="ast">Llión</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Cuenca">
+    <skos:prefLabel xml:lang="es">Cuenca</skos:prefLabel>
+    <skos:prefLabel>Cuenca</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Cuenca</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES423"/>
+    <skos:prefLabel xml:lang="ca">Conca</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_CU"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CM"/>
+    <rdfs:label>Cuenca</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel xml:lang="an">Cuenca</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Cuenca</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Cuenca</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Cuenca</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_CM">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Toledo"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Guadalajara"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Cuenca"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_CiudadReal"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Albacete"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES513">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES51"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Lleida"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_CS">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_CastellnCastell"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-CS</skos:prefLabel>
+    <rdfs:label>ES-CS</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_NavarraNafarroa">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_NC"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES220"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_NA"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="an">Navarra</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Navarra</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Navarra</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Navarra</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Navarra</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Navarra</skos:prefLabel>
+    <rdfs:label>Navarra / Nafarroa</rdfs:label>
+    <skos:prefLabel xml:lang="eu">Nafarroa</skos:prefLabel>
+    <skos:prefLabel>Navarra / Nafarroa</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Balears">
+    <skos:prefLabel xml:lang="ca">Illes Balears</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_PM"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel xml:lang="ast">Islles Baleares</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Baleares</skos:prefLabel>
+    <skos:prefLabel xml:lang="an">Islas Balears</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Illas Baleares</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Illas Balearas</skos:prefLabel>
+    <rdfs:label>Balears</rdfs:label>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_IB"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel>Balears</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES530"/>
+    <skos:prefLabel xml:lang="eu">Balear Uharteak</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_CastellnCastell">
+    <skos:prefLabel xml:lang="gl">Castelló</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Castelló</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Castelló</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Castelló</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_VC"/>
+    <skos:prefLabel>Castellón / Castelló</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES522"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel xml:lang="eu">Castello</skos:prefLabel>
+    <skos:note xml:lang="en">Province</skos:note>
+    <rdfs:label>Castellón / Castelló</rdfs:label>
+    <skos:prefLabel xml:lang="an">Castellón</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Castellón</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_CS"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Murcia">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES621"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_MC"/>
+    <rdfs:label>Murcia</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_MU"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="eu">Murtziako Erkidegoa</skos:prefLabel>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="oc">Múrcia</skos:prefLabel>
+    <skos:prefLabel xml:lang="an">Murcia</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Murcia</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Murcia</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Murcia</skos:prefLabel>
+    <skos:prefLabel>Murcia</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Múrcia</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES212">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES21"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_GuipzcoaGipuzkoa"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES523">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES52"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ValenciaValncia"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_L">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Lleida"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-L</skos:prefLabel>
+    <rdfs:label>ES-L</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ESProvinceList">
+    <skos:prefLabel>Spanish provinces</skos:prefLabel>
+    <rdfs:label>Spanish provinces</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES422">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES42"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_CiudadReal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES241">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES24"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Huesca"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES416">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES41"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Segovia"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES62">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES621"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES12">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES120"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_AB">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Albacete"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-AB</skos:prefLabel>
+    <rdfs:label>ES-AB</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_vila">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_AV"/>
+    <skos:prefLabel xml:lang="ca">Àvila</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES411"/>
+    <skos:prefLabel xml:lang="an">Ávila</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Ávila</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Ávila</skos:prefLabel>
+    <rdfs:label>Ávila</rdfs:label>
+    <skos:prefLabel xml:lang="es">Ávila</skos:prefLabel>
+    <skos:prefLabel>Ávila</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Ávila</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Avila</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CL"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:note xml:lang="en">Province</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES512">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES51"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Girona"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_CN">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_SantaCruzdeTenerife"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_LasPalmas"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_NA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_NavarraNafarroa"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-NA</skos:prefLabel>
+    <rdfs:label>ES-NA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_ZA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Zamora"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-ZA</skos:prefLabel>
+    <rdfs:label>ES-ZA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_lavaAraba">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_VI"/>
+    <skos:prefLabel xml:lang="an">Alava</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Alava</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Àlaba</skos:prefLabel>
+    <skos:note xml:lang="en">Province</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES211"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel>Álava / Araba</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Araba</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <rdfs:label>Álava / Araba</rdfs:label>
+    <skos:prefLabel xml:lang="gl">Álava</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Álava</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Álava</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_PV"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES522">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES52"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_CastellnCastell"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_IB">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Balears"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Cdiz">
+    <skos:prefLabel xml:lang="eu">Cadiz</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_AN"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES612"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_CA"/>
+    <rdfs:label>Cádiz</rdfs:label>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="an">Cádiz</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Cádiz</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Cádiz</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Cádiz</skos:prefLabel>
+    <skos:prefLabel>Cádiz</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="ca">Cadis</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Cadis</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES211">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES21"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_lavaAraba"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Almera">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label>Almería</rdfs:label>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_AN"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="gl">Almería</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Almería</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Almería</skos:prefLabel>
+    <skos:prefLabel>Almería</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Almeria</skos:prefLabel>
+    <skos:prefLabel xml:lang="an">Almería</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Almeria</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Almeria</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES611"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_AL"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES23">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES230"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_SG">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Segovia"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-SG</skos:prefLabel>
+    <rdfs:label>ES-SG</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_PO">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Pontevedra"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-PO</skos:prefLabel>
+    <rdfs:label>ES-PO</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Badajoz">
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES431"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel xml:lang="gl">Badaxoz</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_EX"/>
+    <skos:prefLabel>Badajoz</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Badajoz</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="an">Badajoz</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Badajoz</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Badajoz</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Badajoz</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Badajoz</skos:prefLabel>
+    <rdfs:label>Badajoz</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_BA"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_O">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Asturias"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-O</skos:prefLabel>
+    <rdfs:label>ES-O</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_AN">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Sevilla"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Mlaga"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Jan"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Huelva"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Granada"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Crdoba"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Cdiz"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Almera"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES43">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES432"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES431"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES300">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES30"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Madrid"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Tarragona">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CT"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="an">Tarragona</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Tarragona</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Tarragona</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Tarragona</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Tarragona</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Tarragona</skos:prefLabel>
+    <skos:prefLabel>Tarragona</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Tarragona</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_T"/>
+    <rdfs:label>Tarragona</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES514"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES13">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES130"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Valladolid">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="oc">Valhadolid</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CL"/>
+    <skos:prefLabel xml:lang="an">Valladolit</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel xml:lang="gl">Valladolid</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Valladolid</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Valladolid</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Valladolid</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Valladolid</skos:prefLabel>
+    <skos:prefLabel>Valladolid</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_VA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES418"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <rdfs:label>Valladolid</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES423">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES42"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Cuenca"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES413">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES41"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Len"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES511">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES51"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Barcelona"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES220">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES22"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_NavarraNafarroa"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_BA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Badajoz"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-BA</skos:prefLabel>
+    <rdfs:label>ES-BA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_CA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Cdiz"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-CA</skos:prefLabel>
+    <rdfs:label>ES-CA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_GuipzcoaGipuzkoa">
+    <skos:prefLabel xml:lang="oc">Guipuscoa</skos:prefLabel>
+    <skos:note xml:lang="en">Province</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_PV"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES212"/>
+    <skos:prefLabel xml:lang="gl">Guipúscoa</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Guipúscoa</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel>Guipúzcoa / Gipuzkoa</skos:prefLabel>
+    <skos:prefLabel xml:lang="an">Guipuzcua</skos:prefLabel>
+    <rdfs:label>Guipúzcoa / Gipuzkoa</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_SS"/>
+    <skos:prefLabel xml:lang="eu">Gipuzkoa</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel xml:lang="ast">Guipúzcoa</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Guipúzcoa</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES530">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES53"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Balears"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES114">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES11"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Pontevedra"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_CiudadReal">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CM"/>
+    <rdfs:label>Ciudad Real</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES422"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_CR"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel xml:lang="an">Ciudad Real</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Ciudad Real</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Ciudad Real</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Ciudad Real</skos:prefLabel>
+    <skos:prefLabel>Ciudad Real</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Ciudad Real</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Ciudá Real</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Cidade Real</skos:prefLabel>
+    <skos:note xml:lang="en">Province</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_CB">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Cantabria"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Burgos">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES412"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_BU"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="an">Burgos</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Burgos</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Burgos</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Burgos</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Burgos</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Burgos</skos:prefLabel>
+    <skos:prefLabel>Burgos</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Burgos</skos:prefLabel>
+    <rdfs:label>Burgos</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CL"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_BI">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_VizcayaBizkaia"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-BI</skos:prefLabel>
+    <rdfs:label>ES-BI</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Segovia">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CL"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <rdfs:label>Segovia</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES416"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_SG"/>
+    <skos:prefLabel xml:lang="oc">Segòvia</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Segòvia</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="gl">Segovia</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Segovia</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Segovia</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Segovia</skos:prefLabel>
+    <skos:prefLabel>Segovia</skos:prefLabel>
+    <skos:prefLabel xml:lang="an">Segovia</skos:prefLabel>
+    <skos:note xml:lang="en">Province</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_GA">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Pontevedra"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Ourense"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Lugo"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ACorua"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES24">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES243"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES242"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES241"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Madrid">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <rdfs:label>Madrid</rdfs:label>
+    <skos:prefLabel xml:lang="an">Madrit</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_MD"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_M"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES300"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="gl">Madrid</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Madrid</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Madrid</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Madrid</skos:prefLabel>
+    <skos:prefLabel>Madrid</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Madrilgo Erkidegoa</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Madrid</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_EX">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Cceres"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Badajoz"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Lleida">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <rdfs:label>Lleida</rdfs:label>
+    <skos:prefLabel xml:lang="an">Leida</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES513"/>
+    <skos:prefLabel xml:lang="es">Lérida</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_L"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="ast">Lleida</skos:prefLabel>
+    <skos:prefLabel>Lleida</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Lleida</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Lleida</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Lleida</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="oc">Lhèida</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CT"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_TF">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_SantaCruzdeTenerife"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-TF</skos:prefLabel>
+    <rdfs:label>ES-TF</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES120">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES12"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Asturias"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES424">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES42"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Guadalajara"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_VA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Valladolid"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-VA</skos:prefLabel>
+    <rdfs:label>ES-VA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES414">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES41"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Palencia"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Palencia">
+    <skos:prefLabel xml:lang="ca">Palència</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_P"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES414"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel xml:lang="an">Palencia</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Palencia</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Palencia</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Palencia</skos:prefLabel>
+    <skos:prefLabel>Palencia</skos:prefLabel>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CL"/>
+    <rdfs:label>Palencia</rdfs:label>
+    <skos:prefLabel xml:lang="eu">Palentzia</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Paléncia</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_CL">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Zamora"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Valladolid"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Soria"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Segovia"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Salamanca"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Palencia"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Len"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Burgos"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_vila"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_TO">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Toledo"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-TO</skos:prefLabel>
+    <rdfs:label>ES-TO</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ESProvinceISOCodeList">
+    <skos:prefLabel>Spanish province ISO codes</skos:prefLabel>
+    <rdfs:label>Spanish province ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_LU">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Lugo"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-LU</skos:prefLabel>
+    <rdfs:label>ES-LU</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES213">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES21"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_VizcayaBizkaia"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_RI">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_LaRioja"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_MU">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Murcia"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-MU</skos:prefLabel>
+    <rdfs:label>ES-MU</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_NC">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_NavarraNafarroa"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/ESP">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_VizcayaBizkaia"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Guadalajara"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Segovia"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Ourense"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Sevilla"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ValenciaValncia"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Lugo"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_GuipzcoaGipuzkoa"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Jan"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Palencia"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_LaRioja"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Len"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_LasPalmas"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Asturias"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Mlaga"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Albacete"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_CiudadReal"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Barcelona"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ACorua"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Crdoba"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Lleida"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Huesca"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Balears"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Burgos"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Zaragoza"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_lavaAraba"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_CastellnCastell"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Granada"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Zamora"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_NavarraNafarroa"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Cantabria"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Almera"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Huelva"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Toledo"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Cdiz"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Madrid"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Valladolid"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Pontevedra"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Murcia"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_SantaCruzdeTenerife"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Tarragona"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Soria"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_vila"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Cceres"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Badajoz"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Girona"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_AlicanteAlacant"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Teruel"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Salamanca"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Cuenca"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Zamora">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES419"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CL"/>
+    <rdfs:label>Zamora</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel>Zamora</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="oc">Zamora</skos:prefLabel>
+    <skos:prefLabel xml:lang="an">Zamora</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Zamora</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Zamora</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Zamora</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Zamora</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Zamora</skos:prefLabel>
+    <skos:note xml:lang="en">Province</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_ZA"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_SO">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Soria"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-SO</skos:prefLabel>
+    <rdfs:label>ES-SO</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES617">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES61"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Mlaga"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Mlaga">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_AN"/>
+    <skos:prefLabel xml:lang="ca">Màlaga</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_MA"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES617"/>
+    <skos:prefLabel xml:lang="an">Malaga</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Malaga</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Malaga</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Málaga</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Málaga</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Málaga</skos:prefLabel>
+    <skos:prefLabel>Málaga</skos:prefLabel>
+    <rdfs:label>Málaga</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES701">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES70"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_LasPalmas"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_MA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Mlaga"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-MA</skos:prefLabel>
+    <rdfs:label>ES-MA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Albacete">
+    <skos:prefLabel xml:lang="gl">Albacete</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Albacete</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Albacete</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Albacete</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Albacete</skos:prefLabel>
+    <skos:prefLabel>Albacete</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Albacete</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label>Albacete</rdfs:label>
+    <skos:note xml:lang="en">Province</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_AB"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CM"/>
+    <skos:prefLabel xml:lang="an">Albacet</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES421"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES113">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES11"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Ourense"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_GC">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_LasPalmas"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-GC</skos:prefLabel>
+    <rdfs:label>ES-GC</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_SantaCruzdeTenerife">
+    <skos:prefLabel xml:lang="eu">Santa Cruz Tenerifekoa</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CN"/>
+    <rdfs:label>Santa Cruz de Tenerife</rdfs:label>
+    <skos:note xml:lang="en">Province</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES702"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel xml:lang="an">Santa Cruz de Tenerife</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Santa Cruz de Tenerife</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Santa Cruz de Tenerife</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Santa Cruz de Tenerife</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Santa Cruz de Tenerife</skos:prefLabel>
+    <skos:prefLabel>Santa Cruz de Tenerife</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Santa Cruz de Tenerife</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_TF"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Sevilla">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_AN"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES618"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label>Sevilla</rdfs:label>
+    <skos:prefLabel xml:lang="oc">Sevilha</skos:prefLabel>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel xml:lang="an">Sevilla</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Sevilla</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Sevilla</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Sevilla</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Sevilla</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Sevilla</skos:prefLabel>
+    <skos:prefLabel>Sevilla</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_SE"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES41">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES413"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES419"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES414"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES411"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES412"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES417"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES418"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES415"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES416"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES431">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES43"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Badajoz"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_Z">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Zaragoza"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-Z</skos:prefLabel>
+    <rdfs:label>ES-Z</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Huelva">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_H"/>
+    <rdfs:label>Huelva</rdfs:label>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_AN"/>
+    <skos:prefLabel xml:lang="oc">Huelva</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Huelva</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Huelva</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Huelva</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Huelva</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Huelva</skos:prefLabel>
+    <skos:prefLabel>Huelva</skos:prefLabel>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="an">Uelba</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES615"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES425">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES42"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Toledo"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_H">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Huelva"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-H</skos:prefLabel>
+    <rdfs:label>ES-H</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES411">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES41"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_vila"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_AlicanteAlacant">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_A"/>
+    <rdfs:label>Alicante / Alacant</rdfs:label>
+    <skos:prefLabel>Alicante / Alacant</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_VC"/>
+    <skos:prefLabel xml:lang="oc">Alacant</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Alacant</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Alacant</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Alacant</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Alacant</skos:prefLabel>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="an">Alicant</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Alicante</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES521"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES130">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES13"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Cantabria"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_TE">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Teruel"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-TE</skos:prefLabel>
+    <rdfs:label>ES-TE</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES613">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES61"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Crdoba"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES21">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES213"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES212"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES211"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES419">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES41"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Zamora"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_VI">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_lavaAraba"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-VI</skos:prefLabel>
+    <rdfs:label>ES-VI</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_PM">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Balears"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-PM</skos:prefLabel>
+    <rdfs:label>ES-PM</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Guadalajara">
+    <rdfs:label>Guadalajara</rdfs:label>
+    <skos:prefLabel xml:lang="gl">Guadalaxara</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CM"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_GU"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="eu">Guadalajara</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Guadalajara</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Guadalajara</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Guadalajara</skos:prefLabel>
+    <skos:prefLabel>Guadalajara</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Guadalajara</skos:prefLabel>
+    <skos:prefLabel xml:lang="an">Guadalachara</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES424"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_CO">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Crdoba"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-CO</skos:prefLabel>
+    <rdfs:label>ES-CO</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_GI">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Girona"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-GI</skos:prefLabel>
+    <rdfs:label>ES-GI</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ACorua">
+    <skos:prefLabel xml:lang="es">La Coruña</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="eu">Coruña</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">La Coronha</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_GA"/>
+    <rdfs:label>A Coruña</rdfs:label>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES111"/>
+    <skos:prefLabel xml:lang="an">A Corunya</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_C"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel>A Coruña</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">A Coruña</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">A Coruña</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">A Coruña</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES618">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES61"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Sevilla"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES112">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES11"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Lugo"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Granada">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES614"/>
+    <rdfs:label>Granada</rdfs:label>
+    <skos:prefLabel xml:lang="gl">Granda</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_AN"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel xml:lang="ast">Granada</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Granada</skos:prefLabel>
+    <skos:prefLabel>Granada</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Granada</skos:prefLabel>
+    <skos:prefLabel xml:lang="an">Granada</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Granada</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Granada</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_GR"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_P">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Palencia"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-P</skos:prefLabel>
+    <rdfs:label>ES-P</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES42">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES425"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES424"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES423"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES422"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES421"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES432">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES43"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Cceres"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES621">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES62"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Murcia"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_LO">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_LaRioja"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-LO</skos:prefLabel>
+    <rdfs:label>ES-LO</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Lugo">
+    <skos:note xml:lang="en">Province</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES112"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_LU"/>
+    <rdfs:label>Lugo</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel xml:lang="an">Lugo</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Lugo</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Lugo</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Lugo</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Lugo</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Lugo</skos:prefLabel>
+    <skos:prefLabel>Lugo</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Lugo</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_GA"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Girona">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_GI"/>
+    <skos:prefLabel>Girona</skos:prefLabel>
+    <rdfs:label>Girona</rdfs:label>
+    <skos:prefLabel xml:lang="oc">Girona</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Xirona</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Girona</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Girona</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Girona</skos:prefLabel>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="es">Gerona</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES512"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CT"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel xml:lang="an">Chirona</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES53">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES530"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES412">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES41"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Burgos"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES614">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES61"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Granada"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_AS">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Asturias"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_A">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_AlicanteAlacant"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-A</skos:prefLabel>
+    <rdfs:label>ES-A</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Salamanca">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES415"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel xml:lang="an">Salamanca</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Salamanca</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Salamanca</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Salamanca</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Salamanca</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Salamanca</skos:prefLabel>
+    <rdfs:label>Salamanca</rdfs:label>
+    <skos:prefLabel>Salamanca</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Salamanca</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CL"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_SA"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES22">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES220"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ValenciaValncia">
+    <rdfs:label>Valencia / València</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel>Valencia / València</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_VC"/>
+    <skos:prefLabel xml:lang="an">Valencia</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Valencia</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Valencia</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES523"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="ast">València</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">València</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel xml:lang="oc">Valéncia</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Valentzia</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_V"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_LaRioja">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="ast">La Rioxa</skos:prefLabel>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="gl">A Rioxa</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_RI"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES230"/>
+    <skos:prefLabel xml:lang="eu">Errioxa</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel xml:lang="an">A Riocha</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_LO"/>
+    <skos:prefLabel xml:lang="ca">La Rioja</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">La Rioja</skos:prefLabel>
+    <rdfs:label>La Rioja</rdfs:label>
+    <skos:prefLabel>La Rioja</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">La Rioja</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_BU">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Burgos"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-BU</skos:prefLabel>
+    <rdfs:label>ES-BU</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_B">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Barcelona"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-B</skos:prefLabel>
+    <rdfs:label>ES-B</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES615">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES61"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Huelva"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES521">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES52"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_AlicanteAlacant"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_CU">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Cuenca"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-CU</skos:prefLabel>
+    <rdfs:label>ES-CU</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Huesca">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES241"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel xml:lang="ca">Osca</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <rdfs:label>Huesca</rdfs:label>
+    <skos:note xml:lang="en">Province</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="oc">Òsca</skos:prefLabel>
+    <skos:prefLabel xml:lang="an">Uesca</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Uesca</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_HU"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_AR"/>
+    <skos:prefLabel xml:lang="gl">Huesca</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Huesca</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Huesca</skos:prefLabel>
+    <skos:prefLabel>Huesca</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES111">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES11"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ACorua"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Asturias">
+    <skos:prefLabel xml:lang="an">Asturias</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Astúries</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Asturias</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Asturias</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Asturias</skos:prefLabel>
+    <skos:prefLabel>Asturias</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel xml:lang="ast">Asturies</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_O"/>
+    <skos:prefLabel xml:lang="oc">Astúrias</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_AS"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES120"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <rdfs:label>Asturias</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_LasPalmas">
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="ast">Les Palmes</skos:prefLabel>
+    <rdfs:label>Las Palmas</rdfs:label>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CN"/>
+    <skos:prefLabel xml:lang="an">Las Palmas</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Las Palmas</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Las Palmas</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Las Palmas</skos:prefLabel>
+    <skos:prefLabel>Las Palmas</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Las Palmas</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES701"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_GC"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel xml:lang="gl">As Palmas</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Cantabria">
+    <skos:prefLabel xml:lang="an">Cantabria</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Cantabria</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Cantabria</skos:prefLabel>
+    <rdfs:label>Cantabria</rdfs:label>
+    <skos:prefLabel xml:lang="es">Cantabria</skos:prefLabel>
+    <skos:prefLabel>Cantabria</skos:prefLabel>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel xml:lang="ca">Cantàbria</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Cantàbria</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Kantabria</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CB"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES130"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_S"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_VizcayaBizkaia">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_PV"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel>Vizcaya / Bizkaia</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Vizcaya</skos:prefLabel>
+    <skos:prefLabel xml:lang="an">Vizcaya</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Vizcaya</skos:prefLabel>
+    <rdfs:label>Vizcaya / Bizkaia</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_BI"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES213"/>
+    <skos:prefLabel xml:lang="eu">Bizkaia</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="oc">Biscaia</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Biscaia</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Biscaia</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Teruel">
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_AR"/>
+    <rdfs:label>Teruel</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel xml:lang="ca">Terol</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel xml:lang="oc">Teròl</skos:prefLabel>
+    <skos:prefLabel xml:lang="an">Teruel</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Teruel</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Teruel</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Teruel</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Teruel</skos:prefLabel>
+    <skos:prefLabel>Teruel</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES242"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_TE"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Toledo">
+    <skos:prefLabel xml:lang="gl">Toledo</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Toledo</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Toledo</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Toledo</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Toledo</skos:prefLabel>
+    <skos:prefLabel>Toledo</skos:prefLabel>
+    <rdfs:label>Toledo</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_TO"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CM"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES425"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel xml:lang="oc">Toledo</skos:prefLabel>
+    <skos:prefLabel xml:lang="an">Toledo</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Ourense">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_OR"/>
+    <skos:prefLabel xml:lang="ast">Ourense</skos:prefLabel>
+    <skos:prefLabel>Ourense</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Ourense</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Ourense</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Ourense</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_GA"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES113"/>
+    <skos:prefLabel xml:lang="an">Orense</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Orense</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Orense</skos:prefLabel>
+    <rdfs:label>Ourense</rdfs:label>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES52">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES523"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES522"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES521"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES230">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES23"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_LaRioja"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_T">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Tarragona"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-T</skos:prefLabel>
+    <rdfs:label>ES-T</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_AR">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Zaragoza"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Teruel"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Huesca"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_AL">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Almera"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-AL</skos:prefLabel>
+    <rdfs:label>ES-AL</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES417">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES41"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Soria"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_J">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Jan"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-J</skos:prefLabel>
+    <rdfs:label>ES-J</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_VC">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ValenciaValncia"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_CastellnCastell"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_AlicanteAlacant"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Cceres">
+    <rdfs:label>Cáceres</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_CC"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="oc">Cáceres</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Cáceres</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Cáceres</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Cáceres</skos:prefLabel>
+    <skos:prefLabel>Cáceres</skos:prefLabel>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_EX"/>
+    <skos:prefLabel xml:lang="an">Caceres</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Caceres</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES432"/>
+    <skos:prefLabel xml:lang="ca">Càceres</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES611">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES61"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Almera"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_GR">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Granada"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-GR</skos:prefLabel>
+    <rdfs:label>ES-GR</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES30">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES300"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_SA">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Salamanca"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-SA</skos:prefLabel>
+    <rdfs:label>ES-SA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_C">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ACorua"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-C</skos:prefLabel>
+    <rdfs:label>ES-C</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES616">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES61"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Jan"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_MC">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Murcia"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES243">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES24"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Zaragoza"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES702">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES70"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_SantaCruzdeTenerife"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_SS">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_GuipzcoaGipuzkoa"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-SS</skos:prefLabel>
+    <rdfs:label>ES-SS</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES70">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES702"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES701"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Jan">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_J"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:prefLabel xml:lang="ca">Jaén</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Xaén</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Jaén</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Jaén</skos:prefLabel>
+    <skos:prefLabel>Jaén</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Jaén</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Jaen</skos:prefLabel>
+    <skos:prefLabel xml:lang="an">Chaén</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <rdfs:label>Jaén</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_AN"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES616"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Barcelona">
+    <skos:note xml:lang="en">Province</skos:note>
+    <rdfs:label>Barcelona</rdfs:label>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CT"/>
+    <skos:prefLabel xml:lang="eu">Bartzelona</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES511"/>
+    <skos:prefLabel xml:lang="an">Barcelona</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Barcelona</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Barcelona</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Barcelona</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Barcelona</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel>Barcelona</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Barcelona</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_B"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Crdoba">
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:prefLabel xml:lang="eu">Kordoba</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES613"/>
+    <skos:prefLabel xml:lang="gl">Córdoba</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Córdoba</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Córdoba</skos:prefLabel>
+    <skos:prefLabel>Córdoba</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <rdfs:label>Córdoba</rdfs:label>
+    <skos:prefLabel xml:lang="oc">Còrdoa</skos:prefLabel>
+    <skos:prefLabel xml:lang="an">Cordoba</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_CO"/>
+    <skos:prefLabel xml:lang="ca">Còrdova</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_AN"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_S">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Cantabria"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-S</skos:prefLabel>
+    <rdfs:label>ES-S</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Soria">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <rdfs:label>Soria</rdfs:label>
+    <skos:prefLabel xml:lang="ca">Sòria</skos:prefLabel>
+    <skos:prefLabel xml:lang="an">Soria</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Soria</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Soria</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Soria</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Soria</skos:prefLabel>
+    <skos:prefLabel>Soria</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Soria</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_SO"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:note xml:lang="en">Province</skos:note>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CL"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES417"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES51">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES514"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES513"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES512"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES511"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_CT">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Tarragona"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Lleida"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Girona"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Barcelona"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_AV">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_vila"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-AV</skos:prefLabel>
+    <rdfs:label>ES-AV</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_Pontevedra">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_GA"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES114"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel xml:lang="an">Pontevedra</skos:prefLabel>
+    <skos:prefLabel xml:lang="gl">Pontevedra</skos:prefLabel>
+    <skos:prefLabel xml:lang="eu">Pontevedra</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Pontevedra</skos:prefLabel>
+    <skos:prefLabel xml:lang="ast">Pontevedra</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Pontevedra</skos:prefLabel>
+    <skos:prefLabel>Pontevedra</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Pontevedra</skos:prefLabel>
+    <rdfs:label>Pontevedra</rdfs:label>
+    <skos:note xml:lang="en">Province</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_PO"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES418">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES41"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Valladolid"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_LE">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Len"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-LE</skos:prefLabel>
+    <rdfs:label>ES-LE</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_PROVINCE_ISO_CODE_ES_OR">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Ourense"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESProvinceISOCodeList"/>
+    <skos:prefLabel>ES-OR</skos:prefLabel>
+    <rdfs:label>ES-OR</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES612">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES61"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Cdiz"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_ES514">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES51"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_PROVINCE_Tarragona"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

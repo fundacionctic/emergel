@@ -1,0 +1,169 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/regionsme/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/regionsme/resource/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1_CODE_LIST_CY0">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_CY00"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_CY000"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS1CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CYRegionISOCodeList">
+    <skos:prefLabel>Cypriot region ISO codes</skos:prefLabel>
+    <rdfs:label>Cypriot region ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CY_REGION_ISO_CODE_CY_03">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CY_REGION_CY_03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CYRegionISOCodeList"/>
+    <skos:prefLabel>CY-03</skos:prefLabel>
+    <rdfs:label>CY-03</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CY_REGION_ISO_CODE_CY_01">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CY_REGION_CY_01"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CYRegionISOCodeList"/>
+    <skos:prefLabel>CY-01</skos:prefLabel>
+    <rdfs:label>CY-01</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/CYP">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CY_REGION_CY_05"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CY_REGION_CY_02"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CY_REGION_CY_01"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CY_REGION_CY_03"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CY_REGION_CY_06"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CY_REGION_CY_04"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CY_REGION_ISO_CODE_CY_02">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CY_REGION_CY_02"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CYRegionISOCodeList"/>
+    <skos:prefLabel>CY-02</skos:prefLabel>
+    <rdfs:label>CY-02</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CY_REGION_CY_02">
+    <skos:altLabel xml:lang="tr">Leymosun</skos:altLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CYP"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CYRegionList"/>
+    <skos:altLabel xml:lang="el">Lemesós</skos:altLabel>
+    <skos:prefLabel xml:lang="en">Limassol</skos:prefLabel>
+    <skos:prefLabel xml:lang="tr">Limasol</skos:prefLabel>
+    <skos:prefLabel xml:lang="el">Λεμεσός</skos:prefLabel>
+    <rdfs:label>Λεμεσός</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CY_REGION_CY_03">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CYP"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CYRegionList"/>
+    <skos:altLabel xml:lang="el">Lárnaka</skos:altLabel>
+    <skos:prefLabel xml:lang="en">Larnaca</skos:prefLabel>
+    <skos:prefLabel xml:lang="tr">Larnaka</skos:prefLabel>
+    <skos:prefLabel xml:lang="el">Λάρνακα</skos:prefLabel>
+    <rdfs:label>Λάρνακα</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CY_REGION_ISO_CODE_CY_04">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CY_REGION_CY_04"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CYRegionISOCodeList"/>
+    <skos:prefLabel>CY-04</skos:prefLabel>
+    <rdfs:label>CY-04</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_CY00">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_CY0"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_CY000"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CY_REGION_CY_01">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CYP"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CYRegionList"/>
+    <skos:altLabel xml:lang="el">Lefkosía</skos:altLabel>
+    <skos:prefLabel xml:lang="en">Nicosia</skos:prefLabel>
+    <skos:prefLabel xml:lang="tr">Lefkoşa</skos:prefLabel>
+    <skos:prefLabel xml:lang="el">Λευκωσία</skos:prefLabel>
+    <rdfs:label>Λευκωσία</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CY_REGION_ISO_CODE_CY_05">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CY_REGION_CY_05"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CYRegionISOCodeList"/>
+    <skos:prefLabel>CY-05</skos:prefLabel>
+    <rdfs:label>CY-05</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CY_REGION_CY_05">
+    <skos:altLabel xml:lang="tr">Gazibaf</skos:altLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CYP"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CYRegionList"/>
+    <skos:altLabel xml:lang="el">Páfos</skos:altLabel>
+    <skos:prefLabel xml:lang="en">Paphos</skos:prefLabel>
+    <skos:prefLabel xml:lang="tr">Baf</skos:prefLabel>
+    <skos:prefLabel xml:lang="el">Πάφος</skos:prefLabel>
+    <rdfs:label>Πάφος</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CY_REGION_CY_04">
+    <skos:altLabel xml:lang="tr">Gazimağusa</skos:altLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CYP"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CYRegionList"/>
+    <skos:altLabel xml:lang="el">Ammóchostos</skos:altLabel>
+    <skos:prefLabel xml:lang="en">Famagusta</skos:prefLabel>
+    <skos:prefLabel xml:lang="tr">Mağusa</skos:prefLabel>
+    <skos:prefLabel xml:lang="el">Αμμόχωστος</skos:prefLabel>
+    <rdfs:label>Αμμόχωστος</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CY_REGION_CY_06">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CYP"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CYRegionList"/>
+    <skos:altLabel xml:lang="el">Kerýneia</skos:altLabel>
+    <skos:prefLabel xml:lang="en">Kyrenia</skos:prefLabel>
+    <skos:prefLabel xml:lang="tr">Girne</skos:prefLabel>
+    <skos:prefLabel xml:lang="el">Κερύvεια</skos:prefLabel>
+    <rdfs:label>Κερύvεια</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2CodeList">
+    <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_CY000">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_CY0"/>
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_CY00"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CYRegionList">
+    <skos:prefLabel>Regions of Cyprus</skos:prefLabel>
+    <rdfs:label>Regions of Cyprus</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CY_REGION_ISO_CODE_CY_06">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CY_REGION_CY_06"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CYRegionISOCodeList"/>
+    <skos:prefLabel>CY-06</skos:prefLabel>
+    <rdfs:label>CY-06</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

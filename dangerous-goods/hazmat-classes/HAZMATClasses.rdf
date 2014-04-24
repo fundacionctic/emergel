@@ -1,0 +1,247 @@
+<rdf:RDF
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/HAZMAT/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/HAZMAT/resource/"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:symbol="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_5">
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Oxidizing agents and organic peroxides</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_3">
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_3rouge3_blanc.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_3rouge3_noir.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/GHS-pictogram-flamme.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Flammable liquids</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/120px-UN_transport_pictogram_-_1.6.gif">
+    <skos:note xml:lang="en">The asterisk is replaced by the compatibility code</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_1.6">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/120px-UN_transport_pictogram_-_1.6.gif"/>
+    <skos:note xml:lang="en">no storage pictogram required</skos:note>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Explosives, extremely insensitive, no mass explosions</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">1.6</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_1.1">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_1.1.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/GHS-pictogram-explos.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Mass explossion possible</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">1.1</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_7">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_7A.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Radioactive</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_4.1">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_4.1stripes.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/GHS-pictogram-flamme.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Flammable solids</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">4.1</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_1.3">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_1.3.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/GHS-pictogram-explos.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Fire, minor blast</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">1.3</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_1.3.gif">
+    <skos:note xml:lang="en">The asterisks are replaced by the class number and compatibility code</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_4.3">
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_4.3bleu4_blanc.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_4.3bleu4_noir.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/GHS-pictogram-flamme.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Dangerous when wet</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">4.3</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_9">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_9.svg"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/GHS-pictogram-pollu.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Miscellaneous</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMATClassClassification">
+    <rdfs:label>HAZMAT classes</rdfs:label>
+    <skos:prefLabel>HAZMAT classes</skos:prefLabel>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#DangerousGood"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_6.2">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_6.2.svg"/>
+    <skos:note xml:lang="en">no pictogram required</skos:note>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Biohazard</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">6.2</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_5.2">
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_5.2red_blanc.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_5.2red_noir.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/GHS-pictogram-flamme.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Organic peroxides</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">5.2</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/120px-UN_transport_pictogram_-_1.5.gif">
+    <skos:note xml:lang="en">The asterisk is replaced by the compatibility code</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_4">
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Flammable Solids</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_2">
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Gases</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_1.2">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_1.2.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/GHS-pictogram-explos.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Proyection but not mass explosion</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">1.2</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_1.1.gif">
+    <skos:note xml:lang="en">The asterisks are replaced by the class number and compatibility code</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_1.5">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/120px-UN_transport_pictogram_-_1.5.gif"/>
+    <skos:note xml:lang="en">no storage pictogram required</skos:note>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Blasting agent, very insensitive</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">1.5</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_6.1">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_6.1.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/GHS-pictogram-skull.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Poison</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">6.1</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_1.4">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/120px-UN_transport_pictogram_-_1.4.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/GHS-pictogram-explos.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Minor explosion hazard</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">1.4</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_1">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/GHS-pictogram-explos.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Explosives</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_6">
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Toxic and infectious substances</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_8">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_8acide.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/GHS-pictogram-acid.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Corrosive substance</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_4.2">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_4.2blan-red.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/GHS-pictogram-flamme.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Expontaneously combustible</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">4.2</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_1.2.gif">
+    <skos:note xml:lang="en">The asterisks are replaced by the class number and compatibility code</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_5.1">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_5.1jaune.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/GHS-pictogram-rondflam.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Oxidizers</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">5.1</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/120px-UN_transport_pictogram_-_1.4.gif">
+    <skos:note xml:lang="en">The asterisk is replaced by the compatibility code incomplete</skos:note>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_2.2">
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_2.2.vert_blanc.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_2.2_vert_noir.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/GHS-pictogram-rondflam.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Oxidizing gases-gases under pressure</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">2.2</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HAZMAT_CLASS_CODE_2.1">
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_2.1.rouge2_blanc.jpg"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/ADR_2.1.rouge2_noir.gif"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictograms/GHS-pictogram-flamme.svg"/>
+    <skos:related rdf:resource="http://www.eionet.europa.eu/gemet/concept/3065"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HAZMATClassClassification"/>
+    <rdfs:label xml:lang="en">Flammable Gases</rdfs:label>
+    <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#double">2.1</skos:notation>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

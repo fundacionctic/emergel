@@ -1,0 +1,134 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix emergelModules: <http://purl.org/emergel/modules#> .
+@prefix emergel: <http://purl.org/emergel/core#> .
+
+ 
+   emergel:AviationAccident skos:related <http://www.eionet.europa.eu/gemet/concept/277> ;
+                           skos:related <http://www.eionet.europa.eu/gemet/concept/253> ;
+                           skos:related <http://www.eionet.europa.eu/gemet/concept/6059> ;
+                           skos:related <http://www.eionet.europa.eu/gemet/concept/289> ;
+                           skos:related <http://www.eionet.europa.eu/gemet/concept/4971> .
+  
+  emergel:VehicleCollision skos:broader <http://www.eionet.europa.eu/gemet/concept/8583> ;
+                           skos:related <http://www.eionet.europa.eu/gemet/concept/7282>.
+  
+  emergel:RoadTrafficAccident skos:exactMatch <http://www.eionet.europa.eu/gemet/concept/8583> ;
+                              skos:related <http://www.eionet.europa.eu/gemet/concept/7282>.
+  
+  emergel:Derailment skos:related <http://www.eionet.europa.eu/gemet/concept/8606> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/6941> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/6942> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/11276> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/6941> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/6940>.
+  
+  emergel:CurveDerailment skos:related <http://www.eionet.europa.eu/gemet/concept/8606> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/6941> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/6942> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/11276> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/6941> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/6940>.
+
+  emergel:JunctionDerailment skos:related <http://www.eionet.europa.eu/gemet/concept/8606> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/6941> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/6942> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/11276> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/6941> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/6940>.
+  
+  emergel:PlainTrackDerailment skos:related <http://www.eionet.europa.eu/gemet/concept/8606> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/6941> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/6942> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/11276> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/6941> ;
+                               skos:related <http://www.eionet.europa.eu/gemet/concept/6940>.
+  
+  emergel:TrainWreck skos:related <http://www.eionet.europa.eu/gemet/concept/8606> ;
+                     skos:related <http://www.eionet.europa.eu/gemet/concept/6941> ;
+                     skos:related <http://www.eionet.europa.eu/gemet/concept/6942> ;
+                     skos:related <http://www.eionet.europa.eu/gemet/concept/11276> ;
+                     skos:related <http://www.eionet.europa.eu/gemet/concept/6941> ;
+                     skos:related <http://www.eionet.europa.eu/gemet/concept/6940>.
+
+  emergel:ShipAccident skos:related <http://www.eionet.europa.eu/gemet/concept/7654> ;
+                       skos:related <http://www.eionet.europa.eu/gemet/concept/9245> ;
+                       skos:related <http://www.eionet.europa.eu/gemet/concept/3481> ;
+                       skos:exactMatch <http://www.eionet.europa.eu/gemet/concept/7659>.
+  
+  emergel:ShipCollision skos:related <http://www.eionet.europa.eu/gemet/concept/7654>;
+                        skos:broader <http://www.eionet.europa.eu/gemet/concept/7659>.
+  
+  emergel:ShipFire skos:related <http://www.eionet.europa.eu/gemet/concept/7654> ;
+                        skos:broader <http://www.eionet.europa.eu/gemet/concept/7659>.
+    
+  emergel:ShipGrounding skos:related <http://www.eionet.europa.eu/gemet/concept/7654> ;
+                        skos:broader <http://www.eionet.europa.eu/gemet/concept/7659>.
+
+  emergel:IcebergCollision skos:related <http://www.eionet.europa.eu/gemet/concept/7654> ;
+                           skos:broader <http://www.eionet.europa.eu/gemet/concept/7659>.
+  
+  emergel:WhaleCollision skos:related <http://www.eionet.europa.eu/gemet/concept/7654> ;
+                         skos:broader <http://www.eionet.europa.eu/gemet/concept/7659>.
+  
+  emergel:VolcanoEruption skos:related <http://www.eionet.europa.eu/gemet/concept/9004> ;
+                          skos:related <http://www.eionet.europa.eu/gemet/concept/3650> ;
+                          skos:related <http://www.eionet.europa.eu/gemet/concept/12721> .
+  
+  emergel:EarthQuake skos:exactMatch <http://www.eionet.europa.eu/gemet/concept/2402> ;
+                     skos:related <http://www.eionet.europa.eu/gemet/concept/3650> .
+  
+  emergel:FireAndExplosion skos:related <http://www.eionet.europa.eu/gemet/concept/3061> ;
+                           skos:narrower <http://www.eionet.europa.eu/gemet/concept/3212> ;
+                           skos:narrower <http://www.eionet.europa.eu/gemet/concept/3058> ;
+                           skos:related <http://www.eionet.europa.eu/gemet/concept/3218> ;
+                           skos:related <http://www.eionet.europa.eu/gemet/concept/3220> ;
+                           skos:related <http://www.eionet.europa.eu/gemet/concept/3226> . 
+  
+  emergel:Fire skos:related <http://www.eionet.europa.eu/gemet/concept/3061> ;
+               skos:closeMatch <http://www.eionet.europa.eu/gemet/concept/3212> ;
+               skos:related <http://www.eionet.europa.eu/gemet/concept/3218> ;
+               skos:related <http://www.eionet.europa.eu/gemet/concept/3220> ;
+               skos:related <http://www.eionet.europa.eu/gemet/concept/3226> . 
+
+  emergel:Moorfire skos:related <http://www.eionet.europa.eu/gemet/concept/3061> ;
+                   skos:exactMatch <http://www.eionet.europa.eu/gemet/concept/3212> ;
+                   skos:related <http://www.eionet.europa.eu/gemet/concept/3218> ;
+                   skos:related <http://www.eionet.europa.eu/gemet/concept/3220> ;
+                   skos:related <http://www.eionet.europa.eu/gemet/concept/3226> . 
+
+  emergel:Wildfire skos:related <http://www.eionet.europa.eu/gemet/concept/3061> ;
+                   skos:closeMatch <http://www.eionet.europa.eu/gemet/concept/3212> ;
+                   skos:related <http://www.eionet.europa.eu/gemet/concept/3218> ;
+                   skos:related <http://www.eionet.europa.eu/gemet/concept/3220> ;
+                   skos:related <http://www.eionet.europa.eu/gemet/concept/3226> . 
+
+  emergel:Flood skos:exactMatch <http://www.eionet.europa.eu/gemet/concept/3298> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/3300> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/3301> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/5196> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/12122> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/12687> .
+
+  emergel:Storm skos:exactMatch <http://www.eionet.europa.eu/gemet/concept/8115> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/8117> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/5196> . 
+
+  emergel:Tornado skos:exactMatch <http://www.eionet.europa.eu/gemet/concept/8516> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/5193> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/5196> . 
+
+  emergel:Drought skos:exactMatch <http://www.eionet.europa.eu/gemet/concept/2347> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/8117> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/2350> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/5196> . 
+
+  emergel:Disaster skos:exactMatch <http://www.eionet.europa.eu/gemet/concept/2215> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/2216> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/2219> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/2221> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/2222> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/12849> ;
+                skos:related <http://www.eionet.europa.eu/gemet/concept/2220> . 
