@@ -1,0 +1,95 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/hazmatsuits/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/hazmatsuits/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?europeanhazmatsuit,?EUcalabel,?EUfrlabel,?EUdalabel,?EUdelabel,?EUeslabel,?EUnllabel,?EUptlabel,?EUennote,?EUfrnote,?americanhazmatsuit,?USAcalabel,?USAfrlabel,?USAdelabel,?USAeslabel,?USAnllabel,?USAptlabel,?USAennote,?USAfrnote] IN horizontal 
+    
+  LET ?EUsuitResource = resource(concat("EU_HAZMAT_SUIT_",replace(?europeanhazmatsuit," ","_")),emergelModules)
+  LET ?enLabel = setLangTag(?europeanhazmatsuit, "en")
+  LET ?caLabel = setLangTag(?EUcalabel, "ca")
+  LET ?frLabel = setLangTag(?EUfrlabel, "fr")
+  LET ?daLabel = setLangTag(?EUdalabel, "da")
+  LET ?deLabel = setLangTag(?EUdelabel, "de")
+  LET ?esLabel = setLangTag(?EUeslabel, "es")
+  LET ?nlLabel = setLangTag(?EUnllabel, "nl")
+  LET ?ptLabel = setLangTag(?EUptlabel, "pt")
+  LET ?enNoteLabel = setLangTag(?EUennote, "en")
+  LET ?frNoteLabel = setLangTag(?EUfrnote, "fr")
+WHEN not matches (?americanhazmatsuit, "") DO
+  LET ?USAsuitResource = resource(concat("USA_HAZMAT_SUIT_",replace(?americanhazmatsuit," ","_")),emergelModules)
+  LET ?USAenLabel = setLangTag(?americanhazmatsuit, "en")
+  LET ?USAcaLabel = setLangTag(?USAcalabel, "ca")
+  LET ?USAfrLabel = setLangTag(?USAfrlabel, "fr")
+  LET ?USAdeLabel = setLangTag(?USAdelabel, "de")
+  LET ?USAesLabel = setLangTag(?USAeslabel, "es")
+  LET ?USAnlLabel = setLangTag(?USAnllabel, "nl")
+  LET ?USAptLabel = setLangTag(?USAptlabel, "pt")
+  LET ?USAenNoteLabel = setLangTag(?USAennote, "en")
+  LET ?USAfrNoteLabel = setLangTag(?USAfrnote, "fr")
+
+    
+
+CONSTRUCT {
+  
+  emergelModules:EUHazmatSuitList a emergelModules:DangerousGood;
+                              rdfs:label "European HAZMAT suits"@en ;
+                              skos:prefLabel "European HAZMAT suits"@en ;                              
+                              rdfs:label "Combinaison Hazmat européenne"@fr ;
+                              skos:prefLabel "Combinaison Hazmat européenne"@fr .
+  
+  emergelModules:USAHazmatSuitList a emergelModules:DangerousGood;
+                                   rdfs:label "United States of America HAZMAT suits"@en ;
+                                   skos:prefLabel "United States of America HAZMAT suits"@en ;
+                                   rdfs:label "Combinaison Hazmat nord-américaine"@fr ;
+                                   skos:prefLabel "Combinaison Hazmat nord-américaine"@fr .
+
+}
+CONSTRUCT {
+  ?EUsuitResource a skos:Concept;
+                  rdfs:label ?europeanhazmatsuit ;
+                  skos:prefLabel ?europeanhazmatsuit ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?frLabel ;
+                  skos:prefLabel ?caLabel ;
+                  skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?deLabel ;
+                  skos:prefLabel ?daLabel ;
+                  skos:prefLabel ?nlLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:inScheme emergelModules:EUHazmatSuitList ;
+                  skos:note ?enNoteLabel ;
+                  skos:note ?frNoteLabel .
+
+  }
+
+CONSTRUCT {
+  ?USAsuitResource a skos:Concept;
+                  rdfs:label ?americanhazmatsuit ;
+                  skos:prefLabel ?americanhazmatsuit ; 
+                  skos:prefLabel ?USAenLabel ;
+                  skos:prefLabel ?USAfrLabel ;
+                  skos:prefLabel ?USAcaLabel ;
+                  skos:prefLabel ?USAesLabel ;
+                  skos:prefLabel ?USAdeLabel ;
+                  skos:prefLabel ?USAnlLabel ;
+                  skos:prefLabel ?USAptLabel ;
+                  skos:inScheme emergelModules:USAHazmatSuitList ;
+                  skos:note ?USAenNoteLabel ;
+                  skos:note ?USAfrNoteLabel .
+
+  }
+
+CONSTRUCT {
+  ?USAsuitResource skos:closeMatch ?EUsuitResource .
+  ?EUsuitResource skos:closeMatch ?USAsuitResource .
+
+  }
