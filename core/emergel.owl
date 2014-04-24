@@ -54,7 +54,7 @@
             xml:lang="en">EMERGEL core ontology</dc:title>
         <dc:contributor
             >Alfonso Noriega Meneses (Fundaci&#243;n CTIC)</dc:contributor>
-        <owl:versionInfo>1.1 (20140311)</owl:versionInfo>
+        <owl:versionInfo>1.11 (20140424)</owl:versionInfo>
         <dc:contributor
             >Frederik Sch&#252;tte (AntwortING)</dc:contributor>
         <dc:creator
@@ -72,10 +72,12 @@
         <dc:contributor
             >Luis Polo (Fundaci&#243;n CTIC)</dc:contributor>
         <dc:contributor
-            >Carlos Tejo Alonso (Fundaci&#243;n CTIC)</dc:contributor>
+            >Carlos Tejo-Alonso (Fundaci&#243;n CTIC)</dc:contributor>
         <dc:publisher rdf:resource="http://disaster-fp7.eu/"/>
         <rdfs:seeAlso rdf:resource="&files;D3.22.pdf"/>
-        <rdfs:seeAlso rdf:resource="&purl;emergel/emergel.owl"/>
+        <rdfs:seeAlso rdf:resource="&purl;emergel/core/emergel.owl"/>
+        <owl:versionIRI rdf:resource="&purl;emergel/core/emergel.owl"/>
+		
     </owl:Ontology>
     
 
@@ -2510,12 +2512,11 @@
 
        <dcat:distribution>
         <adms:AssetDistribution>
-           <dct:description xml:lang="en">RDF/XML file with the
-description of the EMERGEL ontology in OWL.</dct:description>
+           <dct:description xml:lang="en">RDF/XML file with the description of the EMERGEL ontology in OWL.</dct:description>
            <dct:title xml:lang="en">RDF/XML</dct:title>
            <dct:format rdf:resource="http://purl.org/NET/mediatypes/application/rdf+xml"/>
-           <dct:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">FIXME2011-11-27</dct:issued>
-           <dcat:downloadURL rdf:resource="http://vocab.ctic.es/emergel/core.owl@@@FIXXME" />
+           <dct:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2014-04-24</dct:issued>
+           <dcat:downloadURL rdf:resource="http://purl.org/emergel/core/emergel.owl" />
          </adms:AssetDistribution>
        </dcat:distribution>
     </adms:Asset>
