@@ -7,7 +7,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/>
 
 FOR ?rowId IN rows
     MATCH [?ConceptName,?ConceptID,?Description,?URI,?LabelDE,?LabelNL,?LabelUK,?LabelDA,?Label,?Class1,?Class2,?Class3] IN horizontal 
-  LET ?symbolRes = resource(concat("DK_EMERGENCY_SYMBOL_",?URI),symbol)
+  LET ?symbolRes = resource(?URI,symbol)
   LET ?conceptRes = resource(concat("DK_EMERGENCY_CONCEPT_",replace(?LabelUK,"[ ,.']","")), emergelModules)
   LET ?code1Res = resource(concat("DE_EMERGENCY_CONCEPT_",replace(?LabelUK,"[ ,.']","")), emergelModules)
   LET ?code2Res = resource(concat("NL_EMERGENCY_CONCEPT_",replace(?LabelUK,"[ ,.']","")), emergelModules)
