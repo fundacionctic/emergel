@@ -1,0 +1,125 @@
+<rdf:RDF
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/freightshipCompanies/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/freightshipCompanies/resource/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_KawasakiKisenKaisha">
+    <emergel:callSign xml:lang="en">K Line</emergel:callSign>
+    <skos:note xml:lang="en">BC, CC, CS, RR, TK</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/JPN"/>
+    <skos:prefLabel xml:lang="en">Kawasaki Kisen Kaisha</skos:prefLabel>
+    <rdfs:label xml:lang="en">Kawasaki Kisen Kaisha</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BulkCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BulkCarrierCompanyList">
+    <skos:prefLabel>Bulk carrier companies</skos:prefLabel>
+    <rdfs:label>Bulk carrier companies</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#FreightShipCompany"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_GearbulkHoldingLtd">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/BMU"/>
+    <skos:prefLabel xml:lang="en">Gearbulk Holding Ltd.</skos:prefLabel>
+    <rdfs:label xml:lang="en">Gearbulk Holding Ltd.</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BulkCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_NipponYusenKaisha">
+    <emergel:callSign xml:lang="en">NYK</emergel:callSign>
+    <skos:note xml:lang="en">Mitsubishi Group - BC, CC, CS, RR, TK</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/JPN"/>
+    <skos:prefLabel xml:lang="en">Nippon Yusen Kaisha</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nippon Yusen Kaisha</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BulkCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_HyundaiMerchantMarine">
+    <emergel:callSign xml:lang="en">HMM</emergel:callSign>
+    <skos:note xml:lang="en">Hyundai Group - BC, CS, RR, TK</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/KOR"/>
+    <skos:prefLabel xml:lang="en">Hyundai Merchant Marine</skos:prefLabel>
+    <rdfs:label xml:lang="en">Hyundai Merchant Marine</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BulkCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_HVogemann">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel xml:lang="en">H. Vogemann</skos:prefLabel>
+    <rdfs:label xml:lang="en">H. Vogemann</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BulkCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_Portline">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/PRT"/>
+    <skos:prefLabel xml:lang="en">Portline</skos:prefLabel>
+    <rdfs:label xml:lang="en">Portline</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BulkCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_FednavGroup">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
+    <skos:prefLabel xml:lang="en">Fednav Group</skos:prefLabel>
+    <rdfs:label xml:lang="en">Fednav Group</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BulkCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_HanjinShipping">
+    <skos:note xml:lang="en">Hanjin Group - BC, CS, RR, TK</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/KOR"/>
+    <skos:prefLabel xml:lang="en">Hanjin Shipping</skos:prefLabel>
+    <rdfs:label xml:lang="en">Hanjin Shipping</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BulkCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_CamilloEitzenCoASA">
+    <skos:note xml:lang="en">Eitzen Group</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:prefLabel xml:lang="en">Camillo Eitzen &amp; Co ASA</skos:prefLabel>
+    <rdfs:label xml:lang="en">Camillo Eitzen &amp; Co ASA</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BulkCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_MitsuiOSKLines">
+    <emergel:callSign xml:lang="en">MOL</emergel:callSign>
+    <skos:note xml:lang="en">Mitsui Group - BC, CC, CS, RR, TK</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/JPN"/>
+    <skos:prefLabel xml:lang="en">Mitsui O.S.K. Lines</skos:prefLabel>
+    <rdfs:label xml:lang="en">Mitsui O.S.K. Lines</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BulkCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_AtlantskaPlovidba">
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
+    <skos:prefLabel xml:lang="en">Atlantska Plovidba</skos:prefLabel>
+    <rdfs:label xml:lang="en">Atlantska Plovidba</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BulkCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_DampskibsselskabetTorm">
+    <emergel:callSign xml:lang="en">Torm</emergel:callSign>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/DNK"/>
+    <skos:prefLabel xml:lang="en">Dampskibsselskabet Torm</skos:prefLabel>
+    <rdfs:label xml:lang="en">Dampskibsselskabet Torm</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BulkCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>

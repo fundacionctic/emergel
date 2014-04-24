@@ -1,0 +1,2593 @@
+<?xml version="1.0"?>
+
+
+<!DOCTYPE rdf:RDF [
+    <!ENTITY purl "http://purl.org/" >
+    <!ENTITY wai "http://purl.org/wai#" >
+    <!ENTITY emergel "http://purl.org/emergel/" >
+    <!ENTITY dct "http://purl.org/dc/terms/" >
+    <!ENTITY dcat "http://www.w3.org/ns/dcat#" >
+    <!ENTITY adms "http://www.w3.org/ns/adms#" >
+    <!ENTITY foaf "http://xmlns.com/foaf/0.1/" >
+    <!ENTITY vann "http://purl.org/vocab/vann/" >
+    <!ENTITY spatial "http://geovocab.org/spatial#" >
+    <!ENTITY core "http://purl.org/emergel/core#" >
+    <!ENTITY owl "http://www.w3.org/2002/07/owl#" >
+    <!ENTITY assettype "http://purl.org/adms/assettype/" >
+    <!ENTITY dc "http://purl.org/dc/elements/1.1/" >
+    <!ENTITY modules "http://purl.org/emergel/modules#" >
+    <!ENTITY xsd "http://www.w3.org/2001/XMLSchema#" >
+    <!ENTITY owl2xml "http://www.w3.org/2006/12/owl2-xml#" >
+    <!ENTITY skos "http://www.w3.org/2004/02/skos/core#" >
+    <!ENTITY rdfs "http://www.w3.org/2000/01/rdf-schema#" >
+    <!ENTITY DUL "http://www.loa-cnr.it/ontologies/DUL.owl#" >
+    <!ENTITY files "http://disaster-fp7.eu/sites/default/files/" >
+    <!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+]>
+
+
+<rdf:RDF xmlns="&purl;emergel/core#"
+     xml:base="&purl;emergel/core"
+     xmlns:dc="&purl;dc/elements/1.1/"
+     xmlns:files="http://disaster-fp7.eu/sites/default/files/"
+     xmlns:spatial="http://geovocab.org/spatial#"
+     xmlns:DUL="http://www.loa-cnr.it/ontologies/DUL.owl#"
+     xmlns:foaf="http://xmlns.com/foaf/0.1/"
+     xmlns:vann="&purl;vocab/vann/"
+     xmlns:emergel="&purl;emergel/"
+     xmlns:adms="http://www.w3.org/ns/adms#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:dcat="http://www.w3.org/ns/dcat#"
+     xmlns:owl2xml="http://www.w3.org/2006/12/owl2-xml#"
+     xmlns:purl="http://purl.org/"
+     xmlns:dct="&purl;dc/terms/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:core="&purl;emergel/core#"
+     xmlns:wai="&purl;wai#"
+     xmlns:modules="&purl;emergel/modules#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:assettype="&purl;adms/assettype/">
+    <owl:Ontology rdf:about="">
+        <dc:title
+            xml:lang="en">EMERGEL core ontology</dc:title>
+        <dc:contributor
+            >Alfonso Noriega Meneses (Fundaci&#243;n CTIC)</dc:contributor>
+        <owl:versionInfo>1.1 (20140311)</owl:versionInfo>
+        <dc:contributor
+            >Frederik Sch&#252;tte (AntwortING)</dc:contributor>
+        <dc:creator
+            >Emilio Rubiera (Fundaci&#243;n CTIC)</dc:creator>
+        <dc:description
+            xml:lang="en">The EMERGEL core ontology contains all the common knowledge and concepts related to emergencies and the stakeholders involved in a crisis situation. In addition, this core is enriched by transversal contents that describes general concepts affecting both the core and the vertical modules of EMERGEL, such as time and space.</dc:description>
+        <dc:contributor
+            >Guillermo Gonz&#225;lez-Moriy&#243;n (Fundaci&#243;n CTIC)</dc:contributor>
+        <dc:rights
+            >(c) The DISASTER project consortium, 2013</dc:rights>
+        <dc:contributor
+            >Rub&#233;n Casado (Treelogic)</dc:contributor>
+        <dc:contributor
+            >Pelayo Men&#233;ndez (Treelogic)</dc:contributor>
+        <dc:contributor
+            >Luis Polo (Fundaci&#243;n CTIC)</dc:contributor>
+        <dc:contributor
+            >Carlos Tejo Alonso (Fundaci&#243;n CTIC)</dc:contributor>
+        <dc:publisher rdf:resource="http://disaster-fp7.eu/"/>
+        <rdfs:seeAlso rdf:resource="&files;D3.22.pdf"/>
+        <rdfs:seeAlso rdf:resource="&purl;emergel/emergel.owl"/>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <owl:AnnotationProperty rdf:about="&purl;dc/elements/1.1/publisher"/>
+    <owl:AnnotationProperty rdf:about="&purl;dc/elements/1.1/contributor"/>
+    <owl:AnnotationProperty rdf:about="&purl;dc/elements/1.1/creator"/>
+    <owl:AnnotationProperty rdf:about="&purl;dc/elements/1.1/rights"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/dc/terms/type -->
+
+    <owl:ObjectProperty rdf:about="&purl;dc/terms/type"/>
+    
+
+
+    <!-- http://purl.org/emergel/core#altStyle -->
+
+    <owl:ObjectProperty rdf:about="#altStyle">
+        <rdfs:label xml:lang="en"
+            >alternative style</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >An alternative style.</rdfs:comment>
+        <rdfs:range rdf:resource="#Style"/>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#atContext -->
+
+    <owl:ObjectProperty rdf:about="#atContext">
+        <rdfs:label xml:lang="en">at context</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >This property enables to relate a profile with a given context (geographical, temporal, spatial, social, etc.).</rdfs:comment>
+        <rdfs:range rdf:resource="&purl;wai#Context"/>
+        <rdfs:domain rdf:resource="&purl;wai#Profile"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#codeOf -->
+
+    <owl:ObjectProperty rdf:about="#codeOf">
+        <rdfs:label xml:lang="en">code of</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >A code is assigned to a concept.</rdfs:comment>
+        <owl:inverseOf rdf:resource="#hasCode"/>
+        <rdfs:range rdf:resource="&skos;Concept"/>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#country -->
+
+    <owl:ObjectProperty rdf:about="#country">
+        <rdfs:label xml:lang="en">country</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >This property indicates the nationality of a resource.</rdfs:comment>
+        <rdfs:range rdf:resource="&purl;emergel/modules#Country"/>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#flagState -->
+
+    <owl:ObjectProperty rdf:about="#flagState">
+        <rdfs:label xml:lang="en">flag state</rdfs:label>
+        <rdfs:label xml:lang="he">&#1491;&#1490;&#1500; &#1497;&#1502;&#1497;</rdfs:label>
+        <rdfs:label xml:lang="it"
+            >stato di bandiera</rdfs:label>
+        <rdfs:label xml:lang="nl">vlaggenstaat</rdfs:label>
+        <rdfs:label xml:lang="no">flaggstat</rdfs:label>
+        <rdfs:label xml:lang="ru"
+            >&#1075;&#1086;&#1089;&#1091;&#1076;&#1072;&#1088;&#1089;&#1090;&#1074;&#1086; &#1092;&#1083;&#1072;&#1075;&#1072;</rdfs:label>
+        <rdfs:label xml:lang="uk">&#1076;&#1077;&#1088;&#1078;&#1072;&#1074;&#1072; &#1087;&#1088;&#1072;&#1087;&#1086;&#1088;&#1072;</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >a commercial vessel has a flag state, which corresponds to the state under whose laws the vessel is registered or licensed.</rdfs:comment>
+        <rdfs:range rdf:resource="&purl;emergel/modules#Country"/>
+        <rdfs:domain rdf:resource="&purl;emergel/modules#WaterVehicle"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#follows -->
+
+    <owl:ObjectProperty rdf:about="#follows">
+        <rdfs:label xml:lang="en">follows</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >This property encodes the order of two timeslices.</rdfs:comment>
+        <rdfs:domain rdf:resource="&purl;wai#Profile"/>
+        <rdfs:range rdf:resource="&foaf;Group"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#hasCode -->
+
+    <owl:ObjectProperty rdf:about="#hasCode">
+        <rdfs:label xml:lang="en">has code</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >A concept can be asigned a code.</rdfs:comment>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+        <rdfs:range rdf:resource="&skos;Concept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#inCountry -->
+
+    <owl:ObjectProperty rdf:about="#inCountry">
+        <rdfs:label xml:lang="en">in country</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >This property relates a resource to a given country</rdfs:comment>
+        <rdfs:range rdf:resource="&purl;emergel/modules#Country"/>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#landBorder -->
+
+    <owl:ObjectProperty rdf:about="#landBorder">
+        <rdfs:label xml:lang="en">land border</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >a territory has a land border with another territory.</rdfs:comment>
+        <rdfs:range rdf:resource="&skos;Concept"/>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#manufacturedBy -->
+
+    <owl:ObjectProperty rdf:about="#manufacturedBy">
+        <rdfs:label xml:lang="en">manufactured by</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >Something is manufactured by a manufacturer</rdfs:comment>
+        <owl:inverseOf rdf:resource="#manufactures"/>
+        <rdfs:range rdf:resource="&purl;emergel/modules#Manufacturer"/>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#manufactures -->
+
+    <owl:ObjectProperty rdf:about="#manufactures">
+        <rdfs:label xml:lang="en">manufactures</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >A manufacturer manufactures something</rdfs:comment>
+        <rdfs:domain rdf:resource="&purl;emergel/modules#Manufacturer"/>
+        <rdfs:range rdf:resource="&skos;Concept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#maritimeBorder -->
+
+    <owl:ObjectProperty rdf:about="#maritimeBorder">
+        <rdfs:label xml:lang="en">maritime border</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >a territory has a maritime border with another territory</rdfs:comment>
+        <rdfs:range rdf:resource="&skos;Concept"/>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#member -->
+
+    <owl:ObjectProperty rdf:about="#member">
+        <rdfs:label xml:lang="en">is member of</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >A property to indicate membership between concepts</rdfs:comment>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+        <rdfs:range rdf:resource="&skos;Concept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#ownedBy -->
+
+    <owl:ObjectProperty rdf:about="#ownedBy">
+        <rdfs:label xml:lang="en">owned by</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >A vehicle is owned by a company</rdfs:comment>
+        <rdfs:range rdf:resource="&purl;emergel/modules#Company"/>
+        <rdfs:domain rdf:resource="&purl;emergel/modules#Vehicle"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#owns -->
+
+    <owl:ObjectProperty rdf:about="#owns">
+        <rdfs:label xml:lang="en">owns</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >A company owns a vehicle</rdfs:comment>
+        <owl:inverseOf rdf:resource="#ownedBy"/>
+        <rdfs:domain rdf:resource="&purl;emergel/modules#Company"/>
+        <rdfs:range rdf:resource="&purl;emergel/modules#Vehicle"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#participates -->
+
+    <owl:ObjectProperty rdf:about="#participates">
+        <rdfs:label xml:lang="en">participates</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >This property encodes the participation relation between profiles and the communities they are member of</rdfs:comment>
+        <rdfs:domain rdf:resource="&purl;wai#Profile"/>
+        <rdfs:range rdf:resource="&foaf;Group"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#personalizes -->
+
+    <owl:ObjectProperty rdf:about="#personalizes">
+        <rdfs:label xml:lang="en">personalizes</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >A role is personalized by means of a profile, which wrap the role in the identity of the person behind the profile</rdfs:comment>
+        <rdfs:domain rdf:resource="&purl;wai#Profile"/>
+        <rdfs:range rdf:resource="&purl;wai#Role"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#plays -->
+
+    <owl:ObjectProperty rdf:about="#plays">
+        <rdfs:label xml:lang="en">plays</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >This property relates roles and their players, who can be any foaf:Agent (a person, a group, etc.)</rdfs:comment>
+        <rdfs:range rdf:resource="&purl;wai#Role"/>
+        <rdfs:domain rdf:resource="&foaf;Agent"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#prefStyle -->
+
+    <owl:ObjectProperty rdf:about="#prefStyle">
+        <rdfs:label xml:lang="en">preferent style</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >The preferent style</rdfs:comment>
+        <rdfs:range rdf:resource="#Style"/>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#profiles -->
+
+    <owl:ObjectProperty rdf:about="#profiles">
+        <rdfs:label xml:lang="en">profiles</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >This property relates people and the featured profiles</rdfs:comment>
+        <rdfs:range rdf:resource="&purl;wai#Profile"/>
+        <rdfs:domain rdf:resource="&foaf;Agent"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#requires -->
+
+    <owl:ObjectProperty rdf:about="#requires">
+        <rdfs:label xml:lang="en">requires</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >This property relates roles and their requisites, i.e. other roles.</rdfs:comment>
+        <rdfs:range rdf:resource="&purl;wai#Role"/>
+        <rdfs:domain rdf:resource="&purl;wai#Role"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#specializes -->
+
+    <owl:ObjectProperty rdf:about="#specializes">
+        <rdf:type rdf:resource="&owl;TransitiveProperty"/>
+        <rdfs:label xml:lang="en">specializes</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >This property allows to express hierarchies of roles, through of role specialization: if role A specializes role B, and B specializes C, then role A specializes role C.</rdfs:comment>
+        <rdfs:domain rdf:resource="&purl;wai#Role"/>
+        <rdfs:range rdf:resource="&purl;wai#Role"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#storageCompatibility -->
+
+    <owl:ObjectProperty rdf:about="#storageCompatibility">
+        <rdfs:label xml:lang="en"
+            >storage compatibility</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >A UN number features a storage compatibility group.</rdfs:comment>
+        <rdfs:range rdf:resource="&purl;emergel/modules#CompatibilityGroup"/>
+        <rdfs:domain rdf:resource="&purl;emergel/modules#UNNumberCode"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#takesPart -->
+
+    <owl:ObjectProperty rdf:about="#takesPart">
+        <rdfs:label xml:lang="en">takes part</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >This property relates roles and profiles to an event.</rdfs:comment>
+        <rdfs:domain rdf:resource="&purl;wai#Profile"/>
+        <rdfs:range rdf:resource="&DUL;Event"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#timesliceOf -->
+
+    <owl:ObjectProperty rdf:about="#timesliceOf">
+        <rdfs:label xml:lang="en">timeslice of</rdfs:label>
+        <rdfs:comment xml:lang="en">timeslice of</rdfs:comment>
+        <rdfs:domain rdf:resource="#Timeslice"/>
+        <rdfs:range rdf:resource="&DUL;Event"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/1999/02/22-rdf-syntax-ns#range -->
+
+    <owl:ObjectProperty rdf:about="&rdf;range"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/emergel/core#atomicNumber -->
+
+    <owl:DatatypeProperty rdf:about="#atomicNumber">
+        <rdfs:label xml:lang="af">atoomgetal</rdfs:label>
+        <rdfs:label xml:lang="als">ordnungszahl</rdfs:label>
+        <rdfs:label xml:lang="an">numero atomico</rdfs:label>
+        <rdfs:label xml:lang="ar">&#1593;&#1583;&#1583;_&#1584;&#1585;&#1610;</rdfs:label>
+        <rdfs:label xml:lang="ast">n&#250;mberu at&#243;micu</rdfs:label>
+        <rdfs:label xml:lang="bar">ordnungszoi</rdfs:label>
+        <rdfs:label xml:lang="bg">&#1072;&#1090;&#1086;&#1084;&#1077;&#1085; &#1085;&#1086;&#1084;&#1077;&#1088;</rdfs:label>
+        <rdfs:label xml:lang="br">niver atomek</rdfs:label>
+        <rdfs:label xml:lang="bs">atomski broj</rdfs:label>
+        <rdfs:label xml:lang="ca">nombre at&#242;mic</rdfs:label>
+        <rdfs:label xml:lang="cs">atomov&#233; &#269;&#237;slo</rdfs:label>
+        <rdfs:label xml:lang="cy">rhif atomig</rdfs:label>
+        <rdfs:label xml:lang="da">atomnummer</rdfs:label>
+        <rdfs:label xml:lang="de">ordnungszahl</rdfs:label>
+        <rdfs:label xml:lang="el"
+            >&#945;&#964;&#959;&#956;&#953;&#954;&#972;&#962; &#945;&#961;&#953;&#952;&#956;&#972;&#962;</rdfs:label>
+        <rdfs:label xml:lang="en">atomic number</rdfs:label>
+        <rdfs:label xml:lang="eo">atomnumero</rdfs:label>
+        <rdfs:label xml:lang="es">n&#250;mero at&#243;mico</rdfs:label>
+        <rdfs:label xml:lang="et">aatomnumber</rdfs:label>
+        <rdfs:label xml:lang="eu">atomo-zenbaki</rdfs:label>
+        <rdfs:label xml:lang="fa">&#1593;&#1583;&#1583;_&#1575;&#1578;&#1605;&#1740;</rdfs:label>
+        <rdfs:label xml:lang="fi">j&#228;rjestysluku</rdfs:label>
+        <rdfs:label xml:lang="fr">num&#233;ro atomique</rdfs:label>
+        <rdfs:label xml:lang="frr">atoomnumer</rdfs:label>
+        <rdfs:label xml:lang="fur">numar atomic</rdfs:label>
+        <rdfs:label xml:lang="fy">atoomn&#251;mer</rdfs:label>
+        <rdfs:label xml:lang="ga">uimhir_adamhach</rdfs:label>
+        <rdfs:label xml:lang="gl">n&#250;mero at&#243;mico</rdfs:label>
+        <rdfs:label xml:lang="gv"
+            >earroo breneenagh</rdfs:label>
+        <rdfs:label xml:lang="he">&#1502;&#1505;&#1508;&#1512;_&#1488;&#1496;&#1493;&#1502;&#1497;</rdfs:label>
+        <rdfs:label xml:lang="hr">atomski broj</rdfs:label>
+        <rdfs:label xml:lang="hu">rendsz&#225;m</rdfs:label>
+        <rdfs:label xml:lang="is">s&#230;tistala</rdfs:label>
+        <rdfs:label xml:lang="it">numero atomico</rdfs:label>
+        <rdfs:label xml:lang="ka">&#4304;&#4322;&#4317;&#4315;&#4323;&#4320;&#4312; &#4316;&#4317;&#4315;&#4308;&#4320;&#4312;</rdfs:label>
+        <rdfs:label xml:lang="kk">&#1072;&#1090;&#1086;&#1084;&#1076;&#1099;&#1179; &#1085;&#1257;&#1084;&#1110;&#1088;</rdfs:label>
+        <rdfs:label xml:lang="ko">&#50896;&#51088; &#48264;&#54840;</rdfs:label>
+        <rdfs:label xml:lang="la"
+            >numerus atomicus</rdfs:label>
+        <rdfs:label xml:lang="lij">numeo atomigo</rdfs:label>
+        <rdfs:label xml:lang="lmo">n&#252;mer atomich</rdfs:label>
+        <rdfs:label xml:lang="lt">atomo numeris</rdfs:label>
+        <rdfs:label xml:lang="lv">atomskaitlis</rdfs:label>
+        <rdfs:label xml:lang="mk">&#1072;&#1090;&#1086;&#1084;&#1089;&#1082;&#1080; &#1073;&#1088;&#1086;&#1112;</rdfs:label>
+        <rdfs:label xml:lang="mn">&#1072;&#1090;&#1086;&#1084;&#1099;&#1085; &#1076;&#1091;&#1075;&#1072;&#1072;&#1088;</rdfs:label>
+        <rdfs:label xml:lang="nds">atomtall</rdfs:label>
+        <rdfs:label xml:lang="nl">atoomnummer</rdfs:label>
+        <rdfs:label xml:lang="no">atomnummer</rdfs:label>
+        <rdfs:label xml:lang="oc">num&#232;ro atomic</rdfs:label>
+        <rdfs:label xml:lang="pl">liczba atomowa</rdfs:label>
+        <rdfs:label xml:lang="pt">n&#250;mero at&#243;mico</rdfs:label>
+        <rdfs:label xml:lang="ro">num&#259;r atomic</rdfs:label>
+        <rdfs:label xml:lang="ru">&#1079;&#1072;&#1088;&#1103;&#1076;&#1086;&#1074;&#1086;&#1077; &#1095;&#1080;&#1089;&#1083;&#1086;</rdfs:label>
+        <rdfs:label xml:lang="scn">n&#249;mmuru at&#242;micu</rdfs:label>
+        <rdfs:label xml:lang="sco">atomic nummer</rdfs:label>
+        <rdfs:label xml:lang="sh">atomski broj</rdfs:label>
+        <rdfs:label xml:lang="sk">prot&#243;nov&#233; &#269;&#237;slo</rdfs:label>
+        <rdfs:label xml:lang="sl">vrstno &#353;tevilo</rdfs:label>
+        <rdfs:label xml:lang="sq">numri atomik</rdfs:label>
+        <rdfs:label xml:lang="sr">&#1072;&#1090;&#1086;&#1084;&#1089;&#1082;&#1080; &#1073;&#1088;&#1086;&#1112;</rdfs:label>
+        <rdfs:label xml:lang="sv">atomnummer</rdfs:label>
+        <rdfs:label xml:lang="tr">atom numaras&#305;</rdfs:label>
+        <rdfs:label xml:lang="uk">&#1072;&#1090;&#1086;&#1084;&#1085;&#1080;&#1081; &#1085;&#1086;&#1084;&#1077;&#1088;</rdfs:label>
+        <rdfs:label xml:lang="uz">atom raqami</rdfs:label>
+        <rdfs:label xml:lang="vec">n&#249;maro at&#242;mego</rdfs:label>
+        <rdfs:label xml:lang="zh-yue">&#21407;&#23376;&#24207;&#25976;</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >A radionuclide has an atomic number, which is the number of protons found in the nucleus of an atom and therefore identical to the charge number of the nucleus.</rdfs:comment>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#callSign -->
+
+    <owl:DatatypeProperty rdf:about="#callSign">
+        <rdfs:label xml:lang="de">rufzeichen</rdfs:label>
+        <rdfs:label xml:lang="en">call sign</rdfs:label>
+        <rdfs:label xml:lang="es"
+            >distintivo de llamada</rdfs:label>
+        <rdfs:label xml:lang="fr"
+            >indicatif d&#39;appel</rdfs:label>
+        <rdfs:label xml:lang="it"
+            >indicativo di chiamata</rdfs:label>
+        <rdfs:label xml:lang="pl"
+            >sygna&#322; wywo&#322;awczy statku</rdfs:label>
+        <rdfs:label xml:lang="pt"
+            >indicativo de chamada</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >A transportation company can be quickly identified by a call sign.</rdfs:comment>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#deadweightTonnage -->
+
+    <owl:DatatypeProperty rdf:about="#deadweightTonnage">
+        <rdfs:label xml:lang="ar">&#1581;&#1605;&#1608;&#1604;&#1577;_&#1587;&#1575;&#1603;&#1606;&#1577;</rdfs:label>
+        <rdfs:label xml:lang="ca"
+            >tonatge de pes mort</rdfs:label>
+        <rdfs:label xml:lang="cs">dwt</rdfs:label>
+        <rdfs:label xml:lang="da">d&#248;dv&#230;gt</rdfs:label>
+        <rdfs:label xml:lang="en"
+            >deadweight tonnage</rdfs:label>
+        <rdfs:label xml:lang="es"
+            >tonelaje de peso muerto</rdfs:label>
+        <rdfs:label xml:lang="et">dedveit</rdfs:label>
+        <rdfs:label xml:lang="fr">port en lourd</rdfs:label>
+        <rdfs:label xml:lang="he">&#1502;&#1506;&#1502;&#1505;</rdfs:label>
+        <rdfs:label xml:lang="it"
+            >tonnellaggio di portata lorda</rdfs:label>
+        <rdfs:label xml:lang="lt"
+            >dedveito tona&#382;as</rdfs:label>
+        <rdfs:label xml:lang="nl">draagvermogen</rdfs:label>
+        <rdfs:label xml:lang="nn">d&#248;dvekttonn</rdfs:label>
+        <rdfs:label xml:lang="no">d&#248;dvekttonn</rdfs:label>
+        <rdfs:label xml:lang="pl">no&#347;no&#347;&#263; statku</rdfs:label>
+        <rdfs:label xml:lang="pt">porte</rdfs:label>
+        <rdfs:label xml:lang="ru">&#1076;&#1077;&#1076;&#1074;&#1077;&#1081;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="sv">d&#246;dvikt</rdfs:label>
+        <rdfs:label xml:lang="tr">detveyt</rdfs:label>
+        <rdfs:label xml:lang="uk">&#1076;&#1077;&#1076;&#1074;&#1077;&#1081;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="vi">dwt</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >A ship has a deadweight tonnage (DWT, D.W.T., d.w.t., or dwt), which is a measure of how much weight a ship is carrying or can safely carry. It is the sum of the weights of cargo, fuel, fresh water, ballast water, provisions, passengers, and crew.</rdfs:comment>
+        <rdfs:range rdf:resource="&xsd;string"/>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#grossRegisterTonnage -->
+
+    <owl:DatatypeProperty rdf:about="#grossRegisterTonnage">
+        <rdfs:label xml:lang="ca">arqueig</rdfs:label>
+        <rdfs:label xml:lang="da">registerton</rdfs:label>
+        <rdfs:label xml:lang="de">registertonne</rdfs:label>
+        <rdfs:label xml:lang="el">&#954;&#972;&#961;&#959;&#962;</rdfs:label>
+        <rdfs:label xml:lang="en"
+            >gross register tonnage</rdfs:label>
+        <rdfs:label xml:lang="es">arqueo</rdfs:label>
+        <rdfs:label xml:lang="fi">rekisteritonni</rdfs:label>
+        <rdfs:label xml:lang="fr">tonneau</rdfs:label>
+        <rdfs:label xml:lang="hr"
+            >brutt&#243; regisztertonna</rdfs:label>
+        <rdfs:label xml:lang="hr"
+            >registarska tona</rdfs:label>
+        <rdfs:label xml:lang="it"
+            >tonnellata di stazza</rdfs:label>
+        <rdfs:label xml:lang="nl">registerton</rdfs:label>
+        <rdfs:label xml:lang="no">registertonn</rdfs:label>
+        <rdfs:label xml:lang="pl"
+            >tona rejestrowa brutto</rdfs:label>
+        <rdfs:label xml:lang="pt"
+            >tonelagem de arquea&#231;&#227;o bruta</rdfs:label>
+        <rdfs:label xml:lang="ru"
+            >&#1088;&#1077;&#1075;&#1080;&#1089;&#1090;&#1088;&#1086;&#1074;&#1072;&#1103; &#1090;&#1086;&#1085;&#1085;&#1072;</rdfs:label>
+        <rdfs:label xml:lang="sk"
+            >brutto registrovan&#225; tona</rdfs:label>
+        <rdfs:label xml:lang="sl">registrska tona</rdfs:label>
+        <rdfs:label xml:lang="sv">registerton</rdfs:label>
+        <rdfs:label xml:lang="tr"
+            >sicile kay&#305;tl&#305; gros tonaj</rdfs:label>
+        <rdfs:label xml:lang="uk">&#1088;&#1077;&#1108;&#1089;&#1090;&#1088;&#1086;&#1074;&#1072; &#1090;&#1086;&#1085;&#1085;&#1072;</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >A ship has a gross register tonnage (GRT, grt, g.r.t.), which is a ship total internal volume expressed in &quot;register tons&quot;, one of which equals a volume of 100 cubic feet (2.83 m3). It is calculated from the total permanently enclosed capacity of the vessel.</rdfs:comment>
+        <rdfs:domain rdf:resource="&purl;emergel/modules#WaterVehicle"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#grossTonnage -->
+
+    <owl:DatatypeProperty rdf:about="#grossTonnage">
+        <rdfs:label xml:lang="de">bruttoraumzahl</rdfs:label>
+        <rdfs:label xml:lang="en">gross tonnage</rdfs:label>
+        <rdfs:label xml:lang="es">tonelaje bruto</rdfs:label>
+        <rdfs:label xml:lang="fr">jauge brute</rdfs:label>
+        <rdfs:label xml:lang="no">bruttotonn</rdfs:label>
+        <rdfs:label xml:lang="pl"
+            >pojemno&#347;&#263; brutto</rdfs:label>
+        <rdfs:label xml:lang="pt">arquea&#231;&#227;o bruta</rdfs:label>
+        <rdfs:label xml:lang="sv">dr&#228;ktighet</rdfs:label>
+        <rdfs:label xml:lang="tr">gros tonaj</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >A ship has a gross tonnage (GT, G.T. or gt), which is a unitless index related to a ship&#39;s overall internal volume. Gross tonnage is different from gross register tonnage. Neither gross tonnage nor gross register tonnage is a measure of the ship&#39;s displacement (mass) and should not be confused with terms such as deadweight tonnage or displacement.</rdfs:comment>
+        <rdfs:domain rdf:resource="&purl;emergel/modules#WaterVehicle"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#homeport -->
+
+    <owl:DatatypeProperty rdf:about="#homeport">
+        <rdfs:label xml:lang="ca"
+            >port de matr&#237;cula</rdfs:label>
+        <rdfs:label xml:lang="de">heimathafen</rdfs:label>
+        <rdfs:label xml:lang="el"
+            >&#955;&#953;&#956;&#941;&#957;&#945;&#962; &#957;&#951;&#959;&#955;&#959;&#947;&#943;&#959;&#965;</rdfs:label>
+        <rdfs:label xml:lang="en">homeport</rdfs:label>
+        <rdfs:label xml:lang="es"
+            >puerto de matr&#237;cula</rdfs:label>
+        <rdfs:label xml:lang="fr"
+            >quartier maritime</rdfs:label>
+        <rdfs:label xml:lang="he">&#1504;&#1502;&#1500; &#1489;&#1497;&#1514;</rdfs:label>
+        <rdfs:label xml:lang="pl"
+            >port macierzysty</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >A vessel has a homeport, which is the port at which it is based, which may not be the same as its port of registry shown on its registration documents and lettered on the stern of the ship&#39;s hull.</rdfs:comment>
+        <rdfs:domain rdf:resource="&purl;emergel/modules#WaterVehicle"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#located -->
+
+    <owl:DatatypeProperty rdf:about="#located">
+        <rdfs:comment xml:lang="en"
+            >a property to establish the location of a resource.</rdfs:comment>
+        <rdfs:comment xml:lang="en">located</rdfs:comment>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#powerCapacityMW -->
+
+    <owl:DatatypeProperty rdf:about="#powerCapacityMW">
+        <rdfs:label xml:lang="en">power capacity</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >The power capacity of a power plant in MW.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#reactorUnits -->
+
+    <owl:DatatypeProperty rdf:about="#reactorUnits">
+        <rdfs:label xml:lang="en">reactor units</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >The number of reactor units available in a nuclear power station.</rdfs:comment>
+        <rdfs:range rdf:resource="&xsd;integer"/>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#reportableQuantity -->
+
+    <owl:DatatypeProperty rdf:about="#reportableQuantity">
+        <rdfs:label xml:lang="ca"
+            >quantitat notificable</rdfs:label>
+        <rdfs:label xml:lang="da"
+            >indberetningspligtig m&#230;ngde</rdfs:label>
+        <rdfs:label xml:lang="en"
+            >reportable quantity</rdfs:label>
+        <rdfs:label xml:lang="pt"
+            >quantitade notific&#225;vel</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >Reportable quantity (RQ) of a radionuclide according to its dangerousness.</rdfs:comment>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#severePollutant -->
+
+    <owl:DatatypeProperty rdf:about="#severePollutant">
+        <rdfs:label xml:lang="ca"
+            >contaminant mar&#237; sever</rdfs:label>
+        <rdfs:label xml:lang="da"
+            >alvorligt havforurenende stof</rdfs:label>
+        <rdfs:label xml:lang="en"
+            >severe marine pollutant</rdfs:label>
+        <rdfs:label xml:lang="fr"
+            >polluant marine s&#233;v&#232;re</rdfs:label>
+        <rdfs:label xml:lang="it"
+            >inquinante marino severo</rdfs:label>
+        <rdfs:label xml:lang="pt"
+            >poluente marinho severo</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >A marine pollutant is considered severe</rdfs:comment>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#shipClass -->
+
+    <owl:DatatypeProperty rdf:about="#shipClass">
+        <rdfs:label xml:lang="ca"
+            >classe de vaixell</rdfs:label>
+        <rdfs:label xml:lang="cs">lodn&#237; t&#345;&#237;da</rdfs:label>
+        <rdfs:label xml:lang="da">skibsklasse</rdfs:label>
+        <rdfs:label xml:lang="de">schiffsklasse</rdfs:label>
+        <rdfs:label xml:lang="el">&#922;&#955;&#940;&#963;&#951; &#960;&#955;&#959;&#943;&#959;&#965;</rdfs:label>
+        <rdfs:label xml:lang="en">ship class</rdfs:label>
+        <rdfs:label xml:lang="fr"
+            >classe de navires</rdfs:label>
+        <rdfs:label xml:lang="he">&#1505;&#1491;&#1512;&#1492; (&#1488;&#1493;&#1504;&#1497;&#1493;&#1514;)</rdfs:label>
+        <rdfs:label xml:lang="pt"
+            >classe de navios</rdfs:label>
+        <rdfs:label xml:lang="sv">fartygsklass</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >a property to indicate that ship belong to a specific class sharing similar design, conversely to ship-type, which might reflect a similarity of tonnage or intended use.</rdfs:comment>
+        <rdfs:comment xml:lang="fr"
+            >un propri&#233;t&#233; pour indiquer qu&#39;un bateau appartient &#224; une classe de navires, qui est une s&#233;rie de b&#226;timents construits selon les m&#234;mes plans, quoique ceux-ci puissent varier un peu d&#39;un exemplaire &#224; l&#39;autre. On appelle en g&#233;n&#233;ral les b&#226;timents de la s&#233;rie des sister-ships.</rdfs:comment>
+        <rdfs:comment xml:lang="pt"
+            >uma propriedade para identificar um barco como integrante duma classe de navios, que identifica embarca&#231;&#245;es constru&#237;das com os mesmos planos, embora possam apresentar varia&#231;&#245;es de um navio para outro. Os navios de uma mesma classe s&#227;o chamados navios-irm&#227;os ou g&#234;meos.</rdfs:comment>
+        <rdfs:domain rdf:resource="&purl;emergel/modules#WaterVehicle"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#status -->
+
+    <owl:DatatypeProperty rdf:about="#status">
+        <rdfs:label xml:lang="en">status</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >The status of a company or a vehicle from an operational point of view. It can be operative, retired, defunct, etc.</rdfs:comment>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#wakeCategory -->
+
+    <owl:DatatypeProperty rdf:about="#wakeCategory">
+        <rdfs:label xml:lang="en">wake category</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >An aircraft features a wake category: Heavy (H), Medium (M) or Light (L).</rdfs:comment>
+        <rdfs:domain rdf:resource="&purl;emergel/modules#Aircraft"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/emergel/core#AgentTimeslice -->
+
+    <owl:Class rdf:about="#AgentTimeslice">
+        <rdfs:label xml:lang="en">Agent timeslice</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >Timeslices in which the participation of an agent is involved.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#AircraftFire -->
+
+    <owl:Class rdf:about="#AircraftFire">
+        <rdfs:label xml:lang="en">Aircraft fire</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#AviationAccident"/>
+        <rdfs:comment xml:lang="en"
+            >A fire in an aircraft</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#AircraftGroundCollision -->
+
+    <owl:Class rdf:about="#AircraftGroundCollision">
+        <rdfs:label xml:lang="en"
+            >Aircraft collision on ground</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#AviationAccident"/>
+        <rdfs:comment xml:lang="en"
+            >An accident where an aircraft collides on the ground with another another aircraft, truck, bus or other stationary obstruction.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#AviationAccident -->
+
+    <owl:Class rdf:about="#AviationAccident">
+        <rdfs:label xml:lang="en"
+            >Aviation accident</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#TransportAccident"/>
+        <rdfs:comment xml:lang="en"
+            >An occurrence associated with the operation of an aircraft, which takes place between the time any person or merchandise boards the aircraft until the time that person or merchandise have disembarked. The results can be a person fatally or seriously injured, the aircraft damaged or suffering structural failure or the aircraft missing or completely inaccessible.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#ChemicalAccident -->
+
+    <owl:Class rdf:about="#ChemicalAccident">
+        <rdfs:label xml:lang="en"
+            >Chemical accident</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#EmergencySituation"/>
+        <rdfs:comment xml:lang="en"
+            >An event resulting in the release of a substance or substances hazardous to human health and/or the environment in the short or long term.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#CollisionWithBufferStop -->
+
+    <owl:Class rdf:about="#CollisionWithBufferStop">
+        <rdfs:label xml:lang="en"
+            >Collision with buffer stops</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#TrainCollision"/>
+        <rdfs:comment xml:lang="en"
+            >A collision with a buffer stop or devices to prevent railway vehicles from going past the end of a physical section of track.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#ComplexDisaster -->
+
+    <owl:Class rdf:about="#ComplexDisaster">
+        <rdfs:label xml:lang="en"
+            >Complex disaster</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#EmergencySituation"/>
+        <rdfs:comment xml:lang="en"
+            >A disaster that features several and diverse factors making possible to classify it under more than one category.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#CurveDerailment -->
+
+    <owl:Class rdf:about="#CurveDerailment">
+        <rdfs:label xml:lang="en"
+            >Derailment in a curve</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#Derailment"/>
+        <rdfs:comment xml:lang="en"
+            >An accident where a train runs off its track in a curve.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#Derailment -->
+
+    <owl:Class rdf:about="#Derailment">
+        <rdfs:label xml:lang="en">Derailment</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#TrainWreck"/>
+        <rdfs:comment xml:lang="en"
+            >An accident where a train runs off its track.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#Drought -->
+
+    <owl:Class rdf:about="#Drought">
+        <rdfs:label xml:lang="en">Drought</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#EmergencySituation"/>
+        <rdfs:comment xml:lang="en"
+            >An extended period of months or years when a region notes a deficiency in its water supply whether surface or underground water.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#Earthquake -->
+
+    <owl:Class rdf:about="#Earthquake">
+        <rdfs:label xml:lang="en">Earthquake</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#EmergencySituation"/>
+        <rdfs:comment xml:lang="en"
+            >The result of a sudden release of energy in the Earth&#39;s crust that creates seismic waves.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#EmergencySituation -->
+
+    <owl:Class rdf:about="#EmergencySituation">
+        <rdfs:label xml:lang="en">Disaster</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&DUL;Event"/>
+        <rdfs:comment xml:lang="en"
+            >An emergency situation is a natural, man-made or technological hazard resulting in an event of substantial extent causing significant physical damage or destruction, loss of life, drastic change to the environment or simply damage to property.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#EventTimeslice -->
+
+    <owl:Class rdf:about="#EventTimeslice">
+        <rdfs:label xml:lang="en">Event timeslice</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >Timeslices in which an event can be split.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#Fall -->
+
+    <owl:Class rdf:about="#Fall">
+        <rdfs:label xml:lang="en">Falls</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#TrainWreck"/>
+        <rdfs:comment xml:lang="en"
+            >Falls from trains (people or goods).</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#Fire -->
+
+    <owl:Class rdf:about="#Fire">
+        <rdfs:label xml:lang="en">Fire</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#EmergencySituation"/>
+        <rdfs:comment xml:lang="en"
+            >An accidental and uncontrolled fire affecting people, lands, facilities, etc.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#FireAndExplosion -->
+
+    <owl:Class rdf:about="#FireAndExplosion">
+        <rdfs:label xml:lang="en"
+            >Fires and explosions</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#TrainWreck"/>
+        <rdfs:comment xml:lang="en"
+            >Fires and explosions in a train (including sabotage/terrorism)</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#Flood -->
+
+    <owl:Class rdf:about="#Flood">
+        <rdfs:label xml:lang="en">Flood</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#EmergencySituation"/>
+        <rdfs:comment xml:lang="en"
+            >An overflow of water that submerges or &quot;drowns&quot; land.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#GroundFire -->
+
+    <owl:Class rdf:about="#GroundFire">
+        <rdfs:subClassOf rdf:resource="#AircraftFire"/>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#Head-onCollision -->
+
+    <owl:Class rdf:about="#Head-onCollision">
+        <rdfs:label xml:lang="en"
+            >Head-on collision</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#TrainCollision"/>
+        <rdfs:comment xml:lang="en"
+            >A traffic collision where the front ends of two trains hit each other, as opposed to a side collision or rear-end collision.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#IcebergCollision -->
+
+    <owl:Class rdf:about="#IcebergCollision">
+        <rdfs:label xml:lang="en"
+            >Collision with icebergs</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#ShipCollision"/>
+        <rdfs:comment xml:lang="en"
+            >A collision of a ship with icebergs.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#IndustrialAccident -->
+
+    <owl:Class rdf:about="#IndustrialAccident">
+        <rdfs:label xml:lang="en"
+            >Industrial accident</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#EmergencySituation"/>
+        <rdfs:comment xml:lang="en"
+            >Accidents or disasters caused by industrial companies, either by accident, negligence or incompetence. They are a form of industrial accident where great damage, injury or loss of life are caused.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#JunctionDerailment -->
+
+    <owl:Class rdf:about="#JunctionDerailment">
+        <rdfs:label xml:lang="en"
+            >Derailment in a junction</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#Derailment"/>
+        <rdfs:comment xml:lang="en"
+            >An accident where a train runs off its track in a junction.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#LineObstructionCollision -->
+
+    <owl:Class rdf:about="#LineObstructionCollision">
+        <rdfs:label xml:lang="en"
+            >Collision due to an obstruction of the line</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#TrainCollision"/>
+        <rdfs:comment xml:lang="en"
+            >Collision due to an obstruction of the line such as road vehicles, landslides, avalanches, etc.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#MoorFire -->
+
+    <owl:Class rdf:about="#MoorFire">
+        <rdfs:label xml:lang="en">Moor fire</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#Wildfire"/>
+        <rdfs:comment xml:lang="en"
+            >A fire in a moor, which is a type of habitat characterised by low-growing vegetation generally in an uncultivated hill land.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#NuclearAccident -->
+
+    <owl:Class rdf:about="#NuclearAccident">
+        <rdfs:label xml:lang="en"
+            >Nuclear accident</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#EmergencySituation"/>
+        <rdfs:comment xml:lang="en"
+            >A nuclear accident that has led to significant consequences to people, the environment or the facility.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#On-boardFire -->
+
+    <owl:Class rdf:about="#On-boardFire">
+        <rdfs:label xml:lang="en">On-board fire</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#AircraftFire"/>
+        <rdfs:comment xml:lang="en"
+            >A fire sparked in a plane regardless while the plane is parked or flying.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#PlainTrackDerailment -->
+
+    <owl:Class rdf:about="#PlainTrackDerailment">
+        <rdfs:label xml:lang="en"
+            >Derailment in plain track</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#Derailment"/>
+        <rdfs:comment xml:lang="en"
+            >An accident where a train runs off its track in plain track.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#RearCollision -->
+
+    <owl:Class rdf:about="#RearCollision">
+        <rdfs:label xml:lang="en">Rear collision</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#TrainCollision"/>
+        <rdfs:comment xml:lang="en"
+            >A rear-end collision or rear-end is a traffic accident wherein a train crashes into the train in front of it.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#RoadCollision -->
+
+    <owl:Class rdf:about="#RoadCollision">
+        <rdfs:label xml:lang="en">Road collision</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#RoadTrafficAccident"/>
+        <rdfs:comment xml:lang="en"
+            >A collision between vehicles in a road.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#RoadHead-onCollision -->
+
+    <owl:Class rdf:about="#RoadHead-onCollision">
+        <rdfs:label xml:lang="en"
+            >Road head-on collision</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#RoadCollision"/>
+        <rdfs:comment xml:lang="en"
+            >A traffic collision where the front ends of two road vehicles hit each other, as opposed to a side collision or rear-end collision.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#RoadRearCollision -->
+
+    <owl:Class rdf:about="#RoadRearCollision">
+        <rdfs:label xml:lang="en"
+            >Road rear collision</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#RoadCollision"/>
+        <rdfs:comment xml:lang="en"
+            >A rear-end collision or rear-end is a traffic accident wherein a road vehicle crashes into the vehicle in front of it.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#RoadSideCollision -->
+
+    <owl:Class rdf:about="#RoadSideCollision">
+        <rdfs:label xml:lang="en"
+            >Road side collision</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#RoadCollision"/>
+        <rdfs:comment xml:lang="en"
+            >A road vehicle crashes where the side of one or more vehicles is impacted.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#RoadTrafficAccident -->
+
+    <owl:Class rdf:about="#RoadTrafficAccident">
+        <rdfs:label xml:lang="en"
+            >Vehicle collision</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#TransportAccident"/>
+        <rdfs:comment xml:lang="en"
+            >Also known as a traffic accident, it occurs when a vehicle collides with another vehicle, pedestrian, animal, road debris, or other stationary obstruction, such as a tree or utility pole. Traffic collisions may result in injury, death, vehicle damage and property damage.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#Run-off-roadCollision -->
+
+    <owl:Class rdf:about="#Run-off-roadCollision">
+        <rdfs:label xml:lang="en"
+            >Run-off-road collision</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#RoadCollision"/>
+        <rdfs:comment xml:lang="en"
+            >A type of single-vehicle collision that occurs when a vehicle leaves the roadway. Contributing factors often include loss of control or mis-judging a curve, or attempting to avoid colliding with another road user or an animal.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#ShipAccident -->
+
+    <owl:Class rdf:about="#ShipAccident">
+        <rdfs:label xml:lang="en">Ship accident</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#TransportAccident"/>
+        <rdfs:comment xml:lang="en"
+            >An accident involving ships.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#ShipCollision -->
+
+    <owl:Class rdf:about="#ShipCollision">
+        <rdfs:label xml:lang="en">Ship collision</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#ShipAccident"/>
+        <rdfs:comment xml:lang="en"
+            >An accident where a ship collides with another ship, big sea animal, sea debris, or other stationary obstruction.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#ShipFire -->
+
+    <owl:Class rdf:about="#ShipFire">
+        <rdfs:label xml:lang="en">Ship fire</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#ShipAccident"/>
+        <rdfs:comment xml:lang="en"
+            >A fire having place in a ship.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#ShipGrounding -->
+
+    <owl:Class rdf:about="#ShipGrounding">
+        <rdfs:label xml:lang="en">Ship grounding</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#ShipAccident"/>
+        <rdfs:comment xml:lang="en"
+            >A type of marine accident that involves the impact of a ship on seabed or waterway side.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#Storm -->
+
+    <owl:Class rdf:about="#Storm">
+        <rdfs:label xml:lang="en">Storm</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#EmergencySituation"/>
+        <rdfs:comment xml:lang="en"
+            >Any disturbed state of an astronomical body&#39;s atmosphere, especially affecting its surface, and strongly implying severe weather.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#Style -->
+
+    <owl:Class rdf:about="#Style">
+        <rdfs:label xml:lang="en">Style</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&owl;Thing"/>
+        <rdfs:comment xml:lang="en"
+            >The graphical representation of a concept in a symbol set.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#Timeslice -->
+
+    <owl:Class rdf:about="#Timeslice">
+        <rdfs:label xml:lang="en">Timeslice</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >Timeslices represent the temporal parts of a speci&#64257;c entity at given snapshots in time (i.e., instants)</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#Tornado -->
+
+    <owl:Class rdf:about="#Tornado">
+        <rdfs:label xml:lang="en">Tornado</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#Storm"/>
+        <rdfs:comment xml:lang="en"
+            >A violent, rotating column of air that is in contact with both the surface of the earth and a cumulonimbus or cumulus cloud.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#TrainCollision -->
+
+    <owl:Class rdf:about="#TrainCollision">
+        <rdfs:label xml:lang="en">Collision</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#TrainWreck"/>
+        <rdfs:comment xml:lang="en"
+            >An accident where a train collides with another vehicle, pedestrian, animal, road debris, or other stationary obstruction, such as a tree or utility pole.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#TrainWreck -->
+
+    <owl:Class rdf:about="#TrainWreck">
+        <rdfs:label xml:lang="en">Train wreck</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#TransportAccident"/>
+        <rdfs:comment xml:lang="en"
+            >A type of disaster involving one or more trains. Train wrecks often occur as a result of miscommunication, for instance when a moving train meets another train on the same track or an accident where a derailment is produced.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#TransportAccident -->
+
+    <owl:Class rdf:about="#TransportAccident">
+        <rdfs:label xml:lang="en"
+            >Transport accident</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#EmergencySituation"/>
+        <rdfs:comment xml:lang="en"
+            >Any accident that occurs during transportation.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#Tsunami -->
+
+    <owl:Class rdf:about="#Tsunami">
+        <rdfs:label xml:lang="en">Tsunami</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#EmergencySituation"/>
+        <rdfs:comment xml:lang="en"
+            >A series of water waves caused by the displacement of a large volume of a body of water, typically an ocean or a large lake.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#VolcanoEruption -->
+
+    <owl:Class rdf:about="#VolcanoEruption">
+        <rdfs:label xml:lang="en"
+            >Volcano eruption</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#EmergencySituation"/>
+        <rdfs:comment xml:lang="en"
+            >An eruption where lava, tephra (ash, lapilli, volcanic bombs and blocks), and various gases are expelled from a volcanic vent or fissure.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#WhaleCollision -->
+
+    <owl:Class rdf:about="#WhaleCollision">
+        <rdfs:label xml:lang="en"
+            >Collision with whales</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#ShipCollision"/>
+        <rdfs:comment xml:lang="en"
+            >A collision of a ship with whales.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#Wildfire -->
+
+    <owl:Class rdf:about="#Wildfire">
+        <rdfs:label xml:lang="en">Wildfire</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#Fire"/>
+        <rdfs:comment xml:lang="en"
+            >An uncontrolled fire in an area of combustible vegetation that occurs in the countryside or a wilderness area.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Aerostat -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Aerostat">
+        <rdfs:label xml:lang="ast">aer&#243;statu</rdfs:label>
+        <rdfs:label xml:lang="bg">&#1040;&#1077;&#1088;&#1086;&#1089;&#1090;&#1072;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="br">Aervag</rdfs:label>
+        <rdfs:label xml:lang="ca">Aer&#242;stat</rdfs:label>
+        <rdfs:label xml:lang="el">&#913;&#949;&#961;&#972;&#963;&#964;&#945;&#964;&#959;</rdfs:label>
+        <rdfs:label xml:lang="en">Aerostat</rdfs:label>
+        <rdfs:label xml:lang="eo">Aerostato</rdfs:label>
+        <rdfs:label xml:lang="es">Aerostato</rdfs:label>
+        <rdfs:label xml:lang="et">Aerostaat</rdfs:label>
+        <rdfs:label xml:lang="fa">&#1607;&#1608;&#1575;&#1575;&#1740;&#1587;&#1578;</rdfs:label>
+        <rdfs:label xml:lang="fr">A&#233;rostat</rdfs:label>
+        <rdfs:label xml:lang="gl">Aer&#243;stato</rdfs:label>
+        <rdfs:label xml:lang="it">Aerostato</rdfs:label>
+        <rdfs:label xml:lang="kk">&#1040;&#1101;&#1088;&#1086;&#1089;&#1090;&#1072;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="lt">Aerostatas</rdfs:label>
+        <rdfs:label xml:lang="nn">Aerostat</rdfs:label>
+        <rdfs:label xml:lang="no">Aerostat</rdfs:label>
+        <rdfs:label xml:lang="pl">Aerostat</rdfs:label>
+        <rdfs:label xml:lang="pt">Aer&#243;stato</rdfs:label>
+        <rdfs:label xml:lang="ro">Aerostat</rdfs:label>
+        <rdfs:label xml:lang="ru">&#1040;&#1101;&#1088;&#1086;&#1089;&#1090;&#1072;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="sk">Aerostat</rdfs:label>
+        <rdfs:label xml:lang="sq">Aerostati</rdfs:label>
+        <rdfs:label xml:lang="sv">Aerostat</rdfs:label>
+        <rdfs:label xml:lang="uk">&#1040;&#1077;&#1088;&#1086;&#1089;&#1090;&#1072;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="uz">Aerostat</rdfs:label>
+        <rdfs:label xml:lang="zh">&#28014;&#21319;&#22120;</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Aircraft"/>
+        <rdfs:comment xml:lang="en"
+            >Aircrafts that remain aloft primarily through the use of buoyant lighter than air gases, which impart lift to a vehicle with nearly the same overall density as air. Aerostats include free balloons, airships, and tethered balloons.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Aircraft -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Aircraft">
+        <rdfs:label xml:lang="an">Aeronau</rdfs:label>
+        <rdfs:label xml:lang="ang">Lyftcr&#230;ft</rdfs:label>
+        <rdfs:label xml:lang="ar">&#1605;&#1585;&#1603;&#1576;&#1577; &#1580;&#1608;&#1610;&#1577;</rdfs:label>
+        <rdfs:label xml:lang="ast">Aeronave</rdfs:label>
+        <rdfs:label xml:lang="be"
+            >&#1055;&#1072;&#1074;&#1077;&#1090;&#1088;&#1072;&#1085;&#1072;&#1077; &#1089;&#1091;&#1076;&#1085;&#1072;</rdfs:label>
+        <rdfs:label xml:lang="be-x-old"
+            >&#1055;&#1072;&#1074;&#1077;&#1090;&#1088;&#1072;&#1085;&#1072;&#1077; &#1089;&#1091;&#1076;&#1085;&#1072;</rdfs:label>
+        <rdfs:label xml:lang="bg"
+            >&#1051;&#1077;&#1090;&#1072;&#1090;&#1077;&#1083;&#1077;&#1085; &#1072;&#1087;&#1072;&#1088;&#1072;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="br">Aerlestr</rdfs:label>
+        <rdfs:label xml:lang="bs">Zrakoplov</rdfs:label>
+        <rdfs:label xml:lang="ca">Aeronau</rdfs:label>
+        <rdfs:label xml:lang="crh">U&#231;aq</rdfs:label>
+        <rdfs:label xml:lang="cs">Letadlo</rdfs:label>
+        <rdfs:label xml:lang="da">Luftfart&#248;j</rdfs:label>
+        <rdfs:label xml:lang="de">Luftfahrzeuge</rdfs:label>
+        <rdfs:label xml:lang="el">&#913;&#949;&#961;&#959;&#963;&#954;&#940;&#966;&#959;&#962;</rdfs:label>
+        <rdfs:label xml:lang="en">Aircraft</rdfs:label>
+        <rdfs:label xml:lang="eo">Flugma&#349;ino</rdfs:label>
+        <rdfs:label xml:lang="es">Aeronave</rdfs:label>
+        <rdfs:label xml:lang="et">&#213;hus&#245;iduk</rdfs:label>
+        <rdfs:label xml:lang="eu">Aireontzi</rdfs:label>
+        <rdfs:label xml:lang="fa">&#1607;&#1608;&#1575;&#1711;&#1585;&#1583;</rdfs:label>
+        <rdfs:label xml:lang="fi">Ilma-alus</rdfs:label>
+        <rdfs:label xml:lang="fr">A&#233;ronef</rdfs:label>
+        <rdfs:label xml:lang="fy">Fleant&#250;ch</rdfs:label>
+        <rdfs:label xml:lang="ga">Aer&#225;rthach</rdfs:label>
+        <rdfs:label xml:lang="gd">Carbad-adhair</rdfs:label>
+        <rdfs:label xml:lang="gl">Aeronave</rdfs:label>
+        <rdfs:label xml:lang="gn">Pepo&#39;at&#227;</rdfs:label>
+        <rdfs:label xml:lang="he">&#1499;&#1500;&#1497; &#1496;&#1497;&#1505;</rdfs:label>
+        <rdfs:label xml:lang="hr">Zrakoplov</rdfs:label>
+        <rdfs:label xml:lang="id">Pesawat terbang</rdfs:label>
+        <rdfs:label xml:lang="io">Aeronavo</rdfs:label>
+        <rdfs:label xml:lang="is">Loftfar</rdfs:label>
+        <rdfs:label xml:lang="it">Aeromobile</rdfs:label>
+        <rdfs:label xml:lang="ja">&#33322;&#31354;&#27231;</rdfs:label>
+        <rdfs:label xml:lang="jv">Montor mabur</rdfs:label>
+        <rdfs:label xml:lang="ka"
+            >&#4321;&#4304;&#4324;&#4320;&#4308;&#4316;&#4312; &#4304;&#4318;&#4304;&#4320;&#4304;&#4322;&#4308;&#4305;&#4312;</rdfs:label>
+        <rdfs:label xml:lang="kk">&#1240;&#1091;&#1077; &#1082;&#1257;&#1083;&#1110;&#1075;&#1110;</rdfs:label>
+        <rdfs:label xml:lang="ko">&#54637;&#44277;&#44592;</rdfs:label>
+        <rdfs:label xml:lang="la"
+            >Vehiculum a&#235;rium</rdfs:label>
+        <rdfs:label xml:lang="lt">Orlaivis</rdfs:label>
+        <rdfs:label xml:lang="lv">Gaisa ku&#291;is</rdfs:label>
+        <rdfs:label xml:lang="min">Kapa tabang</rdfs:label>
+        <rdfs:label xml:lang="ml">&#3334;&#3349;&#3390;&#3382;&#3368;&#3415;&#3349;</rdfs:label>
+        <rdfs:label xml:lang="ms">Pesawat</rdfs:label>
+        <rdfs:label xml:lang="new">&#2319;&#2309;&#2352;&#2325;&#2381;&#2352;&#2366;&#2347;&#2381;&#2335;</rdfs:label>
+        <rdfs:label xml:lang="nl">Luchtvaartuig</rdfs:label>
+        <rdfs:label xml:lang="nn">Luftfart&#248;y</rdfs:label>
+        <rdfs:label xml:lang="no">Luftfart&#248;y</rdfs:label>
+        <rdfs:label xml:lang="oc">Aeronau</rdfs:label>
+        <rdfs:label xml:lang="pl"
+            >Statek powietrzny</rdfs:label>
+        <rdfs:label xml:lang="pnb">&#1729;&#1608;&#1575;&#1574;&#1740; &#1580;&#1729;&#1575;&#1586;</rdfs:label>
+        <rdfs:label xml:lang="pt">Aeronave</rdfs:label>
+        <rdfs:label xml:lang="ro">Aeronav&#259;</rdfs:label>
+        <rdfs:label xml:lang="ru">&#1042;&#1086;&#1079;&#1076;&#1091;&#1096;&#1085;&#1086;&#1077; &#1089;&#1091;&#1076;&#1085;&#1086;</rdfs:label>
+        <rdfs:label xml:lang="rue">&#1051;&#1077;&#1090;&#1072;&#1076;&#1083;&#1086;</rdfs:label>
+        <rdfs:label xml:lang="sco">Aircraft</rdfs:label>
+        <rdfs:label xml:lang="sh">Zrakoplov</rdfs:label>
+        <rdfs:label xml:lang="sk">Lietadlo</rdfs:label>
+        <rdfs:label xml:lang="sl">Zrakoplov</rdfs:label>
+        <rdfs:label xml:lang="sr">&#1042;&#1072;&#1079;&#1076;&#1091;&#1093;&#1086;&#1087;&#1083;&#1086;&#1074;</rdfs:label>
+        <rdfs:label xml:lang="su">Kapal Udara</rdfs:label>
+        <rdfs:label xml:lang="sv">Flygmaskin</rdfs:label>
+        <rdfs:label xml:lang="sw">Chomboanga</rdfs:label>
+        <rdfs:label xml:lang="ta">&#2997;&#3006;&#2985;&#3010;&#2992;&#3021;&#2980;&#3007;</rdfs:label>
+        <rdfs:label xml:lang="tg">&#1202;&#1072;&#1074;&#1086;&#1075;&#1072;&#1088;&#1076;</rdfs:label>
+        <rdfs:label xml:lang="tl"
+            >Sasakyang panghimpapawid</rdfs:label>
+        <rdfs:label xml:lang="tr">Hava ta&#351;&#305;t&#305;</rdfs:label>
+        <rdfs:label xml:lang="uk">&#1055;&#1086;&#1074;&#1110;&#1090;&#1088;&#1103;&#1085;&#1077; &#1089;&#1091;&#1076;&#1085;&#1086;</rdfs:label>
+        <rdfs:label xml:lang="ur">&#1729;&#1608;&#1575;&#1574;&#1740;&#1729;</rdfs:label>
+        <rdfs:label xml:lang="uz">Havo transporti</rdfs:label>
+        <rdfs:label xml:lang="vi">Kh&#237; c&#7909; bay</rdfs:label>
+        <rdfs:label xml:lang="wa">Volant indj&#233;n</rdfs:label>
+        <rdfs:label xml:lang="war"
+            >Sarakyan nga nalupad</rdfs:label>
+        <rdfs:label xml:lang="zh">&#33322;&#31354;&#22120;</rdfs:label>
+        <rdfs:label xml:lang="zh-yue">&#33322;&#31354;&#22120;</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Vehicle"/>
+        <rdfs:comment xml:lang="en"
+            >A mobile machine that is able to fly by gaining support from the air and that transports passengers or cargo.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#AircraftCarrier -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#AircraftCarrier">
+        <rdfs:label xml:lang="en"
+            >Aircraft carrier</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Ship"/>
+        <rdfs:comment xml:lang="en"
+            >Warships with a full-length flight deck and facilities for carrying, arming, deploying and recovering aircraft, acting as a seagoing airbase.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Airline -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Airline">
+        <rdfs:label xml:lang="en">Airline</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Company"/>
+        <rdfs:comment xml:lang="en"
+            >A company that transports people and items using airplanes.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Airport -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Airport">
+        <rdfs:label xml:lang="af">Lughawe</rdfs:label>
+        <rdfs:label xml:lang="an">Aeropuerto</rdfs:label>
+        <rdfs:label xml:lang="ang">Flyhth&#230;fen</rdfs:label>
+        <rdfs:label xml:lang="ar">&#1605;&#1591;&#1575;&#1585;</rdfs:label>
+        <rdfs:label xml:lang="arc">&#1810;&#1821;&#1836; &#1819;&#1816;&#1827;&#1808;</rdfs:label>
+        <rdfs:label xml:lang="ast">Aeropuertu</rdfs:label>
+        <rdfs:label xml:lang="az">Aeroport</rdfs:label>
+        <rdfs:label xml:lang="ba">&#1040;&#1101;&#1088;&#1086;&#1087;&#1086;&#1088;&#1090;&#1090;&#1072;&#1088;</rdfs:label>
+        <rdfs:label xml:lang="bat-smg">Uora ousts</rdfs:label>
+        <rdfs:label xml:lang="be">&#1040;&#1101;&#1088;&#1072;&#1087;&#1086;&#1088;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="be-x-old">&#1040;&#1101;&#1088;&#1072;&#1087;&#1086;&#1088;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="bg">&#1051;&#1077;&#1090;&#1080;&#1097;&#1077;</rdfs:label>
+        <rdfs:label xml:lang="bn">&#2476;&#2495;&#2478;&#2494;&#2472;&#2476;&#2472;&#2509;&#2470;&#2480;</rdfs:label>
+        <rdfs:label xml:lang="br">Aerborzh</rdfs:label>
+        <rdfs:label xml:lang="bs">Aerodrom</rdfs:label>
+        <rdfs:label xml:lang="ca">Aeroport</rdfs:label>
+        <rdfs:label xml:lang="ceb">Tugpahanan</rdfs:label>
+        <rdfs:label xml:lang="cs">Leti&#353;t&#283;</rdfs:label>
+        <rdfs:label xml:lang="cy">Maes awyr</rdfs:label>
+        <rdfs:label xml:lang="da">Lufthavn</rdfs:label>
+        <rdfs:label xml:lang="de">Flughafen</rdfs:label>
+        <rdfs:label xml:lang="el">&#913;&#949;&#961;&#959;&#948;&#961;&#972;&#956;&#953;&#959;</rdfs:label>
+        <rdfs:label xml:lang="en">Airport</rdfs:label>
+        <rdfs:label xml:lang="eo">Flughaveno</rdfs:label>
+        <rdfs:label xml:lang="es">Aeropuerto</rdfs:label>
+        <rdfs:label xml:lang="et">Lennujaam</rdfs:label>
+        <rdfs:label xml:lang="eu">Aireportu</rdfs:label>
+        <rdfs:label xml:lang="fa">&#1601;&#1585;&#1608;&#1583;&#1711;&#1575;&#1607;</rdfs:label>
+        <rdfs:label xml:lang="fi">Lentoasema</rdfs:label>
+        <rdfs:label xml:lang="fr">A&#233;roport</rdfs:label>
+        <rdfs:label xml:lang="ga">Aerfort</rdfs:label>
+        <rdfs:label xml:lang="gl">Aeroporto</rdfs:label>
+        <rdfs:label xml:lang="gn">Pepo&#39;at&#227;rupa</rdfs:label>
+        <rdfs:label xml:lang="hak">K&#238;-chh&#242;ng</rdfs:label>
+        <rdfs:label xml:lang="he">&#1513;&#1491;&#1492; &#1514;&#1506;&#1493;&#1508;&#1492;</rdfs:label>
+        <rdfs:label xml:lang="hi">&#2357;&#2367;&#2350;&#2366;&#2344;&#2325;&#2381;&#2359;&#2375;&#2340;&#2381;&#2352;</rdfs:label>
+        <rdfs:label xml:lang="hr">Zra&#269;na luka</rdfs:label>
+        <rdfs:label xml:lang="ht">Ayerop&#242;</rdfs:label>
+        <rdfs:label xml:lang="hu">Rep&#252;l&#337;t&#233;r</rdfs:label>
+        <rdfs:label xml:lang="id">Bandar udara</rdfs:label>
+        <rdfs:label xml:lang="io">Aeroportuo</rdfs:label>
+        <rdfs:label xml:lang="is">Flugv&#246;llur</rdfs:label>
+        <rdfs:label xml:lang="it">Aeroporto</rdfs:label>
+        <rdfs:label xml:lang="ja">&#31354;&#28207;</rdfs:label>
+        <rdfs:label xml:lang="jv">Bandhar udhara</rdfs:label>
+        <rdfs:label xml:lang="ka">&#4304;&#4308;&#4320;&#4317;&#4318;&#4317;&#4320;&#4322;&#4312;</rdfs:label>
+        <rdfs:label xml:lang="kk">&#1240;&#1091;&#1077;&#1078;&#1072;&#1081;</rdfs:label>
+        <rdfs:label xml:lang="kn">&#3253;&#3263;&#3246;&#3262;&#3240; &#3240;&#3263;&#3250;&#3277;&#3238;&#3262;&#3235;</rdfs:label>
+        <rdfs:label xml:lang="ko">&#44277;&#54637;</rdfs:label>
+        <rdfs:label xml:lang="kv">&#1040;&#1101;&#1088;&#1086;&#1087;&#1086;&#1088;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="la">A&#235;roportus</rdfs:label>
+        <rdfs:label xml:lang="lad">Ayroporto</rdfs:label>
+        <rdfs:label xml:lang="li">Lochhave</rdfs:label>
+        <rdfs:label xml:lang="ln"
+            >Lib&#225;nd&#225; lya Nd&#225;ko ya mp&#603;&#769;p&#596;</rdfs:label>
+        <rdfs:label xml:lang="lo">&#3776;&#3732;&#3765;&#3784;&#3737;&#3725;&#3771;&#3737;</rdfs:label>
+        <rdfs:label xml:lang="lt">Oro uostas</rdfs:label>
+        <rdfs:label xml:lang="lv">Lidosta</rdfs:label>
+        <rdfs:label xml:lang="mk">&#1040;&#1077;&#1088;&#1086;&#1076;&#1088;&#1086;&#1084;</rdfs:label>
+        <rdfs:label xml:lang="ml">&#3381;&#3391;&#3374;&#3390;&#3368;&#3364;&#3405;&#3364;&#3390;&#3381;&#3379;&#3330;</rdfs:label>
+        <rdfs:label xml:lang="mn"
+            >&#1053;&#1080;&#1089;&#1101;&#1093; &#1086;&#1085;&#1075;&#1086;&#1094;&#1085;&#1099; &#1073;&#1091;&#1091;&#1076;&#1072;&#1083;</rdfs:label>
+        <rdfs:label xml:lang="mr">&#2357;&#2367;&#2350;&#2366;&#2344;&#2340;&#2355;</rdfs:label>
+        <rdfs:label xml:lang="ms"
+            >Lapangan terbang</rdfs:label>
+        <rdfs:label xml:lang="my">&#4124;&#4145;&#4122;&#4140;&#4105;&#4154;&#4096;&#4157;&#4100;&#4154;&#4152;</rdfs:label>
+        <rdfs:label xml:lang="nah"
+            >Eh&#275;calquixohuay&#257;n</rdfs:label>
+        <rdfs:label xml:lang="ne">&#2357;&#2367;&#2350;&#2366;&#2344;&#2360;&#2381;&#2341;&#2354;</rdfs:label>
+        <rdfs:label xml:lang="nl">Vliegveld</rdfs:label>
+        <rdfs:label xml:lang="nn">Lufthamn</rdfs:label>
+        <rdfs:label xml:lang="no">Flyplass</rdfs:label>
+        <rdfs:label xml:lang="oc">Aerop&#242;rt</rdfs:label>
+        <rdfs:label xml:lang="pl">Port lotniczy</rdfs:label>
+        <rdfs:label xml:lang="pt">Aeroporto</rdfs:label>
+        <rdfs:label xml:lang="qu">Antanka panpa</rdfs:label>
+        <rdfs:label xml:lang="ro">Aeroport</rdfs:label>
+        <rdfs:label xml:lang="ru">&#1040;&#1101;&#1088;&#1086;&#1087;&#1086;&#1088;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="scn">Ariuportu</rdfs:label>
+        <rdfs:label xml:lang="sh">Aerodrom</rdfs:label>
+        <rdfs:label xml:lang="sk">Letisko</rdfs:label>
+        <rdfs:label xml:lang="sl">Letali&#353;&#269;e</rdfs:label>
+        <rdfs:label xml:lang="sq">Aeroporti</rdfs:label>
+        <rdfs:label xml:lang="sr">&#1040;&#1077;&#1088;&#1086;&#1076;&#1088;&#1086;&#1084;</rdfs:label>
+        <rdfs:label xml:lang="sv">Flygplats</rdfs:label>
+        <rdfs:label xml:lang="ta"
+            >&#2997;&#3006;&#2985;&#3010;&#2992;&#3021;&#2980;&#3007; &#2984;&#3007;&#2994;&#3016;&#2991;&#2990;&#3021;</rdfs:label>
+        <rdfs:label xml:lang="te">&#3125;&#3135;&#3118;&#3134;&#3112;&#3134;&#3126;&#3149;&#3120;&#3119;&#3074;</rdfs:label>
+        <rdfs:label xml:lang="tg">&#1060;&#1091;&#1088;&#1091;&#1076;&#1075;&#1086;&#1203;</rdfs:label>
+        <rdfs:label xml:lang="th">&#3607;&#3656;&#3634;&#3629;&#3634;&#3585;&#3634;&#3624;&#3618;&#3634;&#3609;</rdfs:label>
+        <rdfs:label xml:lang="tl">Paliparan</rdfs:label>
+        <rdfs:label xml:lang="tpi">Ples balus</rdfs:label>
+        <rdfs:label xml:lang="tr">Havaalan&#305;</rdfs:label>
+        <rdfs:label xml:lang="tt">&#1040;&#1101;&#1088;&#1086;&#1087;&#1086;&#1088;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="uk">&#1040;&#1077;&#1088;&#1086;&#1087;&#1086;&#1088;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="ur">&#1729;&#1608;&#1575;&#1711;&#1575;&#1729;</rdfs:label>
+        <rdfs:label xml:lang="uz">Aeroport</rdfs:label>
+        <rdfs:label xml:lang="vi">S&#226;n bay</rdfs:label>
+        <rdfs:label xml:lang="vls">Vliegpling</rdfs:label>
+        <rdfs:label xml:lang="war">Luparan</rdfs:label>
+        <rdfs:label xml:lang="wuu">&#26426;&#22330;</rdfs:label>
+        <rdfs:label xml:lang="yi">&#1508;&#1500;&#1497;&#1508;&#1506;&#1500;&#1491;</rdfs:label>
+        <rdfs:label xml:lang="zh">&#27231;&#22580;</rdfs:label>
+        <rdfs:label xml:lang="zh-yue">&#39131;&#27231;&#22580;</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Place"/>
+        <rdfs:comment xml:lang="en"
+            >A location where aircraft such as fixed-wing aircraft, helicopters, and blimps take off and land.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Boat -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Boat">
+        <rdfs:label xml:lang="en">Boat</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#WaterVehicle"/>
+        <rdfs:comment xml:lang="en"
+            >Watercrafts of sizes smaller than ships to work or travel on water.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Company -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Company">
+        <rdfs:label xml:lang="ca">Companyia</rdfs:label>
+        <rdfs:label xml:lang="da">Virksomhed</rdfs:label>
+        <rdfs:label xml:lang="en">Company</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Organization"/>
+        <rdfs:comment xml:lang="ca"
+            >Una companyia o empresa &#233;s una organitzaci&#243; amb personalitat jur&#237;dica, la qual disposa dels mitjans necessaris per a la producci&#243; i es dedica a combinar-los per obtenir b&#233;ns o serveis destinats al canvi.</rdfs:comment>
+        <rdfs:comment xml:lang="da"
+            >En virksomhed er en organisation, der ud&#248;ver &#248;konomisk aktivitet (f.eks. producerer og s&#230;lger varer) eller gennemf&#248;rer investeringer, oftest med det form&#229;l at akkumulere overskud.</rdfs:comment>
+        <rdfs:comment xml:lang="de"
+            >Die Kompanie bezeichnete fr&#252;her in der kaufm&#228;nnischen Sprache ein gesellschaftlich oder genossenschaftlich gef&#252;hrtes Unternehmen.</rdfs:comment>
+        <rdfs:comment xml:lang="en"
+            >A corporation or business organization which makes goods (in a broad sense) in an organized manner and sells them to the public for profit.</rdfs:comment>
+        <rdfs:comment xml:lang="pt"
+            >Uma companhia ou empresa &#233; uma organiza&#231;&#227;o com personalidade jur&#237;dica, a qual disp&#245;e dos m&#233;dios necess&#225;rios para a produ&#231;&#227;o e obten&#231;&#227;o de bens ou servi&#231;os destinados ao interc&#226;mbio.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#CompatibilityGroup -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#CompatibilityGroup">
+        <rdfs:label xml:lang="en"
+            >Compatibility group</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >Letter codes used to indicate storage compatibility for HC/D Class 1 (explosive) materials. Letters are used to designate 13 compatibility groups.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Country -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Country">
+        <rdfs:label xml:lang="en">Country</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#GeographicalArea"/>
+        <rdfs:comment xml:lang="en"
+            >A region legally identified as a distinct entity in political geography.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#DangerousGood -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#DangerousGood">
+        <rdfs:label xml:lang="en">Dangerous goods</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&skos;ConceptScheme"/>
+        <rdfs:comment xml:lang="en"
+            >Solids, liquids, or gases that can harm people, other living organisms, property, or the environment.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#EmergencySymbol -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#EmergencySymbol">
+        <rdfs:label xml:lang="en"
+            >Emergency symbols</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&skos;ConceptScheme"/>
+        <rdfs:comment xml:lang="en"
+            >Emergency symbosets used by different countries</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#EmergencyTowVessel -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#EmergencyTowVessel">
+        <rdfs:label xml:lang="en"
+            >Emergency tow vessel</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Boat"/>
+        <rdfs:comment xml:lang="en"
+            >Emergency tow vessels or emergency towing vessels (ETV) are multipurpose boats used by state authorities to tow disabled vessels on high seas in order to prevent dangers to man and environment.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#FIR -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#FIR">
+        <rdfs:label xml:lang="en"
+            >Flight information region</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#GeographicalArea"/>
+        <rdfs:comment xml:lang="en"
+            >A specified region of airspace in which a flight information service and an alerting service (ALRS) are provided. It is the largest regular division of airspace in use in the world today. Every portion of the atmosphere belongs to a specific FIR. Smaller countries&#39; airspace is encompassed by a single FIR; larger countries&#39; airspace is subdivided into a number of regional FIRs. Some FIRs encompass the territorial airspace of several countries. Oceanic airspace is divided into Oceanic Information Regions and delegated to a controlling authority bordering that region. The division among authorities is done by international agreement through the International Civil Aviation Organization (ICAO).</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Facility -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Facility">
+        <rdfs:label xml:lang="da">Facilitet</rdfs:label>
+        <rdfs:label xml:lang="en">Facility</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Place"/>
+        <rdfs:comment xml:lang="da"
+            >En installation, indretning, anordning, driftsanl&#230;g, eller andre ting som faciliterer noget, et sted for at g&#248;re noget.</rdfs:comment>
+        <rdfs:comment xml:lang="en"
+            >A building or place used for a particular industry or providing a particular service.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Installation</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Ferry -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Ferry">
+        <rdfs:label xml:lang="en">Ferry</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Ship"/>
+        <rdfs:comment xml:lang="en"
+            >A watercraft used to carry primarily passengers, and sometimes vehicles and cargo as well, across a body of water.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#FreightShipCompany -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#FreightShipCompany">
+        <rdfs:label xml:lang="en"
+            >Freight ship company</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Company"/>
+        <rdfs:comment xml:lang="en"
+            >A company that transports goods generally for commercial gain.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#GeographicalArea -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#GeographicalArea">
+        <rdfs:label xml:lang="en"
+            >Geographical area</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Place"/>
+        <rdfs:comment xml:lang="en"
+            >A definite area in terms of geography. These can include continents, world regions, countries, regions, air navigation regions, bodies of water, etc.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#ITResource -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#ITResource">
+        <rdfs:label xml:lang="en">IT resources</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&skos;ConceptScheme"/>
+        <rdfs:comment xml:lang="en"
+            >IT resources used by emergency responders.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#LandVehicle -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#LandVehicle">
+        <rdfs:label xml:lang="de">Landfahrzeuge</rdfs:label>
+        <rdfs:label xml:lang="en">Land vehicle</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Vehicle"/>
+        <rdfs:comment xml:lang="en"
+            >A mobile machine that transports passengers or cargo and that travels on land.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Lifeboat -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Lifeboat">
+        <rdfs:label xml:lang="en">Lifeboat</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Boat"/>
+        <rdfs:comment xml:lang="en"
+            >Lifeboats are boat rescue crafts used to attend a vessel in distress, or its survivors, to rescue crewmen and passengers.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#MannedSpacecraft -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#MannedSpacecraft">
+        <rdfs:label xml:lang="en"
+            >Manned spacecraft</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Spacecraft"/>
+        <rdfs:comment xml:lang="en"
+            >Manned spacecrafts are spacecrafts traveling with humans aboard. They can be then piloted directly.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Manufacturer -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Manufacturer">
+        <rdfs:label xml:lang="en">Manufacturer</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Company"/>
+        <rdfs:comment xml:lang="en"
+            >A company that produces airplanes.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Organization -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Organization">
+        <rdfs:label xml:lang="en">Organization</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&skos;ConceptScheme"/>
+        <rdfs:comment xml:lang="en"
+            >Social entities that have a collective goal linked to an external environment.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#PassengerShipCompany -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#PassengerShipCompany">
+        <rdfs:label xml:lang="en"
+            >Passengers ship company</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Company"/>
+        <rdfs:comment xml:lang="en"
+            >A company that carries primarily passengers, and sometimes vehicles and cargo as well, across a body of water.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Place -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Place">
+        <rdfs:label xml:lang="ast">Llugar</rdfs:label>
+        <rdfs:label xml:lang="ca">Lloc</rdfs:label>
+        <rdfs:label xml:lang="en">Place</rdfs:label>
+        <rdfs:label xml:lang="fr">Lieu</rdfs:label>
+        <rdfs:label xml:lang="it">Luogo</rdfs:label>
+        <rdfs:label xml:lang="pt">Lugar</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&skos;ConceptScheme"/>
+        <rdfs:comment xml:lang="en"
+            >An area with definite or indefinite boundaries.</rdfs:comment>
+        <rdfs:comment xml:lang="pt"
+            >Uma por&#231;&#227;o do espa&#231;o qualquer percebida e definida pelo ser humano atrav&#233;s de seus sentidos.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#RailedVehicle -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#RailedVehicle">
+        <rdfs:label xml:lang="ca"
+            >Vehicle ferroviari</rdfs:label>
+        <rdfs:label xml:lang="en">Railed vehicle</rdfs:label>
+        <rdfs:label xml:lang="fr"
+            >V&#233;hicule ferroviaire</rdfs:label>
+        <rdfs:label xml:lang="it"
+            >Veicolo ferroviario</rdfs:label>
+        <rdfs:label xml:lang="pt"
+            >Ve&#237;culo ferrovi&#225;rio</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#LandVehicle"/>
+        <rdfs:comment xml:lang="en"
+            >Vehicles that run on a prepared surface directionally guided by the rails on which they run.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Rotorcraft -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Rotorcraft">
+        <rdfs:label xml:lang="bs">Rotokopter</rdfs:label>
+        <rdfs:label xml:lang="ca"
+            >Aeronau d&#39;ala girat&#242;ria</rdfs:label>
+        <rdfs:label xml:lang="da">Rotorfly</rdfs:label>
+        <rdfs:label xml:lang="de">Drehfl&#252;gler</rdfs:label>
+        <rdfs:label xml:lang="en">Rotorcraft</rdfs:label>
+        <rdfs:label xml:lang="es"
+            >Aeronave de alas giratorias</rdfs:label>
+        <rdfs:label xml:lang="fa"
+            >&#1607;&#1608;&#1575;&#1711;&#1585;&#1583;&#1607;&#1575;&#1740; &#1711;&#1585;&#1583;&#1606;&#1583;&#1607;&#8204;&#1576;&#1575;&#1604;</rdfs:label>
+        <rdfs:label xml:lang="hr">Rotokopter</rdfs:label>
+        <rdfs:label xml:lang="hu"
+            >Forg&#243;sz&#225;rnyas rep&#252;l&#337;g&#233;pek</rdfs:label>
+        <rdfs:label xml:lang="it">Aerogiro</rdfs:label>
+        <rdfs:label xml:lang="ja">&#22238;&#36578;&#32764;&#27231;</rdfs:label>
+        <rdfs:label xml:lang="ml"
+            >&#3377;&#3403;&#3359;&#3405;&#3359;&#3452;&#3349;&#3405;&#3376;&#3390;&#3371;&#3405;&#3377;&#3405;&#3377;&#3405;</rdfs:label>
+        <rdfs:label xml:lang="oc"
+            >Aeronau d&#39;alas girat&#242;rias</rdfs:label>
+        <rdfs:label xml:lang="pl">Wirop&#322;at</rdfs:label>
+        <rdfs:label xml:lang="pt"
+            >Aeronave de asas rotativas</rdfs:label>
+        <rdfs:label xml:lang="ru"
+            >&#1042;&#1080;&#1085;&#1090;&#1086;&#1082;&#1088;&#1099;&#1083;&#1099;&#1081; &#1083;&#1077;&#1090;&#1072;&#1090;&#1077;&#1083;&#1100;&#1085;&#1099;&#1081; &#1072;&#1087;&#1087;&#1072;&#1088;&#1072;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="sh">Rotokopter</rdfs:label>
+        <rdfs:label xml:lang="sr">&#1056;&#1086;&#1090;&#1086;&#1082;&#1086;&#1087;&#1090;&#1077;&#1088;</rdfs:label>
+        <rdfs:label xml:lang="zh">&#33258;&#36681;&#26059;&#32764;&#27231;</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Aircraft"/>
+        <rdfs:comment xml:lang="en"
+            >A heavier-than-air flying machine that uses lift generated by wings, called rotor blades, that revolve around a mast.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Ship -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Ship">
+        <rdfs:label xml:lang="en">Ship</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#WaterVehicle"/>
+        <rdfs:comment xml:lang="en"
+            >Any large buoyant watercraft that transports passengers or cargo.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#SkiedVehicle -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#SkiedVehicle">
+        <rdfs:label xml:lang="en">Skied vehicle</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#LandVehicle"/>
+        <rdfs:comment xml:lang="en"
+            >Vehicles that run on skis that come fitted in place of tires. Usually they are snowmobiles, snowcats, snow coaches, etc.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Spacecraft -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Spacecraft">
+        <rdfs:label xml:lang="af">Ruimtetuig</rdfs:label>
+        <rdfs:label xml:lang="am">&#4632;&#4757;&#4782;&#4651;&#4777;&#4653;</rdfs:label>
+        <rdfs:label xml:lang="ang">Rodorcr&#230;ft</rdfs:label>
+        <rdfs:label xml:lang="ar">&#1605;&#1585;&#1603;&#1576;&#1577;_&#1601;&#1590;&#1575;&#1574;&#1610;&#1577;</rdfs:label>
+        <rdfs:label xml:lang="ast">Nave espacial</rdfs:label>
+        <rdfs:label xml:lang="az"
+            >Pilotlu kosmik g&#601;mi</rdfs:label>
+        <rdfs:label xml:lang="bat-smg">Pluotmielaivis</rdfs:label>
+        <rdfs:label xml:lang="be">&#1050;&#1072;&#1089;&#1084;&#1110;&#1095;&#1085;&#1099; &#1072;&#1087;&#1072;&#1088;&#1072;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="be-x-old"
+            >&#1050;&#1072;&#1089;&#1100;&#1084;&#1110;&#1095;&#1085;&#1099; &#1082;&#1072;&#1088;&#1072;&#1073;&#1077;&#1083;&#1100;</rdfs:label>
+        <rdfs:label xml:lang="bg"
+            >&#1050;&#1086;&#1089;&#1084;&#1080;&#1095;&#1077;&#1089;&#1082;&#1080; &#1072;&#1087;&#1072;&#1088;&#1072;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="bn">&#2472;&#2477;&#2507;&#2479;&#2494;&#2472;</rdfs:label>
+        <rdfs:label xml:lang="br">Egorlestr</rdfs:label>
+        <rdfs:label xml:lang="bs"
+            >Svemirska letjelica</rdfs:label>
+        <rdfs:label xml:lang="ca">Nau espacial</rdfs:label>
+        <rdfs:label xml:lang="cs">Kosmick&#225; lo&#271;</rdfs:label>
+        <rdfs:label xml:lang="cv">&#1050;&#1086;&#1089;&#1084;&#1086;&#1089; &#1082;&#1072;&#1088;&#1072;&#1087;&#277;</rdfs:label>
+        <rdfs:label xml:lang="da">Rumfart&#248;j</rdfs:label>
+        <rdfs:label xml:lang="de">Raumschiff</rdfs:label>
+        <rdfs:label xml:lang="en">Spacecraft</rdfs:label>
+        <rdfs:label xml:lang="eo">Kosmoveturilo</rdfs:label>
+        <rdfs:label xml:lang="es">Nave espacial</rdfs:label>
+        <rdfs:label xml:lang="et">Kosmoseaparaat</rdfs:label>
+        <rdfs:label xml:lang="eu">Espazio ontzi</rdfs:label>
+        <rdfs:label xml:lang="fa">&#1601;&#1590;&#1575;&#1662;&#1740;&#1605;&#1575;</rdfs:label>
+        <rdfs:label xml:lang="fi">Avaruusalus</rdfs:label>
+        <rdfs:label xml:lang="fiu-vro">Ilmaruumilaiv</rdfs:label>
+        <rdfs:label xml:lang="fr"
+            >V&#233;hicule spatial</rdfs:label>
+        <rdfs:label xml:lang="fy">Romteskip</rdfs:label>
+        <rdfs:label xml:lang="ga">Sp&#225;s&#225;rthach</rdfs:label>
+        <rdfs:label xml:lang="gl">Nave espacial</rdfs:label>
+        <rdfs:label xml:lang="he">&#1495;&#1500;&#1500;&#1497;&#1514;</rdfs:label>
+        <rdfs:label xml:lang="hi">&#2309;&#2306;&#2340;&#2352;&#2367;&#2325;&#2381;&#2359; &#2351;&#2366;&#2344;</rdfs:label>
+        <rdfs:label xml:lang="hr"
+            >Svemirske letjelice</rdfs:label>
+        <rdfs:label xml:lang="hu">&#368;reszk&#246;z</rdfs:label>
+        <rdfs:label xml:lang="hy"
+            >&#1359;&#1387;&#1381;&#1382;&#1381;&#1408;&#1377;&#1391;&#1377;&#1398;_&#1405;&#1377;&#1408;&#1412;&#1377;&#1406;&#1400;&#1408;&#1400;&#1410;&#1396;</rdfs:label>
+        <rdfs:label xml:lang="id"
+            >Wahana antariksa</rdfs:label>
+        <rdfs:label xml:lang="io">Spaconavo</rdfs:label>
+        <rdfs:label xml:lang="is">Geimfar</rdfs:label>
+        <rdfs:label xml:lang="it"
+            >Veicolo spaziale</rdfs:label>
+        <rdfs:label xml:lang="ja">&#23431;&#23449;&#27231;</rdfs:label>
+        <rdfs:label xml:lang="jv"
+            >Wahana antariksa</rdfs:label>
+        <rdfs:label xml:lang="ka"
+            >&#4313;&#4317;&#4321;&#4315;&#4317;&#4321;&#4323;&#4320;&#4312; &#4334;&#4317;&#4315;&#4304;&#4314;&#4307;&#4312;</rdfs:label>
+        <rdfs:label xml:lang="kk"
+            >&#1170;&#1072;&#1088;&#1099;&#1096;&#1090;&#1099;&#1179; &#1201;&#1096;&#1091; &#1072;&#1087;&#1087;&#1072;&#1088;&#1072;&#1090;&#1090;&#1072;&#1088;&#1099;</rdfs:label>
+        <rdfs:label xml:lang="ko">&#50864;&#51452;&#49440;</rdfs:label>
+        <rdfs:label xml:lang="ku">Ke&#351;tiya fezay&#234;</rdfs:label>
+        <rdfs:label xml:lang="la">Astronavis</rdfs:label>
+        <rdfs:label xml:lang="lb">Raumsch&#235;ff</rdfs:label>
+        <rdfs:label xml:lang="lo">&#3725;&#3762;&#3737;&#3757;&#3762;&#3751;&#3760;&#3713;&#3762;&#3732;</rdfs:label>
+        <rdfs:label xml:lang="lt">Erdv&#279;laivis</rdfs:label>
+        <rdfs:label xml:lang="lv">Kosmosa ku&#291;is</rdfs:label>
+        <rdfs:label xml:lang="mr">&#2309;&#2306;&#2340;&#2352;&#2366;&#2355;&#2351;&#2366;&#2344;</rdfs:label>
+        <rdfs:label xml:lang="ms"
+            >Kapal angkasa lepas</rdfs:label>
+        <rdfs:label xml:lang="mwl">Nabe spacial</rdfs:label>
+        <rdfs:label xml:lang="my">&#4129;&#4140;&#4096;&#4140;&#4126;&#4122;&#4140;&#4105;&#4154;</rdfs:label>
+        <rdfs:label xml:lang="nl">Ruimtevaartuig</rdfs:label>
+        <rdfs:label xml:lang="nn">Romskip</rdfs:label>
+        <rdfs:label xml:lang="no">Romskip</rdfs:label>
+        <rdfs:label xml:lang="oc"
+            >Ve&#239;cula espacial</rdfs:label>
+        <rdfs:label xml:lang="pl"
+            >Statek kosmiczny</rdfs:label>
+        <rdfs:label xml:lang="pnb">&#1582;&#1604;&#1575;&#1574;&#1740; &#1711;&#1672;&#1740;</rdfs:label>
+        <rdfs:label xml:lang="pt">Nave espacial</rdfs:label>
+        <rdfs:label xml:lang="ro">Nav&#259; spa&#539;ial&#259;</rdfs:label>
+        <rdfs:label xml:lang="ru"
+            >&#1050;&#1086;&#1089;&#1084;&#1080;&#1095;&#1077;&#1089;&#1082;&#1080;&#1081; &#1072;&#1087;&#1087;&#1072;&#1088;&#1072;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="sh"
+            >Svemirske letelice</rdfs:label>
+        <rdfs:label xml:lang="sk">Kozmick&#225; lo&#271;</rdfs:label>
+        <rdfs:label xml:lang="sl"
+            >Vesoljsko plovilo</rdfs:label>
+        <rdfs:label xml:lang="so">Dayax gacmeed</rdfs:label>
+        <rdfs:label xml:lang="sq">Anija kozmike</rdfs:label>
+        <rdfs:label xml:lang="sr"
+            >&#1057;&#1074;&#1077;&#1084;&#1080;&#1088;&#1089;&#1082;&#1077; &#1083;&#1077;&#1090;&#1077;&#1083;&#1080;&#1094;&#1077;</rdfs:label>
+        <rdfs:label xml:lang="sv">Rymdfarkost</rdfs:label>
+        <rdfs:label xml:lang="sw"
+            >Chombo cha angani</rdfs:label>
+        <rdfs:label xml:lang="ta">&#2997;&#3007;&#2979;&#3021;&#2965;&#2994;&#2990;&#3021;</rdfs:label>
+        <rdfs:label xml:lang="te">&#3077;&#3074;&#3108;&#3120;&#3135;&#3093;&#3149;&#3127; &#3112;&#3148;&#3093;</rdfs:label>
+        <rdfs:label xml:lang="th">&#3618;&#3634;&#3609;&#3629;&#3623;&#3585;&#3634;&#3624;</rdfs:label>
+        <rdfs:label xml:lang="tr">Uzay arac&#305;</rdfs:label>
+        <rdfs:label xml:lang="uk"
+            >&#1050;&#1086;&#1089;&#1084;&#1110;&#1095;&#1085;&#1080;&#1081; &#1072;&#1087;&#1072;&#1088;&#1072;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="ur">&#1582;&#1604;&#1575;&#1574;&#1740;&#1729;</rdfs:label>
+        <rdfs:label xml:lang="vi">Thi&#7871;t b&#7883; v&#361; tr&#7909;</rdfs:label>
+        <rdfs:label xml:lang="wa">Indj&#233;n spaci&#229;</rdfs:label>
+        <rdfs:label xml:lang="zh">&#33322;&#22825;&#22120;</rdfs:label>
+        <rdfs:label xml:lang="zh-yue">&#22826;&#31354;&#33337;</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Vehicle"/>
+        <rdfs:comment xml:lang="en"
+            >Vehicles, vessels or machines designed to fly in outer space. They can be used for a variety of purposes, including communications, earth observation, meteorology, navigation, planetary exploration and transportation of humans and cargo.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Spaceplane -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Spaceplane">
+        <rdfs:label xml:lang="ast">Avi&#243;n espacial</rdfs:label>
+        <rdfs:label xml:lang="ca">Avi&#243; espacial</rdfs:label>
+        <rdfs:label xml:lang="cs"
+            >Kosmick&#253; raketopl&#225;n</rdfs:label>
+        <rdfs:label xml:lang="de">Raumflugzeug</rdfs:label>
+        <rdfs:label xml:lang="en">Spaceplane</rdfs:label>
+        <rdfs:label xml:lang="fi"
+            >Avaruuslentokone</rdfs:label>
+        <rdfs:label xml:lang="fr">Avion spatial</rdfs:label>
+        <rdfs:label xml:lang="it">Spazioplano</rdfs:label>
+        <rdfs:label xml:lang="ja">&#12473;&#12506;&#12540;&#12473;&#12503;&#12524;&#12540;&#12531;</rdfs:label>
+        <rdfs:label xml:lang="lv">Kosmopl&#257;ns</rdfs:label>
+        <rdfs:label xml:lang="nl">Ruimteveer</rdfs:label>
+        <rdfs:label xml:lang="pl"
+            >Samolot kosmiczny</rdfs:label>
+        <rdfs:label xml:lang="pt">Avi&#227;o espacial</rdfs:label>
+        <rdfs:label xml:lang="ru"
+            >&#1054;&#1088;&#1073;&#1080;&#1090;&#1072;&#1083;&#1100;&#1085;&#1099;&#1081; &#1089;&#1072;&#1084;&#1086;&#1083;&#1105;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="sk">Raketopl&#225;n</rdfs:label>
+        <rdfs:label xml:lang="ta">&#2997;&#3007;&#2979;&#3021;&#2979;&#3010;&#2992;&#3021;&#2980;&#3007;</rdfs:label>
+        <rdfs:label xml:lang="zh">&#22826;&#31354;&#39131;&#27231;</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#MannedSpacecraft"/>
+        <rdfs:comment xml:lang="en"
+            >Vehicles that operate as both aircrafta in Earth&#39;s atmosphere and spacecrafts when in space.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#StandardizationOrganization -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#StandardizationOrganization">
+        <rdfs:label xml:lang="en"
+            >Standardization organization</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Organization"/>
+        <rdfs:comment xml:lang="en"
+            >Organisations that work on standardisation at different levels.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#TrackedVehicle -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#TrackedVehicle">
+        <rdfs:label xml:lang="af">Kruiptrekker</rdfs:label>
+        <rdfs:label xml:lang="bs"
+            >Vozilo na gusjenicama</rdfs:label>
+        <rdfs:label xml:lang="ca">Vehicle eruga</rdfs:label>
+        <rdfs:label xml:lang="da">B&#230;ltek&#248;ret&#248;j</rdfs:label>
+        <rdfs:label xml:lang="de">Gleiskette</rdfs:label>
+        <rdfs:label xml:lang="en">Tracked vehicle</rdfs:label>
+        <rdfs:label xml:lang="es">Tractor oruga</rdfs:label>
+        <rdfs:label xml:lang="et">Roomik</rdfs:label>
+        <rdfs:label xml:lang="fr"
+            >V&#233;hicule &#224; chenille</rdfs:label>
+        <rdfs:label xml:lang="hr"
+            >Vozilo na gusjenicama</rdfs:label>
+        <rdfs:label xml:lang="it"
+            >Veicolo cingolato</rdfs:label>
+        <rdfs:label xml:lang="pt"
+            >Ve&#237;culo sobre lagartas</rdfs:label>
+        <rdfs:label xml:lang="sh"
+            >Vozilo na gusjenicama</rdfs:label>
+        <rdfs:label xml:lang="sr"
+            >&#1042;&#1086;&#1079;&#1080;&#1083;&#1086; &#1085;&#1072; &#1075;&#1091;&#1089;&#1112;&#1077;&#1085;&#1080;&#1094;&#1072;&#1084;&#1072;</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#LandVehicle"/>
+        <rdfs:comment xml:lang="en"
+            >Vehicles that use a type of propulsion in which a continuous band of treads is driven by two or more wheels. Tracked vehicles include bulldozers, excavators, tanks, tractors etc.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#UNNumberCode -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#UNNumberCode">
+        <rdfs:label xml:lang="en">UN number code</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >Four-digit number codes that identify hazardous substances, and articles (such as explosives, flammable liquids, toxic substances, etc.) in the framework of international transport.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#UnmannedAerialVehicle -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#UnmannedAerialVehicle">
+        <rdfs:label xml:lang="ar">&#1591;&#1575;&#1574;&#1585;&#1577; &#1583;&#1608;&#1606; &#1591;&#1610;&#1575;&#1585;</rdfs:label>
+        <rdfs:label xml:lang="ast"
+            >Veh&#237;culu a&#233;reu non tripul&#225;u</rdfs:label>
+        <rdfs:label xml:lang="az"
+            >Pilotsuz u&#231;u&#351; aparat&#305;</rdfs:label>
+        <rdfs:label xml:lang="bn"
+            >&#2478;&#2472;&#2497;&#2487;&#2509;&#2479;&#2476;&#2495;&#2489;&#2496;&#2472; &#2438;&#2453;&#2494;&#2486;&#2479;&#2494;&#2472;</rdfs:label>
+        <rdfs:label xml:lang="bs"
+            >Bespilotna letjelica</rdfs:label>
+        <rdfs:label xml:lang="ca"
+            >Vehicle aeri no tripulat</rdfs:label>
+        <rdfs:label xml:lang="cs"
+            >Bezpilotn&#237; letoun</rdfs:label>
+        <rdfs:label xml:lang="da">UAV og drone</rdfs:label>
+        <rdfs:label xml:lang="de"
+            >Unbemanntes Luftfahrzeug</rdfs:label>
+        <rdfs:label xml:lang="en"
+            >Unmanned aerial vehicle</rdfs:label>
+        <rdfs:label xml:lang="es"
+            >Veh&#237;culo a&#233;reo no tripulado</rdfs:label>
+        <rdfs:label xml:lang="et"
+            >Mehitamata &#245;hus&#245;iduk</rdfs:label>
+        <rdfs:label xml:lang="fa">&#1662;&#1607;&#1662;&#1575;&#1583;</rdfs:label>
+        <rdfs:label xml:lang="fi">UAV</rdfs:label>
+        <rdfs:label xml:lang="fr">Drone</rdfs:label>
+        <rdfs:label xml:lang="fy"
+            >Unbemanne fleanmasine</rdfs:label>
+        <rdfs:label xml:lang="ga"
+            >Aerfheithicil gan foireann</rdfs:label>
+        <rdfs:label xml:lang="he"
+            >&#1499;&#1500;&#1497; &#1496;&#1497;&#1505; &#1489;&#1500;&#1514;&#1497; &#1502;&#1488;&#1493;&#1497;&#1513;</rdfs:label>
+        <rdfs:label xml:lang="hi">&#2350;&#2366;&#2344;&#2357; &#2352;&#2361;&#2367;&#2340; &#2357;&#2367;&#2350;&#2366;&#2344;</rdfs:label>
+        <rdfs:label xml:lang="hr"
+            >Bespilotna letjelica</rdfs:label>
+        <rdfs:label xml:lang="hu"
+            >Pil&#243;ta n&#233;lk&#252;li rep&#252;l&#337;g&#233;p</rdfs:label>
+        <rdfs:label xml:lang="hy"
+            >&#1329;&#1398;&#1413;&#1380;&#1377;&#1401;&#1400;&#1410; &#1413;&#1380;&#1377;&#1398;&#1377;&#1406;&#1381;&#1408;</rdfs:label>
+        <rdfs:label xml:lang="id"
+            >Pesawat tanpa awak</rdfs:label>
+        <rdfs:label xml:lang="is">Dr&#243;ni</rdfs:label>
+        <rdfs:label xml:lang="it"
+            >Aeromobile a pilotaggio remoto</rdfs:label>
+        <rdfs:label xml:lang="ja">&#28961;&#20154;&#33322;&#31354;&#27231;</rdfs:label>
+        <rdfs:label xml:lang="jv"
+            >Pesawat tanpa awak</rdfs:label>
+        <rdfs:label xml:lang="kn">&#3247;&#3265;&#3215;&#3253;&#3263;</rdfs:label>
+        <rdfs:label xml:lang="ko">&#47924;&#51064;_&#54637;&#44277;&#44592;</rdfs:label>
+        <rdfs:label xml:lang="li"
+            >&#211;nbemand l&#243;chvoertuug</rdfs:label>
+        <rdfs:label xml:lang="lt"
+            >Bepilotis orlaivis</rdfs:label>
+        <rdfs:label xml:lang="lv"
+            >Bezpilota lidapar&#257;ts</rdfs:label>
+        <rdfs:label xml:lang="ml">&#3361;&#3405;&#3376;&#3403;&#3450;</rdfs:label>
+        <rdfs:label xml:lang="mr">&#2350;&#2366;&#2344;&#2357;&#2352;&#2361;&#2367;&#2340; &#2357;&#2367;&#2350;&#2366;&#2344;</rdfs:label>
+        <rdfs:label xml:lang="ms"
+            >Pesawat Udara Tanpa Pemandu</rdfs:label>
+        <rdfs:label xml:lang="nl"
+            >Onbemand luchtvaartuig</rdfs:label>
+        <rdfs:label xml:lang="nn">Drone</rdfs:label>
+        <rdfs:label xml:lang="no">Drone</rdfs:label>
+        <rdfs:label xml:lang="pa">&#2593;&#2637;&#2608;&#2635;&#2600; &#2588;&#2617;&#2622;&#2588;</rdfs:label>
+        <rdfs:label xml:lang="pl"
+            >Bezza&#322;ogowy aparat lataj&#261;cy</rdfs:label>
+        <rdfs:label xml:lang="pnb">&#1672;&#1585;&#1608;&#1606; &#1580;&#1593;&#1575;&#1586;</rdfs:label>
+        <rdfs:label xml:lang="ps"
+            >&#1576;&#1744; &#1662;&#1610;&#1604;&#1608;&#1660;&#1607; &#1575;&#1604;&#1608;&#1578;&#1705;&#1607;</rdfs:label>
+        <rdfs:label xml:lang="pt"
+            >Ve&#237;culo a&#233;reo n&#227;o tripulado</rdfs:label>
+        <rdfs:label xml:lang="ro"
+            >Aeronav&#259; f&#259;r&#259; pilot</rdfs:label>
+        <rdfs:label xml:lang="ru"
+            >&#1041;&#1077;&#1089;&#1087;&#1080;&#1083;&#1086;&#1090;&#1085;&#1099;&#1081; &#1083;&#1077;&#1090;&#1072;&#1090;&#1077;&#1083;&#1100;&#1085;&#1099;&#1081; &#1072;&#1087;&#1087;&#1072;&#1088;&#1072;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="sd"
+            >&#1575;&#1723; &#1576;&#1588;&#1585;&#1610;&#1604; &#1607;&#1608;&#1575;&#1574;&#1610; &#1711;&#1575;&#1679;&#1610;</rdfs:label>
+        <rdfs:label xml:lang="sh"
+            >Bespilotna letelica</rdfs:label>
+        <rdfs:label xml:lang="sl"
+            >Voja&#353;ko brezpilotno letalo</rdfs:label>
+        <rdfs:label xml:lang="sr"
+            >&#1041;&#1077;&#1089;&#1087;&#1080;&#1083;&#1086;&#1090;&#1085;&#1072; &#1083;&#1077;&#1090;&#1077;&#1083;&#1080;&#1094;&#1072;</rdfs:label>
+        <rdfs:label xml:lang="sv"
+            >Obemannad luftfarkost</rdfs:label>
+        <rdfs:label xml:lang="ta"
+            >&#2950;&#2995;&#3007;&#2994;&#3021;&#2994;&#3006;&#2980; &#2997;&#3006;&#2985;&#3010;&#2992;&#3021;&#2980;&#3007;</rdfs:label>
+        <rdfs:label xml:lang="th"
+            >&#3629;&#3634;&#3585;&#3634;&#3624;&#3618;&#3634;&#3609;&#3652;&#3619;&#3657;&#3588;&#3609;&#3586;&#3633;&#3610;</rdfs:label>
+        <rdfs:label xml:lang="tr"
+            >&#304;nsans&#305;z hava arac&#305;</rdfs:label>
+        <rdfs:label xml:lang="uk"
+            >&#1041;&#1077;&#1079;&#1087;&#1110;&#1083;&#1086;&#1090;&#1085;&#1080;&#1081; &#1083;&#1110;&#1090;&#1072;&#1083;&#1100;&#1085;&#1080;&#1081; &#1072;&#1087;&#1072;&#1088;&#1072;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="uz"
+            >Odamsiz havo apparati</rdfs:label>
+        <rdfs:label xml:lang="vi"
+            >M&#225;y bay kh&#244;ng ng&#432;&#7901;i l&#225;i</rdfs:label>
+        <rdfs:label xml:lang="zh">&#28961;&#20154;&#33322;&#31354;&#36617;&#20855;</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Aircraft"/>
+        <rdfs:comment xml:lang="en"
+            >Unmanned aerial vehicles or drones are aircrafts without a human pilot on board. They can be used for tasks like remote sensing; commercial aerial surveillance; domestic policing; oil, gas and mineral exploration and production; transport; scientific research; armed attacks; aerial target practice in training of human pilots; search and rescue; conservation; maritime patrol; forest fire detection; archaeology, etc.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#UnmannedSpacecraft -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#UnmannedSpacecraft">
+        <rdfs:label xml:lang="en"
+            >Unmanned spacecraft</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Spacecraft"/>
+        <rdfs:comment xml:lang="en"
+            >Unmanned spacecrafts are spacecrafts without a human pilot on board. They can be controlled remotely by humans or through automatic methods on board the spacecraft.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#Vehicle -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#Vehicle">
+        <rdfs:label xml:lang="af">Voertuig</rdfs:label>
+        <rdfs:label xml:lang="ar">&#1605;&#1585;&#1603;&#1576;&#1577;</rdfs:label>
+        <rdfs:label xml:lang="ast">Veh&#237;culu</rdfs:label>
+        <rdfs:label xml:lang="be"
+            >&#1058;&#1088;&#1072;&#1085;&#1089;&#1087;&#1072;&#1088;&#1090;&#1085;&#1099; &#1089;&#1088;&#1086;&#1076;&#1072;&#1082;</rdfs:label>
+        <rdfs:label xml:lang="bg"
+            >&#1055;&#1088;&#1077;&#1074;&#1086;&#1079;&#1085;&#1086; &#1089;&#1088;&#1077;&#1076;&#1089;&#1090;&#1074;&#1086;</rdfs:label>
+        <rdfs:label xml:lang="bn">&#2479;&#2494;&#2472;&#2476;&#2494;&#2489;&#2472;</rdfs:label>
+        <rdfs:label xml:lang="br">Karbed</rdfs:label>
+        <rdfs:label xml:lang="bs">Vozilo</rdfs:label>
+        <rdfs:label xml:lang="ca">Vehicle</rdfs:label>
+        <rdfs:label xml:lang="cs">Vozidlo</rdfs:label>
+        <rdfs:label xml:lang="cy">Cerbyd</rdfs:label>
+        <rdfs:label xml:lang="de">Fahrzeug</rdfs:label>
+        <rdfs:label xml:lang="el">&#908;&#967;&#951;&#956;&#945;</rdfs:label>
+        <rdfs:label xml:lang="en">Vehicle</rdfs:label>
+        <rdfs:label xml:lang="eo">Vehiklo</rdfs:label>
+        <rdfs:label xml:lang="es">Veh&#237;culo</rdfs:label>
+        <rdfs:label xml:lang="et">S&#245;iduk</rdfs:label>
+        <rdfs:label xml:lang="eu">Ibilgailu</rdfs:label>
+        <rdfs:label xml:lang="fa">&#1608;&#1587;&#1740;&#1604;&#1607; &#1606;&#1602;&#1604;&#1740;&#1607;</rdfs:label>
+        <rdfs:label xml:lang="fi">Ajoneuvo</rdfs:label>
+        <rdfs:label xml:lang="fiu-vro">S&#245;idoriist</rdfs:label>
+        <rdfs:label xml:lang="fr">V&#233;hicule</rdfs:label>
+        <rdfs:label xml:lang="gl">Veh&#237;culo</rdfs:label>
+        <rdfs:label xml:lang="he">&#1488;&#1502;&#1510;&#1506;&#1497; &#1514;&#1495;&#1489;&#1493;&#1512;&#1492;</rdfs:label>
+        <rdfs:label xml:lang="hi">&#2357;&#2366;&#2361;&#2344;</rdfs:label>
+        <rdfs:label xml:lang="hr">Vozilo</rdfs:label>
+        <rdfs:label xml:lang="hu">J&#225;rm&#369;</rdfs:label>
+        <rdfs:label xml:lang="id">Kendaraan</rdfs:label>
+        <rdfs:label xml:lang="is">Farart&#230;ki</rdfs:label>
+        <rdfs:label xml:lang="ja">&#20055;&#12426;&#29289;</rdfs:label>
+        <rdfs:label xml:lang="kg">Dik&#251;mbi</rdfs:label>
+        <rdfs:label xml:lang="kn">&#3253;&#3262;&#3257;&#3240;</rdfs:label>
+        <rdfs:label xml:lang="ko">&#52264;&#47049;</rdfs:label>
+        <rdfs:label xml:lang="la">Vehiculum</rdfs:label>
+        <rdfs:label xml:lang="ln">Ek&#250;mbi</rdfs:label>
+        <rdfs:label xml:lang="lo">&#3725;&#3762;&#3737;&#3742;&#3762;&#3755;&#3760;&#3737;&#3760;</rdfs:label>
+        <rdfs:label xml:lang="lt"
+            >Transporto priemon&#279;</rdfs:label>
+        <rdfs:label xml:lang="lv"
+            >Transportl&#299;dzeklis</rdfs:label>
+        <rdfs:label xml:lang="ml">&#3381;&#3390;&#3385;&#3368;&#3330;</rdfs:label>
+        <rdfs:label xml:lang="mr">&#2357;&#2366;&#2361;&#2344;</rdfs:label>
+        <rdfs:label xml:lang="ms">Kenderaan</rdfs:label>
+        <rdfs:label xml:lang="ne">&#2360;&#2357;&#2366;&#2352;&#2368; &#2360;&#2366;&#2343;&#2344;</rdfs:label>
+        <rdfs:label xml:lang="new">&#2327;&#2360;&#2366;</rdfs:label>
+        <rdfs:label xml:lang="nn">Fargreie</rdfs:label>
+        <rdfs:label xml:lang="oc">Ve&#239;cul</rdfs:label>
+        <rdfs:label xml:lang="pl">Pojazd</rdfs:label>
+        <rdfs:label xml:lang="pt">Ve&#237;culo</rdfs:label>
+        <rdfs:label xml:lang="ro">Vehicul</rdfs:label>
+        <rdfs:label xml:lang="ru"
+            >&#1058;&#1088;&#1072;&#1085;&#1089;&#1087;&#1086;&#1088;&#1090;&#1085;&#1086;&#1077; &#1089;&#1088;&#1077;&#1076;&#1089;&#1090;&#1074;&#1086;</rdfs:label>
+        <rdfs:label xml:lang="sa">&#2357;&#2366;&#2361;&#2344;&#2350;&#2381;</rdfs:label>
+        <rdfs:label xml:lang="sg">Otoo</rdfs:label>
+        <rdfs:label xml:lang="sk">Vozidlo</rdfs:label>
+        <rdfs:label xml:lang="sl">Vozilo</rdfs:label>
+        <rdfs:label xml:lang="sn">Muchovha</rdfs:label>
+        <rdfs:label xml:lang="sr">&#1042;&#1086;&#1109;&#1080;&#1083;&#1086;</rdfs:label>
+        <rdfs:label xml:lang="sv">Fordon</rdfs:label>
+        <rdfs:label xml:lang="ta">&#2997;&#2979;&#3021;&#2975;&#3007;</rdfs:label>
+        <rdfs:label xml:lang="te">&#3125;&#3134;&#3129;&#3112;&#3118;&#3137;</rdfs:label>
+        <rdfs:label xml:lang="tg"
+            >&#1042;&#1086;&#1089;&#1080;&#1090;&#1072;&#1203;&#1086;&#1080; &#1085;&#1072;&#1179;&#1083;&#1080;&#1105;&#1090;</rdfs:label>
+        <rdfs:label xml:lang="th">&#3618;&#3634;&#3609;&#3614;&#3634;&#3627;&#3609;&#3632;</rdfs:label>
+        <rdfs:label xml:lang="tr">Ta&#351;&#305;t</rdfs:label>
+        <rdfs:label xml:lang="uk"
+            >&#1058;&#1088;&#1072;&#1085;&#1089;&#1087;&#1086;&#1088;&#1090;&#1085;&#1080;&#1081; &#1079;&#1072;&#1089;&#1110;&#1073;</rdfs:label>
+        <rdfs:label xml:lang="ur">&#1606;&#1575;&#1602;&#1604;</rdfs:label>
+        <rdfs:label xml:lang="vi">Xe</rdfs:label>
+        <rdfs:label xml:lang="wa"
+            >Tcheriant indj&#233;n</rdfs:label>
+        <rdfs:label xml:lang="yi">&#1508;&#1488;&#1512;&#1502;&#1497;&#1496;&#1500;</rdfs:label>
+        <rdfs:label xml:lang="zh">&#36733;&#20855;</rdfs:label>
+        <rdfs:label xml:lang="zh-yue">&#20132;&#36890;&#24037;&#20855;</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&skos;ConceptScheme"/>
+        <rdfs:comment xml:lang="en"
+            >A mobile machine that transports passengers or cargo.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#WaterVehicle -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#WaterVehicle">
+        <rdfs:label xml:lang="ast">Embarcaci&#243;n</rdfs:label>
+        <rdfs:label xml:lang="bn">&#2472;&#2508;&#2479;&#2494;&#2472;</rdfs:label>
+        <rdfs:label xml:lang="bs">Plovilo</rdfs:label>
+        <rdfs:label xml:lang="ca">Embarcaci&#243;</rdfs:label>
+        <rdfs:label xml:lang="cs">Plavidlo</rdfs:label>
+        <rdfs:label xml:lang="de">Wasserfahrzeug</rdfs:label>
+        <rdfs:label xml:lang="en">Watercraft</rdfs:label>
+        <rdfs:label xml:lang="eo">Akvoveturilo</rdfs:label>
+        <rdfs:label xml:lang="es">Embarcaci&#243;n</rdfs:label>
+        <rdfs:label xml:lang="et">Vees&#245;iduk</rdfs:label>
+        <rdfs:label xml:lang="fa">&#1588;&#1606;&#1575;&#1608;&#1585;</rdfs:label>
+        <rdfs:label xml:lang="fr">Embarcation</rdfs:label>
+        <rdfs:label xml:lang="he">&#1499;&#1500;&#1497; &#1513;&#1497;&#1496;</rdfs:label>
+        <rdfs:label xml:lang="hr">Plovilo</rdfs:label>
+        <rdfs:label xml:lang="it">Natante</rdfs:label>
+        <rdfs:label xml:lang="pl"
+            >Jednostka p&#322;ywaj&#261;ca</rdfs:label>
+        <rdfs:label xml:lang="pt">Embarca&#231;&#227;o</rdfs:label>
+        <rdfs:label xml:lang="ro">Ambarca&#539;iune</rdfs:label>
+        <rdfs:label xml:lang="sk">Plavidlo</rdfs:label>
+        <rdfs:label xml:lang="sr">&#1055;&#1083;&#1086;&#1074;&#1080;&#1083;&#1086;</rdfs:label>
+        <rdfs:label xml:lang="sv">Fartyg</rdfs:label>
+        <rdfs:label xml:lang="ta">&#2984;&#3008;&#2992;&#3010;&#2992;&#3021;&#2980;&#3007;</rdfs:label>
+        <rdfs:label xml:lang="ur">&#1570;&#1576;&#1740;&#1729;</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#Vehicle"/>
+        <rdfs:comment xml:lang="en"
+            >Watercrafts cover a range of different vehicles including ships, boats, hovercraft and submarines, and differs from a simple device that merely floats, such as a log raft.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/modules#WheeledVehicle -->
+
+    <owl:Class rdf:about="&purl;emergel/modules#WheeledVehicle">
+        <rdfs:label xml:lang="ca">Vehicle a rodes</rdfs:label>
+        <rdfs:label xml:lang="en">Wheeled vehicle</rdfs:label>
+        <rdfs:label xml:lang="fr"
+            >V&#233;hicule &#224; roues</rdfs:label>
+        <rdfs:label xml:lang="it">Veicolo a ruote</rdfs:label>
+        <rdfs:label xml:lang="pt"
+            >Ve&#237;culo de rodas</rdfs:label>
+        <rdfs:subClassOf rdf:resource="&purl;emergel/modules#LandVehicle"/>
+        <rdfs:comment xml:lang="en"
+            >Vehicles that move on wheels and usually have a container for transporting things or people.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/wai#Context -->
+
+    <owl:Class rdf:about="&purl;wai#Context"/>
+    
+
+
+    <!-- http://purl.org/wai#Profile -->
+
+    <owl:Class rdf:about="&purl;wai#Profile"/>
+    
+
+
+    <!-- http://purl.org/wai#Role -->
+
+    <owl:Class rdf:about="&purl;wai#Role"/>
+    
+
+
+    <!-- http://www.loa-cnr.it/ontologies/DUL.owl#Event -->
+
+    <owl:Class rdf:about="&DUL;Event"/>
+    
+
+
+    <!-- http://www.w3.org/2002/07/owl#Thing -->
+
+    <owl:Class rdf:about="&owl;Thing"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#Concept -->
+
+    <owl:Class rdf:about="&skos;Concept"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#ConceptScheme -->
+
+    <owl:Class rdf:about="&skos;ConceptScheme"/>
+    
+
+
+    <!-- http://www.w3.org/ns/adms#Asset -->
+
+    <owl:Class rdf:about="&adms;Asset"/>
+    
+
+
+    <!-- http://xmlns.com/foaf/0.1/Agent -->
+
+    <owl:Class rdf:about="&foaf;Agent"/>
+    
+
+
+    <!-- http://xmlns.com/foaf/0.1/Group -->
+
+    <owl:Class rdf:about="&foaf;Group"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://disaster-fp7.eu/ -->
+
+    <owl:Thing rdf:about="http://disaster-fp7.eu/"/>
+    
+
+
+    <!-- http://disaster-fp7.eu/sites/default/files/D3.20.pdf -->
+
+    <owl:Thing rdf:about="&files;D3.20.pdf"/>
+    
+
+
+    <!-- http://disaster-fp7.eu/sites/default/files/D3.22.pdf -->
+
+    <owl:Thing rdf:about="&files;D3.22.pdf"/>
+    
+
+
+    <!-- http://purl.org/adms/assettype/Ontology -->
+
+    <owl:Thing rdf:about="&purl;adms/assettype/Ontology"/>
+    
+
+
+    <!-- http://purl.org/emergel.owl -->
+
+    <owl:Thing rdf:about="&purl;emergel.owl"/>
+    
+
+
+    <!-- http://purl.org/emergel/core -->
+
+    <adms:Asset rdf:about="">
+        <rdf:type rdf:resource="&owl;Thing"/>
+        <dct:type rdf:resource="&purl;adms/assettype/Ontology"/>
+
+        <adms:status rdf:resource="&purl;adms/status/Completed" />  
+        <dct:publisher rdf:resource="http://disaster-fp7.eu/"/>
+        <dct:title xml:lang="en">EMERGEL core ontology</dct:title>
+
+       <dcat:distribution>
+        <adms:AssetDistribution>
+           <dct:description xml:lang="en">RDF/XML file with the
+description of the EMERGEL ontology in OWL.</dct:description>
+           <dct:title xml:lang="en">RDF/XML</dct:title>
+           <dct:format rdf:resource="http://purl.org/NET/mediatypes/application/rdf+xml"/>
+           <dct:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">FIXME2011-11-27</dct:issued>
+           <dcat:downloadURL rdf:resource="http://vocab.ctic.es/emergel/core.owl@@@FIXXME" />
+         </adms:AssetDistribution>
+       </dcat:distribution>
+    </adms:Asset>
+    
+
+
+    <!-- http://purl.org/emergel/core#atomicNumber -->
+
+    <owl:Thing rdf:about="#atomicNumber">
+        <rdf:range rdf:resource="&xsd;integer"/>
+    </owl:Thing>
+    
+
+
+    <!-- http://purl.org/emergel/core#callSign -->
+
+    <owl:Thing rdf:about="#callSign">
+        <rdf:range rdf:resource="&xsd;string"/>
+    </owl:Thing>
+    
+
+
+    <!-- http://purl.org/emergel/core#reportableQuantity -->
+
+    <owl:Thing rdf:about="#reportableQuantity">
+        <rdf:range rdf:resource="&xsd;string"/>
+    </owl:Thing>
+    
+
+
+    <!-- http://purl.org/emergel/core#severePollutant -->
+
+    <owl:Thing rdf:about="#severePollutant">
+        <rdf:range rdf:resource="&xsd;string"/>
+    </owl:Thing>
+    
+
+
+    <!-- http://purl.org/emergel/core#status -->
+
+    <owl:Thing rdf:about="#status">
+        <rdf:range rdf:resource="&xsd;string"/>
+    </owl:Thing>
+    
+
+
+    <!-- http://purl.org/emergel/core#wakeCategory -->
+
+    <owl:Thing rdf:about="#wakeCategory">
+        <rdf:range rdf:resource="&xsd;string"/>
+    </owl:Thing>
+    
+
+
+    <!-- http://purl.org/emergel/emergel.owl -->
+
+    <owl:Thing rdf:about="&purl;emergel/emergel.owl"/>
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#integer -->
+
+    <owl:Thing rdf:about="&xsd;integer"/>
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#string -->
+
+    <owl:Thing rdf:about="&xsd;string"/>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 2.2.1.1138) http://owlapi.sourceforge.net -->
+

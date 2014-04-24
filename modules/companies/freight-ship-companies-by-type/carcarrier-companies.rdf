@@ -1,0 +1,67 @@
+<rdf:RDF
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/freightshipCompanies/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/freightshipCompanies/resource/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_KawasakiKisenKaisha">
+    <emergel:callSign xml:lang="en">K Line</emergel:callSign>
+    <skos:note xml:lang="en">BC, CC, CS, RR, TK</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/JPN"/>
+    <skos:prefLabel xml:lang="en">Kawasaki Kisen Kaisha</skos:prefLabel>
+    <rdfs:label xml:lang="en">Kawasaki Kisen Kaisha</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CarCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CarCarrierCompanyList">
+    <skos:prefLabel>Car carrier companies</skos:prefLabel>
+    <rdfs:label>Car carrier companies</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#FreightShipCompany"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_WilhWilhelmsenHoldingASA">
+    <emergel:callSign xml:lang="en">Wilhelmsen</emergel:callSign>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:prefLabel xml:lang="en">Wilh. Wilhelmsen Holding ASA</skos:prefLabel>
+    <rdfs:label xml:lang="en">Wilh. Wilhelmsen Holding ASA</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CarCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_NipponYusenKaisha">
+    <emergel:callSign xml:lang="en">NYK</emergel:callSign>
+    <skos:note xml:lang="en">Mitsubishi Group - BC, CC, CS, RR, TK</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/JPN"/>
+    <skos:prefLabel xml:lang="en">Nippon Yusen Kaisha</skos:prefLabel>
+    <rdfs:label xml:lang="en">Nippon Yusen Kaisha</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CarCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_MitsuiOSKLines">
+    <emergel:callSign xml:lang="en">MOL</emergel:callSign>
+    <skos:note xml:lang="en">Mitsui Group - BC, CC, CS, RR, TK</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/JPN"/>
+    <skos:prefLabel xml:lang="en">Mitsui O.S.K. Lines</skos:prefLabel>
+    <rdfs:label xml:lang="en">Mitsui O.S.K. Lines</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CarCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#FREIGHT_SHIP_COMPANY_WalleniusWilhelmsenLogistics">
+    <emergel:callSign xml:lang="en">WW</emergel:callSign>
+    <skos:note xml:lang="en">Wallenius Lines AB, Sweden, and Wilh. Wilhelmsen Holding ASA, Norway</skos:note>
+    <emergel:country rdf:resource="http://publications.europa.eu/resource/authority/country/NOR"/>
+    <skos:prefLabel xml:lang="en">Wallenius Wilhelmsen Logistics</skos:prefLabel>
+    <rdfs:label xml:lang="en">Wallenius Wilhelmsen Logistics</rdfs:label>
+    <emergel:status>Operative</emergel:status>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CarCarrierCompanyList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>
