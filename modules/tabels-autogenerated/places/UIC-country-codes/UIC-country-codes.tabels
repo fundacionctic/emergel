@@ -21,8 +21,16 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
      
     emergelModules:UICCountryClassification a emergelModules:Country ;
-                                      skos:prefLabel "UIC Country designators";
-                                      rdfs:label "UIC Country designators" .
+                                      skos:prefLabel "UIC Country designators"@en ;
+                                      rdfs:label "UIC Country designators"@en ;
+                                      skos:prefLabel "Identificateur UIC de pays"@fr ;
+                                      rdfs:label "Identificateur UIC de pays"@fr ;
+                                      skos:prefLabel "Identificador UIC de país"@ca ;
+                                      rdfs:label "Identificador UIC de país"@ca ;
+                                      skos:prefLabel "Identificador UIC de país"@pt ;
+                                      rdfs:label "Identificador UIC de país"@pt ;
+                                      skos:prefLabel "Identificador UIC de país"@es ;
+                                      rdfs:label "Identificador UIC de país"@es ;
      
 }
   

@@ -18,12 +18,24 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
      
     emergelModules:ICAOAirNavigationRegionList a emergelModules:FIR ;
-                              skos:prefLabel "ICAO Air Navigation Regions";
-                               rdfs:label "ICAO Air Navigation Regions" .
+                              skos:prefLabel "ICAO Air Navigation Regions"@en ;
+                              rdfs:label "ICAO Air Navigation Regions"@en ;
+                              skos:prefLabel "Regions aèrees de navegació ICAO"@ca ;
+                              rdfs:label "Regions aèrees de navegació ICAO"@ca ;
+                              skos:prefLabel "Regiões aéreas de navegação ICAO"@pt ;
+                              rdfs:label "Regiões aéreas de navegação ICAO"@pt ;
+                              skos:prefLabel "Regions aériennes de navegation ICAO"@fr ;
+                              rdfs:label "Regions aériennes de navegation ICAO"@fr .
   
     emergelModules:ICAOAirNavigationRegionCodeList a emergelModules:FIR ;
-                               skos:prefLabel "ICAO Air Navigation Regions designators";
-                               rdfs:label "ICAO Air Navigation Regions designators" .
+                              skos:prefLabel "ICAO Air Navigation Regions designators";
+                              rdfs:label "ICAO Air Navigation Regions designators" ;
+                              skos:prefLabel "Identificadors de regions aèrees de navegació ICAO"@ca ;
+                              rdfs:label "Identificadors de regions aèrees de navegació ICAO"@ca ;
+                              skos:prefLabel "Identificadores de regiões aéreas de navegação ICAO"@pt ;
+                              rdfs:label "Identificadores de regiões aéreas de navegação ICAO"@pt ;
+                              skos:prefLabel "Identificateurs de regions aériennes de navegation ICAO"@fr ;
+                              rdfs:label "Identificateurs de regions aériennes de navegation ICAO"@fr .
 }
   
 
