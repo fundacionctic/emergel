@@ -23,8 +23,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 CONSTRUCT {
     emergelModules:UNNumberClassification a emergelModules:DangerousGood ;
-                       skos:prefLabel "UN numbers for hazardous substances" ;
-                       rdfs:label "UN numbers for hazardous substances" .
+                       skos:prefLabel "UN numbers for hazardous substances"@en ;
+                       rdfs:label "UN numbers for hazardous substances"@en ;
+                       skos:prefLabel "Números UN para substâncias perigosas"@pt ;
+                       rdfs:label "Números UN para substâncias perigosas"@pt ;
+                       skos:prefLabel "Números ONU para sustancias o materiales peligrosos"@es ;
+                       rdfs:label "Números ONU para sustancias o materiales peligrosos"@es .
   
 }
 

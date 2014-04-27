@@ -37,8 +37,16 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 CONSTRUCT {
     emergelModules:HAZMATClassClassification a emergelModules:DangerousGood ;
-                       skos:prefLabel "HAZMAT classes" ;
-                       rdfs:label "HAZMAT classes" .   
+                       skos:prefLabel "HAZMAT classes"@en ;
+                       rdfs:label "HAZMAT classes"@en ;
+                       skos:prefLabel "Classes HAZMAT"@fr ;
+                       rdfs:label "Classes HAZMAT"@fr ;
+                       skos:prefLabel "Classes HAZMAT"@ca ;
+                       rdfs:label "Classes HAZMAT"@ca ;
+                       skos:prefLabel "Classes HAZMAT"@pt ;
+                       rdfs:label "Classes HAZMAT"@pt ;
+                       skos:prefLabel "Clases HAZMAT classes"@es ;
+                       rdfs:label "Clases HAZMAT"@es . 
 }
 
 CONSTRUCT {
