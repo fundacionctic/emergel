@@ -53,7 +53,7 @@ done
 
 export LOGGING="-Dlog4j.configuration=file:"$PWD"/rdfcat-log4j.properties"
 
-$PWD/apache-jena-2.11.1/bin/rdfcat -out RDF/XML ${List_of_files_ttl} ${List_of_files_xml} > ${OUTPUT_FILE}
+$PWD/apache-jena-2.11.1/bin/rdfcat -out RDF/XML ${List_of_files_ttl} ${List_of_files_xml} -x issued/${OUTPUT_FILE_ISSUED} > ${OUTPUT_FILE}
 return_code=$?
 if [ $return_code -ne 0 ]; then
   ERROR_FLAG=true
