@@ -6,16 +6,18 @@
     <!ENTITY wai "http://purl.org/wai#" >
     <!ENTITY emergel "http://purl.org/emergel/" >
     <!ENTITY dct "http://purl.org/dc/terms/" >
+    <!ENTITY foaf "http://xmlns.com/foaf/0.1/" >
     <!ENTITY dcat "http://www.w3.org/ns/dcat#" >
     <!ENTITY adms "http://www.w3.org/ns/adms#" >
-    <!ENTITY foaf "http://xmlns.com/foaf/0.1/" >
     <!ENTITY vann "http://purl.org/vocab/vann/" >
+    <!ENTITY status "http://purl.org/adms/status/" >
     <!ENTITY spatial "http://geovocab.org/spatial#" >
     <!ENTITY core "http://purl.org/emergel/core#" >
+    <!ENTITY core2 "http://purl.org/emergel/core/" >
     <!ENTITY owl "http://www.w3.org/2002/07/owl#" >
     <!ENTITY assettype "http://purl.org/adms/assettype/" >
-    <!ENTITY dc "http://purl.org/dc/elements/1.1/" >
     <!ENTITY modules "http://purl.org/emergel/modules#" >
+    <!ENTITY dc "http://purl.org/dc/elements/1.1/" >
     <!ENTITY xsd "http://www.w3.org/2001/XMLSchema#" >
     <!ENTITY owl2xml "http://www.w3.org/2006/12/owl2-xml#" >
     <!ENTITY skos "http://www.w3.org/2004/02/skos/core#" >
@@ -23,35 +25,37 @@
     <!ENTITY DUL "http://www.loa-cnr.it/ontologies/DUL.owl#" >
     <!ENTITY files "http://disaster-fp7.eu/sites/default/files/" >
     <!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+    <!ENTITY rdf2 "http://purl.org/NET/mediatypes/application/rdf+" >
 ]>
 
 
 <rdf:RDF xmlns="&purl;emergel/core#"
      xml:base="&purl;emergel/core"
-     xmlns:dc="&purl;dc/elements/1.1/"
-     xmlns:files="http://disaster-fp7.eu/sites/default/files/"
-     xmlns:spatial="http://geovocab.org/spatial#"
      xmlns:DUL="http://www.loa-cnr.it/ontologies/DUL.owl#"
-     xmlns:foaf="http://xmlns.com/foaf/0.1/"
+     xmlns:core2="&purl;emergel/core/"
      xmlns:vann="&purl;vocab/vann/"
-     xmlns:emergel="&purl;emergel/"
      xmlns:adms="http://www.w3.org/ns/adms#"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
      xmlns:dcat="http://www.w3.org/ns/dcat#"
      xmlns:owl2xml="http://www.w3.org/2006/12/owl2-xml#"
+     xmlns:rdf2="&purl;NET/mediatypes/application/rdf+"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:assettype="&purl;adms/assettype/"
+     xmlns:dc="&purl;dc/elements/1.1/"
+     xmlns:files="http://disaster-fp7.eu/sites/default/files/"
+     xmlns:spatial="http://geovocab.org/spatial#"
+     xmlns:foaf="http://xmlns.com/foaf/0.1/"
+     xmlns:status="&purl;adms/status/"
+     xmlns:emergel="&purl;emergel/"
      xmlns:purl="http://purl.org/"
      xmlns:dct="&purl;dc/terms/"
      xmlns:owl="http://www.w3.org/2002/07/owl#"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
-     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
      xmlns:core="&purl;emergel/core#"
      xmlns:wai="&purl;wai#"
      xmlns:modules="&purl;emergel/modules#"
-     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
-     xmlns:assettype="&purl;adms/assettype/">
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#">
     <owl:Ontology rdf:about="">
-        <dc:title
-            xml:lang="en">EMERGEL core ontology</dc:title>
         <dc:contributor
             >Alfonso Noriega Meneses (Fundaci&#243;n CTIC)</dc:contributor>
         <owl:versionInfo>1.11 (20140424)</owl:versionInfo>
@@ -59,8 +63,6 @@
             >Frederik Sch&#252;tte (AntwortING)</dc:contributor>
         <dc:creator
             >Emilio Rubiera (Fundaci&#243;n CTIC)</dc:creator>
-        <dc:description
-            xml:lang="en">The EMERGEL core ontology contains all the common knowledge and concepts related to emergencies and the stakeholders involved in a crisis situation. In addition, this core is enriched by transversal contents that describes general concepts affecting both the core and the vertical modules of EMERGEL, such as time and space.</dc:description>
         <dc:contributor
             >Guillermo Gonz&#225;lez-Moriy&#243;n (Fundaci&#243;n CTIC)</dc:contributor>
         <dc:rights
@@ -70,14 +72,16 @@
         <dc:contributor
             >Pelayo Men&#233;ndez (Treelogic)</dc:contributor>
         <dc:contributor
-            >Luis Polo (Fundaci&#243;n CTIC)</dc:contributor>
-        <dc:contributor
             >Carlos Tejo-Alonso (Fundaci&#243;n CTIC)</dc:contributor>
+        <dc:title xml:lang="en"
+            >EMERGEL core ontology</dc:title>
+        <dc:contributor
+            >Luis Polo (Fundaci&#243;n CTIC)</dc:contributor>
+        <dc:description xml:lang="en"
+            >The EMERGEL core ontology contains all the common knowledge and concepts related to emergencies and the stakeholders involved in a crisis situation. In addition, this core is enriched by transversal contents that describes general concepts affecting both the core and the vertical modules of EMERGEL, such as time and space.</dc:description>
         <dc:publisher rdf:resource="http://disaster-fp7.eu/"/>
         <rdfs:seeAlso rdf:resource="&files;D3.22.pdf"/>
-        <rdfs:seeAlso rdf:resource="&purl;emergel/core/emergel.owl"/>
-        <owl:versionIRI rdf:resource="&purl;emergel/core/emergel.owl"/>
-		
+        <rdfs:seeAlso rdf:resource="/emergel.owl"/>
     </owl:Ontology>
     
 
@@ -91,6 +95,8 @@
      -->
 
     <owl:AnnotationProperty rdf:about="&purl;dc/elements/1.1/publisher"/>
+    <owl:AnnotationProperty rdf:about="&purl;dc/elements/1.1/title"/>
+    <owl:AnnotationProperty rdf:about="&purl;dc/elements/1.1/description"/>
     <owl:AnnotationProperty rdf:about="&purl;dc/elements/1.1/contributor"/>
     <owl:AnnotationProperty rdf:about="&purl;dc/elements/1.1/creator"/>
     <owl:AnnotationProperty rdf:about="&purl;dc/elements/1.1/rights"/>
@@ -105,6 +111,18 @@
     ///////////////////////////////////////////////////////////////////////////////////////
      -->
 
+    
+
+
+    <!-- http://purl.org/dc/terms/format -->
+
+    <owl:ObjectProperty rdf:about="&purl;dc/terms/format"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/publisher -->
+
+    <owl:ObjectProperty rdf:about="&purl;dc/terms/publisher"/>
     
 
 
@@ -433,6 +451,30 @@
     
 
 
+    <!-- http://www.w3.org/2002/07/owl#versionIRI -->
+
+    <owl:ObjectProperty rdf:about="&owl;versionIRI"/>
+    
+
+
+    <!-- http://www.w3.org/ns/adms#status -->
+
+    <owl:ObjectProperty rdf:about="&adms;status"/>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#distribution -->
+
+    <owl:ObjectProperty rdf:about="&dcat;distribution"/>
+    
+
+
+    <!-- http://www.w3.org/ns/dcat#downloadURL -->
+
+    <owl:ObjectProperty rdf:about="&dcat;downloadURL"/>
+    
+
+
     <!-- 
     ///////////////////////////////////////////////////////////////////////////////////////
     //
@@ -441,6 +483,24 @@
     ///////////////////////////////////////////////////////////////////////////////////////
      -->
 
+    
+
+
+    <!-- http://purl.org/dc/terms/description -->
+
+    <owl:DatatypeProperty rdf:about="&purl;dc/terms/description"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/issued -->
+
+    <owl:DatatypeProperty rdf:about="&purl;dc/terms/issued"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+    <owl:DatatypeProperty rdf:about="&purl;dc/terms/title"/>
     
 
 
@@ -1196,6 +1256,17 @@
     
 
 
+    <!-- http://purl.org/emergel/core#ShipCapsizing -->
+
+    <owl:Class rdf:about="#ShipCapsizing">
+        <rdfs:label xml:lang="en">Ship capsizing</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#ShipAccident"/>
+        <rdfs:comment xml:lang="en"
+            >When a boat or ship is turned on its side or it is upside down.</rdfs:comment>
+    </owl:Class>
+    
+
+
     <!-- http://purl.org/emergel/core#ShipCollision -->
 
     <owl:Class rdf:about="#ShipCollision">
@@ -1225,6 +1296,17 @@
         <rdfs:subClassOf rdf:resource="#ShipAccident"/>
         <rdfs:comment xml:lang="en"
             >A type of marine accident that involves the impact of a ship on seabed or waterway side.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/emergel/core#ShipSinking -->
+
+    <owl:Class rdf:about="#ShipSinking">
+        <rdfs:label xml:lang="en">Ship sinking</rdfs:label>
+        <rdfs:subClassOf rdf:resource="#ShipAccident"/>
+        <rdfs:comment xml:lang="en"
+            >The sinking of a ship</rdfs:comment>
     </owl:Class>
     
 
@@ -2447,6 +2529,12 @@
     
 
 
+    <!-- http://www.w3.org/ns/adms#AssetDistribution -->
+
+    <owl:Class rdf:about="&adms;AssetDistribution"/>
+    
+
+
     <!-- http://xmlns.com/foaf/0.1/Agent -->
 
     <owl:Class rdf:about="&foaf;Agent"/>
@@ -2488,9 +2576,21 @@
     
 
 
+    <!-- http://purl.org/NET/mediatypes/application/rdf+xml -->
+
+    <owl:Thing rdf:about="&purl;NET/mediatypes/application/rdf+xml"/>
+    
+
+
     <!-- http://purl.org/adms/assettype/Ontology -->
 
     <owl:Thing rdf:about="&purl;adms/assettype/Ontology"/>
+    
+
+
+    <!-- http://purl.org/adms/status/Completed -->
+
+    <owl:Thing rdf:about="&purl;adms/status/Completed"/>
     
 
 
@@ -2502,24 +2602,35 @@
 
     <!-- http://purl.org/emergel/core -->
 
-    <adms:Asset rdf:about="">
-        <rdf:type rdf:resource="&owl;Thing"/>
-        <dct:type rdf:resource="&purl;adms/assettype/Ontology"/>
-
-        <adms:status rdf:resource="&purl;adms/status/Completed" />  
+    <owl:Thing rdf:about="">
+        <rdf:type rdf:resource="&adms;Asset"/>
+        <dct:title xml:lang="en"
+            >EMERGEL core ontology</dct:title>
         <dct:publisher rdf:resource="http://disaster-fp7.eu/"/>
-        <dct:title xml:lang="en">EMERGEL core ontology</dct:title>
-
-       <dcat:distribution>
-        <adms:AssetDistribution>
-           <dct:description xml:lang="en">RDF/XML file with the description of the EMERGEL ontology in OWL.</dct:description>
-           <dct:title xml:lang="en">RDF/XML</dct:title>
-           <dct:format rdf:resource="http://purl.org/NET/mediatypes/application/rdf+xml"/>
-           <dct:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2014-04-24</dct:issued>
-           <dcat:downloadURL rdf:resource="http://purl.org/emergel/core/emergel.owl" />
-         </adms:AssetDistribution>
-       </dcat:distribution>
-    </adms:Asset>
+        <dct:type rdf:resource="&purl;adms/assettype/Ontology"/>
+        <adms:status rdf:resource="&purl;adms/status/Completed"/>
+        <owl:versionIRI rdf:resource="/emergel.owl"/>
+        <dcat:distribution>
+            <rdf:Description/>
+        </dcat:distribution>
+    </owl:Thing>
+    <rdf:Description>
+        <dct:format rdf:resource="&purl;NET/mediatypes/application/rdf+xml"/>
+    </rdf:Description>
+    <adms:AssetDistribution/>
+    <rdf:Description>
+        <dct:issued rdf:datatype="&xsd;date">2014-04-24</dct:issued>
+    </rdf:Description>
+    <rdf:Description>
+        <dct:title xml:lang="en">RDF/XML</dct:title>
+    </rdf:Description>
+    <rdf:Description>
+        <dct:description xml:lang="en"
+            >RDF/XML file with the description of the EMERGEL ontology in OWL.</dct:description>
+    </rdf:Description>
+    <rdf:Description>
+        <dcat:downloadURL rdf:resource="/emergel.owl"/>
+    </rdf:Description>
     
 
 
@@ -2536,6 +2647,12 @@
     <owl:Thing rdf:about="#callSign">
         <rdf:range rdf:resource="&xsd;string"/>
     </owl:Thing>
+    
+
+
+    <!-- http://purl.org/emergel/core#genid1 -->
+
+    <adms:AssetDistribution/>
     
 
 
@@ -2568,6 +2685,12 @@
     <owl:Thing rdf:about="#wakeCategory">
         <rdf:range rdf:resource="&xsd;string"/>
     </owl:Thing>
+    
+
+
+    <!-- http://purl.org/emergel/core/emergel.owl -->
+
+    <owl:Thing rdf:about="/emergel.owl"/>
     
 
 
