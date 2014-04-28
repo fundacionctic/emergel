@@ -52,13 +52,6 @@
     <skos:prefLabel>Ucayali</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#PE_DEPARTMENT_ISO_CODE_PE_ARE">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#PE_DEPARTMENT_PE_ARE"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#PEDepartmentsISOCodeList"/>
-    <skos:prefLabel>PE-ARE</skos:prefLabel>
-    <rdfs:label>PE-ARE</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#PE_DEPARTMENT_PE_SAM">
     <rdfs:label>San Martín</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#PEDepartmentsList"/>
@@ -72,6 +65,13 @@
     <skos:prefLabel xml:lang="qu">San Martin</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/PER"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#PE_DEPARTMENT_FIPS_CODE_PE22"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#PE_DEPARTMENT_ISO_CODE_PE_ARE">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#PE_DEPARTMENT_PE_ARE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#PEDepartmentsISOCodeList"/>
+    <skos:prefLabel>PE-ARE</skos:prefLabel>
+    <rdfs:label>PE-ARE</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#PE_DEPARTMENT_FIPS_CODE_PE18">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#PE_DEPARTMENT_PE_MOQ"/>
@@ -107,6 +107,11 @@
     <skos:prefLabel>PE10</skos:prefLabel>
     <rdfs:label>PE10</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#PEDepartmentsFIPSCodeList">
+    <skos:prefLabel xml:lang="en">Peru department FIPS codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Peru department FIPS codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#PE_DEPARTMENT_PE_TUM">
     <skos:note xml:lang="en">department</skos:note>
@@ -413,11 +418,6 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#PEDepartmentsList"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#PE_DEPARTMENT_ISO_CODE_PE_PAS"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#PYDepartmentsFIPSCodeList">
-    <skos:prefLabel xml:lang="en">Peru department FIPS codes</skos:prefLabel>
-    <rdfs:label xml:lang="en">Peru department FIPS codes</rdfs:label>
-    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#PE_DEPARTMENT_FIPS_CODE_PE02">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#PE_DEPARTMENT_PE_ANC"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#PEDepartmentsFIPSCodeList"/>
@@ -670,6 +670,11 @@
     <skos:prefLabel>Municipalidad Metropolitana de Lima</skos:prefLabel>
     <skos:altLabel xml:lang="es">Municipalidad Metropolitana de Lima</skos:altLabel>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#PEDepartmentsISOCodeList">
+    <skos:prefLabel xml:lang="en">Peru department ISO codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Peru department ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#PE_DEPARTMENT_ISO_CODE_PE_APU">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#PE_DEPARTMENT_PE_APU"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#PEDepartmentsISOCodeList"/>
@@ -704,11 +709,6 @@
     <skos:prefLabel>PE04</skos:prefLabel>
     <rdfs:label>PE04</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#PYDepartmentsISOCodeList">
-    <skos:prefLabel xml:lang="en">Peru department ISO codes</skos:prefLabel>
-    <rdfs:label xml:lang="en">Peru department ISO codes</rdfs:label>
-    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#PE_DEPARTMENT_ISO_CODE_PE_ANC">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#PE_DEPARTMENT_PE_ANC"/>
