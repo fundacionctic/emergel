@@ -1,0 +1,230 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/iata_icao_region_country_mapping/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/iata_icao_region_country_mapping/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ICAOCode,?ICAOFir,?ICAOLabel,?IATACode,?IATACountry,?IATALabel,?ISONumber,?ISOLabel,?ISOCode,?Ceufreetrade,?Customsunion,?EUcustoms,?Eu,?Eurozone,?Schengen,?Eueconomic,?Monetaryagreement,?CouncilEu,?Eufreetrade] IN horizontal 
+  
+  WHEN not matches(?ISOCode,"") DO
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+      LET ?ISOCodeResource = resource(concat("ISO_ALPHA_3_COUNTRY_CODE_",?ISOCode),emergelModules)
+    LET ?ISONumericCodeResource = resource(concat("ISO_NUMERIC_COUNTRY_CODE_",?ISONumber),emergelModules)
+  WHEN not matches(?IATACode,"") DO
+      LET ?IATACodeResource = resource(concat("IATA_COUNTRY_CODE_",?IATACode),emergelModules)
+  WHEN not matches(?ICAOCode,"") DO
+    LET ?ICAOResource = resource(concat("FIR_",replace(concat(?ICAOCode,?ICAOFir),"[ç '-]","")),emergelModules)
+    LET ?ICAOCodeResource = resource(concat("ICAO_COUNTRY_CODE_",?ICAOCode),emergelModules)
+    LET ?firLabel = setLangTag(?ICAOLabel,"en")
+  {
+   WHEN not matches(?Ceufreetrade,"") DO
+    LET ?ISOResourceCEU = resource(?ISOCode,euCountry);
+   WHEN not matches(?Customsunion,"") DO
+    LET ?ISOResourceCustomU = resource(?ISOCode,euCountry);
+   WHEN not matches(?EUcustoms,"") DO
+    LET ?ISOResourceEUcust = resource(?ISOCode,euCountry);
+   WHEN not matches(?Eu,"") DO
+    LET ?ISOResourceEU = resource(?ISOCode,euCountry);
+   WHEN not matches(?Eurozone,"") DO
+    LET ?ISOResourceEurZone = resource(?ISOCode,euCountry);                                   
+   WHEN not matches(?Schengen,"") DO
+    LET ?ISOResourceSchen = resource(?ISOCode,euCountry);                                   
+   WHEN not matches(?Eueconomic,"") DO
+    LET ?ISOResourceEUec = resource(?ISOCode,euCountry);
+   WHEN not matches(?Monetaryagreement,"") DO
+    LET ?ISOResourceMonet = resource(?ISOCode,euCountry);                                   
+   WHEN not matches(?CouncilEu,"") DO
+    LET ?ISOResourceCouncil = resource(?ISOCode,euCountry);
+   WHEN not matches(?Eufreetrade,"") DO
+    LET ?ISOResourceEUfree = resource(?ISOCode,euCountry)                                   
+  }
+
+  
+
+CONSTRUCT {
+     
+    emergelModules:IATACountryClassification a emergelModules:Country ;
+                                      skos:prefLabel "IATA Country designators";
+                                      rdfs:label "IATA Country designators" .
+  
+    emergelModules:CentralEuropeanFreeTradeAgreementList a emergelModules:Country ;
+                                      skos:prefLabel "Central European Free Trade Agreement countries";
+                                      rdfs:label "Central European Free Trade Agreement countries" .
+  
+    emergelModules:CustomsUnionBelarusKazakhstanRussiaList a emergelModules:Country ;
+                                      skos:prefLabel "Customs Union of Belarus, Kazakhstan and Russia";
+                                      rdfs:label "Customs Union of Belarus, Kazakhstan and Russia" .
+  
+    emergelModules:EUCustomsUnionList a emergelModules:Country ;
+                                      skos:prefLabel "EU Customs Union";
+                                      rdfs:label "EU Customs Union" .
+  
+    emergelModules:EuropeanUnionList a emergelModules:Country ;
+                                      skos:prefLabel "European Union";
+                                      rdfs:label "European Union" .
+  
+    emergelModules:EurozoneList a emergelModules:Country ;
+                                      skos:prefLabel "Eurozone";
+                                      rdfs:label "Eurozone" .
+  
+    emergelModules:SchengenAreaList a emergelModules:Country ;
+                                      skos:prefLabel "Schengen Area";
+                                      rdfs:label "Schengen Area" .
+  
+    emergelModules:EuropeanEconomicAreaList a emergelModules:Country ;
+                                      skos:prefLabel "European Economic Area";
+                                      rdfs:label "European Economic Area" .
+  
+    emergelModules:MonetaryAgreementEUList a emergelModules:Country ;
+                                      skos:prefLabel "Monetary Agreement with EU";
+                                      rdfs:label "Monetary Agreement with EU" .
+  
+    emergelModules:CouncilEuropeList a emergelModules:Country ;
+                                      skos:prefLabel "Council of Europe";
+                                      rdfs:label "Council of Europe" .
+  
+    emergelModules:EuropeanFreeTradeAssociationList a emergelModules:Country ;
+                                      skos:prefLabel "European Free Trade Association";
+                                      rdfs:label "European Free Trade Association" .
+  
+    emergelModules:ISOALPHA3CountryClassification a emergelModules:Country ;
+                                      skos:prefLabel "ISO 3166-1 ALPHA-3 country designators";
+                                      rdfs:label "ISO 3166-1 ALPHA-3 country designators" .
+  
+    emergelModules:ISO31661numericCountryClassification a emergelModules:Country ;
+                                      skos:prefLabel "ISO 3166-1 numeric country designators";
+                                      rdfs:label "ISO 3166-1 numeric country designators" .
+  
+    emergelModules:CountryClassification a emergelModules:Country ;
+                               skos:prefLabel "Countries";
+                               rdfs:label "Countries" .
+  
+    emergelModules:ICAOFirClassification a emergelModules:FIR ;
+                              skos:prefLabel "ICAO FIR designators";
+                               rdfs:label "ICAO FIR designators" .
+  
+    emergelModules:FirClassification a emergelModules:FIR ;
+                               skos:prefLabel "ICAO flight information regions (FIR)";
+                               rdfs:label "ICAO flight information regions (FIR)" .
+}
+  
+CONSTRUCT {
+    ?IATACodeResource a skos:Concept ;
+                      skos:inScheme emergelModules:IATACountryClassification ;
+                      skos:notation ?IATACode ;
+                      skos:prefLabel ?IATACode ;
+                      rdfs:label ?IATACode ;
+                      emergel:codeOf ?ISOResource.
+  
+  ?ISOCodeResource a skos:Concept ;
+                      skos:inScheme emergelModules:ISOALPHA3CountryClassification ;
+                      skos:notation ?ISOCode ;
+                      skos:prefLabel ?ISOCode ;
+                      rdfs:label ?ISOCode ;
+                      emergel:codeOf ?ISOResource.
+  
+  ?ISONumericCodeResource a skos:Concept ;
+                      skos:inScheme emergelModules:ISO31661numericCountryClassification ;
+                      skos:notation ?ISONumber ;
+                      skos:prefLabel ?ISONumber ;
+                      rdfs:label ?ISONumber ;
+                      emergel:codeOf ?ISOResource.
+  
+    ?ISOResource a skos:Concept ;
+                  emergel:hasCode ?IATACodeResource ;
+                  emergel:hasCode ?ISOCodeResource ;
+                  emergel:hasCode ?ISONumericCodeResource ;
+                  skos:inScheme emergelModules:CountryClassification .
+}
+CONSTRUCT{
+    ?ICAOCodeResource a skos:Concept ;
+                      skos:inScheme emergelModules:ICAOFirClassification ;
+                      skos:notation ?ICAOCode ;
+                      skos:prefLabel ?ICAOCode ;
+                      rdfs:label ?ICAOCode ;
+                      emergel:codeOf ?ICAOResource.
+  
+    ?ICAOResource a skos:Concept ;
+                  emergel:hasCode ?ICAOCodeResource ;
+                  skos:inScheme emergelModules:FirClassification ;
+                  skos:prefLabel ?firLabel ;
+                  rdfs:label ?firLabel
+}
+CONSTRUCT
+{
+  ?ICAOResource skos:closeMatch ?ISOResource .
+  ?ISOResource skos:closeMatch ?ICAOResource .
+}
+CONSTRUCT
+{
+  ?ICAOCodeResource skos:closeMatch ?IATACodeResource .
+  ?IATACodeResource skos:closeMatch ?ICAOCodeResource .
+}
+CONSTRUCT
+{
+  ?ICAOCodeResource skos:closeMatch ?ISOCodeResource .
+  ?ISOCodeResource skos:closeMatch ?ICAOCodeResource .
+}
+CONSTRUCT
+{
+  ?ISOCodeResource skos:exactMatch ?IATACodeResource .
+  ?IATACodeResource skos:exactMatch ?ISOCodeResource .
+}
+
+CONSTRUCT
+{
+  ?ISOResourceCEU skos:inScheme emergelModules:CentralEuropeanFreeTradeAgreementList
+}
+
+CONSTRUCT
+{
+  ?ISOResourceCustomU skos:inScheme emergelModules:CustomsUnionBelarusKazakhstanRussiaList
+}
+
+CONSTRUCT
+{
+  ?ISOResourceEUcust skos:inScheme emergelModules:EUCustomsUnionList
+}
+
+CONSTRUCT
+{
+  ?ISOResourceEU skos:inScheme emergelModules:EuropeanUnionList
+}
+
+CONSTRUCT
+{
+  ?ISOResourceEurZone skos:inScheme emergelModules:EurozoneList
+}
+
+CONSTRUCT
+{
+  ?ISOResourceSchen skos:inScheme emergelModules:SchengenAreaList
+}
+
+CONSTRUCT
+{
+  ?ISOResourceEUec skos:inScheme emergelModules:EuropeanEconomicAreaList
+}
+
+CONSTRUCT
+{
+  ?ISOResourceMonet skos:inScheme emergelModules:MonetaryAgreementEUList
+}
+
+CONSTRUCT
+{
+  ?ISOResourceCouncil skos:inScheme emergelModules:CouncilEuropeList
+}
+
+CONSTRUCT
+{
+  ?ISOResourceEUfree skos:inScheme emergelModules:EuropeanFreeTradeAssociationList
+}
