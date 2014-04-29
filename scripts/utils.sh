@@ -14,5 +14,6 @@ function exit_error () {
 }
 
 OUTPUT_FILE="salida.rdf"
+OUTPUT_FILE_ISSUED="issued.rdf"
 
 ERROR_FLAG=false
