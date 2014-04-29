@@ -1,0 +1,114 @@
+@JENARULE("[exactMatch: (?x skos:exactMatch ?z) -> (?z skos:exactMatch ?x)]")
+//@JENARULE("[hasCode: (?x emergel:hasCode ?z) (?z skos:exactMatch ?y)-> (?x emergel:hasCode ?y)]")
+//@JENARULE("[codeOf: (?x emergel:codeOf ?z) (?x skos:exactMatch ?y)-> (?y emergel:codeOf ?z)]")
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#> 
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?iATACODE,?iCAOCODE,?manufacturerModel,?wakeCategory] IN horizontal 
+	
+    LET ?manufacturer = substring-before(trim(?manufacturerModel)," ")
+    LET ?aircraft = substring-after(trim(?manufacturerModel)," ")
+    LET ?resourceAircraft = resource(concat("AIRCRAFT_MODEL_",replace(concat(?manufacturer,"_",?aircraft),"[^A-Za-z0-9]","_")),emergelModules)
+    
+	{
+    WHEN contains(?manufacturer,"/") DO 
+       LET ?resourceManufacturer = resource(concat("AIRCRAFT_MANUFACTURER_",replace(substring-before(?manufacturer,"/"),"[^A-Za-z0-9]","_")),emergelModules)
+       LET ?resourceManufacturer2 = resource(concat("AIRCRAFT_MANUFACTURER_",replace(substring-after(?manufacturer,"/"),"[^A-Za-z0-9]","_")),emergelModules) 
+       LET ?labelManufacturer =  substring-before(?manufacturer,"/")                           
+       LET ?labelManufacturer2 =  substring-after(?manufacturer,"/")                           
+    ;
+    WHEN NOT contains(?manufacturer,"/") DO
+        LET ?resourceManufacturer = resource(concat("AIRCRAFT_MANUFACTURER_",replace(?manufacturer,"[^A-Za-z0-9]","_")),emergelModules)
+        LET ?labelManufacturer =  ?manufacturer
+                                     
+    ;
+    WHEN not matches(?iATACODE," *(n/a)*") DO
+        LET ?IATAResource = resource(concat("IATA_AIRCRAFT_CODE_",replace(?iATACODE," ","")), emergelModules)
+        LET ?IATALabel = replace(?iATACODE, "", "")
+    ;
+    WHEN not matches(?iCAOCODE," *(n/a)*") DO
+        LET ?ICAOResource = resource(concat("ICAO_AIRCRAFT_CODE_",replace(?iCAOCODE," ","")), emergelModules) 
+        LET ?ICAOLabel = replace(?iCAOCODE, "", "")
+  }    
+
+CONSTRUCT {
+    
+    emergelModules:IATAAircraftClassification a emergelModules:Aircraft ;
+                                              skos:prefLabel "IATA aircraft designators" ;
+                                              rdfs:label "IATA aircraft designators" .
+
+    emergelModules:ICAOAircraftClassification a emergelModules:Aircraft ;
+                                              skos:prefLabel "ICAO aircraft designators" ;
+                                              rdfs:label "ICAO aircraft designators" .
+    
+    emergelModules:AircraftClassification a emergelModules:Aircraft ;
+                                          skos:prefLabel "Aircrafts" ;
+                                          rdfs:label "Aircrafts" .
+
+    emergelModules:ManufacturerClassification a emergelModules:Manufacturer ;
+                                              skos:prefLabel "Airplane & helicopter manufacturers" ;
+                                              rdfs:label "Airplane & helicopter manufacturers" .
+}
+
+CONSTRUCT {
+    ?resourceAircraft a skos:Concept ;
+                      emergel:manufacturedBy ?resourceManufacturer ;
+                      skos:inScheme emergelModules:AircraftClassification ;
+                      rdfs:label ?aircraft ;
+                      skos:prefLabel ?aircraft ;
+                      emergel:manufacturedBy ?resourceManufacturer .
+    
+    ?resourceManufacturer a skos:Concept ;
+                          rdfs:label ?labelManufacturer ;
+                          skos:prefLabel ?labelManufacturer ;
+                          skos:inScheme emergelModules:ManufacturerClassification ;
+                          emergel:manufactures ?resourceAircraft
+}
+CONSTRUCT {
+    ?resourceAircraft emergel:manufacturedBy ?resourceManufacturer2 .
+    
+    ?resourceManufacturer2 a skos:Concept ;
+                          rdfs:label ?labelManufacturer2 ;
+                          skos:prefLabel ?labelManufacturer2 ;
+                          skos:inScheme emergelModules:ManufacturerClassification ;
+                          emergel:manufactures ?resourceAircraft .
+}
+
+CONSTRUCT {
+    
+    ?resourceAircraft emergel:wakeCategory ?wakeCategory.
+}
+
+CONSTRUCT{
+    ?ICAOResource a skos:Concept ;
+                  skos:inScheme emergelModules:ICAOAircraftClassification ;
+                  skos:notation ?ICAOLabel ;
+                  rdfs:label ?ICAOLabel ;
+                  emergel:codeOf ?resourceAircraft .
+            
+    ?resourceAircraft emergel:hasCode ?ICAOResource .              
+}
+
+
+
+CONSTRUCT{
+    ?IATAResource a skos:Concept ;
+                  skos:inScheme emergelModules:IATAAircraftClassification ;
+                  skos:notation ?IATALabel ;
+                  rdfs:label ?IATALabel ;
+                  emergel:codeOf ?resourceAircraft .
+            
+    ?resourceAircraft emergel:hasCode ?IATAResource .
+}
+
+CONSTRUCT{
+  ?ICAOResource skos:exactMatch ?IATAResource
+} 
