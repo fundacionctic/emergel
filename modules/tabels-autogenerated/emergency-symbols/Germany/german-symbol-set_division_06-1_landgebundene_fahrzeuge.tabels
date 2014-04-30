@@ -1,0 +1,80 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/DEEmergencySymbols/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/DEEmergencySymbols/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/de/Taktische_Zeichen_0112/>
+ 
+FOR ?rowId IN rows FILTER get-row(?rowId)
+  MATCH [?Pictogram,?code,?label,?note] IN horizontal 
+  LET ?conceptRes = resource(concat("DE_EMERGENCY_CONCEPT_6_1_",replace(?code,"[^a-zA-Z0-9]","")), emergelModules)
+  LET ?symbolRes = resource(?Pictogram,symbol)
+  LET ?langLabel = setLangTag(?label, "de")
+  LET ?symbolLabel = concat("German symbol for ", ?label)
+  WHEN not matches(?note,"") DO
+      LET ?langNote = setLangTag(?note,"de")
+
+CONSTRUCT{
+  emergelModules:DEEmergencySymbol a emergelModules:EmergencySymbol;
+                                    rdfs:label "German tactical signs DV 102" ;
+                                    skos:prefLabel "German tactical signs DV 102" ;
+                                    rdfs:label "German tactical signs DV 102"@en ;
+                                    skos:prefLabel "German tactical signs DV 102"@en ;
+                                    rdfs:label "Deutsch taktische Zeichen DV 102"@de ;
+                                    skos:prefLabel "Deutsch taktische Zeichen DV 102"@de .
+  
+  emergelModules:DEEmergencyConcept a emergelModules:EmergencySymbol;
+                               rdfs:label "German emergency concepts DV 102" ;
+                               skos:prefLabel "German emergency concepts DV 102" ;
+                               rdfs:label "German emergency concepts DV 102"@en ;
+                               skos:prefLabel "German emergency concepts DV 102"@en ;
+                               rdfs:label "Deutsch taktische Konzepte DV 102"@de ;
+                               skos:prefLabel "Deutsch taktische Konzepte DV 102"@de .
+
+  emergelModules:DEEmergencySymbolLandVehicles a emergelModules:EmergencySymbol;
+                                            rdfs:label "German tactical signs DV 102 - 6.1 Land vehicles" ;
+                                            skos:prefLabel "German tactical signs DV 102 - 6.1 Land vehicles" ;
+                                            rdfs:label "German tactical signs DV 102 - 6.1 Land vehicles"@en ;
+                                            skos:prefLabel "German tactical signs DV 102 - 6.1 Land vehicles"@en ;
+                                            rdfs:label "Deutsch taktische Zeichen DV 102 - 6.1 Landgebundene Fahrzeuge"@de ;
+                                            skos:prefLabel "Deutsch taktische Zeichen DV 102 - 6.1 Landgebundene Fahrzeuge"@de .
+  
+  emergelModules:DEEmergencyConceptLandVehicles a emergelModules:EmergencySymbol;
+                               rdfs:label "German emergency concepts DV 102 - 6.1 Land vehicles" ;
+                               skos:prefLabel "German emergency concepts DV 102 - 6.1 Land vehicles" ;
+                               rdfs:label "German emergency concepts DV 102 - 6.1 Land vehicles"@en ;
+                               skos:prefLabel "German emergency concepts DV 102 - 6.1 Land vehicles"@en ;
+                               rdfs:label "Deutsch taktische Konzepte DV 102 - 6.1 Landgebundene Fahrzeuge"@de ;
+                               skos:prefLabel "Deutsch taktische Konzepte DV 102 - 6.1 Landgebundene Fahrzeuge"@de .
+                                      
+}
+
+CONSTRUCT{
+  ?conceptRes a skos:Concept ;
+             rdfs:label ?label ;
+             skos:prefLabel ?label ;
+             skos:prefLabel ?langLabel ;
+             emergel:prefStyle ?symbolRes ;
+             skos:inScheme emergelModules:DEEmergencyConcept ;
+             skos:inScheme emergelModules:DEEmergencyConceptLandVehicles .
+             
+             
+}
+
+CONSTRUCT{
+  ?conceptRes skos:note ?langNote .
+}
+
+CONSTRUCT{
+  ?symbolRes a emergel:Symbol ;
+             skos:inScheme emergelModules:DEEmergencySymbol ;
+             skos:inScheme emergelModules:DEEmergencySymbolLandVehicles ;
+             rdfs:label ?symbolLabel ;
+             skos:prefLabel ?symbolLabel .
+}
