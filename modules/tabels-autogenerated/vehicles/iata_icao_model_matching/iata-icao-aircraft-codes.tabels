@@ -12,10 +12,8 @@ PREFIX emergel: <http://purl.org/emergel/core#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?iATACODE,?iCAOCODE,?manufacturerModel,?wakeCategory] IN horizontal 
-	
-    LET ?manufacturer = substring-before(trim(?manufacturerModel)," ")
-    LET ?aircraft = substring-after(trim(?manufacturerModel)," ")
+    MATCH [?iATACODE,?iCAOCODE,?manufacturer, ?model,?wakeCategory] IN horizontal 
+	  LET ?aircraft = trim(?model)
     LET ?resourceAircraft = resource(concat("AIRCRAFT_MODEL_",replace(concat(?manufacturer,"_",?aircraft),"[^A-Za-z0-9]","_")),emergelModules)
     
 	{
