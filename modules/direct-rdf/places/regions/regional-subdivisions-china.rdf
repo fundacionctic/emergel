@@ -24,7 +24,7 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_65">
     <skos:prefLabel xml:lang="zh_py">Xīnjiāng Wéiwú'ěr Zìzhìqū</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_XJ"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN%25C2%25A0%25C2%25A0URC"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_URC"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/xj.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_65"/>
@@ -33,10 +33,34 @@
     <skos:prefLabel>Xinjiang Uyghur Autonomous Region</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Xinjiang Uyghur Autonomous Region</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN%25C2%25A0%25C2%25A0URC"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_URC"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH13"/>
     <skos:prefLabel xml:lang="zh">新疆维吾尔自治区</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_KMG">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_53"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_KMG"/>
+    <skos:prefLabel>Kunming</skos:prefLabel>
+    <rdfs:label>Kunming</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_HET">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_15"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_HET"/>
+    <skos:prefLabel>Hohhot</skos:prefLabel>
+    <rdfs:label>Hohhot</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_CGQ">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_22"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_CGQ"/>
+    <skos:prefLabel>Changchun</skos:prefLabel>
+    <rdfs:label>Changchun</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/hk.svg">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionSymbolList"/>
@@ -58,18 +82,19 @@
     <rdfs:label>內蒙古</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_MO_MFM">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_92"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_MO_MFM"/>
+    <skos:prefLabel>Macau</skos:prefLabel>
+    <rdfs:label>Macau</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_TJ">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_12"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionGBCodeList"/>
     <skos:prefLabel>TJ</skos:prefLabel>
     <rdfs:label>TJ</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__WUH_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNWUH"/>
-    <skos:prefLabel>CN  WUH </skos:prefLabel>
-    <rdfs:label>CN  WUH </rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_HI">
@@ -79,33 +104,19 @@
     <rdfs:label>HI</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_MOMFM">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_92"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_MO__MFM_"/>
-    <skos:prefLabel>Macau</skos:prefLabel>
-    <rdfs:label>Macau</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__TNA_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNTNA"/>
-    <skos:prefLabel>CN  TNA </skos:prefLabel>
-    <rdfs:label>CN  TNA </rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__CTU_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCTU"/>
-    <skos:prefLabel>CN  CTU </skos:prefLabel>
-    <rdfs:label>CN  CTU </rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH29">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_53"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionFIPSCodeList"/>
     <skos:prefLabel>CH29</skos:prefLabel>
     <rdfs:label>CH29</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_TW_TPE">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_71"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_TW_TPE"/>
+    <skos:prefLabel>Taipei</skos:prefLabel>
+    <rdfs:label>Taipei</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH02">
@@ -120,14 +131,6 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionFIPSCodeList"/>
     <skos:prefLabel>CH16</skos:prefLabel>
     <rdfs:label>CH16</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNFOC">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_35"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__FOC_"/>
-    <skos:prefLabel>Fuzhou</skos:prefLabel>
-    <rdfs:label>Fuzhou</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/bj_alt.svg">
@@ -148,13 +151,6 @@
     <rdfs:label xml:lang="zh">赣</rdfs:label>
     <skos:prefLabel>赣</skos:prefLabel>
     <rdfs:label>赣</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__CGO_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCGO"/>
-    <skos:prefLabel>CN  CGO </skos:prefLabel>
-    <rdfs:label>CN  CGO </rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/sc_alt.svg">
@@ -210,14 +206,6 @@
     <rdfs:label>CN-42</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNBJS">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_11"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__BJS"/>
-    <skos:prefLabel>Beijing</skos:prefLabel>
-    <rdfs:label>Beijing</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_ZJ">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_33"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionGBCodeList"/>
@@ -226,30 +214,22 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_50">
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CKG"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH33"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/cq_alt.svg"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <skos:prefLabel xml:lang="en">Chongqing Municipality</skos:prefLabel>
     <skos:prefLabel>Chongqing Municipality</skos:prefLabel>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCKG"/>
     <skos:prefLabel xml:lang="zh">重庆市</skos:prefLabel>
     <skos:prefLabel xml:lang="zh_py">Chóngqìng Shì</skos:prefLabel>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CKG"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_50"/>
     <rdfs:label>Chongqing Municipality</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/cq.svg"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCKG"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHSouthweasternRegionList"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_CQ"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNLXA">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_54"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__LXA_"/>
-    <skos:prefLabel>Lhasa</skos:prefLabel>
-    <rdfs:label>Lhasa</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/gz_alt.svg">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionSymbolList"/>
@@ -288,14 +268,6 @@
     <rdfs:label>川</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNYIH">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_64"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__YIH_"/>
-    <skos:prefLabel>Yinchuan</skos:prefLabel>
-    <rdfs:label>Yinchuan</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_23">
     <rdfs:label>Heilongjiang Province</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHNortheasternRegionList"/>
@@ -303,7 +275,7 @@
     <skos:prefLabel>Heilongjiang Province</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNHRB"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_HRB"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH08"/>
     <skos:prefLabel xml:lang="zh_py">Hēilóngjiāng</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_HL"/>
@@ -311,7 +283,7 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_23"/>
     <skos:prefLabel xml:lang="zh">黑龙江省</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/hl.svg"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNHRB"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_HRB"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH01">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_34"/>
@@ -354,12 +326,12 @@
     <rdfs:label>XJ</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNWUH">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_42"/>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_SJW">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_13"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__WUH_"/>
-    <skos:prefLabel>Wuhan</skos:prefLabel>
-    <rdfs:label>Wuhan</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_SJW"/>
+    <skos:prefLabel>Shijiazhuang</skos:prefLabel>
+    <rdfs:label>Shijiazhuang</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_SX">
@@ -417,16 +389,24 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_SD"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <rdfs:label>Shandong Province</rdfs:label>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_TNA"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_37"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHEasternRegionList"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNTNA"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH25"/>
     <skos:prefLabel xml:lang="zh">山东省</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/sd.svg"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_TNA"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <skos:prefLabel xml:lang="zh_py">Shāndōng Shěng</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNTNA"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_CSX">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_43"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_CSX"/>
+    <skos:prefLabel>Changsha</skos:prefLabel>
+    <rdfs:label>Changsha</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/sx.svg">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionSymbolList"/>
@@ -454,20 +434,28 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_63">
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNXNN"/>
     <skos:prefLabel xml:lang="zh">青海省</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_QH"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNXNN"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_XNN"/>
     <skos:prefLabel xml:lang="zh_py">Qīnghǎi Shěng</skos:prefLabel>
     <rdfs:label>Qinghai Province</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHNorthwesternRegionList"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/qh.svg"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_XNN"/>
     <skos:prefLabel xml:lang="en">Qinghai Province</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH06"/>
     <skos:prefLabel>Qinghai Province</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_63"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_URC">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_65"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_URC"/>
+    <skos:prefLabel>Ürümqi</skos:prefLabel>
+    <rdfs:label>Ürümqi</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_QH">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_63"/>
@@ -483,6 +471,14 @@
     <rdfs:label>TW</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_YIH">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_64"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_YIH"/>
+    <skos:prefLabel>Yinchuan</skos:prefLabel>
+    <rdfs:label>Yinchuan</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/sh.svg">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionSymbolList"/>
     <skos:prefLabel xml:lang="zh_py">Hù </skos:prefLabel>
@@ -493,6 +489,14 @@
     <rdfs:label>沪</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_CGO">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_41"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_CGO"/>
+    <skos:prefLabel>Zhengzhou</skos:prefLabel>
+    <rdfs:label>Zhengzhou</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_54">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_54"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionISOCodeList"/>
@@ -500,24 +504,24 @@
     <rdfs:label>CN-54</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__TYN">
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_SIA">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNTYN"/>
-    <skos:prefLabel>CN  TYN</skos:prefLabel>
-    <rdfs:label>CN  TYN</rdfs:label>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_SIA"/>
+    <skos:prefLabel>CN SIA</skos:prefLabel>
+    <rdfs:label>CN SIA</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_36">
     <skos:prefLabel xml:lang="zh_py">Jiāngxī Shěng</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_36"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNKHN"/>
     <skos:prefLabel xml:lang="zh">江西省</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH03"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNKHN"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/jx.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHEasternRegionList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_KHN"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <rdfs:label>Jiangxi Province</rdfs:label>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_KHN"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_JX"/>
     <skos:prefLabel xml:lang="en">Jiangxi Province</skos:prefLabel>
@@ -545,12 +549,18 @@
     <rdfs:label>CN-44</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNHAK">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_46"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__HAK_"/>
-    <skos:prefLabel>Haikou</skos:prefLabel>
-    <rdfs:label>Haikou</rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_CTU">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CTU"/>
+    <skos:prefLabel>CN CTU</skos:prefLabel>
+    <rdfs:label>CN CTU</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_HRB">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_HRB"/>
+    <skos:prefLabel>CN HRB</skos:prefLabel>
+    <rdfs:label>CN HRB</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/hb.svg">
@@ -561,6 +571,30 @@
     <rdfs:label xml:lang="zh">鄂</rdfs:label>
     <skos:prefLabel>鄂</skos:prefLabel>
     <rdfs:label>鄂</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_XNN">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_63"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_XNN"/>
+    <skos:prefLabel>Xining</skos:prefLabel>
+    <rdfs:label>Xining</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_WUH">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_42"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_WUH"/>
+    <skos:prefLabel>Wuhan</skos:prefLabel>
+    <rdfs:label>Wuhan</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_TSN">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_12"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_TSN"/>
+    <skos:prefLabel>Tianjin</skos:prefLabel>
+    <rdfs:label>Tianjin</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CHNorthwesternRegionList">
@@ -589,15 +623,15 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH21"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_64"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNYIH"/>
     <rdfs:label>Ningxia Hui Autonomous Region</rdfs:label>
     <skos:prefLabel xml:lang="zh_py">Níngxià Huízú Zìzhìqū</skos:prefLabel>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_YIH"/>
     <skos:prefLabel xml:lang="zh">宁夏回族自治区</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNYIH"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/nx.svg"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_NX"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_YIH"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHNorthwesternRegionList"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CHProvinceLevelDivisionSymbolList">
@@ -612,11 +646,12 @@
     <rdfs:label>GZ</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_TW__TPE_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_TWTPE"/>
-    <skos:prefLabel>TW  TPE </skos:prefLabel>
-    <rdfs:label>TW  TPE </rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_SHE">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_21"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_SHE"/>
+    <skos:prefLabel>Shenyang</skos:prefLabel>
+    <rdfs:label>Shenyang</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH13">
@@ -630,18 +665,18 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="zh_py">Fújiàn Shěng</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_FOC"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHEasternRegionList"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_FJ"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_35"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_FOC"/>
     <skos:prefLabel xml:lang="en">Fujian Province</skos:prefLabel>
     <skos:prefLabel>Fujian Province</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/fj.svg"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNFOC"/>
     <skos:prefLabel xml:lang="zh">福建省</skos:prefLabel>
     <rdfs:label>Fujian Province</rdfs:label>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH07"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNFOC"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_15">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_15"/>
@@ -657,25 +692,11 @@
     <rdfs:label>CH03</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__HAK_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNHAK"/>
-    <skos:prefLabel>CN  HAK </skos:prefLabel>
-    <rdfs:label>CN  HAK </rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_45">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_45"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionISOCodeList"/>
     <skos:prefLabel>CN-45</skos:prefLabel>
     <rdfs:label>CN-45</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__HET_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNHET"/>
-    <skos:prefLabel>CN  HET </skos:prefLabel>
-    <rdfs:label>CN  HET </rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/yn_alt.svg">
@@ -695,24 +716,31 @@
     <rdfs:label>HE</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_FOC">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_35"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_FOC"/>
+    <skos:prefLabel>Fuzhou</skos:prefLabel>
+    <rdfs:label>Fuzhou</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CHNortheasternRegionList">
     <skos:prefLabel xml:lang="en">Northeastern province-level divisions of China</skos:prefLabel>
     <rdfs:label xml:lang="en">Northeastern province-level divisions of China</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_LXA">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_LXA"/>
+    <skos:prefLabel>CN LXA</skos:prefLabel>
+    <rdfs:label>CN LXA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH30">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_44"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionFIPSCodeList"/>
     <skos:prefLabel>CH30</skos:prefLabel>
     <rdfs:label>CH30</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_TWTPE">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_71"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_TW__TPE_"/>
-    <skos:prefLabel>Taipei</skos:prefLabel>
-    <rdfs:label>Taipei</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_46">
@@ -729,13 +757,6 @@
     <rdfs:label>CH12</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_GS">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_62"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionGBCodeList"/>
-    <skos:prefLabel>GS</skos:prefLabel>
-    <rdfs:label>GS</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/hi.svg">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionSymbolList"/>
     <skos:prefLabel xml:lang="zh_py">Qióng</skos:prefLabel>
@@ -746,19 +767,33 @@
     <rdfs:label>琼</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__YIH_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNYIH"/>
-    <skos:prefLabel>CN  YIH </skos:prefLabel>
-    <rdfs:label>CN  YIH </rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_GS">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_62"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionGBCodeList"/>
+    <skos:prefLabel>GS</skos:prefLabel>
+    <rdfs:label>GS</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN%25C2%25A0%25C2%25A0LHW%25C2%25A0">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_62"/>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_WUH">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_WUH"/>
+    <skos:prefLabel>CN WUH</skos:prefLabel>
+    <rdfs:label>CN WUH</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_TYN">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_TYN"/>
+    <skos:prefLabel>CN TYN</skos:prefLabel>
+    <rdfs:label>CN TYN</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_LXA">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_54"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN%25C2%25A0%25C2%25A0LHW%25C2%25A0"/>
-    <skos:prefLabel>Lanzhou</skos:prefLabel>
-    <rdfs:label>Lanzhou</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_LXA"/>
+    <skos:prefLabel>Lhasa</skos:prefLabel>
+    <rdfs:label>Lhasa</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CHSouthweasternRegionList">
@@ -776,11 +811,12 @@
     <rdfs:label>蒙</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__KMG_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNKMG"/>
-    <skos:prefLabel>CN  KMG </skos:prefLabel>
-    <rdfs:label>CN  KMG </rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_CAN">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_44"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_CAN"/>
+    <skos:prefLabel>Guangzhou</skos:prefLabel>
+    <rdfs:label>Guangzhou</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_SC">
@@ -790,12 +826,26 @@
     <rdfs:label>SC</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNKWE">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_52"/>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_CKG">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CKG"/>
+    <skos:prefLabel>CN CKG</skos:prefLabel>
+    <rdfs:label>CN CKG</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_KHN">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_KHN"/>
+    <skos:prefLabel>CN KHN</skos:prefLabel>
+    <rdfs:label>CN KHN</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_HAK">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_46"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__KWE"/>
-    <skos:prefLabel>Guiyang</skos:prefLabel>
-    <rdfs:label>Guiyang</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_HAK"/>
+    <skos:prefLabel>Haikou</skos:prefLabel>
+    <rdfs:label>Haikou</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/fj.svg">
@@ -832,28 +882,12 @@
     <rdfs:label>JS</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNHRB">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_23"/>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_NNG">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_45"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__HRB_"/>
-    <skos:prefLabel>Harbin</skos:prefLabel>
-    <rdfs:label>Harbin</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNCSX">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_43"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__CSX"/>
-    <skos:prefLabel>Changsha</skos:prefLabel>
-    <rdfs:label>Changsha</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNCAN">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_44"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__CAN"/>
-    <skos:prefLabel>Guangzhou</skos:prefLabel>
-    <rdfs:label>Guangzhou</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_NNG"/>
+    <skos:prefLabel>Nanning</skos:prefLabel>
+    <rdfs:label>Nanning</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_SD">
@@ -873,26 +907,11 @@
     <rdfs:label>巴</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__HRB_">
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_NNG">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNHRB"/>
-    <skos:prefLabel>CN  HRB </skos:prefLabel>
-    <rdfs:label>CN  HRB </rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__CAN">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCAN"/>
-    <skos:prefLabel>CN  CAN</skos:prefLabel>
-    <rdfs:label>CN  CAN</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNSJW">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_13"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__SJW_"/>
-    <skos:prefLabel>Shijiazhuang</skos:prefLabel>
-    <rdfs:label>Shijiazhuang</rdfs:label>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_NNG"/>
+    <skos:prefLabel>CN NNG</skos:prefLabel>
+    <rdfs:label>CN NNG</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH10">
@@ -914,22 +933,6 @@
     <rdfs:label>CH32</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNHFE">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_34"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__HFE_"/>
-    <skos:prefLabel>Hefei</skos:prefLabel>
-    <rdfs:label>Hefei</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNKHN">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_36"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__KHN"/>
-    <skos:prefLabel>Nanchang</skos:prefLabel>
-    <rdfs:label>Nanchang</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/xz.svg">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionSymbolList"/>
     <skos:prefLabel xml:lang="zh_py">Zàng</skos:prefLabel>
@@ -940,11 +943,11 @@
     <rdfs:label>藏</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__LXA_">
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_TW_TPE">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNLXA"/>
-    <skos:prefLabel>CN  LXA </skos:prefLabel>
-    <rdfs:label>CN  LXA </rdfs:label>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_TW_TPE"/>
+    <skos:prefLabel>TW TPE</skos:prefLabel>
+    <rdfs:label>TW TPE</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_XZ">
@@ -954,19 +957,19 @@
     <rdfs:label>XZ</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNCKG">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_50"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__CKG"/>
-    <skos:prefLabel>Chongqing</skos:prefLabel>
-    <rdfs:label>Chongqing</rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_HAK">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_HAK"/>
+    <skos:prefLabel>CN HAK</skos:prefLabel>
+    <rdfs:label>CN HAK</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__SJW_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNSJW"/>
-    <skos:prefLabel>CN  SJW </skos:prefLabel>
-    <rdfs:label>CN  SJW </rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_SHA">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_31"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_SHA"/>
+    <skos:prefLabel>Shanghai</skos:prefLabel>
+    <rdfs:label>Shanghai</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/tw.svg">
@@ -979,30 +982,23 @@
     <rdfs:label>台</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_XNN">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_XNN"/>
+    <skos:prefLabel>CN XNN</skos:prefLabel>
+    <rdfs:label>CN XNN</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CHProvinceLevelDivisionGBCodeList">
     <skos:prefLabel xml:lang="en">GB codes for the China province-level divisions</skos:prefLabel>
     <rdfs:label xml:lang="en">GB codes for the China province-level divisions</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__NJG_">
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_NJG">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNNJG"/>
-    <skos:prefLabel>CN  NJG </skos:prefLabel>
-    <rdfs:label>CN  NJG </rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__CGQ_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCGQ"/>
-    <skos:prefLabel>CN  CGQ </skos:prefLabel>
-    <rdfs:label>CN  CGQ </rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__FOC_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNFOC"/>
-    <skos:prefLabel>CN  FOC </skos:prefLabel>
-    <rdfs:label>CN  FOC </rdfs:label>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_NJG"/>
+    <skos:prefLabel>CN NJG</skos:prefLabel>
+    <rdfs:label>CN NJG</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH31">
@@ -1020,21 +1016,6 @@
     <rdfs:label xml:lang="zh">冀</rdfs:label>
     <skos:prefLabel>冀</skos:prefLabel>
     <rdfs:label>冀</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNSIA">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_61"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__SIA_"/>
-    <skos:prefLabel>Xi'an</skos:prefLabel>
-    <rdfs:label>Xi'an</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__NNG_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNNNG"/>
-    <skos:prefLabel>CN  NNG </skos:prefLabel>
-    <rdfs:label>CN  NNG </rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/tj.svg">
@@ -1059,6 +1040,13 @@
     <rdfs:label xml:lang="en">ISO codes for the China province-level divisions</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_CAN">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CAN"/>
+    <skos:prefLabel>CN CAN</skos:prefLabel>
+    <rdfs:label>CN CAN</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_61">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_61"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionISOCodeList"/>
@@ -1073,11 +1061,12 @@
     <rdfs:label>CH21</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__BJS">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNBJS"/>
-    <skos:prefLabel>CN  BJS</skos:prefLabel>
-    <rdfs:label>CN  BJS</rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_HK_HKG%25C2%25A0">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_91"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_HK_HKG%25C2%25A0"/>
+    <skos:prefLabel>Hong Kong</skos:prefLabel>
+    <rdfs:label>Hong Kong</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_21">
@@ -1087,19 +1076,11 @@
     <rdfs:label>CN-21</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__SHE">
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_YIH">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNSHE"/>
-    <skos:prefLabel>CN  SHE</skos:prefLabel>
-    <rdfs:label>CN  SHE</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNSHA">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_31"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__SHA_"/>
-    <skos:prefLabel>Shanghai</skos:prefLabel>
-    <rdfs:label>Shanghai</rdfs:label>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_YIH"/>
+    <skos:prefLabel>CN YIH</skos:prefLabel>
+    <rdfs:label>CN YIH</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_LN">
@@ -1109,6 +1090,14 @@
     <rdfs:label>LN</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_KWE">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_52"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_KWE"/>
+    <skos:prefLabel>Guiyang</skos:prefLabel>
+    <rdfs:label>Guiyang</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_11">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_11"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionISOCodeList"/>
@@ -1116,19 +1105,26 @@
     <rdfs:label>CN-11</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_SJW">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_SJW"/>
+    <skos:prefLabel>CN SJW</skos:prefLabel>
+    <rdfs:label>CN SJW</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_44">
     <skos:prefLabel>Guangdong Province</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_44"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/gd.svg"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCAN"/>
     <skos:prefLabel xml:lang="zh_py">Guǎngdōng Shěng</skos:prefLabel>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CAN"/>
     <skos:prefLabel xml:lang="zh">广东省</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CAN"/>
     <rdfs:label>Guangdong Province</rdfs:label>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_GD"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH30"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCAN"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHSouthCentralRegionList"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <skos:prefLabel xml:lang="en">Guangdong Province</skos:prefLabel>
@@ -1143,19 +1139,11 @@
     <rdfs:label>云</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__XNN">
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_FOC">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNXNN"/>
-    <skos:prefLabel>CN  XNN</skos:prefLabel>
-    <rdfs:label>CN  XNN</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNNNG">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_45"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__NNG_"/>
-    <skos:prefLabel>Nanning</skos:prefLabel>
-    <rdfs:label>Nanning</rdfs:label>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_FOC"/>
+    <skos:prefLabel>CN FOC</skos:prefLabel>
+    <rdfs:label>CN FOC</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_HA">
@@ -1163,6 +1151,21 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionGBCodeList"/>
     <skos:prefLabel>HA</skos:prefLabel>
     <rdfs:label>HA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_TYN">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_14"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_TYN"/>
+    <skos:prefLabel>Taiyuan</skos:prefLabel>
+    <rdfs:label>Taiyuan</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_TNA">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_TNA"/>
+    <skos:prefLabel>CN TNA</skos:prefLabel>
+    <rdfs:label>CN TNA</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CHEasternRegionList">
@@ -1175,13 +1178,6 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionFIPSCodeList"/>
     <skos:prefLabel>CH22</skos:prefLabel>
     <rdfs:label>CH22</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN%25C2%25A0%25C2%25A0URC">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN%25C2%25A0%25C2%25A0URC"/>
-    <skos:prefLabel>CN  URC</skos:prefLabel>
-    <rdfs:label>CN  URC</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_62">
@@ -1235,19 +1231,11 @@
     <rdfs:label>桂</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNNJG">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_32"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__NJG_"/>
-    <skos:prefLabel>Nanjing</skos:prefLabel>
-    <rdfs:label>Nanjing</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__CSX">
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_CGO">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCSX"/>
-    <skos:prefLabel>CN  CSX</skos:prefLabel>
-    <rdfs:label>CN  CSX</rdfs:label>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CGO"/>
+    <skos:prefLabel>CN CGO</skos:prefLabel>
+    <rdfs:label>CN CGO</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/sd_alt.svg">
@@ -1291,6 +1279,13 @@
     <rdfs:label>YN</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_MO_MFM">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_MO_MFM"/>
+    <skos:prefLabel>MO MFM</skos:prefLabel>
+    <rdfs:label>MO MFM</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_43">
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/hn.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
@@ -1298,13 +1293,13 @@
     <skos:prefLabel xml:lang="zh_py">Húnán Shěng</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_HN"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCSX"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CSX"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CSX"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH11"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHSouthCentralRegionList"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_43"/>
     <skos:prefLabel xml:lang="en">Hunan Province</skos:prefLabel>
     <skos:prefLabel>Hunan Province</skos:prefLabel>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCSX"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <rdfs:label>Hunan Province</rdfs:label>
   </rdf:Description>
@@ -1348,12 +1343,12 @@
     <skos:prefLabel xml:lang="zh_py">Nèi Měnggǔ Zìzhìqū</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/nm_alt.svg"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_HET"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNHET"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_HET"/>
     <skos:prefLabel>Inner Mongolia Autonomous Region</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH20"/>
     <skos:prefLabel xml:lang="en">Inner Mongolia Autonomous Region</skos:prefLabel>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNHET"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/nm.svg"/>
     <skos:prefLabel xml:lang="zh">內蒙古自治区</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_NM"/>
@@ -1366,18 +1361,18 @@
     <rdfs:label>CN-33</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_TSN">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_TSN"/>
+    <skos:prefLabel>CN TSN</skos:prefLabel>
+    <rdfs:label>CN TSN</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_HB">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_42"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionGBCodeList"/>
     <skos:prefLabel>HB</skos:prefLabel>
     <rdfs:label>HB</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__HFE_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNHFE"/>
-    <skos:prefLabel>CN  HFE </skos:prefLabel>
-    <rdfs:label>CN  HFE </rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH23">
@@ -1416,12 +1411,19 @@
     <rdfs:label>CN-64</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNHET">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_15"/>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_NJG">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_32"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__HET_"/>
-    <skos:prefLabel>Hohhot</skos:prefLabel>
-    <rdfs:label>Hohhot</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_NJG"/>
+    <skos:prefLabel>Nanjing</skos:prefLabel>
+    <rdfs:label>Nanjing</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_SHE">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_SHE"/>
+    <skos:prefLabel>CN SHE</skos:prefLabel>
+    <rdfs:label>CN SHE</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/hl.svg">
@@ -1432,6 +1434,21 @@
     <rdfs:label xml:lang="zh">黑</rdfs:label>
     <skos:prefLabel>黑</skos:prefLabel>
     <rdfs:label>黑</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_BJS">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_BJS"/>
+    <skos:prefLabel>CN BJS</skos:prefLabel>
+    <rdfs:label>CN BJS</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_CKG">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_50"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_CKG"/>
+    <skos:prefLabel>Chongqing</skos:prefLabel>
+    <rdfs:label>Chongqing</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_13">
@@ -1446,6 +1463,8 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="en">Hainan Province</skos:prefLabel>
     <skos:prefLabel>Hainan Province</skos:prefLabel>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_HAK"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_HAK"/>
     <skos:prefLabel xml:lang="zh_py">Hǎinán Shěng</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/hi.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH31"/>
@@ -1454,9 +1473,7 @@
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHSouthCentralRegionList"/>
     <rdfs:label>Hainan Province</rdfs:label>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNHAK"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNHAK"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/ln.svg">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionSymbolList"/>
@@ -1482,20 +1499,12 @@
     <rdfs:label>CN-32</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNTNA">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_37"/>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_HRB">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_23"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__TNA_"/>
-    <skos:prefLabel>Jinan</skos:prefLabel>
-    <rdfs:label>Jinan</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNCTU">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_51"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__CTU_"/>
-    <skos:prefLabel>Chengdu</skos:prefLabel>
-    <rdfs:label>Chengdu</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_HRB"/>
+    <skos:prefLabel>Harbin</skos:prefLabel>
+    <rdfs:label>Harbin</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_FJ">
@@ -1505,14 +1514,6 @@
     <rdfs:label>FJ</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNTSN">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_12"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__TSN_"/>
-    <skos:prefLabel>Tianjin</skos:prefLabel>
-    <rdfs:label>Tianjin</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH24">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_14"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionFIPSCodeList"/>
@@ -1520,17 +1521,18 @@
     <rdfs:label>CH24</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__CKG">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCKG"/>
-    <skos:prefLabel>CN  CKG</skos:prefLabel>
-    <rdfs:label>CN  CKG</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CHPlacesLOCODEList">
     <skos:prefLabel xml:lang="en">China place UN/LOCODEs</skos:prefLabel>
     <rdfs:label xml:lang="en">China place UN/LOCODEs</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_BJS">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_11"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_BJS"/>
+    <skos:prefLabel>Beijing</skos:prefLabel>
+    <rdfs:label>Beijing</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/ha.svg">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionSymbolList"/>
@@ -1542,6 +1544,14 @@
     <rdfs:label>豫</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_SIA">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_61"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_SIA"/>
+    <skos:prefLabel>Xi'an</skos:prefLabel>
+    <rdfs:label>Xi'an</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_65">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_65"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionISOCodeList"/>
@@ -1549,11 +1559,18 @@
     <rdfs:label>CN-65</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_MO__MFM_">
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_CSX">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_MOMFM"/>
-    <skos:prefLabel>MO  MFM </skos:prefLabel>
-    <rdfs:label>MO  MFM </rdfs:label>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CSX"/>
+    <skos:prefLabel>CN CSX</skos:prefLabel>
+    <rdfs:label>CN CSX</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_CGQ">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CGQ"/>
+    <skos:prefLabel>CN CGQ</skos:prefLabel>
+    <rdfs:label>CN CGQ</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_12">
@@ -1561,6 +1578,13 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionISOCodeList"/>
     <skos:prefLabel>CN-12</skos:prefLabel>
     <rdfs:label>CN-12</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_HK_HKG%25C2%25A0">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_HK_HKG%25C2%25A0"/>
+    <skos:prefLabel>HK HKG </skos:prefLabel>
+    <rdfs:label>HK HKG </rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_CQ">
@@ -1577,12 +1601,12 @@
     <rdfs:label>NM</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN%25C2%25A0%25C2%25A0URC">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_65"/>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_KHN">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_36"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN%25C2%25A0%25C2%25A0URC"/>
-    <skos:prefLabel>Ürümqi</skos:prefLabel>
-    <rdfs:label>Ürümqi</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_KHN"/>
+    <skos:prefLabel>Nanchang</skos:prefLabel>
+    <rdfs:label>Nanchang</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_AH">
@@ -1592,14 +1616,15 @@
     <rdfs:label>AH</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__KHN">
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_KWE">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNKHN"/>
-    <skos:prefLabel>CN  KHN</skos:prefLabel>
-    <rdfs:label>CN  KHN</rdfs:label>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_KWE"/>
+    <skos:prefLabel>CN KWE</skos:prefLabel>
+    <rdfs:label>CN KWE</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_45">
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_NNG"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <skos:prefLabel xml:lang="zh_py">Guǎngxī Zhuàngzú Zìzhìqū</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Guangxi Zhuang Autonomous Region</skos:prefLabel>
@@ -1607,30 +1632,13 @@
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/gx.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHSouthCentralRegionList"/>
     <skos:prefLabel xml:lang="zh">广西壮族自治区</skos:prefLabel>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_NNG"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_GX"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_45"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH16"/>
     <rdfs:label>Guangxi Zhuang Autonomous Region</rdfs:label>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNNNG"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNNNG"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNSHE">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_21"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__SHE"/>
-    <skos:prefLabel>Shenyang</skos:prefLabel>
-    <rdfs:label>Shenyang</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_HK%25C2%25A0%25C2%25A0HKG%25C2%25A0">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_91"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_HK%25C2%25A0%25C2%25A0HKG%25C2%25A0"/>
-    <skos:prefLabel>Hong Kong</skos:prefLabel>
-    <rdfs:label>Hong Kong</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_91">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_91"/>
@@ -1656,22 +1664,22 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_AH"/>
     <rdfs:label>Anhui Province</rdfs:label>
     <skos:prefLabel xml:lang="zh_py">Ānhuī Shěng</skos:prefLabel>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNHFE"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_HFE"/>
     <skos:prefLabel xml:lang="zh">安徽省</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH01"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_HFE"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNHFE"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_34"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_92">
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_MO_MFM"/>
     <skos:altLabel xml:lang="en">Aomen Special Administrative Region</skos:altLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/mc.svg"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_MOMFM"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHSouthCentralRegionList"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_MC"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_92"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_MOMFM"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_MO_MFM"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="en">Macau Special Administrative Region</skos:prefLabel>
     <skos:prefLabel>Macau Special Administrative Region</skos:prefLabel>
@@ -1680,6 +1688,14 @@
     <skos:prefLabel xml:lang="zh">澳门特别行政区</skos:prefLabel>
     <skos:prefLabel xml:lang="zh_py">Àomén Tèbié Xíngzhèngqū</skos:prefLabel>
     <rdfs:label>Macau Special Administrative Region</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_HGH">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_33"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_HGH"/>
+    <skos:prefLabel>Hangzhou</skos:prefLabel>
+    <rdfs:label>Hangzhou</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_52">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_52"/>
@@ -1690,18 +1706,18 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_13">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNSJW"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_13"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHNorthernRegionList"/>
     <skos:prefLabel>Hebei Province</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Hebei Province</skos:prefLabel>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_SJW"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/he.svg"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNSJW"/>
     <rdfs:label>Hebei Province</rdfs:label>
     <skos:prefLabel xml:lang="zh">河北省</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <skos:prefLabel xml:lang="zh_py">Héběi Shěng</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH10"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_SJW"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_HE"/>
   </rdf:Description>
@@ -1734,29 +1750,28 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_62">
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN%25C2%25A0%25C2%25A0LHW%25C2%25A0"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_LHW"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_GS"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <skos:prefLabel xml:lang="zh_py">Gānsù Shěng</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Gansu Province</skos:prefLabel>
     <skos:prefLabel>Gansu Province</skos:prefLabel>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/gs_alt.svg"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_LHW"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH15"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <rdfs:label>Gansu Province</rdfs:label>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_62"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN%25C2%25A0%25C2%25A0LHW%25C2%25A0"/>
     <skos:prefLabel xml:lang="zh">甘肃省</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHNorthwesternRegionList"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/gs.svg"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNCGO">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_41"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__CGO_"/>
-    <skos:prefLabel>Zhengzhou</skos:prefLabel>
-    <rdfs:label>Zhengzhou</rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_HGH">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_HGH"/>
+    <skos:prefLabel>CN HGH</skos:prefLabel>
+    <rdfs:label>CN HGH</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_51">
@@ -1766,25 +1781,11 @@
     <rdfs:label>CN-51</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNTYN">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_14"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__TYN"/>
-    <skos:prefLabel>Taiyuan</skos:prefLabel>
-    <rdfs:label>Taiyuan</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_HK%25C2%25A0%25C2%25A0HKG%25C2%25A0">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_HK%25C2%25A0%25C2%25A0HKG%25C2%25A0"/>
-    <skos:prefLabel>HK  HKG </skos:prefLabel>
-    <rdfs:label>HK  HKG </rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_54">
     <skos:prefLabel xml:lang="en">Tibet Autonomous Region</skos:prefLabel>
     <skos:prefLabel>Tibet Autonomous Region</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/xz.svg"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_LXA"/>
     <rdfs:label>Tibet Autonomous Region</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHSouthweasternRegionList"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_XZ"/>
@@ -1795,51 +1796,49 @@
     <skos:prefLabel xml:lang="zh_py">Xīzàng Zìzhìqū</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNLXA"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNLXA"/>
     <skos:altLabel xml:lang="en">Xizang Autonomous Region</skos:altLabel>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_LXA"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNXNN">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_63"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__XNN"/>
-    <skos:prefLabel>Xining</skos:prefLabel>
-    <rdfs:label>Xining</rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_LHW">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_LHW"/>
+    <skos:prefLabel>CN LHW</skos:prefLabel>
+    <rdfs:label>CN LHW</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_91">
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_91"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <skos:prefLabel xml:lang="zh_py">Xiānggǎng Tèbié Xíngzhèngqū</skos:prefLabel>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_HK%25C2%25A0%25C2%25A0HKG%25C2%25A0"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <rdfs:label>Hong Kong Special Administrative Region</rdfs:label>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_HK_HKG%25C2%25A0"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/hk.svg"/>
     <skos:prefLabel xml:lang="en">Hong Kong Special Administrative Region</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_N%252FA"/>
     <skos:prefLabel>Hong Kong Special Administrative Region</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHSouthCentralRegionList"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_HK%25C2%25A0%25C2%25A0HKG%25C2%25A0"/>
     <skos:altLabel xml:lang="en">Xianggang Special Administrative Region</skos:altLabel>
     <skos:prefLabel xml:lang="zh">香港特别行政区</skos:prefLabel>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_HK_HKG%25C2%25A0"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_HK"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_33">
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_ZJ"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_33"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_HGH"/>
     <skos:prefLabel xml:lang="en">Zhejiang Province</skos:prefLabel>
     <skos:prefLabel>Zhejiang Province</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH02"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_HGH"/>
     <rdfs:label>Zhejiang Province</rdfs:label>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNHGH"/>
     <skos:prefLabel xml:lang="zh_py">Zhèjiāng Shěng</skos:prefLabel>
     <skos:prefLabel xml:lang="zh">浙江省</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/zj.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHEasternRegionList"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNHGH"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_92">
@@ -1899,20 +1898,20 @@
     <skos:prefLabel xml:lang="zh">山西省</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Shanxi Province</skos:prefLabel>
     <skos:prefLabel>Shanxi Province</skos:prefLabel>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNTYN"/>
     <rdfs:label>Shanxi Province</rdfs:label>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNTYN"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/sx.svg"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_TYN"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH24"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_TYN"/>
     <skos:prefLabel xml:lang="zh_py">Shānxī Shěng</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_SX"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_14"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_61">
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNSIA"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_SIA"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/sn.svg"/>
     <skos:prefLabel xml:lang="zh_py">Shǎnxī Shěng</skos:prefLabel>
     <skos:prefLabel xml:lang="zh">陕西省</skos:prefLabel>
@@ -1923,26 +1922,11 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <rdfs:label>Shaanxi Province</rdfs:label>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_SIA"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHNorthwesternRegionList"/>
     <skos:prefLabel xml:lang="en">Shaanxi Province</skos:prefLabel>
     <skos:prefLabel>Shaanxi Province</skos:prefLabel>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNSIA"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/sn_alt.svg"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__TSN_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNTSN"/>
-    <skos:prefLabel>CN  TSN </skos:prefLabel>
-    <rdfs:label>CN  TSN </rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNKMG">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_53"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__KMG_"/>
-    <skos:prefLabel>Kunming</skos:prefLabel>
-    <rdfs:label>Kunming</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_HL">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_23"/>
@@ -1953,14 +1937,14 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_53">
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_53"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_KMG"/>
     <skos:prefLabel xml:lang="zh_py">Yúnnán Shěng</skos:prefLabel>
     <skos:prefLabel xml:lang="zh">云南省</skos:prefLabel>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNKMG"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHSouthweasternRegionList"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNKMG"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_KMG"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/yn.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_YN"/>
     <rdfs:label>Yunnan Province</rdfs:label>
@@ -1969,11 +1953,12 @@
     <skos:prefLabel>Yunnan Province</skos:prefLabel>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/yn_alt.svg"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__KWE">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNKWE"/>
-    <skos:prefLabel>CN  KWE</skos:prefLabel>
-    <rdfs:label>CN  KWE</rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_CTU">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_51"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_CTU"/>
+    <skos:prefLabel>Chengdu</skos:prefLabel>
+    <rdfs:label>Chengdu</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_71">
@@ -1982,15 +1967,29 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <rdfs:label>Taiwan Province</rdfs:label>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_71"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_TWTPE"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_TWTPE"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_TW_TPE"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_TW_TPE"/>
     <skos:prefLabel xml:lang="en">Taiwan Province</skos:prefLabel>
     <skos:prefLabel>Taiwan Province</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_N%252FA"/>
     <skos:prefLabel xml:lang="zh_py">Táiwān Shěng</skos:prefLabel>
     <skos:prefLabel xml:lang="zh">台湾省</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_SHA">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_SHA"/>
+    <skos:prefLabel>CN SHA</skos:prefLabel>
+    <rdfs:label>CN SHA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_URC">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_URC"/>
+    <skos:prefLabel>CN URC</skos:prefLabel>
+    <rdfs:label>CN URC</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_23">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_23"/>
@@ -2001,15 +2000,15 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_32">
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH04"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_NJG"/>
     <skos:prefLabel xml:lang="zh">江苏省</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNNJG"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNNJG"/>
     <rdfs:label>Jiangsu Province</rdfs:label>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHEasternRegionList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_32"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_NJG"/>
     <skos:prefLabel xml:lang="en">Jiangsu Province</skos:prefLabel>
     <skos:prefLabel>Jiangsu Province</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_JS"/>
@@ -2055,19 +2054,27 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_22">
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH05"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_22"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CGQ"/>
     <rdfs:label>Jilin Province</rdfs:label>
     <skos:prefLabel xml:lang="zh">吉林省</skos:prefLabel>
     <skos:prefLabel xml:lang="zh_py">Jílín Shěng</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/jl.svg"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCGQ"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CGQ"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_JL"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="en">Jilin Province</skos:prefLabel>
     <skos:prefLabel>Jilin Province</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHNortheasternRegionList"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCGQ"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_LHW">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_62"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_LHW"/>
+    <skos:prefLabel>Lanzhou</skos:prefLabel>
+    <rdfs:label>Lanzhou</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_11">
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_11"/>
@@ -2077,12 +2084,12 @@
     <skos:prefLabel xml:lang="en">Beijing Municipality</skos:prefLabel>
     <skos:prefLabel>Beijing Municipality</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNBJS"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNBJS"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_BJ"/>
     <rdfs:label>Beijing Municipality</rdfs:label>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH22"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_BJS"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_BJS"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/bj.svg"/>
     <skos:prefLabel xml:lang="zh">北京市</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHNorthernRegionList"/>
@@ -2097,19 +2104,12 @@
     <rdfs:label>青</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__HGH">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNHGH"/>
-    <skos:prefLabel>CN  HGH</skos:prefLabel>
-    <rdfs:label>CN  HGH</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_42">
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/hb.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNWUH"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_WUH"/>
     <skos:prefLabel xml:lang="en">Hubei Province</skos:prefLabel>
     <skos:prefLabel>Hubei Province</skos:prefLabel>
     <rdfs:label>Hubei Province</rdfs:label>
@@ -2118,15 +2118,8 @@
     <skos:prefLabel xml:lang="zh">湖北省</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_HB"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_42"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_WUH"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH12"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNWUH"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN%25C2%25A0%25C2%25A0LHW%25C2%25A0">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN%25C2%25A0%25C2%25A0LHW%25C2%25A0"/>
-    <skos:prefLabel>CN  LHW </skos:prefLabel>
-    <rdfs:label>CN  LHW </rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/nx.svg">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionSymbolList"/>
@@ -2142,27 +2135,19 @@
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/gz.svg"/>
     <rdfs:label>Guizhou Province</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHSouthweasternRegionList"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_KWE"/>
     <skos:prefLabel xml:lang="zh_py">Gùizhōu Shěng</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_52"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH18"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/gz_alt.svg"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNKWE"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="zh">贵州省</skos:prefLabel>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNKWE"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_KWE"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_GZ"/>
     <skos:prefLabel>Guizhou Province</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Guizhou Province</skos:prefLabel>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNCGQ">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_22"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__CGQ_"/>
-    <skos:prefLabel>Changchun</skos:prefLabel>
-    <rdfs:label>Changchun</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_N%252FA">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_71"/>
@@ -2188,18 +2173,18 @@
     <rdfs:label>CN-22</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__SIA_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNSIA"/>
-    <skos:prefLabel>CN  SIA </skos:prefLabel>
-    <rdfs:label>CN  SIA </rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH07">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_35"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionFIPSCodeList"/>
     <skos:prefLabel>CH07</skos:prefLabel>
     <rdfs:label>CH07</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_KMG">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_KMG"/>
+    <skos:prefLabel>CN KMG</skos:prefLabel>
+    <rdfs:label>CN KMG</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_31">
@@ -2209,22 +2194,20 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_SH"/>
     <rdfs:label>Shanghai Municipality</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_SHA"/>
     <skos:prefLabel xml:lang="en">Shanghai Municipality</skos:prefLabel>
     <skos:prefLabel>Shanghai Municipality</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/sh.svg"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNSHA"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_31"/>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNSHA"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/sh_alt.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH23"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHEasternRegionList"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_SHA"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_21">
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNSHE"/>
     <skos:prefLabel xml:lang="en">Liaoning Province</skos:prefLabel>
     <skos:prefLabel>Liaoning Province</skos:prefLabel>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNSHE"/>
     <rdfs:label>Liaoning Province</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -2234,8 +2217,18 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH19"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_21"/>
     <skos:prefLabel xml:lang="zh_py">Liáoníng Shěng</skos:prefLabel>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_SHE"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_SHE"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/ln.svg"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_HFE">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_34"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_HFE"/>
+    <skos:prefLabel>Hefei</skos:prefLabel>
+    <rdfs:label>Hefei</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/sh_alt.svg">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionSymbolList"/>
@@ -2254,17 +2247,11 @@
     <rdfs:label>CN-36</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH28">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_12"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionFIPSCodeList"/>
-    <skos:prefLabel>CH28</skos:prefLabel>
-    <rdfs:label>CH28</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_12">
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNTSN"/>
     <skos:prefLabel xml:lang="zh">天津市</skos:prefLabel>
     <rdfs:label>Tianjin Municipality</rdfs:label>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_TSN"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_TSN"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH28"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/tj.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_TJ"/>
@@ -2272,12 +2259,25 @@
     <skos:prefLabel xml:lang="en">Tianjin Municipality</skos:prefLabel>
     <skos:prefLabel>Tianjin Municipality</skos:prefLabel>
     <skos:prefLabel xml:lang="zh_py">Tiānjīn Shì</skos:prefLabel>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNTSN"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHNorthernRegionList"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_12"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_HET">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_HET"/>
+    <skos:prefLabel>CN HET</skos:prefLabel>
+    <rdfs:label>CN HET</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH28">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_12"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionFIPSCodeList"/>
+    <skos:prefLabel>CH28</skos:prefLabel>
+    <rdfs:label>CH28</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_50">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_50"/>
@@ -2287,7 +2287,6 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_51">
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCTU"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/sc_alt.svg"/>
@@ -2297,20 +2296,13 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHSouthweasternRegionList"/>
     <skos:prefLabel>Sichuan Province</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Sichuan Province</skos:prefLabel>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CTU"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_51"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_SC"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH32"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCTU"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CTU"/>
     <skos:prefLabel xml:lang="zh_py">Sìchuān Shěng</skos:prefLabel>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CNHGH">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_33"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__HGH"/>
-    <skos:prefLabel>Hangzhou</skos:prefLabel>
-    <rdfs:label>Hangzhou</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_41">
     <rdfs:label>Henan Province</rdfs:label>
@@ -2318,10 +2310,10 @@
     <skos:prefLabel xml:lang="zh_py">Hénán Shěng</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHSouthCentralRegionList"/>
     <skos:prefLabel xml:lang="zh">河南省</skos:prefLabel>
-    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCGO"/>
+    <emergel:capital rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CGO"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CHN"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNCGO"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_ISO_CODE_CN_41"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_CGO"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHProvinceLevelDivisionList"/>
     <skos:prefLabel xml:lang="en">Henan Province</skos:prefLabel>
     <skos:prefLabel>Henan Province</skos:prefLabel>
@@ -2329,11 +2321,12 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_FIPS_CODE_CH09"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_HA"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN__SHA_">
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CNSHA"/>
-    <skos:prefLabel>CN  SHA </skos:prefLabel>
-    <rdfs:label>CN  SHA </rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_CN_TNA">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_CN_37"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_TNA"/>
+    <skos:prefLabel>Jinan</skos:prefLabel>
+    <rdfs:label>Jinan</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/mc.svg">
@@ -2344,6 +2337,13 @@
     <rdfs:label xml:lang="zh">澳</rdfs:label>
     <skos:prefLabel>澳</skos:prefLabel>
     <rdfs:label>澳</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PLACE_LOCODE_CN_HFE">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CHPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CH_PLACE_CN_HFE"/>
+    <skos:prefLabel>CN HFE</skos:prefLabel>
+    <rdfs:label>CN HFE</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CH_PROVINCE_LEVEL_DIVISION_GB_CODE_HN">
