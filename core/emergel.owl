@@ -72,16 +72,16 @@
         <dc:contributor
             >Pelayo Men&#233;ndez (Treelogic)</dc:contributor>
         <dc:contributor
+            >Luis Polo (Fundaci&#243;n CTIC)</dc:contributor>
+        <dc:contributor
             >Carlos Tejo-Alonso (Fundaci&#243;n CTIC)</dc:contributor>
         <dc:title xml:lang="en"
             >EMERGEL core ontology</dc:title>
-        <dc:contributor
-            >Luis Polo (Fundaci&#243;n CTIC)</dc:contributor>
         <dc:description xml:lang="en"
             >The EMERGEL core ontology contains all the common knowledge and concepts related to emergencies and the stakeholders involved in a crisis situation. In addition, this core is enriched by transversal contents that describes general concepts affecting both the core and the vertical modules of EMERGEL, such as time and space.</dc:description>
         <dc:publisher rdf:resource="http://disaster-fp7.eu/"/>
         <rdfs:seeAlso rdf:resource="&files;D3.22.pdf"/>
-        <rdfs:seeAlso rdf:resource="/emergel.owl"/>
+        <rdfs:seeAlso rdf:resource="&purl;emergel.owl"/>
     </owl:Ontology>
     
 
@@ -153,6 +153,16 @@
             >This property enables to relate a profile with a given context (geographical, temporal, spatial, social, etc.).</rdfs:comment>
         <rdfs:range rdf:resource="&purl;wai#Context"/>
         <rdfs:domain rdf:resource="&purl;wai#Profile"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#capital -->
+
+    <owl:ObjectProperty rdf:about="#capital">
+        <rdfs:label xml:lang="en">capital</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >a property to indicate that a place is the official seat of government in a political entity.</rdfs:comment>
     </owl:ObjectProperty>
     
 
@@ -2609,28 +2619,11 @@
         <dct:publisher rdf:resource="http://disaster-fp7.eu/"/>
         <dct:type rdf:resource="&purl;adms/assettype/Ontology"/>
         <adms:status rdf:resource="&purl;adms/status/Completed"/>
-        <owl:versionIRI rdf:resource="/emergel.owl"/>
+        <owl:versionIRI rdf:resource="&purl;emergel.owl"/>
         <dcat:distribution>
             <rdf:Description/>
         </dcat:distribution>
     </owl:Thing>
-    <rdf:Description>
-        <dct:format rdf:resource="&purl;NET/mediatypes/application/rdf+xml"/>
-    </rdf:Description>
-    <adms:AssetDistribution/>
-    <rdf:Description>
-        <dct:issued rdf:datatype="&xsd;date">2014-04-24</dct:issued>
-    </rdf:Description>
-    <rdf:Description>
-        <dct:title xml:lang="en">RDF/XML</dct:title>
-    </rdf:Description>
-    <rdf:Description>
-        <dct:description xml:lang="en"
-            >RDF/XML file with the description of the EMERGEL ontology in OWL.</dct:description>
-    </rdf:Description>
-    <rdf:Description>
-        <dcat:downloadURL rdf:resource="/emergel.owl"/>
-    </rdf:Description>
     
 
 
@@ -2651,6 +2644,59 @@
 
 
     <!-- http://purl.org/emergel/core#genid1 -->
+
+    <rdf:Description/>
+    
+
+
+    <!-- http://purl.org/emergel/core#genid2 -->
+
+    <rdf:Description>
+        <dct:format rdf:resource="&purl;NET/mediatypes/application/rdf+xml"/>
+    </rdf:Description>
+    
+
+
+    <!-- http://purl.org/emergel/core#genid3 -->
+
+    <adms:AssetDistribution/>
+    
+
+
+    <!-- http://purl.org/emergel/core#genid4 -->
+
+    <rdf:Description>
+        <dct:issued rdf:datatype="&xsd;date">2014-04-24</dct:issued>
+    </rdf:Description>
+    
+
+
+    <!-- http://purl.org/emergel/core#genid5 -->
+
+    <rdf:Description>
+        <dct:title xml:lang="en">RDF/XML</dct:title>
+    </rdf:Description>
+    
+
+
+    <!-- http://purl.org/emergel/core#genid6 -->
+
+    <rdf:Description>
+        <dct:description xml:lang="en"
+            >RDF/XML file with the description of the EMERGEL ontology in OWL.</dct:description>
+    </rdf:Description>
+    
+
+
+    <!-- http://purl.org/emergel/core#genid7 -->
+
+    <rdf:Description>
+        <dcat:downloadURL rdf:resource="&purl;emergel.owl"/>
+    </rdf:Description>
+    
+
+
+    <!-- http://purl.org/emergel/core#genid8 -->
 
     <adms:AssetDistribution/>
     
@@ -2685,12 +2731,6 @@
     <owl:Thing rdf:about="#wakeCategory">
         <rdf:range rdf:resource="&xsd;string"/>
     </owl:Thing>
-    
-
-
-    <!-- http://purl.org/emergel/core/emergel.owl -->
-
-    <owl:Thing rdf:about="/emergel.owl"/>
     
 
 
