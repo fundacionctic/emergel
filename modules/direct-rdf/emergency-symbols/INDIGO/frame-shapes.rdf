@@ -1,0 +1,151 @@
+<rdf:RDF
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/darius-hazards/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/darius-hazards/resource/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:symbol="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//infrastructure_frameshape.png">
+    <rdfs:label>Infrastructure frameshape</rdfs:label>
+    <skos:prefLabel>Infrastructure frameshape</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Infrastructure frameshape</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_FS-INF">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_CODE_FS-INF"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//infrastructure_frameshape.png"/>
+    <skos:note>This square shape is used to identify an infrastructure. A roof shape has been added in order not to confuse with the incident diamond shape.</skos:note>
+    <rdfs:label>Infrastructure frameshape</rdfs:label>
+    <rdfs:label xml:lang="en">Infrastructure frameshape</rdfs:label>
+    <skos:prefLabel>Infrastructure frameshape</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Infrastructure frameshape</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectFrameShapeClassification"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//operation_frameshape.png">
+    <rdfs:label>Operation frameshape</rdfs:label>
+    <skos:prefLabel>Operation frameshape</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Operation frameshape</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGOprojectHazardClassification">
+    <skos:prefLabel>INDIGO project frame shapes</skos:prefLabel>
+    <rdfs:label>INDIGO project frame shapes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_FS-PLO">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_CODE_FS-PLO"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/plannedOperation_frameshape.png"/>
+    <skos:note>This circle shape is used to identify operations, and the dot line to express a planned operation.</skos:note>
+    <rdfs:label>Planned operation frameshape</rdfs:label>
+    <rdfs:label xml:lang="en">Planned operation frameshape</rdfs:label>
+    <skos:prefLabel>Planned operation frameshape</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned operation frameshape</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectFrameShapeClassification"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_CODE_FS-INC">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_FS-INC"/>
+    <rdfs:label>FS-INC</rdfs:label>
+    <skos:prefLabel>FS-INC</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_CODE_FS-OPE">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_FS-OPE"/>
+    <rdfs:label>FS-OPE</rdfs:label>
+    <skos:prefLabel>FS-OPE</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//risk_frameshape.png">
+    <rdfs:label>Risk frameshape</rdfs:label>
+    <skos:prefLabel>Risk frameshape</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Risk frameshape</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_FS-OPE">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_CODE_FS-OPE"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//operation_frameshape.png"/>
+    <skos:note>This circle shape is used to identify operations.</skos:note>
+    <rdfs:label>Operation frameshape</rdfs:label>
+    <rdfs:label xml:lang="en">Operation frameshape</rdfs:label>
+    <skos:prefLabel>Operation frameshape</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Operation frameshape</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectFrameShapeClassification"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_FS-RIS">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_CODE_FS-RIS"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//risk_frameshape.png"/>
+    <skos:note>This pointing downwards triangle shape is used to identify the item as a risk.</skos:note>
+    <rdfs:label>Risk frameshape</rdfs:label>
+    <rdfs:label xml:lang="en">Risk frameshape</rdfs:label>
+    <skos:prefLabel>Risk frameshape</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Risk frameshape</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectFrameShapeClassification"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_CODE_FS-INF">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_FS-INF"/>
+    <rdfs:label>FS-INF</rdfs:label>
+    <skos:prefLabel>FS-INF</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGOprojectSymbolset">
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_CODE_FS-RIS">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_FS-RIS"/>
+    <rdfs:label>FS-RIS</rdfs:label>
+    <skos:prefLabel>FS-RIS</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_CODE_FS-PLO">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_FS-PLO"/>
+    <rdfs:label>FS-PLO</rdfs:label>
+    <skos:prefLabel>FS-PLO</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/plannedOperation_frameshape.png">
+    <rdfs:label>Planned operation frameshape</rdfs:label>
+    <skos:prefLabel>Planned operation frameshape</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned operation frameshape</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//incident_frameshape.png">
+    <rdfs:label>Incident frameshape</rdfs:label>
+    <skos:prefLabel>Incident frameshape</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Incident frameshape</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_FS-INC">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_FRAME_SHAPE_CODE_FS-INC"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//incident_frameshape.png"/>
+    <skos:note>This diamond shape is used to identify the item as an incident.</skos:note>
+    <rdfs:label>Incident frameshape</rdfs:label>
+    <rdfs:label xml:lang="en">Incident frameshape</rdfs:label>
+    <skos:prefLabel>Incident frameshape</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Incident frameshape</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectFrameShapeClassification"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGOprojectCodeList">
+    <skos:prefLabel>INDIGO project frame shape codes</skos:prefLabel>
+    <rdfs:label>INDIGO project frame shape codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+  </rdf:Description>
+</rdf:RDF>
