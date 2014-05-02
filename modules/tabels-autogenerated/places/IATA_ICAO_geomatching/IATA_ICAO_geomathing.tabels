@@ -12,12 +12,13 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ICAOCode,?ICAOFir,?ICAOLabel,?IATACode,?IATACountry,?IATALabel,?ISONumber,?ISOLabel,?ISOCode,?Ceufreetrade,?Customsunion,?EUcustoms,?Eu,?Eurozone,?Schengen,?Eueconomic,?Monetaryagreement,?CouncilEu,?Eufreetrade] IN horizontal 
+    MATCH [?ICAOCode,?ICAOFir,?ICAOLabel,?IATACode,?IATACountry,?IATALabel,?ISONumber,?ISOLabel,?ISOCode,?FIPSCountry,?Ceufreetrade,?Customsunion,?EUcustoms,?Eu,?Eurozone,?Schengen,?Eueconomic,?Monetaryagreement,?CouncilEu,?Eufreetrade] IN horizontal 
   
   WHEN not matches(?ISOCode,"") DO
     LET ?ISOResource = resource(?ISOCode,euCountry)
-      LET ?ISOCodeResource = resource(concat("ISO_ALPHA_3_COUNTRY_CODE_",?ISOCode),emergelModules)
+    LET ?ISOCodeResource = resource(concat("ISO_ALPHA_3_COUNTRY_CODE_",?ISOCode),emergelModules)
     LET ?ISONumericCodeResource = resource(concat("ISO_NUMERIC_COUNTRY_CODE_",?ISONumber),emergelModules)
+    
   WHEN not matches(?IATACode,"") DO
       LET ?IATACodeResource = resource(concat("IATA_COUNTRY_CODE_",?IATACode),emergelModules)
   WHEN not matches(?ICAOCode,"") DO
@@ -25,6 +26,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?ICAOCodeResource = resource(concat("ICAO_COUNTRY_CODE_",?ICAOCode),emergelModules)
     LET ?firLabel = setLangTag(?ICAOLabel,"en")
   {
+   WHEN not matches(?FIPSCountry,"") DO
+    LET ?FIPSCountryResource = resource(concat("FIPS_COUNTRY_CODE_",?FIPSCountry),emergelModules)
    WHEN not matches(?Ceufreetrade,"") DO
     LET ?ISOResourceCEU = resource(?ISOCode,euCountry);
    WHEN not matches(?Customsunion,"") DO
@@ -114,6 +117,10 @@ CONSTRUCT {
     emergelModules:FirClassification a emergelModules:FIR ;
                                skos:prefLabel "ICAO flight information regions (FIR)";
                                rdfs:label "ICAO flight information regions (FIR)" .
+
+    emergelModules:FIPSCountryCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS country codes"@en ;
+                                   skos:prefLabel "FIPS country codes"@en .
 }
   
 CONSTRUCT {
@@ -143,6 +150,17 @@ CONSTRUCT {
                   emergel:hasCode ?ISOCodeResource ;
                   emergel:hasCode ?ISONumericCodeResource ;
                   skos:inScheme emergelModules:CountryClassification .
+
+    
+}
+CONSTRUCT{
+    ?FIPSCountryResource a skos:Concept ;
+                   rdfs:label ?FIPSCountry ;
+                   skos:prefLabel ?FIPSCountry ;
+                   skos:inScheme emergelModules:FIPSCountryCodeList ;
+                   emergel:codeOf ?ISOResource .
+
+    ?ISOResource emergel:hasCode ?FIPSCountryResource .
 }
 CONSTRUCT{
     ?ICAOCodeResource a skos:Concept ;
