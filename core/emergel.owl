@@ -70,11 +70,11 @@
         <dc:contributor
             >Pelayo Men&#233;ndez (Treelogic)</dc:contributor>
         <dc:contributor
-            >Luis Polo (Fundaci&#243;n CTIC)</dc:contributor>
-        <dc:contributor
             >Carlos Tejo-Alonso (Fundaci&#243;n CTIC)</dc:contributor>
         <dc:title xml:lang="en"
             >EMERGEL core ontology</dc:title>
+        <dc:contributor
+            >Luis Polo (Fundaci&#243;n CTIC)</dc:contributor>
         <dc:description xml:lang="en"
             >The EMERGEL core ontology contains all the common knowledge and concepts related to emergencies and the stakeholders involved in a crisis situation. In addition, this core is enriched by transversal contents that describes general concepts affecting both the core and the vertical modules of EMERGEL, such as time and space.</dc:description>
         <dc:publisher rdf:resource="http://disaster-fp7.eu/"/>
@@ -246,6 +246,16 @@
     
 
 
+    <!-- http://purl.org/emergel/core#inflows -->
+
+    <owl:ObjectProperty rdf:about="#inflows">
+        <rdfs:label xml:lang="en">inflows</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >the source of the water in the body of water</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
     <!-- http://purl.org/emergel/core#landBorder -->
 
     <owl:ObjectProperty rdf:about="#landBorder">
@@ -303,6 +313,16 @@
             >A property to indicate membership between concepts</rdfs:comment>
         <rdfs:domain rdf:resource="&skos;Concept"/>
         <rdfs:range rdf:resource="&skos;Concept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/emergel/core#outflows -->
+
+    <owl:ObjectProperty rdf:about="#outflows">
+        <rdfs:label xml:lang="en">outflows</rdfs:label>
+        <rdfs:comment xml:lang="en"
+            >a body of water discharges into another</rdfs:comment>
     </owl:ObjectProperty>
     
 
@@ -2647,7 +2667,7 @@
     
 
 
-    <!-- http://purl.org/emergel/core#genid2 -->
+    <!-- http://purl.org/emergel/core#genid3 -->
 
     <rdf:Description>
         <dct:format rdf:resource="&purl;NET/mediatypes/application/rdf+xml"/>
@@ -2655,13 +2675,13 @@
     
 
 
-    <!-- http://purl.org/emergel/core#genid3 -->
+    <!-- http://purl.org/emergel/core#genid4 -->
 
     <adms:AssetDistribution/>
     
 
 
-    <!-- http://purl.org/emergel/core#genid4 -->
+    <!-- http://purl.org/emergel/core#genid5 -->
 
     <rdf:Description>
         <dct:issued rdf:datatype="&xsd;date">2014-04-24</dct:issued>
@@ -2669,7 +2689,7 @@
     
 
 
-    <!-- http://purl.org/emergel/core#genid5 -->
+    <!-- http://purl.org/emergel/core#genid6 -->
 
     <rdf:Description>
         <dct:title xml:lang="en">RDF/XML</dct:title>
@@ -2677,7 +2697,7 @@
     
 
 
-    <!-- http://purl.org/emergel/core#genid6 -->
+    <!-- http://purl.org/emergel/core#genid7 -->
 
     <rdf:Description>
         <dct:description xml:lang="en"
@@ -2686,7 +2706,7 @@
     
 
 
-    <!-- http://purl.org/emergel/core#genid7 -->
+    <!-- http://purl.org/emergel/core#genid8 -->
 
     <rdf:Description>
         <dcat:downloadURL rdf:resource="&purl;emergel.owl"/>
@@ -2694,7 +2714,7 @@
     
 
 
-    <!-- http://purl.org/emergel/core#genid8 -->
+    <!-- http://purl.org/emergel/core#genid9 -->
 
     <adms:AssetDistribution/>
     
