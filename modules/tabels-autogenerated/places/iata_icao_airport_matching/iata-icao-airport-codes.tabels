@@ -17,7 +17,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?AirportResource = resource(concat("AIRPORT_",replace(replace(?AirportName,"[)( .'éèáíóúàìòù\"ãäëïöü)(-]",""),",","")), emergelModules)
   {
     WHEN contains(?Location,",") DO
-      LET ?CountryResource = resource(replace(substring(?Location,last-index-of(?Location,",")),"[ ,]",""),emergelModules)
+      LET ?CountryResource = resource(replace(substring(?Location,last-index-of(?Location,",")),"[ ,]",""),euCountry)
   ;
     WHEN not matches(?ICAOCode,"") DO
     LET ?ICAOCodeResource = resource(concat("ICAO_AIRPORT_CODE_",replace(?ICAOCode," ","")),emergelModules)
