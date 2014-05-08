@@ -1,0 +1,45 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/generic-merchant-navy-prefixes/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/generic-merchant-navy-prefixes/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#> 
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?shipPrefix,?altPref,?altaltPref,?shiptype] IN horizontal 
+    
+    LET ?shipPrefixResource = resource(concat("SHIP_PREFIX_",replace(?shipPrefix,"[^a-zA-Z0-9]","_")),emergelModules)
+    LET ?enLabel = setLangTag(?shiptype,"en")
+    WHEN not matches(?altPref,"") DO
+    LET ?altPrefix= ?altPref
+    
+   
+
+CONSTRUCT {
+     
+    emergelModules:ShipPrefixList a emergelModules:WaterCraft ;
+                                      skos:prefLabel "Generic merchant navy prefixes"@en;
+                                      rdfs:label "Generic merchant navy prefixes"@en ;
+                                      skos:prefLabel "Generic merchant navy prefixes";
+                                      rdfs:label "Generic merchant navy prefixes" .
+     
+}
+  
+CONSTRUCT {
+    ?shipPrefixResource a skos:Concept ;
+                      skos:inScheme emergelModules:ShipPrefixList ;
+                      skos:notation ?shipPrefix ;
+                      skos:prefLabel ?shipPrefix ;
+                      rdfs:label ?shipPrefix ;
+                      skos:note ?enLabel ;
+                      skos:note ?shiptype .
+}
+CONSTRUCT {  
+    ?shipPrefixResource skos:altLabel ?altPrefix.
+   
+}

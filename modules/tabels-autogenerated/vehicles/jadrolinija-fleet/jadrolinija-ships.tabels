@@ -1,0 +1,78 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/CargoShip/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/CargoShip/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/other/>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ship,?status,?note,?ownedBy,?country,?imonumber,?typeen,?typehr,?typesh,?typesr,?typebs,?shipprefix] IN horizontal 
+    LET ?resourceShip = resource(concat("SHIP_FERRY_",replace(?ship,"[^a-zA-Z0-9]","")),emergelModules)
+    LET ?PassengerShipCompanyResource = resource(replace(?ownedBy,"[ -]",""),emergelModules)
+    LET ?CountryResource = resource(?country,euCountry)
+  {
+    WHEN not matches (?imonumber,"N/A")DO
+    LET ?imonumberResource = resource(concat("IMO_NUMBER_",?imonumber),emergelModules);
+    WHEN not matches (?shipprefix,"") DO
+    LET ?shipprefixResource = resource(concat("SHIP_PREFIX_",replace(?shipprefix,"[^a-zA-Z0-9]","")),emergelModules)
+    }
+CONSTRUCT{
+  emergelModules:JadrolinijaFleet a emergelModules:Ship;
+                                          skos:prefLabel "Jadrolinija fleet" ;
+                                          rdfs:label "Jadrolinija fleet" .
+  
+  emergelModules:FerryList a emergelModules:Ship;
+                                          skos:prefLabel "Ferry ships" ;
+                                          rdfs:label "Ferry ships" .
+  
+  emergelModules:IMONumberList a emergelModules:Ship;
+                                          skos:prefLabel "IMO (International Maritime Organization) numbers" ;
+                                          rdfs:label "IMO (International Maritime Organization) numbers" .
+}
+
+CONSTRUCT{
+  ?resourceShip a skos:Concept;
+                skos:inScheme emergelModules:JadrolinijaFleet ;
+                skos:inScheme emergelModules:FerryList ;
+                rdfs:label ?ship ;
+                skos:prefLabel ?ship ;
+                emergel:ownedBy ?PassengerShipCompanyResource ;
+                emergel:country ?CountryResource ;
+                emergel:status ?status .
+
+  ?PassengerShipCompanyResource emergel:owns ?resourceShip.
+}
+
+CONSTRUCT{
+  ?resourceShip emergel:hasCode ?imonumberResource .
+  
+  ?imonumberResource a skos:Concept ;
+                     skos:inScheme emergelModules:IMONumberList ;
+                     rdfs:label ?imonumber ;
+                     skos:prefLabel ?imonumber;
+                     emergel:codeOf ?resourceShip .
+}
+
+CONSTRUCT{
+  ?resourceShip emergel:hasCode ?shipprefixResource .
+  
+  ?shipprefixResource emergel:codeOf ?resourceShip .
+}
+CONSTRUCT{
+  ?resourceShip a skos:Concept;
+                skos:inScheme emergelModules:JadrolinijaFleet ;
+                skos:inScheme emergelModules:FerryList ;
+                rdfs:label ?ship ;
+                skos:prefLabel ?ship ;
+                emergel:ownedBy ?PassengerShipCompanyResource ;
+                emergel:country ?CountryResource ;
+                emergel:status ?status .
+
+  ?PassengerShipCompanyResource emergel:owns ?resourceShip.
+}
