@@ -1,0 +1,113 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/classification-societies/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/classification-societies/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?classSociety,?altLabel,?ruLabel,?plLabel,?hrLabel,?bgLabel,?ptLabel,?esLabel,?ukLabel,?sqLabel,?CallSign,?bgCallSign,?ukCallSign,?date,?headOffice,?IACS] IN horizontal 
+    LET ?classSocietyResource = resource(concat("MARITIME_STANDARDIZATION_ORGANIZATION_",replace(?classSociety,"[ ,'-]","")),emergelModules)
+   
+  
+  { 
+     WHEN not matches(?IACS, "Yes") DO
+      LET ?IACSClassSocietyResource= ?classSocietyResource
+  ;
+    WHEN not matches(?altLabel, "") DO
+      LET ?altLabelLang= ?altLabel
+  ;
+    WHEN not matches(?ruLabel, "") DO
+      LET ?ruLabelLang= setLangTag(?ruLabel, "ru")
+  ;
+    WHEN not matches(?plLabel, "") DO
+      LET ?plLabelLang= setLangTag(?plLabel, "pl")
+;
+    WHEN not matches(?hrLabel, "") DO
+      LET ?hrLabelLang= setLangTag(?hrLabel, "hr")
+;
+    WHEN not matches(?bgLabel, "") DO
+      LET ?bgLabelLang= setLangTag(?bgLabel, "bg")
+;
+    WHEN not matches(?ptLabel, "") DO
+      LET ?ptLabelLang= setLangTag(?ptLabel, "pt")
+;
+    WHEN not matches(?esLabel, "") DO
+      LET ?esLabelLang= setLangTag(?esLabel, "es")
+;
+    WHEN not matches(?ukLabel, "") DO
+      LET ?ukLabelLang= setLangTag(?ukLabel, "uk")
+;
+    WHEN not matches(?sqLabel, "") DO
+      LET ?sqLabelLang= setLangTag(?sqLabel, "sq")
+;
+    WHEN not matches(?bgCallSign, "") DO
+      LET ?bgCallSignLang= setLangTag(?bgCallSign, "bg")
+;
+    WHEN not matches(?ukCallSign, "") DO
+      LET ?ukCallSignLang= setLangTag(?ukCallSign, "uk")                                   
+  }
+
+CONSTRUCT {
+  
+    
+    emergelModules:MaritimeStdOrg a emergelModules:StandardizationOrganization ;
+                               rdfs:label "Maritime standardization organizations" ;
+                               skos:prefLabel "Maritime standardization organizations".          
+  
+  
+}
+
+CONSTRUCT {
+  ?classSocietyResource a skos:Concept ;
+                      skos:inScheme emergelModules:MaritimeStdOrg ;
+                      rdfs:label ?classSociety ;
+                      skos:prefLabel ?classSociety ; 
+                      skos:altLabel ?CallSign ;
+                      emergel:callSign ?CallSign ;
+                      emergel:located ?headOffice ;
+                      dct:date ?date .
+}
+
+CONSTRUCT {
+  ?classSocietyResource skos:prefLabel ?ruLabelLang .
+}
+CONSTRUCT {
+  ?classSocietyResource skos:prefLabel ?plLabelLang .
+}
+CONSTRUCT {
+  ?classSocietyResource skos:prefLabel ?hrLabelLang .
+}
+CONSTRUCT {
+  ?classSocietyResource skos:prefLabel ?bgLabelLang .
+}
+CONSTRUCT {
+  ?classSocietyResource skos:prefLabel ?ptLabelLang .
+}
+CONSTRUCT {
+  ?classSocietyResource skos:prefLabel ?esLabelLang .
+}
+CONSTRUCT {
+  ?classSocietyResource skos:prefLabel ?ukLabelLang .
+}
+CONSTRUCT {
+  ?classSocietyResource skos:prefLabel ?sqLabelLang .
+}
+CONSTRUCT {
+  ?classSocietyResource skos:altLabel ?bgCallSignLang ;
+                        emergel:callSign ?bgCallSignLang.
+}
+CONSTRUCT {
+  ?classSocietyResource skos:altLabel ?ukCallSignLang ;
+                        emergel:callSign ?ukCallSignLang .
+}
+CONSTRUCT {
+  ?classSocietyResource skos:altLabel ?altLabelLang .
+}
+CONSTRUCT{
+  ?IACSClassSocietyResource emergel:ember emergelModules:MARITIME_STANDARDIZATION_ORGANIZATION_IACS .
+}
