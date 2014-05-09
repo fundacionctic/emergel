@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?PassengerShipCompanyName,?Status,?Country,?Note,?Callsign] IN horizontal 
-    LET ?PassengerShipCompanyResource = resource(concat("PASSENGER_SHIP_COMPANY_",replace(?PassengerShipCompanyName,"[ -]","")),emergelModules)
+    LET ?PassengerShipCompanyResource = resource(concat("PASSENGER_SHIP_COMPANY_",replace(?PassengerShipCompanyName,"[^a-zA-Z0-9]","_")),emergelModules)
     LET ?CountryResource = resource(replace(?Country,"[ '-]",""),euCountry)
   {
     WHEN not matches(?Callsign, "") DO
@@ -23,13 +23,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   }
 
 CONSTRUCT {
-  
-    
     emergelModules:RegularServiceShipCompanyList a emergelModules:PassengerShipCompany ;
                                rdfs:label "Regular service passenger ship companies" ;
                                skos:prefLabel "Regular service passenger ship companies".
-  
-  
+    
 }
 
 CONSTRUCT {

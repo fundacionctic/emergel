@@ -14,7 +14,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?ship,?status,?note,?ownedBy,?country,?imonumber,?typeen,?typehr,?typesh,?typesr,?typebs,?shipprefix] IN horizontal 
     LET ?resourceShip = resource(concat("SHIP_FERRY_",replace(?ship,"[^a-zA-Z0-9]","")),emergelModules)
-    LET ?PassengerShipCompanyResource = resource(replace(?ownedBy,"[ -]",""),emergelModules)
+    LET ?PassengerShipCompanyResource = resource(replace(concat("PASSENGER_SHIP_COMPANY_",?ownedBy),"[^a-zA-Z0-9]","_"),emergelModules)
     LET ?CountryResource = resource(?country,euCountry)
   {
     WHEN not matches (?imonumber,"N/A")DO
@@ -63,16 +63,4 @@ CONSTRUCT{
   ?resourceShip emergel:hasCode ?shipprefixResource .
   
   ?shipprefixResource emergel:codeOf ?resourceShip .
-}
-CONSTRUCT{
-  ?resourceShip a skos:Concept;
-                skos:inScheme emergelModules:JadrolinijaFleet ;
-                skos:inScheme emergelModules:FerryList ;
-                rdfs:label ?ship ;
-                skos:prefLabel ?ship ;
-                emergel:ownedBy ?PassengerShipCompanyResource ;
-                emergel:country ?CountryResource ;
-                emergel:status ?status .
-
-  ?PassengerShipCompanyResource emergel:owns ?resourceShip.
 }
