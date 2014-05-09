@@ -14,7 +14,7 @@
     <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/platform-uav.png">
-    <skos:prefLabel xml:lang="sr">Беспилотна летелица</skos:prefLabel>
+    <skos:prefLabel xml:lang="sh">Беспилотна летелица</skos:prefLabel>
     <skos:prefLabel xml:lang="fr">Véhicule aérien sans pilote</skos:prefLabel>
     <skos:prefLabel xml:lang="pt">Veículo aéreo não tripulado</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">Vehicle aeri no tripulat </skos:prefLabel>
@@ -64,7 +64,7 @@
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
     <skos:prefLabel xml:lang="pt">Veículo marítim não tripulado</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectSymbolset"/>
-    <skos:prefLabel xml:lang="sr">Беспилотне приморски возило</skos:prefLabel>
+    <skos:prefLabel xml:lang="sh">Беспилотне приморски возило</skos:prefLabel>
     <skos:altLabel xml:lang="en">Unmanned surface vehicle</skos:altLabel>
     <skos:prefLabel xml:lang="en">Unmanned maritime vehicle</skos:prefLabel>
     <skos:prefLabel xml:lang="it">Veicolo acquatico a pilotaggio remoto</skos:prefLabel>
@@ -74,7 +74,7 @@
     <skos:altLabel xml:lang="en">UMV</skos:altLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/platform-ugv.png">
-    <skos:prefLabel xml:lang="sr">Беспилотне терен возило</skos:prefLabel>
+    <skos:prefLabel xml:lang="sh">Беспилотне терен возило</skos:prefLabel>
     <skos:prefLabel xml:lang="fr">Véhicule terrestre sans pilote</skos:prefLabel>
     <skos:prefLabel xml:lang="it">Veicolo terrestre a pilotaggio remoto</skos:prefLabel>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
@@ -96,14 +96,30 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUSprojectCodeList">
-    <skos:prefLabel>DARIUS project codes</skos:prefLabel>
+    <rdfs:label xml:lang="fr">Codes du project DARIUS</rdfs:label>
+    <rdfs:label xml:lang="en">DARIUS project cods</rdfs:label>
+    <rdfs:label xml:lang="ca">Codis del projecte DARIUS</rdfs:label>
     <rdfs:label>DARIUS project codes</rdfs:label>
+    <skos:prefLabel xml:lang="fr">Codes du project DARIUS</skos:prefLabel>
+    <rdfs:label xml:lang="pt">Códigos do projecto DARIUS</rdfs:label>
+    <skos:prefLabel xml:lang="pt">Códigos do projecto DARIUS</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">DARIUS project codes</skos:prefLabel>
+    <skos:prefLabel>DARIUS project codes</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Codis del projecte DARIUS</skos:prefLabel>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUSprojectPlatformClassification">
-    <skos:prefLabel>DARIUS project Platforms</skos:prefLabel>
+    <rdfs:label xml:lang="en">DARIUS project Platforms</rdfs:label>
     <rdfs:label>DARIUS project Platforms</rdfs:label>
+    <skos:prefLabel xml:lang="fr">Plataformes du project DARIUS</skos:prefLabel>
+    <rdfs:label xml:lang="fr">Plataformes du project DARIUS</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+    <skos:prefLabel xml:lang="ca">Plataformes del projecte DARIUS</skos:prefLabel>
+    <rdfs:label xml:lang="pt">Plataformas do projecto DARIUS</rdfs:label>
+    <skos:prefLabel xml:lang="en">DARIUS project Platforms</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">Plataformas do projecto DARIUS</skos:prefLabel>
+    <skos:prefLabel>DARIUS project Platforms</skos:prefLabel>
+    <rdfs:label xml:lang="ca">Plataformes del projecte DARIUS</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A11UGV">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_PLATFORM_UGV"/>

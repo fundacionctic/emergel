@@ -1,0 +1,129 @@
+<rdf:RDF
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/darius-operational-area/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/darius-operational-area/resource/"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:symbol="http://idi.fundacionctic.org/map-styles/symbols/pictograms/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A14GCS">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_OPERATIONAL_AREA_TACTICAL_OBJECT_GCS"/>
+    <rdfs:label>A14GCS</rdfs:label>
+    <skos:prefLabel>A14GCS</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUSprojectOperationalAreaTacticalObjectClassification">
+    <skos:prefLabel xml:lang="en">DARIUS project Operational-area tactical objects</skos:prefLabel>
+    <skos:prefLabel>DARIUS project Operational-area tactical objects</skos:prefLabel>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+    <rdfs:label xml:lang="pt">Objectos tácticos nas áreas operacionais do projecto DARIUS</rdfs:label>
+    <rdfs:label xml:lang="en">DARIUS project Operational-area tactical objects</rdfs:label>
+    <rdfs:label>DARIUS project Operational-area tactical objects</rdfs:label>
+    <rdfs:label xml:lang="fr">Objects tactiques dans les zones operationnelles du project DARIUS</rdfs:label>
+    <skos:prefLabel xml:lang="ca">Objectes tàctics dins les àrees operacionals del projecte DARIUS</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">Objects tactiques dans les zones operationnelles du project DARIUS</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">Objectos tácticos nas áreas operacionais do projecto DARIUS</skos:prefLabel>
+    <rdfs:label xml:lang="ca">Objectes tàctics dins les àrees operacionals del projecte DARIUS</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUSprojectSymbolset">
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_OPERATIONAL_AREA_TACTICAL_OBJECT_MedS">
+    <skos:prefLabel xml:lang="fr">Estation médicale</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="en">Medical station</skos:prefLabel>
+    <rdfs:label xml:lang="en">Medical station</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A14MED"/>
+    <skos:prefLabel xml:lang="ca">Estació mèdica</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Medicalstation</skos:prefLabel>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/operational-meds.png"/>
+    <skos:prefLabel xml:lang="pt">Estação médica</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectOperationalAreaTacticalObjectClassification"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/operational-gcs.png">
+    <rdfs:label xml:lang="en">Ground control station</rdfs:label>
+    <skos:prefLabel xml:lang="pt">Estação de controle terrestre</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">Estation de contrôle terrestre</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Bodenkontrollstation</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Ground control station</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Estació de control terrestre</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUSprojectCodeList">
+    <rdfs:label xml:lang="fr">Codes du project DARIUS</rdfs:label>
+    <rdfs:label xml:lang="en">DARIUS project cods</rdfs:label>
+    <rdfs:label xml:lang="ca">Codis del projecte DARIUS</rdfs:label>
+    <rdfs:label>DARIUS project codes</rdfs:label>
+    <skos:prefLabel xml:lang="fr">Codes du project DARIUS</skos:prefLabel>
+    <rdfs:label xml:lang="pt">Códigos do projecto DARIUS</rdfs:label>
+    <skos:prefLabel xml:lang="pt">Códigos do projecto DARIUS</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">DARIUS project codes</skos:prefLabel>
+    <skos:prefLabel>DARIUS project codes</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Codis del projecte DARIUS</skos:prefLabel>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/operational-ggs.png">
+    <rdfs:label xml:lang="en">Generic ground station</rdfs:label>
+    <skos:prefLabel xml:lang="pt">Estação genérica terrestre</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">Estation générique terrestre</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Generisches Bodenstation</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Generic ground station</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Estació genèrica terrestre</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_OPERATIONAL_AREA_TACTICAL_OBJECT_GCS">
+    <skos:prefLabel xml:lang="fr">Estation de contrôle terrestre</skos:prefLabel>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/operational-gcs.png"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A14GCS"/>
+    <skos:prefLabel xml:lang="de">Bodenkontrollstation</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectOperationalAreaTacticalObjectClassification"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="ca">Estació de control terrestre</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">Estação de controle terrestre</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Ground control station</skos:prefLabel>
+    <rdfs:label xml:lang="en">Ground control station</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A14MED">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_OPERATIONAL_AREA_TACTICAL_OBJECT_MedS"/>
+    <rdfs:label>A14MED</rdfs:label>
+    <skos:prefLabel>A14MED</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_OPERATIONAL_AREA_TACTICAL_OBJECT_GGS">
+    <skos:prefLabel xml:lang="de">Generisches Bodenstation</skos:prefLabel>
+    <rdfs:label xml:lang="en">Generic ground station</rdfs:label>
+    <skos:prefLabel xml:lang="pt">Estação genérica terrestre</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Estació genèrica terrestre</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectOperationalAreaTacticalObjectClassification"/>
+    <skos:prefLabel xml:lang="fr">Estation générique terrestre</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A14GGS"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/operational-ggs.png"/>
+    <skos:prefLabel xml:lang="en">Generic ground station</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/operational-meds.png">
+    <rdfs:label xml:lang="en">Medical station</rdfs:label>
+    <skos:prefLabel xml:lang="pt">Estação médica</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">Estation médicale</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Medicalstation</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Medical station</skos:prefLabel>
+    <skos:prefLabel xml:lang="ca">Estació mèdica</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A14GGS">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_OPERATIONAL_AREA_TACTICAL_OBJECT_GGS"/>
+    <rdfs:label>A14GGS</rdfs:label>
+    <skos:prefLabel>A14GGS</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>
