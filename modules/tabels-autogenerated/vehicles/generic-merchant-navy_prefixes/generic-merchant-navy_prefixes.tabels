@@ -22,7 +22,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 CONSTRUCT {
      
-    emergelModules:ShipPrefixList a emergelModules:WaterCraft ;
+    emergelModules:ShipPrefixList a emergelModules:Ship ;
                                       skos:prefLabel "Generic merchant navy prefixes"@en;
                                       rdfs:label "Generic merchant navy prefixes"@en ;
                                       skos:prefLabel "Generic merchant navy prefixes";
