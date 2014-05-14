@@ -193,6 +193,13 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_INHUL">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INHUL"/>
+    <rdfs:label>INHUL</rdfs:label>
+    <skos:prefLabel>INHUL</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/nuclear.svg">
     <rdfs:label>Nuclear incident</rdfs:label>
     <skos:prefLabel>Nuclear incident</skos:prefLabel>
@@ -296,23 +303,16 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIHUR">
-    <skos:prefLabel>Hurt/lost individual risk</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Hurt/lost individual risk</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/risks/hurricane.svg"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/hurricane.svg"/>
-    <rdfs:label>Hurt/lost individual risk</rdfs:label>
-    <rdfs:label xml:lang="en">Hurt/lost individual risk</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/hurt_lost_individual.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RIHUR"/>
     <rdfs:label>Hurricane risk</rdfs:label>
     <rdfs:label xml:lang="en">Hurricane risk</rdfs:label>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/risks/hurt_lost_individual.svg"/>
     <skos:prefLabel>Hurricane risk</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Hurricane risk</skos:prefLabel>
     <skos:note>The movement of air exceeding normal levels in mass, force or speed.</skos:note>
-    <skos:note>The presence of an individual in need of medical and/or rescue services.</skos:note>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/biological.svg">
     <rdfs:label>Biological incident</rdfs:label>
@@ -362,23 +362,16 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_INCON"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INHUR">
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/hurt_lost_individual.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <skos:prefLabel>Hurricane incident</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Hurricane incident</skos:prefLabel>
     <rdfs:label xml:lang="en">Hurricane incident</rdfs:label>
     <rdfs:label>Hurricane incident</rdfs:label>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/hurricane.svg"/>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/incidents/hurt_lost_individual.svg"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/incidents/hurricane.svg"/>
     <skos:note>The movement of air exceeding normal levels in mass, force or speed.</skos:note>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_INHUR"/>
-    <rdfs:label>Hurt/lost individual incident</rdfs:label>
-    <rdfs:label xml:lang="en">Hurt/lost individual incident</rdfs:label>
-    <skos:prefLabel>Hurt/lost individual incident</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Hurt/lost individual incident</skos:prefLabel>
-    <skos:note>The presence of an individual in need of medical and/or rescue services.</skos:note>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INRIO">
     <skos:note>A public disturbance involving a threat, intention, or execution to commit violent acts.</skos:note>
@@ -398,6 +391,13 @@
     <skos:prefLabel xml:lang="en">Hurricane risk</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RIHUL">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIHUL"/>
+    <rdfs:label>RIHUL</rdfs:label>
+    <skos:prefLabel>RIHUL</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RITRA">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RITRA"/>
@@ -605,6 +605,18 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INHUL">
+    <skos:prefLabel xml:lang="en">Hurt/lost individual incident</skos:prefLabel>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/incidents/hurt_lost_individual.svg"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_INHUL"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:note>The presence of an individual in need of medical and/or rescue services.</skos:note>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/hurt_lost_individual.svg"/>
+    <rdfs:label>Hurt/lost individual incident</rdfs:label>
+    <rdfs:label xml:lang="en">Hurt/lost individual incident</rdfs:label>
+    <skos:prefLabel>Hurt/lost individual incident</skos:prefLabel>
+  </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/incidents/chemical.svg">
     <rdfs:label>Chemical incident</rdfs:label>
     <skos:prefLabel>Chemical incident</skos:prefLabel>
@@ -752,6 +764,18 @@
     <skos:prefLabel xml:lang="en">Earthquake incident</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIHUL">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RIHUL"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/hurt_lost_individual.svg"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/risks/hurt_lost_individual.svg"/>
+    <skos:prefLabel>Hurt/lost individual risk</skos:prefLabel>
+    <skos:note>The presence of an individual in need of medical and/or rescue services.</skos:note>
+    <skos:prefLabel xml:lang="en">Hurt/lost individual risk</skos:prefLabel>
+    <rdfs:label>Hurt/lost individual risk</rdfs:label>
+    <rdfs:label xml:lang="en">Hurt/lost individual risk</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification">
     <skos:prefLabel>INDIGO project incidents &amp; risks</skos:prefLabel>
