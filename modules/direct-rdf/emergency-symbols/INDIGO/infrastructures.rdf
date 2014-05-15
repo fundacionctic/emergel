@@ -24,18 +24,25 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-SHE">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-SHE"/>
-    <rdfs:label>INF-SHE</rdfs:label>
-    <skos:prefLabel>INF-SHE</skos:prefLabel>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_MED">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-MED"/>
+    <rdfs:label>INF-MED</rdfs:label>
+    <skos:prefLabel>INF-MED</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_WAT">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-WAT"/>
+    <rdfs:label>INF-WAT</rdfs:label>
+    <skos:prefLabel>INF-WAT</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-AUT">
     <rdfs:label>Municipality authorities</rdfs:label>
     <rdfs:label xml:lang="en">Municipality authorities</rdfs:label>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-AUT"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/municipality_authorities.svg"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_AUT"/>
     <skos:prefLabel>Municipality authorities</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Municipality authorities</skos:prefLabel>
     <skos:note>A Municipal Authority is a form of special-purpose governmental unit. The municipal authority is an alternate vehicle for accomplishing public purposes without the direct action of counties, municipalities and school districts. These purposes commonly include the acquisition, financing, construction and operation of projects such as water supply and sewer systems, airports, transit systems, parking garages, flood control systems, parks, and similar entities (Source: Wikipedia).</skos:note>
@@ -47,12 +54,19 @@
     <skos:prefLabel>Electricity point</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Electricity point</skos:prefLabel>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/electrecity_point.svg"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-ELE"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_ELE"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/electrecity_point.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectInfrastructureClassification"/>
     <rdfs:label>Electricity point</rdfs:label>
     <rdfs:label xml:lang="en">Electricity point</rdfs:label>
     <skos:note>A point where electricity is generated.</skos:note>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_DIV">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-DIV"/>
+    <rdfs:label>INF-DIV</rdfs:label>
+    <skos:prefLabel>INF-DIV</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/municipality_authorities.svg">
@@ -64,10 +78,10 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-FBR">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectInfrastructureClassification"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_FBR"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <rdfs:label>Fire brigade</rdfs:label>
     <rdfs:label xml:lang="en">Fire brigade</rdfs:label>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-FBR"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/fire_brigade.svg"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/fire_brigade.svg"/>
     <skos:note>A place where fighting fire services are available.</skos:note>
@@ -81,33 +95,20 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-AUT">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-AUT"/>
-    <rdfs:label>INF-AUT</rdfs:label>
-    <skos:prefLabel>INF-AUT</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-MIL">
     <skos:note>A military is an organization authorized by its greater society to use lethal force, usually including use of weapons, in defending its country by combating actual or perceived threats. The military may have additional functions of use to its greater society, such as advancing a political agenda e.g. military junta, supporting or promoting economic expansion through imperialism, and as a form of internal social control.(Source: Wikipedia)</skos:note>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-MIL"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectInfrastructureClassification"/>
     <skos:prefLabel>Military authorities</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Military authorities</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/military_authorities.svg"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/military_authorities.svg"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_MIL"/>
     <rdfs:label>Military authorities</rdfs:label>
     <rdfs:label xml:lang="en">Military authorities</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-ELE">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-ELE"/>
-    <rdfs:label>INF-ELE</rdfs:label>
-    <skos:prefLabel>INF-ELE</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-POL">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_POL"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/police.svg"/>
     <rdfs:label>Police</rdfs:label>
     <rdfs:label xml:lang="en">Police</rdfs:label>
@@ -116,7 +117,6 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectInfrastructureClassification"/>
     <skos:prefLabel>Police</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Police</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-POL"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/police.svg"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGOprojectInfrastructureClassification">
@@ -124,26 +124,12 @@
     <rdfs:label>INDIGO project infrastructures</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-MIL">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-MIL"/>
-    <rdfs:label>INF-MIL</rdfs:label>
-    <skos:prefLabel>INF-MIL</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/fire_brigade.svg">
     <rdfs:label>Fire brigade</rdfs:label>
     <skos:prefLabel>Fire brigade</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Fire brigade</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-FBR">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-FBR"/>
-    <rdfs:label>INF-FBR</rdfs:label>
-    <skos:prefLabel>INF-FBR</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/electrecity_point.svg">
     <rdfs:label>Electricity point</rdfs:label>
@@ -170,37 +156,37 @@
     <skos:note>A place where public drinking water is available.</skos:note>
     <rdfs:label>Water Point</rdfs:label>
     <rdfs:label xml:lang="en">Water Point</rdfs:label>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/water_point.svg"/>
     <skos:prefLabel>Water Point</skos:prefLabel>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/water_point.svg"/>
     <skos:prefLabel xml:lang="en">Water Point</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/water_point.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectInfrastructureClassification"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_WAT"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-WAT"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-SHE">
     <skos:prefLabel>Shelter</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Shelter</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-SHE"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/shelter.svg"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/shelter.svg"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_SHE"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectInfrastructureClassification"/>
     <rdfs:label>Shelter</rdfs:label>
     <rdfs:label xml:lang="en">Shelter</rdfs:label>
     <skos:note>A basic architectural structure or building that provides cover or temporary protection from harmful or dangerous elements.</skos:note>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/police.svg">
-    <rdfs:label>Police</rdfs:label>
-    <skos:prefLabel>Police</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Police</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/water_point.svg">
     <rdfs:label>Water Point</rdfs:label>
     <skos:prefLabel>Water Point</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Water Point</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/police.svg">
+    <rdfs:label>Police</rdfs:label>
+    <skos:prefLabel>Police</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Police</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
@@ -211,10 +197,17 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-DIV">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-DIV"/>
-    <rdfs:label>INF-DIV</rdfs:label>
-    <skos:prefLabel>INF-DIV</skos:prefLabel>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_MIL">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-MIL"/>
+    <rdfs:label>INF-MIL</rdfs:label>
+    <skos:prefLabel>INF-MIL</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_SHE">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-SHE"/>
+    <rdfs:label>INF-SHE</rdfs:label>
+    <skos:prefLabel>INF-SHE</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
@@ -225,6 +218,13 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_ELE">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-ELE"/>
+    <rdfs:label>INF-ELE</rdfs:label>
+    <skos:prefLabel>INF-ELE</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/division_command.svg">
     <rdfs:label>Division command</rdfs:label>
     <skos:prefLabel>Division command</skos:prefLabel>
@@ -232,10 +232,10 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-WAT">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-WAT"/>
-    <rdfs:label>INF-WAT</rdfs:label>
-    <skos:prefLabel>INF-WAT</skos:prefLabel>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_AUT">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-AUT"/>
+    <rdfs:label>INF-AUT</rdfs:label>
+    <skos:prefLabel>INF-AUT</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
@@ -245,20 +245,6 @@
     <skos:prefLabel xml:lang="en">Military authorities</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-MED">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-MED"/>
-    <rdfs:label>INF-MED</rdfs:label>
-    <skos:prefLabel>INF-MED</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-POL">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-POL"/>
-    <rdfs:label>INF-POL</rdfs:label>
-    <skos:prefLabel>INF-POL</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/police.svg">
     <rdfs:label>Police</rdfs:label>
@@ -275,9 +261,9 @@
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/medical.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectInfrastructureClassification"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_MED"/>
     <skos:prefLabel>Medical</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Medical</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-MED"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/medical.svg"/>
     <rdfs:label>Medical</rdfs:label>
     <rdfs:label xml:lang="en">Medical</rdfs:label>
@@ -288,6 +274,13 @@
     <skos:prefLabel xml:lang="en">Medical</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_FBR">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-FBR"/>
+    <rdfs:label>INF-FBR</rdfs:label>
+    <skos:prefLabel>INF-FBR</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/division_command.svg">
     <rdfs:label>Division command</rdfs:label>
@@ -303,6 +296,13 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_POL">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-POL"/>
+    <rdfs:label>INF-POL</rdfs:label>
+    <skos:prefLabel>INF-POL</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGOprojectCodeList">
     <skos:prefLabel>INDIGO project codes</skos:prefLabel>
     <rdfs:label>INDIGO project codes</rdfs:label>
@@ -311,6 +311,7 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-DIV">
     <rdfs:label>Division command</rdfs:label>
     <rdfs:label xml:lang="en">Division command</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_DIV"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/division_command.svg"/>
     <skos:note>The location at an incident from which the Division Commander operates (AIIMS).</skos:note>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -318,6 +319,5 @@
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/division_command.svg"/>
     <skos:prefLabel>Division command</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Division command</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF-DIV"/>
   </rdf:Description>
 </rdf:RDF>
