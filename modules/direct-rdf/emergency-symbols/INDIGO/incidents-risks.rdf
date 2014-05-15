@@ -34,6 +34,7 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_IN-HUR">
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
+    <skos:prefLabel xml:lang="pt">furacão</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">huragà</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/incidents/hurricane.svg"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/hurricane.svg"/>
@@ -43,20 +44,21 @@
     <skos:prefLabel>Hurricane incident</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_IN_HUR"/>
     <skos:prefLabel xml:lang="it">uragano</skos:prefLabel>
-    <rdfs:label>Hurricane incident</rdfs:label>
     <rdfs:label xml:lang="en">Hurricane incident</rdfs:label>
+    <rdfs:label>Hurricane incident</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RI-HUL">
     <skos:prefLabel>Hurt/lost individual risk</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Hurt/lost individual risk</skos:prefLabel>
     <skos:prefLabel xml:lang="fr"></skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="pt">risco de incidente com pessoas feridas ou perdidas</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <skos:prefLabel xml:lang="ca">risc d'incident amb ferits o persones perdudes</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RI_HUL"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/risks/hurt_lost_individual.svg"/>
-    <rdfs:label>Hurt/lost individual risk</rdfs:label>
     <rdfs:label xml:lang="en">Hurt/lost individual risk</rdfs:label>
+    <rdfs:label>Hurt/lost individual risk</rdfs:label>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/hurt_lost_individual.svg"/>
     <skos:prefLabel xml:lang="it">rischio d'incidente con persone ferite o perdute</skos:prefLabel>
     <skos:note>The presence of an individual in need of medical and/or rescue services.</skos:note>
@@ -78,13 +80,14 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RI-AUT">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="pt">risco de incidente com carros</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">risc d'incident amb automòbil(s)</skos:prefLabel>
     <skos:prefLabel>Automobile risk</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Automobile risk</skos:prefLabel>
     <skos:prefLabel xml:lang="it">rischio d'incidente automobilistico</skos:prefLabel>
     <skos:note>An event involving a wheeled or tracked vehicle resulting in damage, bodily injury, death, or the disruption of transportation service (US FGDC Homeland Security).</skos:note>
-    <rdfs:label>Automobile risk</rdfs:label>
     <rdfs:label xml:lang="en">Automobile risk</rdfs:label>
+    <rdfs:label>Automobile risk</rdfs:label>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/automobile.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RI_AUT"/>
     <skos:prefLabel xml:lang="fr">risque d'incident avec voiture(s)</skos:prefLabel>
@@ -105,11 +108,12 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_IN-AIR">
+    <skos:prefLabel xml:lang="pt">incidente com aviões</skos:prefLabel>
     <skos:prefLabel xml:lang="it">incidente aereo</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="fr">incident avec avion(s)</skos:prefLabel>
-    <rdfs:label>Aircraft incident</rdfs:label>
     <rdfs:label xml:lang="en">Aircraft incident</rdfs:label>
+    <rdfs:label>Aircraft incident</rdfs:label>
     <skos:prefLabel xml:lang="ca">incident amb avió(ns)</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_IN_AIR"/>
     <skos:note>An event involving aircraft resulting in damage, bodily injury, death, or the disruption of transportation service (US FGDC Homeland Security).</skos:note>
@@ -130,8 +134,8 @@
     <skos:prefLabel xml:lang="ca">risc d'incident amb malalties contagioses</skos:prefLabel>
     <skos:prefLabel>Contagious illness risk</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Contagious illness risk</skos:prefLabel>
-    <rdfs:label>Contagious illness risk</rdfs:label>
     <rdfs:label xml:lang="en">Contagious illness risk</rdfs:label>
+    <rdfs:label>Contagious illness risk</rdfs:label>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/contagious_illness.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/risks/contagious_illness.svg"/>
@@ -139,6 +143,7 @@
     <skos:prefLabel xml:lang="it">rischio d'incidente con malattie contagiose</skos:prefLabel>
     <skos:note>The presence of a disease or illness which has a considerable risk of being transmitted.</skos:note>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="pt">risco de incidente com doenças contagiosas</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RI_CON"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/fire.svg">
@@ -164,8 +169,9 @@
     <skos:prefLabel>Maritime incident</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Maritime incident</skos:prefLabel>
     <skos:prefLabel xml:lang="it">incidente maritimo</skos:prefLabel>
-    <rdfs:label>Maritime incident</rdfs:label>
     <rdfs:label xml:lang="en">Maritime incident</rdfs:label>
+    <rdfs:label>Maritime incident</rdfs:label>
+    <skos:prefLabel xml:lang="pt">incidente marítimo</skos:prefLabel>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/maritime.svg"/>
     <skos:note>An event involving a boat or ship resulting in damage, bodily injury, death, or the disruption of transportation service (US FGDC Homeland Security).</skos:note>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -248,12 +254,13 @@
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_IN-FIR">
-    <rdfs:label>Fire incident</rdfs:label>
     <rdfs:label xml:lang="en">Fire incident</rdfs:label>
+    <rdfs:label>Fire incident</rdfs:label>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/incidents/fire.svg"/>
     <skos:note>The destructive act of something burning (US FGDC Homeland Security).</skos:note>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_IN_FIR"/>
     <skos:prefLabel xml:lang="fr">incendie</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">incêndio</skos:prefLabel>
     <skos:prefLabel>Fire incident</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Fire incident</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">incendi</skos:prefLabel>
@@ -309,10 +316,11 @@
     <skos:prefLabel>Hurt/lost individual incident</skos:prefLabel>
     <skos:note>The presence of an individual in need of medical and/or rescue services.</skos:note>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/incidents/hurt_lost_individual.svg"/>
+    <skos:prefLabel xml:lang="pt">incidente com pessoas feridas ou perdidas</skos:prefLabel>
     <skos:prefLabel xml:lang="fr"></skos:prefLabel>
     <skos:prefLabel xml:lang="ca">incident amb ferits o persones perdudes</skos:prefLabel>
-    <rdfs:label>Hurt/lost individual incident</rdfs:label>
     <rdfs:label xml:lang="en">Hurt/lost individual incident</rdfs:label>
+    <rdfs:label>Hurt/lost individual incident</rdfs:label>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/hurt_lost_individual.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_IN_HUL"/>
     <skos:prefLabel xml:lang="it">incidente con persone ferite o perdute</skos:prefLabel>
@@ -328,8 +336,8 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RI-NUC">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
-    <rdfs:label>Nuclear risk</rdfs:label>
     <rdfs:label xml:lang="en">Nuclear risk</rdfs:label>
+    <rdfs:label>Nuclear risk</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel>Nuclear risk</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Nuclear risk</skos:prefLabel>
@@ -338,6 +346,7 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RI_NUC"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/risks/nuclear.svg"/>
     <skos:prefLabel xml:lang="ca">risc d'incident nuclear</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">risco de incidente nuclear</skos:prefLabel>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/nuclear.svg"/>
     <skos:prefLabel xml:lang="it">rischio d'incidente nucleare</skos:prefLabel>
   </rdf:Description>
@@ -358,10 +367,10 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RI-RIO">
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/riot.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RI_RIO"/>
-    <rdfs:label>Riot risk</rdfs:label>
+    <rdfs:label xml:lang="en">Riot risk</rdfs:label>
     <skos:prefLabel>Riot risk</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Riot risk</skos:prefLabel>
-    <rdfs:label xml:lang="en">Riot risk</rdfs:label>
+    <rdfs:label>Riot risk</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/risks/riot.svg"/>
@@ -369,6 +378,7 @@
     <skos:prefLabel xml:lang="ca">risc e disturbis</skos:prefLabel>
     <skos:prefLabel xml:lang="it">rischio di sommossa</skos:prefLabel>
     <skos:note>A public disturbance involving a threat, intention, or execution to commit violent acts.</skos:note>
+    <skos:prefLabel xml:lang="pt">risco de distúrbios</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/hurricane.svg">
     <rdfs:label>Hurricane risk</rdfs:label>
@@ -392,12 +402,13 @@
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RI-EXP">
+    <skos:prefLabel xml:lang="pt">risco de explosão</skos:prefLabel>
     <skos:prefLabel xml:lang="it">rischio d'esplosione</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">risc d'explosió</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RI_EXP"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/explosion.svg"/>
-    <rdfs:label>Explosion risk</rdfs:label>
     <rdfs:label xml:lang="en">Explosion risk</rdfs:label>
+    <rdfs:label>Explosion risk</rdfs:label>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/risks/explosion.svg"/>
     <skos:prefLabel xml:lang="en">Explosion risk</skos:prefLabel>
     <skos:prefLabel>Explosion risk</skos:prefLabel>
@@ -466,9 +477,10 @@
     <skos:prefLabel xml:lang="it"></skos:prefLabel>
     <skos:prefLabel xml:lang="ca">risc de fallada elèctrica, tallament d'energia</skos:prefLabel>
     <skos:prefLabel xml:lang="fr">risque de défaillance/coupure de courant éléctrique</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">risco de falha na rede elétrica ou corte de energia</skos:prefLabel>
     <skos:note>A temporary or long-term disruption in the supply of electricity/power in a certain area.</skos:note>
-    <rdfs:label>Electricity failure, power outage risk</rdfs:label>
     <rdfs:label xml:lang="en">Electricity failure, power outage risk</rdfs:label>
+    <rdfs:label>Electricity failure, power outage risk</rdfs:label>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/electrecity_failure.svg"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel>Electricity failure, power outage risk</skos:prefLabel>
@@ -479,12 +491,13 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RI-AVA">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
+    <skos:prefLabel xml:lang="pt">risco de avalanche</skos:prefLabel>
     <skos:prefLabel>Avalanche risk</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Avalanche risk</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="it">rischio di valanga</skos:prefLabel>
-    <rdfs:label>Avalanche risk</rdfs:label>
     <rdfs:label xml:lang="en">Avalanche risk</rdfs:label>
+    <rdfs:label>Avalanche risk</rdfs:label>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/avalanche.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RI_AVA"/>
     <skos:prefLabel xml:lang="fr">risque d'avalanche</skos:prefLabel>
@@ -507,11 +520,12 @@
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RI-TRA">
+    <skos:prefLabel xml:lang="pt">risco de incidente com comboios</skos:prefLabel>
     <skos:prefLabel xml:lang="fr">risque d'incident avec train(s)</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RI_TRA"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/train.svg"/>
-    <rdfs:label>Train risk</rdfs:label>
     <rdfs:label xml:lang="en">Train risk</rdfs:label>
+    <rdfs:label>Train risk</rdfs:label>
     <skos:prefLabel xml:lang="it">rischio d'incidente con treno</skos:prefLabel>
     <skos:note>An event involving train resulting in damage, bodily injury, death, or the disruption of transportation service (US FGDC Homeland Security).</skos:note>
     <skos:prefLabel>Train risk</skos:prefLabel>
@@ -529,18 +543,19 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RI-BIO">
-    <skos:prefLabel>Biological risk</skos:prefLabel>
     <skos:note>Poisonous, infectious and/or biohazardous materials which may cause a serious disease resulting in illness or death (Drawn from Canadian definition).</skos:note>
+    <skos:prefLabel>Biological risk</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Biological risk</skos:prefLabel>
     <skos:prefLabel xml:lang="it">rischio di'incidente biologico</skos:prefLabel>
     <skos:prefLabel xml:lang="fr">risque d'incident biologique</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
+    <skos:prefLabel xml:lang="pt">risco de incidente biológico</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/risks/biological.svg"/>
     <skos:prefLabel xml:lang="ca">risc biològic</skos:prefLabel>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/biological.svg"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <rdfs:label>Biological risk</rdfs:label>
     <rdfs:label xml:lang="en">Biological risk</rdfs:label>
+    <rdfs:label>Biological risk</rdfs:label>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RI_BIO"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RI_NUC">
@@ -569,14 +584,15 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="fr">risque d'inondation</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/risks/flood.svg"/>
-    <rdfs:label>Flood risk</rdfs:label>
     <rdfs:label xml:lang="en">Flood risk</rdfs:label>
+    <rdfs:label>Flood risk</rdfs:label>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RI_FLO"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <skos:prefLabel>Flood risk</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Flood risk</skos:prefLabel>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/flood.svg"/>
     <skos:note>An area of land, which is not normally covered by water, covered by or submerged by a large amount of water.</skos:note>
+    <skos:prefLabel xml:lang="pt">risco de inundação</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">risc d'inundació</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/incidents/maritime.svg">
@@ -588,12 +604,13 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_IN-BIO">
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/biological.svg"/>
+    <skos:prefLabel xml:lang="pt">incidente biológico</skos:prefLabel>
     <skos:prefLabel xml:lang="fr">incident biologique</skos:prefLabel>
     <skos:prefLabel xml:lang="it">incidente biologico</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/incidents/biological.svg"/>
-    <rdfs:label>Biological incident</rdfs:label>
     <rdfs:label xml:lang="en">Biological incident</rdfs:label>
+    <rdfs:label>Biological incident</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <skos:note>Poisonous, infectious and/or biohazardous materials which may cause a serious disease resulting in illness or death (Drawn from Canadian definition).</skos:note>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_IN_BIO"/>
@@ -696,9 +713,10 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:note>An event involving train resulting in damage, bodily injury, death, or the disruption of transportation service (US FGDC Homeland Security).</skos:note>
     <skos:prefLabel xml:lang="ca">incident amb tren(s)</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">incidente com comboios</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/incidents/train.svg"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <skos:prefLabel xml:lang="fr">incident avec train(s)</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <rdfs:label>Train incident</rdfs:label>
     <rdfs:label xml:lang="en">Train incident</rdfs:label>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/train.svg"/>
@@ -724,6 +742,7 @@
     <skos:prefLabel xml:lang="en">Avalanche incident</skos:prefLabel>
     <skos:prefLabel xml:lang="it">valanga</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">allau</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">avalanche</skos:prefLabel>
     <skos:prefLabel xml:lang="fr">avalanche</skos:prefLabel>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/avalanche.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_IN_AVA"/>
@@ -736,9 +755,10 @@
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/incidents/bomb.svg"/>
     <skos:prefLabel xml:lang="fr">incident avec bombe(s)</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <rdfs:label>Bomb incident</rdfs:label>
     <rdfs:label xml:lang="en">Bomb incident</rdfs:label>
+    <rdfs:label>Bomb incident</rdfs:label>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_IN_BOM"/>
+    <skos:prefLabel xml:lang="pt">incidente com bomba</skos:prefLabel>
     <skos:note>The presence of bomb or an expressed intention to denote a bomb.</skos:note>
     <skos:prefLabel xml:lang="it">incidente con bomba</skos:prefLabel>
     <skos:prefLabel>Bomb incident</skos:prefLabel>
@@ -759,8 +779,9 @@
     <skos:note>The presence of bomb or an expressed intention to denote a bomb.</skos:note>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/bomb.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
-    <rdfs:label>Bomb risk</rdfs:label>
     <rdfs:label xml:lang="en">Bomb risk</rdfs:label>
+    <rdfs:label>Bomb risk</rdfs:label>
+    <skos:prefLabel xml:lang="pt">risco de incidente com bomba</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Bomb risk</skos:prefLabel>
     <skos:prefLabel>Bomb risk</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">risc de bomba</skos:prefLabel>
@@ -801,12 +822,13 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RI_EAR"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/earthquake.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
+    <skos:prefLabel xml:lang="pt">risco de terremoto</skos:prefLabel>
     <skos:prefLabel xml:lang="fr">risque de tremblement de terre</skos:prefLabel>
     <skos:note>The passage of seismic waves causing the earth to vibrate.</skos:note>
     <skos:prefLabel>Earthquake risk</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Earthquake risk</skos:prefLabel>
-    <rdfs:label>Earthquake risk</rdfs:label>
     <rdfs:label xml:lang="en">Earthquake risk</rdfs:label>
+    <rdfs:label>Earthquake risk</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_IN-CON">
@@ -814,12 +836,13 @@
     <skos:prefLabel xml:lang="it">incidente con malattie contagiose</skos:prefLabel>
     <skos:prefLabel xml:lang="fr">incident avec maladies contagieuses</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="pt">incidente com doenças contagiosas</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
-    <rdfs:label>Contagious illness incident</rdfs:label>
     <rdfs:label xml:lang="en">Contagious illness incident</rdfs:label>
+    <rdfs:label>Contagious illness incident</rdfs:label>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/contagious_illness.svg"/>
-    <skos:prefLabel>Contagious illness incident</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Contagious illness incident</skos:prefLabel>
+    <skos:prefLabel>Contagious illness incident</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">incident amb malalties contagioses</skos:prefLabel>
     <skos:note>The presence of a disease or illness which has a considerable risk of being transmitted.</skos:note>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/incidents/contagious_illness.svg"/>
@@ -839,8 +862,9 @@
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_IN-WAT">
-    <rdfs:label>Water disruption incident</rdfs:label>
+    <skos:prefLabel xml:lang="pt">interrupção de abastecimento de água</skos:prefLabel>
     <rdfs:label xml:lang="en">Water disruption incident</rdfs:label>
+    <rdfs:label>Water disruption incident</rdfs:label>
     <skos:prefLabel xml:lang="ca">interrupció del subministrament d'aigua</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_IN_WAT"/>
@@ -876,10 +900,11 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_IN-RIO">
     <skos:prefLabel xml:lang="en">Riot incident</skos:prefLabel>
-    <rdfs:label>Riot incident</rdfs:label>
     <rdfs:label xml:lang="en">Riot incident</rdfs:label>
+    <rdfs:label>Riot incident</rdfs:label>
     <skos:prefLabel xml:lang="fr">émeute</skos:prefLabel>
     <skos:note>A public disturbance involving a threat, intention, or execution to commit violent acts.</skos:note>
+    <skos:prefLabel xml:lang="pt">distúrbios</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_IN_RIO"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -920,9 +945,10 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel>Water disruption risk</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Water disruption risk</skos:prefLabel>
-    <rdfs:label>Water disruption risk</rdfs:label>
     <rdfs:label xml:lang="en">Water disruption risk</rdfs:label>
+    <rdfs:label>Water disruption risk</rdfs:label>
     <skos:prefLabel xml:lang="ca">risc d'interrupció del subministrament d'aigua</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">risco de interrupção de abastecimento de água</skos:prefLabel>
     <skos:note>A temporary or long-term disruption in the public water supply in a certain area.</skos:note>
     <skos:prefLabel xml:lang="fr">risque d'interruption de la distribution d'eau</skos:prefLabel>
   </rdf:Description>
@@ -1077,8 +1103,8 @@
     <skos:note>The unintended release of a chemical substance, which may result in psychological disorientation, serious injury, incapacitation or death.</skos:note>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/chemical.svg"/>
-    <rdfs:label>Chemical risk</rdfs:label>
     <rdfs:label xml:lang="en">Chemical risk</rdfs:label>
+    <rdfs:label>Chemical risk</rdfs:label>
     <skos:prefLabel xml:lang="fr">risque d'incident chimique</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/risks/chemical.svg"/>
     <skos:prefLabel xml:lang="ca">risc químic</skos:prefLabel>
@@ -1087,6 +1113,7 @@
     <skos:prefLabel xml:lang="it">rischio d'incidente chimico</skos:prefLabel>
     <skos:prefLabel>Chemical risk</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Chemical risk</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">risco de incidente químico</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RI_WAT">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RI-WAT"/>
@@ -1131,9 +1158,10 @@
     <skos:note>The unintended release of a chemical substance, which may result in psychological disorientation, serious injury, incapacitation or death.</skos:note>
     <skos:prefLabel xml:lang="ca">incident químic</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
-    <rdfs:label>Chemical incident</rdfs:label>
     <rdfs:label xml:lang="en">Chemical incident</rdfs:label>
+    <rdfs:label>Chemical incident</rdfs:label>
     <skos:prefLabel xml:lang="fr">incident chimique</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">incidente químico</skos:prefLabel>
     <skos:prefLabel>Chemical incident</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Chemical incident</skos:prefLabel>
     <skos:prefLabel xml:lang="it">incidente chimico</skos:prefLabel>
@@ -1154,9 +1182,10 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_IN-FLO">
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_IN_FLO"/>
-    <rdfs:label>Flood incident</rdfs:label>
     <rdfs:label xml:lang="en">Flood incident</rdfs:label>
+    <rdfs:label>Flood incident</rdfs:label>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/flood.svg"/>
+    <skos:prefLabel xml:lang="pt">inundação</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel>Flood incident</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Flood incident</skos:prefLabel>
@@ -1183,12 +1212,13 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_IN-AUT">
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <rdfs:label>Automobile incident</rdfs:label>
     <rdfs:label xml:lang="en">Automobile incident</rdfs:label>
+    <rdfs:label>Automobile incident</rdfs:label>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/incidents/automobile.svg"/>
     <skos:prefLabel>Automobile incident</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Automobile incident</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">incident amb automòbil(s)</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">incidente com carros</skos:prefLabel>
     <skos:note>An event involving a wheeled or tracked vehicle resulting in damage, bodily injury, death, or the disruption of transportation service (US FGDC Homeland Security).</skos:note>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/automobile.svg"/>
     <skos:prefLabel xml:lang="fr">incident avec voiture(s)</skos:prefLabel>
@@ -1209,9 +1239,10 @@
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/risks/fire.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <rdfs:label>Fire risk</rdfs:label>
     <rdfs:label xml:lang="en">Fire risk</rdfs:label>
+    <rdfs:label>Fire risk</rdfs:label>
     <skos:prefLabel xml:lang="it">rischio d'incendio</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">risco de incêndio</skos:prefLabel>
     <skos:note>The destructive act of something burning (US FGDC Homeland Security).</skos:note>
     <skos:prefLabel xml:lang="fr">risque d'incendie</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RI_FIR"/>
@@ -1220,6 +1251,7 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_IN-ELE">
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="pt">falha na rede elétrica ou corte de energia</skos:prefLabel>
     <skos:note>A temporary or long-term disruption in the supply of electricity/power in a certain area.</skos:note>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <skos:prefLabel xml:lang="ca">fallada elèctrica, tallament d'energia</skos:prefLabel>
@@ -1227,8 +1259,8 @@
     <skos:prefLabel xml:lang="it"></skos:prefLabel>
     <skos:prefLabel>Electricity failure, power outage incident</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Electricity failure, power outage incident</skos:prefLabel>
-    <rdfs:label>Electricity failure, power outage incident</rdfs:label>
     <rdfs:label xml:lang="en">Electricity failure, power outage incident</rdfs:label>
+    <rdfs:label>Electricity failure, power outage incident</rdfs:label>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/electrecity_failure.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_IN_ELE"/>
     <skos:prefLabel xml:lang="fr">défaillance/coupure de courant éléctrique</skos:prefLabel>
@@ -1263,9 +1295,10 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RI-ROC">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
-    <rdfs:label>Rock slide risk</rdfs:label>
     <rdfs:label xml:lang="en">Rock slide risk</rdfs:label>
+    <rdfs:label>Rock slide risk</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="pt">risco de deslizamento de terra</skos:prefLabel>
     <skos:prefLabel>Rock slide risk</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Rock slide risk</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">risc d'esllavissada</skos:prefLabel>
@@ -1333,8 +1366,9 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_IN_NUC"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/incidents/nuclear.svg"/>
     <skos:prefLabel xml:lang="fr">incident nucleaire</skos:prefLabel>
-    <rdfs:label>Nuclear incident</rdfs:label>
+    <skos:prefLabel xml:lang="pt">incidente nuclear</skos:prefLabel>
     <rdfs:label xml:lang="en">Nuclear incident</rdfs:label>
+    <rdfs:label>Nuclear incident</rdfs:label>
     <skos:prefLabel xml:lang="it">incidente nucleare</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <skos:prefLabel>Nuclear incident</skos:prefLabel>
@@ -1343,9 +1377,10 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RI-MAR">
     <skos:note>An event involving a boat or ship resulting in damage, bodily injury, death, or the disruption of transportation service (US FGDC Homeland Security).</skos:note>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/risks/maritime.svg"/>
+    <skos:prefLabel xml:lang="pt">risco de incidente marítimo</skos:prefLabel>
     <skos:prefLabel xml:lang="it">rischio d'incidente maritimo</skos:prefLabel>
-    <rdfs:label>Maritime risk</rdfs:label>
     <rdfs:label xml:lang="en">Maritime risk</rdfs:label>
+    <rdfs:label>Maritime risk</rdfs:label>
     <skos:prefLabel xml:lang="ca">risc d'incident marítim</skos:prefLabel>
     <skos:prefLabel>Maritime risk</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Maritime risk</skos:prefLabel>
@@ -1370,18 +1405,19 @@
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RI-AIR">
+    <skos:prefLabel xml:lang="pt">risco de incidente com aviões</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_RI_AIR"/>
     <skos:prefLabel xml:lang="fr">risque d'incident avec avion(s)</skos:prefLabel>
     <skos:note>An event involving aircraft resulting in damage, bodily injury, death, or the disruption of transportation service (US FGDC Homeland Security).</skos:note>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <rdfs:label>Aircraft risk</rdfs:label>
-    <skos:prefLabel xml:lang="it">rischio d'incidente aereo</skos:prefLabel>
     <rdfs:label xml:lang="en">Aircraft risk</rdfs:label>
+    <skos:prefLabel xml:lang="it">rischio d'incidente aereo</skos:prefLabel>
+    <rdfs:label>Aircraft risk</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
     <skos:prefLabel xml:lang="ca">risc d'incident amb avió(ns)</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/risks/aircraft.svg"/>
-    <skos:prefLabel>Aircraft risk</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Aircraft risk</skos:prefLabel>
+    <skos:prefLabel>Aircraft risk</skos:prefLabel>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/aircraft.svg"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGOprojectSymbolset">
@@ -1414,19 +1450,20 @@
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_IN-ROC">
-    <rdfs:label xml:lang="en">Rock slide incident</rdfs:label>
+    <rdfs:label>Rock slide incident</rdfs:label>
     <skos:prefLabel xml:lang="fr">glissement de terre / éboulement</skos:prefLabel>
     <skos:prefLabel xml:lang="it">frana</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/incidents/rock_slide.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
+    <skos:prefLabel xml:lang="pt">deslizamento de terra</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_CODE_IN_ROC"/>
     <skos:note>A rockslide is a type of landslide caused by rock failure in which part of the plane of failure passes through intact rock and where material collapses en masse and not in individual blocks. The rocks tumble downhill loosening other rocks on its way also smashing everything in its path (Source: Dictionary of Physical Geography).</skos:note>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/rock_slide.svg"/>
     <skos:prefLabel xml:lang="ca">esllavissada</skos:prefLabel>
     <skos:prefLabel>Rock slide incident</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Rock slide incident</skos:prefLabel>
-    <rdfs:label>Rock slide incident</rdfs:label>
+    <rdfs:label xml:lang="en">Rock slide incident</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/explosion.svg">
     <rdfs:label>Explosion risk</rdfs:label>
@@ -1444,11 +1481,12 @@
     <skos:prefLabel xml:lang="ca">explosió</skos:prefLabel>
     <skos:prefLabel xml:lang="fr">explosion</skos:prefLabel>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/incidents/explosion.svg"/>
+    <skos:prefLabel xml:lang="pt">explosão</skos:prefLabel>
     <skos:note>The uncontrolled or potentially dangerous presence of any substance or object equipped to detonate followed by the risk of a chemical reaction.</skos:note>
     <skos:prefLabel xml:lang="it">esplosione</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
-    <rdfs:label>Explosion incident</rdfs:label>
     <rdfs:label xml:lang="en">Explosion incident</rdfs:label>
+    <rdfs:label>Explosion incident</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_IN-EAR">
     <skos:prefLabel>Earthquake incident</skos:prefLabel>
@@ -1459,11 +1497,12 @@
     <skos:note>The passage of seismic waves causing the earth to vibrate.</skos:note>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
+    <skos:prefLabel xml:lang="pt">terremoto</skos:prefLabel>
     <skos:prefLabel xml:lang="it">terremoto</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">terratrèmol</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/incidents/earthquake.svg"/>
-    <rdfs:label>Earthquake incident</rdfs:label>
     <rdfs:label xml:lang="en">Earthquake incident</rdfs:label>
+    <rdfs:label>Earthquake incident</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGOprojectCodeList">
     <skos:prefLabel xml:lang="ca">Codis del projecte INDIGO</skos:prefLabel>
@@ -1488,11 +1527,12 @@
     <skos:prefLabel xml:lang="en">Hurricane risk</skos:prefLabel>
     <skos:note>The movement of air exceeding normal levels in mass, force or speed.</skos:note>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectIncidentRisksClassification"/>
+    <skos:prefLabel xml:lang="pt">risco de furacão</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/risks/hurricane.svg"/>
     <skos:prefLabel xml:lang="ca">risc d'huragà</skos:prefLabel>
     <skos:prefLabel xml:lang="it">rischio d'uragano</skos:prefLabel>
     <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/risks/hurricane.svg"/>
-    <rdfs:label>Hurricane risk</rdfs:label>
     <rdfs:label xml:lang="en">Hurricane risk</rdfs:label>
+    <rdfs:label>Hurricane risk</rdfs:label>
   </rdf:Description>
 </rdf:RDF>
