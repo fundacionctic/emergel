@@ -10,6 +10,34 @@
     xmlns:emergel="http://purl.org/emergel/core#"
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
     xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/truck.svg">
+    <rdfs:label>Truck</rdfs:label>
+    <skos:prefLabel>Truck</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Truck</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_division_command.svg">
+    <rdfs:label>Planned division command</rdfs:label>
+    <skos:prefLabel>Planned division command</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned division command</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_road_block.svg">
+    <rdfs:label>Planned road block</rdfs:label>
+    <skos:prefLabel>Planned road block</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned road block</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_helicopter.svg">
+    <rdfs:label>Planned helicopter</rdfs:label>
+    <skos:prefLabel>Planned helicopter</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned helicopter</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_MEDPL">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-MEDPL"/>
     <rdfs:label>OP-MEDPL</rdfs:label>
@@ -17,18 +45,11 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_firemen_unit.svg">
-    <rdfs:label>Planned fire brigade</rdfs:label>
-    <skos:prefLabel>Planned fire brigade</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned fire brigade</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-MDI">
     <skos:prefLabel>Media</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Media</skos:prefLabel>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/media.svg"/>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/media.svg"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/media.svg"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/media.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_MDI"/>
     <skos:note>An official media information center (CB) where information is obtained and then distributed via television, radio, newspaper, or social media.</skos:note>
@@ -36,36 +57,43 @@
     <rdfs:label xml:lang="en">Media</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_evacuation.svg">
-    <rdfs:label>Planned evacuation</rdfs:label>
-    <skos:prefLabel>Planned evacuation</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned evacuation</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_car.svg">
+    <rdfs:label>Planned automobile</rdfs:label>
+    <skos:prefLabel>Planned automobile</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned automobile</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-MED">
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/medical_services.svg"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/medical_services.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_MED"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/medical_services.svg"/>
     <skos:note>Available medical services.</skos:note>
     <rdfs:label>Medical</rdfs:label>
     <rdfs:label xml:lang="en">Medical</rdfs:label>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/medical_services.svg"/>
     <skos:prefLabel>Medical</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Medical</skos:prefLabel>
   </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_control_point.svg">
+    <rdfs:label>Planned control point</rdfs:label>
+    <skos:prefLabel>Planned control point</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned control point</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-TRU">
     <skos:note>A wheeled motor vehicle designed to transport cargo and which carries its own engine or motor.</skos:note>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/truck.svg"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/truck.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_TRU"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <rdfs:label>Truck</rdfs:label>
     <rdfs:label xml:lang="en">Truck</rdfs:label>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/truck.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
     <skos:prefLabel>Truck</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Truck</skos:prefLabel>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/truck.svg"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_FBR">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-FBR"/>
@@ -74,8 +102,15 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/medical_services.svg">
+    <rdfs:label>Medical</rdfs:label>
+    <skos:prefLabel>Medical</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Medical</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-AUTPL">
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_car.svg"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_car.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_AUTPL"/>
     <rdfs:label>Planned automobile</rdfs:label>
     <rdfs:label xml:lang="en">Planned automobile</rdfs:label>
@@ -83,7 +118,7 @@
     <skos:prefLabel>Planned automobile</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
     <skos:note>A wheeled motor vehicle used primarily for transporting passengers, which also carries its own engine or motor.</skos:note>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_car.svg"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_car.svg"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_MDIPL">
@@ -96,33 +131,19 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-AUT">
     <rdfs:label>Automobile</rdfs:label>
     <rdfs:label xml:lang="en">Automobile</rdfs:label>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/car.svg"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/car.svg"/>
     <skos:prefLabel>Automobile</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Automobile</skos:prefLabel>
     <skos:note>A wheeled motor vehicle used primarily for transporting passengers, which also carries its own engine or motor.</skos:note>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/car.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_AUT"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/car.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/military.svg">
-    <rdfs:label>Military</rdfs:label>
-    <skos:prefLabel>Military</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Military</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/media.svg">
-    <rdfs:label>Media</rdfs:label>
-    <skos:prefLabel>Media</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Media</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_evacuation.svg">
-    <rdfs:label>Planned evacuation</rdfs:label>
-    <skos:prefLabel>Planned evacuation</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned evacuation</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_police_unit.svg">
+    <rdfs:label>Planned police</rdfs:label>
+    <skos:prefLabel>Planned police</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned police</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
@@ -130,25 +151,25 @@
     <skos:note>A type of rotorcraft which can lift, thrust, take off and land vertically, hover, as well as fly forwards, backwards, and laterally.</skos:note>
     <skos:prefLabel>Planned helicopter</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Planned helicopter</skos:prefLabel>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_helicopter.svg"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_HELPL"/>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_helicopter.svg"/>
     <rdfs:label>Planned helicopter</rdfs:label>
     <rdfs:label xml:lang="en">Planned helicopter</rdfs:label>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_helicopter.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_helicopter.svg"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-EVA">
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/evacuation.svg"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
     <rdfs:label>Evacuation</rdfs:label>
     <rdfs:label xml:lang="en">Evacuation</rdfs:label>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/evacuation.svg"/>
     <skos:prefLabel>Evacuation</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Evacuation</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_EVA"/>
     <skos:note>An emergency exit from a dangerous place.</skos:note>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/evacuation.svg"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/evacuation.svg"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_MDI">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-MDI"/>
@@ -157,10 +178,17 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_media.svg">
-    <rdfs:label>Planned media</rdfs:label>
-    <skos:prefLabel>Planned media</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned media</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/car.svg">
+    <rdfs:label>Automobile</rdfs:label>
+    <skos:prefLabel>Automobile</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Automobile</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/firemen_unit.svg">
+    <rdfs:label>Fire brigade</rdfs:label>
+    <skos:prefLabel>Fire brigade</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Fire brigade</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
@@ -171,43 +199,22 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_helicopter.svg">
-    <rdfs:label>Planned helicopter</rdfs:label>
-    <skos:prefLabel>Planned helicopter</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned helicopter</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/road_block.svg">
-    <rdfs:label>Road block</rdfs:label>
-    <skos:prefLabel>Road block</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Road block</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/police_unit.svg">
-    <rdfs:label>Police</rdfs:label>
-    <skos:prefLabel>Police</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Police</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-HEL">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/helicopter.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
     <skos:prefLabel>Helicopter</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Helicopter</skos:prefLabel>
     <skos:note>A type of rotorcraft which can lift, thrust, take off and land vertically, hover, as well as fly forwards, backwards, and laterally.</skos:note>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/helicopter.svg"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <rdfs:label>Helicopter</rdfs:label>
     <rdfs:label xml:lang="en">Helicopter</rdfs:label>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_HEL"/>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/helicopter.svg"/>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/helicopter.svg"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/helicopter.svg">
-    <rdfs:label>Helicopter</rdfs:label>
-    <skos:prefLabel>Helicopter</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Helicopter</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/division_command.svg">
+    <rdfs:label>Division command</rdfs:label>
+    <skos:prefLabel>Division command</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Division command</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
@@ -225,17 +232,10 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_medical_services.svg">
-    <rdfs:label>Planned medical</rdfs:label>
-    <skos:prefLabel>Planned medical</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned medical</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/division_command.svg">
-    <rdfs:label>Division command</rdfs:label>
-    <skos:prefLabel>Division command</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Division command</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/media.svg">
+    <rdfs:label>Media</rdfs:label>
+    <skos:prefLabel>Media</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Media</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
@@ -245,6 +245,13 @@
     <skos:prefLabel>OP-HELPL</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/control_point.svg">
+    <rdfs:label>Control point</rdfs:label>
+    <skos:prefLabel>Control point</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Control point</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_ROAPL">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-ROAPL"/>
@@ -260,31 +267,31 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_road_block.svg">
-    <rdfs:label>Planned road block</rdfs:label>
-    <skos:prefLabel>Planned road block</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned road block</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/medical_services.svg">
+    <rdfs:label>Medical</rdfs:label>
+    <skos:prefLabel>Medical</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Medical</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_evacuation.svg">
+    <rdfs:label>Planned evacuation</rdfs:label>
+    <skos:prefLabel>Planned evacuation</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned evacuation</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-EVAPL">
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_evacuation.svg"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_evacuation.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
     <rdfs:label>Planned evacuation</rdfs:label>
     <rdfs:label xml:lang="en">Planned evacuation</rdfs:label>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_evacuation.svg"/>
     <skos:prefLabel>Planned evacuation</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Planned evacuation</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_EVAPL"/>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_evacuation.svg"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:note>An emergency exit from a dangerous place.</skos:note>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_firemen_unit.svg">
-    <rdfs:label>Planned fire brigade</rdfs:label>
-    <skos:prefLabel>Planned fire brigade</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned fire brigade</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_EVAPL">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-EVAPL"/>
@@ -308,35 +315,49 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-POL">
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/police_unit.svg"/>
     <skos:prefLabel>Police</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Police</skos:prefLabel>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/police_unit.svg"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_POL"/>
     <skos:note>A constituted body of persons empowered by the state to enforce the law, protect property, and limit civil disorder.</skos:note>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/police_unit.svg"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/police_unit.svg"/>
     <rdfs:label>Police</rdfs:label>
     <rdfs:label xml:lang="en">Police</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_helicopter.svg">
-    <rdfs:label>Planned helicopter</rdfs:label>
-    <skos:prefLabel>Planned helicopter</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned helicopter</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-MIL">
     <skos:note>Available military services.</skos:note>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/military.svg"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/military.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_MIL"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
     <rdfs:label>Military</rdfs:label>
     <rdfs:label xml:lang="en">Military</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/military.svg"/>
     <skos:prefLabel>Military</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Military</skos:prefLabel>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/military.svg"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_division_command.svg">
+    <rdfs:label>Planned division command</rdfs:label>
+    <skos:prefLabel>Planned division command</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned division command</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_police_unit.svg">
+    <rdfs:label>Planned police</rdfs:label>
+    <skos:prefLabel>Planned police</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned police</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_truck.svg">
+    <rdfs:label>Planned truck</rdfs:label>
+    <skos:prefLabel>Planned truck</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned truck</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_TRUPL">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-TRUPL"/>
@@ -345,22 +366,43 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-DIVPL">
-    <skos:prefLabel>Planned division command</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned division command</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_division_command.svg"/>
-    <skos:note>The location at an incident from which the Division Commander operates.</skos:note>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_DIVPL"/>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_division_command.svg"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <rdfs:label>Planned division command</rdfs:label>
-    <rdfs:label xml:lang="en">Planned division command</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/road_block.svg">
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/road_block.svg">
     <rdfs:label>Road block</rdfs:label>
     <skos:prefLabel>Road block</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Road block</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-DIVPL">
+    <skos:prefLabel>Planned division command</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned division command</skos:prefLabel>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_division_command.svg"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
+    <skos:note>The location at an incident from which the Division Commander operates.</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_DIVPL"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_division_command.svg"/>
+    <rdfs:label>Planned division command</rdfs:label>
+    <rdfs:label xml:lang="en">Planned division command</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/control_point.svg">
+    <rdfs:label>Control point</rdfs:label>
+    <skos:prefLabel>Control point</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Control point</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/evacuation.svg">
+    <rdfs:label>Evacuation</rdfs:label>
+    <skos:prefLabel>Evacuation</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Evacuation</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_control_point.svg">
+    <rdfs:label>Planned control point</rdfs:label>
+    <skos:prefLabel>Planned control point</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned control point</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
@@ -368,30 +410,58 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_FBRPL"/>
     <rdfs:label>Planned fire brigade</rdfs:label>
     <rdfs:label xml:lang="en">Planned fire brigade</rdfs:label>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_firemen_unit.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
     <skos:note>The presence of a public, private or volunteer organization with fire fighting capacity.</skos:note>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_firemen_unit.svg"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_firemen_unit.svg"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_firemen_unit.svg"/>
     <skos:prefLabel>Planned fire brigade</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="en">Planned fire brigade</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-ROAPL">
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_road_block.svg"/>
     <skos:prefLabel>Planned road block</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Planned road block</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_road_block.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_ROAPL"/>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_road_block.svg"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_road_block.svg"/>
     <rdfs:label>Planned road block</rdfs:label>
     <rdfs:label xml:lang="en">Planned road block</rdfs:label>
     <skos:note>A temporary installation set up to control or block traffic along a road.</skos:note>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_military.svg">
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_road_block.svg">
+    <rdfs:label>Planned road block</rdfs:label>
+    <skos:prefLabel>Planned road block</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned road block</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_military.svg">
     <rdfs:label>Planned Military</rdfs:label>
     <skos:prefLabel>Planned Military</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Planned Military</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_helicopter.svg">
+    <rdfs:label>Planned helicopter</rdfs:label>
+    <skos:prefLabel>Planned helicopter</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned helicopter</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_media.svg">
+    <rdfs:label>Planned media</rdfs:label>
+    <skos:prefLabel>Planned media</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned media</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_medical_services.svg">
+    <rdfs:label>Planned medical</rdfs:label>
+    <skos:prefLabel>Planned medical</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned medical</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
@@ -400,69 +470,69 @@
     <rdfs:label>INDIGO project operations</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/truck.svg">
-    <rdfs:label>Truck</rdfs:label>
-    <skos:prefLabel>Truck</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Truck</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_medical_services.svg">
+    <rdfs:label>Planned medical</rdfs:label>
+    <skos:prefLabel>Planned medical</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned medical</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/firemen_unit.svg">
-    <rdfs:label>Fire brigade</rdfs:label>
-    <skos:prefLabel>Fire brigade</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Fire brigade</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_truck.svg">
+    <rdfs:label>Planned truck</rdfs:label>
+    <skos:prefLabel>Planned truck</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned truck</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-CONPL">
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_control_point.svg"/>
     <skos:prefLabel>Planned control point</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Planned control point</skos:prefLabel>
     <rdfs:label>Planned control point</rdfs:label>
     <rdfs:label xml:lang="en">Planned control point</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_control_point.svg"/>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_control_point.svg"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_control_point.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_CONPL"/>
     <skos:note>A designated meeting place to be used after an emergency, natural disaster, or evacuation.</skos:note>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-MDIPL">
     <skos:prefLabel>Planned media</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Planned media</skos:prefLabel>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_media.svg"/>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_media.svg"/>
     <skos:note>An official media information center (CB) where information is obtained and then distributed via television, radio, newspaper, or social media.</skos:note>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_media.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_MDIPL"/>
     <rdfs:label>Planned media</rdfs:label>
     <rdfs:label xml:lang="en">Planned media</rdfs:label>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_media.svg"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/control_point.svg">
-    <rdfs:label>Control point</rdfs:label>
-    <skos:prefLabel>Control point</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Control point</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/police_unit.svg">
+    <rdfs:label>Police</rdfs:label>
+    <skos:prefLabel>Police</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Police</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/medical_services.svg">
-    <rdfs:label>Medical</rdfs:label>
-    <skos:prefLabel>Medical</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Medical</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_firemen_unit.svg">
+    <rdfs:label>Planned fire brigade</rdfs:label>
+    <skos:prefLabel>Planned fire brigade</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned fire brigade</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/military.svg">
-    <rdfs:label>Military</rdfs:label>
-    <skos:prefLabel>Military</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Military</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/division_command.svg">
+    <rdfs:label>Division command</rdfs:label>
+    <skos:prefLabel>Division command</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Division command</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/evacuation.svg">
-    <rdfs:label>Evacuation</rdfs:label>
-    <skos:prefLabel>Evacuation</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Evacuation</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/police_unit.svg">
+    <rdfs:label>Police</rdfs:label>
+    <skos:prefLabel>Police</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Police</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
@@ -474,44 +544,16 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-CON">
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/control_point.svg"/>
     <skos:note>A designated meeting place to be used after an emergency, natural disaster, or evacuation.</skos:note>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_CON"/>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/control_point.svg"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/control_point.svg"/>
     <skos:prefLabel>Control point</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Control point</skos:prefLabel>
     <rdfs:label>Control point</rdfs:label>
     <rdfs:label xml:lang="en">Control point</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/control_point.svg"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/car.svg">
-    <rdfs:label>Automobile</rdfs:label>
-    <skos:prefLabel>Automobile</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Automobile</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_road_block.svg">
-    <rdfs:label>Planned road block</rdfs:label>
-    <skos:prefLabel>Planned road block</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned road block</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_division_command.svg">
-    <rdfs:label>Planned division command</rdfs:label>
-    <skos:prefLabel>Planned division command</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned division command</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_control_point.svg">
-    <rdfs:label>Planned control point</rdfs:label>
-    <skos:prefLabel>Planned control point</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned control point</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_DIV">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-DIV"/>
@@ -520,22 +562,7 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/police_unit.svg">
-    <rdfs:label>Police</rdfs:label>
-    <skos:prefLabel>Police</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Police</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_control_point.svg">
-    <rdfs:label>Planned control point</rdfs:label>
-    <skos:prefLabel>Planned control point</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned control point</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-POLPL">
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_police_unit.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
     <skos:note>A constituted body of persons empowered by the state to enforce the law, protect property, and limit civil disorder.</skos:note>
     <rdfs:label>Planned police</rdfs:label>
@@ -543,13 +570,14 @@
     <skos:prefLabel>Planned police</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Planned police</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_POLPL"/>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_police_unit.svg"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_police_unit.svg"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_police_unit.svg"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/media.svg">
-    <rdfs:label>Media</rdfs:label>
-    <skos:prefLabel>Media</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Media</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/road_block.svg">
+    <rdfs:label>Road block</rdfs:label>
+    <skos:prefLabel>Road block</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Road block</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
@@ -567,36 +595,36 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/car.svg">
-    <rdfs:label>Automobile</rdfs:label>
-    <skos:prefLabel>Automobile</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Automobile</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/medical_services.svg">
-    <rdfs:label>Medical</rdfs:label>
-    <skos:prefLabel>Medical</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Medical</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_firemen_unit.svg">
+    <rdfs:label>Planned fire brigade</rdfs:label>
+    <skos:prefLabel>Planned fire brigade</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned fire brigade</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-MILPL">
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_military.svg"/>
     <skos:note>Available military services.</skos:note>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_military.svg"/>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_military.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_MILPL"/>
     <rdfs:label>Planned Military</rdfs:label>
     <rdfs:label xml:lang="en">Planned Military</rdfs:label>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_military.svg"/>
     <skos:prefLabel>Planned Military</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Planned Military</skos:prefLabel>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_media.svg">
-    <rdfs:label>Planned media</rdfs:label>
-    <skos:prefLabel>Planned media</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned media</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_evacuation.svg">
+    <rdfs:label>Planned evacuation</rdfs:label>
+    <skos:prefLabel>Planned evacuation</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned evacuation</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_car.svg">
+    <rdfs:label>Planned automobile</rdfs:label>
+    <skos:prefLabel>Planned automobile</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned automobile</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
@@ -608,28 +636,21 @@
     <skos:prefLabel>Road block</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Road block</skos:prefLabel>
     <skos:note>A temporary installation set up to control or block traffic along a road.</skos:note>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/road_block.svg"/>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/road_block.svg"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/road_block.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/road_block.svg"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-FBR">
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <rdfs:label xml:lang="en">Fire brigade</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_FBR"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/firemen_unit.svg"/>
     <skos:note>The presence of a public, private or volunteer organization with fire fighting capacity.</skos:note>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/firemen_unit.svg"/>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/firemen_unit.svg"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/firemen_unit.svg"/>
     <skos:prefLabel>Fire brigade</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Fire brigade</skos:prefLabel>
     <rdfs:label>Fire brigade</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_police_unit.svg">
-    <rdfs:label>Planned police</rdfs:label>
-    <skos:prefLabel>Planned police</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned police</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_DIVPL">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-DIVPL"/>
@@ -638,29 +659,36 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/helicopter.svg">
+    <rdfs:label>Helicopter</rdfs:label>
+    <skos:prefLabel>Helicopter</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Helicopter</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/firemen_unit.svg">
+    <rdfs:label>Fire brigade</rdfs:label>
+    <skos:prefLabel>Fire brigade</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Fire brigade</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-MEDPL">
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_medical_services.svg"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_medical_services.svg"/>
     <skos:prefLabel>Planned medical</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Planned medical</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_medical_services.svg"/>
     <skos:note>Available medical services.</skos:note>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_MEDPL"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_medical_services.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
     <rdfs:label>Planned medical</rdfs:label>
     <rdfs:label xml:lang="en">Planned medical</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_car.svg">
-    <rdfs:label>Planned automobile</rdfs:label>
-    <skos:prefLabel>Planned automobile</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned automobile</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_police_unit.svg">
-    <rdfs:label>Planned police</rdfs:label>
-    <skos:prefLabel>Planned police</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned police</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_military.svg">
+    <rdfs:label>Planned Military</rdfs:label>
+    <skos:prefLabel>Planned Military</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned Military</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
@@ -671,17 +699,17 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_medical_services.svg">
-    <rdfs:label>Planned medical</rdfs:label>
-    <skos:prefLabel>Planned medical</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned medical</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/media.svg">
+    <rdfs:label>Media</rdfs:label>
+    <skos:prefLabel>Media</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Media</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_truck.svg">
-    <rdfs:label>Planned truck</rdfs:label>
-    <skos:prefLabel>Planned truck</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned truck</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/military.svg">
+    <rdfs:label>Military</rdfs:label>
+    <skos:prefLabel>Military</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Military</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
@@ -699,17 +727,17 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/evacuation.svg">
-    <rdfs:label>Evacuation</rdfs:label>
-    <skos:prefLabel>Evacuation</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Evacuation</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/car.svg">
+    <rdfs:label>Automobile</rdfs:label>
+    <skos:prefLabel>Automobile</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Automobile</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/helicopter.svg">
-    <rdfs:label>Helicopter</rdfs:label>
-    <skos:prefLabel>Helicopter</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Helicopter</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/military.svg">
+    <rdfs:label>Military</rdfs:label>
+    <skos:prefLabel>Military</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Military</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
@@ -720,13 +748,6 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_car.svg">
-    <rdfs:label>Planned automobile</rdfs:label>
-    <skos:prefLabel>Planned automobile</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned automobile</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_CON">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-CON"/>
     <rdfs:label>OP-CON</rdfs:label>
@@ -734,43 +755,36 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/control_point.svg">
-    <rdfs:label>Control point</rdfs:label>
-    <skos:prefLabel>Control point</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Control point</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_truck.svg">
-    <rdfs:label>Planned truck</rdfs:label>
-    <skos:prefLabel>Planned truck</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned truck</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/helicopter.svg">
+    <rdfs:label>Helicopter</rdfs:label>
+    <skos:prefLabel>Helicopter</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Helicopter</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_OPERATIONS_OP-DIV">
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/division_command.svg"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/operations/division_command.svg"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/division_command.svg"/>
     <rdfs:label>Division command</rdfs:label>
     <rdfs:label xml:lang="en">Division command</rdfs:label>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_DIV"/>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/division_command.svg"/>
     <skos:note>The location at an incident from which the Division Commander operates.</skos:note>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel>Division command</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Division command</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_division_command.svg">
-    <rdfs:label>Planned division command</rdfs:label>
-    <skos:prefLabel>Planned division command</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned division command</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/evacuation.svg">
+    <rdfs:label>Evacuation</rdfs:label>
+    <skos:prefLabel>Evacuation</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Evacuation</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/operations/firemen_unit.svg">
-    <rdfs:label>Fire brigade</rdfs:label>
-    <skos:prefLabel>Fire brigade</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Fire brigade</skos:prefLabel>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_media.svg">
+    <rdfs:label>Planned media</rdfs:label>
+    <skos:prefLabel>Planned media</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Planned media</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
@@ -779,40 +793,26 @@
     <skos:prefLabel xml:lang="en">Planned truck</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_OPERATIONS_CODE_OP_TRUPL"/>
     <skos:note>A wheeled motor vehicle designed to transport cargo and which carries its own engine or motor.</skos:note>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//color/planned_operations/planned_truck.svg"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_truck.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectOperationClassification"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/planned_operations/planned_truck.svg"/>
     <rdfs:label xml:lang="en">Planned truck</rdfs:label>
     <rdfs:label>Planned truck</rdfs:label>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/planned_operations/planned_truck.svg"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGOprojectSymbolset">
-    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/planned_operations/planned_military.svg">
-    <rdfs:label>Planned Military</rdfs:label>
-    <skos:prefLabel>Planned Military</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Planned Military</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGOprojectCodeList">
-    <skos:prefLabel>INDIGO project codes</skos:prefLabel>
-    <rdfs:label>INDIGO project codes</rdfs:label>
-    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/truck.svg">
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/operations/truck.svg">
     <rdfs:label>Truck</rdfs:label>
     <skos:prefLabel>Truck</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Truck</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo//bnw/operations/division_command.svg">
-    <rdfs:label>Division command</rdfs:label>
-    <skos:prefLabel>Division command</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Division command</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGOprojectSymbolset">
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGOprojectCodeList">
+    <skos:prefLabel>INDIGO project codes</skos:prefLabel>
+    <rdfs:label>INDIGO project codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
   </rdf:Description>
 </rdf:RDF>
