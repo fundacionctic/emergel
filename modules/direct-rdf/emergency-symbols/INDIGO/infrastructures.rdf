@@ -59,14 +59,14 @@
     <skos:prefLabel>Electricity point</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Electricity point</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">punt d'electricitat</skos:prefLabel>
-    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/electrecity_point.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_ELE"/>
     <skos:prefLabel xml:lang="it">punto di alimentazione elettrica</skos:prefLabel>
     <skos:prefLabel xml:lang="fr">point d'éléctricité</skos:prefLabel>
-    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/electrecity_point.svg"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/electricity_point.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectInfrastructureClassification"/>
     <rdfs:label xml:lang="en">Electricity point</rdfs:label>
     <rdfs:label>Electricity point</rdfs:label>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/electricity_point.svg"/>
     <skos:note>A point where electricity is generated.</skos:note>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
@@ -154,17 +154,17 @@
     <rdfs:label xml:lang="ca">INDIGO project: infraestructures</rdfs:label>
     <rdfs:label xml:lang="fr">INDIGO project: infrastructures</rdfs:label>
   </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/electricity_point.svg">
+    <rdfs:label>Electricity point</rdfs:label>
+    <skos:prefLabel>Electricity point</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Electricity point</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/fire_brigade.svg">
     <rdfs:label>Fire brigade</rdfs:label>
     <skos:prefLabel>Fire brigade</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Fire brigade</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/bnw/infrastructures/electrecity_point.svg">
-    <rdfs:label>Electricity point</rdfs:label>
-    <skos:prefLabel>Electricity point</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Electricity point</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
@@ -249,13 +249,6 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectCodeList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/electrecity_point.svg">
-    <rdfs:label>Electricity point</rdfs:label>
-    <skos:prefLabel>Electricity point</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">Electricity point</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
-    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_CODE_INF_ELE">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#INDIGO_INFRASTRUCTURE_INF-ELE"/>
     <rdfs:label>INF-ELE</rdfs:label>
@@ -281,6 +274,13 @@
     <rdfs:label>Military authorities</rdfs:label>
     <skos:prefLabel>Military authorities</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Military authorities</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
+    <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/indigo/color/infrastructures/electricity_point.svg">
+    <rdfs:label>Electricity point</rdfs:label>
+    <skos:prefLabel>Electricity point</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Electricity point</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#INDIGOprojectSymbolset"/>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
