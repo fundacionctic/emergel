@@ -1,0 +1,99 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix emergelModules: <http://purl.org/emergel/modules#> .
+@prefix emergel: <http://purl.org/emergel/core#> .
+
+ 
+  emergel:AviationAccident skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INAIR> ;
+                           skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIAIR> .
+  
+  emergel:RoadTrafficAccident skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INAUT> ;
+                              skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIAUT> ;
+                              skos:related <http://purl.org/emergel/modules#UK_EMERGENCY_CONCEPT_RoadTrafficCollision> .
+  
+  emergel:Derailment skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INTRA> ;
+                     skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RITRA> .
+  
+  emergel:CurveDerailment skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INTRA> ;
+                          skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RITRA> .
+
+  emergel:JunctionDerailment skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INTRA> ;
+                             skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RITRA> .
+  
+  emergel:PlainTrackDerailment skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INTRA> ;
+                               skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RITRA> .
+  
+  emergel:TrainWreck skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INTRA> ;
+                     skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RITRA> .
+
+  emergel:ShipAccident skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INMAR> ;
+                       skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIMAR> .
+
+  emergel:ShipSinking skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INMAR> ;
+                      skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIMAR> .
+
+  emergel:ShipCapsizing skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INMAR> ;
+                        skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIMAR> .  
+  
+  emergel:ShipCollision skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INMAR>;
+                        skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIMAR>.
+  
+  emergel:ShipFire skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INMAR> ;
+                   skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIMAR> ;
+                   skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INFIR> .
+    
+  emergel:ShipGrounding skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INMAR> ;
+                        skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIMAR>.
+
+  emergel:IcebergCollision skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INMAR> ;
+                           skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIMAR>.
+  
+  emergel:WhaleCollision skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INMAR> ;
+                         skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIMAR>.
+  
+  emergel:EarthQuake skos:related <http://purl.org/emergel/modules#DARIUS_PROJECT_HAZARD_earthquake> ;
+                     skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIEAR> ;
+                     skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INEAR> .
+  
+  emergel:FireAndExplosion skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INFIR> ;
+                           skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIFIR> ;
+                           skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIEXP> ;
+                           skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INEXP> . 
+  
+  emergel:Fire skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INFIR> ;
+               skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIFIR> . 
+
+  emergel:Moorfire skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INFIR> ;
+                   skos:related <hhttp://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIFIR> . 
+
+  emergel:Wildfire skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INFIR> ;
+                   skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIFIR> . 
+
+  emergel:Flood skos:related <http://purl.org/emergel/modules#DARIUS_PROJECT_HAZARD_flooding> ;
+                skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INFLO> ;
+                skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIFLO> ;
+                skos:related <http://purl.org/emergel/modules#UK_EMERGENCY_CONCEPT_Flood> .
+
+  emergel:Storm skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INHUR> ;
+                skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIHUR> . 
+
+  emergel:Tornado skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INHUR> ;
+                  skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIHUR> . 
+
+  emergel:Drought skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INWAT> ;
+                  skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RIWAT> .
+
+  emergel:ChemicalAccident skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INCHE> ;
+                           skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RICHE> ;
+                           skos:related <http://purl.org/emergel/modules#UK_EMERGENCY_CONCEPT_Chemicalrelease> ;
+                           skos:related <http://purl.org/emergel/modules#DARIUS_PROJECT_HAZARD_chemical> .
+
+  emergel:NuclearAccident  skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_INNUC> ;
+                           skos:related <http://purl.org/emergel/modules#INDIGO_INCIDENTS_RISKS_RINUC> ;
+                           skos:related <http://purl.org/emergel/modules#DARIUS_PROJECT_HAZARD_radiological> ;
+                        skos:related <http://purl.org/emergel/modules#UK_EMERGENCY_CONCEPT_CivialnuclearPowerStationGreenalert> ;
+                        skos:related <http://purl.org/emergel/modules#UK_EMERGENCY_CONCEPT_CivilNuclearPowerStationAmberalert> ;
+                        skos:related <http://purl.org/emergel/modules#UK_EMERGENCY_CONCEPT_CivilNuclearPowerStationRedalert> ;
+                        skos:related <http://purl.org/emergel/modules#UK_EMERGENCY_CONCEPT_Radiation> .
