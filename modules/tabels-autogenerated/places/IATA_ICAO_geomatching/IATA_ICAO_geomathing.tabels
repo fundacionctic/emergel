@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ICAOCode,?ICAOFir,?ICAOLabel,?IATACode,?IATACountry,?IATALabel,?ISONumber,?ISOLabel,?ISOCode,?FIPSCountry,?Ceufreetrade,?Customsunion,?EUcustoms,?Eu,?Eurozone,?Schengen,?Eueconomic,?Monetaryagreement,?CouncilEu,?Eufreetrade] IN horizontal 
+    MATCH [?ICAOCode,?ICAOFir,?ICAOLabel,?IATACode,?IATACountry,?IATALabel,?ISONumber,?ISOLabel,?ISOCode,?FIPSCountry,?Ceufreetrade,?Customsunion,?EUcustoms,?Eu,?Eurozone,?Schengen,?Eueconomic,?Monetaryagreement,?CouncilEu,?Eufreetrade,?Mercosur] IN horizontal 
   
   WHEN not matches(?ISOCode,"") DO
     LET ?ISOResource = resource(?ISOCode,euCountry)
@@ -47,7 +47,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
    WHEN not matches(?CouncilEu,"") DO
     LET ?ISOResourceCouncil = resource(?ISOCode,euCountry);
    WHEN not matches(?Eufreetrade,"") DO
-    LET ?ISOResourceEUfree = resource(?ISOCode,euCountry)                                   
+    LET ?ISOResourceEUfree = resource(?ISOCode,euCountry)  
+   WHEN not matches(?Mercosur,"") DO
+    LET ?ISOResourceMercosur = resource(?ISOCode,euCountry)                                   
   }
 
   
@@ -97,6 +99,16 @@ CONSTRUCT {
     emergelModules:EuropeanFreeTradeAssociationList a emergelModules:Country ;
                                       skos:prefLabel "European Free Trade Association";
                                       rdfs:label "European Free Trade Association" .
+
+    emergelModules:MercosurList a emergelModules:Country ;
+                                      skos:prefLabel "Southern Common Market"@en ;
+                                      rdfs:label "Southern Common Market"@en ;
+                                      skos:prefLabel "Ñemby Ñemuha"@gn ;
+                                      rdfs:label "Ñemby Ñemuha"@gn ;
+                                      skos:prefLabel "Mercado Comum do Sul"@pt ;
+                                      rdfs:label "Mercado Comum do Sul"@pt ;
+                                      skos:prefLabel "Mercado Común del Sur"@es ;
+                                      rdfs:label "Mercado Común del Sur"@es .                                  
   
     emergelModules:ISOALPHA3CountryClassification a emergelModules:Country ;
                                       skos:prefLabel "ISO 3166-1 ALPHA-3 country designators";
@@ -245,4 +257,9 @@ CONSTRUCT
 CONSTRUCT
 {
   ?ISOResourceEUfree skos:inScheme emergelModules:EuropeanFreeTradeAssociationList
+}
+
+CONSTRUCT
+{
+  ?ISOResourceMercosur skos:inScheme emergelModules:MercosurList
 }
