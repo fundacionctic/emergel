@@ -47,7 +47,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
    WHEN not matches(?CouncilEu,"") DO
     LET ?ISOResourceCouncil = resource(?ISOCode,euCountry);
    WHEN not matches(?Eufreetrade,"") DO
-    LET ?ISOResourceEUfree = resource(?ISOCode,euCountry)  
+    LET ?ISOResourceEUfree = resource(?ISOCode,euCountry); 
    WHEN not matches(?Mercosur,"") DO
     LET ?ISOResourceMercosur = resource(?ISOCode,euCountry)                                   
   }
