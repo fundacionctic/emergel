@@ -13,9 +13,10 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_SN">
     <skos:prefLabel xml:lang="pfl">Saksä</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
-    <skos:prefLabel xml:lang="als">Saxe</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Saxe</skos:prefLabel>
     <rdfs:label>Sachsen</rdfs:label>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_SN"/>
+    <skos:prefLabel xml:lang="yi">סאקסאניע</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
     <skos:prefLabel xml:lang="de">Sachsen</skos:prefLabel>
     <skos:prefLabel xml:lang="da">Sachsen</skos:prefLabel>
@@ -32,6 +33,7 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
     <skos:prefLabel xml:lang="pfl">Balin</skos:prefLabel>
+    <skos:prefLabel xml:lang="yi">בערלין</skos:prefLabel>
     <skos:prefLabel xml:lang="dsb">Barliń</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_BE"/>
     <skos:prefLabel xml:lang="nds">Berlin</skos:prefLabel>
@@ -40,7 +42,7 @@
     <skos:prefLabel xml:lang="de">Berlin</skos:prefLabel>
     <skos:prefLabel xml:lang="da">Berlin</skos:prefLabel>
     <skos:prefLabel xml:lang="bar">Berlin</skos:prefLabel>
-    <skos:prefLabel xml:lang="als">Berlin</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Berlin</skos:prefLabel>
     <skos:prefLabel>Berlin</skos:prefLabel>
     <skos:prefLabel xml:lang="ksh">Berlin</skos:prefLabel>
   </rdf:Description>
@@ -61,15 +63,17 @@
     <skos:prefLabel xml:lang="nds">Sassen-Anholt</skos:prefLabel>
     <skos:prefLabel xml:lang="hsb">Saksko-Anhaltska</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:prefLabel xml:lang="als">Saxe-Ahalt</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Saxe-Ahalt</skos:prefLabel>
     <rdfs:label>Sachsen-Anhalt</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
     <skos:prefLabel xml:lang="pfl">Saksä-Aahald</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_ST"/>
     <skos:prefLabel xml:lang="dsb">Sakska-Anhaltska</skos:prefLabel>
+    <skos:prefLabel xml:lang="yi">סאקסאניע-אנהאלט</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_BW">
-    <skos:prefLabel xml:lang="als">Bade-Württeberg</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Bade-Württeberg</skos:prefLabel>
+    <skos:prefLabel xml:lang="yi">באדן-ווירטמבורג</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_BW"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
     <skos:prefLabel xml:lang="nds">Baden-Württemberg</skos:prefLabel>
@@ -92,11 +96,12 @@
     <skos:prefLabel xml:lang="nds">Bayern</skos:prefLabel>
     <skos:prefLabel xml:lang="de">Bayern</skos:prefLabel>
     <skos:prefLabel xml:lang="da">Bayern</skos:prefLabel>
-    <skos:prefLabel xml:lang="als">Bayern</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Bayern</skos:prefLabel>
     <skos:prefLabel>Bayern</skos:prefLabel>
     <skos:prefLabel xml:lang="ksh">Bayern</skos:prefLabel>
     <skos:prefLabel xml:lang="pfl">Bayan</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_BY"/>
+    <skos:prefLabel xml:lang="yi">בייערן</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
     <skos:prefLabel xml:lang="hsb">Bayerska</skos:prefLabel>
     <skos:prefLabel xml:lang="dsb">Bayerska</skos:prefLabel>
@@ -104,8 +109,12 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DEStateISOCodeList">
-    <skos:prefLabel>German state ISO codes</skos:prefLabel>
-    <rdfs:label>German state ISO codes</rdfs:label>
+    <skos:prefLabel xml:lang="de">Liste der ISO-3166-2-Codes für Deutschland</skos:prefLabel>
+    <rdfs:label xml:lang="de">Liste der ISO-3166-2-Codes für Deutschland</rdfs:label>
+    <skos:prefLabel xml:lang="bar">ISO 3166-2-Codes fia Deitschland</skos:prefLabel>
+    <rdfs:label xml:lang="bar">ISO 3166-2-Codes fia Deitschland</rdfs:label>
+    <skos:prefLabel xml:lang="en">German state ISO codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">German state ISO codes</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_MV">
@@ -122,8 +131,9 @@
     <rdfs:label>Schleswig-Holstein</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="da">Slesvig-Holsten</skos:prefLabel>
-    <skos:prefLabel xml:lang="als">Schleswig-Holstei</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Schleswig-Holstei</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel xml:lang="yi">שלעזוויג-האלשטיין</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_SH"/>
     <skos:prefLabel xml:lang="hsb">Schleswigsko-Holsteinska</skos:prefLabel>
     <skos:prefLabel xml:lang="de">Schleswig-Holstein</skos:prefLabel>
@@ -155,7 +165,7 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_HE">
     <skos:prefLabel xml:lang="pfl">Hesse</skos:prefLabel>
-    <skos:prefLabel xml:lang="als">Hesse</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Hesse</skos:prefLabel>
     <skos:prefLabel xml:lang="nds">Hessen</skos:prefLabel>
     <skos:prefLabel xml:lang="de">Hessen</skos:prefLabel>
     <skos:prefLabel xml:lang="da">Hessen</skos:prefLabel>
@@ -164,6 +174,7 @@
     <skos:prefLabel xml:lang="hsb">Hessenska</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
     <skos:prefLabel xml:lang="bar">Hessn</skos:prefLabel>
+    <skos:prefLabel xml:lang="yi">העסע</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <rdfs:label>Hessen</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
@@ -185,6 +196,7 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_SL">
+    <skos:prefLabel xml:lang="yi">זארלאנד</skos:prefLabel>
     <rdfs:label>Saarland</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="pfl">Saarlond</skos:prefLabel>
@@ -195,7 +207,7 @@
     <skos:prefLabel xml:lang="de">Saarland</skos:prefLabel>
     <skos:prefLabel xml:lang="da">Saarland</skos:prefLabel>
     <skos:prefLabel xml:lang="bar">Saarland</skos:prefLabel>
-    <skos:prefLabel xml:lang="als">Saarland</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Saarland</skos:prefLabel>
     <skos:prefLabel>Saarland</skos:prefLabel>
     <skos:prefLabel xml:lang="ksh">Saarland</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
@@ -207,19 +219,20 @@
     <skos:prefLabel xml:lang="de">Brandenburg</skos:prefLabel>
     <skos:prefLabel xml:lang="da">Brandenburg</skos:prefLabel>
     <skos:prefLabel xml:lang="bar">Brandenburg</skos:prefLabel>
+    <skos:prefLabel xml:lang="yi">בראנדנבורג</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_BB"/>
     <skos:prefLabel xml:lang="hsb">Braniborska</skos:prefLabel>
     <rdfs:label>Brandenburg</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="pfl">Brandebursch</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
-    <skos:prefLabel xml:lang="als">Brandeburg</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Brandeburg</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
     <skos:prefLabel xml:lang="nds">Brannenborg</skos:prefLabel>
     <skos:prefLabel xml:lang="dsb">Bramborska</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_TH">
-    <skos:prefLabel xml:lang="als">Thüringe</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Thüringe</skos:prefLabel>
     <skos:prefLabel xml:lang="nds">Döringen</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
     <skos:prefLabel xml:lang="bar">Thüringen</skos:prefLabel>
@@ -233,6 +246,7 @@
     <skos:prefLabel xml:lang="pfl">Tiiringä</skos:prefLabel>
     <skos:prefLabel xml:lang="hsb">Durinska</skos:prefLabel>
     <skos:prefLabel xml:lang="dsb">Durinska</skos:prefLabel>
+    <skos:prefLabel xml:lang="yi">טורינגיע</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_SL">
@@ -245,12 +259,13 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_HH">
     <rdfs:label>Hamburg</rdfs:label>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel xml:lang="yi">האמבורג</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="hsb">Hamburg</skos:prefLabel>
     <skos:prefLabel xml:lang="dsb">Hamburg</skos:prefLabel>
     <skos:prefLabel xml:lang="de">Hamburg</skos:prefLabel>
     <skos:prefLabel xml:lang="bar">Hamburg</skos:prefLabel>
-    <skos:prefLabel xml:lang="als">Hamburg</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Hamburg</skos:prefLabel>
     <skos:prefLabel>Hamburg</skos:prefLabel>
     <skos:prefLabel xml:lang="ksh">Hamburg</skos:prefLabel>
     <skos:prefLabel xml:lang="nds">Hamborg</skos:prefLabel>
@@ -277,9 +292,10 @@
     <skos:prefLabel xml:lang="ksh">Mecklenburg-Vorpommern</skos:prefLabel>
     <skos:prefLabel xml:lang="de">Mecklenburg-Vorpommern</skos:prefLabel>
     <skos:prefLabel xml:lang="pfl">Megglebursch-Vorpommre</skos:prefLabel>
-    <skos:prefLabel xml:lang="als">Meckleburg-Vorpommre</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Meckleburg-Vorpommre</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_MV"/>
     <skos:prefLabel xml:lang="hsb">Mecklenburgsko-Předpomorska</skos:prefLabel>
+    <skos:prefLabel xml:lang="yi">מעקלענבורג-מערב פאמעראניע</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
   </rdf:Description>
@@ -327,9 +343,10 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
     <skos:prefLabel xml:lang="pfl">Nidasaksä</skos:prefLabel>
     <rdfs:label>Niedersachsen</rdfs:label>
-    <skos:prefLabel xml:lang="als">Nidersaxe</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Nidersaxe</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Lower Saxony</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_NI"/>
+    <skos:prefLabel xml:lang="yi">אונטער סאקסאניע</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="hsb">Delnja Sakska</skos:prefLabel>
     <skos:prefLabel xml:lang="de">Niedersachsen</skos:prefLabel>
@@ -341,6 +358,7 @@
     <skos:prefLabel xml:lang="nds">Neddersassen</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_NW">
+    <skos:prefLabel xml:lang="yi">נארד ריין-וועסטפאליע</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="pfl">Nordrhoi-Weschdfaale</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
@@ -351,7 +369,7 @@
     <skos:prefLabel xml:lang="bar">Nordrhein-Westfalen</skos:prefLabel>
     <skos:prefLabel>Nordrhein-Westfalen</skos:prefLabel>
     <skos:prefLabel xml:lang="ksh">Nordrhein-Westfalen</skos:prefLabel>
-    <skos:prefLabel xml:lang="als">Nordrhi-Westfale</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Nordrhi-Westfale</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_NW"/>
     <rdfs:label>Nordrhein-Westfalen</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
@@ -379,13 +397,20 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DEStateList">
-    <skos:prefLabel>German states</skos:prefLabel>
-    <rdfs:label>German states</rdfs:label>
+    <skos:prefLabel xml:lang="ksh">Bundesländer en Dütschland</skos:prefLabel>
+    <rdfs:label xml:lang="ksh">Bundesländer en Dütschland</rdfs:label>
+    <skos:prefLabel xml:lang="de">Bundesländer</skos:prefLabel>
+    <rdfs:label xml:lang="de">Bundesländer</rdfs:label>
+    <skos:prefLabel xml:lang="en">States of Germany</skos:prefLabel>
+    <rdfs:label xml:lang="en">States of Germany</rdfs:label>
+    <skos:prefLabel>States of Germany</skos:prefLabel>
+    <rdfs:label>States of Germany</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_HB">
-    <skos:prefLabel xml:lang="als">Breme</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Breme</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_HB"/>
+    <skos:prefLabel xml:lang="yi">ברעמען</skos:prefLabel>
     <rdfs:label>Bremen</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
     <skos:prefLabel xml:lang="pfl">Bremä</skos:prefLabel>
@@ -403,7 +428,7 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_RP">
     <skos:prefLabel xml:lang="nds">Rhienland-Palz</skos:prefLabel>
     <skos:prefLabel xml:lang="de">Rheinland-Pfalz</skos:prefLabel>
-    <skos:prefLabel xml:lang="als">Rhiland-Pfalz</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Rhiland-Pfalz</skos:prefLabel>
     <skos:prefLabel xml:lang="da">Rheinland-Pfalz</skos:prefLabel>
     <skos:prefLabel xml:lang="bar">Rheinland-Pfalz</skos:prefLabel>
     <skos:prefLabel>Rheinland-Pfalz</skos:prefLabel>
@@ -411,6 +436,7 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
     <skos:prefLabel xml:lang="dsb">Rheinland-Pfalcojska</skos:prefLabel>
+    <skos:prefLabel xml:lang="yi">ריינלאנד-פאלץ</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="hsb">Porynsko-Pfalca</skos:prefLabel>
     <skos:prefLabel xml:lang="pfl">Rhoilond-Palz midde Palz</skos:prefLabel>
