@@ -1,45 +1,35 @@
 <rdf:RDF
-    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
     xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
     xmlns:project="http://idi.fundacionctic.org/tabels/project/HRVregions/"
     xmlns:dcat="http://www.w3.org/ns/dcat#"
     xmlns:emergelModules="http://purl.org/emergel/modules#"
     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
     xmlns:dct="http://purl.org/dc/terms/"
     xmlns:my="http://idi.fundacionctic.org/tabels/project/HRVregions/resource/"
+    xmlns:nuts="http://nuts.geovocab.org/id/"
     xmlns:emergel="http://purl.org/emergel/core#"
-    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
-    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" > 
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_09">
     <skos:prefLabel xml:lang="bs">Ličko-senjska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Ličko-senjska županija</skos:prefLabel>
     <skos:prefLabel>Ličko-senjska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="sh">Ličko-senjska</skos:prefLabel>
     <rdfs:label>Ličko-senjska županija</rdfs:label>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR032"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_09"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="it">Regione della Lika e di Segna</skos:prefLabel>
     <skos:prefLabel xml:lang="cs">Ličko-senjska županija (Gospić)</skos:prefLabel>
     <skos:prefLabel xml:lang="hu">Lika-Zengg megye</skos:prefLabel>
     <skos:prefLabel xml:lang="sr">Личко-сењска жупанија</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr-Glag">Ⰾⰹⱍⰽⱁ-ⱄⰵⱀⱄⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <skos:prefLabel xml:lang="vec">Rejon de ła Lika e de Segna</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR032"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
     <skos:prefLabel xml:lang="si">Ličko-senjska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="mk">Личко-сењска</skos:prefLabel>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR03">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR033"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR035"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR032"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR037"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR034"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR036"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR031"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_18">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_18"/>
@@ -49,15 +39,16 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_21">
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR041"/>
     <skos:prefLabel xml:lang="cs">Záhřeb (Zagreb)</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR041"/>
     <rdfs:label>Grad Zagreb</rdfs:label>
     <skos:prefLabel xml:lang="hu">Zágráb város</skos:prefLabel>
+    <skos:prefLabel xml:lang="sh">Grad Zagreb</skos:prefLabel>
     <skos:prefLabel xml:lang="bs">Grad Zagreb</skos:prefLabel>
     <skos:prefLabel xml:lang="mk">Загреб</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr-Glag">Ⰳⱃⰰⰴ Ⰸⰰⰳⱃⰵⰱ</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Grad Zagreb</skos:prefLabel>
     <skos:prefLabel>Grad Zagreb</skos:prefLabel>
-    <skos:prefLabel xml:lang="sh">Grad Zagreb</skos:prefLabel>
     <skos:prefLabel xml:lang="vec">Çità de Zagavria</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
@@ -67,33 +58,58 @@
     <skos:prefLabel xml:lang="it">Zagabria</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_21"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR03">
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR033"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR036"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR035"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR032"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR037"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR031"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR034"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HRRegionISOCodeList">
     <skos:prefLabel>Croatian county ISO codes</skos:prefLabel>
     <rdfs:label>Croatian county ISO codes</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR044">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR04"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_05"/>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR0">
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR03"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR04E"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR04A"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR04"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR033"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR036"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR04B"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR043"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR046"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR049"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR04D"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR032"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS1CodeList"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR035"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR042"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR045"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR048"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR041"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR048">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR04"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_10"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR04C"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR031"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR034"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR037"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR044"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR047"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_11">
     <skos:prefLabel xml:lang="vec">Rejon de Požega e de ła Slavonia</skos:prefLabel>
     <skos:prefLabel xml:lang="sr">Пожешко-славонска жупанија</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR049"/>
     <skos:prefLabel xml:lang="si">Požeško-slavonska županija</skos:prefLabel>
-    <skos:prefLabel>Požeško-slavonska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="bs">Požeško-slavonska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Požeško-slavonska županija</skos:prefLabel>
+    <skos:prefLabel>Požeško-slavonska županija</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr-Glag">Ⱂⱁⱗⰵⱎⰽⱁ-ⱄⰾⰰⰲⱁⱀⱄⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <rdfs:label>Požeško-slavonska županija</rdfs:label>
     <skos:prefLabel xml:lang="mk">Пожешко-славонска</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
@@ -104,17 +120,19 @@
     <skos:prefLabel xml:lang="hu">Pozsega-Szlavónia megye</skos:prefLabel>
     <skos:prefLabel xml:lang="it">Regione di Požega e della Slavonia</skos:prefLabel>
     <skos:prefLabel xml:lang="cs">Požeško-slavonska županija (Požega)</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR049"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_19">
     <skos:prefLabel xml:lang="cs">Dubrovačko-neretvanska županija (Dubrovnik)</skos:prefLabel>
     <skos:prefLabel xml:lang="mk">Дубровничко-неретванска</skos:prefLabel>
     <skos:prefLabel xml:lang="si">Dubrovniško-neretvanska županija</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr-Glag">Ⰴⱆⰱⱃⱁⰲⰰⱋⰽⱁ-ⱀⰵⱃⰵⱅⰲⰰⱀⱄⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <skos:prefLabel xml:lang="sh">Dubrovačko-neretvanska</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR037"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
     <skos:prefLabel xml:lang="hu">Dubrovnik-Neretva megye</skos:prefLabel>
     <skos:prefLabel xml:lang="it">Regione raguseo-narentana</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR037"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_19"/>
     <skos:prefLabel xml:lang="bs">Dubrovačko-neretvanska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Dubrovačko-neretvanska županija</skos:prefLabel>
@@ -124,11 +142,25 @@
     <skos:prefLabel xml:lang="vec">Rejon raguxeo-narentana</skos:prefLabel>
     <skos:prefLabel xml:lang="sr">Дубровачко-неретванска жупанија</skos:prefLabel>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR037">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR03"/>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR046">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR04"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_19"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_20"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR032">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_09"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR04C">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR04"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_16"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_08">
@@ -139,6 +171,7 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_04">
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR04D"/>
     <skos:prefLabel xml:lang="it">Regione di Karlovac</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
     <rdfs:label>Karlovačka županija</rdfs:label>
@@ -151,11 +184,11 @@
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
     <skos:prefLabel xml:lang="sh">Karlovačka</skos:prefLabel>
     <skos:prefLabel xml:lang="vec">Rejon de Karlovac</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr-Glag">Ⰽⰰⱃⰾⱁⰲⰰⱍⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <skos:prefLabel xml:lang="mk">Карловачка</skos:prefLabel>
     <skos:prefLabel xml:lang="sr">Карловачка жупанија</skos:prefLabel>
     <skos:prefLabel xml:lang="cs">Karlovačka županija (Karlovac)</skos:prefLabel>
     <skos:prefLabel xml:lang="hu">Károlyváros megye</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04D"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HRRegionList">
     <skos:prefLabel>Counties of Croatia</skos:prefLabel>
@@ -170,6 +203,7 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_14">
+    <skos:prefLabel xml:lang="hr-Glag">Ⱁⱄⰺⰵⱍⰽⱁ-ⰱⰰⱃⰰⱀⱄⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <skos:prefLabel xml:lang="it">Regione di Osijek e della Baranja</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
     <skos:prefLabel xml:lang="si">Osješko-baranjska županija</skos:prefLabel>
@@ -182,10 +216,10 @@
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
     <skos:prefLabel xml:lang="cs">Osječko-baranjska županija (Osijek)</skos:prefLabel>
     <skos:prefLabel xml:lang="mk">Осиечко-барањска</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04B"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_14"/>
     <rdfs:label>Osječko-baranjska županija</rdfs:label>
     <skos:prefLabel xml:lang="vec">Rejon de Osijek e de ła Baranja</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR04B"/>
     <skos:prefLabel xml:lang="sh">Osječko-baranjska</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_13">
@@ -195,45 +229,18 @@
     <rdfs:label>HR-13</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0">
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR04"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR031"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR034"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR036"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR044"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04D"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR046"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR049"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR03"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR033"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR041"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04A"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR035"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR043"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04C"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR048"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR032"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS1CodeList"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR037"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04B"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR042"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR045"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04E"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR047"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04C">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR04"/>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR042">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR04"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_16"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_01"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR033">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR03"/>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR036">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR03"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_13"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_18"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_17">
@@ -246,35 +253,41 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_08">
     <skos:prefLabel xml:lang="it">Regione litoraneo-montana</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR031"/>
     <skos:prefLabel xml:lang="si">Primorsko-goranska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="bs">Primorsko-goranska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Primorsko-goranska županija</skos:prefLabel>
     <skos:prefLabel>Primorsko-goranska županija</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
+    <skos:prefLabel xml:lang="hr-Glag">Ⱂⱃⰹⰿⱁⱃⱄⰽⱁ-ⰳⱁⱃⰰⱀⱄⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_08"/>
     <skos:prefLabel xml:lang="sr">Приморско-горанска жупанија</skos:prefLabel>
     <skos:prefLabel xml:lang="sh">Primorsko-goranska</skos:prefLabel>
     <skos:prefLabel xml:lang="cs">Primorsko-goranska županija (Rijeka)</skos:prefLabel>
     <skos:prefLabel xml:lang="mk">Приморско-горанска  </skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR031"/>
     <skos:prefLabel xml:lang="hu">Tengermellék-Hegyvidék megye</skos:prefLabel>
     <rdfs:label>Primorsko-goranska županija</rdfs:label>
     <skos:prefLabel xml:lang="vec">Rejon łitoraneo-montana</skos:prefLabel>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR045">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR04"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_06"/>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR04">
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR044"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR04B"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR047"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR04A"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR046"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR04D"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR041"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR04C"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR043"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR049"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR049">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR04"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_11"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR042"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR048"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR04E"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:narrower rdf:resource="http://nuts.geovocab.org/id/HR045"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_18">
     <skos:prefLabel xml:lang="mk">Истарска</skos:prefLabel>
@@ -283,7 +296,6 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="sr">Истарска жупанија</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR036"/>
     <skos:prefLabel xml:lang="vec">Rejon istriana</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_18"/>
     <skos:prefLabel xml:lang="bs">Istarska županija</skos:prefLabel>
@@ -293,11 +305,14 @@
     <skos:prefLabel xml:lang="it">Regione istriana</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
     <skos:prefLabel xml:lang="sh">Istarska</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr-Glag">Ⰹⱄⱅⰰⱃⱄⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <skos:prefLabel xml:lang="hu">Isztria megye</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR036"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_12">
     <skos:prefLabel xml:lang="mk">Бродско-посавска</skos:prefLabel>
     <skos:prefLabel xml:lang="sh">Brodsko-posavska</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr-Glag">Ⰱⱃⱁⰴⱄⰽⱁ-ⱂⱁⱄⰰⰲⱄⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <skos:prefLabel xml:lang="vec">Rejon de Brod e de ła Posavina</skos:prefLabel>
     <skos:prefLabel xml:lang="hu">Bród-Szávamente megye</skos:prefLabel>
     <skos:prefLabel xml:lang="it">Regione di Brod e della Posavina</skos:prefLabel>
@@ -306,13 +321,20 @@
     <skos:prefLabel xml:lang="bs">Brodsko-posavska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Brodsko-posavska županija</skos:prefLabel>
     <skos:prefLabel>Brodsko-posavska županija</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR04A"/>
     <rdfs:label>Brodsko-posavska županija</rdfs:label>
     <skos:prefLabel xml:lang="sr">Бродско-посавска жупанија</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04A"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
     <skos:prefLabel xml:lang="cs">Brodsko-posavska županija (Slavonski Brod)</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_12"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR033">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_13"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_20">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_20"/>
@@ -321,29 +343,29 @@
     <rdfs:label>HR-20</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR041">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR04"/>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR04D">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR04"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_21"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_04"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR036">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR03"/>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR047">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR04"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_18"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_07"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_03">
     <skos:prefLabel xml:lang="bs">Sisačko-moslavačka županija</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Sisačko-moslavačka županija</skos:prefLabel>
     <skos:prefLabel>Sisačko-moslavačka županija</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR04E"/>
     <rdfs:label>Sisačko-moslavačka županija</rdfs:label>
     <skos:prefLabel xml:lang="si">Sisaško-moslavaška županija</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_03"/>
     <skos:prefLabel xml:lang="cs">Sisačko-moslavačka županija (Sisak)</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04E"/>
     <skos:prefLabel xml:lang="sh">Sisačko-moslavačka</skos:prefLabel>
     <skos:prefLabel xml:lang="mk">Сисачко-мославaчка</skos:prefLabel>
     <skos:prefLabel xml:lang="it">Regione di Sisak e della Moslavina</skos:prefLabel>
@@ -351,6 +373,7 @@
     <skos:prefLabel xml:lang="vec">Rejon de Sisak e de ła Moslavina</skos:prefLabel>
     <skos:prefLabel xml:lang="hu">Sziszek-Moslavina megye</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
+    <skos:prefLabel xml:lang="hr-Glag">Ⱄⰹⱄⰰⱍⰽⱁ-ⰿⱁⱄⰾⰰⰲⰰⱍⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
     <skos:prefLabel xml:lang="sr">Сисачко-мославачка жупанија</skos:prefLabel>
   </rdf:Description>
@@ -368,13 +391,6 @@
     <rdfs:label>HR-03</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_14">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_14"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionISOCodeList"/>
-    <skos:prefLabel>HR-14</skos:prefLabel>
-    <rdfs:label>HR-14</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_13">
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_13"/>
     <skos:prefLabel xml:lang="sh">Zadarska</skos:prefLabel>
@@ -385,14 +401,22 @@
     <rdfs:label>Zadarska županija</rdfs:label>
     <skos:prefLabel xml:lang="cs">Zadarska županija (Zadar)</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR033"/>
+    <skos:prefLabel xml:lang="hr-Glag">Ⰸⰰⰴⰰⱃⱄⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <skos:prefLabel xml:lang="vec">Rejon zaratina</skos:prefLabel>
     <skos:prefLabel xml:lang="si">Zadarska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="bs">Zadarska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Zadarska županija</skos:prefLabel>
     <skos:prefLabel>Zadarska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="it">Regione zaratina</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR033"/>
     <skos:prefLabel xml:lang="sr">Задарска жупанија</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_14">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_14"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionISOCodeList"/>
+    <skos:prefLabel>HR-14</skos:prefLabel>
+    <rdfs:label>HR-14</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2CodeList">
     <skos:prefLabel xml:lang="en">Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes</skos:prefLabel>
@@ -406,18 +430,18 @@
     <rdfs:label>HR-10</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04B">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR04"/>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR037">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR03"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_14"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_19"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR032">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR03"/>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR043">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR04"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_09"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_02"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_16">
@@ -427,14 +451,8 @@
     <rdfs:label>HR-16</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR042">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR04"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_01"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_17">
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR035"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_17"/>
     <skos:prefLabel xml:lang="sr">Сплитско-далматинска жупанија</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
@@ -445,12 +463,19 @@
     <skos:prefLabel xml:lang="hr">Splitsko-dalmatinska županija</skos:prefLabel>
     <skos:prefLabel>Splitsko-dalmatinska županija</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR035"/>
+    <skos:prefLabel xml:lang="hr-Glag">Ⱄⱂⰾⰹⱅⱄⰽⱁ-ⰴⰰⰾⰿⰰⱅⰹⱀⱄⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <skos:prefLabel xml:lang="cs">Splitsko-dalmatinska županija (Split)</skos:prefLabel>
     <skos:prefLabel xml:lang="mk">Сплитско-далматинска</skos:prefLabel>
     <rdfs:label>Splitsko-dalmatinska županija</rdfs:label>
     <skos:prefLabel xml:lang="it">Regione spalatino-dalmata</skos:prefLabel>
     <skos:prefLabel xml:lang="sh">Splitsko-dalmatinska</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR04A">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR04"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_12"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_07">
@@ -460,13 +485,14 @@
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
     <skos:prefLabel xml:lang="hu">Belovár-Bilogora megye</skos:prefLabel>
     <skos:prefLabel xml:lang="vec">Rejon de Bjelovar e de ła Bilogora</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr-Glag">Ⰱⰺⰵⰾⱁⰲⰰⱃⱄⰽⱁ-ⰱⰹⰾⱁⰳⱁⱃⱄⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <skos:prefLabel xml:lang="cs">Bjelovarsko-bilogorska županija (Bjelovar)</skos:prefLabel>
     <skos:prefLabel xml:lang="sr">Бјеловарско-билогорска жупанија</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="sh">Bjelovarsko-bilogorska</skos:prefLabel>
     <rdfs:label>Bjelovarsko-bilogorska županija</rdfs:label>
     <skos:prefLabel xml:lang="mk">Бјеловарско-билогорска</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR047"/>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR047"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_07"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
     <skos:prefLabel xml:lang="si">Bjelovarsko-bilogorska županija</skos:prefLabel>
@@ -477,20 +503,6 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionISOCodeList"/>
     <skos:prefLabel>HR-01</skos:prefLabel>
     <rdfs:label>HR-01</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR046">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR04"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_20"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04A">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR04"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_12"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_11">
@@ -505,25 +517,33 @@
     <skos:prefLabel xml:lang="sr">Крапинско-загорска жупанија</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_02"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR043"/>
     <skos:prefLabel xml:lang="cs">Krapinsko-zagorska županija (Krapina)</skos:prefLabel>
     <skos:prefLabel xml:lang="sh">Krapinsko-zagorska</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR043"/>
     <rdfs:label>Krapinsko-zagorska županija</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="hu">Krapina-Zagorje megye</skos:prefLabel>
     <skos:prefLabel xml:lang="mk">Крапинско-загорска</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
     <skos:prefLabel xml:lang="vec">Rejon de Krapina e del Zagorje</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr-Glag">Ⰽⱃⰰⱂⰹⱀⱄⰽⱁ-ⰸⰰⰳⱁⱃⱄⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <skos:prefLabel xml:lang="si">Krapinsko-zagorska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Krapinsko-zagorska županija</skos:prefLabel>
     <skos:prefLabel>Krapinsko-zagorska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="bs">Krapinsko-zagorska županija</skos:prefLabel>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR035">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR03"/>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR04E">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR04"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_17"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_03"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR048">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR04"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_10"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_21">
@@ -533,20 +553,6 @@
     <rdfs:label>HR-21</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04E">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR04"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_03"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR031">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR03"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_08"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_06">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_06"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionISOCodeList"/>
@@ -554,13 +560,19 @@
     <rdfs:label>HR-06</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR044">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR04"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_05"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_16">
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04C"/>
     <skos:prefLabel xml:lang="si">Vukovarsko-sremska županija</skos:prefLabel>
-    <skos:prefLabel>Vukovarsko-srijemska županija</skos:prefLabel>
-    <rdfs:label>Vukovarsko-srijemska županija</rdfs:label>
-    <skos:prefLabel xml:lang="bs">Vukovarsko-srijemska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Vukovarsko-srijemska županija</skos:prefLabel>
+    <rdfs:label>Vukovarsko-srijemska županija</rdfs:label>
+    <skos:prefLabel>Vukovarsko-srijemska županija</skos:prefLabel>
+    <skos:prefLabel xml:lang="bs">Vukovarsko-srijemska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="mk">Вуковарско-сремска</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_16"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
@@ -570,8 +582,17 @@
     <skos:prefLabel xml:lang="vec">Rejon de Vukovar e de ła Sirmia</skos:prefLabel>
     <skos:prefLabel xml:lang="sh">Vukovarsko-srijemska</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR04C"/>
     <skos:prefLabel xml:lang="hu">Vukovár-Szerém megye</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr-Glag">Ⰲⱆⰽⱁⰲⰰⱃⱄⰽⱁ-ⱄⱃⰹⰺⰵⰿⱄⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <skos:prefLabel xml:lang="sr">Вуковарско-сремска жупанија</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR034">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_15"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_02">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_02"/>
@@ -592,45 +613,20 @@
     <rdfs:label>HR-15</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR043">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR04"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_02"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR04">
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04A"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04C"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR049"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04B"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR048"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR041"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR043"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04E"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR042"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04D"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR045"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS2CodeList"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR047"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR044"/>
-    <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR046"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_06">
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_06"/>
     <skos:prefLabel xml:lang="it">Regione di Koprivnica e Križevci</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR045"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
     <skos:prefLabel xml:lang="bs">Koprivničko-križevačka županija</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Koprivničko-križevačka županija</skos:prefLabel>
     <skos:prefLabel>Koprivničko-križevačka županija</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR045"/>
     <rdfs:label>Koprivničko-križevačka županija</rdfs:label>
     <skos:prefLabel xml:lang="hu">Kapronca-Körös megye</skos:prefLabel>
     <skos:prefLabel xml:lang="sh">Koprivničko-križevačka</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
+    <skos:prefLabel xml:lang="hr-Glag">Ⰽⱁⱂⱃⰹⰲⱀⰹⱍⰽⱁ-ⰽⱃⰹⰶⰵⰲⰰⱍⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <skos:prefLabel xml:lang="sr">Копривничко-крижевачка жупанија</skos:prefLabel>
     <skos:prefLabel xml:lang="mk">Копривничко-крижевачка</skos:prefLabel>
     <skos:prefLabel xml:lang="vec">Rejon de Koprivnica e Križevci</skos:prefLabel>
@@ -670,13 +666,14 @@
     <skos:prefLabel xml:lang="sr">Вировитичко-подравска жупанија</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="sh">Virovitičko-podravska</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr-Glag">Ⰲⰹⱃⱁⰲⰹⱅⰹⱍⰽⱁ-ⱂⱁⰴⱃⰰⰲⱄⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_10"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
     <skos:prefLabel xml:lang="hu">Verőce-Drávamente megye</skos:prefLabel>
     <skos:prefLabel xml:lang="mk">Вировитичко-подравска</skos:prefLabel>
     <skos:prefLabel xml:lang="cs">Virovitičko-podravska županija (Virovitica)</skos:prefLabel>
     <rdfs:label>Virovitičko-podravska županija</rdfs:label>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR048"/>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR048"/>
     <skos:prefLabel xml:lang="si">Virovitiško-podravska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="bs">Virovitičko-podravska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Virovitičko-podravska županija</skos:prefLabel>
@@ -687,11 +684,12 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_20">
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_20"/>
     <skos:prefLabel xml:lang="hu">Muraköz megye</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR046"/>
     <skos:prefLabel xml:lang="bs">Međimurska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Međimurska županija</skos:prefLabel>
     <skos:prefLabel>Međimurska županija</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR046"/>
+    <skos:prefLabel xml:lang="hr-Glag">Ⰿⰵⰼⰹⰿⱆⱃⰽⱄⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <skos:prefLabel xml:lang="si">Medžimurska županija</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="sr">Међимурска жупанија</skos:prefLabel>
@@ -710,18 +708,18 @@
     <rdfs:label>HR-19</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR047">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR04"/>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR04B">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR04"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_07"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_14"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR034">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR03"/>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR041">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR04"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_15"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_21"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_09">
@@ -738,6 +736,13 @@
     <rdfs:label>HR-12</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR049">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR04"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_11"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_01">
     <skos:prefLabel xml:lang="bs">Zagrebačka županija</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Zagrebačka županija</skos:prefLabel>
@@ -747,21 +752,36 @@
     <skos:prefLabel xml:lang="mk">Загрепска</skos:prefLabel>
     <skos:prefLabel xml:lang="cs">Záhřebská župa (Zagrebačka županija, Záhřeb)</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR042"/>
     <skos:prefLabel xml:lang="sh">Zagrebačka</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR042"/>
     <skos:prefLabel xml:lang="it">Regione di Zagabria</skos:prefLabel>
     <skos:prefLabel xml:lang="vec">Rejon de Zagavria</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <rdfs:label>Zagrebačka županija</rdfs:label>
+    <skos:prefLabel xml:lang="hr-Glag">Ⰸⰰⰳⱃⰵⰱⰰⱍⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_ISO_CODE_HR_01"/>
     <skos:prefLabel xml:lang="hu">Zágráb megye</skos:prefLabel>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR04D">
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS1_CODE_LIST_HR0"/>
-    <skos:broader rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_HR04"/>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR031">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR03"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_04"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_08"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR045">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR04"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_06"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://nuts.geovocab.org/id/HR035">
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR0"/>
+    <skos:broader rdf:resource="http://nuts.geovocab.org/id/HR03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#NUTS3CodeList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#HR_COUNTY_HR_17"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_05">
@@ -769,11 +789,12 @@
     <skos:prefLabel xml:lang="hu">Varasd megye</skos:prefLabel>
     <skos:prefLabel xml:lang="sh">Varaždinska</skos:prefLabel>
     <skos:prefLabel xml:lang="vec">Rejon de Varasdin</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr-Glag">Ⰲⰰⱃⰰⰶⰴⰹⱀⱄⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <skos:prefLabel xml:lang="cs">Varaždinska županija (Varaždín)</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
     <skos:prefLabel xml:lang="sr">Вараждинска жупанија</skos:prefLabel>
     <skos:prefLabel xml:lang="it">Regione di Varasdino</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR044"/>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR044"/>
     <skos:prefLabel xml:lang="si">Varaždinska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="bs">Varaždinska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Varaždinska županija</skos:prefLabel>
@@ -792,8 +813,10 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#HR_COUNTY_HR_15">
     <skos:prefLabel xml:lang="vec">Rejon de Sebenico e Tenin</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr-Glag">Ⱎⰹⰱⰵⱀⱄⰽⱁ-ⰽⱀⰹⱀⱄⰽⰰ Ⰶⱆⱂⰰⱀⰹⰻⰰ</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/HRV"/>
     <skos:prefLabel xml:lang="cs">Šibensko-kninska županija (Šibenik)</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://nuts.geovocab.org/id/HR034"/>
     <skos:prefLabel xml:lang="sr">Шибенско-книнска жупанија</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#HRRegionList"/>
     <skos:prefLabel xml:lang="it">Regione di Sebenico e Tenin</skos:prefLabel>
@@ -803,7 +826,6 @@
     <skos:prefLabel xml:lang="bs">Šibensko-kninska županija</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Šibensko-kninska županija</skos:prefLabel>
     <skos:prefLabel>Šibensko-kninska županija</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS3_CODE_LIST_HR034"/>
     <skos:prefLabel xml:lang="mk">Шибеничко-книнска</skos:prefLabel>
     <rdfs:label>Šibensko-kninska županija</rdfs:label>
     <skos:prefLabel xml:lang="sh">Šibensko-kninska</skos:prefLabel>
