@@ -1,31 +1,28 @@
 <rdf:RDF
     xmlns:my="http://idi.fundacionctic.org/tabels/project/regionsDEU/resource/"
-    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
     xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
     xmlns:dcat="http://www.w3.org/ns/dcat#"
     xmlns:emergelModules="http://purl.org/emergel/modules#"
     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:symbol="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/"
     xmlns:dct="http://purl.org/dc/terms/"
     xmlns:project="http://idi.fundacionctic.org/tabels/project/regionsDEU/"
     xmlns:emergel="http://purl.org/emergel/core#"
-    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
-    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_SN">
-    <skos:prefLabel xml:lang="pfl">Saksä</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
-    <skos:prefLabel xml:lang="gsw">Saxe</skos:prefLabel>
-    <rdfs:label>Sachsen</rdfs:label>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_SN"/>
-    <skos:prefLabel xml:lang="yi">סאקסאניע</skos:prefLabel>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
-    <skos:prefLabel xml:lang="de">Sachsen</skos:prefLabel>
-    <skos:prefLabel xml:lang="da">Sachsen</skos:prefLabel>
-    <skos:prefLabel xml:lang="bar">Sachsen</skos:prefLabel>
-    <skos:prefLabel>Sachsen</skos:prefLabel>
-    <skos:prefLabel xml:lang="ksh">Sachsen</skos:prefLabel>
-    <skos:prefLabel xml:lang="hsb">Sakska</skos:prefLabel>
-    <skos:prefLabel xml:lang="dsb">Sakska</skos:prefLabel>
-    <skos:prefLabel xml:lang="nds">Sassen</skos:prefLabel>
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_POT_">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_PLACE_DE_POT_"/>
+    <skos:prefLabel>DE POT </skos:prefLabel>
+    <rdfs:label>DE POT </rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_STR">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_PLACE_DE_STR"/>
+    <skos:prefLabel>DE STR</skos:prefLabel>
+    <rdfs:label>DE STR</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_BE">
@@ -33,8 +30,10 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
     <skos:prefLabel xml:lang="pfl">Balin</skos:prefLabel>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/flag_of_berlin.svg"/>
     <skos:prefLabel xml:lang="yi">בערלין</skos:prefLabel>
     <skos:prefLabel xml:lang="dsb">Barliń</skos:prefLabel>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/coat_of_arms_of_berlin.svg"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_BE"/>
     <skos:prefLabel xml:lang="nds">Berlin</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -46,6 +45,13 @@
     <skos:prefLabel>Berlin</skos:prefLabel>
     <skos:prefLabel xml:lang="ksh">Berlin</skos:prefLabel>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_MUC">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_PLACE_DE_MUC"/>
+    <skos:prefLabel>DE MUC</skos:prefLabel>
+    <rdfs:label>DE MUC</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_ST">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_ST"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateISOCodeList"/>
@@ -53,26 +59,9 @@
     <rdfs:label>DE-ST</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_ST">
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
-    <skos:prefLabel xml:lang="de">Sachsen-Anhalt</skos:prefLabel>
-    <skos:prefLabel xml:lang="da">Sachsen-Anhalt</skos:prefLabel>
-    <skos:prefLabel xml:lang="bar">Sachsen-Anhalt</skos:prefLabel>
-    <skos:prefLabel>Sachsen-Anhalt</skos:prefLabel>
-    <skos:prefLabel xml:lang="ksh">Sachsen-Anhalt</skos:prefLabel>
-    <skos:prefLabel xml:lang="nds">Sassen-Anholt</skos:prefLabel>
-    <skos:prefLabel xml:lang="hsb">Saksko-Anhaltska</skos:prefLabel>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:prefLabel xml:lang="gsw">Saxe-Ahalt</skos:prefLabel>
-    <rdfs:label>Sachsen-Anhalt</rdfs:label>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
-    <skos:prefLabel xml:lang="pfl">Saksä-Aahald</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_ST"/>
-    <skos:prefLabel xml:lang="dsb">Sakska-Anhaltska</skos:prefLabel>
-    <skos:prefLabel xml:lang="yi">סאקסאניע-אנהאלט</skos:prefLabel>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_BW">
     <skos:prefLabel xml:lang="gsw">Bade-Württeberg</skos:prefLabel>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/coat_of_arms_of_baden_wurttemberg.svg"/>
     <skos:prefLabel xml:lang="yi">באדן-ווירטמבורג</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_BW"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
@@ -85,11 +74,347 @@
     <rdfs:label>Baden-Württemberg</rdfs:label>
     <skos:prefLabel xml:lang="dsb">Baden-Würtembergska</skos:prefLabel>
     <skos:prefLabel xml:lang="pfl">Bade-Wirddebärsch</skos:prefLabel>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/flag_of_baden_wurttemberg.svg"/>
     <skos:prefLabel xml:lang="bar">Bodn-Wiattmbeag</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="hsb">Badensko-Württembergska</skos:prefLabel>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_ST">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel xml:lang="de">Sachsen-Anhalt</skos:prefLabel>
+    <skos:prefLabel xml:lang="da">Sachsen-Anhalt</skos:prefLabel>
+    <skos:prefLabel xml:lang="bar">Sachsen-Anhalt</skos:prefLabel>
+    <skos:prefLabel>Sachsen-Anhalt</skos:prefLabel>
+    <skos:prefLabel xml:lang="ksh">Sachsen-Anhalt</skos:prefLabel>
+    <skos:prefLabel xml:lang="nds">Sassen-Anholt</skos:prefLabel>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/coat_of_arms_of_sachsen_anhalt.svg"/>
+    <skos:prefLabel xml:lang="hsb">Saksko-Anhaltska</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="gsw">Saxe-Ahalt</skos:prefLabel>
+    <rdfs:label>Sachsen-Anhalt</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
+    <skos:prefLabel xml:lang="pfl">Saksä-Aahald</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_ST"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/flag_of_saxony_anhalt.svg"/>
+    <skos:prefLabel xml:lang="dsb">Sakska-Anhaltska</skos:prefLabel>
+    <skos:prefLabel xml:lang="yi">סאקסאניע-אנהאלט</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_DE_HAJ_">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_MV"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_HAJ_"/>
+    <skos:prefLabel>Hannover</skos:prefLabel>
+    <rdfs:label>Hannover</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_SH">
+    <skos:prefLabel xml:lang="dsb">Šleswig-Holštejnska</skos:prefLabel>
+    <skos:prefLabel xml:lang="pfl">Schläswisch-Holschdä</skos:prefLabel>
+    <skos:prefLabel xml:lang="nds">Sleswig-Holsteen</skos:prefLabel>
+    <rdfs:label>Schleswig-Holstein</rdfs:label>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/flag_of_schleswig_holstein.svg"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="da">Slesvig-Holsten</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Schleswig-Holstei</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel xml:lang="yi">שלעזוויג-האלשטיין</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_SH"/>
+    <skos:prefLabel xml:lang="hsb">Schleswigsko-Holsteinska</skos:prefLabel>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/coat_of_arms_of_schleswig_holstein.png"/>
+    <skos:prefLabel xml:lang="de">Schleswig-Holstein</skos:prefLabel>
+    <skos:prefLabel xml:lang="bar">Schleswig-Holstein</skos:prefLabel>
+    <skos:prefLabel>Schleswig-Holstein</skos:prefLabel>
+    <skos:prefLabel xml:lang="ksh">Schleswig-Holstein</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_DRS_">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_PLACE_DE_DRS_"/>
+    <skos:prefLabel>DE DRS </skos:prefLabel>
+    <rdfs:label>DE DRS </rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_KEL_">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_PLACE_DE_KEL_"/>
+    <skos:prefLabel>DE KEL </skos:prefLabel>
+    <rdfs:label>DE KEL </rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_HMC_">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_PLACE_DE_HMC_"/>
+    <skos:prefLabel>DE HMC </skos:prefLabel>
+    <rdfs:label>DE HMC </rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_HE">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_HE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateISOCodeList"/>
+    <skos:prefLabel>DE-HE</skos:prefLabel>
+    <rdfs:label>DE-HE</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_DE_MUC">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_BY"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_MUC"/>
+    <skos:prefLabel>Munich</skos:prefLabel>
+    <rdfs:label>Munich</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_HE">
+    <skos:prefLabel xml:lang="pfl">Hesse</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Hesse</skos:prefLabel>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/coat_of_arms_of_hesse.svg"/>
+    <skos:prefLabel xml:lang="nds">Hessen</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Hessen</skos:prefLabel>
+    <skos:prefLabel xml:lang="da">Hessen</skos:prefLabel>
+    <skos:prefLabel>Hessen</skos:prefLabel>
+    <skos:prefLabel xml:lang="ksh">Hessen</skos:prefLabel>
+    <skos:prefLabel xml:lang="hsb">Hessenska</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel xml:lang="bar">Hessn</skos:prefLabel>
+    <skos:prefLabel xml:lang="yi">העסע</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/flag_of_hesse.svg"/>
+    <rdfs:label>Hessen</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_HE"/>
+    <skos:prefLabel xml:lang="dsb">Hesseńska</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_BW">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_BW"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateISOCodeList"/>
+    <skos:prefLabel>DE-BW</skos:prefLabel>
+    <rdfs:label>DE-BW</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_SL">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/flag_of_saarland.svg"/>
+    <skos:prefLabel xml:lang="yi">זארלאנד</skos:prefLabel>
+    <rdfs:label>Saarland</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="pfl">Saarlond</skos:prefLabel>
+    <skos:prefLabel xml:lang="hsb">Posaarska</skos:prefLabel>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/coat_of_arms_of_saarlands.svg"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_SL"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel xml:lang="nds">Saarland</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Saarland</skos:prefLabel>
+    <skos:prefLabel xml:lang="da">Saarland</skos:prefLabel>
+    <skos:prefLabel xml:lang="bar">Saarland</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Saarland</skos:prefLabel>
+    <skos:prefLabel>Saarland</skos:prefLabel>
+    <skos:prefLabel xml:lang="ksh">Saarland</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
+    <skos:prefLabel xml:lang="dsb">Saarlandska</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_DE_SCN_">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_SL"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_SCN_"/>
+    <skos:prefLabel>Saarbrucken</skos:prefLabel>
+    <rdfs:label>Saarbrucken</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_TH">
+    <skos:prefLabel xml:lang="gsw">Thüringe</skos:prefLabel>
+    <skos:prefLabel xml:lang="nds">Döringen</skos:prefLabel>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/flag_of_thuringia.svg"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
+    <skos:prefLabel xml:lang="bar">Thüringen</skos:prefLabel>
+    <skos:prefLabel>Thüringen</skos:prefLabel>
+    <skos:prefLabel xml:lang="ksh">Thüringen</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Thüringen</skos:prefLabel>
+    <skos:prefLabel xml:lang="da">Thüringen</skos:prefLabel>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/coat_of_arms_of_thuringia.svg"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label>Thüringen</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_TH"/>
+    <skos:prefLabel xml:lang="pfl">Tiiringä</skos:prefLabel>
+    <skos:prefLabel xml:lang="hsb">Durinska</skos:prefLabel>
+    <skos:prefLabel xml:lang="dsb">Durinska</skos:prefLabel>
+    <skos:prefLabel xml:lang="yi">טורינגיע</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_DE_SWR">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_NI"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_SWR"/>
+    <skos:prefLabel>Schwerin</skos:prefLabel>
+    <rdfs:label>Schwerin</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_DE_DRS_">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_SN"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_DRS_"/>
+    <skos:prefLabel>Dresden</skos:prefLabel>
+    <rdfs:label>Dresden</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_HH">
+    <rdfs:label>Hamburg</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel xml:lang="yi">האמבורג</skos:prefLabel>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/flag_of_hamburg.svg"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/coat_of_arms_of_hamburg.svg"/>
+    <skos:prefLabel xml:lang="hsb">Hamburg</skos:prefLabel>
+    <skos:prefLabel xml:lang="dsb">Hamburg</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Hamburg</skos:prefLabel>
+    <skos:prefLabel xml:lang="bar">Hamburg</skos:prefLabel>
+    <skos:prefLabel xml:lang="gsw">Hamburg</skos:prefLabel>
+    <skos:prefLabel>Hamburg</skos:prefLabel>
+    <skos:prefLabel xml:lang="ksh">Hamburg</skos:prefLabel>
+    <skos:prefLabel xml:lang="nds">Hamborg</skos:prefLabel>
+    <skos:prefLabel xml:lang="da">Hamborg</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
+    <skos:prefLabel xml:lang="pfl">Hamburch</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_HH"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_SCN_">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_PLACE_DE_SCN_"/>
+    <skos:prefLabel>DE SCN </skos:prefLabel>
+    <rdfs:label>DE SCN </rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_ERF">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_PLACE_DE_ERF"/>
+    <skos:prefLabel>DE ERF</skos:prefLabel>
+    <rdfs:label>DE ERF</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_DE_BER">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_BE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_BER"/>
+    <skos:prefLabel>Berlin</skos:prefLabel>
+    <rdfs:label>Berlin</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_SN">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_SN"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateISOCodeList"/>
+    <skos:prefLabel>DE-SN</skos:prefLabel>
+    <rdfs:label>DE-SN</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_DE_DUS">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_NW"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_DUS"/>
+    <skos:prefLabel>Dusseldorf</skos:prefLabel>
+    <rdfs:label>Dusseldorf</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_HB">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_HB"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateISOCodeList"/>
+    <skos:prefLabel>DE-HB</skos:prefLabel>
+    <rdfs:label>DE-HB</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_DE_MAI_">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_RP"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_MAI_"/>
+    <skos:prefLabel>Mainz</skos:prefLabel>
+    <rdfs:label>Mainz</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_BRE_">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_PLACE_DE_BRE_"/>
+    <skos:prefLabel>DE BRE </skos:prefLabel>
+    <rdfs:label>DE BRE </rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DEStateList">
+    <skos:prefLabel xml:lang="ksh">Bundesländer en Dütschland</skos:prefLabel>
+    <rdfs:label xml:lang="ksh">Bundesländer en Dütschland</rdfs:label>
+    <skos:prefLabel xml:lang="de">Bundesländer</skos:prefLabel>
+    <rdfs:label xml:lang="de">Bundesländer</rdfs:label>
+    <skos:prefLabel xml:lang="en">States of Germany</skos:prefLabel>
+    <rdfs:label xml:lang="en">States of Germany</rdfs:label>
+    <skos:prefLabel>States of Germany</skos:prefLabel>
+    <rdfs:label>States of Germany</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DEPlacesLOCODEList">
+    <skos:prefLabel xml:lang="en">UN/LOCODEs for places in Germany</skos:prefLabel>
+    <rdfs:label xml:lang="en">UN/LOCODEs for places in Germany</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_SN">
+    <skos:prefLabel xml:lang="pfl">Saksä</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
+    <skos:prefLabel xml:lang="gsw">Saxe</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_SN"/>
+    <rdfs:label>Sachsen</rdfs:label>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/coat_of_arms_of_saxony.svg"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/flag_of_saxony.svg"/>
+    <skos:prefLabel xml:lang="yi">סאקסאניע</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <skos:prefLabel xml:lang="de">Sachsen</skos:prefLabel>
+    <skos:prefLabel xml:lang="da">Sachsen</skos:prefLabel>
+    <skos:prefLabel xml:lang="bar">Sachsen</skos:prefLabel>
+    <skos:prefLabel>Sachsen</skos:prefLabel>
+    <skos:prefLabel xml:lang="ksh">Sachsen</skos:prefLabel>
+    <skos:prefLabel xml:lang="hsb">Sakska</skos:prefLabel>
+    <skos:prefLabel xml:lang="dsb">Sakska</skos:prefLabel>
+    <skos:prefLabel xml:lang="nds">Sassen</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_DUS">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_PLACE_DE_DUS"/>
+    <skos:prefLabel>DE DUS</skos:prefLabel>
+    <rdfs:label>DE DUS</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_BER">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_PLACE_DE_BER"/>
+    <skos:prefLabel>DE BER</skos:prefLabel>
+    <rdfs:label>DE BER</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_MAG">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_PLACE_DE_MAG"/>
+    <skos:prefLabel>DE MAG</skos:prefLabel>
+    <rdfs:label>DE MAG</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_DE_STR">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_BW"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_STR"/>
+    <skos:prefLabel>Stuttgart</skos:prefLabel>
+    <rdfs:label>Stuttgart</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_DE_BRE_">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_HB"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_BRE_"/>
+    <skos:prefLabel>Bremen</skos:prefLabel>
+    <rdfs:label>Bremen</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_MAI_">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_PLACE_DE_MAI_"/>
+    <skos:prefLabel>DE MAI </skos:prefLabel>
+    <rdfs:label>DE MAI </rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_BY">
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/coat_of_arms_of_bavaria.svg"/>
     <skos:prefLabel xml:lang="bar">Boarn</skos:prefLabel>
     <skos:prefLabel xml:lang="en">Bavaria</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
@@ -103,9 +428,26 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_BY"/>
     <skos:prefLabel xml:lang="yi">בייערן</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/flag_of_bavaria.svg"/>
     <skos:prefLabel xml:lang="hsb">Bayerska</skos:prefLabel>
     <skos:prefLabel xml:lang="dsb">Bayerska</skos:prefLabel>
     <rdfs:label>Bayern</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_DE_WIB_">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_HE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_WIB_"/>
+    <skos:prefLabel>Wiesbaden</skos:prefLabel>
+    <rdfs:label>Wiesbaden</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_DE_KEL_">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_SH"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_KEL_"/>
+    <skos:prefLabel>Kiel</skos:prefLabel>
+    <rdfs:label>Kiel</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DEStateISOCodeList">
@@ -124,23 +466,13 @@
     <rdfs:label>DE-MV</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_SH">
-    <skos:prefLabel xml:lang="dsb">Šleswig-Holštejnska</skos:prefLabel>
-    <skos:prefLabel xml:lang="pfl">Schläswisch-Holschdä</skos:prefLabel>
-    <skos:prefLabel xml:lang="nds">Sleswig-Holsteen</skos:prefLabel>
-    <rdfs:label>Schleswig-Holstein</rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_DE_POT_">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_BB"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_POT_"/>
+    <skos:prefLabel>Potsdam</skos:prefLabel>
+    <rdfs:label>Potsdam</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:prefLabel xml:lang="da">Slesvig-Holsten</skos:prefLabel>
-    <skos:prefLabel xml:lang="gsw">Schleswig-Holstei</skos:prefLabel>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
-    <skos:prefLabel xml:lang="yi">שלעזוויג-האלשטיין</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_SH"/>
-    <skos:prefLabel xml:lang="hsb">Schleswigsko-Holsteinska</skos:prefLabel>
-    <skos:prefLabel xml:lang="de">Schleswig-Holstein</skos:prefLabel>
-    <skos:prefLabel xml:lang="bar">Schleswig-Holstein</skos:prefLabel>
-    <skos:prefLabel>Schleswig-Holstein</skos:prefLabel>
-    <skos:prefLabel xml:lang="ksh">Schleswig-Holstein</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_NI">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_NI"/>
@@ -156,30 +488,13 @@
     <rdfs:label>DE-BE</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_HE">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_HE"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateISOCodeList"/>
-    <skos:prefLabel>DE-HE</skos:prefLabel>
-    <rdfs:label>DE-HE</rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_DE_HMC_">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_HH"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_HMC_"/>
+    <skos:prefLabel>Hamburg</skos:prefLabel>
+    <rdfs:label>Hamburg</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_HE">
-    <skos:prefLabel xml:lang="pfl">Hesse</skos:prefLabel>
-    <skos:prefLabel xml:lang="gsw">Hesse</skos:prefLabel>
-    <skos:prefLabel xml:lang="nds">Hessen</skos:prefLabel>
-    <skos:prefLabel xml:lang="de">Hessen</skos:prefLabel>
-    <skos:prefLabel xml:lang="da">Hessen</skos:prefLabel>
-    <skos:prefLabel>Hessen</skos:prefLabel>
-    <skos:prefLabel xml:lang="ksh">Hessen</skos:prefLabel>
-    <skos:prefLabel xml:lang="hsb">Hessenska</skos:prefLabel>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
-    <skos:prefLabel xml:lang="bar">Hessn</skos:prefLabel>
-    <skos:prefLabel xml:lang="yi">העסע</skos:prefLabel>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <rdfs:label>Hessen</rdfs:label>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_HE"/>
-    <skos:prefLabel xml:lang="dsb">Hesseńska</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_BY">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_BY"/>
@@ -188,32 +503,15 @@
     <rdfs:label>DE-BY</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_BW">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_BW"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateISOCodeList"/>
-    <skos:prefLabel>DE-BW</skos:prefLabel>
-    <rdfs:label>DE-BW</rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_WIB_">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_PLACE_DE_WIB_"/>
+    <skos:prefLabel>DE WIB </skos:prefLabel>
+    <rdfs:label>DE WIB </rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_SL">
-    <skos:prefLabel xml:lang="yi">זארלאנד</skos:prefLabel>
-    <rdfs:label>Saarland</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:prefLabel xml:lang="pfl">Saarlond</skos:prefLabel>
-    <skos:prefLabel xml:lang="hsb">Posaarska</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_SL"/>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
-    <skos:prefLabel xml:lang="nds">Saarland</skos:prefLabel>
-    <skos:prefLabel xml:lang="de">Saarland</skos:prefLabel>
-    <skos:prefLabel xml:lang="da">Saarland</skos:prefLabel>
-    <skos:prefLabel xml:lang="bar">Saarland</skos:prefLabel>
-    <skos:prefLabel xml:lang="gsw">Saarland</skos:prefLabel>
-    <skos:prefLabel>Saarland</skos:prefLabel>
-    <skos:prefLabel xml:lang="ksh">Saarland</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
-    <skos:prefLabel xml:lang="dsb">Saarlandska</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_BB">
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/flag_of_brandenburg.svg"/>
     <skos:prefLabel>Brandenburg</skos:prefLabel>
     <skos:prefLabel xml:lang="ksh">Brandenburg</skos:prefLabel>
     <skos:prefLabel xml:lang="de">Brandenburg</skos:prefLabel>
@@ -224,61 +522,26 @@
     <skos:prefLabel xml:lang="hsb">Braniborska</skos:prefLabel>
     <rdfs:label>Brandenburg</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:prefLabel xml:lang="pfl">Brandebursch</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
-    <skos:prefLabel xml:lang="gsw">Brandeburg</skos:prefLabel>
+    <skos:prefLabel xml:lang="pfl">Brandebursch</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
+    <skos:prefLabel xml:lang="gsw">Brandeburg</skos:prefLabel>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/coat_of_arms_of_brandenburg.svg"/>
     <skos:prefLabel xml:lang="nds">Brannenborg</skos:prefLabel>
     <skos:prefLabel xml:lang="dsb">Bramborska</skos:prefLabel>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_TH">
-    <skos:prefLabel xml:lang="gsw">Thüringe</skos:prefLabel>
-    <skos:prefLabel xml:lang="nds">Döringen</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
-    <skos:prefLabel xml:lang="bar">Thüringen</skos:prefLabel>
-    <skos:prefLabel>Thüringen</skos:prefLabel>
-    <skos:prefLabel xml:lang="ksh">Thüringen</skos:prefLabel>
-    <skos:prefLabel xml:lang="de">Thüringen</skos:prefLabel>
-    <skos:prefLabel xml:lang="da">Thüringen</skos:prefLabel>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <rdfs:label>Thüringen</rdfs:label>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_TH"/>
-    <skos:prefLabel xml:lang="pfl">Tiiringä</skos:prefLabel>
-    <skos:prefLabel xml:lang="hsb">Durinska</skos:prefLabel>
-    <skos:prefLabel xml:lang="dsb">Durinska</skos:prefLabel>
-    <skos:prefLabel xml:lang="yi">טורינגיע</skos:prefLabel>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_SL">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_SL"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateISOCodeList"/>
-    <skos:prefLabel>DE-SL</skos:prefLabel>
-    <rdfs:label>DE-SL</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_HH">
-    <rdfs:label>Hamburg</rdfs:label>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
-    <skos:prefLabel xml:lang="yi">האמבורג</skos:prefLabel>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:prefLabel xml:lang="hsb">Hamburg</skos:prefLabel>
-    <skos:prefLabel xml:lang="dsb">Hamburg</skos:prefLabel>
-    <skos:prefLabel xml:lang="de">Hamburg</skos:prefLabel>
-    <skos:prefLabel xml:lang="bar">Hamburg</skos:prefLabel>
-    <skos:prefLabel xml:lang="gsw">Hamburg</skos:prefLabel>
-    <skos:prefLabel>Hamburg</skos:prefLabel>
-    <skos:prefLabel xml:lang="ksh">Hamburg</skos:prefLabel>
-    <skos:prefLabel xml:lang="nds">Hamborg</skos:prefLabel>
-    <skos:prefLabel xml:lang="da">Hamborg</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
-    <skos:prefLabel xml:lang="pfl">Hamburch</skos:prefLabel>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_HH"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_RP">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_RP"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateISOCodeList"/>
     <skos:prefLabel>DE-RP</skos:prefLabel>
     <rdfs:label>DE-RP</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_SL">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_SL"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateISOCodeList"/>
+    <skos:prefLabel>DE-SL</skos:prefLabel>
+    <rdfs:label>DE-SL</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_MV">
@@ -295,7 +558,9 @@
     <skos:prefLabel xml:lang="gsw">Meckleburg-Vorpommre</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_MV"/>
     <skos:prefLabel xml:lang="hsb">Mecklenburgsko-Předpomorska</skos:prefLabel>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/coat_of_arms_of_mecklenburg-western_pomerania.svg"/>
     <skos:prefLabel xml:lang="yi">מעקלענבורג-מערב פאמעראניע</skos:prefLabel>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/flag_of_mecklenburg_western_pomerania.svg"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
   </rdf:Description>
@@ -304,13 +569,6 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateISOCodeList"/>
     <skos:prefLabel>DE-SH</skos:prefLabel>
     <rdfs:label>DE-SH</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_SN">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_SN"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateISOCodeList"/>
-    <skos:prefLabel>DE-SN</skos:prefLabel>
-    <rdfs:label>DE-SN</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/DEU">
@@ -331,11 +589,19 @@
     <skos:narrower rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_SH"/>
     <skos:narrower rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_BB"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_HB">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_HB"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateISOCodeList"/>
-    <skos:prefLabel>DE-HB</skos:prefLabel>
-    <rdfs:label>DE-HB</rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_DE_MAG">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_ST"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_MAG"/>
+    <skos:prefLabel>Magdeburg</skos:prefLabel>
+    <rdfs:label>Magdeburg</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_HAJ_">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_PLACE_DE_HAJ_"/>
+    <skos:prefLabel>DE HAJ </skos:prefLabel>
+    <rdfs:label>DE HAJ </rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_NI">
@@ -348,7 +614,9 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_NI"/>
     <skos:prefLabel xml:lang="yi">אונטער סאקסאניע</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/flag_of_lower_saxony.svg"/>
     <skos:prefLabel xml:lang="hsb">Delnja Sakska</skos:prefLabel>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/coat_of_arms_of_lower_saxony.svg"/>
     <skos:prefLabel xml:lang="de">Niedersachsen</skos:prefLabel>
     <skos:prefLabel xml:lang="da">Niedersachsen</skos:prefLabel>
     <skos:prefLabel xml:lang="bar">Niedersachsen</skos:prefLabel>
@@ -357,11 +625,27 @@
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
     <skos:prefLabel xml:lang="nds">Neddersassen</skos:prefLabel>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_SWR">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesLOCODEList"/>
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_PLACE_DE_SWR"/>
+    <skos:prefLabel>DE SWR</skos:prefLabel>
+    <rdfs:label>DE SWR</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_BB">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_BB"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateISOCodeList"/>
+    <skos:prefLabel>DE-BB</skos:prefLabel>
+    <rdfs:label>DE-BB</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_NW">
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/flag_of_north_rhine_westphalia.svg"/>
     <skos:prefLabel xml:lang="yi">נארד ריין-וועסטפאליע</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="pfl">Nordrhoi-Weschdfaale</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/coat_of_arms_of_north_rhine_westfalia.svg"/>
     <skos:prefLabel xml:lang="nds">Noordrhien-Westfalen</skos:prefLabel>
     <skos:prefLabel xml:lang="hsb">Sewjerorynsko-Westfalska</skos:prefLabel>
     <skos:prefLabel xml:lang="de">Nordrhein-Westfalen</skos:prefLabel>
@@ -375,18 +659,19 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
     <skos:prefLabel xml:lang="dsb">Pódpołnocna Poryńska-Westfalska</skos:prefLabel>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_BB">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_BB"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateISOCodeList"/>
-    <skos:prefLabel>DE-BB</skos:prefLabel>
-    <rdfs:label>DE-BB</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_HH">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_HH"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateISOCodeList"/>
     <skos:prefLabel>DE-HH</skos:prefLabel>
     <rdfs:label>DE-HH</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_PLACE_DE_ERF">
+    <skos:broader rdf:resource="http://purl.org/emergel/modules#DE_STATE_DE_TH"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEPlacesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_PLACE_LOCODE_DE_ERF"/>
+    <skos:prefLabel>Erfurt</skos:prefLabel>
+    <rdfs:label>Erfurt</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_TH">
@@ -396,24 +681,20 @@
     <rdfs:label>DE-TH</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#DEStateList">
-    <skos:prefLabel xml:lang="ksh">Bundesländer en Dütschland</skos:prefLabel>
-    <rdfs:label xml:lang="ksh">Bundesländer en Dütschland</rdfs:label>
-    <skos:prefLabel xml:lang="de">Bundesländer</skos:prefLabel>
-    <rdfs:label xml:lang="de">Bundesländer</rdfs:label>
-    <skos:prefLabel xml:lang="en">States of Germany</skos:prefLabel>
-    <rdfs:label xml:lang="en">States of Germany</rdfs:label>
-    <skos:prefLabel>States of Germany</skos:prefLabel>
-    <rdfs:label>States of Germany</rdfs:label>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#DEPlacesList">
+    <skos:prefLabel xml:lang="en">Places of Germany</skos:prefLabel>
+    <rdfs:label xml:lang="en">Places of Germany</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DE_STATE_DE_HB">
     <skos:prefLabel xml:lang="gsw">Breme</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DE_STATE_ISO_CODE_DE_HB"/>
     <skos:prefLabel xml:lang="yi">ברעמען</skos:prefLabel>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/coat_of_arms_of_bremen.svg"/>
     <rdfs:label>Bremen</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
     <skos:prefLabel xml:lang="pfl">Bremä</skos:prefLabel>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/flag_of_bremen.svg"/>
     <skos:prefLabel xml:lang="nds">Bremen</skos:prefLabel>
     <skos:prefLabel xml:lang="hsb">Bremen</skos:prefLabel>
     <skos:prefLabel xml:lang="dsb">Bremen</skos:prefLabel>
@@ -433,6 +714,8 @@
     <skos:prefLabel xml:lang="bar">Rheinland-Pfalz</skos:prefLabel>
     <skos:prefLabel>Rheinland-Pfalz</skos:prefLabel>
     <skos:prefLabel xml:lang="ksh">Rheinland-Pfalz</skos:prefLabel>
+    <emergel:altStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/flag_of_rhineland_palatinate.svg"/>
+    <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/coat_of_arms_of_rhineland_palatinate.svg"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DEStateList"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/DEU"/>
     <skos:prefLabel xml:lang="dsb">Rheinland-Pfalcojska</skos:prefLabel>
