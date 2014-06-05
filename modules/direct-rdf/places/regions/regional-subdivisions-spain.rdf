@@ -14,6 +14,7 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESRegionList"/>
     <skos:prefLabel xml:lang="eu">Euskadi</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES21"/>
+    <skos:prefLabel xml:lang="lad">Pais Vasko</skos:prefLabel>
     <skos:prefLabel>País Vasco / Euskadi</skos:prefLabel>
     <skos:prefLabel xml:lang="gl">País Vasco</skos:prefLabel>
     <skos:prefLabel xml:lang="es">País Vasco</skos:prefLabel>
@@ -63,6 +64,7 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
     <skos:prefLabel xml:lang="an">Comunidat de Madrit</skos:prefLabel>
+    <skos:prefLabel xml:lang="lad">Komunida de Madrid</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS1_CODE_LIST_ES4">
     <skos:narrower rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES43"/>
@@ -88,6 +90,7 @@
     <skos:prefLabel>Castilla-La Mancha</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_REGION_ISO_CODE_ES_CM"/>
+    <skos:prefLabel xml:lang="lad">Kastiya i Leon</skos:prefLabel>
     <skos:prefLabel xml:lang="gl">Castela-A Mancha</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES42"/>
     <skos:prefLabel xml:lang="an">Castiella-La Mancha</skos:prefLabel>
@@ -108,6 +111,7 @@
     <skos:prefLabel>Melilla</skos:prefLabel>
     <skos:prefLabel xml:lang="oc">Melilla</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES64"/>
+    <skos:prefLabel xml:lang="lad">Meliya</skos:prefLabel>
     <skos:note xml:lang="en">autonomous city in North Africa</skos:note>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESRegionList"/>
     <rdfs:label>Melilla</rdfs:label>
@@ -174,6 +178,7 @@
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_REGION_ISO_CODE_ES_CE"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES63"/>
+    <skos:prefLabel xml:lang="lad">Seuta</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES42">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_CM"/>
@@ -233,6 +238,7 @@
     <skos:prefLabel xml:lang="ast">Canaries</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES70"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel xml:lang="lad">Kanarias</skos:prefLabel>
     <skos:prefLabel xml:lang="an">Canarias</skos:prefLabel>
     <skos:prefLabel xml:lang="gl">Canarias</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">Canàries</skos:prefLabel>
@@ -287,6 +293,7 @@
     <skos:prefLabel xml:lang="ext">Astúrias</skos:prefLabel>
     <skos:prefLabel xml:lang="oc">Astúrias</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESRegionList"/>
+    <skos:prefLabel xml:lang="lad">Asturias</skos:prefLabel>
     <skos:note xml:lang="en">autonomous community</skos:note>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_REGION_ISO_CODE_ES_AS"/>
     <skos:prefLabel xml:lang="eu">Asturiasko Printzerria</skos:prefLabel>
@@ -312,6 +319,7 @@
     <skos:prefLabel xml:lang="ast">Islles Baleares</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES53"/>
+    <skos:prefLabel xml:lang="lad">Baleares</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES22">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#ES_REGION_ES_NC"/>
@@ -336,8 +344,14 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#ESRegionList">
     <rdfs:label xml:lang="eu">Autonomia erkidegoa Espainiako</rdfs:label>
     <rdfs:label xml:lang="ca">Comunitats autònomes d'Espanya</rdfs:label>
+    <rdfs:label xml:lang="oc">Comunautats autonòmas d'Espanha</rdfs:label>
+    <skos:prefLabel xml:lang="lad">Komunidades otonomas de Espanya</skos:prefLabel>
+    <skos:prefLabel xml:lang="oc">Comunautats autonòmas d'Espanha</skos:prefLabel>
+    <rdfs:label xml:lang="lad">Komunidades otonomas de Espanya</rdfs:label>
+    <skos:prefLabel xml:lang="gl">Comunidades autónomas de España</skos:prefLabel>
     <rdfs:label xml:lang="ext">Comunidais autónomas d'España</rdfs:label>
     <skos:prefLabel xml:lang="ca">Comunitats autònomes d'Espanya</skos:prefLabel>
+    <rdfs:label xml:lang="gl">Comunidades autónomas de España</rdfs:label>
     <skos:prefLabel xml:lang="ext">Comunidais autónomas d'España</skos:prefLabel>
     <skos:prefLabel xml:lang="eu">Autonomia erkidegoa Espainiako</skos:prefLabel>
     <skos:prefLabel xml:lang="an">Comunidatz autónomas d'Espanya</skos:prefLabel>
@@ -388,6 +402,7 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_REGION_ISO_CODE_ES_AN"/>
     <skos:prefLabel xml:lang="ext">Andaluzia</skos:prefLabel>
     <skos:prefLabel xml:lang="eu">Andaluzia</skos:prefLabel>
+    <skos:prefLabel xml:lang="lad">Andaluziya</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
     <skos:prefLabel xml:lang="ast">Andalucía</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -429,6 +444,7 @@
     <skos:prefLabel>Aragón</skos:prefLabel>
     <skos:note xml:lang="en">autonomous community</skos:note>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES24"/>
+    <skos:prefLabel xml:lang="lad">Aragon</skos:prefLabel>
     <skos:prefLabel xml:lang="oc">Aragon</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_REGION_ISO_CODE_ES_AR"/>
@@ -452,6 +468,7 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESRegionList"/>
     <skos:prefLabel xml:lang="gl">Comunidade Valenciana</skos:prefLabel>
+    <skos:prefLabel xml:lang="lad">Komunida Valensiana</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES52"/>
     <rdfs:label>Comunidad Valenciana / Comunitat Valenciana</rdfs:label>
     <skos:note xml:lang="en">autonomous community</skos:note>
@@ -467,6 +484,7 @@
     <rdfs:label>Cantabria</rdfs:label>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_REGION_ISO_CODE_ES_CB"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESRegionList"/>
+    <skos:prefLabel xml:lang="lad">Kantabria</skos:prefLabel>
     <skos:prefLabel xml:lang="eu">Kantabria</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES13"/>
@@ -491,6 +509,7 @@
     <rdfs:label>Galicia</rdfs:label>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_REGION_ISO_CODE_ES_GA"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="lad">Galizia</skos:prefLabel>
     <skos:prefLabel xml:lang="eu">Galizia</skos:prefLabel>
     <skos:note xml:lang="en">autonomous community</skos:note>
   </rdf:Description>
@@ -529,6 +548,7 @@
     <skos:prefLabel xml:lang="ca">Múrcia</skos:prefLabel>
     <skos:prefLabel xml:lang="an">Rechión de Murcia</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESRegionList"/>
+    <skos:prefLabel xml:lang="lad">Region de Mursia</skos:prefLabel>
     <skos:prefLabel xml:lang="eu">Murtziako Erkidegoa</skos:prefLabel>
     <skos:prefLabel xml:lang="gl">Rexión de Murcia</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -553,6 +573,7 @@
     <skos:prefLabel xml:lang="ca">Extremadura</skos:prefLabel>
     <skos:prefLabel xml:lang="es">Extremadura</skos:prefLabel>
     <skos:prefLabel>Extremadura</skos:prefLabel>
+    <skos:prefLabel xml:lang="lad">Estremadura</skos:prefLabel>
     <skos:prefLabel xml:lang="an">Estremadura</skos:prefLabel>
     <skos:prefLabel xml:lang="ast">Estremadura</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
@@ -586,6 +607,7 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_REGION_ISO_CODE_ES_CL"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESRegionList"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
+    <skos:prefLabel xml:lang="lad">Kastiya-La Mancha</skos:prefLabel>
     <skos:prefLabel xml:lang="es">Castilla y León</skos:prefLabel>
     <skos:prefLabel xml:lang="an">Castiella y Leyón</skos:prefLabel>
     <skos:prefLabel>Castilla y León</skos:prefLabel>
@@ -619,6 +641,7 @@
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ESP"/>
     <rdfs:label>Catalunya</rdfs:label>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES51"/>
+    <skos:prefLabel xml:lang="lad">Katalunya</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_REGION_ISO_CODE_ES_CT"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ESRegionList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -655,12 +678,14 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES23"/>
     <skos:prefLabel xml:lang="an">A Riocha</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">Rioja, La</skos:prefLabel>
+    <skos:prefLabel xml:lang="lad">La Rioja</skos:prefLabel>
     <rdfs:label>La Rioja</rdfs:label>
     <skos:prefLabel xml:lang="es">La Rioja</skos:prefLabel>
     <skos:prefLabel>La Rioja</skos:prefLabel>
     <skos:prefLabel xml:lang="oc">La Rioja</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#ES_REGION_ES_NC">
+    <skos:prefLabel xml:lang="lad">Navarra</skos:prefLabel>
     <skos:prefLabel xml:lang="oc">Navarra</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#NUTS2_CODE_LIST_ES22"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#ES_REGION_ISO_CODE_ES_NC"/>
