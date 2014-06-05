@@ -11,24 +11,28 @@
     xmlns:foaf="http://xmlns.com/foaf/0.1/#"
     xmlns:project="http://idi.fundacionctic.org/tabels/project/regionsBE/" > 
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BERegionISOCodeList">
+    <skos:prefLabel xml:lang="fr">Codes ISO des régions belges</skos:prefLabel>
+    <rdfs:label xml:lang="fr">Codes ISO des régions belges</rdfs:label>
+    <skos:prefLabel xml:lang="en">Belgium region ISO codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Belgium region ISO codes</rdfs:label>
     <skos:prefLabel>Belgium region ISO codes</skos:prefLabel>
     <rdfs:label>Belgium region ISO codes</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_REGION_BE_WAL">
-    <skos:prefLabel xml:lang="lb">Wallounesch Regioun</skos:prefLabel>
-    <skos:prefLabel xml:lang="vls">Woals Gewest</skos:prefLabel>
-    <skos:prefLabel xml:lang="fr">Région wallonne</skos:prefLabel>
+    <skos:prefLabel xml:lang="li">Wallounesch Regioun</skos:prefLabel>
+    <skos:prefLabel xml:lang="lb">Woals Gewest</skos:prefLabel>
+    <skos:prefLabel xml:lang="nl">Région wallonne</skos:prefLabel>
     <skos:prefLabel>Région wallonne</skos:prefLabel>
-    <skos:prefLabel xml:lang="de">Wallonische Region</skos:prefLabel>
+    <skos:prefLabel xml:lang="wa">Wallonische Region</skos:prefLabel>
     <rdfs:label>Région wallonne</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BERegionList"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BEL"/>
-    <skos:prefLabel xml:lang="nl">Waals Gewest</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Waals Gewest</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <skos:prefLabel xml:lang="wa">Redjon walone</skos:prefLabel>
+    <skos:prefLabel xml:lang="vls">Redjon walone</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_REGION_ISO_CODE_BE_WAL"/>
-    <skos:prefLabel xml:lang="li">Wallonië</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">BE3</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_REGION_ISO_CODE_BE_WAL">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_WAL"/>
@@ -38,9 +42,19 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BERegionList">
-    <skos:prefLabel>Regions of Belgium</skos:prefLabel>
-    <rdfs:label>Regions of Belgium</rdfs:label>
+    <skos:prefLabel xml:lang="nl">Gewesten van België</skos:prefLabel>
+    <rdfs:label xml:lang="fr">Régions de la Belgique</rdfs:label>
+    <skos:prefLabel xml:lang="fr">Régions de la Belgique</skos:prefLabel>
+    <rdfs:label xml:lang="wa">Redjons el Beldjike</rdfs:label>
+    <rdfs:label xml:lang="nl">Gewesten van België</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+    <rdfs:label xml:lang="de">Regionen Belgiens</rdfs:label>
+    <skos:prefLabel xml:lang="de">Regionen Belgiens</skos:prefLabel>
+    <skos:prefLabel xml:lang="wa">Redjons el Beldjike</skos:prefLabel>
+    <rdfs:label xml:lang="en">Regions of Belgium</rdfs:label>
+    <rdfs:label>Regions of Belgium</rdfs:label>
+    <skos:prefLabel xml:lang="en">Regions of Belgium</skos:prefLabel>
+    <skos:prefLabel>Regions of Belgium</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_REGION_ISO_CODE_BE_VLG">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_VLG"/>
@@ -58,32 +72,32 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_REGION_BE_BRU">
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_REGION_ISO_CODE_BE_BRU"/>
-    <skos:prefLabel xml:lang="wa">Redjon flaminde</skos:prefLabel>
+    <skos:prefLabel xml:lang="vls">Redjon flaminde</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BEL"/>
     <skos:prefLabel>Brussels-Capital Region</skos:prefLabel>
-    <skos:prefLabel xml:lang="li">Brussel</skos:prefLabel>
-    <skos:prefLabel xml:lang="lb">Haaptstadregioun Bréissel</skos:prefLabel>
+    <skos:prefLabel xml:lang="li">Haaptstadregioun Bréissel</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <rdfs:label>Brussels-Capital Region</rdfs:label>
-    <skos:prefLabel xml:lang="nl">Brussels Hoofdstedelijk Gewest</skos:prefLabel>
-    <skos:prefLabel xml:lang="vls">Brussels Hoofdstedelik Gewest</skos:prefLabel>
-    <skos:prefLabel xml:lang="fr">Région de Bruxelles-Capitale</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Brussels Hoofdstedelijk Gewest</skos:prefLabel>
+    <skos:prefLabel xml:lang="lb">Brussels Hoofdstedelik Gewest</skos:prefLabel>
+    <skos:prefLabel xml:lang="nl">Région de Bruxelles-Capitale</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BERegionList"/>
-    <skos:prefLabel xml:lang="de">Region Brüssel-Hauptstadt</skos:prefLabel>
+    <skos:prefLabel xml:lang="wa">Region Brüssel-Hauptstadt</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">BE1</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_REGION_BE_VLG">
-    <skos:prefLabel xml:lang="vls">Vlams Gewest</skos:prefLabel>
-    <skos:prefLabel xml:lang="li">Vlaandere</skos:prefLabel>
-    <skos:prefLabel xml:lang="de">Flämische Region</skos:prefLabel>
-    <skos:prefLabel xml:lang="wa">Redjon d’Brussele</skos:prefLabel>
-    <skos:prefLabel xml:lang="lb">Flämesch Regioun</skos:prefLabel>
+    <skos:prefLabel xml:lang="lb">Vlams Gewest</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">BE2</skos:prefLabel>
+    <skos:prefLabel xml:lang="wa">Flämische Region</skos:prefLabel>
+    <skos:prefLabel xml:lang="vls">Redjon d’Brussele</skos:prefLabel>
+    <skos:prefLabel xml:lang="li">Flämesch Regioun</skos:prefLabel>
     <rdfs:label>Vlaamse Gewest</rdfs:label>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_REGION_ISO_CODE_BE_VLG"/>
     <skos:prefLabel>Vlaamse Gewest</skos:prefLabel>
-    <skos:prefLabel xml:lang="nl">Vlaamse Gewest</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Vlaamse Gewest</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BEL"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BERegionList"/>
-    <skos:prefLabel xml:lang="fr">Région wallonne</skos:prefLabel>
+    <skos:prefLabel xml:lang="nl">Région wallonne</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/BEL">
