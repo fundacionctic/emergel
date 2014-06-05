@@ -13,7 +13,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/ghs-adr-pictogra
 FOR ?rowId IN rows
     MATCH [?severityLevel,?marinePollutant,?unNumber] IN horizontal 
     LET ?pollutantLabel = setLangTag(?marinePollutant,"en")
-    LET ?resMarineP = resource(concat("MARINE_POLLUTANT_",replace(?marinePollutant,"[ 'áéíóúýćàèìòùäëïöüâêîôûãõůžřčšěđñ\"-,]","")), emergelModules)
+    LET ?resMarineP = resource(concat("MARINE_POLLUTANT_",replace(?marinePollutant,"[^a-zA-Z0-9]","")), emergelModules)
     {
     WHEN not matches(?unNumber, "") DO
         LET ?resUNNumber = resource(concat("UN_NUMBER_CODE_",?unNumber), emergelModules)

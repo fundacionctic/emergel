@@ -70,6 +70,7 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectHazardClassification"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A15BOM"/>
     <skos:prefLabel xml:lang="de">Bombendrohung </skos:prefLabel>
+    <skos:related rdf:resource="http://purl.org/emergel/core#Event"/>
     <skos:prefLabel xml:lang="pt">ameaça de bomba</skos:prefLabel>
     <rdfs:label xml:lang="en">bomb-threat</rdfs:label>
     <skos:prefLabel xml:lang="fr">menace de bombe</skos:prefLabel>
@@ -102,6 +103,7 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_HAZARD_terrorist">
     <skos:prefLabel xml:lang="en">terrorist</skos:prefLabel>
+    <skos:related rdf:resource="http://purl.org/emergel/core#Event"/>
     <rdfs:label xml:lang="en">terrorist</rdfs:label>
     <skos:prefLabel xml:lang="fr">terroriste</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A15TER"/>
@@ -156,9 +158,11 @@
     <skos:prefLabel xml:lang="ca">inundació</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectHazardClassification"/>
     <skos:prefLabel xml:lang="pt">inundação </skos:prefLabel>
+    <skos:related rdf:resource="http://purl.org/emergel/core#Event"/>
     <skos:prefLabel xml:lang="fr">inondation</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_HAZARD_thin-ice">
+    <skos:related rdf:resource="http://purl.org/emergel/core#Event"/>
     <skos:prefLabel xml:lang="de">Glatteis</skos:prefLabel>
     <skos:prefLabel xml:lang="fr">gel fin</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/hazard-thinice.png"/>
@@ -185,6 +189,7 @@
     <skos:prefLabel xml:lang="fr">chemique</skos:prefLabel>
     <skos:prefLabel xml:lang="de">chemisch</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/hazard-chemical.png"/>
+    <skos:related rdf:resource="http://purl.org/emergel/core#Event"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A15CHE"/>
     <skos:prefLabel xml:lang="en">chemical</skos:prefLabel>
     <rdfs:label xml:lang="en">chemical</rdfs:label>
@@ -200,6 +205,7 @@
     <skos:prefLabel xml:lang="pt">terremoto</skos:prefLabel>
     <skos:prefLabel xml:lang="de">Erdbeben</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A15EAR"/>
+    <skos:related rdf:resource="http://purl.org/emergel/core#Event"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/hazard-flooding.png">
     <rdfs:label xml:lang="en">flooding</rdfs:label>
@@ -282,6 +288,7 @@
     <skos:prefLabel xml:lang="en">other</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A15OTH"/>
     <skos:prefLabel xml:lang="fr">autre</skos:prefLabel>
+    <skos:related rdf:resource="http://purl.org/emergel/core#Event"/>
     <skos:prefLabel xml:lang="ca">altre</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="pt">outro</skos:prefLabel>
@@ -293,6 +300,7 @@
     <skos:prefLabel xml:lang="de">Brand</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">foc</skos:prefLabel>
     <skos:prefLabel xml:lang="en">fire</skos:prefLabel>
+    <skos:related rdf:resource="http://purl.org/emergel/core#Event"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A15FIR"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/hazard-fire.png"/>
     <skos:prefLabel xml:lang="pt">fogo</skos:prefLabel>
@@ -302,8 +310,18 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUSprojectHazardClassification">
     <skos:prefLabel>DARIUS project hazards</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">DARIUS project hazards</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">DARIUS projecte - risques</skos:prefLabel>
+    <skos:prefLabel xml:lang="it">DARIUS projecte - rischi</skos:prefLabel>
+    <skos:prefLabel xml:lang="pt">DARIUS projecte - riscos</skos:prefLabel>
+    <rdfs:label xml:lang="en">DARIUS project hazards</rdfs:label>
     <rdfs:label>DARIUS project hazards</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+    <rdfs:label xml:lang="ca">DARIUS projecte - riscs</rdfs:label>
+    <skos:prefLabel xml:lang="ca">DARIUS projecte - riscs</skos:prefLabel>
+    <rdfs:label xml:lang="pt">DARIUS projecte - riscos</rdfs:label>
+    <rdfs:label xml:lang="fr">DARIUS projecte - risques</rdfs:label>
+    <rdfs:label xml:lang="it">DARIUS projecte - rischi</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A15COL">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_HAZARD_collapsed-structure"/>
@@ -323,10 +341,12 @@
     <skos:prefLabel xml:lang="ca">radiològic</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectHazardClassification"/>
     <skos:prefLabel xml:lang="pt">radiológico</skos:prefLabel>
+    <skos:related rdf:resource="http://purl.org/emergel/core#Event"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_HAZARD_avalanche">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectHazardClassification"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/hazard-avalanche.png"/>
+    <skos:related rdf:resource="http://purl.org/emergel/core#Event"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A15AVA"/>
     <skos:prefLabel xml:lang="ca">allau</skos:prefLabel>
     <skos:prefLabel xml:lang="de">Lawine</skos:prefLabel>
@@ -341,6 +361,7 @@
     <skos:prefLabel xml:lang="en">mine-field</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A15MIN"/>
+    <skos:related rdf:resource="http://purl.org/emergel/core#Event"/>
     <skos:prefLabel xml:lang="de">Minenfeld</skos:prefLabel>
     <skos:prefLabel xml:lang="fr">champ de mines</skos:prefLabel>
     <rdfs:label xml:lang="en">mine-field</rdfs:label>
@@ -349,6 +370,7 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectHazardClassification"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_HAZARD_land-slide">
+    <skos:related rdf:resource="http://purl.org/emergel/core#Event"/>
     <skos:prefLabel xml:lang="ca">esllavissament</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectHazardClassification"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/hazard-landslide.png"/>
@@ -366,6 +388,7 @@
     <rdfs:label xml:lang="en">collapsed-structure</rdfs:label>
     <skos:prefLabel xml:lang="ca">estructura enderrocada</skos:prefLabel>
     <skos:prefLabel xml:lang="en">collapsed-structure</skos:prefLabel>
+    <skos:related rdf:resource="http://purl.org/emergel/core#Event"/>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/hazard-collapsedstructure.png"/>
     <skos:prefLabel xml:lang="de">Gebäudeeinsturz</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -410,13 +433,24 @@
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUSprojectCodeList">
-    <skos:prefLabel>DARIUS project codes</skos:prefLabel>
+    <rdfs:label xml:lang="fr">DARIUS project - codes</rdfs:label>
+    <rdfs:label xml:lang="ca">DARIUS project - codis</rdfs:label>
+    <skos:prefLabel xml:lang="pt">DARIUS project - códigos</skos:prefLabel>
+    <rdfs:label xml:lang="pt">DARIUS project - códigos</rdfs:label>
+    <skos:prefLabel xml:lang="ca">DARIUS project - codis</skos:prefLabel>
+    <rdfs:label xml:lang="en">DARIUS project codes</rdfs:label>
     <rdfs:label>DARIUS project codes</rdfs:label>
+    <rdfs:label xml:lang="it">DARIUS project - codici</rdfs:label>
+    <skos:prefLabel>DARIUS project codes</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">DARIUS project codes</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">DARIUS project - codes</skos:prefLabel>
+    <skos:prefLabel xml:lang="it">DARIUS project - codici</skos:prefLabel>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_HAZARD_gas-leak">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectHazardClassification"/>
     <skos:prefLabel xml:lang="fr">fuite de gas</skos:prefLabel>
+    <skos:related rdf:resource="http://purl.org/emergel/core#Event"/>
     <rdfs:label xml:lang="en">gas-leak</rdfs:label>
     <skos:prefLabel xml:lang="pt">fuga de gás</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">fuita de gas</skos:prefLabel>
@@ -449,6 +483,7 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_HAZARD_biological">
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A15BIO"/>
     <skos:prefLabel xml:lang="de">biologisch</skos:prefLabel>
+    <skos:related rdf:resource="http://purl.org/emergel/core#Event"/>
     <skos:prefLabel xml:lang="fr">biologique</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/hazard-biological.png"/>
     <rdfs:label xml:lang="en">biological</rdfs:label>

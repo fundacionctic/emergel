@@ -17,9 +17,23 @@
     <rdfs:label>BE-VWV</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Flämesche Brabant">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_VLG"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceFIPSCodeList"/>
+    <skos:prefLabel>Flämesche Brabant</skos:prefLabel>
+    <rdfs:label>Flämesche Brabant</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Ostflandern ">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_VLG"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceFIPSCodeList"/>
+    <skos:prefLabel>Ostflandern </skos:prefLabel>
+    <rdfs:label>Ostflandern </rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Antwerpen">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_VLG"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEprovinceFIPSCodeList"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceFIPSCodeList"/>
     <skos:prefLabel>Antwerpen</skos:prefLabel>
     <rdfs:label>Antwerpen</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -33,22 +47,16 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Namouer">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_WAL"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEprovinceFIPSCodeList"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceFIPSCodeList"/>
     <skos:prefLabel>Namouer</skos:prefLabel>
     <rdfs:label>Namouer</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Fl%25C3%25A4mesche+Brabant">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_VLG"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEprovinceFIPSCodeList"/>
-    <skos:prefLabel>Flämesche Brabant</skos:prefLabel>
-    <rdfs:label>Flämesche Brabant</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_Limburg">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceList"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_ISO_CODE_BE_VLI"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Limburg"/>
     <skos:prefLabel xml:lang="fr">BE2</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BEL"/>
     <skos:prefLabel xml:lang="vls">Limburg</skos:prefLabel>
@@ -61,13 +69,6 @@
     <rdfs:label>Limburg</rdfs:label>
     <skos:prefLabel xml:lang="nl">BE22</skos:prefLabel>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_L%25C3%25A9ck">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_WAL"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEprovinceFIPSCodeList"/>
-    <skos:prefLabel>Léck</skos:prefLabel>
-    <rdfs:label>Léck</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_Antwerpen">
     <skos:broader rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_VLG"/>
     <rdfs:label>Antwerpen</rdfs:label>
@@ -79,6 +80,7 @@
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BEL"/>
     <skos:prefLabel xml:lang="de">Anvers</skos:prefLabel>
     <skos:prefLabel xml:lang="fr">BE2</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Antwerpen"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_ISO_CODE_BE_VAN"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceList"/>
@@ -86,6 +88,7 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_Brabantwallon">
     <rdfs:label>Brabant wallon</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Wallounesche Brabant"/>
     <skos:prefLabel xml:lang="wa">Waals-Brabant</skos:prefLabel>
     <skos:broader rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_WAL"/>
     <skos:prefLabel xml:lang="fr">BE3</skos:prefLabel>
@@ -112,13 +115,6 @@
     <skos:narrower rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_Lige"/>
     <skos:narrower rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_WestVlaanderen"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_L%25C3%25ABtzebuerg%25C2%25A0">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_WAL"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEprovinceFIPSCodeList"/>
-    <skos:prefLabel>Lëtzebuerg </skos:prefLabel>
-    <rdfs:label>Lëtzebuerg </rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_ISO_CODE_BE_VAN">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_Antwerpen"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceISOCodeList"/>
@@ -134,17 +130,36 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BEProvinceList">
-    <skos:prefLabel xml:lang="fr">Provinces de la Belgique</skos:prefLabel>
-    <rdfs:label xml:lang="fr">Provinces de la Belgique</rdfs:label>
-    <skos:prefLabel xml:lang="en">Provinces of Belgium</skos:prefLabel>
-    <rdfs:label xml:lang="en">Provinces of Belgium</rdfs:label>
+    <skos:prefLabel xml:lang="li">Provincies in Belsj</skos:prefLabel>
+    <rdfs:label xml:lang="li">Provincies in Belsj</rdfs:label>
+    <rdfs:label xml:lang="wa">Provinces el Beldjike</rdfs:label>
+    <rdfs:label xml:lang="de">Provinzen Belgiens</rdfs:label>
+    <skos:prefLabel xml:lang="lb">Belsch Provënzen</skos:prefLabel>
+    <skos:prefLabel xml:lang="nl">Provincies van België</skos:prefLabel>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+    <rdfs:label xml:lang="nl">Provincies van België</rdfs:label>
+    <skos:prefLabel xml:lang="en">Provinces of Belgium</skos:prefLabel>
+    <rdfs:label xml:lang="lb">Belsch Provënzen</rdfs:label>
+    <rdfs:label xml:lang="vls">Belgische provinsjes</rdfs:label>
+    <skos:prefLabel xml:lang="fr">Provinces de la Belgique</skos:prefLabel>
+    <skos:prefLabel xml:lang="wa">Provinces el Beldjike</skos:prefLabel>
+    <skos:prefLabel xml:lang="vls">Belgische provinsjes</skos:prefLabel>
+    <skos:prefLabel xml:lang="de">Provinzen Belgiens</skos:prefLabel>
+    <rdfs:label xml:lang="fr">Provinces de la Belgique</rdfs:label>
+    <rdfs:label xml:lang="en">Provinces of Belgium</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_ISO_CODE_BE_WNA">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_Namur"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceISOCodeList"/>
     <skos:prefLabel>BE-WNA</skos:prefLabel>
     <rdfs:label>BE-WNA</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Lëtzebuerg ">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_WAL"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceFIPSCodeList"/>
+    <skos:prefLabel>Lëtzebuerg </skos:prefLabel>
+    <rdfs:label>Lëtzebuerg </rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_ISO_CODE_BE_WBR">
@@ -188,8 +203,16 @@
     <skos:prefLabel xml:lang="li">Henegouwn</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Hainaut "/>
     <rdfs:label>Hainaut</rdfs:label>
     <skos:prefLabel xml:lang="wa">Henegouwen</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Léck">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_WAL"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceFIPSCodeList"/>
+    <skos:prefLabel>Léck</skos:prefLabel>
+    <rdfs:label>Léck</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_WestVlaanderen">
     <skos:prefLabel xml:lang="nl">BE25</skos:prefLabel>
@@ -203,15 +226,23 @@
     <skos:broader rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_VLG"/>
     <skos:prefLabel xml:lang="fr">BE2</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_ISO_CODE_BE_VWV"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Westflandern"/>
     <skos:prefLabel xml:lang="li">West Vloandern</skos:prefLabel>
     <rdfs:label>West-Vlaanderen</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Wallounesche+Brabant">
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Wallounesche Brabant">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_WAL"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEprovinceFIPSCodeList"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceFIPSCodeList"/>
     <skos:prefLabel>Wallounesche Brabant</skos:prefLabel>
     <rdfs:label>Wallounesche Brabant</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Hainaut ">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_WAL"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceFIPSCodeList"/>
+    <skos:prefLabel>Hainaut </skos:prefLabel>
+    <rdfs:label>Hainaut </rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_ISO_CODE_BE_VLI">
@@ -223,7 +254,7 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Westflandern">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_VLG"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEprovinceFIPSCodeList"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceFIPSCodeList"/>
     <skos:prefLabel>Westflandern</skos:prefLabel>
     <rdfs:label>Westflandern</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
@@ -232,6 +263,7 @@
     <skos:prefLabel xml:lang="nl">BE34</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BEL"/>
     <skos:prefLabel xml:lang="fr">BE3</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Lëtzebuerg "/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceList"/>
     <skos:broader rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_WAL"/>
     <rdfs:label>Luxembourg</rdfs:label>
@@ -251,13 +283,6 @@
     <rdfs:label>BE-WLX</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Hainaut%25C2%25A0">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_WAL"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEprovinceFIPSCodeList"/>
-    <skos:prefLabel>Hainaut </skos:prefLabel>
-    <rdfs:label>Hainaut </rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_ISO_CODE_BE_WHT">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_Hainaut"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceISOCodeList"/>
@@ -266,6 +291,7 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_Namur">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Namouer"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceList"/>
     <skos:prefLabel xml:lang="nl">BE35</skos:prefLabel>
     <skos:prefLabel xml:lang="lb">Nameur</skos:prefLabel>
@@ -281,24 +307,11 @@
     <skos:prefLabel xml:lang="de">Namur</skos:prefLabel>
     <skos:prefLabel>Namur</skos:prefLabel>
   </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Ostflandern%25C2%25A0">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_VLG"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEprovinceFIPSCodeList"/>
-    <skos:prefLabel>Ostflandern </skos:prefLabel>
-    <rdfs:label>Ostflandern </rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Limburg">
-    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_VLG"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEprovinceFIPSCodeList"/>
-    <skos:prefLabel>Limburg</skos:prefLabel>
-    <rdfs:label>Limburg</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_Lige">
     <skos:prefLabel xml:lang="vls">Lüttich</skos:prefLabel>
     <skos:prefLabel xml:lang="lb">Lîdje</skos:prefLabel>
     <skos:prefLabel xml:lang="fr">BE3</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Léck"/>
     <skos:broader rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_WAL"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceList"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_ISO_CODE_BE_WLG"/>
@@ -311,7 +324,15 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="nl">BE33</skos:prefLabel>
   </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Limburg">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#BE_REGION_BE_VLG"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BEProvinceFIPSCodeList"/>
+    <skos:prefLabel>Limburg</skos:prefLabel>
+    <rdfs:label>Limburg</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BE_PROVINCE_VlaamsBrabant">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Flämesche Brabant"/>
     <skos:prefLabel xml:lang="vls">Flämisch-Brabant</skos:prefLabel>
     <skos:prefLabel xml:lang="lb">Braibant flamind</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BEL"/>
@@ -342,6 +363,7 @@
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_ISO_CODE_BE_VOV"/>
     <skos:prefLabel xml:lang="fr">BE2</skos:prefLabel>
     <skos:prefLabel xml:lang="li">Ôost-Vloandern</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BE_PROVINCE_FIPS_CODE_Ostflandern "/>
     <rdfs:label>Oost-Vlaanderen</rdfs:label>
     <skos:prefLabel>Oost-Vlaanderen</skos:prefLabel>
     <skos:prefLabel xml:lang="lb">Flande Levantrece</skos:prefLabel>

@@ -15,11 +15,11 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/platform-uav.png">
     <skos:prefLabel xml:lang="sr">Беспилотна летелица</skos:prefLabel>
+    <skos:prefLabel xml:lang="sh">Bespilotna letelica</skos:prefLabel>
     <skos:prefLabel xml:lang="fr">Véhicule aérien sans pilote</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Bespilotna letjelica</skos:prefLabel>
     <skos:prefLabel xml:lang="pt">Veículo aéreo não tripulado</skos:prefLabel>
     <skos:prefLabel xml:lang="ca">Vehicle aeri no tripulat </skos:prefLabel>
-    <skos:prefLabel xml:lang="sh"></skos:prefLabel>
     <skos:prefLabel xml:lang="en">Unmanned aerial vehicle</skos:prefLabel>
     <skos:altLabel xml:lang="en">Drone</skos:altLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectSymbolset"/>
@@ -31,8 +31,8 @@
     <skos:altLabel xml:lang="en">UAV</skos:altLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_PLATFORM_UAV">
-    <skos:prefLabel xml:lang="sh"></skos:prefLabel>
     <skos:prefLabel xml:lang="ca">Vehicle aeri no tripulat </skos:prefLabel>
+    <skos:prefLabel xml:lang="sh">Bespilotna letelica</skos:prefLabel>
     <skos:prefLabel xml:lang="sr">Беспилотна летелица</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:prefLabel xml:lang="hr">Bespilotna letjelica</skos:prefLabel>
@@ -50,7 +50,6 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_PLATFORM_UMV">
     <skos:altLabel xml:lang="en">Unmanned surface vehicle</skos:altLabel>
-    <skos:prefLabel xml:lang="sh"></skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectPlatformClassification"/>
     <skos:prefLabel xml:lang="pt">Veículo marítim não tripulado</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A11UMV"/>
@@ -58,6 +57,7 @@
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/platform-umv.png"/>
     <skos:prefLabel xml:lang="ca">Vehicle marítim no tripulat</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Bespilotnih pomorsko vozilo </skos:prefLabel>
+    <skos:prefLabel xml:lang="sh">Bespilotnih pomorsko vozilo </skos:prefLabel>
     <skos:prefLabel xml:lang="de">Unbemanntes Wasserfahrzeug</skos:prefLabel>
     <rdfs:label xml:lang="en">Unmanned maritime vehicle</rdfs:label>
     <skos:prefLabel xml:lang="sr">Беспилотне приморски возило</skos:prefLabel>
@@ -74,7 +74,7 @@
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#DARIUSprojectSymbolset"/>
     <skos:prefLabel xml:lang="sr">Беспилотне приморски возило</skos:prefLabel>
     <skos:altLabel xml:lang="en">Unmanned surface vehicle</skos:altLabel>
-    <skos:prefLabel xml:lang="sh"></skos:prefLabel>
+    <skos:prefLabel xml:lang="sh">Bespilotnih pomorsko vozilo </skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Bespilotnih pomorsko vozilo </skos:prefLabel>
     <skos:prefLabel xml:lang="en">Unmanned maritime vehicle</skos:prefLabel>
     <skos:prefLabel xml:lang="it">Veicolo acquatico a pilotaggio remoto</skos:prefLabel>
@@ -85,11 +85,11 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/platform-ugv.png">
     <skos:prefLabel xml:lang="sr">Беспилотне терен возило</skos:prefLabel>
-    <skos:prefLabel xml:lang="sh"></skos:prefLabel>
     <skos:prefLabel xml:lang="fr">Véhicule terrestre sans pilote</skos:prefLabel>
     <skos:prefLabel xml:lang="it">Veicolo terrestre a pilotaggio remoto</skos:prefLabel>
     <rdf:type rdf:resource="http://purl.org/emergel/core#Style"/>
     <skos:prefLabel xml:lang="de">Unbemanntes Landfahrzeug</skos:prefLabel>
+    <skos:prefLabel xml:lang="sh">Površinska bespilotnih vozila</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Površinska bespilotnih vozila</skos:prefLabel>
     <rdfs:label xml:lang="en">Unmanned ground vehicle</rdfs:label>
     <skos:prefLabel xml:lang="en">Unmanned ground vehicle</skos:prefLabel>
@@ -108,30 +108,44 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUSprojectCodeList">
-    <rdfs:label xml:lang="fr">Codes du project DARIUS</rdfs:label>
-    <rdfs:label xml:lang="en">DARIUS project cods</rdfs:label>
-    <rdfs:label xml:lang="ca">Codis del projecte DARIUS</rdfs:label>
+    <rdfs:label xml:lang="fr">DARIUS project - codes</rdfs:label>
+    <rdfs:label xml:lang="ca">DARIUS project - codis</rdfs:label>
+    <skos:prefLabel xml:lang="pt">DARIUS project - códigos</skos:prefLabel>
+    <rdfs:label xml:lang="pt">DARIUS project - códigos</rdfs:label>
+    <skos:prefLabel xml:lang="ca">DARIUS project - codis</skos:prefLabel>
+    <rdfs:label xml:lang="en">DARIUS project codes</rdfs:label>
     <rdfs:label>DARIUS project codes</rdfs:label>
-    <skos:prefLabel xml:lang="fr">Codes du project DARIUS</skos:prefLabel>
-    <rdfs:label xml:lang="pt">Códigos do projecto DARIUS</rdfs:label>
-    <skos:prefLabel xml:lang="pt">Códigos do projecto DARIUS</skos:prefLabel>
-    <skos:prefLabel xml:lang="en">DARIUS project codes</skos:prefLabel>
+    <rdfs:label xml:lang="it">DARIUS project - codici</rdfs:label>
+    <rdfs:label xml:lang="sh">DARIUS project - kodovi</rdfs:label>
+    <rdfs:label xml:lang="hr">DARIUS project - kodovi</rdfs:label>
     <skos:prefLabel>DARIUS project codes</skos:prefLabel>
-    <skos:prefLabel xml:lang="ca">Codis del projecte DARIUS</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">DARIUS project codes</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">DARIUS project - codes</skos:prefLabel>
+    <skos:prefLabel xml:lang="it">DARIUS project - codici</skos:prefLabel>
+    <skos:prefLabel xml:lang="sr">ДАРИУС пројецт - кодови</skos:prefLabel>
+    <skos:prefLabel xml:lang="sh">DARIUS project - kodovi</skos:prefLabel>
+    <rdfs:label xml:lang="sr">ДАРИУС пројецт - кодови</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
+    <skos:prefLabel xml:lang="hr">DARIUS project - kodovi</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUSprojectPlatformClassification">
     <rdfs:label xml:lang="en">DARIUS project Platforms</rdfs:label>
     <rdfs:label>DARIUS project Platforms</rdfs:label>
     <skos:prefLabel xml:lang="fr">Plataformes du project DARIUS</skos:prefLabel>
     <rdfs:label xml:lang="fr">Plataformes du project DARIUS</rdfs:label>
+    <skos:prefLabel xml:lang="sr">ДАРИУС пројецт - Платформе</skos:prefLabel>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#EmergencySymbol"/>
     <skos:prefLabel xml:lang="ca">Plataformes del projecte DARIUS</skos:prefLabel>
+    <rdfs:label xml:lang="sh">DARIUS project - Platforme</rdfs:label>
+    <rdfs:label xml:lang="hr">DARIUS project - Platforme</rdfs:label>
     <rdfs:label xml:lang="pt">Plataformas do projecto DARIUS</rdfs:label>
     <skos:prefLabel xml:lang="en">DARIUS project Platforms</skos:prefLabel>
     <skos:prefLabel xml:lang="pt">Plataformas do projecto DARIUS</skos:prefLabel>
     <skos:prefLabel>DARIUS project Platforms</skos:prefLabel>
+    <rdfs:label xml:lang="sr">ДАРИУС пројецт - Платформе</rdfs:label>
     <rdfs:label xml:lang="ca">Plataformes del projecte DARIUS</rdfs:label>
+    <skos:prefLabel xml:lang="sh">DARIUS project - Platforme</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr">DARIUS project - Platforme</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A11UGV">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_PLATFORM_UGV"/>
@@ -147,11 +161,11 @@
     <skos:prefLabel xml:lang="de">Unbemanntes Landfahrzeug</skos:prefLabel>
     <skos:altLabel xml:lang="en">Remote-operated unmanned ground vehicle</skos:altLabel>
     <skos:prefLabel xml:lang="sr">Беспилотне терен возило</skos:prefLabel>
-    <skos:prefLabel xml:lang="sh"></skos:prefLabel>
     <skos:altLabel xml:lang="en">Autonomous unmanned ground vehicle</skos:altLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#DARIUS_PROJECT_CODE_A11UGV"/>
     <skos:prefLabel xml:lang="fr">Véhicule terrestre sans pilote</skos:prefLabel>
     <skos:prefLabel xml:lang="hr">Površinska bespilotnih vozila</skos:prefLabel>
+    <skos:prefLabel xml:lang="sh">Površinska bespilotnih vozila</skos:prefLabel>
     <skos:prefLabel xml:lang="pt">Veículo terrestre não tripulado</skos:prefLabel>
     <emergel:prefStyle rdf:resource="http://idi.fundacionctic.org/map-styles/symbols/pictograms/darius/platform-ugv.png"/>
     <rdfs:label xml:lang="en">Unmanned ground vehicle</rdfs:label>
