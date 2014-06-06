@@ -1,0 +1,688 @@
+<rdf:RDF
+    xmlns:my="http://idi.fundacionctic.org/tabels/project/ECDepartments/resource/"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:euCountry="http://publications.europa.eu/resource/authority/country/"
+    xmlns:dcat="http://www.w3.org/ns/dcat#"
+    xmlns:emergelModules="http://purl.org/emergel/modules#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:project="http://idi.fundacionctic.org/tabels/project/ECDepartments/"
+    xmlns:dct="http://purl.org/dc/terms/"
+    xmlns:emergel="http://purl.org/emergel/core#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/#" > 
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_T">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_T"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-T</skos:prefLabel>
+    <rdfs:label>EC-T</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_D">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_D"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-D</skos:prefLabel>
+    <rdfs:label>EC-D</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC08">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_O"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC08</skos:prefLabel>
+    <rdfs:label>EC08</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_R">
+    <skos:prefLabel xml:lang="es">Los Ríos</skos:prefLabel>
+    <skos:prefLabel>Los Ríos</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC13"/>
+    <skos:altLabel xml:lang="es">Los Ríos</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <rdfs:label>Los Ríos</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_R"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <skos:prefLabel xml:lang="qu">Mayukuna marka</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_F">
+    <rdfs:label>Cañar</rdfs:label>
+    <skos:prefLabel xml:lang="es">Cañar</skos:prefLabel>
+    <skos:prefLabel>Cañar</skos:prefLabel>
+    <skos:altLabel xml:lang="es">Cañar</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <skos:prefLabel xml:lang="qu">Kañar marka</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC04"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_F"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_N">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="es">Napo</skos:prefLabel>
+    <skos:prefLabel>Napo</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC23"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <skos:prefLabel xml:lang="qu">Napu marka</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_N"/>
+    <skos:altLabel xml:lang="es">Napo</skos:altLabel>
+    <rdfs:label>Napo</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_H">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_H"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-H</skos:prefLabel>
+    <rdfs:label>EC-H</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC18">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_P"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC18</skos:prefLabel>
+    <rdfs:label>EC18</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_B">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <rdfs:label>Bolívar</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_B"/>
+    <skos:altLabel xml:lang="es">Bolívar</skos:altLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC03"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <skos:prefLabel xml:lang="es">Bolívar</skos:prefLabel>
+    <skos:prefLabel>Bolívar</skos:prefLabel>
+    <skos:prefLabel xml:lang="qu">Bolívar marka</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC14">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_M"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC14</skos:prefLabel>
+    <rdfs:label>EC14</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_O">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_O"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-O</skos:prefLabel>
+    <rdfs:label>EC-O</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC22">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_U"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC22</skos:prefLabel>
+    <rdfs:label>EC22</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC04">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_F"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC04</skos:prefLabel>
+    <rdfs:label>EC04</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_Z">
+    <rdfs:label>Zamora-Chinchipe</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:altLabel xml:lang="es">Zamora-Chinchipe</skos:altLabel>
+    <skos:prefLabel xml:lang="qu">Zamora Chinchipi marka</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Zamora-Chinchipe</skos:prefLabel>
+    <skos:prefLabel>Zamora-Chinchipe</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_Z"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC20"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_X">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_X"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-X</skos:prefLabel>
+    <rdfs:label>EC-X</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_S">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_S"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-S</skos:prefLabel>
+    <rdfs:label>EC-S</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC09">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_E"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC09</skos:prefLabel>
+    <rdfs:label>EC09</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_E">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_E"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-E</skos:prefLabel>
+    <rdfs:label>EC-E</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_E">
+    <skos:prefLabel xml:lang="qu">Esmeraldas marka</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <skos:altLabel xml:lang="es">Esmeraldas</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_E"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC09"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="es">Esmeraldas</skos:prefLabel>
+    <skos:prefLabel>Esmeraldas</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <rdfs:label>Esmeraldas</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC10">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_G"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC10</skos:prefLabel>
+    <rdfs:label>EC10</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_A">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_A"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-A</skos:prefLabel>
+    <rdfs:label>EC-A</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ECProvincesFIPSCodeList">
+    <skos:prefLabel xml:lang="es">Códigos FIPS de las provincias del Ecuador</skos:prefLabel>
+    <rdfs:label xml:lang="es">Códigos FIPS de las provincias del Ecuador</rdfs:label>
+    <skos:prefLabel xml:lang="en">Ecuador province FIPS codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Ecuador province FIPS codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_SE">
+    <rdfs:label>Santa Elena</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC25"/>
+    <skos:prefLabel xml:lang="es">Santa Elena</skos:prefLabel>
+    <skos:prefLabel>Santa Elena</skos:prefLabel>
+    <skos:altLabel xml:lang="es">Santa Elena</skos:altLabel>
+    <skos:prefLabel xml:lang="qu">Santa Elena marka</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_SE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_I">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC11"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_I"/>
+    <rdfs:label>Imbabura</rdfs:label>
+    <skos:prefLabel xml:lang="qu">Impapura marka</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Imbabura</skos:prefLabel>
+    <skos:altLabel xml:lang="es">Imbabura</skos:altLabel>
+    <skos:prefLabel>Imbabura</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_S">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <skos:altLabel xml:lang="es">Morona-Santiago</skos:altLabel>
+    <rdfs:label>Morona-Santiago</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_S"/>
+    <skos:prefLabel xml:lang="es">Morona-Santiago</skos:prefLabel>
+    <skos:prefLabel>Morona-Santiago</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC15"/>
+    <skos:prefLabel xml:lang="qu">Morona Santiago marka</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC19">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_T"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC19</skos:prefLabel>
+    <rdfs:label>EC19</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_I">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_I"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-I</skos:prefLabel>
+    <rdfs:label>EC-I</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC26">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_SD"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC26</skos:prefLabel>
+    <rdfs:label>EC26</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_O">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <skos:altLabel xml:lang="es">El Oro</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_O"/>
+    <skos:prefLabel xml:lang="qu">Kuri marka</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC08"/>
+    <rdfs:label>El Oro</rdfs:label>
+    <skos:prefLabel xml:lang="es">El Oro</skos:prefLabel>
+    <skos:prefLabel>El Oro</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ECProvincesList">
+    <skos:prefLabel xml:lang="qu">Ikwadurpa markankuna</skos:prefLabel>
+    <rdfs:label xml:lang="qu">Ikwadurpa markankuna</rdfs:label>
+    <skos:prefLabel xml:lang="es">Provincias del Ecuador</skos:prefLabel>
+    <rdfs:label xml:lang="es">Provincias del Ecuador</rdfs:label>
+    <skos:prefLabel xml:lang="en">Provinces of Ecuador</skos:prefLabel>
+    <rdfs:label xml:lang="en">Provinces of Ecuador</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC15">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_S"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC15</skos:prefLabel>
+    <rdfs:label>EC15</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_A">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:altLabel xml:lang="es">Azuay</skos:altLabel>
+    <rdfs:label>Azuay</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_A"/>
+    <skos:prefLabel xml:lang="es">Azuay</skos:prefLabel>
+    <skos:prefLabel>Azuay</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC02"/>
+    <skos:prefLabel xml:lang="qu">Asway marka</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_N">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_N"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-N</skos:prefLabel>
+    <rdfs:label>EC-N</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_W">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_W"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC01"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <skos:prefLabel xml:lang="qu">Yawatisuyu</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Galápagos</skos:prefLabel>
+    <skos:prefLabel>Galápagos</skos:prefLabel>
+    <skos:altLabel xml:lang="es">Galápagos</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <rdfs:label>Galápagos</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_W">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_W"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-W</skos:prefLabel>
+    <rdfs:label>EC-W</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC05">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_C"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC05</skos:prefLabel>
+    <rdfs:label>EC05</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC11">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_I"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC11</skos:prefLabel>
+    <rdfs:label>EC11</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC25">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_SE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC25</skos:prefLabel>
+    <rdfs:label>EC25</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_F">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_F"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-F</skos:prefLabel>
+    <rdfs:label>EC-F</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC06">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_H"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC06</skos:prefLabel>
+    <rdfs:label>EC06</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_H">
+    <skos:altLabel xml:lang="es">Chimborazo</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_H"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC06"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <rdfs:label>Chimborazo</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="qu">Chimpurasu marka</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Chimborazo</skos:prefLabel>
+    <skos:prefLabel>Chimborazo</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC01">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_W"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC01</skos:prefLabel>
+    <rdfs:label>EC01</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_R">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_R"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-R</skos:prefLabel>
+    <rdfs:label>EC-R</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_SD">
+    <skos:prefLabel xml:lang="qu">Santo Domingo de los Tsáchilas marka</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <skos:prefLabel xml:lang="es">Santo Domingo de los Tsáchilas</skos:prefLabel>
+    <skos:prefLabel>Santo Domingo de los Tsáchilas</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_SD"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:altLabel xml:lang="es">Santo Domingo de los Tsáchilas</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <rdfs:label>Santo Domingo de los Tsáchilas</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC26"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_SD">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_SD"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-SD</skos:prefLabel>
+    <rdfs:label>EC-SD</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_P">
+    <rdfs:label>Pichincha</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_P"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC18"/>
+    <skos:altLabel xml:lang="es">Pichincha</skos:altLabel>
+    <skos:prefLabel xml:lang="qu">Pichincha marka</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Pichincha</skos:prefLabel>
+    <skos:prefLabel>Pichincha</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#ECProvincesISOCodeList">
+    <skos:prefLabel xml:lang="es">Códigos ISO de las provincias del Ecuador</skos:prefLabel>
+    <rdfs:label xml:lang="es">Códigos ISO de las provincias del Ecuador</rdfs:label>
+    <skos:prefLabel xml:lang="en">Ecuador province ISO codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Ecuador province ISO codes</rdfs:label>
+    <skos:prefLabel>Ecuador province ISO codes</skos:prefLabel>
+    <rdfs:label>Ecuador province ISO codes</rdfs:label>
+    <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_T">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <rdfs:label>Tungurahua</rdfs:label>
+    <skos:altLabel xml:lang="es">Tungurahua</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_T"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC19"/>
+    <skos:prefLabel>Tungurahua</skos:prefLabel>
+    <skos:prefLabel xml:lang="es">Tungurahua</skos:prefLabel>
+    <skos:prefLabel xml:lang="qu">Tunkurawra marka</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_M">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="es">Manabí</skos:prefLabel>
+    <skos:prefLabel>Manabí</skos:prefLabel>
+    <skos:altLabel xml:lang="es">Manabí</skos:altLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <skos:prefLabel xml:lang="qu">Manawi marka</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC14"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <rdfs:label>Manabí</rdfs:label>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_M"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_X">
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="qu">Kutupaksi marka</skos:prefLabel>
+    <skos:altLabel xml:lang="es">Cotopaxi</skos:altLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_X"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC07"/>
+    <skos:prefLabel xml:lang="es">Cotopaxi</skos:prefLabel>
+    <skos:prefLabel>Cotopaxi</skos:prefLabel>
+    <rdfs:label>Cotopaxi</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_M">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_M"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-M</skos:prefLabel>
+    <rdfs:label>EC-M</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_D">
+    <skos:prefLabel xml:lang="qu">Orellana marka</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="es">Orellana</skos:prefLabel>
+    <skos:prefLabel>Orellana</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC24"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_D"/>
+    <skos:altLabel xml:lang="es">Orellana</skos:altLabel>
+    <rdfs:label>Orellana</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC02">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_A"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC02</skos:prefLabel>
+    <rdfs:label>EC02</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_Z">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_Z"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-Z</skos:prefLabel>
+    <rdfs:label>EC-Z</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_B">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_B"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-B</skos:prefLabel>
+    <rdfs:label>EC-B</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC20">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_Z"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC20</skos:prefLabel>
+    <rdfs:label>EC20</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/ECU">
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_Z"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_W"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_U"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_M"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_SD"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_I"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_D"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_X"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_R"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_O"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_S"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_SE"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_G"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_A"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_E"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_Y"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_P"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_T"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_L"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_N"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_H"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_B"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_F"/>
+    <skos:narrower rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_C"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC24">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_D"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC24</skos:prefLabel>
+    <rdfs:label>EC24</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_G">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_G"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-G</skos:prefLabel>
+    <rdfs:label>EC-G</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC12">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_L"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC12</skos:prefLabel>
+    <rdfs:label>EC12</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_G">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_G"/>
+    <rdfs:label>Guayas</rdfs:label>
+    <skos:prefLabel xml:lang="es">Guayas</skos:prefLabel>
+    <skos:prefLabel>Guayas</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="qu">Wayas marka</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC10"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <skos:altLabel xml:lang="es">Guayas</skos:altLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_SE">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_SE"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-SE</skos:prefLabel>
+    <rdfs:label>EC-SE</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC07">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_X"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC07</skos:prefLabel>
+    <rdfs:label>EC07</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_U">
+    <rdfs:label>Sucumbíos</rdfs:label>
+    <skos:prefLabel xml:lang="qu">Sukumpiyu marka</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <skos:altLabel xml:lang="es">Sucumbíos</skos:altLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="es">Sucumbíos</skos:prefLabel>
+    <skos:prefLabel>Sucumbíos</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_U"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC22"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_Y">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_Y"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-Y</skos:prefLabel>
+    <rdfs:label>EC-Y</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC17">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_Y"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC17</skos:prefLabel>
+    <rdfs:label>EC17</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_Y">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_Y"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <skos:prefLabel xml:lang="es">Pastaza</skos:prefLabel>
+    <skos:prefLabel>Pastaza</skos:prefLabel>
+    <rdfs:label>Pastaza</rdfs:label>
+    <skos:prefLabel xml:lang="qu">Pastasa marka</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:altLabel xml:lang="es">Pastaza</skos:altLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC17"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_L">
+    <skos:prefLabel xml:lang="es">Loja</skos:prefLabel>
+    <skos:prefLabel>Loja</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_L"/>
+    <skos:altLabel xml:lang="es">Loja</skos:altLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC12"/>
+    <rdfs:label>Loja</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <skos:prefLabel xml:lang="qu">Loja marka</skos:prefLabel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_L">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_L"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-L</skos:prefLabel>
+    <rdfs:label>EC-L</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC03">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_B"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC03</skos:prefLabel>
+    <rdfs:label>EC03</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCEEC_C">
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_C"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/ECU"/>
+    <skos:prefLabel xml:lang="qu">Karchi marka</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC05"/>
+    <skos:altLabel xml:lang="es">Carchi</skos:altLabel>
+    <rdfs:label>Carchi</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesList"/>
+    <skos:prefLabel xml:lang="es">Carchi</skos:prefLabel>
+    <skos:prefLabel>Carchi</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_P">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_P"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-P</skos:prefLabel>
+    <rdfs:label>EC-P</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC13">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_R"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC13</skos:prefLabel>
+    <rdfs:label>EC13</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_U">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_U"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-U</skos:prefLabel>
+    <rdfs:label>EC-U</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_ISO_CODE_EC_C">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_C"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesISOCodeList"/>
+    <skos:prefLabel>EC-C</skos:prefLabel>
+    <rdfs:label>EC-C</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/emergel/modules#EC_PROVINCE_FIPS_CODE_EC23">
+    <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#EC_PROVINCEEC_N"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#ECProvincesFIPSCodeList"/>
+    <skos:prefLabel>EC23</skos:prefLabel>
+    <rdfs:label>EC23</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </rdf:Description>
+</rdf:RDF>
