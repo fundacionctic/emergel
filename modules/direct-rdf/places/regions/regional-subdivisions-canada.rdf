@@ -25,15 +25,17 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_CA_NT">
-    <skos:note xml:lang="en">territory</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_NT"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
-    <skos:prefLabel xml:lang="fr">Territoires du Nord-Ouest</skos:prefLabel>
-    <skos:prefLabel xml:lang="en"> Northwest Territories</skos:prefLabel>
     <skos:prefLabel> Northwest Territories</skos:prefLabel>
+    <skos:note xml:lang="en">territory</skos:note>
+    <skos:prefLabel xml:lang="fr">Territoires du Nord-Ouest</skos:prefLabel>
+    <skos:prefLabel xml:lang="iu">ᓄᓇᑦᓯᐊᖅ</skos:prefLabel>
     <rdfs:label> Northwest Territories</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="en">Northwest Territories</skos:prefLabel>
+    <skos:note xml:lang="fr">territoire</skos:note>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_NT"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_FIPS_CODE_CA05">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_CA_NL"/>
@@ -71,15 +73,16 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_CA_BC">
-    <skos:note xml:lang="en">province</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_BC"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
-    <skos:prefLabel xml:lang="fr">Colombie-Britannique</skos:prefLabel>
-    <skos:prefLabel xml:lang="en"> British Columbia</skos:prefLabel>
-    <skos:prefLabel> British Columbia</skos:prefLabel>
-    <rdfs:label> British Columbia</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label> British Columbia</rdfs:label>
+    <skos:prefLabel> British Columbia</skos:prefLabel>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_BC"/>
+    <skos:prefLabel xml:lang="fr">Colombie-Britannique</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">British Columbia</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
+    <skos:note xml:lang="en">province</skos:note>
+    <skos:note xml:lang="fr">province</skos:note>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_FIPS_CODE_CA07">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_CA_NS"/>
@@ -103,37 +106,40 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_CA_AB">
-    <skos:note xml:lang="en">province</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_AB"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
-    <skos:prefLabel xml:lang="fr">Alberta</skos:prefLabel>
-    <skos:prefLabel xml:lang="en"> Alberta</skos:prefLabel>
-    <skos:prefLabel> Alberta</skos:prefLabel>
     <rdfs:label> Alberta</rdfs:label>
+    <skos:prefLabel> Alberta</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
+    <skos:prefLabel xml:lang="fr">Alberta</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Alberta</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:note xml:lang="fr">province</skos:note>
+    <skos:note xml:lang="en">province</skos:note>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_CA_YT">
-    <skos:note xml:lang="en">territory</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_YT"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
-    <skos:prefLabel xml:lang="fr">Territoire du Yukon</skos:prefLabel>
-    <skos:prefLabel xml:lang="en"> Yukon Territory</skos:prefLabel>
+    <skos:note xml:lang="fr">territoire</skos:note>
     <skos:prefLabel> Yukon Territory</skos:prefLabel>
-    <rdfs:label> Yukon Territory</rdfs:label>
+    <skos:note xml:lang="en">territory</skos:note>
+    <skos:prefLabel xml:lang="fr">Territoire du Yukon</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_YT"/>
+    <rdfs:label> Yukon Territory</rdfs:label>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
+    <skos:prefLabel xml:lang="en">Yukon Territory</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_CA_NL">
-    <skos:note xml:lang="en">province</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_NL"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
-    <skos:prefLabel xml:lang="fr">Terre-Neuve-et-Labrador</skos:prefLabel>
-    <skos:prefLabel xml:lang="en"> Newfoundland and Labrador</skos:prefLabel>
     <skos:prefLabel> Newfoundland and Labrador</skos:prefLabel>
-    <rdfs:label> Newfoundland and Labrador</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="fr">Terre-Neuve-et-Labrador</skos:prefLabel>
+    <skos:note xml:lang="fr">province</skos:note>
+    <skos:note xml:lang="en">province</skos:note>
+    <rdfs:label> Newfoundland and Labrador</rdfs:label>
+    <skos:prefLabel xml:lang="en">Newfoundland and Labrador</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_BC">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_CA_BC"/>
@@ -143,15 +149,16 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_CA_SK">
-    <skos:note xml:lang="en">province</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_SK"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
-    <skos:prefLabel xml:lang="fr">Saskatchewan</skos:prefLabel>
-    <skos:prefLabel xml:lang="en"> Saskatchewan</skos:prefLabel>
     <skos:prefLabel> Saskatchewan</skos:prefLabel>
-    <rdfs:label> Saskatchewan</rdfs:label>
+    <skos:note xml:lang="fr">province</skos:note>
+    <skos:note xml:lang="en">province</skos:note>
+    <skos:prefLabel xml:lang="fr">Saskatchewan</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Saskatchewan</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_SK"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
+    <rdfs:label> Saskatchewan</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_FIPS_CODE_CA02">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_CA_BC"/>
@@ -161,26 +168,29 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_CA_ON">
+    <skos:prefLabel xml:lang="iu">ᐋᓐᑎᐅᕆᔪ</skos:prefLabel>
+    <skos:prefLabel> Ontario</skos:prefLabel>
+    <skos:note xml:lang="fr">province</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_ON"/>
     <skos:note xml:lang="en">province</skos:note>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_ON"/>
+    <rdfs:label> Ontario</rdfs:label>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
     <skos:prefLabel xml:lang="fr">Ontario</skos:prefLabel>
-    <skos:prefLabel xml:lang="en"> Ontario</skos:prefLabel>
-    <skos:prefLabel> Ontario</skos:prefLabel>
-    <rdfs:label> Ontario</rdfs:label>
+    <skos:prefLabel xml:lang="en">Ontario</skos:prefLabel>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_CA_NS">
-    <skos:note xml:lang="en">province</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_NS"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
-    <skos:prefLabel xml:lang="fr">Nouvelle-Écosse</skos:prefLabel>
-    <skos:prefLabel xml:lang="en"> Nova Scotia</skos:prefLabel>
     <skos:prefLabel> Nova Scotia</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
+    <skos:prefLabel xml:lang="en">Nova Scotia</skos:prefLabel>
+    <skos:note xml:lang="fr">province</skos:note>
+    <skos:note xml:lang="en">province</skos:note>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
     <rdfs:label> Nova Scotia</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="fr">Nouvelle-Écosse</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_NS">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_CA_NS"/>
@@ -197,16 +207,17 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_CA_NU">
-    <skos:prefLabel xml:lang="en"> Nunavut</skos:prefLabel>
     <skos:prefLabel> Nunavut</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
     <skos:prefLabel xml:lang="iu">ᓄᓇᕗᑦ</skos:prefLabel>
     <rdfs:label> Nunavut</rdfs:label>
+    <skos:note xml:lang="fr">territoire</skos:note>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
     <skos:note xml:lang="en">territory</skos:note>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_NU"/>
     <skos:prefLabel xml:lang="fr">Nunavut</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Nunavut</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_FIPS_CODE_CA04">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_CA_NB"/>
@@ -244,26 +255,29 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_CA_PE">
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
+    <skos:prefLabel> Prince Edward Island</skos:prefLabel>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="fr">Île-du-Prince-Édouard</skos:prefLabel>
+    <rdfs:label> Prince Edward Island</rdfs:label>
+    <skos:prefLabel xml:lang="en">Prince Edward Island</skos:prefLabel>
+    <skos:note xml:lang="fr">province</skos:note>
     <skos:note xml:lang="en">province</skos:note>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_PE"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
-    <skos:prefLabel xml:lang="fr">Île-du-Prince-Édouard</skos:prefLabel>
-    <skos:prefLabel xml:lang="en"> Prince Edward Island</skos:prefLabel>
-    <skos:prefLabel> Prince Edward Island</skos:prefLabel>
-    <rdfs:label> Prince Edward Island</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_CA_QC">
+    <skos:note xml:lang="fr">province</skos:note>
     <skos:note xml:lang="en">province</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="iu">ᑯᐸᐃᒃ</skos:prefLabel>
+    <rdfs:label> Quebec</rdfs:label>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_QC"/>
+    <skos:prefLabel> Quebec</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
     <skos:prefLabel xml:lang="fr">Québec</skos:prefLabel>
-    <skos:prefLabel xml:lang="en"> Quebec</skos:prefLabel>
-    <skos:prefLabel> Quebec</skos:prefLabel>
-    <rdfs:label> Quebec</rdfs:label>
-    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:prefLabel xml:lang="en">Quebec</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_ON">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_CA_ON"/>
@@ -310,8 +324,8 @@
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CAProvinceFIPSCodeList">
     <skos:prefLabel xml:lang="en">Canadian province FIPS codes</skos:prefLabel>
     <rdfs:label xml:lang="en">Canadian province FIPS codes</rdfs:label>
-    <skos:prefLabel xml:lang="fr">Code FIPS des provinces du Canada</skos:prefLabel>
-    <rdfs:label xml:lang="fr">Code FIPS des provinces du Canada</rdfs:label>
+    <skos:prefLabel xml:lang="fr">Codes FIPS des provinces du Canada</skos:prefLabel>
+    <rdfs:label xml:lang="fr">Codes FIPS des provinces du Canada</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CAProvinceISOCodeList">
@@ -329,26 +343,28 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_CA_NB">
-    <skos:note xml:lang="en">province</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
-    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_NB"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
-    <skos:prefLabel xml:lang="fr">Nouveau-Brunswick</skos:prefLabel>
-    <skos:prefLabel xml:lang="en"> New Brunswick</skos:prefLabel>
-    <skos:prefLabel> New Brunswick</skos:prefLabel>
-    <rdfs:label> New Brunswick</rdfs:label>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:label> New Brunswick</rdfs:label>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
+    <skos:note xml:lang="fr">province</skos:note>
+    <skos:note xml:lang="en">province</skos:note>
+    <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_NB"/>
+    <skos:prefLabel> New Brunswick</skos:prefLabel>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
+    <skos:prefLabel xml:lang="en">New Brunswick</skos:prefLabel>
+    <skos:prefLabel xml:lang="fr">Nouveau-Brunswick</skos:prefLabel>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_CA_MB">
-    <skos:note xml:lang="en">province</skos:note>
-    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_ISO_CODE_CA_MB"/>
-    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
-    <skos:prefLabel xml:lang="fr">Manitoba</skos:prefLabel>
-    <skos:prefLabel xml:lang="en"> Manitoba</skos:prefLabel>
     <skos:prefLabel> Manitoba</skos:prefLabel>
     <rdfs:label> Manitoba</rdfs:label>
+    <skos:prefLabel xml:lang="fr">Manitoba</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Manitoba</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://purl.org/emergel/modules#CAProvinceList"/>
+    <skos:note xml:lang="fr">province</skos:note>
+    <skos:note xml:lang="en">province</skos:note>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/CAN"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#CA_PROVINCE_FIPS_CODE_CA01">
     <emergel:codeOf rdf:resource="http://purl.org/emergel/modules#CA_PROVINCE_CA_AB"/>
