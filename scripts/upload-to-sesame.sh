@@ -17,7 +17,7 @@ CONTEXT="%3Chttp%3A%2F%2Fpurl.org%2Femergel%3E"
 curl -i -v -X DELETE "$SERVER/openrdf-sesame/repositories/$REPOSITORY/statements?context=$CONTEXT"
 
 # post file to server
-curl -i -v -X POST -H "Content-Type: application/rdf+xml;charset=UTF-8"  --data-binary @$PWD/${OUTPUT_FILE}.gz "$SERVER/openrdf-sesame/repositories/$REPOSITORY/statements?context=$CONTEXT"
+curl -i -v -X POST -H "Content-Type: text/turtle;charset=UTF-8"  --data-binary @$PWD/${RDFCAT_OUTPUT_FILE}.gz "$SERVER/openrdf-sesame/repositories/$REPOSITORY/statements?context=$CONTEXT"
 curl -i -v -X POST -H "Content-Type: application/rdf+xml;charset=UTF-8"  -d @$PWD/../core/emergel.owl "$SERVER/openrdf-sesame/repositories/$REPOSITORY/statements?context=$CONTEXT"
 
 ############## END UPLOAD EMERGEL ###################### 

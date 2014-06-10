@@ -12,8 +12,8 @@ List_of_files_ttl=""
 File_path=""
 
 #borrar el fichero de salida anterior
-rm -f ${OUTPUT_FILE}
-rm -f ${OUTPUT_FILE}.gz
+rm -f ${RDFCAT_OUTPUT_FILE}
+rm -f ${RDFCAT_OUTPUT_FILE}.gz
 
 # save and change IFS 
 OLDIFS=$IFS
@@ -53,7 +53,7 @@ done
 
 export LOGGING="-Dlog4j.configuration=file:"$PWD"/rdfcat-log4j.properties"
 
-$PWD/apache-jena-2.11.1/bin/rdfcat -out RDF/XML ${List_of_files_ttl} ${List_of_files_xml} -x issued/${OUTPUT_FILE_ISSUED} > ${OUTPUT_FILE}
+$PWD/apache-jena-2.11.1/bin/rdfcat -out ${RDFCAT_RDF_OUTPUT_FORMAT} ${List_of_files_ttl} ${List_of_files_xml} -x issued/${OUTPUT_FILE_ISSUED} > ${RDFCAT_OUTPUT_FILE}
 return_code=$?
 if [ $return_code -ne 0 ]; then
   ERROR_FLAG=true
@@ -66,7 +66,7 @@ if ($ERROR_FLAG); then
 fi
 
 #gzip the output RDF file
-gzip ${OUTPUT_FILE}
+gzip ${RDFCAT_OUTPUT_FILE}
 return_code=$?
 if [ $return_code -ne 0 ]; then
   ERROR_FLAG=true

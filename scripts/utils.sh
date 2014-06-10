@@ -13,7 +13,11 @@ function exit_error () {
     exit 1
 }
 
-OUTPUT_FILE="salida.rdf"
+RDFCAT_OUTPUT_FILE="salida.ttl"
+RDFCAT_RDF_OUTPUT_FORMAT="TTL"
+
 OUTPUT_FILE_ISSUED="issued.rdf"
 
+TABELS_RDF_OUTPUT_FORMAT="TTL"
+TABELS_RDF_OUTPUT_FORMAT_EXTENSION="ttl"
 ERROR_FLAG=false

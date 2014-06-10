@@ -14,7 +14,7 @@ tLen_tabels=${#fileArray_tabels[@]}
 for (( i=0; i<${tLen_tabels}; i++ ));
 do
   File_path_tabels=$(abspath "${fileArray_tabels[$i]}")
-  File_path_rdf=$(abspath "${File_path_tabels/.tabels/.rdf}")
+  File_path_rdf=$(abspath "${File_path_tabels/.tabels/.${TABELS_RDF_OUTPUT_FORMAT_EXTENSION}}")
 
   if [ -f $File_path_rdf ]; then
 	  rm -f ${File_path_rdf}
@@ -31,7 +31,7 @@ do
   fi
   
   if [ -f $File_path_tabular_data ]; then
-	  java -Xmx1024m -Dlog4j.configuration=file:"$PWD"/tabels-log4j.properties -jar tabels-core-assembly-0.6-SNAPSHOT.jar -t ${File_path_tabels} -o ${File_path_rdf} ${File_path_tabular_data}
+	  java -Xmx1024m -Dlog4j.configuration=file:"$PWD"/tabels-log4j.properties -jar tabels-cli_2.9.1-0.6-SNAPSHOT-assembly.jar -t ${File_path_tabels} -o ${File_path_rdf} -of ${TABELS_RDF_OUTPUT_FORMAT} ${File_path_tabular_data}
 	  return_code=$?
 	  if [ $return_code -ne 0 ]; then
 	    ERROR_FLAG=true
