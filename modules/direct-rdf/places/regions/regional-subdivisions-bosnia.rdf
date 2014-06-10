@@ -25,14 +25,34 @@
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BAEntityISOCodeList">
+    <skos:prefLabel xml:lang="en">Bosnian entity ISO codes</skos:prefLabel>
+    <rdfs:label xml:lang="en">Bosnian entity ISO codes</rdfs:label>
     <skos:prefLabel>Bosnian entity ISO codes</skos:prefLabel>
     <rdfs:label>Bosnian entity ISO codes</rdfs:label>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BAEntityList">
-    <skos:prefLabel>Entities and districts of Bosnia and Herzegovina</skos:prefLabel>
-    <rdfs:label>Entities and districts of Bosnia and Herzegovina</rdfs:label>
+    <skos:prefLabel xml:lang="sh">Administrativna podjela Bosne i Hercegovine</skos:prefLabel>
+    <skos:prefLabel xml:lang="bs">Administrativna podjela Bosne i Hercegovine</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr">Upravna podjela Bosne i Hercegovine</skos:prefLabel>
+    <skos:prefLabel xml:lang="sr">Административна подјела Босне и Херцеговине</skos:prefLabel>
+    <rdfs:label xml:lang="hr">Upravna podjela Bosne i Hercegovine</rdfs:label>
+    <rdfs:label xml:lang="sh">Administrativna podjela Bosne i Hercegovine</rdfs:label>
+    <rdfs:label xml:lang="bs">Administrativna podjela Bosne i Hercegovine</rdfs:label>
+    <rdfs:label xml:lang="mk">Административна поделба на Босна и Херцеговина</rdfs:label>
+    <skos:prefLabel xml:lang="mk">Административна поделба на Босна и Херцеговина</skos:prefLabel>
+    <rdfs:label xml:lang="sr-Latn">Administrativna podela Bosne i Hercegovine</rdfs:label>
+    <skos:prefLabel xml:lang="sl">Federacija Bosne in Hercegovine - upravna delitev</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr-Glag">Ⱆⱂⱃⰰⰲⱀⰰ ⱂⱁⰴⰺⰵⰾⰰ Ⰱⱁⱄⱀⰵ ⰹ Ⱍⰵⱃⱌⰵⰳⱁⰲⰹⱀⰵ</skos:prefLabel>
     <rdf:type rdf:resource="http://purl.org/emergel/modules#Country"/>
+    <rdfs:label xml:lang="en">Entities and districts of Bosnia and Herzegovina</rdfs:label>
+    <rdfs:label>Entities and districts of Bosnia and Herzegovina</rdfs:label>
+    <rdfs:label xml:lang="sr">Административна подјела Босне и Херцеговине</rdfs:label>
+    <skos:prefLabel xml:lang="sr-Latn">Administrativna podela Bosne i Hercegovine</skos:prefLabel>
+    <rdfs:label xml:lang="hr-Glag">Ⱆⱂⱃⰰⰲⱀⰰ ⱂⱁⰴⰺⰵⰾⰰ Ⰱⱁⱄⱀⰵ ⰹ Ⱍⰵⱃⱌⰵⰳⱁⰲⰹⱀⰵ</rdfs:label>
+    <skos:prefLabel xml:lang="en">Entities and districts of Bosnia and Herzegovina</skos:prefLabel>
+    <skos:prefLabel>Entities and districts of Bosnia and Herzegovina</skos:prefLabel>
+    <rdfs:label xml:lang="sl">Federacija Bosne in Hercegovine - upravna delitev</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="http://publications.europa.eu/resource/authority/country/BIH">
     <skos:narrower rdf:resource="http://purl.org/emergel/modules#BA_ENTITY_BA_BRC"/>
@@ -49,12 +69,13 @@
     <skos:prefLabel xml:lang="hr">Federacija Bosna i Hercegovina</skos:prefLabel>
     <skos:prefLabel xml:lang="bs">Federacija Bosna i Hercegovina</skos:prefLabel>
     <skos:prefLabel>Federacija Bosna i Hercegovina</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr-Glag">Ⱇⰵⰴⰵⱃⰰⱌⰹⰺⰰ Ⰱⱁⱄⱀⰰ ⰹ Ⱍⰵⱃⱌⰵⰳⱁⰲⰹⱀⰰ</skos:prefLabel>
     <skos:prefLabel xml:lang="sr">Федерација Босна и Херцеговина</skos:prefLabel>
     <skos:prefLabel xml:lang="mk">Федерација Босна и Херцеговина</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BAEntityList"/>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BIH"/>
-    <skos:altLabel xml:lang="sr">Federacija Bosna i Hercegovina</skos:altLabel>
-    <skos:note xml:lang="sr">entitet</skos:note>
+    <skos:altLabel xml:lang="sr-Latn">Federacija Bosna i Hercegovina</skos:altLabel>
+    <skos:note xml:lang="sr-Latn">entitet</skos:note>
     <skos:note xml:lang="sl">entitet</skos:note>
     <skos:note xml:lang="hr">entitet</skos:note>
     <skos:note xml:lang="bs">entitet</skos:note>
@@ -63,9 +84,10 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BA_ENTITY_BA_BRC">
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BAEntityList"/>
+    <skos:prefLabel xml:lang="hr-Glag">Ⰱⱃⱍⰽⱁ ⰴⰹⱄⱅⱃⰹⰽⱅ</skos:prefLabel>
     <rdfs:label>Brčko distrikt</rdfs:label>
     <skos:prefLabel xml:lang="sh">Brčko distrikt</skos:prefLabel>
-    <skos:note xml:lang="sr">distrikt</skos:note>
+    <skos:note xml:lang="sr-Latn">distrikt</skos:note>
     <skos:note xml:lang="sl">distrikt</skos:note>
     <skos:note xml:lang="hr">distrikt</skos:note>
     <skos:note xml:lang="bs">distrikt</skos:note>
@@ -77,7 +99,7 @@
     <skos:prefLabel xml:lang="bs">Brčko distrikt</skos:prefLabel>
     <skos:prefLabel>Brčko distrikt</skos:prefLabel>
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BA_ENTITY_ISO_CODE_BA_BRC"/>
-    <skos:altLabel xml:lang="sr">Brčko distrikt</skos:altLabel>
+    <skos:altLabel xml:lang="sr-Latn">Brčko distrikt</skos:altLabel>
     <skos:prefLabel xml:lang="sr">Брчко дистрикт</skos:prefLabel>
     <skos:prefLabel xml:lang="mk">Брчко дистрикт</skos:prefLabel>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BIH"/>
@@ -92,12 +114,12 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://purl.org/emergel/modules#BA_ENTITY_BA_SRP">
     <emergel:hasCode rdf:resource="http://purl.org/emergel/modules#BA_ENTITY_ISO_CODE_BA_SRP"/>
-    <skos:note xml:lang="sr">entitet</skos:note>
+    <skos:note xml:lang="sr-Latn">entitet</skos:note>
     <skos:note xml:lang="hr">entitet</skos:note>
     <skos:note xml:lang="bs">entitet</skos:note>
     <skos:note xml:lang="sh">entitet</skos:note>
     <skos:note xml:lang="sl">entitet</skos:note>
-    <skos:altLabel xml:lang="sr">Republika Srpska</skos:altLabel>
+    <skos:altLabel xml:lang="sr-Latn">Republika Srpska</skos:altLabel>
     <rdfs:label>Republika Srpska</rdfs:label>
     <skos:note xml:lang="en">entity</skos:note>
     <skos:broader rdf:resource="http://publications.europa.eu/resource/authority/country/BIH"/>
@@ -109,6 +131,7 @@
     <skos:prefLabel xml:lang="hr">Republika Srpska</skos:prefLabel>
     <skos:prefLabel>Republika Srpska</skos:prefLabel>
     <skos:prefLabel xml:lang="bs">Republika Srpska</skos:prefLabel>
+    <skos:prefLabel xml:lang="hr-Glag">Ⱃⰵⱂⱆⰱⰾⰹⰽⰰ Ⱄⱃⱂⱄⰽⰰ</skos:prefLabel>
     <skos:inScheme rdf:resource="http://purl.org/emergel/modules#BAEntityList"/>
     <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
   </rdf:Description>
