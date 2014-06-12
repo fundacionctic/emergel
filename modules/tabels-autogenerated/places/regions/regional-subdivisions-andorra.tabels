@@ -25,7 +25,11 @@ CONSTRUCT {
   
   emergelModules:ADParishList a emergelModules:Country;
                               rdfs:label "Andorran parishes" ;
-                              skos:prefLabel "Andorran parishes" .
+                              skos:prefLabel "Andorran parishes" ;
+                              rdfs:label "Andorran parishes"@en ;
+                              skos:prefLabel "Andorran parishes"@en ;
+                              rdfs:label "Parròquies d'Andorra"@ca ;
+                              skos:prefLabel "Parròquies d'Andorra"@ca .
   
   emergelModules:ADParishISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the parishes of Andorra" ;
