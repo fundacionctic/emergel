@@ -1,0 +1,61 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsBY/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsBY/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?altlabel,?rulabel,?altlabel1,?notebe,?noteru,?noteen,?ISOCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("BY_PROVINCE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("BY_PROVINCE_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?region = setLangTag(?region, "be")
+  LET ?altlabel = setLangTag(?altlabel, "be-Latn")
+  LET ?rulabel = setLangTag(?rulabel, "ru")
+  LET ?altlabel1 = setLangTag(?altlabel1, "ru")
+  LET ?notebe = setLangTag(?notebe, "be")
+  LET ?noteru = setLangTag(?noteru, "ru")
+  LET ?noteen = setLangTag(?noteen, "en")
+
+
+CONSTRUCT {
+  
+  emergelModules:BYProvinceList a emergelModules:Country;
+                              rdfs:label "Provinces of Belarus" ;
+                              skos:prefLabel "Provinces of Belarus" .
+  
+  emergelModules:BYProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "Belarussian province ISO codes" ;
+                                   skos:prefLabel "Belarussian province ISO codes" .
+
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:prefLabel ?rulabel ;
+                  skos:altLabel ?altlabel ; 
+                  skos:altLabel ?altlabel1 ; 
+                  skos:note ?notebe ; 
+                  skos:note ?noteru ; 
+                  skos:note ?noteen ;
+                  skos:inScheme emergelModules:BYProvinceList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:BYProvinceISOCodeList;
+                  emergel:codeOf ?regionResource .
+}

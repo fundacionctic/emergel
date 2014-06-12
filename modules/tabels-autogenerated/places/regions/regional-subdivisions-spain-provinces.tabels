@@ -1,0 +1,105 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsDEU/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsDEU/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?nuts2,?nuts3,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?note_en] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("ES_PROVINCE_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("ES_PROVINCE_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("ES_REGION_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?esLangLabel = setLangTag(?eslabel, "es")
+    LET ?astLangLabel = setLangTag(?astlabel, "ast")
+    LET ?caLangLabel = setLangTag(?calabel, "ca")
+    LET ?euLangLabel = setLangTag(?eulabel, "eu")
+    LET ?glLangLabel = setLangTag(?gllabel, "gl")
+    LET ?anLangLabel = setLangTag(?anlabel, "an")
+    LET ?ocLangLabel = setLangTag(?oclabel, "oc")
+    LET ?note_enLang = setLangTag(?note_en, "en")
+  LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
+    LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
+    
+
+CONSTRUCT {
+  
+  emergelModules:ESProvinceList a emergelModules:Country;
+                              rdfs:label "Spanish provinces"@en ;
+                              skos:prefLabel "Spanish provinces"@en ;
+                              rdfs:label "Provincias de España"@es ;
+                              skos:prefLabel "Provincias de España"@es ;
+                              rdfs:label "Províncies d'Espanya"@ca ;
+                              skos:prefLabel "Províncies d'Espanya"@ca ;
+                              rdfs:label "Espainiako probintziak"@eu ;
+                              skos:prefLabel "Espainiako probintziak"@eu ;
+                              rdfs:label "Provincies d'España"@ast ;
+                              skos:prefLabel "Provincies d'España"@ast ;
+                              rdfs:label "Provincias d'Espanya"@an ;
+                              skos:prefLabel "Provincias d'Espanya"@an ;
+                              rdfs:label "Província d'Espanha"@oc ;
+                              skos:prefLabel "Província d'Espanha"@oc ;
+                              rdfs:label "Provincias de España"@gl ;
+                              skos:prefLabel "Provincias de España"@gl .
+  
+  emergelModules:ESProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "Spanish province ISO codes"@en ;
+                                   skos:prefLabel "Spanish province ISO codes"@en ;
+                                   rdfs:label "Codis ISO de les províncies d'Espanya"@ca ;
+                                   skos:prefLabel "Codis ISO de les províncies d'Espanya"@ca ;
+                                   rdfs:label "Códigos ISO de las provincias de España"@es ;
+                                   skos:prefLabel "Códigos ISO de las provincias de España"@es .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+}
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?esLangLabel ;
+                  skos:prefLabel ?astLangLabel ;
+                  skos:prefLabel ?caLangLabel ;
+                  skos:prefLabel ?euLangLabel ;
+                  skos:prefLabel ?glLangLabel ;
+                  skos:prefLabel ?anLangLabel ;
+                  skos:prefLabel ?ocLangLabel ;
+                  skos:note ?note_enLang ;
+                  skos:inScheme emergelModules:ESProvinceList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  skos:broader ?regionResource ;
+                  skos:broader ?ISOResource ;
+                  emergel:hasCode ?nut3Res.
+
+  ?nut3Res a skos:Concept;
+           emergel:codeOf ?provinceResource ;
+           skos:inScheme emergelModules:NUTS3CodeList ;
+           skos:broader ?nut2Res .
+  
+  ?nut2Res a skos:Concept;
+           skos:narrower ?nut3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList .
+  
+  ?ISOResource skos:narrower ?provinceResource .
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:ESProvinceISOCodeList;
+                  emergel:codeOf ?provinceResource .
+}
+ 

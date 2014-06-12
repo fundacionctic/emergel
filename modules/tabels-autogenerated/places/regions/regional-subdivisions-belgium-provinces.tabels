@@ -1,0 +1,138 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsDEU/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsDEU/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?nuts1,?nuts2,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?FIPSCode] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("BE_PROVINCE_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("BE_PROVINCE_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("BE_PROVINCE_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?regionResource = resource(concat("BE_REGION_BE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?nuts1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
+  LET ?nuts2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules) 
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    LET ?frLangLabel = setLangTag(?frlabel, "fr")
+    LET ?nlLangLabel = setLangTag(?nllabel, "nl")
+    LET ?deLangLabel = setLangTag(?delabel, "de")
+    LET ?waLangLabel = setLangTag(?walabel, "wa")
+    LET ?vlsLangLabel = setLangTag(?vlslabel, "vls")
+    LET ?lbLangLabel = setLangTag(?lblabel, "lb")
+    LET ?liLangLabel = setLangTag(?lilabel, "li")
+    
+
+CONSTRUCT {
+  
+  emergelModules:BEProvinceList a emergelModules:Country;
+                              rdfs:label "Provinces of Belgium"@en ;
+                              skos:prefLabel "Provinces of Belgium"@en ;
+                              rdfs:label "Provinces de la Belgique"@fr ;
+                              skos:prefLabel "Provinces de la Belgique"@fr ;
+                              rdfs:label "Belsch Provënzen"@lb ;
+                              skos:prefLabel "Belsch Provënzen"@lb ;
+                              rdfs:label "Belgische provinsjes"@vls ;
+                              skos:prefLabel "Belgische provinsjes"@vls ;
+                              rdfs:label "Provinces el Beldjike"@wa ;
+                              skos:prefLabel "Provinces el Beldjike"@wa ;
+                              rdfs:label "Provinzen Belgiens"@de ;
+                              skos:prefLabel "Provinzen Belgiens"@de ;
+                              rdfs:label "Provincies van België"@nl ;
+                              skos:prefLabel "Provincies van België"@nl ;
+                              rdfs:label "Provincies in Belsj"@li ;
+                              skos:prefLabel "Provincies in Belsj"@li .
+  
+  emergelModules:BEProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "Belgium province ISO codes"@en ;
+                                   skos:prefLabel "Belgium province ISO codes"@en ;
+                                   rdfs:label "Codes ISO des provinces de la Belgique"@fr ;
+                                   skos:prefLabel "Codes ISO des provinces de la Belgique"@fr .
+
+  emergelModules:BEProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "Belgium province FIPS codes"@en ;
+                                   skos:prefLabel "Belgium province FIPS codes"@en ;
+                                   rdfs:label "Codes FIPS des provinces de la Belgique"@fr ;
+                                   skos:prefLabel "Codes FIPS des provinces de la Belgique"@fr .
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes" ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes" ;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   rdfs:label "Nomenclature des unités territoriales statistiques (NUTS) - codes niveau 1"@fr ;
+                                   skos:prefLabel "Nomenclature des unités territoriales statistiques (NUTS) - codes niveau 1"@fr ;
+                                   rdfs:label "Nomenclatuur van territoriale eenheden voor de statistiek (NUTS) niveau 1"@nl ;
+                                   skos:prefLabel "Nomenclatuur van territoriale eenheden voor de statistiek (NUTS) niveau 1"@nl ;
+                                   rdfs:label "Nomenclatura de les unitats territorials estadístiques (NUTS) - codis nivell 1"@ca ;
+                                   skos:prefLabel "Nomenclatura de les unitats territorials estadístiques (NUTS) - codis nivell 1"@ca ;
+                                   rdfs:label "Liste der NUTS-Regionen 1"@de ;
+                                   skos:prefLabel "Liste der NUTS-Regionen 1"@de .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes" ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes" ;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   rdfs:label "Nomenclature des unités territoriales statistiques (NUTS) - codes niveau 2"@fr ;
+                                   skos:prefLabel "Nomenclature des unités territoriales statistiques (NUTS) - codes niveau 2"@fr ;
+                                   rdfs:label "Nomenclatuur van territoriale eenheden voor de statistiek (NUTS) niveau 2"@nl ;
+                                   skos:prefLabel "Nomenclatuur van territoriale eenheden voor de statistiek (NUTS) niveau 2"@nl ;
+                                   rdfs:label "Nomenclatura de les unitats territorials estadístiques (NUTS) - codis nivell 2"@ca ;
+                                   skos:prefLabel "Nomenclatura de les unitats territorials estadístiques (NUTS) - codis nivell 2"@ca ;
+                                   rdfs:label "Liste der NUTS-Regionen 2"@de ;
+                                   skos:prefLabel "Liste der NUTS-Regionen 2"@de .
+
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?frLangLabel ;
+                  skos:prefLabel ?nlLangLabel ;
+                  skos:prefLabel ?deLangLabel ;
+                  skos:prefLabel ?waLangLabel ;
+                  skos:prefLabel ?vlsLangLabel ;
+                  skos:prefLabel ?lbLangLabel ;
+                  skos:prefLabel ?liLangLabel ;
+                  skos:inScheme emergelModules:BEProvinceList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?regionResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?provinceResource .
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:BEProvinceISOCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:BEProvinceFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?nuts2Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           emergel:codeOf ?regionResource ;
+           skos:broader ?nuts1Res .
+
+  ?nuts1Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           skos:narrower ?nuts2Res .
+}                  
+
+
+ 

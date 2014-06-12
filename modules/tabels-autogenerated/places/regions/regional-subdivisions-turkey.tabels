@@ -1,0 +1,87 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/TURregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/TURregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?nuts3,?ellabel,?hylabel,?kulabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("TR_PROVINCE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("TR_PROVINCE_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?trLabel = setLangTag(?region, "tr")
+  LET ?elLabel = setLangTag(?ellabel, "el")
+  LET ?hyLabel = setLangTag(?hylabel, "hy")
+  LET ?kuLabel = setLangTag(?kulabel, "ku")
+  LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
+  LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
+  LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
+    
+
+CONSTRUCT {
+  
+  emergelModules:TRProvinceList a emergelModules:Country;
+                              rdfs:label "Provinces of Turkey" ;
+                              skos:prefLabel "Provinces of Turkey" .
+  
+  emergelModules:TRProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "Turkey-province ISO codes" ;
+                                   skos:prefLabel "Turkey-province ISO codes" .
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?trLabel ;
+                  skos:prefLabel ?elLabel ;
+                  skos:prefLabel ?hyLabel ;
+                  skos:prefLabel ?kuLabel ;
+                  skos:inScheme emergelModules:TRProvinceList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource ;
+                  emergel:hasCode ?nut3Res.
+
+  ?nut3Res a skos:Concept;
+           emergel:codeOf ?regionResource ;
+           skos:inScheme emergelModules:NUTS3CodeList ;
+           skos:broader ?nut2Res ;
+           skos:broader ?nut1Res .
+  
+  ?nut2Res a skos:Concept;
+           skos:narrower ?nut3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           skos:broader ?nut1Res .
+
+  ?nut1Res a skos:Concept;
+           skos:narrower ?nut3Res ;
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           skos:narrower ?nut2Res .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:TRProvinceISOCodeList;
+                  emergel:codeOf ?regionResource .
+}

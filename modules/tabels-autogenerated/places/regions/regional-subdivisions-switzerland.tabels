@@ -1,0 +1,89 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsCHE/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsCHE/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?de,?fr,?it,?rm,?nuts1,?nuts2,?nuts3] IN horizontal 
+    
+  LET ?regionResource = resource(concat("CH_CANTON_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("CH_CANTON_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+
+  LET ?deLangLabel = setLangTag(?de, "de")
+  LET ?itLangLabel = setLangTag(?it, "it")
+  LET ?frLangLabel = setLangTag(?fr, "fr")
+  LET ?rmLangLabel = setLangTag(?rm, "rm")
+
+  LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
+  LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
+  LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
+    
+
+CONSTRUCT {
+  
+  emergelModules:CHCantonList a emergelModules:Country;
+                              rdfs:label "Cantons of Switzerland" ;
+                              skos:prefLabel "Cantons of Switzerland" .
+  
+  emergelModules:CHCantonISOCodeList a emergelModules:Country;
+                                   rdfs:label "Switzerland canton ISO codes" ;
+                                   skos:prefLabel "Switzerland canton ISO codes" .
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?rmLangLabel ;
+                  skos:prefLabel ?frLangLabel ;
+                  skos:prefLabel ?itLangLabel ;
+                  skos:prefLabel ?deLangLabel ;
+                  skos:inScheme emergelModules:CHCantonList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource ;
+                  emergel:hasCode ?nut3Res .
+
+  ?nut3Res a skos:Concept;
+           emergel:codeOf ?regionResource ;
+           skos:inScheme emergelModules:NUTS3CodeList ;
+           skos:broader ?nut2Res ;
+           skos:broader ?nut1Res .
+  
+  ?nut2Res a skos:Concept;
+           skos:narrower ?nut3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           skos:broader ?nut1Res .
+
+  ?nut1Res a skos:Concept;
+           skos:narrower ?nut3Res ;
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           skos:narrower ?nut2Res .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:CHCantonISOCodeList;
+                  emergel:codeOf ?regionResource .
+}

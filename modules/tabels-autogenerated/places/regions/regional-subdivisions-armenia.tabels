@@ -1,0 +1,59 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsAM/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsAM/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?altlabel,?notehy,?noteen,?ISOCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("AM_REGION_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("AM_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?region = setLangTag(?region, "hy")
+  LET ?altlabel = setLangTag(?altlabel, "hy-Latn")
+  LET ?notehy = setLangTag(?notehy, "hy")
+  LET ?noteen = setLangTag(?noteen, "en")
+
+
+CONSTRUCT {
+  
+  emergelModules:AMProvinceList a emergelModules:Country;
+                              rdfs:label "Regions of Armenia" ;
+                              skos:prefLabel "Regions of Armenia" ;
+                              rdfs:label "Regions of Armenia"@en ;
+                              skos:prefLabel "Regions of Armenia"@en ;
+                              rdfs:label "Հայաստանի Հանրապետության վարչատարածքային բաժանում"@hy ;
+                              skos:prefLabel "Հայաստանի Հանրապետության վարչատարածքային բաժանում"@hy .
+  
+  emergelModules:AMProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "Armenian province ISO codes" ;
+                                   skos:prefLabel "Armenian province ISO codes" .
+
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:altLabel ?altlabel ; 
+                  skos:note ?notehy ; 
+                  skos:note ?noteen ;
+                  skos:inScheme emergelModules:AMProvinceList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:AMProvinceISOCodeList;
+                  emergel:codeOf ?regionResource .
+}

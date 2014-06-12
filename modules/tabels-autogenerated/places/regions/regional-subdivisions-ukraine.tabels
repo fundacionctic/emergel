@@ -1,0 +1,165 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsUA/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsUA/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?altlabel,?rulabel,?note_uk,?note_ru,?note_en,?bglabel,?crhlabel,?ellabel,?rolabel,?ISOCode,?koatuu,?fips,?WesUk,?EasUk,?SouUk,?CenUk] IN horizontal 
+    
+  LET ?regionResource = resource(concat("UA_REGION_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("UA_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("UA_REGION_FIPS_CODE_",replace(?fips,"-","_")),emergelModules)
+  LET ?regionKOATUUCodeResource = resource(concat("UA_REGION_KOATUU_CODE_",replace(?koatuu,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?regionLangLabel = setLangTag(?region, "uk")
+  LET ?ukAltLangLabel = setLangTag(?altlabel, "uk-Latn")
+  LET ?ruLangLabel = setLangTag(?rulabel, "ru")
+  LET ?note_ukLang = setLangTag(?note_uk, "uk")
+  LET ?note_ruLang = setLangTag(?note_ru, "ru")
+  LET ?note_enLang = setLangTag(?note_en, "en")
+{
+  WHEN not matches (?bglabel, "") DO
+  LET ?bgLangLabel = setLangTag(?bglabel, "bg");
+
+  WHEN not matches (?crhlabel, "") DO
+  LET ?crhLangLabel = setLangTag(?crhlabel, "crh");
+
+  WHEN not matches (?ellabel, "") DO
+  LET ?elLangLabel = setLangTag(?ellabel, "el");
+
+  WHEN not matches (?rolabel, "") DO
+  LET ?roLangLabel = setLangTag(?rolabel, "ro");
+
+
+ WHEN matches(?WesUk,"yes") DO
+  LET ?regionWesUkResource = resource(concat("UA_REGION_",replace(?regionCode,"-","_")),emergelModules);
+ WHEN matches(?EasUk,"yes") DO
+  LET ?regionEasUkResource = resource(concat("UA_REGION_",replace(?regionCode,"-","_")),emergelModules);
+ WHEN matches(?SouUk,"yes") DO
+  LET ?regionSouUkResource = resource(concat("UA_REGION_",replace(?regionCode,"-","_")),emergelModules);
+ WHEN matches(?CenUk,"yes") DO
+  LET ?regionCenUkResource = resource(concat("UA_REGION_",replace(?regionCode,"-","_")),emergelModules)
+}
+
+CONSTRUCT {
+  
+  emergelModules:UARegionList a emergelModules:Country;
+                              rdfs:label "Regions of Ukraine" ;
+                              skos:prefLabel "Regions of Ukraine" .
+  
+  emergelModules:UARegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "Ukrainian region ISO codes" ;
+                                   skos:prefLabel "Ukrainian region ISO codes" .
+
+  emergelModules:UARegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "Ukrainian region FIPS codes" ;
+                                   skos:prefLabel "Ukrainian region FIPS codes" .
+
+  emergelModules:UARegionKOATUUCodeList a emergelModules:Country;
+                                   rdfs:label "Ukrainian region KOATUU codes"@en ;
+                                   skos:prefLabel "Ukrainian region KOATUU codes"@en ;
+                                   rdfs:label "Класифікатор об'єктів адміністративно-територіального устрою України (КОАТУУ)"@uk ;
+                                   skos:prefLabel "Класифікатор об'єктів адміністративно-територіального устрою України (КОАТУУ)"@uk .
+  
+  emergelModules:UAWesternRegionList a emergelModules:Country;
+                              rdfs:label "Western regions of Ukraine"@en ;
+                              skos:prefLabel "Western regions of Ukraine"@en ;
+                              rdfs:label "Західна Україна"@uk ;
+                              skos:prefLabel "Західна Україна"@uk .
+  
+  emergelModules:UAEasternRegionList a emergelModules:Country;
+                              rdfs:label "Eastern regions of Ukraine"@en ;
+                              skos:prefLabel "Eastern regions of Ukraine"@en ;
+                              rdfs:label " Східна Україна"@uk ;
+                              skos:prefLabel " Східна Україна"@uk .
+  
+  emergelModules:UASouthernRegionList a emergelModules:Country;
+                              rdfs:label "Southern regions of Ukraine"@en ;
+                              skos:prefLabel "Southern regions of Ukraine"@en ;
+                              rdfs:label "Південна Україна"@uk ;
+                              skos:prefLabel "Південна Україна"@uk .
+  
+  emergelModules:UACentralRegionList a emergelModules:Country;
+                              rdfs:label "Central regions of Ukraine"@en ;
+                              skos:prefLabel "Central regions of Ukraine"@en ;
+                              rdfs:label "Центральна Україна"@uk ;
+                              skos:prefLabel "Центральна Україна"@uk .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?regionLangLabel ;
+                  skos:note ?note_ukLang ;
+                  skos:note ?note_ruLang ;
+                  skos:note ?note_enLang ;
+                  skos:inScheme emergelModules:UARegionList;
+                  skos:broader ?ISOResource ;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionKOATUUCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:UARegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+   ?regionKOATUUCodeResource a skos:Concept;
+                  rdfs:label ?koatuu ;
+                  skos:prefLabel ?koatuu ; 
+                  skos:inScheme emergelModules:UARegionKOATUUCodeList;
+                  emergel:codeOf ?regionResource .
+                  
+   ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?fips ;
+                  skos:prefLabel ?fips ; 
+                  skos:inScheme emergelModules:UARegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .                                  
+}
+
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?crhLangLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?bgLangLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?roLangLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?elLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?regionWesUkResource skos:inScheme emergelModules:UAWesternRegionList .
+}
+
+CONSTRUCT {
+  
+  ?regionEasUkResource skos:inScheme emergelModules:UAEasternRegionList .
+}
+
+CONSTRUCT {
+  
+  ?regionSouUkResource skos:inScheme emergelModules:UASouthernRegionList .
+}
+
+CONSTRUCT {
+  
+  ?regionCenUkResource skos:inScheme emergelModules:UACentralRegionList .
+}

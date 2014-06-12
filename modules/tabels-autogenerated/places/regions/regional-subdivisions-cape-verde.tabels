@@ -1,0 +1,61 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsCV/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsCV/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?ptaltlabel,?kealabel,?keaaltlabel,?keaalt1label,?keaalt2label] IN horizontal 
+    
+  LET ?regionResource = resource(concat("CV_REGION_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("CV_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?ptLabel = setLangTag(?region, "pt")
+  LET ?ptalt = setLangTag(?ptaltlabel, "pt")
+  LET ?kea = setLangTag(?kealabel, "kea")
+  LET ?keaalt = setLangTag(?keaaltlabel, "kea")
+  LET ?keaalt1 = setLangTag(?keaalt1label, "kea")
+  LET ?keaalt2 = setLangTag(?keaalt2label, "kea")
+    
+
+CONSTRUCT {
+  
+  emergelModules:CVRegionList a emergelModules:Country;
+                              rdfs:label "Regiões geográficas de Cabo Verde"@pt ;
+                              skos:prefLabel "Regiões geográficas de Cabo Verde"@pt ;
+                              rdfs:label "Regions of Cabo Verde"@en ;
+                              skos:prefLabel "Regions of Cabo Verde"@en .
+  
+  emergelModules:CVRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "Cabo Verde region ISO codes"@en ;
+                                   skos:prefLabel "Cabo Verde region ISO codes"@en .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?kea ;
+                  skos:altLabel ?ptalt ;
+                  skos:altLabel ?keaalt ;
+                  skos:altLabel ?keaalt1 ;
+                  skos:altLabel ?keaalt2 ;
+                  skos:inScheme emergelModules:CVRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:CVRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+}

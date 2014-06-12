@@ -1,0 +1,92 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsBE/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsBE/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel] IN horizontal 
+  	
+	LET ?regionResource = resource(concat("BE_REGION_",replace(?regionCode,"-","_")),emergelModules)
+	LET ?regionCodeResource = resource(concat("BE_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?nut1Res = resource(?nuts1, nuts)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+	  LET ?frLangLabel = setLangTag(?frlabel, "fr")
+    LET ?nlLangLabel = setLangTag(?nllabel, "nl")
+    LET ?deLangLabel = setLangTag(?delabel, "de")
+    LET ?waLangLabel = setLangTag(?walabel, "wa")
+    LET ?vlsLangLabel = setLangTag(?vlslabel, "vls")
+    LET ?lbLangLabel = setLangTag(?lblabel, "lb")
+    LET ?liLangLabel = setLangTag(?lilabel, "li")
+        
+
+CONSTRUCT {
+  
+  emergelModules:BERegionList a emergelModules:Country;
+                              rdfs:label "Regions of Belgium" ;
+                              skos:prefLabel "Regions of Belgium" ;
+                              rdfs:label "Regions of Belgium"@en ;
+                              skos:prefLabel "Regions of Belgium"@en ;
+                              rdfs:label "Redjons el Beldjike"@wa ;
+                              skos:prefLabel "Redjons el Beldjike"@wa ;
+                              rdfs:label "Regionen Belgiens"@de ;
+                              skos:prefLabel "Regionen Belgiens"@de ;
+                              rdfs:label "Régions de la Belgique"@fr ;
+                              skos:prefLabel "Régions de la Belgique"@fr ;
+                              rdfs:label "Gewesten van België"@nl ;
+                              skos:prefLabel "Gewesten van België"@nl ;
+                              rdfs:label "Gewestn in België"@vls ;
+                              skos:prefLabel "Gewestn in België"@vls ;
+                              rdfs:label "Belsch Regiounen"@lb ;
+                              skos:prefLabel "Belsch Regiounen"@lb ;
+                              rdfs:label "Geweste in Belsj"@lb ;
+                              skos:prefLabel "Geweste in Belsj"@lb .
+  
+  emergelModules:BERegionISOCodeList a emergelModules:Country;
+                              		 rdfs:label "Belgium region ISO codes" ;
+                              		 skos:prefLabel "Belgium region ISO codes" ;
+                                   rdfs:label "Belgium region ISO codes"@en ;
+                                   skos:prefLabel "Belgium region ISO codes"@en ;
+                                   rdfs:label "Codes ISO des régions belges"@fr ;
+                                   skos:prefLabel "Codes ISO des régions belges"@fr .
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLangLabel ;
+                  skos:prefLabel ?nlLangLabel ;
+                  skos:prefLabel ?deLangLabel ;
+                  skos:prefLabel ?waLangLabel ;
+                  skos:prefLabel ?vlsLangLabel ;
+                  skos:prefLabel ?lbLangLabel ;
+                  skos:prefLabel ?liLangLabel ;
+                  skos:inScheme emergelModules:BERegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:BERegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?nut1Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS1CodeList .
+}
+ 

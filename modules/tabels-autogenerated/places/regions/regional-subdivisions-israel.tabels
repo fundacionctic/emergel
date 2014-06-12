@@ -1,0 +1,54 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsIL/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsIL/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?altlabel,?arlabel,?altlabel1,?ISOCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("IL_DISTRICT_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("IL_DISTRICT_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?region = setLangTag(?region, "he")
+  LET ?altlabel = setLangTag(?altlabel, "he-Latn")
+  LET ?arlabel = setLangTag(?arlabel, "ar")
+  LET ?altlabel1 = setLangTag(?altlabel1, "ar-Latn")
+
+CONSTRUCT {
+  
+  emergelModules:ILDistrictList a emergelModules:Country;
+                              rdfs:label "Districts of Israel" ;
+                              skos:prefLabel "Districts of Israel" .
+  
+  emergelModules:ILDistrictISOCodeList a emergelModules:Country;
+                                   rdfs:label "Israeli district ISO codes" ;
+                                   skos:prefLabel "Israeli district ISO codes" .
+
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:prefLabel ?arlabel ;
+                  skos:altLabel ?altlabel ; 
+                  skos:altLabel ?altlabel1 ; 
+                  skos:inScheme emergelModules:ILDistrictList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:ILDistrictISOCodeList;
+                  emergel:codeOf ?regionResource .
+}

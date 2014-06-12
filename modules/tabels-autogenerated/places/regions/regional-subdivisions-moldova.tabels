@@ -1,0 +1,82 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/MDregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/MDregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?note_en,?ISOCode,?bglabel,?gaglabel,?molabel,?rulabel,?uklabel,?ro_alt_label] IN horizontal 
+    
+  LET ?regionResource = resource(concat("MD_DISTRICT_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("MD_DISTRICT_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?roLabel = setLangTag(?region, "ro")
+  LET ?moLangLabel = setLangTag(?molabel, "mo")
+  LET ?ruLangLabel = setLangTag(?rulabel, "ru")
+  LET ?ukLangLabel = setLangTag(?uklabel, "uk")
+  LET ?note_enLang = setLangTag(?note_en, "en")
+
+  WHEN not matches(?bglabel,"") DO
+  LET ?bgLangLabel = setLangTag(?bglabel, "bg")
+  
+  WHEN not matches(?gaglabel,"") DO
+  LET ?gagLangLabel = setLangTag(?gaglabel, "gag")
+
+  WHEN not matches(?ro_alt_label,"") DO
+  LET ?ro_lang_label = setLangTag(?ro_alt_label, "ro")
+
+    
+
+CONSTRUCT {
+  
+  emergelModules:MDDistrictList a emergelModules:Country;
+                              rdfs:label "Districts and entities of Moldova"@en ;
+                              skos:prefLabel "Districts and entities of Moldova"@en .
+  
+  emergelModules:MDDistrictISOCodeList a emergelModules:Country;
+                                   rdfs:label "Moldovan-district ISO codes" ;
+                                   skos:prefLabel "Moldovan-district ISO codes" .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?roLabel ;
+                  skos:note ?note_enLang ;
+                  skos:prefLabel ?moLangLabel ;
+                  skos:prefLabel ?ruLangLabel ;
+                  skos:prefLabel ?ukLangLabel ;
+                  skos:inScheme emergelModules:MDDistrictList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:MDDistrictISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?bgLangLabel. 
+  
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?gagLangLabel. 
+  
+}
+
+CONSTRUCT {
+  ?regionResource skos:altLabel ?ro_lang_label. 
+  
+}

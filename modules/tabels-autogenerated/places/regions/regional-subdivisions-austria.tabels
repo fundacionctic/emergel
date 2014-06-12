@@ -1,0 +1,88 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsat/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsat/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?bslabel,?cslabel,?eolabel,?hrlabel,?hulabel,?shlabel,?sklabel,?sllabel,?srlabel,?nuts1,?nuts2] IN horizontal 
+    
+  LET ?regionResource = resource(concat("AT_REGION_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("AT_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?bsLangLabel = setLangTag(?bslabel, "bs")
+  LET ?csLangLabel = setLangTag(?cslabel, "cs")
+  LET ?eoLangLabel = setLangTag(?eolabel, "eo")
+  LET ?hrLangLabel = setLangTag(?hrlabel, "hr")
+  LET ?huLangLabel = setLangTag(?hulabel, "hu")
+  LET ?shLangLabel = setLangTag(?shlabel, "sh")
+  LET ?skLangLabel = setLangTag(?sklabel, "sk")
+  LET ?slLangLabel = setLangTag(?sllabel, "sl")
+  LET ?srLangLabel = setLangTag(?srlabel, "sr")
+
+  LET ?nuts1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
+  LET ?nuts2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)   
+
+CONSTRUCT {
+  
+  emergelModules:ATRegionList a emergelModules:Country;
+                              rdfs:label "Regions of Austria" ;
+                              skos:prefLabel "Regions of Austria" .
+  
+  emergelModules:ATRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "Austrian region ISO codes" ;
+                                   skos:prefLabel "Austrian region ISO codes" .
+  
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?bsLangLabel ;
+                  skos:prefLabel ?csLangLabel ;
+                  skos:prefLabel ?eoLangLabel ;
+                  skos:prefLabel ?hrLangLabel ;
+                  skos:prefLabel ?huLangLabel ;
+                  skos:prefLabel ?shLangLabel ;
+                  skos:prefLabel ?skLangLabel ;
+                  skos:prefLabel ?slLangLabel ;
+                  skos:prefLabel ?srLangLabel ;
+                  skos:inScheme emergelModules:ATRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:ATRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource emergel:hasCode ?nuts2Res .
+  
+  ?nuts2Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           emergel:codeOf ?regionResource ;
+           skos:broader ?nuts1Res .
+
+  ?nuts1Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           skos:narrower ?nuts2Res .
+}

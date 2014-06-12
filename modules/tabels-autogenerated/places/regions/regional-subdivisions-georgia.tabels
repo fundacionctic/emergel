@@ -1,0 +1,90 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsGE/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsGE/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?kaaltlabel,?ab,?hy,?az,?os,?noteen,?ISOCode,?FIPSCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("GE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("GE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("GE_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?kaLangLabel = setLangTag(?region, "ka")
+  LET ?kaaltLangLabel = setLangTag(?kaaltlabel, "ka-Latn")
+  LET ?abLangLabel = setLangTag(?ab, "ab")
+  LET ?hyLangLabel = setLangTag(?hy, "hy")
+  LET ?azLangLabel = setLangTag(?az, "az")
+  LET ?enLangLabel = setLangTag(?en, "en")
+  LET ?osLangLabel = setLangTag(?os, "os")
+  LET ?noteenLangLabel = setLangTag(?noteen, "en")
+
+
+CONSTRUCT {
+  
+  emergelModules:GERegionList a emergelModules:Country;
+                              rdfs:label "Regions of Georgia" ;
+                              skos:prefLabel "Regions of Georgia" ;
+                              rdfs:label "Regions of Georgia"@en ;
+                              skos:prefLabel "Regions of Georgia"@en ;
+                              rdfs:label "Վրաստանի վարչական բաժանում"@hy ;
+                              skos:prefLabel "Վրաստանի վարչական բաժանում"@hy ;
+                              rdfs:label "Гуырдзыстоны административон дих"@os ;
+                              skos:prefLabel "Гуырдзыстоны административон дих"@os ;
+                              rdfs:label "Gürcüstanın regionları"@az ;
+                              skos:prefLabel "Gürcüstanın regionları"@az ;
+                              rdfs:label "Административ-территориалтә шара"@ab ;
+                              skos:prefLabel "Административ-территориалтә шара"@ab ;
+                              rdfs:label "საქართველოს ტერიტორიული მოწყობა"@ka ;
+                              skos:prefLabel "საქართველოს ტერიტორიული მოწყობა"@ka .
+  
+  emergelModules:GERegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of Georgia" ;
+                                   skos:prefLabel "ISO codes for the provinces of Georgia" ;
+                                   rdfs:label "ISO codes for the provinces of Georgia"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Georgia"@en .
+
+  emergelModules:GERegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Georgia" ;
+                                   skos:prefLabel "FIPS codes for the regions of Georgia" ;
+                                   rdfs:label "FIPS codes for the regions of Georgia"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Georgia"@en .
+
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?kaLangLabel ;
+                  skos:prefLabel ?abLangLabel ;
+                  skos:altLabel ?kaaltLangLabel ;
+                  skos:prefLabel ?azLangLabel ;
+                  skos:prefLabel ?osLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:note ?noteenLangLabel ;
+                  skos:inScheme emergelModules:GERegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:GERegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:GERegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}

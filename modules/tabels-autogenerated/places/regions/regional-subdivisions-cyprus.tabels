@@ -1,0 +1,117 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsme/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsme/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?altlabel,?trlabel,?traltlabel,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("CY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("CY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("CY_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?regionLangLabel = setLangTag(?region, "el")
+  LET ?trLangLabel = setLangTag(?trlabel, "tr")
+  LET ?elAltLangLabel = setLangTag(?altlabel, "el-Latn")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
+  
+  LET ?nuts1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
+  LET ?nuts2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)   
+  LET ?nuts3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)   
+
+  WHEN not matches(?traltlabel,"") DO
+	LET ?trAltLangLabel = setLangTag(?traltlabel, "tr")
+
+CONSTRUCT {
+  
+  emergelModules:CYRegionList a emergelModules:Country;
+                              rdfs:label "Regions of Cyprus" ;
+                              skos:prefLabel "Regions of Cyprus" ;
+                              rdfs:label "Regions of Cyprus"@en ;
+                              skos:prefLabel "Regions of Cyprus"@en ;
+                              rdfs:label "Kıbrıs Cumhuriyeti'nin bölgeleri"@tr ;
+                              skos:prefLabel "Kıbrıs Cumhuriyeti'nin bölgeleri"@tr ;
+                              rdfs:label "Διοικητική διαίρεση της Κύπρου"@el ;
+                              skos:prefLabel "Διοικητική διαίρεση της Κύπρου"@el .
+  
+  emergelModules:CYRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the regions of Cyprus" ;
+                                   skos:prefLabel "ISO codes for the regions of Cyprus" ;
+                                   rdfs:label "ISO codes for the regions of Cyprus"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Cyprus"@en . 
+
+  emergelModules:CYRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Cyprus" ;
+                                   skos:prefLabel "FIPS codes for the regions of Cyprus" ;
+                                   rdfs:label "FIPS codes for the regions of Cyprus"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Cyprus"@en .                                  
+  
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+  
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?regionLangLabel ; 
+                  skos:prefLabel ?trLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:altLabel ?elAltLangLabel ;
+                  skos:inScheme emergelModules:CYRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:CYRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+   ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:CYRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .                 
+}
+
+CONSTRUCT {
+  //?regionResource emergel:hasCode ?nuts2Res .
+  
+  ?nuts3Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS3CodeList ;
+           skos:broader ?nuts2Res ;
+           skos:broader ?nuts1Res .
+  
+  ?nuts2Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           skos:narrower ?nuts3Res ;
+           skos:broader ?nuts1Res .
+
+  ?nuts1Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           skos:narrower ?nuts3Res ;
+           skos:narrower ?nuts2Res .
+}
+
+CONSTRUCT{
+	?regionResource skos:altLabel ?trAltLangLabel .
+}

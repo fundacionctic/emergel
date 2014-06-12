@@ -1,0 +1,141 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/HRVregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/HRVregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?hrgla,?ISOCode,?note_en,?bslabel,?cslabel,?hulabel,?itlabel,?mklabel,?shlabel,?sllabel,?srlabel,?veclabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("HR_COUNTY_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("HR_COUNTY_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("HR_COUNTY_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?hrLabel = setLangTag(?region, "hr")
+  LET ?hrglaLabel = setLangTag(?hrgla, "hr-Glag")
+  LET ?bsLabel = setLangTag(?bslabel, "bs")
+  LET ?csLabel = setLangTag(?cslabel, "cs")
+  LET ?huLabel = setLangTag(?hulabel, "hu")
+  LET ?itLabel = setLangTag(?itlabel, "it")
+  LET ?mkLabel = setLangTag(?mklabel, "mk")
+  LET ?shLabel = setLangTag(?shlabel, "sh")
+  LET ?slLabel = setLangTag(?sllabel, "sl")
+  LET ?srLabel = setLangTag(?srlabel, "sr")
+  LET ?vecLabel = setLangTag(?veclabel, "vec")
+  LET ?nut1Res = resource(?nuts1, nuts)
+  LET ?nut2Res = resource(?nuts2, nuts)
+  LET ?nut3Res = resource(?nuts3, nuts)
+    
+
+CONSTRUCT {
+  
+  emergelModules:HRRegionList a emergelModules:Country;
+                              rdfs:label "Counties of Croatia" ;
+                              skos:prefLabel "Counties of Croatia" ;
+                              rdfs:label "Counties of Croatia"@en ;
+                              skos:prefLabel "Counties of Croatia"@en ;
+                              rdfs:label "Hrvatske županije"@hr ;
+                              skos:prefLabel "Hrvatske županije"@hr ;
+                              rdfs:label "Županije u Hrvatskoj"@bs ;
+                              skos:prefLabel "Županije u Hrvatskoj"@bs ;
+                              rdfs:label "Hrvatske županije"@sh ;
+                              skos:prefLabel "Hrvatske županije"@sh ;
+                              rdfs:label "Хрватске жупаније"@sr ;
+                              skos:prefLabel "Хрватске жупаније"@sr ;
+                              rdfs:label "Županije Hrvaške"@sl ;
+                              skos:prefLabel "Županije Hrvaške"@sl ;
+                              rdfs:label "Administrativní dělení Chorvatska"@cs ;
+                              skos:prefLabel "Administrativní dělení Chorvatska"@cs ;
+                              rdfs:label "Horvátország megyéi"@hu ;
+                              skos:prefLabel "Horvátország megyéi"@hu ;
+                              rdfs:label "Жупании во Хрватска"@mk ;
+                              skos:prefLabel "Жупании во Хрватска"@mk ;
+                              rdfs:label "Rejon de ła Republica de Croàsia"@vec ;
+                              skos:prefLabel "Rejon de ła Republica de Croàsia"@vec ;
+                              rdfs:label "Ⱍⱃⰲⰰⱅⱄⰽⰵ ⱗⱆⱂⰰⱀⰹⰺⰵ"@hr-Glag ;
+                              skos:prefLabel "Ⱍⱃⰲⰰⱅⱄⰽⰵ ⱗⱆⱂⰰⱀⰹⰺⰵ"@hr-Glag .
+  
+  emergelModules:HRRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the counties of Croatia" ;
+                                   skos:prefLabel "ISO codes for the counties of Croatia" ;
+                                   rdfs:label "ISO codes for the counties of Croatia"@en ;
+                                   skos:prefLabel "ISO codes for the counties of Croatia"@en .
+
+  emergelModules:HRRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the counties of Croatia" ;
+                                   skos:prefLabel "FIPS codes for the counties of Croatia" ;
+                                   rdfs:label "FIPS codes for the counties of Croatia"@en ;
+                                   skos:prefLabel "FIPS codes for the counties of Croatia"@en .                                  
+  
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?hrLabel ;
+                  skos:prefLabel ?hrglaLabel ;
+                  skos:prefLabel ?bsLabel ;
+                  skos:prefLabel ?csLabel ;
+                  skos:prefLabel ?huLabel ;
+                  skos:prefLabel ?itLabel ;
+                  skos:prefLabel ?mkLabel ;
+                  skos:prefLabel ?shLabel ;
+                  skos:prefLabel ?slLabel ;
+                  skos:prefLabel ?srLabel ;
+                  skos:prefLabel ?vecLabel ;
+                  skos:inScheme emergelModules:HRRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?ISOResource ;
+                  emergel:hasCode ?nut3Res .
+
+  ?nut3Res a skos:Concept;
+           emergel:codeOf ?regionResource ;
+           skos:inScheme emergelModules:NUTS3CodeList ;
+           skos:broader ?nut2Res ;
+           skos:broader ?nut1Res .
+  
+  ?nut2Res a skos:Concept;
+           skos:narrower ?nut3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           skos:broader ?nut1Res .
+
+  ?nut1Res a skos:Concept;
+           skos:narrower ?nut3Res ;
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           skos:narrower ?nut2Res .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:HRRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:HRRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .                  
+}

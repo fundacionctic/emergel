@@ -1,0 +1,49 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/SIregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/SIregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("SI_MUNICIPALITY_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("SI_MUNICIPALITY_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?slLabel = setLangTag(?region, "sl")
+    
+
+CONSTRUCT {
+  
+  emergelModules:SIMunicipalitiesList a emergelModules:Country;
+                              rdfs:label "Municipalities of Slovenia" ;
+                              skos:prefLabel "Municipalities of Slovenia" .
+  
+  emergelModules:SIMunicipalitiesList a emergelModules:Country;
+                                   rdfs:label "Slovenian-municipality ISO codes" ;
+                                   skos:prefLabel "Slovenian-municipality ISO codes" .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?slLabel ;
+                  skos:inScheme emergelModules:SIMunicipalitiesList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:SIMunicipalitiesList;
+                  emergel:codeOf ?regionResource .
+}

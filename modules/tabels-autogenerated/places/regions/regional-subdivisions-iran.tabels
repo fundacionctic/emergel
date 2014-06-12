@@ -1,0 +1,130 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/IRregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/IRregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode, ?FIPSCode, ?region, ?faaltlabel, ?faaltlabel1, ?azlabel, ?azaltlabel, ?kalabel, ?kulabel, ?ckblabel, ?tklabel, ?enlabel, ?capital, ?capitalCode, ?timezone, ?timezonesummer] IN horizontal 
+    
+  LET ?regionResource = resource(concat("IR_PROVINCE_LEVEL_DIVISION_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("IR_PROVINCE_LEVEL_DIVISION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("IR_PROVINCE_LEVEL_DIVISION_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource("IRN",euCountry)
+  
+  LET ?faLabel = setLangTag(?region, "fa")
+  LET ?faaltLangLabel = setLangTag(?faaltlabel, "fa-Latn")
+  LET ?faalt1LangLabel = setLangTag(?faaltlabel1, "fa-Latn")
+  LET ?azLangLabel = setLangTag(?azlabel, "az")
+  LET ?azaltlabelLangLabel = setLangTag(?azaltlabel, "az-Arab")
+  LET ?kuLangLabel = setLangTag(?kulabel, "ku")
+  LET ?ckbLangLabel = setLangTag(?ckblabel, "ckb")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
+
+  // kk-Arab, kk-Latn, kk-Cyrl
+  LET ?capitalResource = resource(concat("IR_PLACE_",replace(?capitalCode," ","_")),emergelModules)
+  LET ?capitalCodeResource = resource(concat("IR_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+  
+
+  //The province type could be implemented as a scheme, concept type, subclass relation,...
+  {
+  WHEN not matches(?kalabel,"") DO
+  LET ?kaLangLabel = setLangTag(?kalabel, "ka")
+ ;
+  WHEN not matches(?tklabel,"") DO
+  LET ?tkLangLabel = setLangTag(?tklabel, "tk")
+ }   
+
+CONSTRUCT {
+  
+  emergelModules:IRProvinceLevelDivisionList a emergelModules:Country;
+                              rdfs:label "Provinces of Iran"@en ;
+                              skos:prefLabel "Provinces of Iran"@en ;
+                              rdfs:label "İran ostanları"@az ;
+                              skos:prefLabel "İran ostanları"@az ; 
+                              rdfs:label "یران ایالت‌لری"@az-Arab ;
+                              skos:prefLabel "یران ایالت‌لری"@az-Arab ; 
+                              rdfs:label "استان‌های ایران"@fa ;
+                              skos:prefLabel "استان‌های ایران"@fa .
+  
+  emergelModules:IRProvinceLevelDivisionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of Iran"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Iran"@en .
+  
+  emergelModules:IRProvinceLevelDivisionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of Iran"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Iran"@en .
+  
+  emergelModules:IRPlacesList a emergelModules:Country;
+                                   rdfs:label "Places in Iran"@en ;
+                                   skos:prefLabel "Places in Iran"@en .
+  
+  emergelModules:IRPlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for places in Iran"@en ;
+                                   skos:prefLabel "UN/LOCODEs for places in Iran"@en .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?faLabel ; 
+                  skos:prefLabel ?region ; 
+                  skos:altLabel ?faaltLangLabel ;
+                  skos:altLabel ?faalt1LangLabel ;
+                  skos:prefLabel ?azLangLabel ;
+                  skos:altLabel ?azaltlabelLangLabel ;
+                  skos:prefLabel ?kuLangLabel ;
+                  skos:prefLabel ?ckbLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:inScheme emergelModules:IRProvinceLevelDivisionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?ISOResource ;
+                  emergel:capital ?capitalResource ;
+                  skos:narrower ?capitalResource .
+
+    
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:IRProvinceLevelDivisionISOCodeList ;
+                  emergel:codeOf ?regionResource .
+  
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:IRProvinceLevelDivisionFIPSCodeList ;
+                  emergel:codeOf ?regionResource .
+  
+  ?capitalResource a skos:Concept ;
+                   rdfs:label ?capital ;
+                   skos:prefLabel ?capital ;
+                   emergel:hasCode ?capitalCodeResource ;
+                   skos:inScheme emergelModules:IRPlacesList ;
+                   skos:broader ?regionResource .
+  
+  ?capitalCodeResource a skos:Concept ;
+                   rdfs:label ?capitalCode ;
+                   skos:prefLabel ?capitalCode ;
+                   emergel:codeOf ?capitalResource ;
+                   skos:inScheme emergelModules:IRPlacesLOCODEList .
+                     
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?kaLangLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?tkLangLabel  .
+}

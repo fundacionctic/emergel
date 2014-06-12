@@ -1,0 +1,49 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/MZregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/MZregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("MZ_REGION_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("MZ_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?ptLabel = setLangTag(?region, "pt")
+    
+
+CONSTRUCT {
+  
+  emergelModules:MZProvinceList a emergelModules:Country;
+                              rdfs:label "Provinces of Mozambique" ;
+                              skos:prefLabel "Provinces of Mozambique" .
+  
+  emergelModules:MZProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "Mozambique region ISO codes" ;
+                                   skos:prefLabel "Mozambique region ISO codes" .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?ptLabel ;
+                  skos:inScheme emergelModules:MZProvinceList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:MZProvinceISOCodeList;
+                  emergel:codeOf ?regionResource .
+}

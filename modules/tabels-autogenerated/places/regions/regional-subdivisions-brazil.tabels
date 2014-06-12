@@ -1,0 +1,73 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/BRStates/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/BRStates/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?gnlabel,?ISOCode,?Note,?FIPSCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("BR_STATE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("BR_STATE_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("BR_STATE_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?ptLabel = setLangTag(?region, "pt")
+  LET ?gnLabel = setLangTag(?gnlabel, "gn")
+
+  LET ?NoteLabel = setLangTag(?Note,"en")
+    
+
+CONSTRUCT {
+  
+  emergelModules:BRStatesList a emergelModules:Country;
+                              rdfs:label "States of Brazil"@en ;
+                              skos:prefLabel "States of Brazil"@en ;
+                              rdfs:label "Estados do Brasil"@pt ;
+                              skos:prefLabel "Estados do Brasil"@pt ;                              
+                              rdfs:label "Tetãvorekuéra Vrasilgui"@gn ;
+                              skos:prefLabel "Tetãvorekuéra Vrasilgui"@gn .
+  
+  emergelModules:BRStatesISOCodeList a emergelModules:Country;
+                                   rdfs:label "Brazil state ISO codes" ;
+                                   skos:prefLabel "Brazil state ISO codes" .
+  
+  emergelModules:BRStatesFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "Brazil state FIPS codes" ;
+                                   skos:prefLabel "Brazil state FIPS codes" .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?gnLabel ;
+                  skos:inScheme emergelModules:BRStatesList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:BRStatesISOCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:BRStatesFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:note ?NoteLabel .
+}

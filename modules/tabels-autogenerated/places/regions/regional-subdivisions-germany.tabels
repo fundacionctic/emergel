@@ -1,0 +1,164 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsDEU/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsDEU/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/germany/lands/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?prefstyle,?altstyle,?regionCode,?region,?ISOCode,?destatisCode,?gswlabel,?enlabel,?barlabel,?dalabel,?dsblabel,?hsblabel,?kshlabel,?ndslabel,?pfllabel,?yilabel,?nuts1,?FIPSCode,?areaKM,?areaMI,?capital,?capitalCode,?landborder,?maritimeborder] IN horizontal 
+    
+  LET ?regionResource = resource(concat("DE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("DE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("DE_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionDestatisCodeResource = resource(concat("DE_DIVISION_LEVEL_1_DESTATIS_CODE",replace(?destatisCode,"-","_")),emergelModules)
+  LET ?prefStyle = resource(?prefstyle,symbol)
+  LET ?altStyle = resource(?altstyle,symbol)
+  LET ?nut1Res = resource(?nuts1, nuts)
+  LET ?capitalResource = resource(concat("DE_PLACE_",replace(?capitalCode," ","_")),emergelModules)
+  LET ?capitalCodeResource = resource(concat("DE_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?deLabel = setLangTag(?region, "de")
+  
+  LET ?gswLangLabel = setLangTag(?gswlabel, "gsw")
+  LET ?barLangLabel = setLangTag(?barlabel, "bar")
+  LET ?daLangLabel = setLangTag(?dalabel, "da")
+  LET ?dsbLangLabel = setLangTag(?dsblabel, "dsb")
+  LET ?hsbLangLabel = setLangTag(?hsblabel, "hsb")
+  LET ?kshLangLabel = setLangTag(?kshlabel, "ksh")
+  LET ?ndsLangLabel = setLangTag(?ndslabel, "nds")
+  LET ?pflLangLabel = setLangTag(?pfllabel, "pfl")
+  LET ?yiLangLabel = setLangTag(?yilabel, "yi")
+
+  WHEN not matches(?enlabel,"") DO
+    LET ?enLangLabel = setLangTag(?enlabel, "en")
+  
+    
+CONSTRUCT {
+  
+  emergelModules:DEStateList a emergelModules:Country;
+                              rdfs:label "States of Germany" ;
+                              skos:prefLabel "States of Germany" ;
+                              rdfs:label "States of Germany"@en ;
+                              skos:prefLabel "States of Germany"@en ;
+                              rdfs:label "Bundesländer"@de ;
+                              skos:prefLabel "Bundesländer"@de ;
+                              rdfs:label "Bundesländer en Dütschland"@ksh ;
+                              skos:prefLabel "Bundesländer en Dütschland"@ksh ;
+                              rdfs:label "Zwjazkowe kraje Němskeje"@hsb ;
+                              skos:prefLabel "Zwjazkowe kraje Němskeje"@hsb ;
+                              rdfs:label "Zwězkowe kraje Nimskeje zwězkoweje republiki"@dsb ;
+                              skos:prefLabel "Zwězkowe kraje Nimskeje zwězkoweje republiki"@dsb ;
+                              rdfs:label "דייטשע לענדער"@yi ;
+                              skos:prefLabel "דייטשע לענדער"@yi .
+  
+  emergelModules:DEStateISOCodeList a emergelModules:Country;
+                                   rdfs:label "German state ISO codes"@en ;
+                                   skos:prefLabel "German state ISO codes"@en ;
+                                   rdfs:label "ISO 3166-2-Codes fia Deitschland"@bar ;
+                                   skos:prefLabel "ISO 3166-2-Codes fia Deitschland"@bar ;
+                                   rdfs:label "Liste der ISO-3166-2-Codes für Deutschland"@de ;
+                                   skos:prefLabel "Liste der ISO-3166-2-Codes für Deutschland"@de .
+
+  emergelModules:DEPlacesList a emergelModules:Country;
+                                   rdfs:label "Places of Germany"@en ;
+                                   skos:prefLabel "Places of Germany"@en .
+  
+  emergelModules:DEPlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for places in Germany"@en ;
+                                   skos:prefLabel "UN/LOCODEs for places in Germany"@en 
+                                   rdfs:label "UN/LOCODEs for places in Germany" ;
+                                   skos:prefLabel "UN/LOCODEs for places in Germany" .
+
+  emergelModules:DERegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the States of Germany" ;
+                                   skos:prefLabel "FIPS codes for the States of Germany" ;
+                                   rdfs:label "FIPS codes for the States of Germany"@en ;
+                                   skos:prefLabel "FIPS codes for the States of Germany"@en .
+
+  emergelModules:regionDestatisCodeList a emergelModules:Country;
+                                   rdfs:label "Destatis codes for the States of Germany" ;
+                                   skos:prefLabel "Destatis codes for the States of Germany" ;
+                                   rdfs:label "Destatis codes for the States of Germany"@en ;
+                                   skos:prefLabel "Destatis codes for the States of Germany"@en .
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   rdfs:label "Liste der NUTS-Regionen 1"@de ;
+                                   skos:prefLabel "Liste der NUTS-Regionen 1"@de .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?gswLangLabel ;
+                  skos:prefLabel ?barLangLabel ;
+                  skos:prefLabel ?daLangLabel ;
+                  skos:prefLabel ?deLabel ;
+                  skos:prefLabel ?dsbLangLabel ;
+                  skos:prefLabel ?hsbLangLabel ;
+                  skos:prefLabel ?kshLangLabel ;
+                  skos:prefLabel ?ndsLangLabel ;
+                  skos:prefLabel ?pflLangLabel ;
+                  skos:prefLabel ?yiLangLabel ;
+                  emergel:prefStyle ?prefStyle ;
+                  emergel:altStyle ?altStyle ;
+                  skos:inScheme emergelModules:DEStateList;
+                  skos:broader ?ISOResource ;
+                  emergel:capital ?capitalResource ;
+                  skos:narrower ?capitalResource ;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionDestatisCodeResource ;
+                  emergel:hasCode ?nut1Res ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:DEStateISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?capitalResource a skos:Concept ;
+                   rdfs:label ?capital ;
+                   skos:prefLabel ?capital ;
+                   emergel:hasCode ?capitalCodeResource ;
+                   skos:inScheme emergelModules:DEPlacesList ;
+                   skos:broader ?regionResource .
+  
+  ?capitalCodeResource a skos:Concept ;
+                   rdfs:label ?capitalCode ;
+                   skos:prefLabel ?capitalCode ;
+                   emergel:codeOf ?capitalResource ;
+                   skos:inScheme emergelModules:DEPlacesLOCODEList .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:DERegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionDestatisCodeResource a skos:Concept;
+                  rdfs:label ?DestatisCode ;
+                  skos:prefLabel ?DestatisCode ; 
+                  skos:inScheme emergelModules:DERegionDestatisCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?nut1Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS1CodeList .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?enLangLabel .
+}

@@ -1,0 +1,98 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsme/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsme/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?altlabel,?altlabel2,?bslabel,?hrlabel,?mklabel,?shlabel,?sqlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("ME_REGION_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("ME_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?regionLangLabel = setLangTag(?region, "sr")
+  LET ?bsLangLabel = setLangTag(?bslabel, "bs")
+  LET ?mkLangLabel = setLangTag(?mklabel, "mk")
+  LET ?AltLangLabel = setLangTag(?altlabel, "sr")
+  LET ?Alt2LangLabel = setLangTag(?altlabel2, "sr-Latn")
+  LET ?sqLangLabel = setLangTag(?sqlabel, "sq")
+  LET ?hrLangLabel = setLangTag(?hrlabel, "hr")
+  LET ?shLangLabel = setLangTag(?shlabel, "sh")
+
+  LET ?nuts1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
+  LET ?nuts2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)   
+  LET ?nuts3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)   
+
+CONSTRUCT {
+  
+  emergelModules:MERegionList a emergelModules:Country;
+                              rdfs:label "Regions of Montenegro"@en ;
+                              skos:prefLabel "Regions of Montenegro"@en ;
+                              rdfs:label "Административна подела Црне Горе"@sr ;
+                              skos:prefLabel "Административна подела Црне Горе"@sr .
+  
+  emergelModules:MERegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "Montenegrin region ISO codes" ;
+                                   skos:prefLabel "Montenegrin region ISO codes" .
+  
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+  
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?regionLangLabel ; 
+                  skos:prefLabel ?bsLangLabel ;
+                  skos:prefLabel ?hrLangLabel ;
+                  skos:prefLabel ?mkLangLabel ;
+                  skos:prefLabel ?shLangLabel ;
+                  skos:prefLabel ?sqLangLabel ;
+                  skos:altLabel ?AltLangLabel ;
+                  skos:altLabel ?Alt2LangLabel ;
+                  skos:inScheme emergelModules:MERegionList;
+                 // emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:MERegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  //?regionResource emergel:hasCode ?nuts2Res .
+  
+  ?nuts3Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS3CodeList ;
+           skos:broader ?nuts2Res ;
+           skos:broader ?nuts1Res .
+  
+  ?nuts2Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           skos:narrower ?nuts3Res ;
+           skos:broader ?nuts1Res .
+
+  ?nuts1Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           skos:narrower ?nuts3Res ;
+           skos:narrower ?nuts2Res .
+}

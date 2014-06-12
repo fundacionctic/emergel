@@ -1,0 +1,77 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/AOregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/AOregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?kglabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("AO_REGION_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("AO_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("AO_REGION_LEVEL_DIVISION_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?ptLabel = setLangTag(?region, "pt")
+  LET ?kgLabel = setLangTag(?kglabel, "kg")
+    
+
+CONSTRUCT {
+  
+  emergelModules:AORegionList a emergelModules:Country;
+                              rdfs:label "Provinces of Angola" ;
+                              skos:prefLabel "Provinces of Angola" ;
+                              rdfs:label "Provinces of Angola"@en ;
+                              skos:prefLabel "Provinces of Angola"@en ;
+                              rdfs:label "Províncias de Angola"@pt ;
+                              skos:prefLabel "Províncias de Angola"@pt ;
+                              rdfs:label "Bizunga ya Ngola"@kg ;
+                              skos:prefLabel "Bizunga ya Ngola"@kg .
+  
+  emergelModules:AORegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "Angolan-region ISO codes" ;
+                                   skos:prefLabel "Angolan-region ISO codes" ;
+                                   rdfs:label "Angolan-region ISO codes"@en ;
+                                   skos:prefLabel "Angolan-region ISO codes"@en ;
+                                   rdfs:label "Códigos ISO das províncias de Angola"@pt ;
+                                   skos:prefLabel "Códigos ISO das províncias de Angola"@pt .
+
+  emergelModules:AORegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "Angolan-region FIPS codes" ;
+                                   skos:prefLabel "Angolan-region FIPS codes" ;
+                                   rdfs:label "Angolan-region FIPS codes"@en ;
+                                   skos:prefLabel "Angolan-region FIPS codes"@en ;
+                                   rdfs:label "Códigos FIPS das províncias de Angola"@pt ;
+                                   skos:prefLabel "Códigos FIPS das províncias de Angola"@pt .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?kgLabel ;
+                  skos:inScheme emergelModules:AORegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:AORegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:AORegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}

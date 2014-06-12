@@ -1,0 +1,77 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsDEU/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsDEU/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?nlLabel,?fylabel,?lilabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("NL_REGION_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("NL_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?nlLangLabel = setLangTag(?nlLabel, "nl")
+  LET ?fyLangLabel = setLangTag(?fylabel, "fy")
+  LET ?liLangLabel = setLangTag(?lilabel, "li")
+  
+  WHEN not matches(?nuts1,"") DO
+      LET ?nuts1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
+      LET ?nuts2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)   
+
+CONSTRUCT {
+  
+  emergelModules:NLRegionList a emergelModules:Country;
+                              rdfs:label "Dutch regions" ;
+                              skos:prefLabel "Dutch regions" .
+  
+  emergelModules:NLRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "Dutch region ISO codes" ;
+                                   skos:prefLabel "Dutch region ISO codes" .
+  
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?nlLangLabel ;
+                  skos:prefLabel ?fyLangLabel ;
+                  skos:prefLabel ?liLangLabel ;
+                  skos:inScheme emergelModules:NLRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:NLRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource emergel:hasCode ?nuts2Res .
+  
+  ?nuts2Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           emergel:codeOf ?regionResource ;
+           skos:broader ?nuts1Res .
+
+  ?nuts1Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           skos:narrower ?nuts2Res .
+}

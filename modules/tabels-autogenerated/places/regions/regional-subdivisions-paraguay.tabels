@@ -1,0 +1,81 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/PYDepartments/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/PYDepartments/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?Note,?gnlabel,?ISOCode,?FIPSCode,?esaltlabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("PY_DEPARTMENT_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("PY_DEPARTMENT_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("PY_DEPARTMENT_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?esLabel = setLangTag(?region, "es")
+  LET ?gnLabel = setLangTag(?gnlabel, "gn")
+  LET ?NoteLabel = setLangTag(?Note,"en")
+
+  WHEN not matches(?esaltlabel,"") DO
+  LET ?esAltLangLabel = setLangTag(?esaltlabel, "es")
+    
+
+CONSTRUCT {
+  
+  emergelModules:PYDepartmentsList a emergelModules:Country;
+                              rdfs:label "Departments of Paraguay"@en ;
+                              skos:prefLabel "Departments of Paraguay"@en ;
+                              rdfs:label "Departamentos del Paraguay"@es ;
+                              skos:prefLabel "Departamentos del Paraguay"@es ;                              
+                              rdfs:label "Tetãvore Paraguái"@gn ;
+                              skos:prefLabel "Tetãvore Paraguái"@gn .
+  
+  emergelModules:PYDepartmentsISOCodeList a emergelModules:Country;
+                                   rdfs:label "Paraguay department ISO codes"@en ;
+                                   skos:prefLabel "Paraguay department ISO codes"@en .
+  
+  emergelModules:PYDepartmentsFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "Paraguay department FIPS codes"@en ;
+                                   skos:prefLabel "Paraguay department FIPS codes"@en .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?gnLabel ;
+                  skos:altLabel ?esLabel ;
+                  skos:inScheme emergelModules:PYDepartmentsList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:PYDepartmentsISOCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:PYDepartmentsFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:note ?NoteLabel .
+
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?esAltLangLabel .
+}

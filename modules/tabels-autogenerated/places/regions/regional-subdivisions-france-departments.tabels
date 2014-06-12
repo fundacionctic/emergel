@@ -1,0 +1,151 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsFR/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsFR/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX inseeRegion: <http://id.insee.fr/geo/region/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?departmentCode,?codeINSEE,?region,?regionCode,?ISOCode,?nuts1,?nuts2,?nuts3,?brlabel,?calabel,?colabel,?delabel,?eulabel,?frplabel,?gswlabel,?nllabel,?oclabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("FR_DEPARTMENT_",replace(?departmentCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("FR_DEPARTMENT_ISO_CODE_",replace(?departmentCode,"-","_")),emergelModules)
+  LET ?inseeResource = resource(?codeINSEE, inseeRegion)
+  LET ?regionSupResource = resource(concat("FR_REGION_FR_",?regionCode),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+
+
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    LET ?brLangLabel = setLangTag(?brlabel, "br")
+    LET ?caLangLabel = setLangTag(?calabel, "ca")
+    LET ?coLangLabel = setLangTag(?colabel, "co")
+    LET ?deLangLabel = setLangTag(?delabel, "de")
+    LET ?euLangLabel = setLangTag(?eulabel, "eu")
+    LET ?frLangLabel = setLangTag(?region, "fr")
+    LET ?frpLangLabel = setLangTag(?frplabel, "frp")
+    LET ?nlLangLabel = setLangTag(?nllabel, "nl")
+    LET ?ocLangLabel = setLangTag(?oclabel, "oc")
+  LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
+    LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
+
+    WHEN not matches(?gswlabel,"") DO
+      LET ?gswLangLabel = setLangTag(?gswlabel, "gsw")
+        
+
+CONSTRUCT {
+  
+  emergelModules:FRDepartmentList a emergelModules:Country;
+                              rdfs:label "Departments of France" ;
+                              skos:prefLabel "Departments of France" ;
+                              rdfs:label "Departments of France"@en ;
+                              skos:prefLabel "Departments of France"@en ;
+                              rdfs:label "Departamant gall"@br ;
+                              skos:prefLabel "Departamant gall"@br ;
+                              rdfs:label "Départements français"@fr ;
+                              skos:prefLabel "Départements français"@fr ;
+                              rdfs:label "Dipartimenti di a Francia"@co ;
+                              skos:prefLabel "Dipartimenti di a Francia"@co ;
+                              rdfs:label "Departaments de Frància"@ca ;
+                              skos:prefLabel "Departaments de Frància"@ca ;
+                              rdfs:label "Frantziako departamendu"@eu ;
+                              skos:prefLabel "Frantziako departamendu"@eu ;
+                              rdfs:label "Departementen van Frankrijk"@nl ;
+                              skos:prefLabel "Departementen van Frankrijk"@nl ;
+                              rdfs:label "Despartaments francés"@oc ;
+                              skos:prefLabel "Despartaments francés"@oc ;
+                              rdfs:label "Départements in Frankreich"@de ;
+                              skos:prefLabel "Départements in Frankreich"@de ;
+                              rdfs:label "Dèpartements de la France"@frp ;
+                              skos:prefLabel "Dèpartements de la France"@frp ;
+                              rdfs:label "Französische Départements"@gsw ;
+                              skos:prefLabel "Französische Départements"@gsw .
+  
+  emergelModules:FRDepartmentISOCodeList a emergelModules:Country;
+                                   rdfs:label "France department ISO codes" ;
+                                   skos:prefLabel "France department ISO codes" ;
+                                   rdfs:label "France department ISO codes"@en ;
+                                   skos:prefLabel "France department ISO codes"@en ;
+                                   rdfs:label "Codes ISO des départements français"@fr ;
+                                   skos:prefLabel "Codes ISO des départements français"@fr ;
+                                   rdfs:label "Codis ISO dels departaments francesos"@ca ;
+                                   skos:prefLabel "Codis ISO dels departaments francesos"@ca ;
+                                   rdfs:label "Codici ISO di i dipartimenti francesi"@co ;
+                                   skos:prefLabel "Codici ISO di i dipartimenti francesi"@co .
+  
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes" ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes" ;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   rdfs:label "Nomenclature des unités territoriales statistiques (NUTS) - codes niveau 2"@fr ;
+                                   skos:prefLabel "Nomenclature des unités territoriales statistiques (NUTS) - codes niveau 2"@fr ;
+                                   rdfs:label "Nomenclatuur van territoriale eenheden voor de statistiek (NUTS) niveau 2"@nl ;
+                                   skos:prefLabel "Nomenclatuur van territoriale eenheden voor de statistiek (NUTS) niveau 2"@nl ;
+                                   rdfs:label "Nomenclatura de les unitats territorials estadístiques (NUTS) - codis nivell 2"@ca ;
+                                   skos:prefLabel "Nomenclatura de les unitats territorials estadístiques (NUTS) - codis nivell 2"@ca .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes" ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes" ;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   rdfs:label "Nomenclature des unités territoriales statistiques (NUTS) - codes niveau 3"@fr ;
+                                   skos:prefLabel "Nomenclature des unités territoriales statistiques (NUTS) - codes niveau 3"@fr ;
+                                   rdfs:label "Nomenclatuur van territoriale eenheden voor de statistiek (NUTS) niveau 3"@nl ;
+                                   skos:prefLabel "Nomenclatuur van territoriale eenheden voor de statistiek (NUTS) niveau 3"@nl ;
+                                   rdfs:label "Nomenclatura de les unitats territorials estadístiques (NUTS) - codis nivell 3"@ca ;
+                                   skos:prefLabel "Nomenclatura de les unitats territorials estadístiques (NUTS) - codis nivell 3"@ca .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?brLangLabel ;
+                  skos:prefLabel ?caLangLabel ;
+                  skos:prefLabel ?coLangLabel ;
+                  skos:prefLabel ?euLangLabel ;
+                  skos:prefLabel ?deLangLabel ;
+                  skos:prefLabel ?frLangLabel ;
+                  skos:prefLabel ?frpLangLabel ;
+                  skos:prefLabel ?nlLangLabel ;
+                  skos:prefLabel ?ocLangLabel ;
+                  skos:inScheme emergelModules:FRDepartmentList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource ;
+                  skos:broader ?regionSupResource ;
+                  skos:exactMatch ?inseeResource ;
+                  emergel:hasCode ?nut3Res .
+
+  ?nut3Res a skos:Concept;
+           emergel:codeOf ?regionResource ;
+           skos:inScheme emergelModules:NUTS3CodeList ;
+           skos:broader ?nut2Res .
+  
+  ?nut2Res a skos:Concept;
+           skos:narrower ?nut3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionSupResource skos:narrower ?regionResource .
+  
+  ?inseeResource skos:exactMatch ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?departmentCode ;
+                  skos:prefLabel ?departmentCode ; 
+                  skos:inScheme emergelModules:FRDepartmentISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?gswLangLabel .
+ 
+}

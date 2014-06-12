@@ -1,0 +1,185 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/MKregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/MKregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode, ?altLabel, ?ISOCode, ?region, ?alblabel ,?nuts1, ?nuts2, ?nuts3, ?Eastern, ?Northeastern, ?Pelagonia, ?Polog, ?Skopje, ?Southeastern, ?Southwestern, ?Vardar] IN horizontal 
+    
+  LET ?regionResource = resource(concat("MK_COUNTIES_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("MK_COUNTIES_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?mkLabel = setLangTag(?region, "mk")
+  LET ?sqLabel = setLangTag(?alblabel, "sq")
+  LET ?mkAltLabel = setLangTag(?altLabel, "mk-Latn")
+  LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
+  LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
+  LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
+  
+  WHEN not  matches(?Eastern, "yes") DO
+    LET ?easternSchema = ?regionResource
+
+  WHEN not  matches(?Northeastern, "yes") DO
+    LET ?northeasternSchema = ?regionResource
+
+  WHEN not  matches(?Pelagonia, "yes") DO
+    LET ?pelagoniaSchema = ?regionResource
+
+  WHEN not  matches(?Polog, "yes") DO
+    LET ?pologSchema = ?regionResource
+
+  WHEN not  matches(?Skopje, "yes") DO
+    LET ?skopjeSchema = ?regionResource
+
+  WHEN not  matches(?Southeastern, "yes") DO
+    LET ?southeasternSchema = ?regionResource
+
+  WHEN not  matches(?Southwestern, "yes") DO
+    LET ?southwesternSchema = ?regionResource
+
+  WHEN not  matches(?Vardar, "yes") DO
+    LET ?vardarSchema = ?regionResource
+    
+
+CONSTRUCT {
+  
+  emergelModules:MKRegionList a emergelModules:Country;
+                              rdfs:label "Municipalities of Macedonia"@en ;
+                              skos:prefLabel "Municipalities of Macedonia"@en .
+  
+  emergelModules:MKRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "Macedonian-municipality ISO codes"@en ;
+                                   skos:prefLabel "Macedonian-municipality ISO codes"@en .
+  
+  emergelModules:MKEasternRegionList a emergelModules:Country;
+                              rdfs:label "Eastern municipalities of Macedonia"@en ;
+                              skos:prefLabel "Eastern municipalities of Macedonia"@en .
+  
+  emergelModules:MKNortheasternRegionList a emergelModules:Country;
+                              rdfs:label "Northeastern municipalities of Macedonia"@en ;
+                              skos:prefLabel "Northeastern municipalities of Macedonia"@en .
+  
+  emergelModules:MKPelagoniaRegionList a emergelModules:Country;
+                              rdfs:label "Pelagonia municipalities of Macedonia"@en ;
+                              skos:prefLabel "Pelagonia municipalities of Macedonia"@en .
+  
+  emergelModules:MKPologRegionList a emergelModules:Country;
+                              rdfs:label "Polog municipalities of Macedonia"@en ;
+                              skos:prefLabel "Polog municipalities of Macedonia"@en .
+  
+  emergelModules:MKSkopjeRegionList a emergelModules:Country;
+                              rdfs:label "Skopje municipalities of Macedonia"@en ;
+                              skos:prefLabel "Skopje municipalities of Macedonia"@en .
+  
+  emergelModules:MKRegionList a emergelModules:Country;
+                              rdfs:label "Municipalities of Macedonia"@en ;
+                              skos:prefLabel "Municipalities of Macedonia"@en .
+  
+  emergelModules:MKSoutheasternRegionList a emergelModules:Country;
+                              rdfs:label "Southeastern municipalities of Macedonia"@en ;
+                              skos:prefLabel "Southeastern municipalities of Macedonia"@en .
+  
+  emergelModules:MKSouthwesternRegionList a emergelModules:Country;
+                              rdfs:label "Southwestern municipalities of Macedonia"@en ;
+                              skos:prefLabel "Southwestern municipalities of Macedonia"@en .
+  
+  emergelModules:MKVardarnRegionList a emergelModules:Country;
+                              rdfs:label "Vardar municipalities of Macedonia"@en ;
+                              skos:prefLabel "Vardar municipalities of Macedonia"@en .
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?mkLabel ;
+                  skos:altLabel ?mkAltLabel ;
+                  skos:prefLabel ?sqLabel ;
+                  skos:inScheme emergelModules:MKRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource ;
+                  emergel:hasCode ?nut3Res.
+
+  ?nut3Res a skos:Concept;
+           emergel:codeOf ?regionResource ;
+           skos:inScheme emergelModules:NUTS3CodeList ;
+           skos:broader ?nut2Res ;
+           skos:broader ?nut1Res .
+  
+  ?nut2Res a skos:Concept;
+           skos:narrower ?nut3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           skos:broader ?nut1Res .
+
+  ?nut1Res a skos:Concept;
+           skos:narrower ?nut3Res ;
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           skos:narrower ?nut2Res .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:MKRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  
+  ?easternSchema skos:inScheme emergelModules:MKEasternRegionList .
+}
+
+CONSTRUCT {
+  
+  ?northeasternSchema skos:inScheme emergelModules:MKNortheasternRegionList .
+}
+
+CONSTRUCT {
+  
+  ?pelagoniaSchema skos:inScheme emergelModules:MKPelagoniaRegionList .
+}
+
+CONSTRUCT {
+  
+  ?pologSchema skos:inScheme emergelModules:MKPologRegionList .
+}
+
+CONSTRUCT {
+  
+  ?skopjeSchema skos:inScheme emergelModules:MKSkopjeRegionList .
+}
+
+CONSTRUCT {
+  
+  ?southeasternSchema skos:inScheme emergelModules:MKSoutheasternRegionList .
+}
+
+CONSTRUCT {
+  
+  ?southwesternSchema skos:inScheme emergelModules:MKSouthwesternRegionList .
+}
+
+CONSTRUCT {
+  
+  ?vardarSchema skos:inScheme emergelModules:MKVardarnRegionList .
+}

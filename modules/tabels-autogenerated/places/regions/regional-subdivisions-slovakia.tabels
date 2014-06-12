@@ -1,0 +1,105 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/SKregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/SKregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?hu_label,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("SK_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("SK_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("SK_DIVISION_LEVEL_1_ISO_CODE_",?FIPSCode),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?skLabel = setLangTag(?region, "sk")
+  LET ?huLabel = setLangTag(?hu_label, "hu")
+  LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
+  LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
+  LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
+    
+
+CONSTRUCT {
+  
+  emergelModules:SKRegionList a emergelModules:Country;
+                              rdfs:label "Regions of Slovakia" ;
+                              skos:prefLabel "Regions of Slovakia" ;
+                              rdfs:label "Regions of Slovakia"@en ;
+                              skos:prefLabel "Regions of Slovakia"@en ;
+                              rdfs:label "Administratívne členenie Slovenska"@sk ;
+                              skos:prefLabel "Administratívne členenie Slovenska"@sk ;
+                              rdfs:label "Szlovákia kerületei"@hu ;
+                              skos:prefLabel "Szlovákia kerületei"@hu .
+  
+  emergelModules:SKRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the regions of Slovakia" ;
+                                   skos:prefLabel "ISO codes for the regions of Slovakia" ;
+                                   rdfs:label "ISO codes for the regions of Slovakia"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Slovakia"@en . 
+
+  emergelModules:SKRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Slovakia" ;
+                                   skos:prefLabel "FIPS codes for the regions of Slovakia" ;
+                                   rdfs:label "FIPS codes for the regions of Slovakia"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Slovakia"@en .                                  
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?skLabel ;
+                  skos:prefLabel ?huLabel ;
+                  skos:inScheme emergelModules:SKRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?ISOResource ;
+                  emergel:hasCode ?nut3Res.
+
+  ?nut3Res a skos:Concept;
+           emergel:codeOf ?regionResource ;
+           skos:inScheme emergelModules:NUTS3CodeList ;
+           skos:broader ?nut2Res ;
+           skos:broader ?nut1Res .
+  
+  ?nut2Res a skos:Concept;
+           skos:narrower ?nut3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           skos:broader ?nut1Res .
+
+  ?nut1Res a skos:Concept;
+           skos:narrower ?nut3Res ;
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           skos:narrower ?nut2Res .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:SKRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:SKRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .                 
+}

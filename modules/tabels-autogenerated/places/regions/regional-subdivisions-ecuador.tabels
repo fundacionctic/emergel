@@ -1,0 +1,74 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/ECDepartments/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/ECDepartments/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?qulabel,?ISOCode,?FIPSCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("EC_PROVINCE",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("EC_PROVINCE_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("EC_PROVINCE_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?esLabel = setLangTag(?region, "es")
+  LET ?quLabel = setLangTag(?qulabel, "qu")
+    
+
+CONSTRUCT {
+  
+  emergelModules:ECProvincesList a emergelModules:Country;
+                              rdfs:label "Provinces of Ecuador"@en ;
+                              skos:prefLabel "Provinces of Ecuador"@en ;
+                              rdfs:label "Provincias del Ecuador"@es ;
+                              skos:prefLabel "Provincias del Ecuador"@es ;                              
+                              rdfs:label "Ikwadurpa markankuna"@qu ;
+                              skos:prefLabel "Ikwadurpa markankuna"@qu .
+  
+  emergelModules:ECProvincesISOCodeList a emergelModules:Country;
+                                   rdfs:label "Ecuador province ISO codes" ;
+                                   skos:prefLabel "Ecuador province ISO codes" ;
+                                   rdfs:label "Ecuador province ISO codes"@en ;
+                                   skos:prefLabel "Ecuador province ISO codes"@en ;
+                                   rdfs:label "Códigos ISO de las provincias del Ecuador"@es ;
+                                   skos:prefLabel "Códigos ISO de las provincias del Ecuador"@es .
+  
+  emergelModules:ECProvincesFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "Ecuador province FIPS codes"@en ;
+                                   skos:prefLabel "Ecuador province FIPS codes"@en ;
+                                   rdfs:label "Códigos FIPS de las provincias del Ecuador"@es ;
+                                   skos:prefLabel "Códigos FIPS de las provincias del Ecuador"@es .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?quLabel ;
+                  skos:altLabel ?esLabel ;
+                  skos:inScheme emergelModules:ECProvincesList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:ECProvincesISOCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:ECProvincesFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}

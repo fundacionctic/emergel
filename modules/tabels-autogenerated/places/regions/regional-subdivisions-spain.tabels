@@ -1,0 +1,106 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsESP/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsESP/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en] IN horizontal 
+    
+  LET ?regionResource = resource(concat("ES_REGION_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("ES_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?esLangLabel = setLangTag(?eslabel, "es")
+    LET ?astLangLabel = setLangTag(?astlabel, "ast")
+    LET ?caLangLabel = setLangTag(?calabel, "ca")
+    LET ?euLangLabel = setLangTag(?eulabel, "eu")
+    LET ?glLangLabel = setLangTag(?gllabel, "gl")
+    LET ?anLangLabel = setLangTag(?anlabel, "an")
+    LET ?ocLangLabel = setLangTag(?oclabel, "oc")
+    LET ?extLangLabel = setLangTag(?extlabel, "ext")
+    LET ?ladLangLabel = setLangTag(?ladlabel, "lad")
+    LET ?note_enLang = setLangTag(?note_en, "en")
+  LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
+    LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
+        
+
+CONSTRUCT {
+  
+  emergelModules:ESRegionList a emergelModules:Country;
+                              rdfs:label "Autonomous communities of Spain"@en ;
+                              skos:prefLabel "Autonomous communities of Spain"@en ;
+                              rdfs:label "Comunidades autónomas de España"@es ;
+                              skos:prefLabel "Comunidades autónomas de España"@es ;
+                              rdfs:label "Comunitats autònomes d'Espanya"@ca ;
+                              skos:prefLabel "Comunitats autònomes d'Espanya"@ca ;
+                              rdfs:label "Comunidades autónomes d'España"@ast ;
+                              skos:prefLabel "Comunidades autónomes d'España"@ast ;
+                              rdfs:label "Comunidatz autónomas d'Espanya"@an ;
+                              skos:prefLabel "Comunidatz autónomas d'Espanya"@an ;
+                              rdfs:label "Autonomia erkidegoa Espainiako"@eu ;
+                              skos:prefLabel "Autonomia erkidegoa Espainiako"@eu ;
+                              rdfs:label "Comunidais autónomas d'España"@ext ;
+                              skos:prefLabel "Comunidais autónomas d'España"@ext ;
+                              rdfs:label "Comunidades autónomas de España"@gl ;
+                              skos:prefLabel "Comunidades autónomas de España"@gl ;
+                              rdfs:label "Comunautats autonòmas d'Espanha"@oc ;
+                              skos:prefLabel "Comunautats autonòmas d'Espanha"@oc ;
+                              rdfs:label "Komunidades otonomas de Espanya"@lad ;
+                              skos:prefLabel "Komunidades otonomas de Espanya"@lad .
+  
+  emergelModules:ESRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "Spanish region ISO codes"@en ;
+                                   skos:prefLabel "Spanish region ISO codes"@en .
+  
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?esLangLabel ;
+                  skos:prefLabel ?astLangLabel ;
+                  skos:prefLabel ?caLangLabel ;
+                  skos:prefLabel ?euLangLabel ;
+                  skos:prefLabel ?glLangLabel ;
+                  skos:prefLabel ?anLangLabel ;
+                  skos:prefLabel ?ocLangLabel ;
+                  skos:prefLabel ?extLangLabel ;
+                  skos:prefLabel ?ladLangLabel ;
+                  skos:note ?note_enLang ;
+                  skos:inScheme emergelModules:ESRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource ;
+                  emergel:hasCode ?nut2Res.
+  
+  ?nut2Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           skos:broader ?nut1Res ;
+           emergel:codeOf ?regionResource.
+
+  ?nut1Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           skos:narrower ?nut2Res .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:ESRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
+ 

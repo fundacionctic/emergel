@@ -1,0 +1,52 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsCZE/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsCZE/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?provinceCode,?province,?regionCode,?ISOCode] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("CZ_DISTRICT_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("CZ_DISTRICT_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("CZ_REGION_CZ_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?csLabel = setLangTag(?province, "cs")
+    
+
+CONSTRUCT {
+  
+  emergelModules:CZDistrictList a emergelModules:Country;
+                              rdfs:label "Czech Republic districts" ;
+                              skos:prefLabel "Czech Republic districts" .
+  
+  emergelModules:CZDistrictISOCodeList a emergelModules:Country;
+                                   rdfs:label "Czech Republic district ISO codes" ;
+                                   skos:prefLabel "Czech Republic district ISO codes" .
+}
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?csLabel ;
+                  skos:inScheme emergelModules:CZDistrictList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  skos:broader ?regionResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?provinceResource .
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:CZDistrictISOCodeList;
+                  emergel:codeOf ?provinceResource .
+}

@@ -1,0 +1,49 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/ISregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/ISregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("IS_REGION_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("IS_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?isLabel = setLangTag(?region, "is")
+    
+
+CONSTRUCT {
+  
+  emergelModules:ISRegionList a emergelModules:Country;
+                              rdfs:label "Regions of Iceland" ;
+                              skos:prefLabel "Regions of Iceland" .
+  
+  emergelModules:ISRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "Icelandic-region ISO codes" ;
+                                   skos:prefLabel "Icelandic-region ISO codes" .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?isLabel ;
+                  skos:inScheme emergelModules:ISRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:ISRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+}

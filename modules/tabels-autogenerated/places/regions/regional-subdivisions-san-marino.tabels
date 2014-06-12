@@ -1,0 +1,77 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/SMregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/SMregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?rgnlabel,?FIPSCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("SM_MUNICIPALITY_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("SM_MUNICIPALITY_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("SM_MUNICIPALITY_LEVEL_DIVISION_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?itLabel = setLangTag(?region, "it")
+  LET ?rgnLabel = setLangTag(?rgnlabel, "rgn")
+    
+
+CONSTRUCT {
+  
+  emergelModules:SMMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities of San Marino" ;
+                              skos:prefLabel "Municipalities of San Marino" ;
+                              rdfs:label "Municipalities of San Marino"@en ;
+                              skos:prefLabel "Municipalities of San Marino"@en ;
+                              rdfs:label "Castelli di San Marino"@it ;
+                              skos:prefLabel "Castelli di San Marino"@it ;
+                              rdfs:label "Casteli 'd San Maroin"@rgn ;
+                              skos:prefLabel "Casteli 'd San Maroin"@rgn .
+  
+  emergelModules:SMMunicipalityISOCodeList a emergelModules:Country;
+                                   rdfs:label "San Marino municipality ISO codes" ;
+                                   skos:prefLabel "San Marino municipality ISO codes" ;
+                                   rdfs:label "San Marino municipality ISO codes"@en ;
+                                   skos:prefLabel "San Marino municipality ISO codes"@en ;
+                                   rdfs:label "Codici ISO dei Castelli di San Marino"@it ;
+                                   skos:prefLabel "Codici ISO dei Castelli di San Marino"@it .
+
+  emergelModules:SMMunicipalityFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the municipalities of San Marino"@en ;
+                                   skos:prefLabel "FIPS codes for the municipalities of San Marino"@en ;
+                                   rdfs:label "FIPS codes for the municipalities of San Marino" ;
+                                   skos:prefLabel "FIPS codes for the municipalities of San Marino" ;
+                                   rdfs:label "Codici FIPS dei Castelli di San Marino"@it ;
+                                   skos:prefLabel "Codici FIPS dei Castelli di San Marino"@it .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?itLabel ;
+                  skos:prefLabel ?rgnLabel ;
+                  skos:inScheme emergelModules:SMMunicipalityList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:SMMunicipalityISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:SMMunicipalityFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}

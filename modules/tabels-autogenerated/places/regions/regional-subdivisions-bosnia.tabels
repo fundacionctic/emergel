@@ -1,0 +1,113 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsBA/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsBA/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?note_en,?note_bs,?note_hr,?note_mk,?note_sh,?note_sl,?note_sr,?note_sr_alt,?bs,?hr,?hrglag,?mk,?sh,?sl,?sr,?alt_sr,?FIPSCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("BA_ENTITY_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("BA_ENTITY_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("BA_ENTITY_FIPS_CODE_",?FIPSCode),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+
+  LET ?bsLangLabel = setLangTag(?bs, "bs")
+  LET ?hrLangLabel = setLangTag(?hr, "hr")
+  LET ?hrglagLangLabel = setLangTag(?hrglag, "hr-Glag")
+  LET ?mkLangLabel = setLangTag(?mk, "mk")
+  LET ?shLangLabel = setLangTag(?sh, "sh")
+  LET ?slLangLabel = setLangTag(?sl, "sl")
+  LET ?srLangLabel = setLangTag(?sr, "sr")
+  LET ?alt_srLangLabel = setLangTag(?alt_sr, "sr-Latn")
+  LET ?note_bsLangLabel = setLangTag(?note_bs, "bs")
+  LET ?note_enLangLabel = setLangTag(?note_en, "en")
+  LET ?note_mkLangLabel = setLangTag(?note_mk, "mk")
+  LET ?note_hrLangLabel = setLangTag(?note_hr, "hr")
+  LET ?note_slLangLabel = setLangTag(?note_sl, "sl")
+  LET ?note_shLangLabel = setLangTag(?note_sh, "sh")
+  LET ?note_srLangLabel = setLangTag(?note_sr, "sr")
+  LET ?note_sr_altLangLabel = setLangTag(?note_sr_alt, "sr-Latn")
+    
+
+CONSTRUCT {
+  
+  emergelModules:BAEntityList a emergelModules:Country;
+                              rdfs:label "Entities and districts of Bosnia and Herzegovina" ;
+                              skos:prefLabel "Entities and districts of Bosnia and Herzegovina" ;
+                              rdfs:label "Entities and districts of Bosnia and Herzegovina"@en ;
+                              skos:prefLabel "Entities and districts of Bosnia and Herzegovina"@en ;
+                              rdfs:label "Administrativna podjela Bosne i Hercegovine"@bs ;
+                              skos:prefLabel "Administrativna podjela Bosne i Hercegovine"@bs ;
+                              rdfs:label "Upravna podjela Bosne i Hercegovine"@hr ;
+                              skos:prefLabel "Upravna podjela Bosne i Hercegovine"@hr ;
+                              rdfs:label "Ⱆⱂⱃⰰⰲⱀⰰ ⱂⱁⰴⰺⰵⰾⰰ Ⰱⱁⱄⱀⰵ ⰹ Ⱍⰵⱃⱌⰵⰳⱁⰲⰹⱀⰵ"@hr-Glag ;
+                              skos:prefLabel "Ⱆⱂⱃⰰⰲⱀⰰ ⱂⱁⰴⰺⰵⰾⰰ Ⰱⱁⱄⱀⰵ ⰹ Ⱍⰵⱃⱌⰵⰳⱁⰲⰹⱀⰵ"hr-Glag ;
+                              rdfs:label "Administrativna podjela Bosne i Hercegovine"@sh ;
+                              skos:prefLabel "Administrativna podjela Bosne i Hercegovine"@sh ;
+                              rdfs:label "Административна подјела Босне и Херцеговине"@sr ;
+                              skos:prefLabel "Административна подјела Босне и Херцеговине"@sr ;
+                              rdfs:label "Administrativna podela Bosne i Hercegovine"@sr-Latn ;
+                              skos:prefLabel "Administrativna podela Bosne i Hercegovine"@sr-Latn ;
+                              rdfs:label "Административна поделба на Босна и Херцеговина"@mk ;
+                              skos:prefLabel "Административна поделба на Босна и Херцеговина"@mk ;
+                              rdfs:label "Federacija Bosne in Hercegovine - upravna delitev"@sl ;
+                              skos:prefLabel "Federacija Bosne in Hercegovine - upravna delitev"@sl .
+  
+  emergelModules:BAEntityISOCodeList a emergelModules:Country;
+                                   rdfs:label "Bosnian entity ISO codes" ;
+                                   skos:prefLabel "Bosnian entity ISO codes" ;
+                                   rdfs:label "Bosnian entity ISO codes"@en ;
+                                   skos:prefLabel "Bosnian entity ISO codes"@en .
+
+   emergelModules:BAEntityFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "Bosnian entity FIPS codes"@en ;
+                                   skos:prefLabel "Bosnian entity FIPS codes"@en ;
+                                   rdfs:label "Codes FIPS des entités de la Bosnie"@fr ;
+                                   skos:prefLabel "Codes FIPS des entités de la Bosnie"@fr .                                  
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?bsLangLabel ;
+                  skos:note ?note_enLangLabel ;
+                  skos:note ?note_bsLangLabel ;
+                  skos:note ?note_hrLangLabel ;
+                  skos:note ?note_mkLangLabel ;
+                  skos:note ?note_slLangLabel ;
+                  skos:note ?note_shLangLabel ;
+                  skos:note ?note_srLangLabel ;
+                  skos:note ?note_sr_altLangLabel ;
+                  skos:prefLabel ?hrLangLabel ;
+                  skos:prefLabel ?hrglagLangLabel ;
+                  skos:prefLabel ?shLangLabel ;
+                  skos:prefLabel ?mkLangLabel ;
+                  skos:prefLabel ?srLangLabel ;
+                  skos:altLabel ?alt_srLangLabel ;
+                  skos:inScheme emergelModules:BAEntityList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:BAEntityISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+   ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:BAEntityFIPSCodeList;
+                  emergel:codeOf ?regionResource .                 
+}

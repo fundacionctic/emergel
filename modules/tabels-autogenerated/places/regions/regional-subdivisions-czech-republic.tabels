@@ -1,0 +1,62 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsCZE/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsCZE/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?delabel,?sklabel,?szllabel,?nuts1,?nuts2,?nuts3] IN horizontal 
+    
+  LET ?regionResource = resource(concat("CZ_REGION_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("CZ_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?csLabel = setLangTag(?region, "cs")
+  LET ?deLabel = setLangTag(?delabel, "de")
+  LET ?skLabel = setLangTag(?sklabel, "sk")
+  
+
+WHEN not matches(?szllabel,"") DO
+      LET ?szlLangLabel = setLangTag(?szllabel, "szl") 
+    
+
+CONSTRUCT {
+  
+  emergelModules:CZRegionList a emergelModules:Country;
+                              rdfs:label "Regions of the Czech Republic" ;
+                              skos:prefLabel "Regions of the Czech Republic" .
+  
+  emergelModules:CZRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "Czech region ISO codes" ;
+                                   skos:prefLabel "Czech region ISO codes" .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?csLabel ;
+                  skos:prefLabel ?deLabel ;
+                  skos:prefLabel ?skLabel ;
+                  skos:inScheme emergelModules:CZRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:CZRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?szlLangLabel .
+ 
+}

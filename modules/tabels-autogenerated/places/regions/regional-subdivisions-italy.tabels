@@ -1,0 +1,76 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsITA/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsITA/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?ca,?de,?fr,?fu,?lij,?lmo,?nap,?oc,?pm,?sc,?scn,?sq,?vec] IN horizontal 
+    
+  LET ?regionResource = resource(concat("IT_REGION_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("IT_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?itLabel = setLangTag(?region, "it")
+
+  LET ?caLangLabel = setLangTag(?ca, "ca")
+  LET ?deLangLabel = setLangTag(?de, "de")
+  LET ?frLangLabel = setLangTag(?fr, "fr")
+  LET ?fuLangLabel = setLangTag(?fu, "fu")
+  LET ?lijLangLabel = setLangTag(?lij, "lij")
+  LET ?lmoLangLabel = setLangTag(?lmo, "lmo")
+  LET ?napLangLabel = setLangTag(?nap, "nap")
+  LET ?ocLangLabel = setLangTag(?oc, "oc")
+  LET ?pmLangLabel = setLangTag(?pm, "pm")
+  LET ?scLangLabel = setLangTag(?sc, "sc")
+  LET ?scnLangLabel = setLangTag(?scn, "scn")
+  LET ?sqLangLabel = setLangTag(?sq, "sq")
+  LET ?vecLangLabel = setLangTag(?vec, "vec")
+    
+
+CONSTRUCT {
+  
+  emergelModules:ITRegionList a emergelModules:Country;
+                              rdfs:label "Italian regions" ;
+                              skos:prefLabel "Italian regions" .
+  
+  emergelModules:ITRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "Italian region ISO codes" ;
+                                   skos:prefLabel "Italian region ISO codes" .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?itLabel ;
+                  skos:prefLabel ?caLangLabel ;
+                  skos:prefLabel ?deLangLabel ;
+                  skos:prefLabel ?frLangLabel ;
+                  skos:prefLabel ?fuLangLabel ;
+                  skos:prefLabel ?lijLangLabel ;
+                  skos:prefLabel ?lmoLangLabel ;
+                  skos:prefLabel ?napLangLabel ;
+                  skos:prefLabel ?ocLangLabel ;
+                  skos:prefLabel ?pmLangLabel ;
+                  skos:prefLabel ?scLangLabel ;
+                  skos:prefLabel ?scnLangLabel ;
+                  skos:prefLabel ?sqLangLabel ;
+                  skos:prefLabel ?vecLangLabel ;
+                  skos:inScheme emergelModules:ITRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:ITRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+}

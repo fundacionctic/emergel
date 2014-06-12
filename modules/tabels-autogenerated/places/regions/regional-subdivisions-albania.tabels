@@ -1,0 +1,57 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsALB/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsALB/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?sqaltlabel,?el_label,?elaltlabel,?mklabel,?FIPSCode,?TLDCode,FIPSCountryCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("AL_COUNTY_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("AL_COUNTY_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?sqLabel = setLangTag(?region, "sq")
+  LET ?elLabel = setLangTag(?el_label, "el")
+  LET ?mkLabel = setLangTag(?mklabel, "mk")
+  LET ?elaltLabel = setLangTag(?elaltlabel, "el")
+  LET ?sqaltLabel = setLangTag(?sqaltlabel, "sq")
+    
+
+CONSTRUCT {
+  
+  emergelModules:ALRegionList a emergelModules:Country;
+                              rdfs:label "Counties of Albania" ;
+                              skos:prefLabel "Counties of Albania" .
+  
+  emergelModules:ALRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "Albanian county ISO codes" ;
+                                   skos:prefLabel "Albanian county ISO codes" .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?sqLabel ;
+                  skos:prefLabel ?elLabel ;
+                  skos:altLabel ?sqaltLabel ;
+                  skos:altLabel ?elaltLabel ;
+                  skos:prefLabel ?mkLabel ;
+                  skos:inScheme emergelModules:ALRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:ALRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+}

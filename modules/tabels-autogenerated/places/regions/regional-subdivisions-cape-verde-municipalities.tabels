@@ -1,0 +1,74 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsCV/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsCV/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?kealabel,?FIPSCode] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("CV_MUNICIPALITY_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("CV_MUNICIPALITY_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("CV_MUNICIPALITY_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?regionResource = resource(concat("CV_REGION_CV_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?ptLabel = setLangTag(?province, "pt")
+  LET ?keaLabel = setLangTag(?kealabel, "kea")
+    
+
+CONSTRUCT {
+  
+  emergelModules:CVMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities of Cabo Verde"@en ;
+                              skos:prefLabel "Municipalities of Cabo Verde"@en ;
+                              rdfs:label "Concelhos de Cabo Verde"@pt ;
+                              skos:prefLabel "Concelhos of Cabo Verde"@pt ;
+                              rdfs:label "Koncelhos di Kau Verdi"@kea ;
+                              skos:prefLabel "Koncelhos di Kau Verdi"@kea .
+  
+  emergelModules:CVMunicipalityISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the municipalities of Cabo Verde"@en ;
+                                   skos:prefLabel "ISO codes for the municipalities of Cabo Verde"@en ;
+                                   rdfs:label "Códigos ISO dos concelhos de Cabo Verde"@pt ;
+                                   skos:prefLabel "Códigos ISO dos concelhos de Cabo Verde"@pt .
+
+  emergelModules:CVMunicipalityFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the municipalities of Cabo Verde"@en ;
+                                   skos:prefLabel "FIPS codes for the municipalities of Cabo Verde"@en ;
+                                   rdfs:label "Códigos FIPS dos concelhos de Cabo Verde"@pt ;
+                                   skos:prefLabel "Códigos FIPS dos concelhos de Cabo Verde"@pt .
+}
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?keaLabel ;
+                  skos:inScheme emergelModules:CVMunicipalityList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?regionResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?provinceResource .
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:CVMunicipalityISOCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:CVMunicipalityFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
