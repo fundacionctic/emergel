@@ -1,5 +1,5 @@
-PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsALB/>
-PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsALB/resource/>
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsAL/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsAL/resource/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
@@ -12,10 +12,11 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?sqaltlabel,?el_label,?elaltlabel,?mklabel,?FIPSCode,?TLDCode,FIPSCountryCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?sqaltlabel,?el_label,?elaltlabel,?mklabel,?FIPSCode] IN horizontal 
     
-  LET ?regionResource = resource(concat("AL_COUNTY_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("AL_COUNTY_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("AL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("AL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("AL_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?sqLabel = setLangTag(?region, "sq")
   LET ?elLabel = setLangTag(?el_label, "el")
@@ -28,11 +29,25 @@ CONSTRUCT {
   
   emergelModules:ALRegionList a emergelModules:Country;
                               rdfs:label "Counties of Albania" ;
-                              skos:prefLabel "Counties of Albania" .
+                              skos:prefLabel "Counties of Albania" ;
+                              rdfs:label "Counties of Albania"@en ;
+                              skos:prefLabel "Counties of Albania"@en ;
+                              rdfs:label "Njësitë administrative të Shqipërisë - Qarqe"@sq ;
+                              skos:prefLabel "Njësitë administrative të Shqipërisë - Qarqe"@sq ;
+                              rdfs:label "Области во Албанија"@mk ;
+                              skos:prefLabel "Области во Албанија"@mk .
   
   emergelModules:ALRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "Albanian county ISO codes" ;
-                                   skos:prefLabel "Albanian county ISO codes" .
+                                   skos:prefLabel "Albanian county ISO codes" ;
+                                   rdfs:label "Albanian county ISO codes"@en ;
+                                   skos:prefLabel "Albanian county ISO codes"@en .
+
+  emergelModules:ALRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the counties of Albania" ;
+                                   skos:prefLabel "FIPS codes for the counties of Albania" ;
+                                   rdfs:label "FIPS codes for the counties of Albania"@en ;
+                                   skos:prefLabel "FIPS codes for the counties of Albania"@en .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -45,6 +60,7 @@ CONSTRUCT {
                   skos:prefLabel ?mkLabel ;
                   skos:inScheme emergelModules:ALRegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -53,5 +69,11 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:ALRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:ALRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
