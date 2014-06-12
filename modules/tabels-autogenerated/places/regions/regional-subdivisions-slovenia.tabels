@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode] IN horizontal 
+    MATCH [?regionCode,?region,?bslabel,?hrlabel,?mklabel,?shlabel,?srlabel,?enlabel,?FIPSCode,?ISOCode,?nuts1,?nuts2] IN horizontal 
     
-  LET ?regionResource = resource(concat("SI_MUNICIPALITY_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("SI_MUNICIPALITY_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?regionResource = resource(concat("SI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("SI_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("SI_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?slLabel = setLangTag(?region, "sl")
     
 
@@ -24,11 +25,27 @@ CONSTRUCT {
   
   emergelModules:SIMunicipalitiesList a emergelModules:Country;
                               rdfs:label "Municipalities of Slovenia" ;
-                              skos:prefLabel "Municipalities of Slovenia" .
+                              skos:prefLabel "Municipalities of Slovenia" ;
+                              rdfs:label "Municipalities of Slovenia"@en ;
+                              skos:prefLabel "Municipalities of Slovenia"@en ;
+                              rdfs:label "Municipalities of Slovenia"@bs ;
+                              skos:prefLabel "Municipalities of Slovenia"@bs ;
+                              rdfs:label "Slovenski mestna občina"@hr ;
+                              skos:prefLabel "Slovenski mestna občina"@hr ;
+                              rdfs:label "Административна поделба на Словенија"@mk ;
+                              skos:prefLabel "Административна поделба на Словенија"@mk ;
+                              rdfs:label "Upravna podjela Slovenije"@sh ;
+                              skos:prefLabel "Upravna podjela Slovenije"@sh ;
+                              rdfs:label "Општине Словеније"@sr ;
+                              skos:prefLabel "Општине Словеније"@sr ;
+                              rdfs:label "Upravna delitev Slovenije"@si ;
+                              skos:prefLabel "Upravna delitev Slovenije"@si .
   
   emergelModules:SIMunicipalitiesList a emergelModules:Country;
                                    rdfs:label "Slovenian-municipality ISO codes" ;
-                                   skos:prefLabel "Slovenian-municipality ISO codes" .
+                                   skos:prefLabel "Slovenian-municipality ISO codes" ;
+                                   rdfs:label "Slovenian-municipality ISO codes" @en;
+                                   skos:prefLabel "Slovenian-municipality ISO codes"@en .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -37,7 +54,14 @@ CONSTRUCT {
                   skos:prefLabel ?slLabel ;
                   skos:inScheme emergelModules:SIMunicipalitiesList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:SIRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
   
   ?ISOResource skos:narrower ?regionResource .
   
