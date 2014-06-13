@@ -25,7 +25,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?srLabel = setLangTag(?srlabel, "sr")
   LET ?enLabel = setLangTag(?enlabel, "en")
 
-  WHEN not matches (?FIPSCode,"")
+  WHEN not matches (?FIPSCode,"") DO
   LET ?regionFIPSCodeResource = resource(concat("SI_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     
 
@@ -71,7 +71,7 @@ CONSTRUCT {
                   skos:prefLabel ?mkLabel ;
                   skos:prefLabel ?shLabel ;
                   skos:prefLabel ?srLabel ;
-                  skos:prefLabel ?senLabel ;
+                  skos:prefLabel ?enLabel ;
                   skos:inScheme emergelModules:SIMunicipalitiesList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
