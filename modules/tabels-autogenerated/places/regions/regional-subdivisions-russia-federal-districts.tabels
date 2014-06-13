@@ -1,0 +1,185 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/MKregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/MKregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/china/provinces/symbols/>
+
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?notation, ?district, ?altLabel, ?be, ?bxr, ?uk, ?av, ?de, ?el, ?en, ?eo, ?fi, ?fr, ?he, ?hy, ?ka, ?myv, ?sah, ?tt, ?uz, ?vep, ?area, ?population, ?nSubdivisions, ?capital, ?capitalCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("RU_FEDERAL_DISTRICT",?notation),emergelModules)
+  LET ?ISOResource = resource("RUS",euCountry)
+  
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?ruLabel = setLangTag(?district, "ru")
+  LET ?rualtLabel = setLangTag(?altLabel, "ru-Latn")
+  LET ?ukLabel = setLangTag(?uk, "uk")
+  LET ?deLabel = setLangTag(?de, "de")
+  LET ?elLabel = setLangTag(?el, "el")
+  LET ?eoLabel = setLangTag(?eo, "eo")
+  LET ?frLabel = setLangTag(?fr, "fr")
+  LET ?myvLabel = setLangTag(?myv, "myv")
+  LET ?ttLabel = setLangTag(?tt, "tt")
+  LET ?vepLabel = setLangTag(?vep, "vep")
+  
+  LET ?capitalResource = resource(concat("RU_PLACE_",replace(?capitalCode," ","_")),emergelModules)
+  LET ?capitalCodeResource = resource(concat("RU_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+  
+ 
+  {
+  WHEN not matches(?be,"") DO
+  LET ?beLabel = setLangTag(?be, "be")
+  
+  ;WHEN not matches (?bxr,"") DO
+  LET ?bxrLabel = setLangTag(?bxr, "bxr")
+
+  ;WHEN not matches (?av,"") DO
+  LET ?avLabel = setLangTag(?av, "av")
+                                 
+  ;WHEN not matches (?fi,"") DO
+  LET ?fiLabel = setLangTag(?fi, "fi")
+                           
+  ;WHEN not matches (?he,"") DO
+  LET ?hevLabel = setLangTag(?he, "he")
+                           
+  ;WHEN not matches (?hy,"") DO
+  LET ?hyLabel = setLangTag(?hy, "hy")
+                           
+  ;WHEN not matches (?ka,"") DO
+  LET ?kaLabel = setLangTag(?ka, "ka")
+
+  ;WHEN not matches (?uz,"") DO
+  LET ?uzLabel = setLangTag(?uz, "uz")
+                           
+   ;WHEN not matches (?sah,"") DO
+  LET ?sahLabel = setLangTag(?sah, "sah")
+ }   
+
+CONSTRUCT {
+  
+  emergelModules:RUFederalDistrictsList a emergelModules:Country;
+                              rdfs:label "Federal districts of Russia"@en ;
+                              skos:prefLabel "Federal districts of Russia"@en ;
+                              rdfs:label "Ородой Холбооной Уласай холбооной округууд"@bxr ;
+                              skos:prefLabel "Ородой Холбооной Уласай холбооной округууд"@bxr ;
+                              rdfs:label "Россия Федерациялъул федералиял икълимал"@av ;
+                              skos:prefLabel "Россия Федерациялъул федералиял икълимал"@av ;
+                              rdfs:label "Федеральные округа Российской Федерации"@ru ;
+                              skos:prefLabel "Федеральные округа Российской Федерации"@ru ;
+                              rdfs:label "Föderationskreis"@de ;
+                              skos:prefLabel "Föderationskreis"@de ;
+                              rdfs:label "Федэральны падзел Расіі"@be ;
+                              skos:prefLabel "Федэральны падзел Расіі"@be ;
+                              rdfs:label "Federaciaj regionoj de Rusio"@eo ;
+                              skos:prefLabel "Federaciaj regionoj de Rusio"@eo ;
+                              rdfs:label "Venäjän federaatiopiirit"@fi ;
+                              skos:prefLabel "Venäjän federaatiopiirit"@fi ;
+                              rdfs:label "Россия Масторонть федерациянь кужотне"@myv ;
+                              skos:prefLabel "Россия Масторонть федерациянь кужотне"@myv ;
+                              rdfs:label "Ռուսաստանի դաշնային շրջաններ"@hy ;
+                              skos:prefLabel "Ռուսաստանի դաշնային շրջաններ"@hy ;
+                              rdfs:label "რუსეთის ფედერალური ოკრუგები"@ka ;
+                              skos:prefLabel "რუსეთის ფედერალური ოკრუგები"@ka ;
+                              rdfs:label "Districts fédéraux de Russie"@fr ;
+                              skos:prefLabel "Districts fédéraux de Russie"@fr ;
+                              skos:prefLabel "Арассыыйа федераальнай уокуруктара"@sah ;
+                              rdfs:label "Арассыыйа федераальнай уокуруктара"@sah ;
+                              skos:prefLabel "Русия Федерациясенең федераль округлары"@tt ;
+                              rdfs:label "Русия Федерациясенең федераль округлары"@tt ;
+                              skos:prefLabel "Федеральні округи Росії"@uk ;
+                              rdfs:label "Федеральні округи Росії"@uk ;
+                              skos:prefLabel "Rossiya federal okruglari"@uz ;
+                              rdfs:label "Rossiya federal okruglari"@uz ;
+                              skos:prefLabel "Ομοσπονδιακά Διαμερίσματα της Ρωσίας"@el ;
+                              rdfs:label "Ομοσπονδιακά Διαμερίσματα της Ρωσίας"@el .
+  
+  emergelModules:RUPlacesList a emergelModules:Country;
+                                   rdfs:label "Places in Russia"@en ;
+                                   skos:prefLabel "Places in Russia"@en ;
+                                   rdfs:label "Места в России"@ru ;
+                                   skos:prefLabel "Места в России"@ru .
+  
+  emergelModules:RUPlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for places in Russia"@en ;
+                                   skos:prefLabel "UN/LOCODEs for places in Russia"@en ;
+                                   rdfs:label "Российские UN/LOCODE индексы"@ru ;
+                                   skos:prefLabel "Российские UN/LOCODE индексы"@ru .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?district ;
+                  skos:prefLabel ?district ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?elLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:altLabel ?rualtLabel ;
+                  skos:prefLabel ?ukLabel ;
+                  skos:prefLabel ?deLabel ;
+                  skos:prefLabel ?eoLabel ;
+                  skos:prefLabel ?frLabel ;
+                  skos:prefLabel ?ttLabel ;
+                  skos:prefLabel ?myvLabel ;
+                  skos:prefLabel ?vepLabel ;
+                  skos:inScheme emergelModules:RUFederalDistrictsList;
+                  skos:broader ?ISOResource ;
+                  emergel:capital ?capitalResource ;
+                  skos:narrower ?capitalResource ;
+                  skos:notation ?notation .
+
+    
+  ?ISOResource skos:narrower ?regionResource .
+  
+    
+  ?capitalResource a skos:Concept ;
+                   rdfs:label ?capital ;
+                   skos:prefLabel ?capital ;
+                   emergel:hasCode ?capitalCodeResource ;
+                   skos:inScheme emergelModules:RUPlacesList ;
+                   skos:broader ?regionResource .
+  
+  ?capitalCodeResource a skos:Concept ;
+                   rdfs:label ?capitalCode ;
+                   skos:prefLabel ?capitalCode ;
+                   emergel:codeOf ?capitalResource ;
+                   skos:inScheme emergelModules:RUPlacesLOCODEList .
+                     
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?beLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?avLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?fiLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?hevLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?hyLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?kaLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?sahLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?bxrLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?uzLabel  .
+}
