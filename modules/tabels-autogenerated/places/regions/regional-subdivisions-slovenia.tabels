@@ -82,7 +82,7 @@ CONSTRUCT {
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
-                  skos:inScheme emergelModules:SIMunicipalitiesList;
+                  skos:inScheme emergelModules:SIMunicipalitiesISOCodeList;
                   emergel:codeOf ?regionResource .
 }
 
