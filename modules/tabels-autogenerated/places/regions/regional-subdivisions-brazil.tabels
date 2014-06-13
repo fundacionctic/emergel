@@ -14,9 +14,9 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?regionCode,?region,?gnlabel,?ISOCode,?Note,?FIPSCode] IN horizontal 
     
-  LET ?regionResource = resource(concat("BR_STATE_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("BR_STATE_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?FIPSCodeResource = resource(concat("BR_STATE_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?regionResource = resource(concat("BR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("BR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("BR_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?ptLabel = setLangTag(?region, "pt")
   LET ?gnLabel = setLangTag(?gnlabel, "gn")
@@ -35,12 +35,20 @@ CONSTRUCT {
                               skos:prefLabel "Tetãvorekuéra Vrasilgui"@gn .
   
   emergelModules:BRStatesISOCodeList a emergelModules:Country;
-                                   rdfs:label "Brazil state ISO codes" ;
-                                   skos:prefLabel "Brazil state ISO codes" .
+                                   rdfs:label "ISO codes for the states of Brazil" ;
+                                   skos:prefLabel "ISO codes for the states of Brazil" ;
+                                   rdfs:label "ISO codes for the states of Brazil"@en ;
+                                   skos:prefLabel "ISO codes for the states of Brazil"@en ;
+                                   rdfs:label "Códigos ISO dos estados do Brasil"@pt ;
+                                   skos:prefLabel "Códigos ISO dos estados do Brasil"@pt .
   
   emergelModules:BRStatesFIPSCodeList a emergelModules:Country;
-                                   rdfs:label "Brazil state FIPS codes" ;
-                                   skos:prefLabel "Brazil state FIPS codes" .
+                                   rdfs:label "FIPS codes for the states of Brazil" ;
+                                   skos:prefLabel "FIPS codes for the states of Brazil" ;
+                                   rdfs:label "FIPS codes for the states of Brazil"@en ;
+                                   skos:prefLabel "FIPS codes for the states of Brazil"@en ;
+                                   rdfs:label "Códigos FIPS dos estados do Brasil"@pt ;
+                                   skos:prefLabel "Códigos FIPS dos estados do Brasil"@pt .                                   
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
