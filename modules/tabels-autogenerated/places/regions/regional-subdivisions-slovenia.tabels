@@ -16,9 +16,17 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?regionResource = resource(concat("SI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("SI_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionFIPSCodeResource = resource(concat("SI_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?slLabel = setLangTag(?region, "sl")
+  LET ?bsLabel = setLangTag(?bslabel, "bs")
+  LET ?hrLabel = setLangTag(?hrlabel, "hr")
+  LET ?mkLabel = setLangTag(?mklabel, "mk")
+  LET ?shLabel = setLangTag(?shlabel, "sh")
+  LET ?srLabel = setLangTag(?srlabel, "sr")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+
+  WHEN not matches (?FIPSCode,"")
+  LET ?regionFIPSCodeResource = resource(concat("SI_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     
 
 CONSTRUCT {
@@ -28,8 +36,8 @@ CONSTRUCT {
                               skos:prefLabel "Municipalities of Slovenia" ;
                               rdfs:label "Municipalities of Slovenia"@en ;
                               skos:prefLabel "Municipalities of Slovenia"@en ;
-                              rdfs:label "Municipalities of Slovenia"@bs ;
-                              skos:prefLabel "Municipalities of Slovenia"@bs ;
+                              rdfs:label "Upravna podjela Slovenije"@bs ;
+                              skos:prefLabel "Upravna podjela Slovenije"@bs ;
                               rdfs:label "Slovenski mestna občina"@hr ;
                               skos:prefLabel "Slovenski mestna občina"@hr ;
                               rdfs:label "Административна поделба на Словенија"@mk ;
@@ -41,27 +49,33 @@ CONSTRUCT {
                               rdfs:label "Upravna delitev Slovenije"@si ;
                               skos:prefLabel "Upravna delitev Slovenije"@si .
   
-  emergelModules:SIMunicipalitiesList a emergelModules:Country;
-                                   rdfs:label "Slovenian-municipality ISO codes" ;
-                                   skos:prefLabel "Slovenian-municipality ISO codes" ;
-                                   rdfs:label "Slovenian-municipality ISO codes" @en;
-                                   skos:prefLabel "Slovenian-municipality ISO codes"@en .
+  emergelModules:SIMunicipalitiesISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the municipalities of Slovenia" ;
+                                   skos:prefLabel "ISO codes for the municipalities of Slovenia" ;
+                                   rdfs:label "ISO codes for the municipalities of Slovenia" @en;
+                                   skos:prefLabel "ISO codes for the municipalities of Slovenia"@en .
+
+  emergelModules:SIMunicipalitiesFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the municipalities of Slovenia" ;
+                                   skos:prefLabel "FIPS codes for the municipalities of Slovenia" ;
+                                   rdfs:label "FIPS codes for the municipalities of Slovenia" @en;
+                                   skos:prefLabel "FIPS codes for the municipalities of Slovenia"@en .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?slLabel ;
+                  skos:prefLabel ?bsLabel ;
+                  skos:prefLabel ?hrLabel ;
+                  skos:prefLabel ?mkLabel ;
+                  skos:prefLabel ?shLabel ;
+                  skos:prefLabel ?srLabel ;
+                  skos:prefLabel ?senLabel ;
                   skos:inScheme emergelModules:SIMunicipalitiesList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
-
-  ?regionFIPSCodeResource a skos:Concept;
-                  rdfs:label ?FIPSCode ;
-                  skos:prefLabel ?FIPSCode ; 
-                  skos:inScheme emergelModules:SIRegionFIPSCodeList;
-                  emergel:codeOf ?regionResource .
   
   ?ISOResource skos:narrower ?regionResource .
   
@@ -70,4 +84,14 @@ CONSTRUCT {
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:SIMunicipalitiesList;
                   emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:SIRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionResource emergel:hasCode ?regionFIPSCodeResource .
 }
