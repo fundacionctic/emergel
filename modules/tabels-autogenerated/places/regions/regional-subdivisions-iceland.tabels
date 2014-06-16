@@ -14,8 +14,8 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?regionCode,?region,?ISOCode] IN horizontal 
     
-  LET ?regionResource = resource(concat("IS_REGION_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("IS_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("IS_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("IS_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?isLabel = setLangTag(?region, "is")
     
@@ -24,7 +24,9 @@ CONSTRUCT {
   
   emergelModules:ISRegionList a emergelModules:Country;
                               rdfs:label "Regions of Iceland" ;
-                              skos:prefLabel "Regions of Iceland" .
+                              skos:prefLabel "Regions of Iceland" ;
+                              rdfs:label "Skipting í stjórnsýsluumdæmi"@is ;
+                              skos:prefLabel "Skipting í stjórnsýsluumdæmi"@is .
   
   emergelModules:ISRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "Icelandic-region ISO codes" ;

@@ -14,9 +14,9 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?regionCode,?region,?qulabel,?aylabel,?Note,?FIPSCode,?ISOCode] IN horizontal 
     
-  LET ?regionResource = resource(concat("PE_DEPARTMENT_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("PE_DEPARTMENT_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?FIPSCodeResource = resource(concat("PE_DEPARTMENT_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?regionResource = resource(concat("PE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("PE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("PE_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?quLabel = setLangTag(?qulabel, "qu")
@@ -32,18 +32,22 @@ CONSTRUCT {
                               skos:prefLabel "Departments of Peru"@en ;
                               rdfs:label "Departamentos del Perú"@es ;
                               skos:prefLabel "Departamentos del Perú"@es ;                              
-                              rdfs:label "Suyukuna (Piruw)"@qu ;
-                              skos:prefLabel "Suyukuna (Piruw)"@qu ;
+                              rdfs:label "Piruw - Suyukuna"@qu ;
+                              skos:prefLabel "Piruw - Suyukuna"@qu ;
                               rdfs:label "Jach'a suyunaka"@ay ;
                               skos:prefLabel "Jach'a suyunaka"@ay .
   
   emergelModules:PEDepartmentsISOCodeList a emergelModules:Country ;
-                                   rdfs:label "Peru department ISO codes"@en ;
-                                   skos:prefLabel "Peru department ISO codes"@en .
+                                   rdfs:label "ISO codes for the departments of Peru"@en ;
+                                   skos:prefLabel "ISO codes for the departments of Peru"@en ;
+                                   rdfs:label "Códigos ISO de los departamentos del Perú"@es ;
+                                   skos:prefLabel "Códigos ISO de los departamentos del Perú"@es .
   
   emergelModules:PEDepartmentsFIPSCodeList a emergelModules:Country ;
-                                   rdfs:label "Peru department FIPS codes"@en ;
-                                   skos:prefLabel "Peru department FIPS codes"@en .
+                                   rdfs:label "FIPS codes for the departments of Peru"@en ;
+                                   skos:prefLabel "FIPS codes for the departments of Peru"@en ;
+                                   rdfs:label "Códigos FIPS de los departamentos del Perú"@es ;
+                                   skos:prefLabel "Códigos FIPS de los departamentos del Perú"@es .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;

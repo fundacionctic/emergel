@@ -14,8 +14,8 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?regionCode,?region,?ISOCode,?da,?note_da,?note_en] IN horizontal 
     
-  LET ?regionResource = resource(concat("GL_MUNICIPALITY_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("GL_MUNICIPALITY_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("GL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("GL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?klLabel = setLangTag(?region, "kl")
   LET ?daLabel = setLangTag(?da, "da")
@@ -27,12 +27,16 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:GLMunicipalitiesList a emergelModules:Country;
-                              rdfs:label "Municipalities of Greenland" ;
-                              skos:prefLabel "Municipalities of Greenland" .
+                              rdfs:label "Municipalities of Greenland"@en ;
+                              skos:prefLabel "Municipalities of Greenland"@en ;
+                              rdfs:label "Kalaallit Nunaanni kommunit"@kl ;
+                              skos:prefLabel "Kalaallit Nunaanni kommunit"@kl .
   
   emergelModules:GLMunicipalitiesList a emergelModules:Country;
                                    rdfs:label "Greenlandic-municipality ISO codes" ;
-                                   skos:prefLabel "Greenlandic-municipality ISO codes" .
+                                   skos:prefLabel "Greenlandic-municipality ISO codes" ;
+                                   rdfs:label "Greenlandic-municipality ISO codes"@en ;
+                                   skos:prefLabel "Greenlandic-municipality ISO codes"@en .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
