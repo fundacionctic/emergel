@@ -39,7 +39,15 @@ CONSTRUCT {
   
   emergelModules:NORegionList a emergelModules:Country;
                               rdfs:label "Counties of Norway" ;
-                              skos:prefLabel "Counties of Norway" .
+                              skos:prefLabel "Counties of Norway" ;
+                              rdfs:label "Counties of Norway"@en ;
+                              skos:prefLabel "Counties of Norway"@en ;
+                              rdfs:label "Norges fylkeskommunen"@no ;
+                              skos:prefLabel "Norges fylkeskommunen"@no ;
+                              rdfs:label "Norges fylkeskommunen"@nn ;
+                              skos:prefLabel "Norges fylkeskommunen"@nn ;
+                              rdfs:label "Norges fylker"@se ;
+                              skos:prefLabel "Norges fylker"@se .
   
   emergelModules:NORegionISOCodeList a emergelModules:Country;
                                    rdfs:label "Norwegian-county ISO codes" ;
