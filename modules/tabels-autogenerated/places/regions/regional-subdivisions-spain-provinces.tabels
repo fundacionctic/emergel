@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?nuts2,?nuts3,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?note_en] IN horizontal 
+    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?nuts2,?nuts3,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?note_en,INECode] IN horizontal 
     
   LET ?provinceResource = resource(concat("ES_PROVINCE_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?provinceCodeResource = resource(concat("ES_PROVINCE_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("ES_REGION_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionINECodeResource = resource(concat("ES_DIVISION_LEVEL_2_INE_CODE",replace(?INECode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLangLabel = setLangTag(?eslabel, "es")
     LET ?astLangLabel = setLangTag(?astlabel, "ast")
@@ -65,6 +66,14 @@ CONSTRUCT {
   emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+
+  emergelModules:ESRegionINECodeList a emergelModules:Country;
+                                   rdfs:label "INE codes for the autonomous communities of Spain"@en ;
+                                   skos:prefLabel "INE codes for the autonomous communities of Spain"@en ;
+                                   rdfs:label "Códigos INE de las comunidades autónomas de España"@es ;
+                                   skos:prefLabel "Códigos INE de las comunidades autónomas de España"@es ;
+                                   rdfs:label "Codis INE de les comunitats autònomes d'Espanya"@ca ;
+                                   skos:prefLabel "Codis INE de les comunitats autònomes d'Espanya"@ca .
 }
 CONSTRUCT {
   ?provinceResource a skos:Concept;
@@ -80,9 +89,10 @@ CONSTRUCT {
                   skos:note ?note_enLang ;
                   skos:inScheme emergelModules:ESProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?regionINECodeResource ;
                   skos:broader ?regionResource ;
                   skos:broader ?ISOResource ;
-                  emergel:hasCode ?nut3Res.
+                  emergel:hasCode ?nut3Res .
 
   ?nut3Res a skos:Concept;
            emergel:codeOf ?provinceResource ;
@@ -101,5 +111,11 @@ CONSTRUCT {
                   skos:prefLabel ?provinceCode ; 
                   skos:inScheme emergelModules:ESProvinceISOCodeList;
                   emergel:codeOf ?provinceResource .
+
+  ?regionINECodeResource a skos:Concept;
+                  rdfs:label ?INECode ;
+                  skos:prefLabel ?INECode ; 
+                  skos:inScheme emergelModules:ESRegionINECodeList;
+                  emergel:codeOf ?regionResource .
 }
  
