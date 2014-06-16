@@ -12,10 +12,11 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?delabel,?sklabel,?szllabel,?nuts1,?nuts2,?nuts3] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?delabel,?sklabel,?szllabel,?nuts1,?nuts2,?nuts3,FIPSCode] IN horizontal 
     
-  LET ?regionResource = resource(concat("CZ_REGION_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("CZ_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("CZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("CZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?regionFIPSCodeResource = resource(concat("CZ_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?csLabel = setLangTag(?region, "cs")
   LET ?deLabel = setLangTag(?delabel, "de")
@@ -30,11 +31,23 @@ CONSTRUCT {
   
   emergelModules:CZRegionList a emergelModules:Country;
                               rdfs:label "Regions of the Czech Republic" ;
-                              skos:prefLabel "Regions of the Czech Republic" .
+                              skos:prefLabel "Regions of the Czech Republic" ;
+                              rdfs:label "Regions of the Czech Republic"@en ;
+                              skos:prefLabel "Regions of the Czech Republic"@en ;
+                              rdfs:label "Kraje v Česku"@cs ;
+                              skos:prefLabel "Kraje v Česku"@cs ;
+                              rdfs:label "České kraje"@sk ;
+                              skos:prefLabel "České kraje"@sk .
   
   emergelModules:CZRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "Czech region ISO codes" ;
                                    skos:prefLabel "Czech region ISO codes" .
+
+  emergelModules:CZRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of the Czech Republic" ;
+                                   skos:prefLabel "FIPS codes for the regions of the Czech Republic" ;
+                                   rdfs:label "FIPS codes for the regions of the Czech Republic"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of the Czech Republic"@en .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -45,6 +58,7 @@ CONSTRUCT {
                   skos:prefLabel ?skLabel ;
                   skos:inScheme emergelModules:CZRegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -53,6 +67,12 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:CZRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:CZRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
 
