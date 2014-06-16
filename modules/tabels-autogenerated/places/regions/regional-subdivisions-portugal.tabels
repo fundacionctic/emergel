@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?note_en,?note_pt,?note_mwl,?mwllabel,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?note_en,?note_pt,?note_mwl,?enlabel,?mwllabel,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("PT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -20,6 +20,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?ptLabel = setLangTag(?region, "pt")
   LET ?mwlLangLabel = setLangTag(?mwllabel, "mwl")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?note_enLang = setLangTag(?note_en, "en")
   LET ?note_ptLang = setLangTag(?note_pt, "pt")
   LET ?note_mwlLang = setLangTag(?note_mwl, "mwl")
@@ -57,6 +58,7 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?ptLabel ;
                   skos:prefLabel ?mwllabel ;
+                  skos:prefLabel ?enlabel ;
                   skos:note ?note_enLang ;
                   skos:note ?note_ptLang ;
                   skos:note ?note_mwlLang ;
