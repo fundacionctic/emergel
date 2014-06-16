@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("ES_REGION_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("ES_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?regionFIPSCodeResource = resource(concat("ES_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLangLabel = setLangTag(?eslabel, "es")
     LET ?astLangLabel = setLangTag(?astlabel, "ast")
     LET ?caLangLabel = setLangTag(?calabel, "ca")
@@ -57,7 +58,19 @@ CONSTRUCT {
   
   emergelModules:ESRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "Spanish region ISO codes"@en ;
-                                   skos:prefLabel "Spanish region ISO codes"@en .
+                                   skos:prefLabel "Spanish region ISO codes"@en ;
+                                   rdfs:label "Códigos ISO de las comunidades autónomas de España"@es ;
+                                   skos:prefLabel "Códigos ISO de las comunidades autónomas de España"@es ;
+                                   rdfs:label "Codis ISO de les comunitats autònomes d'Espanya"@ca ;
+                                   skos:prefLabel "Codis ISO de les comunitats autònomes d'Espanya"@ca .
+
+  emergelModules:ESRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "Spanish region FIPS codes"@en ;
+                                   skos:prefLabel "Spanish region FIPS codes"@en ;
+                                   rdfs:label "Códigos FIPS de las comunidades autónomas de España"@es ;
+                                   skos:prefLabel "Códigos FIPS de las comunidades autónomas de España"@es ;
+                                   rdfs:label "Codis FIPS de les comunitats autònomes d'Espanya"@ca ;
+                                   skos:prefLabel "Codis FIPS de les comunitats autònomes d'Espanya"@ca .
   
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -83,6 +96,7 @@ CONSTRUCT {
                   skos:note ?note_enLang ;
                   skos:inScheme emergelModules:ESRegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource ;
                   emergel:hasCode ?nut2Res.
   
@@ -101,6 +115,12 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:ESRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:ESRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
  
