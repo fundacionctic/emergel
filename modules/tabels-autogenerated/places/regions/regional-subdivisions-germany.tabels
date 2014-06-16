@@ -14,7 +14,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?prefstyle,?altstyle,?regionCode,?region,?ISOCode,?destatisCode,?gswlabel,?enlabel,?barlabel,?dalabel,?dsblabel,?hsblabel,?kshlabel,?ndslabel,?pfllabel,?yilabel,?nuts1,?FIPSCode,?areaKM,?areaMI,?capital,?capitalCode,?landborder,?maritimeborder] IN horizontal 
+    MATCH [?prefstyle,?altstyle,?regionCode,?region,?ISOCode,?destatisCode,?gswlabel,?enlabel,?barlabel,?dalabel,?dsblabel,?frrlabel,?hsblabel,?kshlabel,?ndslabel,?pfllabel,?stqlabel,?yilabel,?nuts1,?FIPSCode,?areaKM,?areaMI,?capital,?capitalCode,?landborder,?maritimeborder] IN horizontal 
     
   LET ?regionResource = resource(concat("DE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("DE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -32,10 +32,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?barLangLabel = setLangTag(?barlabel, "bar")
   LET ?daLangLabel = setLangTag(?dalabel, "da")
   LET ?dsbLangLabel = setLangTag(?dsblabel, "dsb")
+  LET ?frrLangLabel = setLangTag(?frrlabel, "frr")
   LET ?hsbLangLabel = setLangTag(?hsblabel, "hsb")
   LET ?kshLangLabel = setLangTag(?kshlabel, "ksh")
   LET ?ndsLangLabel = setLangTag(?ndslabel, "nds")
   LET ?pflLangLabel = setLangTag(?pfllabel, "pfl")
+  LET ?stqLangLabel = setLangTag(?stqlabel, "stq")
   LET ?yiLangLabel = setLangTag(?yilabel, "yi")
 
   WHEN not matches(?enlabel,"") DO
@@ -68,7 +70,11 @@ CONSTRUCT {
                               rdfs:label "Bunnäslänna in Daitschlond"@pfl ;
                               skos:prefLabel "Bunnäslänna in Daitschlond"@pfl ;
                               rdfs:label "Länner in Düütschland"@nds ;
-                              skos:prefLabel "Länner in Düütschland"@nds .
+                              skos:prefLabel "Länner in Düütschland"@nds ;
+                              rdfs:label "Stjörkris in Tjüschlönj"@frr ;
+                              skos:prefLabel "Stjörkris in Tjüschlönj"@frr ;
+                              rdfs:label "Buundeslounde in Düütsklound"@stq ;
+                              skos:prefLabel "Buundeslounde in Düütsklound"@stq .
   
   emergelModules:DEStateISOCodeList a emergelModules:Country;
                                    rdfs:label "German state ISO codes"@en ;
@@ -115,10 +121,12 @@ CONSTRUCT {
                   skos:prefLabel ?daLangLabel ;
                   skos:prefLabel ?deLabel ;
                   skos:prefLabel ?dsbLangLabel ;
+                  skos:prefLabel ?frrLangLabel ;
                   skos:prefLabel ?hsbLangLabel ;
                   skos:prefLabel ?kshLangLabel ;
                   skos:prefLabel ?ndsLangLabel ;
                   skos:prefLabel ?pflLangLabel ;
+                  skos:prefLabel ?stqLangLabel ;
                   skos:prefLabel ?yiLangLabel ;
                   emergel:prefStyle ?prefStyle ;
                   emergel:altStyle ?altStyle ;
