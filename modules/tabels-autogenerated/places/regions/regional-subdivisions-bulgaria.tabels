@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altLabel,?ltAltLabel,?ISOCode,?trlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?altLabel,?ltAltLabel,?ISOCode,,?enlabel?trlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("BG_PROVINCE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BG_PROVINCE_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -22,6 +22,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?altLangLabel = setLangTag(?altLabel, "bg-Cyrl")
   LET ?ltAltLangLabel = setLangTag(?ltAltLabel, "bg-Latn")
   LET ?trLabel = setLangTag(?trlabel, "tr")
+  LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
@@ -35,6 +36,8 @@ CONSTRUCT {
                               skos:prefLabel "Provinces of Bulgaria"@en ;
                               rdfs:label "Области в България"@bg ;
                               skos:prefLabel "Области в България"@bg ;
+                              rdfs:label "Oblasti v Bălgarija"@bg-Latn ;
+                              skos:prefLabel "Oblasti v Bălgarija"@bg-Latn ;
                               rdfs:label "Bulgaristan'ın illeri"@tr ;
                               skos:prefLabel "Bulgaristan'ın illeri"@tr .
   
@@ -67,6 +70,7 @@ CONSTRUCT {
                   rdfs:label ?region ;
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?bgLabel ;
+                  skos:prefLabel ?enLabel ;
                   skos:prefLabel ?trLabel ;
                   skos:altLabel ?altLangLabel ;
                   skos:altLabel ?ltAltLangLabel ;
