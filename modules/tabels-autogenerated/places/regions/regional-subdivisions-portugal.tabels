@@ -1,0 +1,81 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/PTregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/PTregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?note_en,?note_pt,?note_mwl,?mwllabel,?FIPSCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("PT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("PT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("PT_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?ptLabel = setLangTag(?region, "pt")
+  LET ?mwlLangLabel = setLangTag(?mwllabel, "mwl")
+  LET ?note_enLang = setLangTag(?note_en, "en")
+  LET ?note_ptLang = setLangTag(?note_pt, "pt")
+  LET ?note_mwlLang = setLangTag(?note_mwl, "mwl")
+    
+
+CONSTRUCT {
+  
+  emergelModules:PTRegionList a emergelModules:Country;
+                              rdfs:label "Districts and regions of Portugal"@en ;
+                              skos:prefLabel "Districts and regions of Portugal"@en ;
+                              rdfs:label "Distritos e regiões de Portugal"@pt ;
+                              skos:prefLabel "Distritos e regiões de Portugal"@pt ;
+                              rdfs:label "Çtritos e regiones outónomas de Pertual"@mwl ;
+                              skos:prefLabel "Çtritos e regiones outónomas de Pertual"@mwl .
+  
+  emergelModules:PTRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the districts and regions of Portugal"@en ;
+                                   skos:prefLabel "ISO codes for the districts and regions of Portugal"@en ;
+                                   rdfs:label "Códigos ISO dos distritos e regiões portuguesas"@pt ;
+                                   skos:prefLabel "Códigos ISO dos distritos e regiões portuguesas"@pt ;
+                                   rdfs:label "Códigos ISO de ls çtritos e regiones pertuesas"@mwl ;
+                                   skos:prefLabel "Códigos ISO de ls çtritos e regiones pertuesas"@mwl .
+
+  emergelModules:PTRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the districts and regions of Portugal"@en ;
+                                   skos:prefLabel "FIPS codes for the districts and regions of Portugal"@en ;
+                                   rdfs:label "Códigos FIPS dos distritos e regiões portuguesas"@pt ;
+                                   skos:prefLabel "Códigos FIPS dos distritos e regiões portuguesas"@pt ;
+                                   rdfs:label "Códigos FIPS de ls çtritos e regiones pertuesas"@mwl ;
+                                   skos:prefLabel "Códigos FIPS de ls çtritos e regiones pertuesas"@mwl .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?mwllabel ;
+                  skos:note ?note_enLang ;
+                  skos:note ?note_ptLang ;
+                  skos:note ?note_mwlLang ;
+                  skos:inScheme emergelModules:PTRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:PTRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:PTRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
