@@ -72,8 +72,14 @@ CONSTRUCT{
                                        dct:publisher ?UNPublisher.  
   
   emergelModules:UNRegions a emergelModules:GeographicalArea ;
-                                       skos:prefLabel "UN macro geographical (continental) regions & geographical sub-regions" ;
-                                       rdfs:label "UN macro geographical (continental) regions & geographical sub-regions" ;
+                                       skos:prefLabel "UN macro geographical (continental) regions & geographical sub-regions"@en ;
+                                       rdfs:label "UN macro geographical (continental) regions & geographical sub-regions"@en ;
+                                       skos:prefLabel "Régions & sub-régions macro-géographiques (continentales) selon Nations Unies"@fr ;
+                                       rdfs:label "Régions & sub-régions macro-géographiques (continentales) selon Nations Unies"@fr ;
+                                       skos:prefLabel "Regions & sub-regions macro-geogràfiques (continentals) segons Nacions Unides"@ca ;
+                                       rdfs:label "Regions & sub-regions macro-geogràfiques (continentals) segons Nacions Unides"@ca ;
+                                       skos:prefLabel "Regiões e sub-regiões macro-geográficas (continentais) segundo Nações Unides"@pt ;
+                                       rdfs:label "Regiões e sub-regiões macro-geográficas (continentais) segundo Nações Unides"@pt ;
                                        dct:publisher ?UNPublisher.    
 }
 
