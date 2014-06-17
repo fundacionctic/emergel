@@ -9,7 +9,7 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX emergelModules: <http://purl.org/emergel/modules#> 
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
-PREFIX inseeRegion: <http://id.insee.fr/geo/region/>
+PREFIX inseeRegion: <http://id.insee.fr/geo/departement/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
@@ -118,7 +118,6 @@ CONSTRUCT {
                   skos:prefLabel ?ocLangLabel ;
                   skos:inScheme emergelModules:FRDepartmentList;
                   emergel:hasCode ?regionCodeResource ;
-                  skos:broader ?ISOResource ;
                   skos:broader ?regionSupResource ;
                   skos:exactMatch ?inseeResource ;
                   emergel:hasCode ?nut3Res .
@@ -131,8 +130,6 @@ CONSTRUCT {
   ?nut2Res a skos:Concept;
            skos:narrower ?nut3Res ;
            skos:inScheme emergelModules:NUTS2CodeList .
-  
-  ?ISOResource skos:narrower ?regionResource .
   
   ?regionSupResource skos:narrower ?regionResource .
   
