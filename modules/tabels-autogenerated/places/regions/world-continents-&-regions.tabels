@@ -1,0 +1,207 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/ISOContinents/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/ISOContinents/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#>
+PREFIX emergelCore: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX dbpedia: <http://dbpedia.org/resource/>
+
+LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
+
+
+FOR ?rowId IN rows FILTER matches(?rowId, "[0-9]+") //Continent Level
+    MATCH [?UNContinentCode,?continentLabel] IN horizontal 
+    LET ?continentResource = resource(replace(?continentLabel," ","_"),dbpedia)
+    LET ?continentCodeResource = resource(concat("UN_M49_REGION_CODE_",?UNContinentCode), emergelModules)
+
+  { /*Continent with an extra division  */
+    FOR ?division in rows STARTS AT 2 RIGHT OF ?rowId FILTER matches(?division, "[0-9]+")
+      MATCH [?UNContinentDivisionCode,?continentDivisionLabel] IN horizontal 
+      LET ?continentDivResource = resource(replace(?continentDivisionLabel," ","_"),dbpedia)
+      LET ?continentDivCodeResource = resource(concat("UN_M49_REGION_CODE_",?UNContinentDivisionCode), emergelModules)
+    
+      {/*Subdivision of the extra division*/
+      FOR ?geoDiv in rows STARTS AT 2 RIGHT OF ?division FILTER matches(?geoDiv, "[0-9]+")
+        MATCH [?UNGeographicDivisionCode,?GeographicDivisionLabel] IN horizontal 
+        LET ?continentGeoSubDivResource = resource(replace(?GeographicDivisionLabel," ","_"),dbpedia)
+        LET ?continentGeoDivCodeResource = resource(concat("UN_M49_REGION_CODE_",?UNGeographicDivisionCode), emergelModules)
+        FOR ?country in rows STARTS AT 2 RIGHT OF ?geoDiv FILTER matches(?country, "[0-9]+")
+          MATCH [?UNCountryCode,?ISOCountry,?countryLabel] IN horizontal 
+          LET ?DBPcountryResource = resource(replace(?countryLabel," ","_"),dbpedia)
+          LET ?UNCountryCodeResource = resource(concat("UN_M49_REGION_CODE_",?UNCountryCode), emergelModules)
+          WHEN not matches(?ISOCountry, "")DO
+            LET ?countryResource = resource(?ISOCountry,euCountry)
+        
+      ;/*No subdivision of the extra division*/
+      MATCH [?b1,?b2,?validDivision] IN horizontal at 1 BOTTOM of ?division
+      WHEN not matches(?validDivision, "[0-9]+") DO
+      FOR ?country in rows STARTS AT 4 RIGHT OF ?division FILTER matches(?country, "[0-9]+")
+        MATCH [?UNCountryCode,?ISOCountry,?countryLabel] IN horizontal 
+        LET ?DBPcountryResource = resource(replace(?countryLabel," ","_"),dbpedia)
+        LET ?UNCountryCodeResource = resource(concat("UN_M49_REGION_CODE_",?UNCountryCode), emergelModules)
+        WHEN not matches(?ISOCountry, "")DO
+          LET ?countrySubResource = resource(?ISOCountry,euCountry)    
+        }
+  
+  ;/*Continent without extra division */
+    MATCH [?b1,?b2,?validDivision] IN horizontal at 1 BOTTOM of ?rowId
+    WHEN not matches(?validDivision, "[0-9]+") DO
+      FOR ?geoDiv in rows STARTS AT 4 RIGHT OF ?rowId FILTER matches(?geoDiv, "[0-9]+")
+        MATCH [?UNGeographicDivisionCode,?GeographicDivisionLabel] IN horizontal 
+        LET ?continentGeoDivResource = resource(replace(?GeographicDivisionLabel," ","_"),dbpedia)
+        LET ?continentGeoDivCodeResource = resource(concat("UN_M49_REGION_CODE_",?UNGeographicDivisionCode), emergelModules)
+        FOR ?country in rows STARTS AT 2 RIGHT OF ?geoDiv FILTER matches(?country, "[0-9]+")
+          MATCH [?UNCountryCode,?ISOCountry,?countryLabel] IN horizontal 
+          LET ?DBPcountryResource = resource(replace(?countryLabel," ","_"),dbpedia)
+          LET ?UNCountryCodeResource = resource(concat("UN_M49_REGION_CODE_",?UNCountryCode), emergelModules)
+          WHEN not matches(?ISOCountry, "")DO
+            LET ?countryResource = resource(?ISOCountry,euCountry)
+
+    }
+
+CONSTRUCT{
+  emergelModules:UNM49RegionCodeList a emergelModules:GeographicalArea ;
+                                       skos:prefLabel "UN M.49 region codes" ;
+                                       rdfs:label "UN M.49 region codes" ;
+                                       dct:publisher ?UNPublisher.  
+  
+  emergelModules:UNRegions a emergelModules:GeographicalArea ;
+                                       skos:prefLabel "UN macro geographical (continental) regions & geographical sub-regions" ;
+                                       rdfs:label "UN macro geographical (continental) regions & geographical sub-regions" ;
+                                       dct:publisher ?UNPublisher.    
+}
+
+CONSTRUCT{
+  ?continentResource emergelCore:hasCode ?continentCodeResource ;
+                           skos:inScheme emergelModules:UNRegions ;
+                         skos:prefLabel ?continentLabel ;
+                           rdfs:label ?continentLabel ;
+                           a skos:Concept .
+  
+    ?continentCodeResource a skos:Concept ;
+                           skos:inScheme emergelModules:UNM49RegionCodeList ;
+                           skos:prefLabel  ?UNContinentCode;
+                           rdfs:label ?UNContinentCode ;
+                           emergelCore:codeOf ?continentResource . 
+}
+
+/*Continent Division level relations*/
+CONSTRUCT{
+    ?continentDivResource emergelCore:hasCode ?continentDivCodeResource ;
+                          skos:inScheme emergelModules:UNRegions ;
+                          skos:prefLabel ?continentDivisionLabel ;
+                          rdfs:label ?continentDivisionLabel ;
+                          a skos:Concept .
+  
+    ?continentDivCodeResource a skos:Concept ;
+                              skos:inScheme emergelModules:UNM49RegionCodeList ;
+                              skos:prefLabel  ?UNContinentDivisionCode;
+                              rdfs:label ?UNContinentDivisionCode ;
+                              emergelCore:codeOf ?continentDivResource.
+}
+
+CONSTRUCT{
+    ?continentDivResource skos:broader ?continentResource .
+    ?continentResource skos:narrower ?continentDivResource .
+
+}
+/*GEO Division level relations*/
+
+CONSTRUCT{
+    ?continentGeoDivResource emergelCore:hasCode ?continentGeoDivCodeResource ;
+                             skos:inScheme emergelModules:UNRegions ;
+                             skos:prefLabel ?GeographicDivisionLabel ;
+                             rdfs:label ?GeographicDivisionLabel ;
+                             a skos:Concept .
+  
+    ?continentGeoDivCodeResource a skos:Concept ;
+                                skos:inScheme emergelModules:UNM49RegionCodeList ;
+                                skos:prefLabel  ?UNGeographicDivisionCode;
+                                rdfs:label ?UNGeographicDivisionCode ;
+                                emergelCore:codeOf ?continentGeoDivResource.
+}
+
+CONSTRUCT{
+    ?continentGeoDivResource skos:broader ?continentResource .
+    ?continentResource skos:narrower ?continentGeoDivResource .
+
+}
+
+/*GEO Sub Division level relations*/
+
+CONSTRUCT{
+    ?continentGeoSubDivResource emergelCore:hasCode ?continentGeoDivCodeResource ;
+                             skos:inScheme emergelModules:UNRegions ;
+                             skos:prefLabel ?GeographicDivisionLabel ;
+                             rdfs:label ?GeographicDivisionLabel ;
+                             a skos:Concept .
+  
+    ?continentGeoDivCodeResource a skos:Concept ;
+                                skos:inScheme emergelModules:UNM49RegionCodeList ;
+                                skos:prefLabel  ?UNGeographicDivisionCode;
+                                rdfs:label ?UNGeographicDivisionCode ;
+                                emergelCore:codeOf ?continentGeoSubDivResource.
+}
+
+CONSTRUCT{
+    ?continentGeoSubDivResource skos:broader ?continentDivResource .
+    ?continentDivResource skos:narrower ?continentGeoSubDivResource .
+
+}
+
+CONSTRUCT{
+    ?countryResource skos:broader ?continentGeoSubDivResource .
+    ?continentGeoSubDivResource skos:narrower ?countryResource .
+
+}
+/*Country level relations*/
+
+CONSTRUCT{
+    
+    ?UNCountryCodeResource a skos:Concept ;
+                                skos:inScheme emergelModules:UNM49RegionCodeList ;
+                                skos:prefLabel  ?UNCountryCode;
+                                rdfs:label ?UNCountryCode.
+}
+
+CONSTRUCT{
+    ?countryResource emergelCore:hasCode ?UNCountryCodeResource ;
+                     skos:exactMatch ?DBPcountryResource .
+  
+    ?UNCountryCodeResource emergelCore:codeOf ?countryResource.
+}
+
+CONSTRUCT{
+    ?DBPcountryResource emergelCore:hasCode ?UNCountryCodeResource .
+  
+    ?UNCountryCodeResource emergelCore:codeOf ?DBPcountryResource.
+}
+
+
+CONSTRUCT{
+    ?countryResource skos:broader ?continentGeoDivResource .
+    ?continentGeoDivResource skos:narrower ?countryResource .
+
+}
+
+/*Country  sub level relations*/
+
+
+CONSTRUCT{
+    ?countrySubResource emergelCore:hasCode ?UNCountryCodeResource ;
+                     skos:exactMatch ?DBPcountryResource .
+  
+    ?UNCountryCodeResource emergelCore:codeOf ?countrySubResource.
+}
+
+CONSTRUCT{
+    ?countrySubResource skos:broader ?continentDivResource .
+    ?continentDivResource skos:narrower ?countrySubResource .
+
+}
