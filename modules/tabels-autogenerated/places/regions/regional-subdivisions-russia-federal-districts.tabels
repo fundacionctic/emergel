@@ -55,13 +55,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?hyLabel = setLangTag(?hy, "hy")
 
   ;WHEN not matches (?hylatn,"") DO
-  LET ?hyLabel = setLangTag(?hy, "hy-Latn")
+  LET ?hylatnLabel = setLangTag(?hylatn, "hy-Latn")
                            
   ;WHEN not matches (?ka,"") DO
   LET ?kaLabel = setLangTag(?ka, "ka")
 
   ;WHEN not matches (?kalatn,"") DO
-  LET ?kaLabel = setLangTag(?ka, "ka-Latn")
+  LET ?kalatnLabel = setLangTag(?kalatn, "ka-Latn")
 
   ;WHEN not matches (?uz,"") DO
   LET ?uzLabel = setLangTag(?uz, "uz")
@@ -96,9 +96,9 @@ CONSTRUCT {
                               rdfs:label "რუსეთის ფედერალური ოკრუგები"@ka ;
                               skos:prefLabel "რუსეთის ფედერალური ოკრუგები"@ka ;
                               rdfs:label "Ṙowsastani dašnayin šrǰanner"@hy-Latn ;
-                              skos:prefLabel "Ṙowsastani dašnayin šrǰanner"@hy-Latn ;
+                              skos:altLabel "Ṙowsastani dašnayin šrǰanner"@hy-Latn ;
                               rdfs:label "rusetis pederaluri ok’rugebi"@ka-Latn ;
-                              skos:prefLabel "rusetis pederaluri ok’rugebi"@ka-Latn ;
+                              skos:altLabel "rusetis pederaluri ok’rugebi"@ka-Latn ;
                               rdfs:label "Districts fédéraux de Russie"@fr ;
                               skos:prefLabel "Districts fédéraux de Russie"@fr ;
                               skos:prefLabel "Арассыыйа федераальнай уокуруктара"@sah ;
@@ -182,7 +182,13 @@ CONSTRUCT {
   ?regionResource skos:prefLabel ?hyLabel  .
 }
 CONSTRUCT {
-  ?regionResource skos:prefLabel ?kaLabel  .
+  ?regionResource skos:altLabel ?kalatnLabel  .
+} 
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?hyLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:altLabel ?hylatnLabel  .
 }
 CONSTRUCT {
   ?regionResource skos:prefLabel ?sahLabel  .
