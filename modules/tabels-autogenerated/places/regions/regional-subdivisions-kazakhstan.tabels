@@ -14,7 +14,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/kazakh
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?FIPSCode, ?region, ?kkaltlabel, ?kkaltlabel1, ?rulabel, ?rulabel1, ?rualtlabel2, ?rualtlabel3, ?notekk, ?noteru, ?noteen, ?ISOCode, ?timezone, ?capital, ?capitalCode, ?prefstyle] IN horizontal 
+    MATCH [?regionCode, ?FIPSCode, ?region, ?kkaltlabel, ?kkaltlabel1, ?rulabel, ?rulabel1, ?rualtlabel2, ?rualtlabel3, ?enlabel, ?notekk, ?noteru, ?noteen, ?ISOCode, ?timezone, ?capital, ?capitalCode, ?prefstyle] IN horizontal 
     
   LET ?regionResource = resource(concat("KZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("KZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -25,6 +25,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?kkaltLangLabel = setLangTag(?kkaltlabel, "kk-Latn")
   LET ?kkalt1LangLabel = setLangTag(?kkaltlabel1, "kk-Arab")
   LET ?ruLangLabel = setLangTag(?rulabel, "ru")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?rualt1LangLabel = setLangTag(?rualtlabel2, "ru-Latn")
   LET ?rualt3LangLabel = setLangTag(?rualtlabel3, "ru-Latn")
   LET ?notekkLang = setLangTag(?notekk, "kk")
@@ -48,7 +49,15 @@ CONSTRUCT {
                               rdfs:label "Provinces of Kazakhstan"@en ;
                               skos:prefLabel "Provinces of Kazakhstan"@en ;
                               rdfs:label "Қазақстан Республикасы"@kk ;
-                              skos:prefLabel "Қазақстан Республикасы"@kk .
+                              skos:prefLabel "Қазақстан Республикасы"@kk ;
+                              rdfs:label "Qazaqstan Respwblïkası"@kk-Latn ;
+                              skos:prefLabel "Qazaqstan Respwblïkası"@kk-Latn ;
+                              rdfs:label "قازاقستان رەسپۋبلىيكاسى"@kk-Arab ;
+                              skos:prefLabel "قازاقستان رەسپۋبلىيكاسى"@kk-Arab ;
+                              rdfs:label "Административное деление Казахстана - Первый уровень"@ru ;
+                              skos:prefLabel "Административное деление Казахстана - Первый уровень"@ru ;
+                              rdfs:label "Administrativnoe delenie Kazahstana - Pervyj uroven’"@ru-Latn ;
+                              skos:prefLabel "Administrativnoe delenie Kazahstana - Pervyj uroven’"@ru-Latn .
   
   emergelModules:KZProvinceLevelDivisionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Kazakhstan"@en ;
@@ -72,6 +81,7 @@ CONSTRUCT {
                   rdfs:label ?region ;
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?kkLabel ;
+                  skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?ruLangLabel ;
                   skos:prefLabel ?kkaltLangLabel ;
                   skos:prefLabel ?kkalt1LangLabel ;
