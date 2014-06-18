@@ -14,7 +14,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/kazakh
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?FIPSCode, ?region, ?kkaltlabel, ?kkaltlabel1, ?rulabel, ?rulabel1, ?rualtlabel2, ?rualtlabel3, ?enlabel, ?notekk, ?noteru, ?noteen, ?ISOCode, ?timezone, ?capital, ?capitalCode, ?prefstyle] IN horizontal 
+    MATCH [?regionCode, ?FIPSCode, ?region, ?kkaltlabel, ?kkaltlabel1, ?rulabel, ?rualtlabel1, ?rulabel1, ?rualtlabel2, ?rualtlabel3, ?enlabel, ?notekk, ?noteru, ?noteen, ?ISOCode, ?timezone, ?capital, ?capitalCode, ?prefstyle] IN horizontal 
     
   LET ?regionResource = resource(concat("KZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("KZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -25,6 +25,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?kkaltLangLabel = setLangTag(?kkaltlabel, "kk-Latn")
   LET ?kkalt1LangLabel = setLangTag(?kkaltlabel1, "kk-Arab")
   LET ?ruLangLabel = setLangTag(?rulabel, "ru")
+  LET ?rualt1LangLabel = setLangTag(?rualtlabel1, "ru")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?rualt1LangLabel = setLangTag(?rualtlabel2, "ru-Latn")
   LET ?rualt3LangLabel = setLangTag(?rualtlabel3, "ru-Latn")
@@ -83,11 +84,12 @@ CONSTRUCT {
                   skos:prefLabel ?kkLabel ;
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?ruLangLabel ;
+                  skos:altLabel ?rualt1LangLabel ;
+                  skos:altLabel ?ruAltLabel ;
                   skos:prefLabel ?kkaltLangLabel ;
                   skos:prefLabel ?kkalt1LangLabel ;
                   skos:prefLabel ?rualt1LangLabel ;
                   skos:prefLabel ?rualt3LangLabel ;
-                  skos:prefLabel ?ruLangLabel;
                   skos:note ?notekkLang;
                   skos:note ?noteruLang;
                   skos:note ?noteenLang;
