@@ -15,10 +15,10 @@ PREFIX inseeRegion: <http://id.insee.fr/geo/departement/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?departmentCode,?codeINSEE,?region,?regionCode,?ISOCode,?nuts1,?nuts2,?nuts3,?brlabel,?calabel,?colabel,?delabel,?eulabel,?frplabel,?gswlabel,?nllabel,?oclabel] IN horizontal 
     
-  LET ?regionResource = resource(concat("FR_DEPARTMENT_",replace(?departmentCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("FR_DEPARTMENT_ISO_CODE_",replace(?departmentCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("FR_DIVISION_LEVEL_2_",replace(?departmentCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("FR_DIVISION_LEVEL_2_ISO_CODE_",replace(?departmentCode,"-","_")),emergelModules)
   LET ?inseeResource = resource(?codeINSEE, inseeRegion)
-  LET ?regionSupResource = resource(concat("FR_REGION_FR_",?regionCode),emergelModules)
+  LET ?regionSupResource = resource(concat("FR_DIVISION_LEVEL_1_",?regionCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
 
 

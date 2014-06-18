@@ -16,9 +16,9 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/denmar
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?prefstyle,?regionCode,?region,?ISOCode,?nuts1,?nuts2,?delabel,?folabel,?FIPSCode,?capital,?capitalCode] IN horizontal 
     
-  LET ?regionResource = resource(concat("DK_REGION_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("DK_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionFIPSCodeResource = resource(concat("DK_REGION_LEVEL_DIVISION_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("DK_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("DK_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("DK_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?capitalResource = resource(concat("DK_PLACE_",replace(?capitalCode," ","_")),emergelModules)
   LET ?capitalCodeResource = resource(concat("DK_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
   LET ?prefStyle = resource(?prefstyle,symbol)
@@ -92,7 +92,7 @@ CONSTRUCT {
                   emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
 
-    ?regionFIPSCodeResource a skos:Concept;
+  ?regionFIPSCodeResource a skos:Concept;
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:DKRegionFIPSCodeList;

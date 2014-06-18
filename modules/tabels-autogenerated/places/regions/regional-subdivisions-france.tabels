@@ -13,10 +13,11 @@ PREFIX inseeRegion: <http://id.insee.fr/geo/region/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?codeINSEE,?region,?ISOCode,?nuts1,?nuts2,?note_br,?note_ca,?note_co,?note_fr,?note_en,?note_nl,?note_oc,?brlabel,?calabel,?colabel,?eulabel,?frlabel,?frplabel,?gswlabel,?nllabel,?nrmlabel,?oclabel,?tylabel] IN horizontal 
+    MATCH [?regionCode,?codeINSEE,?region,?ISOCode,?nuts1,?nuts2,?note_br,?note_ca,?note_co,?note_fr,?note_en,?note_nl,?note_oc,?brlabel,?calabel,?colabel,?eulabel,?frlabel,?frplabel,?gswlabel,?nllabel,?nrmlabel,?oclabel,?tylabel,?FIPSCode] IN horizontal 
     
-  LET ?regionResource = resource(concat("FR_REGION_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("FR_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("FR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("FR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("FR_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?inseeResource = resource(?codeINSEE, inseeRegion)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?brLangLabel = setLangTag(?brlabel, "br")
@@ -83,16 +84,28 @@ CONSTRUCT {
                               skos:prefLabel "Régions de Fraunce"@nrm .
   
   emergelModules:FRRegionISOCodeList a emergelModules:Country;
-                                   rdfs:label "France region ISO codes" ;
-                                   skos:prefLabel "France region ISO codes" ;
-                                   rdfs:label "France region ISO codes"@en ;
-                                   skos:prefLabel "France region ISO codes"@en ;
+                                   rdfs:label "ISO codes for the regions of France" ;
+                                   skos:prefLabel "ISO codes for the regions of France" ;
+                                   rdfs:label "ISO codes for the regions of France"@en ;
+                                   skos:prefLabel "ISO codes for the regions of France"@en ;
                                    rdfs:label "Codes ISO des régions françaises"@fr ;
                                    skos:prefLabel "Codes ISO des régions françaises"@fr ;
                                    rdfs:label "Codis ISO de les regions franceses"@ca ;
                                    skos:prefLabel "Codis ISO de les regions franceses"@ca ;
                                    rdfs:label "Codici ISO di e regioni francesi"@co ;
-                                   skos:prefLabel "Codici ISO di e regioni francesi"@co .                                  
+                                   skos:prefLabel "Codici ISO di e regioni francesi"@co .
+
+  emergelModules:FRRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of France" ;
+                                   skos:prefLabel "FIPS codes for the regions of France" ;
+                                   rdfs:label "FIPS codes for the regions of France"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of France"@en ;
+                                   rdfs:label "Codes FIPS des régions françaises"@fr ;
+                                   skos:prefLabel "Codes FIPS des régions françaises"@fr ;
+                                   rdfs:label "Codis FIPS de les regions franceses"@ca ;
+                                   skos:prefLabel "Codis FIPS de les regions franceses"@ca ;
+                                   rdfs:label "Codici FIPS di e regioni francesi"@co ;
+                                   skos:prefLabel "Codici FIPS di e regioni francesi"@co .
 
   
   emergelModules:NUTS1CodeList a emergelModules:Country;
@@ -157,6 +170,7 @@ CONSTRUCT {
                   skos:note ?note_ocLang ;
                   skos:inScheme emergelModules:FRRegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource ;
                   skos:exactMatch ?inseeResource.
                       
@@ -169,6 +183,12 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:FRRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:FRRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
 CONSTRUCT {
