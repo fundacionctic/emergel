@@ -12,10 +12,11 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?svlabel,?enlabel,?nuts1,?nuts2,?nuts3] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?svlabel,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
     
-  LET ?regionResource = resource(concat("FI_REGION_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("FI_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("FI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("FI_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("FI_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?fiLabel = setLangTag(?region, "fi")
   LET ?svLangLabel = setLangTag(?svlabel, "sv")
@@ -28,11 +29,28 @@ CONSTRUCT {
   
   emergelModules:FIRegionList a emergelModules:Country;
                               rdfs:label "Regions of Finland" ;
-                              skos:prefLabel "Regions of Finland" .
+                              skos:prefLabel "Regions of Finland" ;
+                              rdfs:label "Regions of Finland"@en ;
+                              skos:prefLabel "Regions of Finland"@en ;
+                              rdfs:label "Suomen maakunnat"@fi ;
+                              skos:prefLabel "Suomen maakunnat"@fi ;
+                              rdfs:label "Landskapsförbund i Finland"@sv ;
+                              skos:prefLabel "Landskapsförbund i Finland"@sv .
   
   emergelModules:FIRegionISOCodeList a emergelModules:Country;
-                                   rdfs:label "Finish-region ISO codes" ;
-                                   skos:prefLabel "Finish-region ISO codes" .
+                                   rdfs:label "ISO codes for the regions of Finland"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Finland"@en ;
+                                   rdfs:label "Koodit ISO 3166-2:FI"@fi ;
+                                   skos:prefLabel "Koodit ISO 3166-2:FI"@fi ;
+                                   rdfs:label "ISO 3166-2:FI-koder"@sv ;
+                                   skos:prefLabel "ISO 3166-2:FI-koder"@sv .
+
+  emergelModules:DERegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Finland" ;
+                                   skos:prefLabel "FIPS codes for the regions of Finland" ;
+                                   rdfs:label "FIPS codes for the regions of Finland"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Finland"@en .
+
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
@@ -54,6 +72,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLangLabel ;
                   skos:inScheme emergelModules:FIRegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource ;
                   emergel:hasCode ?nut3Res.
 
@@ -79,5 +98,11 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:FIRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:FIRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
