@@ -28,7 +28,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?ruLangLabel = setLangTag(?rulabel, "ru")
     LET ?rualt1LangLabel = setLangTag(?rualtlabel1, "ru")
     LET ?enLangLabel = setLangTag(?enlabel, "en")
-    LET ?rualt1LangLabel = setLangTag(?rualtlabel2, "ru-Latn")
+    LET ?rualt1AltLangLabel = setLangTag(?rualtlabel2, "ru-Latn")
     LET ?rualt3LangLabel = setLangTag(?rualtlabel3, "ru-Latn")
     LET ?notekkLang = setLangTag(?notekk, "kk")
     LET ?noteruLang = setLangTag(?noteru, "ru")
@@ -48,6 +48,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:KZProvinceLevelDivisionList a emergelModules:Country;
+                              rdfs:label "Provinces of Kazakhstan" ;
+                              skos:prefLabel "Provinces of Kazakhstan" ;
                               rdfs:label "Provinces of Kazakhstan"@en ;
                               skos:prefLabel "Provinces of Kazakhstan"@en ;
                               rdfs:label "Қазақстан Республикасы"@kk ;
@@ -88,7 +90,7 @@ CONSTRUCT {
                   skos:prefLabel ?rualt1LangLabel ;
                   skos:prefLabel ?kkaltLangLabel ;
                   skos:prefLabel ?kkalt1LangLabel ;
-                  skos:prefLabel ?rualt1LangLabel ;
+                  skos:prefLabel ?rualt1AltLangLabel ;
                   skos:altLabel ?rualt3LangLabel ;
                   skos:note ?notekkLang;
                   skos:note ?noteruLang;
