@@ -12,22 +12,26 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?ca,?de,?fr,?fu,?lij,?lmo,?nap,?oc,?pm,?sc,?scn,?sq,?vec] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?ca,?de,?fr,?frp,?fu,?lij,?lmo,?nap,?oc,?pm,?sc,?scn,?sq,?vec,?FIPSCode,?nuts1,?nuts2] IN horizontal 
     
-  LET ?regionResource = resource(concat("IT_REGION_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("IT_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?regionResource = resource(concat("IT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("IT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("IT_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?nuts1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
+  LET ?nuts2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)   
   LET ?itLabel = setLangTag(?region, "it")
 
   LET ?caLangLabel = setLangTag(?ca, "ca")
   LET ?deLangLabel = setLangTag(?de, "de")
   LET ?frLangLabel = setLangTag(?fr, "fr")
+  LET ?frpLangLabel = setLangTag(?frp, "frp")
   LET ?fuLangLabel = setLangTag(?fu, "fu")
   LET ?lijLangLabel = setLangTag(?lij, "lij")
   LET ?lmoLangLabel = setLangTag(?lmo, "lmo")
   LET ?napLangLabel = setLangTag(?nap, "nap")
   LET ?ocLangLabel = setLangTag(?oc, "oc")
-  LET ?pmLangLabel = setLangTag(?pm, "pm")
+  LET ?pmLangLabel = setLangTag(?pms, "pms")
   LET ?scLangLabel = setLangTag(?sc, "sc")
   LET ?scnLangLabel = setLangTag(?scn, "scn")
   LET ?sqLangLabel = setLangTag(?sq, "sq")
@@ -37,12 +41,60 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:ITRegionList a emergelModules:Country;
-                              rdfs:label "Italian regions" ;
-                              skos:prefLabel "Italian regions" .
+                              rdfs:label "Regions of Italy" ;
+                              skos:prefLabel "Regions of Italy" ;
+                              rdfs:label "Regions of Italy"@en ;
+                              skos:prefLabel "Regions of Italy"@en ;
+                              rdfs:label "Regioni d'Italia"@it ;
+                              skos:prefLabel "Regioni d'Italia"@it ;
+                              rdfs:label "Regions d'Itàlia"@ca ;
+                              skos:prefLabel "Regions d'Itàlia"@ca ;
+                              rdfs:label "Regjons de Italie"@fu ;
+                              skos:prefLabel "Regjons de Italie"@fu ;
+                              rdfs:label "Regioin d'Italia"@lij ;
+                              skos:prefLabel "Regioin d'Italia"@lij ;
+                              rdfs:label "Regiones de s'Itàlia"@sc ;
+                              skos:prefLabel "Regiones de s'Itàlia"@sc ;
+                              rdfs:label "Rajonet e Italisë"@sq ;
+                              skos:prefLabel "Rajonet e Italisë"@sq ;
+                              rdfs:label "Regions d'Itàlia"@oc ;
+                              skos:prefLabel "Regions d'Itàlia"@oc ;
+                              rdfs:label "Riggiuni d'Italia"@scn ;
+                              skos:prefLabel "Riggiuni d'Italia"@scn ;
+                              rdfs:label "Italienische Regionen"@de ;
+                              skos:prefLabel "Italienische Regionen"@de ;
+                              rdfs:label "Rejoni de l'Itałia"@vec ;
+                              skos:prefLabel "Rejoni de l'Itałia"@vec ;
+                              rdfs:label "Regioni d'Italia"@nap ;
+                              skos:prefLabel "Regioni d'Italia"@nap ;
+                              rdfs:label "Regiuni d'Itàlia"@lmo ;
+                              skos:prefLabel "Regiuni d'Itàlia"@lmo ;
+                              rdfs:label "Régions de l'Italie"@fr ;
+                              skos:prefLabel "Régions de l'Italie"@fr ;
+                              rdfs:label "Region d'Italia"@pms ;
+                              skos:prefLabel "Region d'Italia"@pms ;
+                              rdfs:label "Règ·ions d'Étalie"@frp ;
+                              skos:prefLabel "Règ·ions d'Étalie"@frp .
   
-  emergelModules:ITRegionISOCodeList a emergelModules:Country;
-                                   rdfs:label "Italian region ISO codes" ;
-                                   skos:prefLabel "Italian region ISO codes" .
+  emergelModules:ITRegionISOCodeList a emergelModules:Country ;
+                                   rdfs:label "ISO codes for the regions of Italy" ;
+                                   skos:prefLabel "ISO codes for the regions of Italy" ;
+                                   rdfs:label "ISO codes for the regions of Italy"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Italy"@en ;
+                                   rdfs:label "Codici ISO delle regioni d'Italia"@it ;
+                                   skos:prefLabel "Codici ISO delle regioni d'Italia"@it ;
+                                   rdfs:label "Codis ISO de les regions d'Itàlia"@ca ;
+                                   skos:prefLabel "Codis ISO de les regions d'Itàlia"@ca .
+
+  emergelModules:ITRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Italy" ;
+                                   skos:prefLabel "FIPS codes for the regions of Italy" ;
+                                   rdfs:label "FIPS codes for the regions of Italy"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Italy"@en ;
+                                   rdfs:label "Codici FIPS delle regioni d'Italia"@it ;
+                                   skos:prefLabel "Codici FIPS delle regioni d'Italia"@it ;
+                                   rdfs:label "Codis FIPS de les regions d'Itàlia"@ca ;
+                                   skos:prefLabel "Codis FIPS de les regions d'Itàlia"@ca .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -52,18 +104,20 @@ CONSTRUCT {
                   skos:prefLabel ?caLangLabel ;
                   skos:prefLabel ?deLangLabel ;
                   skos:prefLabel ?frLangLabel ;
+                  skos:prefLabel ?frpLangLabel ;
                   skos:prefLabel ?fuLangLabel ;
                   skos:prefLabel ?lijLangLabel ;
                   skos:prefLabel ?lmoLangLabel ;
                   skos:prefLabel ?napLangLabel ;
                   skos:prefLabel ?ocLangLabel ;
-                  skos:prefLabel ?pmLangLabel ;
+                  skos:prefLabel ?pmsLangLabel ;
                   skos:prefLabel ?scLangLabel ;
                   skos:prefLabel ?scnLangLabel ;
                   skos:prefLabel ?sqLangLabel ;
                   skos:prefLabel ?vecLangLabel ;
                   skos:inScheme emergelModules:ITRegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -73,4 +127,23 @@ CONSTRUCT {
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:ITRegionISOCodeList;
                   emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:ITRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource emergel:hasCode ?nuts2Res .
+  
+  ?nuts2Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           emergel:codeOf ?regionResource ;
+           skos:broader ?nuts1Res .
+
+  ?nuts1Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           skos:narrower ?nuts2Res .
 }
