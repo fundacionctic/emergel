@@ -14,35 +14,36 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/kazakh
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
+  WHEN not matches(?rowId,"") DO
     MATCH [?regionCode, ?FIPSCode, ?region, ?kkaltlabel, ?kkaltlabel1, ?rulabel, ?rualtlabel1, ?rulabel1, ?rualtlabel2, ?rualtlabel3, ?enlabel, ?notekk, ?noteru, ?noteen, ?ISOCode, ?timezone, ?capital, ?capitalCode, ?prefstyle] IN horizontal 
+      
+    LET ?regionResource = resource(concat("KZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?regionCodeResource = resource(concat("KZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?FIPSCodeResource = resource(concat("KZ_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource("KAZ",euCountry)
     
-  LET ?regionResource = resource(concat("KZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("KZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?FIPSCodeResource = resource(concat("KZ_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
-  LET ?ISOResource = resource("KAZ",euCountry)
+    LET ?kkLabel = setLangTag(?region, "kk")
+    LET ?kkaltLangLabel = setLangTag(?kkaltlabel, "kk-Latn")
+    LET ?kkalt1LangLabel = setLangTag(?kkaltlabel1, "kk-Arab")
+    LET ?ruLangLabel = setLangTag(?rulabel, "ru")
+    LET ?rualt1LangLabel = setLangTag(?rualtlabel1, "ru")
+    LET ?enLangLabel = setLangTag(?enlabel, "en")
+    LET ?rualt1LangLabel = setLangTag(?rualtlabel2, "ru-Latn")
+    LET ?rualt3LangLabel = setLangTag(?rualtlabel3, "ru-Latn")
+    LET ?notekkLang = setLangTag(?notekk, "kk")
+    LET ?noteruLang = setLangTag(?noteru, "ru")
+    LET ?noteenLang = setLangTag(?noteen, "en")
   
-  LET ?kkLabel = setLangTag(?region, "kk")
-  LET ?kkaltLangLabel = setLangTag(?kkaltlabel, "kk-Latn")
-  LET ?kkalt1LangLabel = setLangTag(?kkaltlabel1, "kk-Arab")
-  LET ?ruLangLabel = setLangTag(?rulabel, "ru")
-  LET ?rualt1LangLabel = setLangTag(?rualtlabel1, "ru")
-  LET ?enLangLabel = setLangTag(?enlabel, "en")
-  LET ?rualt1LangLabel = setLangTag(?rualtlabel2, "ru-Latn")
-  LET ?rualt3LangLabel = setLangTag(?rualtlabel3, "ru-Latn")
-  LET ?notekkLang = setLangTag(?notekk, "kk")
-  LET ?noteruLang = setLangTag(?noteru, "ru")
-  LET ?noteenLang = setLangTag(?noteen, "en")
-
-  // kk-Arab, kk-Latn, kk-Cyrl
-  LET ?capitalResource = resource(concat("KZ_PLACE_",replace(?capitalCode," ","_")),emergelModules)
-  LET ?capitalCodeResource = resource(concat("KZ_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+    // kk-Arab, kk-Latn, kk-Cyrl
+    LET ?capitalResource = resource(concat("KZ_PLACE_",replace(?capitalCode," ","_")),emergelModules)
+    LET ?capitalCodeResource = resource(concat("KZ_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+    
   
-
-  //The province type could be implemented as a scheme, concept type, subclass relation,...
-  
-  WHEN not matches(?rulabel1,"") DO
-  LET ?ruAltLabel = setLangTag(?rulabel1, "ru")
-   
+    //The province type could be implemented as a scheme, concept type, subclass relation,...
+    
+    WHEN not matches(?rulabel1,"") DO
+    LET ?ruAltLabel = setLangTag(?rulabel1, "ru")
+     
 
 CONSTRUCT {
   
@@ -83,12 +84,12 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?kkLabel ;
                   skos:prefLabel ?enLangLabel ;
-                  skos:prefLabel ?ruLangLabel ;
+                  skos:altLabel ?ruLangLabel ;
                   skos:prefLabel ?rualt1LangLabel ;
                   skos:prefLabel ?kkaltLangLabel ;
                   skos:prefLabel ?kkalt1LangLabel ;
                   skos:prefLabel ?rualt1LangLabel ;
-                  skos:prefLabel ?rualt3LangLabel ;
+                  skos:altLabel ?rualt3LangLabel ;
                   skos:note ?notekkLang;
                   skos:note ?noteruLang;
                   skos:note ?noteenLang;

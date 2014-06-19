@@ -18,7 +18,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionResource = resource(concat("FR_DIVISION_LEVEL_2_",replace(?departmentCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("FR_DIVISION_LEVEL_2_ISO_CODE_",replace(?departmentCode,"-","_")),emergelModules)
   LET ?inseeResource = resource(?codeINSEE, inseeRegion)
-  LET ?regionSupResource = resource(concat("FR_DIVISION_LEVEL_1_",?regionCode),emergelModules)
+  LET ?regionSupResource = resource(concat("FR_DIVISION_LEVEL_1_FR_",?regionCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
 
 
