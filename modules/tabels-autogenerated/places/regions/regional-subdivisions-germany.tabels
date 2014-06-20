@@ -100,7 +100,7 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the States of Germany"@en ;
                                    skos:prefLabel "FIPS codes for the States of Germany"@en .
 
-  emergelModules:DEregionDestatisCodeList a emergelModules:Country;
+  emergelModules:DERegionDestatisCodeList a emergelModules:Country;
                                    rdfs:label "Destatis codes for the States of Germany" ;
                                    skos:prefLabel "Destatis codes for the States of Germany" ;
                                    rdfs:label "Destatis codes for the States of Germany"@en ;
@@ -111,6 +111,18 @@ CONSTRUCT {
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
                                    rdfs:label "Liste der NUTS-Regionen 1"@de ;
                                    skos:prefLabel "Liste der NUTS-Regionen 1"@de .
+  
+  emergelModules:DEStateFlagList a emergelModules:Country;
+                                   rdfs:label "Flags of German states"@en ;
+                                   skos:prefLabel "Flags of German states"@en ;
+                                   rdfs:label "Liste der Flaggen deutscher Länder"@de ;
+                                   skos:prefLabel "Liste der Flaggen deutscher Länder"@de .
+  
+   emergelModules:DEStateCoatOfArmsList a emergelModules:Country;
+                                   rdfs:label "Coats of arms of German states"@en ;
+                                   skos:prefLabel "Coats of arms of German states"@en ;
+                                   rdfs:label "Liste der Wappen in Deutschland"@de ;
+                                   skos:prefLabel "Liste der Wappen in Deutschland"@de .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -175,6 +187,16 @@ CONSTRUCT {
 
   ?nut1Res a skos:Concept;
            skos:inScheme emergelModules:NUTS1CodeList .
+  
+  ?prefStyle a emergel:Symbol ;
+             rdfs:label ?region ;
+             skos:inScheme emergelModules:DEStateFlagList ;
+             skos:prefLabel ?region .
+  
+  ?altStyle a emergel:Symbol ;
+             rdfs:label ?region ;
+             skos:inScheme emergelModules:DEStateCoatOfArmsList ;
+             skos:prefLabel ?region .
 }
 
 CONSTRUCT {
