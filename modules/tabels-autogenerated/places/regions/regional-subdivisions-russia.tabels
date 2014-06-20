@@ -14,7 +14,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/russia
 
 SET Sheets "subdivisions"
 FOR ?rowId IN rows FILTER and(get-row(?rowId),not matches(?rowId,""))
-  MATCH [?regionCode, ?FIPSCode, ?OKATOCode, ?OKTMOCode, ?SUBIEKTACode, ?district, ?region, ?altLabel1, ?altLabel2, ?altLabel3, ?capital, ?capitalCode, ?ady, ?adyalt, ?alt, ?altalt, ?ba, ?baalt, ?be, ?bxr, ?bxralt, ?ce, ?cu, ?cv, ?en ?eo, ?fi, ?he, ?inh, ?inhalt, ?kbd, ?kjh, ?krc, ?krl, ?kv, ?mdf, ?mhr, ?mrj, ?myv, ?os, ?sah, ?sahalt, ?tt, ?ttalt, ?tyv, ?udm, ?uk, ?vep, ?xal, ?xalalt, ?yi, ?yialt, ?yialt1, ?yialt2, ?ennote, ?countrycode, ?timezone, ?prefstyle, ?centralregion, ?centralblackregion, ?eastsiberian, ?fareastern, ?northern, ?northcaucasus, ?northwestern, ?volga, ?urals, ?volgavyatka, ?westsiberian, ?kaliningrad] IN horizontal 
+  MATCH [?regionCode, ?FIPSCode, ?OKATOCode, ?OKTMOCode, ?SUBIEKTACode, ?district, ?region, ?altLabel1, ?altLabel2, ?altLabel3, ?capital, ?capitalCode, ?ady, ?adyalt, ?alt, ?altalt, ?ba, ?baalt, ?be, ?bxr, ?bxralt, ?ce, ?cu, ?cv, ?en, ?eo, ?fi, ?he, ?inh, ?inhalt, ?kbd, ?kjh, ?krc, ?krl, ?kv, ?mdf, ?mhr, ?mrj, ?myv, ?os, ?sah, ?sahalt, ?tt, ?ttalt, ?tyv, ?udm, ?uk, ?vep, ?xal, ?xalalt, ?yi, ?yialt, ?yialt1, ?yialt2, ?ennote, ?countrycode, ?timezone, ?prefstyle, ?centralregion, ?centralblackregion, ?eastsiberian, ?fareastern, ?northern, ?northcaucasus, ?northwestern, ?volga, ?urals, ?volgavyatka, ?westsiberian, ?kaliningrad] IN horizontal 
     
   LET ?regionResource = resource(concat("RU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("RU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
