@@ -14,10 +14,10 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?regionCode,?region,?altlabel,?rulabel,?note_uk,?note_ru,?note_en,?bglabel,?crhlabel,?ellabel,?rolabel,?ISOCode,?koatuu,?fips,?WesUk,?EasUk,?SouUk,?CenUk] IN horizontal 
     
-  LET ?regionResource = resource(concat("UA_REGION_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("UA_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionFIPSCodeResource = resource(concat("UA_REGION_FIPS_CODE_",replace(?fips,"-","_")),emergelModules)
-  LET ?regionKOATUUCodeResource = resource(concat("UA_REGION_KOATUU_CODE_",replace(?koatuu,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("UA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("UA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("UA_DIVISION_LEVEL_1_FIPS_CODE_",replace(?fips,"-","_")),emergelModules)
+  LET ?regionKOATUUCodeResource = resource(concat("UA_DIVISION_LEVEL_1_KOATUU_CODE",replace(?koatuu,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?regionLangLabel = setLangTag(?region, "uk")
   LET ?ukAltLangLabel = setLangTag(?altlabel, "uk-Latn")
