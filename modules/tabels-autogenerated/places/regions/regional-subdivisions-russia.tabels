@@ -1,0 +1,427 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/RUfederalsubjects/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/RUfederalsubjects/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/russia/provinces/flags/>
+
+
+SET Sheets "subdivisions"
+FOR ?rowId IN rows FILTER and(get-row(?rowId),not matches(?rowId,""))
+  MATCH [?regionCode, ?FIPSCode, ?OKATOCode, ?OKTMOCode, ?SUBIEKTACode, ?district, ?region, ?altLabel1, ?altLabel2, ?altLabel3, ?capital, ?capitalCode, ?ady, ?adyalt, ?alt, ?altalt, ?ba, ?baalt, ?be, ?bxr, ?bxralt, ?ce, ?cu, ?cv, ?eo, ?fi, ?he, ?inh, ?inhalt, ?kbd, ?kjh, ?krc, ?krl, ?kv, ?mdf, ?mhr, ?mrj, ?myv, ?os, ?sah, ?sahalt, ?tt, ?ttalt, ?tyv, ?udm, ?uk, ?vep, ?xal, ?xalalt, ?yi, ?yialt, ?yialt1, ?yialt2, ?ennote, ?countrycode, ?timezone, ?prefstyle, ?centralregion, ?centralblackregion, ?eastsiberian, ?fareastern, ?northern, ?northcaucasus, ?northwestern, ?volga, ?urals, ?volgavyatka, ?westsiberian, ?kaliningrad] IN horizontal 
+    
+  LET ?regionResource = resource(concat("RU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("RU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("RU_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionOKATOCodeResource = resource(concat("RU_DIVISION_LEVEL_1_OKATO_CODE_",replace(?OKATOCode,"-","_")),emergelModules)
+  LET ?regionOKTMOCodeResource = resource(concat("RU_DIVISION_LEVEL_1_OKTMO_CODE_",replace(?OKTMOCode,"-","_")),emergelModules)
+  LET ?regionSUBIEKTACodeResource = resource(concat("RU_DIVISION_LEVEL_1_SUBIEKTA_CODE_",replace(?SUBIEKTACode,"-","_")),emergelModules)
+  LET ?regionFDCodeResource = resource(concat("RU_FEDERAL_DISTRICT",?district),emergelModules)
+
+  LET ?ISOResource = resource("RUS",euCountry)
+  LET ?prefStyle = resource(?prefstyle,symbol)
+  
+  LET ?ruLangLabel = setLangTag(?region, "ru")
+  LET ?rualtLangLabel = setLangTag(?altLabel1, "ru")
+  LET ?rualt2LangLabel = setLangTag(?altLabel2, "ru-Latn")
+  LET ?rualt3LangLabel = setLangTag(?altLabel3, "ru-Latn")
+  LET ?baLangLabel = setLangTag(?ba, "ba")
+  LET ?beLangLabel = setLangTag(?be, "be")
+  LET ?bxrLangLabel = setLangTag(?bxr, "bxr")
+  LET ?cuLangLabel = setLangTag(?cu, "cu")
+  LET ?eoLangLabel = setLangTag(?eo, "eo")
+  LET ?fiLangLabel = setLangTag(?fi, "fi")
+  LET ?heLangLabel = setLangTag(?he, "he")
+  LET ?kbdLangLabel = setLangTag(?kbd, "kbd")
+  LET ?kvLangLabel = setLangTag(?kv, "kv")
+  LET ?mhrLangLabel = setLangTag(?mhr, "mhr")
+  LET ?myvLangLabel = setLangTag(?myv, "myv")
+  LET ?osLangLabel = setLangTag(?os, "os")
+  LET ?sahLangLabel = setLangTag(?sah, "sah")
+  LET ?ttLangLabel = setLangTag(?tt, "tt")
+  LET ?ukLangLabel = setLangTag(?uk, "uk")
+  LET ?vepLangLabel = setLangTag(?vep, "vep")
+  LET ?ennoteLangLabel = setLangTag(?ennote, "en")
+  
+  
+  {
+  When not matches(?capitalCode,"") do
+   LET ?capitalResource = resource(concat("RU_PLACE_",replace(?capitalCode," ","_")),emergelModules)
+   LET ?capitalCodeResource = resource(concat("RU_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+  ;WHEN not matches(?ady,"") DO
+  LET ?adyLangLabel = setLangTag(?ady, "ady")
+  
+  ;WHEN not matches (?adyalt,"") DO
+  LET ?adyaltLangLabel = setLangTag(?adyalt, "ady-Latn")
+
+  ;WHEN not matches (?alt,"") DO
+  LET ?altLangLabel = setLangTag(?alt, "alt")
+                                 
+  ;WHEN not matches (?altalt,"") DO
+  LET ?altaltLangLabel = setLangTag(?altalt, "alt-Latn")
+                           
+  ;WHEN not matches (?baalt,"") DO
+  LET ?baaltLangLabel = setLangTag(?baalt, "ba-Latn")
+
+  ;WHEN not matches (?bxralt,"") DO
+  LET ?bxraltLangLabel = setLangTag(?bxralt, "bxr-Latn")
+                           
+  ;WHEN not matches (?ce,"") DO
+  LET ?ceLangLabel = setLangTag(?ce, "ce")
+                           
+  ;WHEN not matches (?cv,"") DO
+  LET ?cvLangLabel = setLangTag(?cv, "cv")
+
+  ;WHEN not matches (?inh,"") DO
+  LET ?inhLangLabel = setLangTag(?inh, "inh")
+
+  ;WHEN not matches (?inhalt,"") DO
+  LET ?inhaltLangLabel = setLangTag(?inhalt, "inh")
+
+  ;WHEN not matches (?kjh,"") DO
+  LET ?kjhLangLabel = setLangTag(?kjh, "kjh")
+
+  ;WHEN not matches (?krc,"") DO
+  LET ?krcLangLabel = setLangTag(?krc, "krc")
+
+  ;WHEN not matches (?krl,"") DO
+  LET ?krlLangLabel = setLangTag(?krl, "krl")
+
+  ;WHEN not matches (?mdf,"") DO
+  LET ?mdfLangLabel = setLangTag(?mdf, "mdf")
+
+  ;WHEN not matches (?mrj,"") DO
+  LET ?mrjLangLabel = setLangTag(?mrj, "mrj")
+
+  ;WHEN not matches (?sahalt,"") DO
+  LET ?sahaltLangLabel = setLangTag(?sahalt, "sah")
+
+  ;WHEN not matches (?ttalt,"") DO
+  LET ?ttaltLangLabel = setLangTag(?ttalt, "tt-Latn")
+
+  ;WHEN not matches (?xal,"") DO
+  LET ?xalLangLabel = setLangTag(?xal, "xal")
+
+  ;WHEN not matches (?xalalt,"") DO
+  LET ?xalaltLangLabel = setLangTag(?xalalt, "xal-Latn")
+
+  ;WHEN not matches (?yi,"") DO
+  LET ?yiLangLabel = setLangTag(?yi, "yi")
+
+  ;WHEN not matches (?yialt,"") DO
+  LET ?yialtLangLabel = setLangTag(?yialt, "yi-Latn")
+
+  ;WHEN not matches (?yialt1,"") DO
+  LET ?yialt1LangLabel = setLangTag(?yialt1, "yi")
+
+  ;WHEN not matches (?yialt2,"") DO
+  LET ?yialt2LangLabel = setLangTag(?yialt2, "yi-Latn")
+  
+  ;WHEN matches (?centralregion,"yes") DO
+  LET ?regionCentralResource = resource(concat("RU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+
+  ;WHEN matches (?centralblackregion,"yes") DO
+  LET ?regionCentralBlackResource = resource(concat("RU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+
+  ;WHEN matches (?eastsiberian,"yes") DO
+  LET ?regionEastSiberianResource = resource(concat("RU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+
+ }   
+
+CONSTRUCT {
+  
+  emergelModules:RUFederalSubjectsList a emergelModules:Country ;
+                              rdfs:label "Рәсәйҙең федератив төҙөлөшө"@ba ;
+                              skos:prefLabel "Рәсәйҙең федератив төҙөлөшө"@ba ;
+                              rdfs:label "Адміністрацыйны падзел Расіі"@be ;
+                              skos:prefLabel "Адміністрацыйны падзел Расіі"@be ;
+                              rdfs:label "Ородой Холбооной Уласай сүбъеэктүүд"@bxr ;
+                              skos:prefLabel "Ородой Холбооной Уласай сүбъеэктүүд"@bxr ;
+                              rdfs:label "Рѡсїѩ чѧсти"@cu ;
+                              skos:prefLabel "Рѡсїѩ чѧсти"@cu ;
+                              rdfs:label "Federal subjects of Russia"@en ;
+                              skos:prefLabel "Federal subjects of Russia"@en ;
+                              rdfs:label "Ռուսաստանի ֆեդերատիվ բաժանում"@hy ;
+                              skos:prefLabel "Ռուսաստանի ֆեդերատիվ բաժանում"@hy ;
+                              rdfs:label "რუსეთის ფედერალური მოწყობა"@ka ;
+                              skos:prefLabel "რუსეთის ფედერალური მოწყობა"@ka ;
+                              rdfs:label "Урысейм и федерациэ зэхэтыкӀэр"@kbd ;
+                              skos:prefLabel "Урысейм и федерациэ зэхэтыкӀэр"@kbd ;
+                              rdfs:label "Регионъяс Рочмуын"@kv ;
+                              skos:prefLabel "Регионъяс Рочмуын"@kv ;
+                              rdfs:label "סובייקטים פדרליים של רוסיה"@he ;
+                              skos:prefLabel "סובייקטים פדרליים של רוסיה"@he ;
+                              rdfs:label "Federacia strukturo de Rusio"@eo ;
+                              skos:prefLabel "Federacia strukturo de Rusio"@eo ;
+                              rdfs:label "Venäjän aluejako"@fi ;
+                              skos:prefLabel "Venäjän aluejako"@fi ;
+                              rdfs:label "Россий Федерацийысе субъект-влак"@mhr ;
+                              skos:prefLabel "Россий Федерацийысе субъект-влак"@mhr ;
+                              rdfs:label "Россия Масторонть масторпелькстнэ"@myv ;
+                              skos:prefLabel "Россия Масторонть масторпелькстнэ"@myv ;
+                              rdfs:label "Уæрæсейы федеративон арæзт"@os ;
+                              skos:prefLabel "Уæрæсейы федеративон арæзт"@os ;
+                              rdfs:label "Субъекты Российской Федерации"@ru ;
+                              skos:prefLabel "Субъекты Российской Федерации"@ru ;
+                              rdfs:label "Арассыыйа федераальнай уокуруктара"@sah ;
+                              skos:prefLabel "Арассыыйа федераальнай уокуруктара"@sah ;
+                              rdfs:label "Русиянең федератив төзелеше"@tt ;
+                              skos:prefLabel "Русиянең федератив төзелеше"@tt ;
+                              skos:prefLabel "Суб'єкти Російської Федерації"@uk ;
+                              rdfs:label "Суб'єкти Російської Федерації"@uk .
+
+  emergelModules:RUFederalSubjectsISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the Russian Federal subjects" ;
+                                   skos:prefLabel "ISO codes for the Russian Federal subjects" ;
+                                   rdfs:label "ISO codes for the Russian Federal subjects"@en ;
+                                   skos:prefLabel "ISO codes for the Russian Federal subjects"@en ;
+                                   rdfs:label "Геокоды России ISO 3166-2:RU - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
+                                   skos:prefLabel "Геокоды России ISO 3166-2:RU - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru .
+
+  emergelModules:RUFederalSubjectsFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the Russian Federal subjects" ;
+                                   skos:prefLabel "FIPS codes for the Russian Federal subjects" ;
+                                   rdfs:label "FIPS codes for the Russian Federal subjects"@en ;
+                                   skos:prefLabel "FIPS codes for the Russian Federal subjects"@en ;
+                                   rdfs:label "Геокоды России ФИПС (FIPS) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
+                                   skos:prefLabel "Геокоды России ФИПС (FIPS) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru .
+
+  emergelModules:RUFederalSubjectsOKATOCodeList a emergelModules:Country;
+                                   rdfs:label "OKATO codes for the Russian Federal subjects" ;
+                                   skos:prefLabel "OKATO codes for the Russian Federal subjects" ;
+                                   rdfs:label "OKATO codes for the Russian Federal subjects"@en ;
+                                   skos:prefLabel "OKATO codes for the Russian Federal subjects"@en ;
+                                   rdfs:label "Общероссийский классификатор объектов административно-территориального деления (ОКАТО) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
+                                   skos:prefLabel "Общероссийский классификатор объектов административно-территориального деления (ОКАТО) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru .
+
+  emergelModules:RUFederalSubjectsOKTMOCodeList a emergelModules:Country;
+                                   rdfs:label "OKTMO codes for the Russian Federal subjects" ;
+                                   skos:prefLabel "OKTMO codes for the Russian Federal subjects" ;
+                                   rdfs:label "OKTMO codes for the Russian Federal subjects"@en ;
+                                   skos:prefLabel "OKTMO codes for the Russian Federal subjects"@en ;
+                                   rdfs:label "Общероссийский классификатор территорий муниципальных образований (ОКТМО) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
+                                   skos:prefLabel "Общероссийский классификатор территорий муниципальных образований (ОКТМО) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru .
+
+  emergelModules:RUFederalSubjectsSUBIEKTACodeList a emergelModules:Country;
+                                   rdfs:label "FEDERAL SUBJECT number of the Russian Federal subjects" ;
+                                   skos:prefLabel "FEDERAL SUBJECT number of the Russian Federal subjects" ;
+                                   rdfs:label "FEDERAL SUBJECT number of the Russian Federal subjects"@en ;
+                                   skos:prefLabel "FEDERAL SUBJECT number of the Russian Federal subjects"@en ;
+                                   rdfs:label "Номера субъекта: республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
+                                   skos:prefLabel "Номера субъекта: республики, края, области, орода федерального значения, автономная область и автономные округа"@ru .
+  
+  emergelModules:RUPlacesList a emergelModules:Country;
+                                   rdfs:label "Places in Russia" ;
+                                   skos:prefLabel "Places in Russia" ;
+                                   rdfs:label "Places in Russia"@en ;
+                                   skos:prefLabel "Places in Russia"@en ;
+                                   rdfs:label "Места в России"@ru ;
+                                   skos:prefLabel "Места в России"@ru .
+  
+  emergelModules:RUPlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for places in Russia" ;
+                                   skos:prefLabel "UN/LOCODEs for places in Russia" ;
+                                   rdfs:label "UN/LOCODEs for places in Russia"@en ;
+                                   skos:prefLabel "UN/LOCODEs for places in Russia"@en ;
+                                   rdfs:label "Российские UN/LOCODE индексы"@ru ;
+                                   skos:prefLabel "Российские UN/LOCODE индексы"@ru .
+  
+  emergelModules:RUFederaSubjectFlagList a emergelModules:Country;
+                                         rdfs:label "Russian federal subject Flags" ;
+                                         skos:prefLabel "Russian federal subject Flags" ;
+                                         rdfs:label "Russian federal subject Flags"@en ;
+                                         skos:prefLabel "Russian federal subject Flags"@en .
+  
+  emergelModules:RUCentralEconomicRegionList a emergelModules:Country;
+                                   rdfs:label "Federal subjects in the Central economic region of Russia" ;
+                                   skos:prefLabel "Federal subjects in the Central economic region of Russia" ;
+                                   rdfs:label "Federal subjects in the Central economic region of Russia"@en ;
+                                   skos:prefLabel "Federal subjects in the Central economic region of Russia"@en .
+
+  emergelModules:RUCentralBlackEconomicRegionList a emergelModules:Country;
+                                   rdfs:label "Federal subjects in the Central black economic region of Russia" ;
+                                   skos:prefLabel "Federal subjects in the Central black economic region of Russia" ;
+                                   rdfs:label "Federal subjects in the Central black economic region of Russia"@en ;
+                                   skos:prefLabel "Federal subjects in the Central black economic region of Russia"@en .
+
+  emergelModules:RUEastSiberianEconomicRegionList a emergelModules:Country;
+                                   rdfs:label "Federal subjects in the East Siberian economic region of Russia" ;
+                                   skos:prefLabel "Federal subjects in the East Siberian economic region of Russia" ;
+                                   rdfs:label "Federal subjects in the East Siberian economic region of Russia"@en ;
+                                   skos:prefLabel "Federal subjects in the East Siberian economic region of Russia"@en .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?ruLangLabel ;
+                  skos:prefLabel ?ruLangLabel ; 
+                  skos:prefLabel ?rualt2LangLabel ;
+                  skos:altLabel ?rualtLangLabel ;
+                  skos:altLabel ?rualt3LangLabel ;
+                  skos:prefLabel ?baLangLabel ;
+                  skos:prefLabel ?beLangLabel ;
+                  skos:prefLabel ?bxrLangLabel ;
+                  skos:prefLabel ?cuLangLabel ;
+                  skos:prefLabel ?eoLangLabel ;
+                  skos:prefLabel ?fiLangLabel ;
+                  skos:prefLabel ?heLangLabel ;
+                  skos:prefLabel ?kbdLangLabel ;
+                  skos:prefLabel ?kvLangLabel ;
+                  skos:prefLabel ?mhrLangLabel ;
+                  skos:prefLabel ?myvLangLabel ;
+                  skos:prefLabel ?osLangLabel ;
+                  skos:prefLabel ?sahLangLabel ;
+                  skos:prefLabel ?ttLangLabel ;
+                  skos:prefLabel ?ukLangLabel ;
+                  skos:prefLabel ?vepLangLabel ;
+                  skos:note ?ennoteLangLabel ;
+                  skos:inScheme emergelModules:RUFederalSubjectsList;
+                  skos:broader ?ISOResource ;
+                  skos:broader ?regionFDCodeResource ;
+                  emergel:prefStyle ?prefStyle ;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionOKATOCodeResource ;
+                  emergel:hasCode ?regionOKTMOCodeResource ;
+                  emergel:hasCode ?regionSUBIEKTACodeResource .
+
+    
+  ?ISOResource skos:narrower ?regionResource .
+
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:RUFederalSubjectsISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:RUFederalSubjectsFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+   ?regionOKATOCodeResource a skos:Concept;
+                  rdfs:label ?OKATOCode ;
+                  skos:prefLabel ?OKATOCode ; 
+                  skos:inScheme emergelModules:RUFederalSubjectsOKATOCodeList;
+                  emergel:codeOf ?regionResource .
+
+   ?regionOKTMOCodeResource a skos:Concept;
+                  rdfs:label ?OKTMOCode ;
+                  skos:prefLabel ?OKTMOCode ; 
+                  skos:inScheme emergelModules:RUFederalSubjectsOKTMOCodeList;
+                  emergel:codeOf ?regionResource .
+
+   ?regionSUBIEKTACodeResource a skos:Concept;
+                  rdfs:label ?SUBIEKTACode ;
+                  skos:prefLabel ?SUBIEKTACode ; 
+                  skos:inScheme emergelModules:RUFederalSubjectsSUBIEKTACodeList;
+                  emergel:codeOf ?regionResource .
+
+   ?prefStyle a emergel:Symbol ;
+               skos:inScheme emergelModules:RUFederaSubjectFlagList ;
+               rdfs:label ?region ;
+               skos:prefLabel ?region.
+               
+}
+
+CONSTRUCT{
+    ?regionResource emergel:capital ?capitalResource ;
+                    skos:narrower ?capitalResource .
+  
+    ?capitalResource a skos:Concept ;
+                   rdfs:label ?capital ;
+                   skos:prefLabel ?capital ;
+                   emergel:hasCode ?capitalCodeResource ;
+                   skos:inScheme emergelModules:RUPlacesList ;
+                   skos:broader ?regionResource .
+  
+    ?capitalCodeResource a skos:Concept ;
+                   rdfs:label ?capitalCode ;
+                   skos:prefLabel ?capitalCode ;
+                   emergel:codeOf ?capitalResource ;
+                   skos:inScheme emergelModules:RUPlacesLOCODEList .  
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?adyLangLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:altLabel ?adyaltLangLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?altLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:altLabel ?altaltLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:altLabel ?baaltLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:altLabel ?bxraltLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?ceLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?cvLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?inhLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:altLabel ?inhaltLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?kjhLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?krcLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?krlLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?mdfLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?mrjLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:altLabel ?sahaltLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:altLabel ?ttaltLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?xalLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?yiLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:altLabel ?yialtLangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:altLabel ?yialt1LangLabel  .
+}
+CONSTRUCT {
+  ?regionResource skos:altLabel ?yialt2LangLabel  .
+}
+CONSTRUCT {
+  ?regionCentralResource skos:inScheme emergelModules:RUCentralEconomicRegionList  .
+}
+CONSTRUCT {
+  ?regionCentralBlackResource skos:inScheme emergelModules:RUCentralBlackEconomicRegionList  .
+}
+CONSTRUCT {
+  ?regionEastSiberianResource skos:inScheme emergelModules:RUEastSiberianEconomicRegionList  .
+}
