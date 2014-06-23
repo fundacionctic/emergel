@@ -32,6 +32,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?barLangLabel = setLangTag(?barlabel, "bar")
   LET ?daLangLabel = setLangTag(?dalabel, "da")
   LET ?dsbLangLabel = setLangTag(?dsblabel, "dsb")
+  LET ?enLangLabel = setLangTag(?edlabel, "en")
   LET ?frrLangLabel = setLangTag(?frrlabel, "frr")
   LET ?hsbLangLabel = setLangTag(?hsblabel, "hsb")
   LET ?kshLangLabel = setLangTag(?kshlabel, "ksh")
@@ -39,9 +40,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?pflLangLabel = setLangTag(?pfllabel, "pfl")
   LET ?stqLangLabel = setLangTag(?stqlabel, "stq")
   LET ?yiLangLabel = setLangTag(?yilabel, "yi")
-
-  WHEN not matches(?enlabel,"") DO
-    LET ?enLangLabel = setLangTag(?enlabel, "en")
   
     
 CONSTRUCT {
@@ -133,6 +131,7 @@ CONSTRUCT {
                   skos:prefLabel ?daLangLabel ;
                   skos:prefLabel ?deLabel ;
                   skos:prefLabel ?dsbLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?frrLangLabel ;
                   skos:prefLabel ?hsbLangLabel ;
                   skos:prefLabel ?kshLangLabel ;
@@ -197,8 +196,4 @@ CONSTRUCT {
              rdfs:label ?region ;
              skos:inScheme emergelModules:DEStateCoatOfArmsList ;
              skos:prefLabel ?region .
-}
-
-CONSTRUCT {
-  ?regionResource skos:prefLabel ?enLangLabel .
 }
