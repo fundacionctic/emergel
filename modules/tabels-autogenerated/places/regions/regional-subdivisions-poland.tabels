@@ -12,16 +12,19 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?plCode,?altLabel,?cbs_label,?cz_label,?de_label,?he_label,?lt_label,?sk_label,?ru_label,?rue_label,?uk_label,?yi_label] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?polishVoivodeshipCode,?nuts1,?nuts2,?altLabel,?csb_label,?cs_label,?de_label,?en_label,?he_label,?lt_label,?sk_label,?ru_label,?rue_label,?uk_label,?yi_label,?FIPSCode] IN horizontal 
     
-  LET ?regionResource = resource(concat("PL_VOIVODESHIP_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("PL_VOIVODESHIP_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-    LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?regionResource = resource(concat("PL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("PL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("PL_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionPolishVoivodeshipCodeResource = resource(concat("PL_DIVISION_LEVEL_1_VOIVODESHIP_CODE",replace(?polishVoivodeshipCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?plLabel = setLangTag(?region, "pl")
   LET ?altLangLabel = setLangTag(?altLabel, "pl")
-  LET ?cbsLangLabel = setLangTag(?cbs_label, "cbs")
-  LET ?czLangLabel = setLangTag(?cz_label, "cs")
+  LET ?cbsLangLabel = setLangTag(?cbs_label, "csb")
+  LET ?csLangLabel = setLangTag(?cs_label, "cs")
   LET ?deLangLabel = setLangTag(?de_label, "de")
+  LET ?enLangLabel = setLangTag(?en_label, "en")
   LET ?heLangLabel = setLangTag(?he_label, "he")
   LET ?ltLangLabel = setLangTag(?lt_label, "lt")
   LET ?skLangLabel = setLangTag(?sk_label, "sk")
@@ -40,11 +43,45 @@ CONSTRUCT {
                               rdfs:label "Воєводства Польщі"@uk ;
                               skos:label "Воєводства Польщі"@uk ;
                               rdfs:label "Voivodeships of Poland"@en ;
-                              skos:prefLabel "Voivodeships of Poland"@en .
+                              skos:prefLabel "Voivodeships of Poland"@en ;
+                              rdfs:label "Polnische Woiwodschaften"@de ;
+                              skos:prefLabel "Polnische Woiwodschaften"@de ;
+                              rdfs:label "Polská vojvodství"@cs ;
+                              skos:prefLabel "Polská vojvodství"@cs ;
+                              rdfs:label "Administratívne rozdelenie Poľska na vojvodstvá"@sk ;
+                              skos:prefLabel "Administratívne rozdelenie Poľska na vojvodstvá"@sk ;
+                              rdfs:label "Воеводства Польши"@ru ;
+                              skos:prefLabel "Воеводства Польши"@ru ;
+                              rdfs:label "Воєводства Польска"@rue ;
+                              skos:prefLabel "Воєводства Польска"@rue ;
+                              rdfs:label "פרובינציות פולין"@he ;
+                              skos:prefLabel "פרובינציות פולין"@he ;
+                              rdfs:label "Lenkijos vaivadijos"@lt ;
+                              skos:prefLabel "Lenkijos vaivadijos"@lt .
   
   emergelModules:PLProvinceISOCodeList a emergelModules:Country;
-                                   rdfs:label "Polish-Voivodeship ISO codes" ;
-                                   skos:prefLabel "Polish-Voivodeship ISO codes" .
+                                   rdfs:label "ISO codes for the Voivodeships of Poland" ;
+                                   skos:prefLabel "ISO codes for the Voivodeships of Poland" ;
+                                   rdfs:label "ISO codes for the Voivodeships of Poland"@en ;
+                                   skos:prefLabel "ISO codes for the Voivodeships of Poland"@en ;
+                                   rdfs:label "Kod ISO 3166-2:PL - Województwa w Polsce"@pl ;
+                                   skos:prefLabel "Kod ISO 3166-2:PL - Województwa w Polsce"@pl .
+
+  emergelModules:PLProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the Voivodeships of Poland" ;
+                                   skos:prefLabel "FIPS codes for the Voivodeships of Poland" ;
+                                   rdfs:label "FIPS codes for the Voivodeships of Poland"@en ;
+                                   skos:prefLabel "FIPS codes for the Voivodeships of Poland"@en ;
+                                   rdfs:label "Kod FIPS - Województwa w Polsce"@pl ;
+                                   skos:prefLabel "Kod FIPS - Województwa w Polsce"@pl .
+
+  emergelModules:PLRegionPolishVoivodeshipCodeList a emergelModules:Country;
+                                   rdfs:label "Polish Ministry of Infrastructures codes for the Voivodeships of Poland" ;
+                                   skos:prefLabel "Polish Ministry of Infrastructures codes for the Voivodeships of Poland" ;
+                                   rdfs:label "Polish Ministry of Infrastructures codes for the Voivodeships of Poland"@en ;
+                                   skos:prefLabel "Polish Ministry of Infrastructures codes for Voivodeships of Poland"@en ;
+                                   rdfs:label "Kody wojewódzkie Polski"@pl ;
+                                   skos:prefLabel "Kody wojewódzkie Polski"@pl .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -52,9 +89,10 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?plLabel ;
                   skos:altLabel ?altLangLabel ;
-                  skos:prefLabel ?cbsLangLabel ;
-                  skos:prefLabel ?czLangLabel ;
+                  skos:prefLabel ?csbLangLabel ;
+                  skos:prefLabel ?csLangLabel ;
                   skos:prefLabel ?deLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?heLangLabel ;
                   skos:prefLabel ?ltLangLabel ;
                   skos:prefLabel ?skLangLabel ;
@@ -72,5 +110,17 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:PLProvinceISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:PLProvinceFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionPolishVoivodeshipCodeResource a skos:Concept;
+                  rdfs:label ?polishVoivodeshipCode ;
+                  skos:prefLabel ?polishVoivodeshipCode ; 
+                  skos:inScheme emergelModules:PLRegionPolishVoivodeshipCodeList;
                   emergel:codeOf ?regionResource .
 }
