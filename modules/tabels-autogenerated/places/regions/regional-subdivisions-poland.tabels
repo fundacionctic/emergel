@@ -17,11 +17,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionResource = resource(concat("PL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("PL_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
-  LET ?regionPolishVoivodeshipCodeResource = resource(concat("PL_DIVISION_LEVEL_1_VOIVODESHIP_CODE",replace(?polishVoivodeshipCode,"-","_")),emergelModules)
+  LET ?regionPolishVoivodeshipCodeResource = resource(concat("PL_DIVISION_LEVEL_1_WOJEWODZTWO_CODE",replace(?polishVoivodeshipCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?plLabel = setLangTag(?region, "pl")
   LET ?altLangLabel = setLangTag(?altLabel, "pl")
-  LET ?cbsLangLabel = setLangTag(?cbs_label, "csb")
+  LET ?csbLangLabel = setLangTag(?csb_label, "csb")
   LET ?csLangLabel = setLangTag(?cs_label, "cs")
   LET ?deLangLabel = setLangTag(?de_label, "de")
   LET ?enLangLabel = setLangTag(?en_label, "en")
@@ -99,9 +99,11 @@ CONSTRUCT {
                   skos:prefLabel ?ruLangLabel ;
                   skos:prefLabel ?rueLangLabel ;
                   skos:prefLabel ?yiLangLabel ;
-                  skos:notation ?plCode ;
+                  skos:notation ?polishVoivodeshipCode ;
                   skos:inScheme emergelModules:PLProvinceList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionPolishVoivodeshipCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .

@@ -14,9 +14,9 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?regionCode,?region,?Note,?gnlabel,?ISOCode,?FIPSCode,?esaltlabel] IN horizontal 
     
-  LET ?regionResource = resource(concat("PY_DEPARTMENT_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("PY_DEPARTMENT_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?FIPSCodeResource = resource(concat("PY_DEPARTMENT_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?regionResource = resource(concat("PY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("PY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("PY_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?gnLabel = setLangTag(?gnlabel, "gn")
@@ -37,12 +37,20 @@ CONSTRUCT {
                               skos:prefLabel "Tetãvore Paraguái"@gn .
   
   emergelModules:PYDepartmentsISOCodeList a emergelModules:Country;
-                                   rdfs:label "Paraguay department ISO codes"@en ;
-                                   skos:prefLabel "Paraguay department ISO codes"@en .
+                                   rdfs:label "ISO codes for the departments of Paraguay"@en ;
+                                   skos:prefLabel "ISO codes for the departments of Paraguay"@en ;
+                                   rdfs:label "Códigos ISO de los departamentos del Paraguay"@es ;
+                                   skos:prefLabel "Códigos ISO de los departamentos del Paraguay"@es ;
+                                   rdfs:label "Tetãvore Paraguái - ISO 3166-2:PY"@gn ;
+                                   skos:prefLabel "Tetãvore Paraguái - ISO 3166-2:PY"@gn .
   
   emergelModules:PYDepartmentsFIPSCodeList a emergelModules:Country;
-                                   rdfs:label "Paraguay department FIPS codes"@en ;
-                                   skos:prefLabel "Paraguay department FIPS codes"@en .
+                                   rdfs:label "FIPS codes for the departments of Paraguay"@en ;
+                                   skos:prefLabel "FIPS codes for the departments of Paraguay"@en ;
+                                   rdfs:label "Códigos FIPS de los departamentos del Paraguay"@es ;
+                                   skos:prefLabel "Códigos FIPS de los departamentos del Paraguay"@es ;
+                                   rdfs:label "Tetãvore Paraguái - FIPS"@gn ;
+                                   skos:prefLabel "Tetãvore Paraguái - FIPS"@gn .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
