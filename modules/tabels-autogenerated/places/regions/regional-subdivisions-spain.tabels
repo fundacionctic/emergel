@@ -14,8 +14,8 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?FIPSCode,?INECode] IN horizontal 
     
-  LET ?regionResource = resource(concat("ES_REGION_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("ES_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("ES_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("ES_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("ES_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?regionINECodeResource = resource(concat("ES_DIVISION_LEVEL_1_INE_CODE",replace(?INECode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
@@ -30,7 +30,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?ladLangLabel = setLangTag(?ladlabel, "lad")
     LET ?note_enLang = setLangTag(?note_en, "en")
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
-    LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
+  LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
         
 
 CONSTRUCT {
