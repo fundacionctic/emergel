@@ -15,8 +15,8 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?regionCode,?region,?ISOCode,?nuts1,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel] IN horizontal 
   	
-	LET ?regionResource = resource(concat("BE_REGION_",replace(?regionCode,"-","_")),emergelModules)
-	LET ?regionCodeResource = resource(concat("BE_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+	LET ?regionResource = resource(concat("BE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+	LET ?regionCodeResource = resource(concat("BE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?nut1Res = resource(?nuts1, nuts)
     LET ?ISOResource = resource(?ISOCode,euCountry)
 	  LET ?frLangLabel = setLangTag(?frlabel, "fr")
