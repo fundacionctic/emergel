@@ -99,7 +99,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:TRProvinceISOCodeList;
                   emergel:codeOf ?regionResource .
 
-  ?regionCodeResource a skos:Concept;
+  ?regionFIPSCodeResource a skos:Concept;
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:TRProvinceFIPSCodeList;

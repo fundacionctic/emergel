@@ -78,7 +78,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:ILDistrictISOCodeList;
                   emergel:codeOf ?regionResource .
 
-  ?regionCodeResource a skos:Concept;
+  ?regionFIPSCodeResource a skos:Concept;
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:ILDistrictFIPSCodeList;
