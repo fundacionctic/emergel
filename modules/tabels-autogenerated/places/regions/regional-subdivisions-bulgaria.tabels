@@ -16,7 +16,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?regionResource = resource(concat("BG_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BG_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?FIPSCodeResource = resource(concat("BGDE_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("BG_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?bgLabel = setLangTag(?region, "bg")
   LET ?altLangLabel = setLangTag(?altLabel, "bg-Cyrl")

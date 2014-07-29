@@ -14,8 +14,8 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?regionCode,?region,?ISOCode,?vrolabel,?rulabel,?nuts1,?nuts2,?nuts3] IN horizontal 
     
-  LET ?regionResource = resource(concat("EE_COUNTY_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("EE_COUNTY_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("EE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("EE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?etLabel = setLangTag(?region, "et")
   LET ?vroLabel = setLangTag(?vrolabel, "vro")
@@ -29,11 +29,19 @@ CONSTRUCT {
   
   emergelModules:EECountyList a emergelModules:Country;
                               rdfs:label "Counties of Estonia" ;
-                              skos:prefLabel "Counties of Estonia" .
+                              skos:prefLabel "Counties of Estonia" ;
+                              rdfs:label "Counties of Estonia"@en ;
+                              skos:prefLabel "Counties of Estonia"@en ;
+                              rdfs:label "Eesti maakonnad"@et ;
+                              skos:prefLabel "Eesti maakonnad"@et .
   
   emergelModules:EECountyISOCodeList a emergelModules:Country;
-                                   rdfs:label "Estonian-county ISO codes" ;
-                                   skos:prefLabel "Estonian-county ISO codes" .
+                                   rdfs:label "Eesti maakondade ISO 3166-2 koodid"@et ;
+                                   skos:prefLabel "Eesti maakondade ISO 3166-2 koodid"@et ;
+                                   rdfs:label "ISO codes for the counties of Estonia"@en ;
+                                   skos:prefLabel "ISO codes for the counties of Estonia"@en ;
+                                   rdfs:label "ISO codes for the counties of Estonia" ;
+                                   skos:prefLabel "ISO codes for the counties of Estonia" .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;

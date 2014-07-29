@@ -14,8 +14,8 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?regionCode,?region,?ISOCode] IN horizontal 
     
-  LET ?regionResource = resource(concat("LI_MUNICIPALITY_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("LI_MUNICIPALITY_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("LI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("LI_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?deLabel = setLangTag(?region, "de")
     
@@ -24,11 +24,19 @@ CONSTRUCT {
   
   emergelModules:LIMunicipalityList a emergelModules:Country;
                               rdfs:label "Municipalities of Liechtestein" ;
-                              skos:prefLabel "Municipalities of Liechtestein" .
+                              skos:prefLabel "Municipalities of Liechtestein" ;
+                              rdfs:label "Municipalities of Liechtestein"@en ;
+                              skos:prefLabel "Municipalities of Liechtestein"@en ;
+                              rdfs:label "Gemeinden Liechtensteins"@de ;
+                              skos:prefLabel "Gemeinden Liechtensteins"@de .
   
   emergelModules:LIMunicipalityISOCodeList a emergelModules:Country;
-                                   rdfs:label "Liechtestein municipality ISO codes" ;
-                                   skos:prefLabel "Liechtestein municipality ISO codes" .
+                                   rdfs:label "ISO codes for the municipalities of Liechtestein" ;
+                                   skos:prefLabel "ISO codes for the municipalities of Liechtestein" ;
+                                   rdfs:label "ISO codes for the municipalities of Liechtestein"@en ;
+                                   skos:prefLabel "ISO codes for the municipalities of Liechtestein"@en ;
+                                   rdfs:label "Liste der ISO-3166-2-Codes für Gemeinden Liechtensteins"@de ;
+                                   skos:prefLabel "Liste der ISO-3166-2-Codes für Gemeinden Liechtensteins"@de .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;

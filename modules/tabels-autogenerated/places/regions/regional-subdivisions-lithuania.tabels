@@ -14,8 +14,8 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?regionCode,?region,?ISOCode,?lvlabel,?pllabel,?rulabel,?nuts1,?nuts2,?nuts3] IN horizontal 
     
-  LET ?regionResource = resource(concat("LT_COUNTY_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("LT_COUNTY_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("LT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("LT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?ltLabel = setLangTag(?region, "lt")
   LET ?lvLabel = setLangTag(?lvlabel, "lv")
@@ -27,11 +27,25 @@ CONSTRUCT {
   
   emergelModules:LTCountyList a emergelModules:Country;
                               rdfs:label "Counties of Lithuania" ;
-                              skos:prefLabel "Counties of Lithuania" .
+                              skos:prefLabel "Counties of Lithuania" ;
+                              rdfs:label "Counties of Lithuania"@en ;
+                              skos:prefLabel "Counties of Lithuania"@en ;
+                              rdfs:label "Lietuvos apskritys"@lt ;
+                              skos:prefLabel "Lietuvos apskritys"@lt ;
+                              rdfs:label "Уезды Литвы"@ru ;
+                              skos:prefLabel "Уезды Литвы"@ru ;
+                              rdfs:label "Lietuvas apriņķi"@lv ;
+                              skos:prefLabel "Lietuvas apriņķi"@lv ;
+                              rdfs:label "Podział administracyjny Litwy"@pl ;
+                              skos:prefLabel "Podział administracyjny Litwy"@pl .
   
   emergelModules:LTCountyISOCodeList a emergelModules:Country;
-                                   rdfs:label "Lithuanian-county ISO codes" ;
-                                   skos:prefLabel "Lithuanian-county ISO codes" .
+                                   rdfs:label "ISO codes for the counties of Lithuania" ;
+                                   skos:prefLabel "ISO codes for the counties of Lithuania" ;
+                                   rdfs:label "ISO codes for the counties of Lithuania"@en ;
+                                   skos:prefLabel "ISO codes for the counties of Lithuania"@en ;
+                                   rdfs:label "ISO 3166-2:LT - Apskritys"@lt ;
+                                   skos:prefLabel "ISO 3166-2:LT - Apskritys"@lt .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;

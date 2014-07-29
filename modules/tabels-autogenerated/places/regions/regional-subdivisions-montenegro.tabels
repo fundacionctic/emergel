@@ -14,8 +14,8 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?regionCode,?region,?ISOCode,?altlabel,?altlabel2,?bslabel,?hrlabel,?mklabel,?shlabel,?sqlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
     
-  LET ?regionResource = resource(concat("ME_REGION_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("ME_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("ME_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("ME_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?regionLangLabel = setLangTag(?region, "sr")
   LET ?bsLangLabel = setLangTag(?bslabel, "bs")

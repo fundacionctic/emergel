@@ -14,8 +14,8 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?regionCode,?region,?altlabel,?notehy,?noteen,?ISOCode] IN horizontal 
     
-  LET ?regionResource = resource(concat("AM_REGION_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("AM_REGION_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("AM_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("AM_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?region = setLangTag(?region, "hy")
   LET ?altlabel = setLangTag(?altlabel, "hy-Latn")
@@ -35,7 +35,11 @@ CONSTRUCT {
   
   emergelModules:AMProvinceISOCodeList a emergelModules:Country;
                                    rdfs:label "Armenian province ISO codes" ;
-                                   skos:prefLabel "Armenian province ISO codes" .
+                                   skos:prefLabel "Armenian province ISO codes" ;
+                                   rdfs:label "Armenian province ISO codes"@en ;
+                                   skos:prefLabel "Armenian province ISO codes"@en ;
+                                   rdfs:label "Հայաստանի Հանրապետության վարչատարածքային բաժանում: ԻՍՈ/ISO 3166-2:AM"@hy ;
+                                   skos:prefLabel "Հայաստանի Հանրապետության վարչատարածքային բաժանում: ԻՍՈ/ISO 3166-2:AM"@hy .
 
 }
 CONSTRUCT {

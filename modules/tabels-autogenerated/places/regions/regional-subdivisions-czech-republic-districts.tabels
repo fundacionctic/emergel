@@ -14,9 +14,9 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?provinceCode,?province,?regionCode,?ISOCode] IN horizontal 
     
-  LET ?provinceResource = resource(concat("CZ_DISTRICT_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
-  LET ?provinceCodeResource = resource(concat("CZ_DISTRICT_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
-  LET ?regionResource = resource(concat("CZ_REGION_CZ_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?provinceResource = resource(concat("CZ_DIVISION_LEVEL_2_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("CZ_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("CZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?csLabel = setLangTag(?province, "cs")
     

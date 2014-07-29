@@ -12,10 +12,11 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?barlabel,?bslabel,?cslabel,?eolabel,?gswlabel,?hrlabel,?hulabel,?shlabel,?sklabel,?sllabel,?srlabel,?nuts1,?nuts2] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?barlabel,?bslabel,?cslabel,?eolabel,?gswlabel,?hrlabel,?hulabel,?shlabel,?sklabel,?sllabel,?srlabel,?nuts1,?nuts2,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("AT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("AT_DIVISION_LEVEL_2_FIPS_CODE_",?FIPSCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?deLangLabel = setLangTag(?region, "de")
   LET ?barLangLabel = setLangTag(?barlabel, "bar")
@@ -66,8 +67,20 @@ CONSTRUCT {
                               skos:prefLabel "Аустријске савезне земље"@sr .
   
   emergelModules:ATRegionISOCodeList a emergelModules:Country;
-                                   rdfs:label "Austrian region ISO codes" ;
-                                   skos:prefLabel "Austrian region ISO codes" .
+                                   rdfs:label "ISO codes for the federal lands of Austria" ;
+                                   skos:prefLabel "ISO codes for the federal lands of Austria" ;
+                                   rdfs:label "ISO codes for the federal lands of Austria"@en ;
+                                   skos:prefLabel "ISO codes for the federal lands of Austria"@en ;
+                                   rdfs:label "Liste der ISO-3166-2-Codes für Österreich"@de ;
+                                   skos:prefLabel "Liste der ISO-3166-2-Codes für Österreich"@de .
+
+  emergelModules:ATRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the federal lands of Austria" ;
+                                   skos:prefLabel "FIPS codes for the federal lands of Austria" ;
+                                   rdfs:label "FIPS codes for the federal lands of Austria"@en ;
+                                   skos:prefLabel "FIPS codes for the federal lands of Austria"@en ;
+                                   rdfs:label "Liste der FIPS-Codes für Österreich"@de ;
+                                   skos:prefLabel "Liste der FIPS-Codes für Österreich"@de .
   
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -103,6 +116,12 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:ATRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:ATRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
 
