@@ -23,14 +23,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ukAltLangLabel = setLangTag(?altlabel, "uk-Latn")
   LET ?ruLangLabel = setLangTag(?rulabel, "ru")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
+  LET ?bgLangLabel = setLangTag(?bglabel, "bg")
   LET ?crhLangLabel = setLangTag(?crhlabel, "crh")
   LET ?note_ukLang = setLangTag(?note_uk, "uk")
   LET ?note_ruLang = setLangTag(?note_ru, "ru")
   LET ?note_enLang = setLangTag(?note_en, "en")
 {
-  WHEN not matches (?bglabel, "") DO
-  LET ?bgLangLabel = setLangTag(?bglabel, "bg");
-
   WHEN not matches (?ellabel, "") DO
   LET ?elLangLabel = setLangTag(?ellabel, "el");
 
@@ -126,6 +124,7 @@ CONSTRUCT {
                   skos:prefLabel ?ruLangLabel ;
                   skos:prefLabel ?crhLangLabel ;
                   skos:altLabel ?ukAltLangLabel ;
+                  skos:prefLabel ?bgLangLabel ;
                   skos:note ?note_ukLang ;
                   skos:note ?note_ruLang ;
                   skos:note ?note_enLang ;
@@ -157,13 +156,6 @@ CONSTRUCT {
 }
 
 
-CONSTRUCT {
-  ?regionResource skos:prefLabel ?crhLangLabel .
-}
-
-CONSTRUCT {
-  ?regionResource skos:prefLabel ?bgLangLabel .
-}
 
 CONSTRUCT {
   ?regionResource skos:prefLabel ?roLangLabel .
