@@ -12,10 +12,11 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altlabel,?arlabel,?altlabel1,?ISOCode] IN horizontal 
+    MATCH [?regionCode,?region,?altlabel,?arlabel,?altlabel1,?ISOCode,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("IL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("IL_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?region = setLangTag(?region, "he")
   LET ?altlabel = setLangTag(?altlabel, "he-Latn")
@@ -26,11 +27,33 @@ CONSTRUCT {
   
   emergelModules:ILDistrictList a emergelModules:Country;
                               rdfs:label "Districts of Israel" ;
-                              skos:prefLabel "Districts of Israel" .
+                              skos:prefLabel "Districts of Israel" ;
+                              rdfs:label "Districts of Israel"@en ;
+                              skos:prefLabel "Districts of Israel"@en ;
+                              rdfs:label "מחוזות ישראל"@he ;
+                              skos:prefLabel "מחוזות ישראל"@he ;
+                              rdfs:label "مناطق إسرائيل"@ar ;
+                              skos:prefLabel "مناطق إسرائيل"@ar .
   
   emergelModules:ILDistrictISOCodeList a emergelModules:Country;
-                                   rdfs:label "Israeli district ISO codes" ;
-                                   skos:prefLabel "Israeli district ISO codes" .
+                                   rdfs:label "ISO codes for the districts of Israel" ;
+                                   skos:prefLabel "ISO codes for the districts of Israel" ;
+                                   rdfs:label "ISO codes for the districts of Israel"@en ;
+                                   skos:prefLabel "ISO codes for the districts of Israel"@en ;
+                                   rdfs:label "ISO 3166-2:IL - מחוזות ישראל"@he ;
+                                   skos:prefLabel "ISO 3166-2:IL - מחוזות ישראל"@he ;
+                                   rdfs:label "ISO 3166-2:IL - مناطق إسرائيل"@ar ;
+                                   skos:prefLabel "ISO 3166-2:IL - مناطق إسرائيل"@ar .
+
+  emergelModules:ILDistrictFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the districts of Israel" ;
+                                   skos:prefLabel "FIPS codes for the districts of Israel" ;
+                                   rdfs:label "FIPS codes for the districts of Israel"@en ;
+                                   skos:prefLabel "FIPS codes for the districts of Israel"@en ;
+                                   rdfs:label "FIPS - מחוזות ישראל"@he ;
+                                   skos:prefLabel "FIPS - מחוזות ישראל"@he ;
+                                   rdfs:label "FIPS - مناطق إسرائيل"@ar ;
+                                   skos:prefLabel "FIPS - مناطق إسرائيل"@ar .
 
 }
 CONSTRUCT {
@@ -42,6 +65,7 @@ CONSTRUCT {
                   skos:altLabel ?altlabel1 ; 
                   skos:inScheme emergelModules:ILDistrictList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -50,5 +74,11 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:ILDistrictISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:ILDistrictFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }

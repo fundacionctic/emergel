@@ -12,10 +12,11 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?nuts3,?ellabel,?hylabel,?kulabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?nuts3,?ellabel,?hylabel,?kulabel,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("TR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("TR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("TR_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?trLabel = setLangTag(?region, "tr")
   LET ?elLabel = setLangTag(?ellabel, "el")
@@ -30,11 +31,23 @@ CONSTRUCT {
   
   emergelModules:TRProvinceList a emergelModules:Country;
                               rdfs:label "Provinces of Turkey" ;
-                              skos:prefLabel "Provinces of Turkey" .
+                              skos:prefLabel "Provinces of Turkey" ;
+                              rdfs:label "Provinces of Turkey"@en ;
+                              skos:prefLabel "Provinces of Turkey"@en ;
+                              rdfs:label "Provinces of Turkey"@tr ;
+                              skos:prefLabel "Provinces of Turkey"@tr .
   
   emergelModules:TRProvinceISOCodeList a emergelModules:Country;
-                                   rdfs:label "Turkey-province ISO codes" ;
-                                   skos:prefLabel "Turkey-province ISO codes" .
+                                   rdfs:label "ISO codes for the provinces of Turkey" ;
+                                   skos:prefLabel "ISO codes for the provinces of Turkey" ;
+                                   rdfs:label "ISO codes for the provinces of Turkey"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Turkey"@en .
+
+  emergelModules:TRProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of Turkey" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Turkey" ;
+                                   rdfs:label "FIPS codes for the provinces of Turkey"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Turkey"@en .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -58,6 +71,7 @@ CONSTRUCT {
                   skos:prefLabel ?kuLabel ;
                   skos:inScheme emergelModules:TRProvinceList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
                   skos:broader ?ISOResource ;
                   emergel:hasCode ?nut3Res.
 
@@ -83,5 +97,11 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:TRProvinceISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:TRProvinceFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
