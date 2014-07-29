@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altlabel,?rulabel,?note_uk,?note_ru,?note_en,?bglabel,?crhlabel,?ellabel,?rolabel,?ISOCode,?koatuu,?fips,?WesUk,?EasUk,?SouUk,?CenUk] IN horizontal 
+    MATCH [?regionCode,?region,?altlabel,?rulabel,?enlabel,?note_uk,?note_ru,?note_en,?bglabel,?crhlabel,?ellabel,?rolabel,?ISOCode,?koatuu,?fips,?WesUk,?EasUk,?SouUk,?CenUk] IN horizontal 
     
   LET ?regionResource = resource(concat("UA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("UA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -22,6 +22,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionLangLabel = setLangTag(?region, "uk")
   LET ?ukAltLangLabel = setLangTag(?altlabel, "uk-Latn")
   LET ?ruLangLabel = setLangTag(?rulabel, "ru")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?note_ukLang = setLangTag(?note_uk, "uk")
   LET ?note_ruLang = setLangTag(?note_ru, "ru")
   LET ?note_enLang = setLangTag(?note_en, "en")
@@ -53,19 +54,37 @@ CONSTRUCT {
   
   emergelModules:UARegionList a emergelModules:Country;
                               rdfs:label "Regions of Ukraine" ;
-                              skos:prefLabel "Regions of Ukraine" .
+                              skos:prefLabel "Regions of Ukraine" ;
+                              rdfs:label "Regions of Ukraine"@en ;
+                              skos:prefLabel "Regions of Ukraine"@en ;
+                              rdfs:label "Адміністративний устрій України"@uk ;
+                              skos:prefLabel "Адміністративний устрій України"@uk ;
+                              rdfs:label "Административное деление Украины"@ru ;
+                              skos:prefLabel "Административное деление Украины"@ru ;
+                              rdfs:label "Administratyvnyj ustrij Ukrajiny"@uk-Latn ;
+                              skos:prefLabel "Administratyvnyj ustrij Ukrajiny"@uk-Latn .
   
   emergelModules:UARegionISOCodeList a emergelModules:Country;
-                                   rdfs:label "Ukrainian region ISO codes" ;
-                                   skos:prefLabel "Ukrainian region ISO codes" .
+                                   rdfs:label "ISO codes for the administrative subdivisions of Ukraine" ;
+                                   skos:prefLabel "ISO codes for the administrative subdivisions of Ukraine" ;
+                                   rdfs:label "ISO codes for the administrative subdivisions of Ukraine"@en ;
+                                   skos:prefLabel "ISO codes for the administrative subdivisions of Ukraine"@en ;
+                                   rdfs:label "Адміністративний устрій України - ISO 3166-2:UA"@uk ;
+                                   skos:prefLabel "Адміністративний устрій України - ISO 3166-2:UA"@uk ;.
 
   emergelModules:UARegionFIPSCodeList a emergelModules:Country;
-                                   rdfs:label "Ukrainian region FIPS codes" ;
-                                   skos:prefLabel "Ukrainian region FIPS codes" .
+                                   rdfs:label "FIPS codes for the administrative subdivisions of Ukraine" ;
+                                   skos:prefLabel "FIPS codes for the administrative subdivisions of Ukraine" ;
+                                   rdfs:label "FIPS codes for the administrative subdivisions of Ukraine"@en ;
+                                   skos:prefLabel "FIPS codes for the administrative subdivisions of Ukraine"@en ;
+                                   rdfs:label "FIPS - Адміністративний устрій України"@uk ;
+                                   skos:prefLabel "FIPS - Адміністративний устрій України"@uk .
 
   emergelModules:UARegionKOATUUCodeList a emergelModules:Country;
                                    rdfs:label "Ukrainian region KOATUU codes"@en ;
                                    skos:prefLabel "Ukrainian region KOATUU codes"@en ;
+                                   rdfs:label "Ukrainian region KOATUU codes" ;
+                                   skos:prefLabel "Ukrainian region KOATUU codes" ;
                                    rdfs:label "Класифікатор об'єктів адміністративно-територіального устрою України (КОАТУУ)"@uk ;
                                    skos:prefLabel "Класифікатор об'єктів адміністративно-територіального устрою України (КОАТУУ)"@uk .
   
@@ -97,6 +116,9 @@ CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
                   skos:prefLabel ?regionLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?ruLangLabel ;
+                  skos:altLabel ?ukAltLangLabel ;
                   skos:note ?note_ukLang ;
                   skos:note ?note_ruLang ;
                   skos:note ?note_enLang ;
