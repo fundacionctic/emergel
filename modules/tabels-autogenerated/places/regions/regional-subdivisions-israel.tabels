@@ -12,16 +12,17 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altlabel,?arlabel,?altlabel1,?ISOCode,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?altlabel,?arlabel,?altlabel1,?ISOCode,?FIPSCode,?enlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("IL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("IL_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?region = setLangTag(?region, "he")
-  LET ?altlabel = setLangTag(?altlabel, "he-Latn")
-  LET ?arlabel = setLangTag(?arlabel, "ar")
-  LET ?altlabel1 = setLangTag(?altlabel1, "ar-Latn")
+  LET ?altLanglabel = setLangTag(?altlabel, "he-Latn")
+  LET ?arLanglabel = setLangTag(?arlabel, "ar")
+  LET ?altLanglabel1 = setLangTag(?altlabel1, "ar-Latn")
+  LET ?enLanglabel = setLangTag(?enlabel, "en")
 
 CONSTRUCT {
   
@@ -60,9 +61,10 @@ CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
                   skos:prefLabel ?region ;
-                  skos:prefLabel ?arlabel ;
-                  skos:altLabel ?altlabel ; 
-                  skos:altLabel ?altlabel1 ; 
+                  skos:prefLabel ?arLanglabel ;
+                  skos:prefLabel ?enLanglabel ;
+                  skos:altLabel ?altLanglabel ; 
+                  skos:altLabel ?altLanglabel1 ; 
                   skos:inScheme emergelModules:ILDistrictList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
