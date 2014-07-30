@@ -12,13 +12,15 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altlabel,?notehy,?noteen,?ISOCode] IN horizontal 
+    MATCH [?regionCode,?region,?altlabel,?notehy,?noteen,?ISOCode,?FIPSCode,?enlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("AM_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AM_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("AM_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
-  LET ?region = setLangTag(?region, "hy")
-  LET ?altlabel = setLangTag(?altlabel, "hy-Latn")
+  LET ?hyLangLabel = setLangTag(?region, "hy")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
+  LET ?altLangLabel = setLangTag(?altlabel, "hy-Latn")
   LET ?notehy = setLangTag(?notehy, "hy")
   LET ?noteen = setLangTag(?noteen, "en")
 
@@ -34,23 +36,33 @@ CONSTRUCT {
                               skos:prefLabel "Հայաստանի Հանրապետության վարչատարածքային բաժանում"@hy .
   
   emergelModules:AMProvinceISOCodeList a emergelModules:Country;
-                                   rdfs:label "Armenian province ISO codes" ;
-                                   skos:prefLabel "Armenian province ISO codes" ;
-                                   rdfs:label "Armenian province ISO codes"@en ;
-                                   skos:prefLabel "Armenian province ISO codes"@en ;
+                                   rdfs:label "ISO codes for the provinces of Armenia" ;
+                                   skos:prefLabel "ISO codes for the provinces of Armenia" ;
+                                   rdfs:label "ISO codes for the provinces of Armenia"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Armenia"@en ;
                                    rdfs:label "Հայաստանի Հանրապետության վարչատարածքային բաժանում: ԻՍՈ/ISO 3166-2:AM"@hy ;
                                    skos:prefLabel "Հայաստանի Հանրապետության վարչատարածքային բաժանում: ԻՍՈ/ISO 3166-2:AM"@hy .
+
+  emergelModules:AMProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of Armenia" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Armenia" ;
+                                   rdfs:label "FIPS codes for the provinces of Armenia"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Armenia"@en ;
+                                   rdfs:label "Հայաստանի Հանրապետության վարչատարածքային բաժանում: ՖԻՊՍ/FIPS"@hy ;
+                                   skos:prefLabel "Հայաստանի Հանրապետության վարչատարածքային բաժանում: ՖԻՊՍ/FIPS"@hy .
 
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
-                  skos:prefLabel ?region ;
-                  skos:altLabel ?altlabel ; 
+                  skos:prefLabel ?hyLangLabel ;
+                  skos:altLabel ?altLangLabel ; 
+                  skos:prefLabel ?enLangLabel ; 
                   skos:note ?notehy ; 
                   skos:note ?noteen ;
                   skos:inScheme emergelModules:AMProvinceList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -59,5 +71,11 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:AMProvinceISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:AMProvinceFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
