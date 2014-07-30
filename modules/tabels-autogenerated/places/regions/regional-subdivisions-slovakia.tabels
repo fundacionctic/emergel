@@ -100,8 +100,8 @@ CONSTRUCT {
                   emergel:codeOf ?regionResource .
 
   ?FIPSCodeResource a skos:Concept;
-                  rdfs:label ?regionCode ;
-                  skos:prefLabel ?regionCode ; 
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:SKRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .                 
 }
