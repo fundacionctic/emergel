@@ -12,19 +12,21 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altlabel,?rulabel,?altlabel1,?notebe,?noteru,?noteen,?ISOCode,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?altlabel,?rulabel,?enlabel,?uklabel,?altlabel1,?notebe,?noteru,?noteen,?ISOCode,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("BY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("BY_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?region = setLangTag(?region, "be")
-  LET ?altlabel = setLangTag(?altlabel, "be-Latn")
-  LET ?rulabel = setLangTag(?rulabel, "ru")
-  LET ?altlabel1 = setLangTag(?altlabel1, "ru")
-  LET ?notebe = setLangTag(?notebe, "be")
-  LET ?noteru = setLangTag(?noteru, "ru")
-  LET ?noteen = setLangTag(?noteen, "en")
+  LET ?altLanglabel = setLangTag(?altlabel, "be-Latn")
+  LET ?ruLanglabel = setLangTag(?rulabel, "ru")
+  LET ?enLanglabel = setLangTag(?enlabel, "en")
+  LET ?ukLanglabel = setLangTag(?uklabel, "uk")
+  LET ?altLanglabel1 = setLangTag(?altlabel1, "ru")
+  LET ?noteLangbe = setLangTag(?notebe, "be")
+  LET ?noteLangru = setLangTag(?noteru, "ru")
+  LET ?noteLangen = setLangTag(?noteen, "en")
 
 
 CONSTRUCT {
@@ -37,7 +39,9 @@ CONSTRUCT {
                               rdfs:label "Административное деление Белоруссии"@ru ;
                               skos:prefLabel "Административное деление Белоруссии"@ru ;
                               rdfs:label "Адміністрацыйны падзел Беларусі"@be ;
-                              skos:prefLabel "Адміністрацыйны падзел Беларусі"@be .
+                              skos:prefLabel "Адміністрацыйны падзел Беларусі"@be ;
+                              rdfs:label "Адміністративно-територіальний поділ Білорусі "@uk ;
+                              skos:prefLabel "Адміністративно-територіальний поділ Білорусі "@uk .
   
   emergelModules:BYProvinceISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Belarus" ;
@@ -65,12 +69,14 @@ CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
                   skos:prefLabel ?region ;
-                  skos:prefLabel ?rulabel ;
-                  skos:altLabel ?altlabel ; 
-                  skos:altLabel ?altlabel1 ; 
-                  skos:note ?notebe ; 
-                  skos:note ?noteru ; 
-                  skos:note ?noteen ;
+                  skos:prefLabel ?ruLanglabel ;
+                  skos:prefLabel ?enLanglabel ;
+                  skos:prefLabel ?ukLanglabel ;
+                  skos:altLabel ?altLanglabel ; 
+                  skos:altLabel ?altLanglabel1 ; 
+                  skos:note ?noteLangbe ; 
+                  skos:note ?noteLangru ; 
+                  skos:note ?noteLangen ;
                   skos:inScheme emergelModules:BYProvinceList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
