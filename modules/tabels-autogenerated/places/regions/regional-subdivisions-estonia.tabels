@@ -33,15 +33,19 @@ CONSTRUCT {
                               rdfs:label "Counties of Estonia"@en ;
                               skos:prefLabel "Counties of Estonia"@en ;
                               rdfs:label "Eesti maakonnad"@et ;
-                              skos:prefLabel "Eesti maakonnad"@et .
+                              skos:prefLabel "Eesti maakonnad"@et ;
+                              rdfs:label "Административное деление Эстонии"@ru ;
+                              skos:prefLabel "Административное деление Эстонии"@ru .
   
   emergelModules:EECountyISOCodeList a emergelModules:Country;
-                                   rdfs:label "Eesti maakondade ISO 3166-2 koodid"@et ;
-                                   skos:prefLabel "Eesti maakondade ISO 3166-2 koodid"@et ;
+                                   rdfs:label "Eesti maakondade - ISO 3166-2 koodid"@et ;
+                                   skos:prefLabel "Eesti maakondade - ISO 3166-2 koodid"@et ;
                                    rdfs:label "ISO codes for the counties of Estonia"@en ;
                                    skos:prefLabel "ISO codes for the counties of Estonia"@en ;
                                    rdfs:label "ISO codes for the counties of Estonia" ;
-                                   skos:prefLabel "ISO codes for the counties of Estonia" .
+                                   skos:prefLabel "ISO codes for the counties of Estonia" ;
+                                   rdfs:label "Административное деление Эстонии: ISO 3166-2:EE"@ru ;
+                                   skos:prefLabel "Административное деление Эстонии: ISO 3166-2:EE"@ru .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
