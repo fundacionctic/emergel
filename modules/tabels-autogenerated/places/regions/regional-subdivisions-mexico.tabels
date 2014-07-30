@@ -56,6 +56,8 @@ CONSTRUCT {
   emergelModules:MXStatesList a emergelModules:Country;
                               rdfs:label "States of Mexico"@en ;
                               skos:prefLabel "States of Mexico"@en ;
+                              rdfs:label "States of Mexico" ;
+                              skos:prefLabel "States of Mexico" ;
                               rdfs:label "Estados de México"@es ;
                               skos:prefLabel "Estados de México"@es ;                              
                               rdfs:label "Mēxihco ītlahtohcāyōhuān"@nah ;
@@ -63,11 +65,15 @@ CONSTRUCT {
   
   emergelModules:MXStatesISOCodeList a emergelModules:Country;
                                    rdfs:label "States of Mexico ISO codes"@en ;
-                                   skos:prefLabel "States of Mexico ISO codes"@en .
+                                   skos:prefLabel "States of Mexico ISO codes"@en ;
+                                   rdfs:label "States of Mexico ISO codes"@ ;
+                                   skos:prefLabel "States of Mexico ISO codes"@ .
   
   emergelModules:MXStatesFIPSCodeList a emergelModules:Country;
                                    rdfs:label "States of Mexico FIPS codes"@en ;
-                                   skos:prefLabel "States of Mexico FIPS codes"@en .
+                                   skos:prefLabel "States of Mexico FIPS codes"@en ;
+                                   rdfs:label "States of Mexico FIPS codes" ;
+                                   skos:prefLabel "States of Mexico FIPS codes" .
   
   emergelModules:FIPSCountryCodeList a emergelModules:Country;
                                    rdfs:label "FIPS country codes"@en ;

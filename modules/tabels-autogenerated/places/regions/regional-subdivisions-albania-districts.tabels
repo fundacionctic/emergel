@@ -14,9 +14,9 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?provinceCode,?province,?regionCode,?ISOCode,?sqaltlabel,?ellabel,?mklabel] IN horizontal 
     
-  LET ?provinceResource = resource(concat("AL_DISTRICT_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
-  LET ?provinceCodeResource = resource(concat("AL_DISTRICT_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
-  LET ?regionResource = resource(concat("AL_COUNTY_AL_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?provinceResource = resource(concat("AL_DIVISION_LEVEL_2_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("ALAL_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("AL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?sqLabel = setLangTag(?province, "sq")
   LET ?sqaltLabel = setLangTag(?sqaltlabel, "sq")
@@ -30,11 +30,21 @@ CONSTRUCT {
   
   emergelModules:ALDistrictList a emergelModules:Country;
                               rdfs:label "Albanian districts" ;
-                              skos:prefLabel "Albanian districts" .
+                              skos:prefLabel "Albanian districts" ;
+                              rdfs:label "Albanian districts"@en ;
+                              skos:prefLabel "Albanian districts"@en ;
+                              rdfs:label "Rrethet e Shqipërisë"@sq ;
+                              skos:prefLabel "Rrethet e Shqipërisë"@sq ;
+                              rdfs:label "Окрузи во Албанија"@mk ;
+                              skos:prefLabel "Окрузи во Албанија"@mk .
   
   emergelModules:ALDistrictISOCodeList a emergelModules:Country;
                                    rdfs:label "Albanian district ISO codes" ;
-                                   skos:prefLabel "Albanian district ISO codes" .
+                                   skos:prefLabel "Albanian district ISO codes" ;
+                                   rdfs:label "Albanian district ISO codes"@en ;
+                                   skos:prefLabel "Albanian district ISO codes"@en ;
+                                   rdfs:label "ISO 3166-2:AL kodet - Rrethet e Shqipërisë"@sq ;
+                                   skos:prefLabel "ISO 3166-2:AL kodet - Rrethet e Shqipërisë"@sq .
 }
 CONSTRUCT {
   ?provinceResource a skos:Concept;
