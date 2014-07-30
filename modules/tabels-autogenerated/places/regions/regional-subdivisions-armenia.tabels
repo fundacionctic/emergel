@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altlabel,?notehy,?noteen,?ISOCode,?FIPSCode,?enlabel] IN horizontal 
+    MATCH [?regionCode,?region,?altlabel,?notehy,?noteen,?ISOCode,?FIPSCode,?enlabel,?azlabel,?rulabel] IN horizontal 
     
   LET ?regionResource = resource(concat("AM_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AM_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -20,6 +20,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?hyLangLabel = setLangTag(?region, "hy")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
+  LET ?azLangLabel = setLangTag(?azlabel, "az")
+  LET ?ruLangLabel = setLangTag(?rulabel, "ru")
   LET ?altLangLabel = setLangTag(?altlabel, "hy-Latn")
   LET ?notehy = setLangTag(?notehy, "hy")
   LET ?noteen = setLangTag(?noteen, "en")
@@ -33,7 +35,9 @@ CONSTRUCT {
                               rdfs:label "Regions of Armenia"@en ;
                               skos:prefLabel "Regions of Armenia"@en ;
                               rdfs:label "Հայաստանի Հանրապետության վարչատարածքային բաժանում"@hy ;
-                              skos:prefLabel "Հայաստանի Հանրապետության վարչատարածքային բաժանում"@hy .
+                              skos:prefLabel "Հայաստանի Հանրապետության վարչատարածքային բաժանում"@hy ;
+                              rdfs:label "Ermənistan Respublikasının inzibati-ərazi bölgüsü"@az ;
+                              skos:prefLabel "Ermənistan Respublikasının inzibati-ərazi bölgüsü"@az .
   
   emergelModules:AMProvinceISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Armenia" ;
@@ -56,8 +60,10 @@ CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
                   skos:prefLabel ?hyLangLabel ;
-                  skos:altLabel ?altLangLabel ; 
-                  skos:prefLabel ?enLangLabel ; 
+                  skos:altLabel ?altLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?azLangLabel ;
+                  skos:prefLabel ?ruLangLabel ;
                   skos:note ?notehy ; 
                   skos:note ?noteen ;
                   skos:inScheme emergelModules:AMProvinceList;
