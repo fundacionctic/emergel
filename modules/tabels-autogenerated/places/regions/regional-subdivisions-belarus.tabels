@@ -12,10 +12,11 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altlabel,?rulabel,?altlabel1,?notebe,?noteru,?noteen,?ISOCode] IN horizontal 
+    MATCH [?regionCode,?region,?altlabel,?rulabel,?altlabel1,?notebe,?noteru,?noteen,?ISOCode,?FIPSCode] IN horizontal 
     
-  LET ?regionResource = resource(concat("BY_PROVINCE_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("BY_PROVINCE_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("BY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("BY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("BY_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?region = setLangTag(?region, "be")
   LET ?altlabel = setLangTag(?altlabel, "be-Latn")
@@ -30,13 +31,36 @@ CONSTRUCT {
   
   emergelModules:BYProvinceList a emergelModules:Country;
                               rdfs:label "Provinces of Belarus" ;
-                              skos:prefLabel "Provinces of Belarus" .
+                              skos:prefLabel "Provinces of Belarus" ;
+                              rdfs:label "Provinces of Belarus"@en ;
+                              skos:prefLabel "Provinces of Belarus"@en ;
+                              rdfs:label "Административное деление Белоруссии"@ru ;
+                              skos:prefLabel "Административное деление Белоруссии"@ru ;
+                              rdfs:label "Адміністрацыйны падзел Беларусі"@be ;
+                              skos:prefLabel "Адміністрацыйны падзел Беларусі"@be .
   
   emergelModules:BYProvinceISOCodeList a emergelModules:Country;
-                                   rdfs:label "Belarussian province ISO codes" ;
-                                   skos:prefLabel "Belarussian province ISO codes" .
+                                   rdfs:label "ISO codes for the provinces of Belarus" ;
+                                   skos:prefLabel "ISO codes for the provinces of Belarus" ;
+                                   rdfs:label "ISO codes for the provinces of Belarus"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Belarus"@en ;
+                                   rdfs:label "ISO 3166-2:BY - Геакоды другога ўзроўня"@be ;
+                                   skos:prefLabel "ISO 3166-2:BY - Геакоды другога ўзроўня"@be ;
+                                   rdfs:label "ISO 3166-2:BY - Геокоды Белорусии"@ru ;
+                                   skos:prefLabel "ISO 3166-2:BY - Геокоды Белорусии"@ru .
+
+  emergelModules:BYProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of Belarus" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Belarus" ;
+                                   rdfs:label "FIPS codes for the provinces of Belarus"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Belarus"@en ;
+                                   rdfs:label "FIPS - Геакоды другога ўзроўня"@be ;
+                                   skos:prefLabel "FIPS - Геакоды другога ўзроўня"@be ;
+                                   rdfs:label "FIPS - Геокоды Белорусии"@ru ;
+                                   skos:prefLabel "FIPS - Геокоды Белорусии"@ru .
 
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -49,6 +73,7 @@ CONSTRUCT {
                   skos:note ?noteen ;
                   skos:inScheme emergelModules:BYProvinceList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -56,6 +81,12 @@ CONSTRUCT {
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:BYProvinceFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:BYProvinceISOCodeList;
                   emergel:codeOf ?regionResource .
 }
