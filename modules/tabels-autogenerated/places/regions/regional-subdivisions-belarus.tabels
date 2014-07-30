@@ -87,12 +87,12 @@ CONSTRUCT {
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
-                  skos:inScheme emergelModules:BYProvinceFIPSCodeList;
+                  skos:inScheme emergelModules:BYProvinceISOCodeList;
                   emergel:codeOf ?regionResource .
 
-  ?regionCodeResource a skos:Concept;
+  ?regionFIPSCodeResource a skos:Concept;
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
-                  skos:inScheme emergelModules:BYProvinceISOCodeList;
+                  skos:inScheme emergelModules:BYProvinceFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
