@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?kaaltlabel,?en,?ab,?hy,?az,?os,?noteen,?ISOCode,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?kaaltlabel,?en,?ab,?hy,?az,?os,?ru,?noteen,?ISOCode,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("GE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -25,6 +25,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?azLangLabel = setLangTag(?az, "az")
   LET ?enLangLabel = setLangTag(?en, "en")
   LET ?osLangLabel = setLangTag(?os, "os")
+  LET ?ruLangLabel = setLangTag(?ru, "ru")
   LET ?noteenLangLabel = setLangTag(?noteen, "en")
 
 
@@ -46,7 +47,9 @@ CONSTRUCT {
                               rdfs:label "საქართველოს ტერიტორიული მოწყობა"@ka ;
                               skos:prefLabel "საქართველოს ტერიტორიული მოწყობა"@ka ;
                               rdfs:label "sakartvelos t’erit’oriuli mots’q’oba"@ka-Latn ;
-                              skos:prefLabel "sakartvelos t’erit’oriuli mots’q’oba"@ka-Latn .
+                              skos:prefLabel "sakartvelos t’erit’oriuli mots’q’oba"@ka-Latn ;
+                              rdfs:label "Административно-территориальное деление Грузии"@ru ;
+                              skos:prefLabel "Административно-территориальное деление Грузии"@ru .
   
   emergelModules:GERegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Georgia" ;
@@ -70,6 +73,7 @@ CONSTRUCT {
                   skos:prefLabel ?azLangLabel ;
                   skos:prefLabel ?osLangLabel ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?ruLangLabel ;
                   skos:note ?noteenLangLabel ;
                   skos:inScheme emergelModules:GERegionList;
                   emergel:hasCode ?regionCodeResource ;
