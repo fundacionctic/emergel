@@ -23,6 +23,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?srLangLabel = setLangTag(?srlabel, "sr")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?note_enLang = setLangTag(?note_en, "en")
+  LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
+  LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
+  LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
 
   WHEN not matches (?bglabel, "") DO
   LET ?bgLangLabel = setLangTag(?bglabel, "bg")
@@ -66,6 +69,18 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the departments of Romania"@ro ;
                                    rdfs:label "FIPS codes for the departments of Romania"@hu ;
                                    skos:prefLabel "FIPS codes for the departments of Romania"@hu .
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -79,6 +94,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:RODepartmentList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?nut3Res ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -89,11 +105,29 @@ CONSTRUCT {
                   skos:inScheme emergelModules:RODepartmentISOCodeList;
                   emergel:codeOf ?regionResource .
 
-  ?regionCodeResource a skos:Concept;
+  ?regionFIPSCodeResource a skos:Concept;
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:RODepartmentFIPSCodeList;
                   emergel:codeOf ?regionResource .
+
+
+  ?nut3Res a skos:Concept;
+           emergel:codeOf ?regionResource ;
+           skos:inScheme emergelModules:NUTS3CodeList ;
+           skos:broader ?nut2Res ;
+           skos:broader ?nut1Res ;
+           emergel:codeOf ?regionResource .
+  
+  ?nut2Res a skos:Concept;
+           skos:narrower ?nut3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           skos:broader ?nut1Res .
+
+  ?nut1Res a skos:Concept;
+           skos:narrower ?nut3Res ;
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           skos:narrower ?nut2Res .
 }
 
 CONSTRUCT {
