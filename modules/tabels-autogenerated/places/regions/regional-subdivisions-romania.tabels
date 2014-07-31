@@ -27,13 +27,14 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
 
+  {
   WHEN not matches (?bglabel, "") DO
   LET ?bgLangLabel = setLangTag(?bglabel, "bg")
-
+;
   WHEN not matches (?delabel, "") DO
   LET ?deLangLabel = setLangTag(?delabel, "de")
 
-
+}
     
 
 CONSTRUCT {
