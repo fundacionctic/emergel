@@ -38,7 +38,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 CONSTRUCT {
   
-  emergelModules:RODepartmentList a emergelModules:Country;
+  emergelModules:ROCountyList a emergelModules:Country;
                               rdfs:label "Counties of Romania"@en ;
                               skos:prefLabel "Counties of Romania"@en ;
                               rdfs:label "Counties of Romania" ;
@@ -50,7 +50,7 @@ CONSTRUCT {
                               rdfs:label "Kreise Rumäniens"@de ;
                               skos:prefLabel "Kreise Rumäniens"@de .
   
-  emergelModules:RODepartmentISOCodeList a emergelModules:Country;
+  emergelModules:ROCountyISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the counties of Romania" ;
                                    skos:prefLabel "ISO codes for the counties of Romania" ;
                                    rdfs:label "ISO codes for the counties of Romania"@en ;
@@ -60,7 +60,7 @@ CONSTRUCT {
                                    rdfs:label "Földrajzi kódokat ISO 3166-2:RO (Megyék)"@hu ;
                                    skos:prefLabel "Földrajzi kódokat ISO 3166-2:RO (Megyék)"@hu .
 
-  emergelModules:RODepartmentFIPSCodeList a emergelModules:Country;
+  emergelModules:ROCountyFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the departments of Romania" ;
                                    skos:prefLabel "FIPS codes for the departments of Romania" ;
                                    rdfs:label "FIPS codes for the departments of Romania"@en ;
@@ -91,7 +91,7 @@ CONSTRUCT {
                   skos:note ?note_enLang ;
                   skos:prefLabel ?huLangLabel ;
                   skos:prefLabel ?srLangLabel ;
-                  skos:inScheme emergelModules:RODepartmentList;
+                  skos:inScheme emergelModules:ROCountyList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
                   emergel:hasCode ?nut3Res ;
@@ -102,13 +102,13 @@ CONSTRUCT {
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
-                  skos:inScheme emergelModules:RODepartmentISOCodeList;
+                  skos:inScheme emergelModules:ROCountyISOCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionFIPSCodeResource a skos:Concept;
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
-                  skos:inScheme emergelModules:RODepartmentFIPSCodeList;
+                  skos:inScheme emergelModules:ROCountyFIPSCodeList;
                   emergel:codeOf ?regionResource .
 
 
@@ -116,8 +116,7 @@ CONSTRUCT {
            emergel:codeOf ?regionResource ;
            skos:inScheme emergelModules:NUTS3CodeList ;
            skos:broader ?nut2Res ;
-           skos:broader ?nut1Res ;
-           emergel:codeOf ?regionResource .
+           skos:broader ?nut1Res .
   
   ?nut2Res a skos:Concept;
            skos:narrower ?nut3Res ;
