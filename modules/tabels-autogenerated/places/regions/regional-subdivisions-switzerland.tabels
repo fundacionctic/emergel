@@ -12,10 +12,11 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?de,?fr,?it,?rm,?nuts1,?nuts2,?nuts3] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?de,?fr,?it,?rm,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("CH_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CH_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("CH_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
 
   LET ?deLangLabel = setLangTag(?de, "de")
@@ -32,11 +33,39 @@ CONSTRUCT {
   
   emergelModules:CHCantonList a emergelModules:Country;
                               rdfs:label "Cantons of Switzerland" ;
-                              skos:prefLabel "Cantons of Switzerland" .
+                              skos:prefLabel "Cantons of Switzerland" ;
+                              rdfs:label "Cantons of Switzerland"@en ;
+                              skos:prefLabel "Cantons of Switzerland"@en ;
+                              rdfs:label "Schweizer Kantone"@de ;
+                              skos:prefLabel "Schweizer Kantone"@de ;
+                              rdfs:label "Cantoni della Svizzera"@it ;
+                              skos:prefLabel "Cantoni della Svizzera"@it ;
+                              rdfs:label "Cantons de la Suisse"@fr ;
+                              skos:prefLabel "Cantons de la Suisse"@fr ;
+                              rdfs:label "Chantuns da la Svizra"@rm ;
+                              skos:prefLabel "Chantuns da la Svizra"@rm ;
+                              rdfs:label "Schweiza Kantone"@bar ;
+                              skos:prefLabel "Schweiza Kantone"@bar .
   
   emergelModules:CHCantonISOCodeList a emergelModules:Country;
-                                   rdfs:label "Switzerland canton ISO codes" ;
-                                   skos:prefLabel "Switzerland canton ISO codes" .
+                                   rdfs:label "ISO codes for the cantons of Switzerland" ;
+                                   skos:prefLabel "ISO codes for the cantons of Switzerland" ;
+                                   rdfs:label "ISO codes for the cantons of Switzerland"@en ;
+                                   skos:prefLabel "ISO codes for the cantons of Switzerland"@en ;
+                                   rdfs:label "Codes ISO des cantons de la Suisse"@fr ;
+                                   skos:prefLabel "Codes ISO des cantons de la Suisse"@fr ;
+                                   rdfs:label "Codici ISO dei cantoni della Svizzera"@it ;
+                                   skos:prefLabel "Codici ISO dei cantoni della Svizzera"@it .
+
+  emergelModules:CHCantonFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the cantons of Switzerland" ;
+                                   skos:prefLabel "FIPS codes for the cantons of Switzerland" ;
+                                   rdfs:label "FIPS codes for the cantons of Switzerland"@en ;
+                                   skos:prefLabel "FIPS codes for the cantons of Switzerland"@en ;
+                                   rdfs:label "Codes FIPS des cantons de la Suisse"@fr ;
+                                   skos:prefLabel "Codes FIPS des cantons de la Suisse"@fr ;
+                                   rdfs:label "Codici FIPS dei cantoni della Svizzera"@it ;
+                                   skos:prefLabel "Codici FIPS dei cantoni della Svizzera"@it .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -60,6 +89,7 @@ CONSTRUCT {
                   skos:prefLabel ?deLangLabel ;
                   skos:inScheme emergelModules:CHCantonList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource ;
                   emergel:hasCode ?nut3Res .
 
@@ -85,5 +115,11 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:CHCantonISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:CHCantonFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
