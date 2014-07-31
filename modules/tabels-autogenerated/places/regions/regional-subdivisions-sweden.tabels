@@ -12,13 +12,15 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?selabel,?altCode,?nuts1,?nuts2,?nuts3] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?selabel,?altCode,?nuts1,?nuts2,?nuts3,?FIPSCode,?enlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("SE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("SE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("SE_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?svLabel = setLangTag(?region, "sv")
   LET ?seLabel = setLangTag(?selabel, "se")
+  LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
@@ -35,8 +37,21 @@ CONSTRUCT {
                               skos:prefLabel "Counties of Sweden"@en .
   
   emergelModules:SERegionISOCodeList a emergelModules:Country;
-                                   rdfs:label "Swedish-county ISO codes" ;
-                                   skos:prefLabel "Swedish-county ISO codes" .
+                                   rdfs:label "ISO codes for the counties of Sweden" ;
+                                   skos:prefLabel "ISO codes for the counties of Sweden" ;
+                                   rdfs:label "ISO codes for the counties of Sweden"@en ;
+                                   skos:prefLabel "ISO codes for the counties of Sweden"@en ;
+                                   rdfs:label "ISO 3166-2-koderna för Sverige"@sv ;
+                                   skos:prefLabel "ISO 3166-2-koderna för Sverige"@sv .
+
+
+   emergelModules:SERegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the counties of Sweden" ;
+                                   skos:prefLabel "FIPS codes for the counties of Sweden" ;
+                                   rdfs:label "FIPS codes for the counties of Sweden"@en ;
+                                   skos:prefLabel "FIPS codes for the counties of Sweden"@en ;
+                                   rdfs:label "FIPS-koderna för Sverige"@sv ;
+                                   skos:prefLabel "FIPS-koderna för Sverige"@sv .                                 
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -56,8 +71,10 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?svLabel ;
                   skos:prefLabel ?seLabel ;
+                  skos:prefLabel ?enLabel ;
                   skos:inScheme emergelModules:SERegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource ;
                   emergel:hasCode ?nut3Res .
 
@@ -84,5 +101,12 @@ CONSTRUCT {
                   skos:prefLabel ?regionCode ; 
                   skos:altLabel ?altCode ;
                   skos:inScheme emergelModules:SERegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:altLabel ?altCode ;
+                  skos:inScheme emergelModules:SERegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
