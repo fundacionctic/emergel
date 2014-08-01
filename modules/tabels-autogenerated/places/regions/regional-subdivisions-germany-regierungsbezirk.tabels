@@ -1,0 +1,114 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsDEU/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsDEU/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?destatisCode,?regierungsbezirk,?capital,?capitalCode,?regionCode,?ISOCode,?nuts2,?en,?bar,?gsw,?ksh,?nl,?pfl] IN horizontal 
+    
+  LET ?regionResource = resource(concat("DE_DIVISION_LEVEL_2_",replace(?destatisCode,"-","_")),emergelModules)
+  LET ?regionDestatisCodeResource = resource(concat("DE_DIVISION_LEVEL_1_DESTATIS_CODE_",replace(?destatisCode,"-","_")),emergelModules)
+  LET ?regionSupResource = resource(concat("DE_DIVISION_LEVEL_1_DE_",?regionCode),emergelModules)
+  LET ?nut2Res = resource(?nuts2, nuts)
+  LET ?capitalResource = resource(concat("DE_PLACE_",replace(?capitalCode," ","_")),emergelModules)
+  LET ?capitalCodeResource = resource(concat("DE_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?deLabel = setLangTag(?regierungsbezirk, "de")
+  LET ?enLabel = setLangTag(?en, "en")
+  
+  
+    
+CONSTRUCT {
+  
+  emergelModules:DERegierungsbezirkList a emergelModules:Country;
+                              rdfs:label "States of Germany" ;
+                              skos:prefLabel "States of Germany" ;
+                              rdfs:label "States of Germany"@en ;
+                              skos:prefLabel "States of Germany"@en ;
+                              rdfs:label "Regierungsbezirke in Deutschland"@de ;
+                              skos:prefLabel "Regierungsbezirke in Deutschland"@de ;
+                              rdfs:label "Regierungsbezirk en Dütschland"@ksh ;
+                              skos:prefLabel "Regierungsbezirk en Dütschland"@ksh ;
+                              rdfs:label "Regiarungsbeziak in Deitschland"@bar ;
+                              skos:prefLabel "Regiarungsbeziak in Deitschland"@bar ;
+                              rdfs:label "Lischt vu dr Regierigsbezirk"@gsw ;
+                              skos:prefLabel "Lischt vu dr Regierigsbezirk"@gsw ;
+                              rdfs:label "Regierungsb'ziage in Daitschlond"@pfl ;
+                              skos:prefLabel "Regierungsb'ziage in Daitschlond"@pfl ;
+                              rdfs:label "Regierungsbezirke in Duitsland"@nl ;
+                              skos:prefLabel "Regierungsbezirke in Duitsland"@nl .
+  
+  emergelModules:DERegierungsbezirkDestatisCodeList a emergelModules:Country;
+                                   rdfs:label "Destatis codes for the Regierungsbezirke of Germany"@en ;
+                                   skos:prefLabel "Destatis codes for the Regierungsbezirke of Germany"@en ;
+                                   rdfs:label "Destatis-Codes fia Regiarungsbeziak in Deitschland"@bar ;
+                                   skos:prefLabel "Destatis-Codes fia Regiarungsbeziak in Deitschland"@bar ;
+                                   rdfs:label "Liste der Destatis-Codes für Regierungsbezirke in Deutschland"@de ;
+                                   skos:prefLabel "Liste der Destatis-Codes für Regierungsbezirke in Deutschland"@de .
+
+  emergelModules:DEPlacesList a emergelModules:Country;
+                                   rdfs:label "Places of Germany"@en ;
+                                   skos:prefLabel "Places of Germany"@en .
+  
+  emergelModules:DEPlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for places in Germany"@en ;
+                                   skos:prefLabel "UN/LOCODEs for places in Germany"@en ;
+                                   rdfs:label "UN/LOCODEs for places in Germany" ;
+                                   skos:prefLabel "UN/LOCODEs for places in Germany" .
+
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   rdfs:label "Liste der NUTS-Regionen 2"@de ;
+                                   skos:prefLabel "Liste der NUTS-Regionen 2"@de .
+
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?regierungsbezirk ;
+                  skos:prefLabel ?regierungsbezirk ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:inScheme emergelModules:DEStateList;
+                  skos:broader ?ISOResource ;
+                  emergel:capital ?capitalResource ;
+                  skos:narrower ?capitalResource ;
+                  emergel:hasCode ?regionDestatisCodeResource ;
+                  emergel:hasCode ?nut2Res ;
+                  skos:broader ?regionSupResource .
+  
+  ?regionSupResource skos:narrower ?regionResource .
+
+  ?capitalResource a skos:Concept ;
+                   rdfs:label ?capital ;
+                   skos:prefLabel ?capital ;
+                   emergel:hasCode ?capitalCodeResource ;
+                   skos:inScheme emergelModules:DEPlacesList ;
+                   skos:broader ?regionResource .
+  
+  ?capitalCodeResource a skos:Concept ;
+                   rdfs:label ?capitalCode ;
+                   skos:prefLabel ?capitalCode ;
+                   emergel:codeOf ?capitalResource ;
+                   skos:inScheme emergelModules:DEPlacesLOCODEList .
+
+
+  ?regionDestatisCodeResource a skos:Concept;
+                  rdfs:label ?destatisCode ;
+                  skos:prefLabel ?destatisCode ; 
+                  skos:inScheme emergelModules:DERegierungsbezirkDestatisCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?nut2Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS2CodeList .
+
+}
