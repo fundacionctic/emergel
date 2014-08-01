@@ -42,7 +42,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?yiLangLabel = setLangTag(?yilabel, "yi")
 
 when not matches (?nuts2,"") do 
-LET ?nut2Res = resource(?nuts2, nuts)
+LET ?nuts2Res = resource(?nuts2, nuts)
   
     
 CONSTRUCT {
@@ -203,7 +203,7 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-?nut2Res a skos:Concept;
+?nuts2Res a skos:Concept;
            skos:inScheme emergelModules:NUTS2CodeList ;
            emergel:codeOf ?regionResource .
 
