@@ -26,6 +26,22 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLabel = setLangTag(?en, "en")
   LET ?noteLangen = setLangTag(?noteen, "en")
   
+{
+  WHEN not matches (?bar, "") DO
+  LET ?barLangLabel = setLangTag(?bar, "bar")
+;
+  WHEN not matches (?gsw, "") DO
+  LET ?gswLangLabel = setLangTag(?gsw, "gsw")
+;
+  WHEN not matches (?ksh, "") DO
+  LET ?kshLangLabel = setLangTag(?ksh, "ksh")
+;
+  WHEN not matches (?pfl, "") DO
+  LET ?pflLangLabel = setLangTag(?pfl, "pfl")
+;
+  WHEN not matches (?nl, "") DO
+  LET ?nlLangLabel = setLangTag(?nl, "nl")
+}
   
     
 CONSTRUCT {
@@ -113,4 +129,24 @@ CONSTRUCT {
   ?nut2Res a skos:Concept;
            skos:inScheme emergelModules:NUTS2CodeList .
 
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?barLangLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?gswLangLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?nlLangLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?pflLangLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?kshLangLabel .
 }
