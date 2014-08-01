@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?destatisCode,?regierungsbezirk,?capital,?capitalCode,?regionCode,?ISOCode,?nuts2,?en,?bar,?gsw,?ksh,?nl,?pfl] IN horizontal 
+    MATCH [?destatisCode,?regierungsbezirk,?capital,?capitalCode,?regionCode,?ISOCode,?nuts2,?noteen,?en,?bar,?gsw,?ksh,?nl,?pfl] IN horizontal 
     
   LET ?regionResource = resource(concat("DE_DIVISION_LEVEL_2_",replace(?destatisCode,"-","_")),emergelModules)
   LET ?regionDestatisCodeResource = resource(concat("DE_DIVISION_LEVEL_2_DESTATIS_CODE_",replace(?destatisCode,"-","_")),emergelModules)
@@ -24,6 +24,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?deLabel = setLangTag(?regierungsbezirk, "de")
   LET ?enLabel = setLangTag(?en, "en")
+  LET ?noteLangen = setLangTag(?noteen, "en")
   
   
     
@@ -78,6 +79,7 @@ CONSTRUCT {
                   rdfs:label ?regierungsbezirk ;
                   skos:prefLabel ?regierungsbezirk ; 
                   skos:prefLabel ?enLabel ;
+                  skos:note ?noteLangen ;
                   skos:inScheme emergelModules:DEStateList;
                   skos:broader ?ISOResource ;
                   emergel:capital ?capitalResource ;
