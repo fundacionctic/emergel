@@ -16,7 +16,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/china/
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?notation, ?district, ?altLabel, ?be, ?bxr, ?uk, ?av, ?de, ?el, ?en, ?eo, ?fi, ?fr, ?he, ?hy, ?hylatn, ?ka, ?kalatn, ?myv, ?sah, ?tt, ?uz, ?vep, ?area, ?population, ?nSubdivisions, ?capital, ?capitalCode] IN horizontal 
     
-  LET ?regionResource = resource(concat("RU_FEDERAL_DISTRICT",?notation),emergelModules)
+  LET ?regionResource = resource(concat("RU_FEDERAL_DISTRICT_",?notation),emergelModules)
   LET ?ISOResource = resource("RUS",euCountry)
   
   LET ?enLabel = setLangTag(?en, "en")
