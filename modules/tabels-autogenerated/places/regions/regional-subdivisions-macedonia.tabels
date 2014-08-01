@@ -12,13 +12,20 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?altLabel, ?ISOCode, ?region, ?alblabel ,?nuts1, ?nuts2, ?nuts3, ?Eastern, ?Northeastern, ?Pelagonia, ?Polog, ?Skopje, ?Southeastern, ?Southwestern, ?Vardar] IN horizontal 
+    MATCH [?regionCode, ?altLabel, ?ISOCode, ?region, ?alblabel, ?bs, ?el, ?en, ?hr, ?sh, ?sr, ?nuts1, ?nuts2, ?nuts3, ?Eastern, ?Northeastern, ?Pelagonia, ?Polog, ?Skopje, ?Southeastern, ?Southwestern, ?Vardar, ?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("MK_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MK_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("MK_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?mkLabel = setLangTag(?region, "mk")
   LET ?sqLabel = setLangTag(?alblabel, "sq")
+  LET ?bsLabel = setLangTag(?bslabel, "bs")
+  LET ?hrLabel = setLangTag(?hrlabel, "hr")
+  LET ?srLabel = setLangTag(?srlabel, "sr")
+  LET ?shLabel = setLangTag(?shlabel, "sh")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?elLabel = setLangTag(?ellabel, "el")
   LET ?mkAltLabel = setLangTag(?altLabel, "mk-Latn")
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
@@ -52,12 +59,36 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:MKRegionList a emergelModules:Country;
+                              rdfs:label "Municipalities of Macedonia" ;
+                              skos:prefLabel "Municipalities of Macedonia" ;
                               rdfs:label "Municipalities of Macedonia"@en ;
-                              skos:prefLabel "Municipalities of Macedonia"@en .
+                              skos:prefLabel "Municipalities of Macedonia"@en ;
+                              rdfs:label "Општини во Македонија"@mk ;
+                              skos:prefLabel "Општини во Македонија"@mk ;
+                              rdfs:label "Njësitë administrative të Ish Republikës Jugosllave e Maqedonisë"@sq;
+                              skos:prefLabel "Njësitë administrative të Ish Republikës Jugosllave e Maqedonisë"@sq ;
+                              rdfs:label "Opštine Republike Makedonije"@sh ;
+                              skos:prefLabel "Opštine Republike Makedonije"@sh ;
+                              rdfs:label "Δήμοι της πρώην Γιουγκοσλαβικής Δημοκρατίας της Μακεδονίας"@el ;
+                              skos:prefLabel "Δήμοι της πρώην Γιουγκοσλαβικής Δημοκρατίας της Μακεδονίας"@el ;
+                              rdfs:label "Općine u Makedoniji"@hr ;
+                              skos:prefLabel "Općine u Makedoniji"@hr ;
+                              rdfs:label "Općine Makedonije"@bs ;
+                              skos:prefLabel "Općine Makedonije"@bs 
+                              rdfs:label "Општине Републике Македоније"@sr ;
+                              skos:prefLabel "Општине Републике Македоније"@sr .
   
   emergelModules:MKRegionISOCodeList a emergelModules:Country;
-                                   rdfs:label "Macedonian-municipality ISO codes"@en ;
-                                   skos:prefLabel "Macedonian-municipality ISO codes"@en .
+                                   rdfs:label "ISO codes for the municipalities of Macedonia" ;
+                                   skos:prefLabel "ISO codes for the municipalities of Macedonia" .
+                                   rdfs:label "ISO codes for the municipalities of Macedonia"@en ;
+                                   skos:prefLabel "ISO codes for the municipalities of Macedonia"@en .
+
+  emergelModules:MKRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the municipalities of Macedonia" ;
+                                   skos:prefLabel "FIPS codes for the municipalities of Macedonia" .
+                                   rdfs:label "FIPS codes for the municipalities of Macedonia"@en ;
+                                   skos:prefLabel "FIPS codes for the municipalities of Macedonia"@en .
   
   emergelModules:MKEasternRegionList a emergelModules:Country;
                               rdfs:label "Eastern municipalities of Macedonia"@en ;
@@ -112,10 +143,17 @@ CONSTRUCT {
                   rdfs:label ?region ;
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?mkLabel ;
+                  skos:prefLabel ?bsLabel ;
+                  skos:prefLabel ?elLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?hrLabel ;
+                  skos:prefLabel ?shLabel ;
+                  skos:prefLabel ?srLabel ;
                   skos:altLabel ?mkAltLabel ;
                   skos:prefLabel ?sqLabel ;
                   skos:inScheme emergelModules:MKRegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource ;
                   emergel:hasCode ?nut3Res.
 
@@ -141,6 +179,12 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:MKRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:MKRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
 
