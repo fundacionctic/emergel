@@ -14,7 +14,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?prefstyle,?altstyle,?regionCode,?region,?ISOCode,?destatisCode,?gswlabel,?enlabel,?barlabel,?dalabel,?dsblabel,?frrlabel,?hsblabel,?kshlabel,?ndslabel,?pfllabel,?stqlabel,?yilabel,?nuts1,?FIPSCode,?areaKM,?areaMI,?capital,?capitalCode,?landborder,?maritimeborder] IN horizontal 
+    MATCH [?prefstyle,?altstyle,?regionCode,?region,?ISOCode,?destatisCode,?gswlabel,?enlabel,?barlabel,?dalabel,?dsblabel,?frrlabel,?hsblabel,?kshlabel,?ndslabel,?pfllabel,?stqlabel,?yilabel,?nuts1,?nuts2,?FIPSCode,?areaKM,?areaMI,?capital,?capitalCode,?landborder,?maritimeborder] IN horizontal 
     
   LET ?regionResource = resource(concat("DE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("DE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -40,6 +40,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?pflLangLabel = setLangTag(?pfllabel, "pfl")
   LET ?stqLangLabel = setLangTag(?stqlabel, "stq")
   LET ?yiLangLabel = setLangTag(?yilabel, "yi")
+
+when not (?nuts2,"") do 
+LET ?nut2Res = resource(?nuts2, nuts)
   
     
 CONSTRUCT {
@@ -185,7 +188,8 @@ CONSTRUCT {
                   emergel:codeOf ?regionResource .
 
   ?nut1Res a skos:Concept;
-           skos:inScheme emergelModules:NUTS1CodeList .
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           emergel:codeOf ?regionResource .
   
   ?prefStyle a emergel:Symbol ;
              rdfs:label ?region ;
@@ -196,4 +200,13 @@ CONSTRUCT {
              rdfs:label ?region ;
              skos:inScheme emergelModules:DEStateCoatOfArmsList ;
              skos:prefLabel ?region .
+}
+
+CONSTRUCT {
+?nut2Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           emergel:codeOf ?regionResource .
+
+?regionResource emergel:hasCode ?nuts2Res .
+
 }
