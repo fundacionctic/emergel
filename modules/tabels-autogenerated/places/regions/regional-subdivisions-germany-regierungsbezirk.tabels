@@ -16,8 +16,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?destatisCode,?regierungsbezirk,?capital,?capitalCode,?regionCode,?ISOCode,?nuts2,?en,?bar,?gsw,?ksh,?nl,?pfl] IN horizontal 
     
   LET ?regionResource = resource(concat("DE_DIVISION_LEVEL_2_",replace(?destatisCode,"-","_")),emergelModules)
-  LET ?regionDestatisCodeResource = resource(concat("DE_DIVISION_LEVEL_1_DESTATIS_CODE_",replace(?destatisCode,"-","_")),emergelModules)
-  LET ?regionSupResource = resource(concat("DE_DIVISION_LEVEL_1_DE_",?regionCode),emergelModules)
+  LET ?regionDestatisCodeResource = resource(concat("DE_DIVISION_LEVEL_2_DESTATIS_CODE_",replace(?destatisCode,"-","_")),emergelModules)
+  LET ?regionSupResource = resource(concat("DE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?nut2Res = resource(?nuts2, nuts)
   LET ?capitalResource = resource(concat("DE_PLACE_",replace(?capitalCode," ","_")),emergelModules)
   LET ?capitalCodeResource = resource(concat("DE_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
