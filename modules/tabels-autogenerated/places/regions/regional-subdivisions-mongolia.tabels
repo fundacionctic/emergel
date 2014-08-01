@@ -12,37 +12,63 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?note,?ISOCode,?altlabel,?altlabel1] IN horizontal 
+    MATCH [?regionCode,?region,?note,?ISOCode,?altlabel,?altlabel1,?FIPSCode,?ru,?zh,?en] IN horizontal 
     
   LET ?regionResource = resource(concat("MN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("MN_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
-  LET ?region = setLangTag(?region, "mn-Cyrl")
-  LET ?altlabel = setLangTag(?altlabel, "mn-Latn")
-  LET ?altlabel1 = setLangTag(?altlabel1, "mn-Mong")
+  LET ?mnLangLabel = setLangTag(?region, "mn-Cyrl")
+  LET ?ruLangLabel = setLangTag(?ru, "ru")
+  LET ?enLangLabel = setLangTag(?en, "en")
+  LET ?zhLangLabel = setLangTag(?zh, "zh")
+  LET ?mnLatLangLabel = setLangTag(?altlabel, "mn-Latn")
+  LET ?mnMongLangLabel = setLangTag(?altlabel1, "mn-Mong")
 
 
 CONSTRUCT {
   
   emergelModules:MNProvinceList a emergelModules:Country;
+                              rdfs:label "Provinces of Mongolia" ;
+                              skos:prefLabel "Provinces of Mongolia" ;
                               rdfs:label "Provinces of Mongolia"@en ;
                               skos:prefLabel "Provinces of Mongolia"@en ;
                               rdfs:label "Монгол Улсын аймгууд"@mn ;
-                              skos:prefLabel "Монгол Улсын аймгууд"@mn .
+                              skos:prefLabel "Монгол Улсын аймгууд"@mn ;
+                              rdfs:label "Монгол Улсын аймгууд"@mn-Mong ;
+                              skos:prefLabel "Монгол Улсын аймгууд"@mn-Mong ;
+                              rdfs:label "Mongol Ulsyn ajmguud"@mn-Latn ;
+                              skos:prefLabel "Mongol Ulsyn ajmguud"@mn-Latn ;
+                              rdfs:label "省 (蒙古国)"@zh ;
+                              skos:prefLabel "省 (蒙古国)"@zh ;
+                              rdfs:label "Административное деление Монголии"@ru ;
+                              skos:prefLabel "Административное деление Монголии"@ru .
   
   emergelModules:MNProvinceISOCodeList a emergelModules:Country;
-                                   rdfs:label "Mongolian province ISO codes" ;
-                                   skos:prefLabel "Mongolian province ISO codes" .
+                                   rdfs:label "ISO codes for the provinces of Mongolia" ;
+                                   skos:prefLabel "ISO codes for the provinces of Mongolia" ;
+                                   rdfs:label "ISO codes for the provinces of Mongolia"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Mongolia"@en .
+
+  emergelModules:MNProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of Mongolia" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Mongolia" ;
+                                   rdfs:label "FIPS codes for the provinces of Mongolia"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Mongolia"@en .
 
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
-                  skos:prefLabel ?region ;
-                  skos:altLabel ?altlabel ;
-                  skos:altLabel ?altlabel1 ;
+                  skos:prefLabel ?mnLangLabel ;
+                  skos:prefLabel ?ruLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?zhLangLabel ;
+                  skos:prefLabel ?mnLatLangLabel ;
+                  skos:prefLabel ?mnMongLangLabel ;
                   skos:inScheme emergelModules:MNProvinceList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -51,5 +77,11 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:MNProvinceISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:MNProvinceFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
