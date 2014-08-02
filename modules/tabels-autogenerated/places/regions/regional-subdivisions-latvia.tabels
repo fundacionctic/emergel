@@ -12,12 +12,18 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?note,?rulabel,?FIPSCode,?nuts1,?nuts2,?nuts3] IN horizontal 
+    MATCH [?regionCode,?region,?en,?ISOCode,?noteen,?notelv,?noteru,?ru,?FIPSCode,?nuts1,?nuts2,?nuts3] IN horizontal 
     
   LET ?regionResource = resource(concat("LV_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("LV_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("LV_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?lvLabel = setLangTag(?region, "lv")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?ruLabel = setLangTag(?ru, "ru")
+  LET ?enLabelNote = setLangTag(?noteen, "en")
+  LET ?ruLabelNote = setLangTag(?noteru, "ru")
+  LET ?lvLabelNote = setLangTag(?notelv, "lv")
     
 
 CONSTRUCT {
@@ -33,18 +39,32 @@ CONSTRUCT {
   emergelModules:LVMunicipalityISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO 3166-2:LV kodi"@lv ;
                                    skos:prefLabel "ISO 3166-2:LV kodi"@lv ;
-                                   rdfs:label "Latvian-county ISO codes"@en ;
-                                   skos:prefLabel "Latvian-county ISO codes"@en ;
-                                   rdfs:label "Latvian-county ISO codes" ;
-                                   skos:prefLabel "Latvian-county ISO codes" .
+                                   rdfs:label "ISO codes for the municipalities of Latvia"@en ;
+                                   skos:prefLabel "ISO codes for the municipalities of Latvia"@en ;
+                                   rdfs:label "ISO codes for the municipalities of Latvia" ;
+                                   skos:prefLabel "ISO codes for the municipalities of Latvia" .
+
+  emergelModules:LVMunicipalityFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS kodi - Latvijas administratīvais iedalījums"@lv ;
+                                   skos:prefLabel "FIPS kodi - Latvijas administratīvais iedalījums"@lv ;
+                                   rdfs:label "FIPS codes for the municipalities of Latvia"@en ;
+                                   skos:prefLabel "FIPS codes for the municipalities of Latvia"@en ;
+                                   rdfs:label "FIPS codes for the municipalities of Latvia" ;
+                                   skos:prefLabel "FIPS codes for the municipalities of Latvia" .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?lvLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:note ?lvLabelNote ;
+                  skos:note ?enLabelNote ;
+                  skos:note ?ruLabelNote ;
                   skos:inScheme emergelModules:LVMunicipalityList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -53,5 +73,11 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:LVMunicipalityISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:LVMunicipalityFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
