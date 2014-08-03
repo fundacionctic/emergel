@@ -16,6 +16,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   	
 	LET ?regionResource = resource(concat("LU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
 	LET ?regionCodeResource = resource(concat("LU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("LU_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
 	  LET ?frLangLabel = setLangTag(?frlabel, "fr")
     LET ?lbLangLabel = setLangTag(?lblabel, "lb")
@@ -25,12 +26,40 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:LURegionList a emergelModules:Country;
-                              rdfs:label "Regions of Luxembourg" ;
-                              skos:prefLabel "Regions of Luxembourg" .
+                              rdfs:label "Districts of Luxembourg" ;
+                              skos:prefLabel "Districts of Luxembourg" ;
+                              rdfs:label "Districts of Luxembourg"@en ;
+                              skos:prefLabel "Districts of Luxembourg"@en ;
+                              rdfs:label "Districts du Luxembourg"@fr ;
+                              skos:prefLabel "Districts du Luxembourg"@fr ;
+                              rdfs:label "Distrikte im Großherzogtum Luxemburg"@de ;
+                              skos:prefLabel "Distrikte im Großherzogtum Luxemburg"@de ;
+                              rdfs:label "Lëtzebuerger Distrikter"@lb ;
+                              skos:prefLabel "Lëtzebuerger Distrikter"@lb .
   
   emergelModules:LURegionISOCodeList a emergelModules:Country;
-                              		 rdfs:label "Luxembourg region ISO codes" ;
-                              		 skos:prefLabel "Luxembourg region ISO codes" .
+                              		 rdfs:label "ISO codes for the districts of Luxembourg" ;
+                              		 skos:prefLabel "ISO codes for the districts of Luxembourg" ;
+                                   rdfs:label "ISO codes for the districts of Luxembourg"@en ;
+                                   skos:prefLabel "ISO codes for the districts of Luxembourg"@en ;
+                                   rdfs:label "Codes ISO 3166-2 données pour le Luxembourg"@fr ;
+                                   skos:prefLabel "Codes ISO 3166-2 données pour le Luxembourg"@fr ;
+                                   rdfs:label "Liste der ISO-3166-2-Codes für Luxemburg"@de ;
+                                   skos:prefLabel "Liste der ISO-3166-2-Codes für Luxemburg"@de ;
+                                   rdfs:label "Lëscht vun den ISO 3166-2-Codë fir Lëtzebuerg"@lb ;
+                                   skos:prefLabel "Lëscht vun den ISO 3166-2-Codë fir Lëtzebuerg"@lb .
+
+  emergelModules:LURegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Luxembourg" ;
+                                   skos:prefLabel "FIPS codes for the regions of Luxembourg" ;
+                                   rdfs:label "FIPS codes for the regions of Luxembourg"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Luxembourg"@en ;
+                                   rdfs:label "Codes FIPS données pour le Luxembourg"@fr ;
+                                   skos:prefLabel "Codes FIPS données pour le Luxembourg"@fr ;
+                                   rdfs:label "Liste der FIPS-Codes für Luxemburg"@de ;
+                                   skos:prefLabel "Liste der FIPS-Codes für Luxemburg"@de ;
+                                   rdfs:label "Lëscht vun den FIPS-Codë fir Lëtzebuerg"@lb ;
+                                   skos:prefLabel "Lëscht vun den FIPS-Codë fir Lëtzebuerg"@lb .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -49,6 +78,12 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:LURegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:LURegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
  
