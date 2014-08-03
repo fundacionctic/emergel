@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?vrolabel,?rulabel,?ltlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?vrolabel,?rulabel,?ltlabel,?lvlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("EE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("EE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -22,6 +22,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?vroLabel = setLangTag(?vrolabel, "vro")
   LET ?ruLabel = setLangTag(?rulabel, "ru")
   LET ?ltLabel = setLangTag(?ltlabel, "lt")
+  LET ?lvLabel = setLangTag(?lvlabel, "lv")
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
@@ -39,7 +40,11 @@ CONSTRUCT {
                               rdfs:label "Административное деление Эстонии"@ru ;
                               skos:prefLabel "Административное деление Эстонии"@ru ;
                               rdfs:label "Eesti liinaq"@vro ;
-                              skos:prefLabel "Eesti liinaq"@vro .
+                              skos:prefLabel "Eesti liinaq"@vro ;
+                              rdfs:label "Igaunijas administratīvais iedalījums: apriņķos"@lv ;
+                              skos:prefLabel "Igaunijas administratīvais iedalījums: apriņķos"@lv ;
+                              rdfs:label "Administracinis suskirstymas: Estijos apskritys"@lt ;
+                              skos:prefLabel "Administracinis suskirstymas: Estijos apskritys"@lt .
   
   emergelModules:EECountyISOCodeList a emergelModules:Country;
                                    rdfs:label "Eesti maakondade - ISO 3166-2 koodid"@et ;
@@ -81,6 +86,7 @@ CONSTRUCT {
                   skos:prefLabel ?vroLabel ;
                   skos:prefLabel ?ruLabel ;
                   skos:prefLabel ?ltLabel ;
+                  skos:prefLabel ?lvLabel ;
                   skos:inScheme emergelModules:EECountyList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
