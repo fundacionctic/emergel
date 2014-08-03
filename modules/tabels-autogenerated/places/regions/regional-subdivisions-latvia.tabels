@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?en,?ISOCode,?noteen,?notelv,?noteru,?ru,?FIPSCode,?nuts1,?nuts2,?nuts3] IN horizontal 
+    MATCH [?regionCode,?region,?en,?ISOCode,?noteen,?notelv,?noteru,?ru,?et,?FIPSCode,?nuts1,?nuts2,?nuts3] IN horizontal 
     
   LET ?regionResource = resource(concat("LV_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("LV_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -21,9 +21,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?lvLabel = setLangTag(?region, "lv")
   LET ?enLabel = setLangTag(?en, "en")
   LET ?ruLabel = setLangTag(?ru, "ru")
+  LET ?etLabel = setLangTag(?et, "et")
   LET ?enLabelNote = setLangTag(?noteen, "en")
   LET ?ruLabelNote = setLangTag(?noteru, "ru")
   LET ?lvLabelNote = setLangTag(?notelv, "lv")
+
     
 
 CONSTRUCT {
@@ -34,7 +36,11 @@ CONSTRUCT {
                               rdfs:label "Municipalities of Latvia"@en ;
                               skos:prefLabel "Municipalities of Latvia"@en ;
                               rdfs:label "Latvijas administratīvais iedalījums"@lv ;
-                              skos:prefLabel "Latvijas administratīvais iedalījums"@lv .
+                              skos:prefLabel "Latvijas administratīvais iedalījums"@lv ;
+                              rdfs:label "Läti haldusjaotus"@et ;
+                              skos:prefLabel "Läti haldusjaotus"@et ;
+                              rdfs:label "Края и республиканские города Латвии"@ru ;
+                              skos:prefLabel "Края и республиканские города Латвии"@ru .
   
   emergelModules:LVMunicipalityISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO 3166-2:LV kodi"@lv ;
@@ -58,6 +64,7 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?lvLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?etLabel ;
                   skos:prefLabel ?ruLabel ;
                   skos:note ?lvLabelNote ;
                   skos:note ?enLabelNote ;
