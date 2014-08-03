@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?svlabel,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?svlabel,?enlabel,?rulabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("FI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("FI_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -21,6 +21,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?fiLabel = setLangTag(?region, "fi")
   LET ?svLangLabel = setLangTag(?svlabel, "sv")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
+  LET ?ruLangLabel = setLangTag(?rulabel, "ru")
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
@@ -35,7 +36,9 @@ CONSTRUCT {
                               rdfs:label "Suomen maakunnat"@fi ;
                               skos:prefLabel "Suomen maakunnat"@fi ;
                               rdfs:label "Landskapsförbund i Finland"@sv ;
-                              skos:prefLabel "Landskapsförbund i Finland"@sv .
+                              skos:prefLabel "Landskapsförbund i Finland"@sv ;
+                              rdfs:label "Административное деление Финляндии: Провинции/области Финляндии"@ru ;
+                              skos:prefLabel "Административное деление Финляндии: Провинции/области Финляндии"@ru .
   
   emergelModules:FIRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the regions of Finland"@en ;
@@ -70,6 +73,7 @@ CONSTRUCT {
                   skos:prefLabel ?fiLabel ;
                   skos:prefLabel ?svLangLabel ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?ruLangLabel ;
                   skos:inScheme emergelModules:FIRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
