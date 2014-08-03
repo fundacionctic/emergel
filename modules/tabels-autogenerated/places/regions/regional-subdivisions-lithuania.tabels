@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?lvlabel,?pllabel,?rulabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?lvlabel,?pllabel,?rulabel,?etlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("LT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("LT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -22,6 +22,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?lvLabel = setLangTag(?lvlabel, "lv")
   LET ?plLabel = setLangTag(?pllabel, "pl")
   LET ?ruLabel = setLangTag(?rulabel, "ru")
+  LET ?etLabel = setLangTag(?etlabel, "et")
     
 
 CONSTRUCT {
@@ -38,7 +39,9 @@ CONSTRUCT {
                               rdfs:label "Lietuvas apriņķi"@lv ;
                               skos:prefLabel "Lietuvas apriņķi"@lv ;
                               rdfs:label "Podział administracyjny Litwy"@pl ;
-                              skos:prefLabel "Podział administracyjny Litwy"@pl .
+                              skos:prefLabel "Podział administracyjny Litwy"@pl ;
+                              rdfs:label "Leedu maakonnad"@et ;
+                              skos:prefLabel "Leedu maakonnad"@et .
   
   emergelModules:LTCountyISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the counties of Lithuania" ;
@@ -64,6 +67,7 @@ CONSTRUCT {
                   skos:prefLabel ?lvLabel ;
                   skos:prefLabel ?plLabel ;
                   skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?etLabel ;
                   skos:inScheme emergelModules:LTCountyList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
