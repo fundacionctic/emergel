@@ -1,0 +1,94 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/KPProvinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/SRregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode, ?region, ?kolabel1, ?kolabel2 , ?kolabel3, ?enlabel, ?rulabel, ?jalabel, ?ennote, ?runote, ?janote, ?ISOCode, ?FIPSCode, ?zhlabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("KP_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("KP_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("KP_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?koLangLabel = setLangTag(?region, "ko")
+  LET ?ko1LangLabel = setLangTag(?kolabel1, "ko-Hani")
+  LET ?ko2LangLabel = setLangTag(?kolabel2, "ko-Latn")
+  LET ?ko3LangLabel = setLangTag(?kolabel3, "ko-Latn")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
+  LET ?jaLangLabel = setLangTag(?jalabel, "ja")
+  LET ?zhLangLabel = setLangTag(?zhlabel, "zh")
+  LET ?enNoteLabel = setLangTag(?ennote, "en")
+  LET ?ruNoteLabel = setLangTag(?runote, "ru")
+  LET ?koNoteLabel = setLangTag(?konote, "ko")
+  
+    
+
+CONSTRUCT {
+  
+  emergelModules:KPProvinceList a emergelModules:Country;
+                              rdfs:label "Provinces of North Korea" ;
+                              skos:prefLabel "Provinces of North Korea" ;
+                              rdfs:label "Provinces of North Korea"@en ;
+                              skos:prefLabel "Provinces of North Korea"@en ;
+                              rdfs:label "Административное деление КНДР: Провинции и Города прямого подчинения"@ru ;
+                              skos:prefLabel "Административное деление КНДР: Провинции и Города прямого подчинения"@ru ;
+                              rdfs:label "朝鮮民主主義人民共和国の地方行政区画"@ja ;
+                              skos:prefLabel "朝鮮民主主義人民共和国の地方行政区画"@ja ;
+                              rdfs:label "조선민주주의인민공화국의 행정 구역"@ko ;
+                              skos:prefLabel "조선민주주의인민공화국의 행정 구역"@ko ;
+                              rdfs:label "兩江道行政区划"@zh ;
+                              skos:prefLabel "兩江道行政区划"@zh .
+  
+  emergelModules:KPProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of North Korea" ;
+                                   skos:prefLabel "ISO codes for the provinces of North Korea" ;
+                                   rdfs:label "ISO codes for the provinces of North Korea"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of North Korea"@en ;
+                                   rdfs:label "조선민주주의인민공화국의 행정 구역: 식별 부호 ISO 3166-2:KP"@ko ;
+                                   skos:prefLabel "조선민주주의인민공화국의 행정 구역: 식별 부호 ISO 3166-2:KP"@ko .
+
+  emergelModules:KPProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of North Korea" ;
+                                   skos:prefLabel "FIPS codes for the provinces of North Korea" ;
+                                   rdfs:label "FIPS codes for the provinces of North Korea"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of North Korea"@en ;
+                                   rdfs:label "조선민주주의인민공화국의 행정 구역: 식별 부호 FIPS"@ko ;
+                                   skos:prefLabel "조선민주주의인민공화국의 행정 구역: 식별 부호 FIPS"@ko .
+  
+ 
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?mkLabel ;
+                  skos:altLabel ?mkAltLabel ;
+                  skos:prefLabel ?sqLabel ;
+                  skos:inScheme emergelModules:KPProvinceList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:KPProvinceISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:KPProvinceFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
