@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?region, ?kolabel1, ?kolabel2 , ?kolabel3, ?enlabel, ?rulabel, ?jalabel, ?ennote, ?runote, ?janote, ?ISOCode, ?FIPSCode, ?zhlabel] IN horizontal 
+    MATCH [?regionCode, ?region, ?kolabel1, ?kolabel2 , ?kolabel3, ?en, ?ru, ?ja, ?ennote, ?runote, ?janote, ?ISOCode, ?FIPSCode, ?zh] IN horizontal 
     
   LET ?regionResource = resource(concat("KP_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("KP_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
