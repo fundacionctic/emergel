@@ -28,6 +28,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?zhLangLabel = setLangTag(?zhlabel, "zh")
   LET ?enNoteLabel = setLangTag(?ennote, "en")
   LET ?ruNoteLabel = setLangTag(?runote, "ru")
+  LET ?jaNoteLabel = setLangTag(?janote, "ja")
   
     
 
@@ -78,6 +79,7 @@ CONSTRUCT {
                   skos:prefLabel ?zhLangLabel ;
                   skos:note ?enNoteLabel ;
                   skos:note ?ruNoteLabel ;
+                  skos:note ?jaNoteLabel ;
                   skos:inScheme emergelModules:KPProvinceList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;

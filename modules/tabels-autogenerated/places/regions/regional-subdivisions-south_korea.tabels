@@ -1,0 +1,100 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/KRProvinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/SRregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode, ?region, ?kolabel1, ?kolabel2 , ?kolabel3, ?en, ?zh, ?ru, ?ja, ?ennote, ?runote, ?ISOCode, ?FIPSCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("KR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("KR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("KR_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?koLangLabel = setLangTag(?region, "ko")
+  LET ?ko1LangLabel = setLangTag(?kolabel1, "ko-Hani")
+  LET ?ko2LangLabel = setLangTag(?kolabel2, "ko-Latn")
+  LET ?ko3LangLabel = setLangTag(?kolabel3, "ko-Latn")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
+  LET ?jaLangLabel = setLangTag(?jalabel, "ja")
+  LET ?ruLangLabel = setLangTag(?rulabel, "ru")
+  LET ?zhLangLabel = setLangTag(?zhlabel, "zh")
+  LET ?enNoteLabel = setLangTag(?ennote, "en")
+  LET ?ruNoteLabel = setLangTag(?runote, "ru")
+  
+    
+
+CONSTRUCT {
+  
+  emergelModules:KRProvinceList a emergelModules:Country;
+                              rdfs:label "Provinces of South Korea" ;
+                              skos:prefLabel "Provinces of South Korea" ;
+                              rdfs:label "Provinces of South Korea"@en ;
+                              skos:prefLabel "Provinces of South Korea"@en ;
+                              rdfs:label "Административное деление Республики Корея: Провинции и Города прямого подчинения"@ru ;
+                              skos:prefLabel "Административное деление Республики Корея: Провинции и Города прямого подчинения"@ru ;
+                              rdfs:label "第一級行政区画"@ja ;
+                              skos:prefLabel "第一級行政区画"@ja ;
+                              rdfs:label "대한민국의 행정 구역"@ko ;
+                              skos:prefLabel "대한민국의 행정 구역"@ko ;
+                              rdfs:label "韩国行政区划"@zh ;
+                              skos:prefLabel "韩国行政区划"@zh .
+  
+  emergelModules:KRProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of South Korea" ;
+                                   skos:prefLabel "ISO codes for the provinces of South Korea" ;
+                                   rdfs:label "ISO codes for the provinces of South Korea"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of South Korea"@en ;
+                                   rdfs:label "대한민국의 행정 구역: 식별 부호 ISO 3166-2:KP"@ko ;
+                                   skos:prefLabel "대한민국의 행정 구역: 식별 부호 ISO 3166-2:KP"@ko .
+
+  emergelModules:KRProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of South Korea" ;
+                                   skos:prefLabel "FIPS codes for the provinces of South Korea" ;
+                                   rdfs:label "FIPS codes for the provinces of South Korea"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of South Korea"@en ;
+                                   rdfs:label "대한민국의 행정 구역: 식별 부호 FIPS"@ko ;
+                                   skos:prefLabel "대한민국의 행정 구역: 식별 부호 FIPS"@ko .
+  
+ 
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?koLangLabel ;
+                  skos:prefLabel ?ko1LangLabel ;
+                  skos:prefLabel ?ko2LangLabel ;
+                  skos:prefLabel ?ko3LangLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?ruLangLabel ;
+                  skos:prefLabel ?jaLangLabel ;
+                  skos:prefLabel ?zhLangLabel ;
+                  skos:note ?enNoteLabel ;
+                  skos:note ?ruNoteLabel ;
+                  skos:inScheme emergelModules:KRProvinceList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:KRProvinceISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:KRProvinceFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
