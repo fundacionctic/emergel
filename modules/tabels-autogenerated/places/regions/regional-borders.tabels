@@ -1,0 +1,36 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/iata_icao_region_country_mapping/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/iata_icao_region_country_mapping/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+  MATCH [?Region,?landBorder1,?landBorder2,?maritimeBorder] IN horizontal 
+  LET ?regionResource = resource(concat(substring-before(?Region,"-"),"_DIVISION_LEVEL_1_",replace(?Region,"-","_")),emergelModules)
+    
+ {
+   WHEN not matches(?landBorder1,"") DO
+    LET ?ISOlandBorder = resource(concat(substring-before(?landBorder1,"-"),"_DIVISION_LEVEL_1_",replace(?landBorder1,"-","_")),emergelModules);
+   WHEN not matches(?landBorder2,"") DO
+    LET ?ISOlandBorder = resource(concat(substring-before(?landBorder2,"-"),"_DIVISION_LEVEL_2_",replace(?landBorder2,"-","_")),emergelModules);
+   WHEN not matches(?maritimeBorder,"") DO
+    LET ?ISOmaritimeBorder = resource(concat(substring-before(?maritimeBorder,"-"),"_DIVISION_LEVEL_1_",replace(?maritimeBorder,"-","_")),emergelModules)                                 
+  }
+
+
+CONSTRUCT {
+  ?regionResource emergel:landBorder ?ISOlandBorder .
+  ?ISOlandBorder emergel:landBorder ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource emergel:maritimeBorder ?ISOmaritimeBorder .
+  ?ISOmaritimeBorder emergel:maritimeBorder ?regionResource .
+}
