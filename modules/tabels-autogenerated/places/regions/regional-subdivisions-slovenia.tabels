@@ -12,21 +12,22 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?bslabel,?hrlabel,?mklabel,?shlabel,?srlabel,?enlabel,?FIPSCode,?ISOCode,?nuts1,?nuts2] IN horizontal 
+    MATCH [?regionCode,?region,?bslabel,?hrlabel,?mklabel,?shlabel,?srlabel,?enlabel,?itlabel,?delabel,?hulabel,?FIPSCode,?ISOCode,?nuts1,?nuts2] IN horizontal 
     
   LET ?regionResource = resource(concat("SI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("SI_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("SI_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?slLabel = setLangTag(?region, "sl")
   LET ?bsLabel = setLangTag(?bslabel, "bs")
   LET ?hrLabel = setLangTag(?hrlabel, "hr")
   LET ?mkLabel = setLangTag(?mklabel, "mk")
+  LET ?itLabel = setLangTag(?itlabel, "it")
+  LET ?deLabel = setLangTag(?delabel, "de")
+  LET ?huLabel = setLangTag(?hulabel, "hu")
   LET ?shLabel = setLangTag(?shlabel, "sh")
   LET ?srLabel = setLangTag(?srlabel, "sr")
   LET ?enLabel = setLangTag(?enlabel, "en")
-
-  WHEN not matches (?FIPSCode,"") DO
-  LET ?regionFIPSCodeResource = resource(concat("SI_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     
 
 CONSTRUCT {
@@ -46,21 +47,40 @@ CONSTRUCT {
                               skos:prefLabel "Upravna podjela Slovenije"@sh ;
                               rdfs:label "Општине Словеније"@sr ;
                               skos:prefLabel "Општине Словеније"@sr ;
-                              rdfs:label "Upravna delitev Slovenije"@sl ;
-                              skos:prefLabel "Upravna delitev Slovenije"@sl .
+                              rdfs:label "Upravna delitev Slovenije: Občine v Sloveniji"@sl ;
+                              skos:prefLabel "Upravna delitev Slovenije: Občine v Sloveniji"@sl ;
+                              rdfs:label "Comuni della Slovenia"@it ;
+                              skos:prefLabel "Comuni della Slovenia"@it ;
+                              rdfs:label "Gemeinden in Slowenien"@de ;
+                              skos:prefLabel "Gemeinden in Slowenien"@de ;
+                              rdfs:label "Szlovénia: Községek"@hu ;
+                              skos:prefLabel "Szlovénia: Községek"@hu .
   
   emergelModules:SIMunicipalitiesISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the municipalities of Slovenia" ;
                                    skos:prefLabel "ISO codes for the municipalities of Slovenia" ;
-                                   rdfs:label "ISO codes for the municipalities of Slovenia" @en;
-                                   skos:prefLabel "ISO codes for the municipalities of Slovenia"@en .
+                                   rdfs:label "ISO codes for the municipalities of Slovenia"@en;
+                                   skos:prefLabel "ISO codes for the municipalities of Slovenia"@en ;
+                                   rdfs:label "Codici ISO 3166-2 per la Slovenia"@it ;
+                                   skos:prefLabel "Codici ISO 3166-2 per la Slovenia"@it ;
+                                   rdfs:label "Kode ISO 3166-2 na Slovenijo"@sl ;
+                                   skos:prefLabel "Kode ISO 3166-2 na Slovenijo"@sl ;
+                                   rdfs:label "Liste der ISO-3166-2-Codes für Slowenien"@de ;
+                                   skos:prefLabel "Liste der ISO-3166-2-Codes für Slowenien"@de .
 
   emergelModules:SIMunicipalitiesFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the municipalities of Slovenia" ;
                                    skos:prefLabel "FIPS codes for the municipalities of Slovenia" ;
-                                   rdfs:label "FIPS codes for the municipalities of Slovenia" @en;
-                                   skos:prefLabel "FIPS codes for the municipalities of Slovenia"@en .
+                                   rdfs:label "FIPS codes for the municipalities of Slovenia"@en;
+                                   skos:prefLabel "FIPS codes for the municipalities of Slovenia"@en ;
+                                   rdfs:label "Codici FIPS per la Slovenia"@it ;
+                                   skos:prefLabel "Codici FIPS per la Slovenia"@it ;
+                                   rdfs:label "Kode FIPS na Slovenijo"@sl ;
+                                   skos:prefLabel "Kode FIPS na Slovenijo"@sl ;
+                                   rdfs:label "Liste der FIPS-Codes für Slowenien" @de ;
+                                   skos:prefLabel "Liste der FIPS-Codes für Slowenien"@de .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -68,10 +88,13 @@ CONSTRUCT {
                   skos:prefLabel ?slLabel ;
                   skos:prefLabel ?bsLabel ;
                   skos:prefLabel ?hrLabel ;
+                  skos:prefLabel ?itLabel ;
+                  skos:prefLabel ?deLabel ;
                   skos:prefLabel ?mkLabel ;
                   skos:prefLabel ?shLabel ;
                   skos:prefLabel ?srLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?huLabel ;
                   skos:inScheme emergelModules:SIMunicipalitiesList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
@@ -84,14 +107,10 @@ CONSTRUCT {
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:SIMunicipalitiesISOCodeList;
                   emergel:codeOf ?regionResource .
-}
 
-CONSTRUCT {
   ?regionFIPSCodeResource a skos:Concept;
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:SIRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
-
-  ?regionResource emergel:hasCode ?regionFIPSCodeResource .
 }
