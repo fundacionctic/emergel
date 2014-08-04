@@ -13,6 +13,11 @@ function exit_error() {
     exit 1
 }
 
+# Extracts the line error from lines like this:
+#   MALFORMED DATA: IRI included an unencoded space: '32' [line 491872]
+# 
+# Usage: getErrorLine <logFile>
+# 
 function getErrorLine() {
 	logFile=$1
 	# echo "calculating error line for file $logFile"
@@ -21,6 +26,10 @@ function getErrorLine() {
 	echo "$result"
 } 
 
+# Prints a <context size> number of lines around <line number> in <rdf gz file>
+# 
+# Usage: printErrorContext <rdf gz file> <line number> <context size>
+# 
 function printErrorContext() {
 	rdfZipFile=$1
 	lineNumber=$2
@@ -33,8 +42,13 @@ function printErrorContext() {
 	gzip -cd $rdfZipFile | sed = | sed 'N;s/\n/\t/' | sed -n ''"$start"','"$end"'p'
 }
 
+# Default context value: 20 lines
 CONTEXT_SIZE=20
 
+# Obtains the error line from <log file> and prints the corrupt lines from <rdf gz file>
+# 
+# Usage: printError <log file> <rdf gz file>
+# 
 function printError() {
 	logFile=$1
 	rdfZipFile=$2
