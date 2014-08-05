@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?hu_label,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?hu_label,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?rue,?pl,?cs,?uk] IN horizontal 
     
   LET ?regionResource = resource(concat("SK_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("SK_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -21,6 +21,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?skLabel = setLangTag(?region, "sk")
   LET ?huLabel = setLangTag(?hu_label, "hu")
   LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?rueLabel = setLangTag(?rue, "rue")
+  LET ?plLabel = setLangTag(?pl, "pl")
+  LET ?csLabel = setLangTag(?cs, "cs")
+  LET ?ukLabel = setLangTag(?uk, "uk")
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
@@ -36,19 +40,31 @@ CONSTRUCT {
                               rdfs:label "Administratívne členenie Slovenska"@sk ;
                               skos:prefLabel "Administratívne členenie Slovenska"@sk ;
                               rdfs:label "Szlovákia kerületei"@hu ;
-                              skos:prefLabel "Szlovákia kerületei"@hu .
+                              skos:prefLabel "Szlovákia kerületei"@hu ;
+                              rdfs:label "Краї Словеньска"@rue ;
+                              skos:prefLabel "Краї Словеньска"@rue ;
+                              rdfs:label "Краї Словаччини"@uk ;
+                              skos:prefLabel "Краї Словаччини"@uk ;
+                              rdfs:label "Podział administracyjny Słowacji"@pl ;
+                              skos:prefLabel "Podział administracyjny Słowacji"@pl ;
+                              rdfs:label "Administrativní dělení Slovenska: krajů"@cs ;
+                              skos:prefLabel "Administrativní dělení Slovenska: krajů"@cs .
   
   emergelModules:SKRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the regions of Slovakia" ;
                                    skos:prefLabel "ISO codes for the regions of Slovakia" ;
                                    rdfs:label "ISO codes for the regions of Slovakia"@en ;
-                                   skos:prefLabel "ISO codes for the regions of Slovakia"@en . 
+                                   skos:prefLabel "ISO codes for the regions of Slovakia"@en ;
+                                   rdfs:label "Kódy ISO 3166-2 pre Slovensko identifikujú 8 krajov"@sk ;
+                                   skos:prefLabel "Kódy ISO 3166-2 pre Slovensko identifikujú 8 krajov"@sk . 
 
   emergelModules:SKRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the regions of Slovakia" ;
                                    skos:prefLabel "FIPS codes for the regions of Slovakia" ;
                                    rdfs:label "FIPS codes for the regions of Slovakia"@en ;
-                                   skos:prefLabel "FIPS codes for the regions of Slovakia"@en .                                  
+                                   skos:prefLabel "FIPS codes for the regions of Slovakia"@en ;
+                                   rdfs:label "Kódy FIPS pre Slovensko identifikujú 8 krajov"@sk ;
+                                   skos:prefLabel "Kódy FIPS pre Slovensko identifikujú 8 krajov"@sk .                                  
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -69,6 +85,10 @@ CONSTRUCT {
                   skos:prefLabel ?skLabel ;
                   skos:prefLabel ?huLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?rueLabel ;
+                  skos:prefLabel ?csLabel ;
+                  skos:prefLabel ?plLabel ;
+                  skos:prefLabel ?ukLabel ;
                   skos:inScheme emergelModules:SKRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
