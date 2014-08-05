@@ -32,28 +32,28 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
   
   {
-  WHEN not  matches(?Eastern, "yes") DO
+  WHEN matches(?Eastern, "yes") DO
     LET ?easternSchema = ?regionResource
 ;
-  WHEN not  matches(?Northeastern, "yes") DO
+  WHEN matches(?Northeastern, "yes") DO
     LET ?northeasternSchema = ?regionResource
 ;
-  WHEN not  matches(?Pelagonia, "yes") DO
+  WHEN matches(?Pelagonia, "yes") DO
     LET ?pelagoniaSchema = ?regionResource
 ;
-  WHEN not  matches(?Polog, "yes") DO
+  WHEN matches(?Polog, "yes") DO
     LET ?pologSchema = ?regionResource
 ;
-  WHEN not  matches(?Skopje, "yes") DO
+  WHEN matches(?Skopje, "yes") DO
     LET ?skopjeSchema = ?regionResource
 ;
-  WHEN not  matches(?Southeastern, "yes") DO
+  WHEN matches(?Southeastern, "yes") DO
     LET ?southeasternSchema = ?regionResource
 ;
-  WHEN not  matches(?Southwestern, "yes") DO
+  WHEN matches(?Southwestern, "yes") DO
     LET ?southwesternSchema = ?regionResource
 ;
-  WHEN not  matches(?Vardar, "yes") DO
+  WHEN matches(?Vardar, "yes") DO
     LET ?vardarSchema = ?regionResource
  }   
 
