@@ -12,12 +12,19 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?no,?en,?da,?fo] IN horizontal 
     
   LET ?regionResource = resource(concat("IS_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IS_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?isLabel = setLangTag(?region, "is")
+  LET ?noLabel = setLangTag(?no, "no")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?daLabel = setLangTag(?da, "da")
+  LET ?foLabel = setLangTag(?fo, "fo")
+
+ WHEN NOT MATCHES (?FIPSCode,"") DO
+  LET ?regionFIPSCodeResource = resource(concat("IS_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     
 
 CONSTRUCT {
@@ -25,18 +32,42 @@ CONSTRUCT {
   emergelModules:ISRegionList a emergelModules:Country;
                               rdfs:label "Regions of Iceland" ;
                               skos:prefLabel "Regions of Iceland" ;
-                              rdfs:label "Skipting í stjórnsýsluumdæmi"@is ;
-                              skos:prefLabel "Skipting í stjórnsýsluumdæmi"@is .
+                              rdfs:label "Regions of Iceland"@en ;
+                              skos:prefLabel "Regions of Iceland"@en ;
+                              rdfs:label "Skipting í stjórnsýsluumdæmi: Kjördæmi Íslands"@is ;
+                              skos:prefLabel "Skipting í stjórnsýsluumdæmi: Kjördæmi Íslands"@is ;
+                              rdfs:label "Islands regioner"@da ;
+                              skos:prefLabel "Islands regioner"@da ;
+                              rdfs:label "Administrativ inndeling: regioner"@no ;
+                              skos:prefLabel "Administrativ inndeling: regioner"@no ;
+                              rdfs:label "Sýslur í Íslandi"@fo ;
+                              skos:prefLabel "Sýslur í Íslandi"@fo .
   
   emergelModules:ISRegionISOCodeList a emergelModules:Country;
-                                   rdfs:label "Icelandic-region ISO codes" ;
-                                   skos:prefLabel "Icelandic-region ISO codes" .
+                                   rdfs:label "ISO codes for the regions of Iceland" ;
+                                   skos:prefLabel "ISO codes for the regions of Iceland" ;
+                                   rdfs:label "ISO codes for the regions of Iceland"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Iceland"@en ;
+                                   rdfs:label "Kjördæmi Íslands - ISO 3166-2:IS"@is ;
+                                   skos:prefLabel "Kjördæmi Íslands - ISO 3166-2:IS"@is .
+
+  emergelModules:ISRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Iceland" ;
+                                   skos:prefLabel "FIPS codes for the regions of Iceland" ;
+                                   rdfs:label "FIPS codes for the regions of Iceland"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Iceland"@en ;
+                                   rdfs:label "Kjördæmi Íslands - FIPS"@is ;
+                                   skos:prefLabel "Kjördæmi Íslands - FIPS"@is .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?isLabel ;
+                  skos:prefLabel ?noLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?daLabel ;
+                  skos:prefLabel ?foLabel ;
                   skos:inScheme emergelModules:ISRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   skos:broader ?ISOResource .
@@ -47,5 +78,16 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:ISRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionFIPSCodeResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:ISRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
