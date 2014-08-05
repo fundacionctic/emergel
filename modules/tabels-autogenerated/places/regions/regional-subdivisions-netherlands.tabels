@@ -12,28 +12,63 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?nlLabel,?fylabel,?lilabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?nlLabel,?fylabel,?lilabel,?enlabel,?delabel,?frlabel,?ennote,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("NL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("NL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?nlLangLabel = setLangTag(?nlLabel, "nl")
   LET ?fyLangLabel = setLangTag(?fylabel, "fy")
-  LET ?liLangLabel = setLangTag(?lilabel, "li")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
+  LET ?frLangLabel = setLangTag(?frlabel, "fr")
+  LET ?deLangLabel = setLangTag(?delabel, "de")
+  LET ?enLangNote = setLangTag(?ennote, "en")
   
+{
   WHEN not matches(?nuts1,"") DO
       LET ?nuts1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
-      LET ?nuts2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)   
-
+      LET ?nuts2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
+;
+  WHEN NOT MATCHES (?FIPSCode,"") DO
+  LET ?regionFIPSCodeResource = resource(concat("NL_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+}
 CONSTRUCT {
   
   emergelModules:NLRegionList a emergelModules:Country;
-                              rdfs:label "Dutch regions" ;
-                              skos:prefLabel "Dutch regions" .
+                              rdfs:label "Provinces of the Netherlands" ;
+                              skos:prefLabel "Provinces of the Netherlands" ;
+                              rdfs:label "Provinces of the Netherlands"@en ;
+                              skos:prefLabel "Provinces of the Netherlands"@en ;
+                              rdfs:label "Provinzen der Niederlande"@de ;
+                              skos:prefLabel "Provinzen der Niederlande"@de ;
+                              rdfs:label "Provincies van Nederland"@nl ;
+                              skos:prefLabel "Provincies van Nederland"@nl ;
+                              rdfs:label "Provinces des Pays-Bas"@fr ;
+                              skos:prefLabel "Provinces des Pays-Bas"@fr ;
+                              rdfs:label "Provincies vaan Nederland"@li ;
+                              skos:prefLabel "Provincies vaan Nederland"@li ;
+                              rdfs:label "Provinsjes yn Nederlân"@fy ;
+                              skos:prefLabel "Provinsjes yn Nederlân"@fy .
   
   emergelModules:NLRegionISOCodeList a emergelModules:Country;
-                                   rdfs:label "Dutch region ISO codes" ;
-                                   skos:prefLabel "Dutch region ISO codes" .
+                                   rdfs:label "ISO codes for the provinces of the Netherlands" ;
+                                   skos:prefLabel "ISO codes for the provinces of the Netherlands" ;
+                                   rdfs:label "ISO codes for the provinces of the Netherlands"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of the Netherlands"@en ;
+                                   rdfs:label "Liste der ISO-3166-2-Codes für Niederlande"@de ;
+                                   skos:prefLabel "Liste der ISO-3166-2-Codes für Niederlande"@de ;
+                                   rdfs:label "ISO-3166-2-Codes voor Nederland"@nl ;
+                                   skos:prefLabel "ISO-3166-2-Codes voor Nederland"@nl .
+
+  emergelModules:NLRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of the Netherlands" ;
+                                   skos:prefLabel "FIPS codes for the provinces of the Netherlands" ;
+                                   rdfs:label "FIPS codes for the provinces of the Netherlands"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of the Netherlands"@en ;
+                                   rdfs:label "Liste der FIPS-Codes für Niederlande"@de ;
+                                   skos:prefLabel "Liste der FIPS-Codes für Niederlande"@de ;
+                                   rdfs:label "FIPS-Codes voor Nederland"@nl ;
+                                   skos:prefLabel "FIPS-Codes voor Nederland"@nl .
   
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -50,6 +85,10 @@ CONSTRUCT {
                   skos:prefLabel ?nlLangLabel ;
                   skos:prefLabel ?fyLangLabel ;
                   skos:prefLabel ?liLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?deLangLabel ;
+                  skos:prefLabel ?frLangLabel ;
+                  skos:note ?enLangNote ;
                   skos:inScheme emergelModules:NLRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   skos:broader ?ISOResource .
@@ -74,4 +113,15 @@ CONSTRUCT {
   ?nuts1Res a skos:Concept;
            skos:inScheme emergelModules:NUTS1CodeList ;
            skos:narrower ?nuts2Res .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionFIPSCodeResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:NLRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
 }
