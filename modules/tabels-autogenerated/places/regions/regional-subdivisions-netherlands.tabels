@@ -12,13 +12,14 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?nlLabel,?fylabel,?lilabel,?enlabel,?delabel,?frlabel,?ennote,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?dalabel,?nlLabel,?fylabel,?lilabel,?enlabel,?delabel,?frlabel,?ennote,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("NL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("NL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?nlLangLabel = setLangTag(?nlLabel, "nl")
   LET ?fyLangLabel = setLangTag(?fylabel, "fy")
+  LET ?daLangLabel = setLangTag(?dalabel, "da")
   LET ?liLangLabel = setLangTag(?lilabel, "li")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?frLangLabel = setLangTag(?frlabel, "fr")
@@ -49,7 +50,9 @@ CONSTRUCT {
                               rdfs:label "Provincies vaan Nederland"@li ;
                               skos:prefLabel "Provincies vaan Nederland"@li ;
                               rdfs:label "Provinsjes yn Nederlân"@fy ;
-                              skos:prefLabel "Provinsjes yn Nederlân"@fy .
+                              skos:prefLabel "Provinsjes yn Nederlân"@fy ;
+                              rdfs:label "Nederlandske provinser"@da ;
+                              skos:prefLabel "Nederlandske provinser"@da .
   
   emergelModules:NLRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of the Netherlands" ;
@@ -85,6 +88,7 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?nlLangLabel ;
                   skos:prefLabel ?fyLangLabel ;
+                  skos:prefLabel ?daLangLabel ;
                   skos:prefLabel ?liLangLabel ;
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?deLangLabel ;
