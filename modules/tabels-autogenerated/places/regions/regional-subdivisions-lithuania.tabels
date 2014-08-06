@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?lvlabel,?pllabel,?rulabel,?etlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?lvlabel,?pllabel,?rulabel,?etlabel,?enlabel,?svlabel,?belabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("LT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("LT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -23,6 +23,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?plLabel = setLangTag(?pllabel, "pl")
   LET ?ruLabel = setLangTag(?rulabel, "ru")
   LET ?etLabel = setLangTag(?etlabel, "et")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?svLabel = setLangTag(?svlabel, "sv")
+  LET ?beLabel = setLangTag(?belabel, "be")
     
 
 CONSTRUCT {
@@ -41,7 +44,11 @@ CONSTRUCT {
                               rdfs:label "Podział administracyjny Litwy"@pl ;
                               skos:prefLabel "Podział administracyjny Litwy"@pl ;
                               rdfs:label "Leedu maakonnad"@et ;
-                              skos:prefLabel "Leedu maakonnad"@et .
+                              skos:prefLabel "Leedu maakonnad"@et ;
+                              rdfs:label "Паветы Літвы"@be ;
+                              skos:prefLabel "Паветы Літвы"@be ;
+                              rdfs:label "Administrativ indelning: Län av Litauen"@sv ;
+                              skos:prefLabel "Administrativ indelning: Län av Litauen"@sv .
   
   emergelModules:LTCountyISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the counties of Lithuania" ;
@@ -68,6 +75,9 @@ CONSTRUCT {
                   skos:prefLabel ?plLabel ;
                   skos:prefLabel ?ruLabel ;
                   skos:prefLabel ?etLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?beLabel ;
+                  skos:prefLabel ?svLabel ;
                   skos:inScheme emergelModules:LTCountyList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
