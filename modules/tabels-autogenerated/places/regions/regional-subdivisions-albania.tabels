@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?sqaltlabel,?el_label,?elaltlabel,?mklabel,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?sqaltlabel,?el_label,?elaltlabel,?mklabel,?FIPSCode,?enlabel,?itlabel,?srlabel,?shlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("AL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -21,6 +21,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?sqLabel = setLangTag(?region, "sq")
   LET ?elLabel = setLangTag(?el_label, "el")
   LET ?mkLabel = setLangTag(?mklabel, "mk")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?itLabel = setLangTag(?itlabel, "it")
+  LET ?srLabel = setLangTag(?srlabel, "sr")
+  LET ?shLabel = setLangTag(?shlabel, "sh")
   LET ?elaltLabel = setLangTag(?elaltlabel, "el")
   LET ?sqaltLabel = setLangTag(?sqaltlabel, "sq")
     
@@ -35,7 +39,13 @@ CONSTRUCT {
                               rdfs:label "Njësitë administrative të Shqipërisë - Qarqe"@sq ;
                               skos:prefLabel "Njësitë administrative të Shqipërisë - Qarqe"@sq ;
                               rdfs:label "Области во Албанија"@mk ;
-                              skos:prefLabel "Области во Албанија"@mk .
+                              skos:prefLabel "Области во Албанија"@mk ;
+                              rdfs:label "Prefetture dell'Albania"@it ;
+                              skos:prefLabel "Prefetture dell'Albania"@it ;
+                              rdfs:label "Албански региони"@sr ;
+                              skos:prefLabel "Албански региони"@sr ;
+                              rdfs:label "Albanski regioni"@sh ;
+                              skos:prefLabel "Albanski regioni"@sh .
   
   emergelModules:ALRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "Albanian county ISO codes" ;
@@ -55,6 +65,10 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?sqLabel ;
                   skos:prefLabel ?elLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?itLabel ;
+                  skos:prefLabel ?shLabel ;
+                  skos:prefLabel ?srLabel ;
                   skos:altLabel ?sqaltLabel ;
                   skos:altLabel ?elaltLabel ;
                   skos:prefLabel ?mkLabel ;
