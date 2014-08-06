@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?vrolabel,?rulabel,?ltlabel,?lvlabel,?filabel,?svlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?vrolabel,?rulabel,?ltlabel,?lvlabel,?filabel,?svlabel,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("EE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("EE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -24,6 +24,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ltLabel = setLangTag(?ltlabel, "lt")
   LET ?lvLabel = setLangTag(?lvlabel, "lv")
   LET ?fiLabel = setLangTag(?filabel, "fi")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?svLabel = setLangTag(?svlabel, "sv")
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
@@ -94,6 +96,7 @@ CONSTRUCT {
                   skos:prefLabel ?lvLabel ;
                   skos:prefLabel ?fiLabel ;
                   skos:prefLabel ?svLabel ;
+                  skos:prefLabel ?enLabel ;
                   skos:inScheme emergelModules:EECountyList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
