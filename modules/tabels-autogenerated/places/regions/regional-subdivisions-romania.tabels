@@ -22,19 +22,14 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?huLangLabel = setLangTag(?hulabel, "hu")
   LET ?srLangLabel = setLangTag(?srlabel, "sr")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
+  LET ?bgLangLabel = setLangTag(?bglabel, "bg")
   LET ?note_enLang = setLangTag(?note_en, "en")
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
 
-  {
-  WHEN not matches (?bglabel, "") DO
-  LET ?bgLangLabel = setLangTag(?bglabel, "bg")
-;
   WHEN not matches (?delabel, "") DO
   LET ?deLangLabel = setLangTag(?delabel, "de")
-
-}
     
 
 CONSTRUCT {
@@ -49,7 +44,9 @@ CONSTRUCT {
                               rdfs:label "Románia megyéi"@hu ;
                               skos:prefLabel "Románia megyéi"@hu ;
                               rdfs:label "Kreise Rumäniens"@de ;
-                              skos:prefLabel "Kreise Rumäniens"@de .
+                              skos:prefLabel "Kreise Rumäniens"@de ;
+                              rdfs:label "Окръзи в Румъния"@bg ;
+                              skos:prefLabel "Окръзи в Румъния"@bg .
   
   emergelModules:ROCountyISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the counties of Romania" ;
@@ -89,6 +86,7 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?roLabel ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?bgLangLabel ;
                   skos:note ?note_enLang ;
                   skos:prefLabel ?huLangLabel ;
                   skos:prefLabel ?srLangLabel ;
@@ -132,8 +130,4 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:prefLabel ?deLangLabel .
-}
-
-CONSTRUCT {
-  ?regionResource skos:prefLabel ?bgLangLabel .
 }
