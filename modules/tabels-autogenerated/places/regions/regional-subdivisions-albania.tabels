@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?sqaltlabel,?el_label,?elaltlabel,?mklabel,?FIPSCode,?enlabel,?itlabel,?srlabel,?shlabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?sqaltlabel,?el_label,?elaltlabel,?mklabel,?FIPSCode,?enlabel,?itlabel,?srlabel,?shlabel,?hrlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("AL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -25,6 +25,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?itLabel = setLangTag(?itlabel, "it")
   LET ?srLabel = setLangTag(?srlabel, "sr")
   LET ?shLabel = setLangTag(?shlabel, "sh")
+  LET ?hrLabel = setLangTag(?hrlabel, "hr")
   LET ?elaltLabel = setLangTag(?elaltlabel, "el")
   LET ?sqaltLabel = setLangTag(?sqaltlabel, "sq")
     
@@ -45,7 +46,9 @@ CONSTRUCT {
                               rdfs:label "Албански региони"@sr ;
                               skos:prefLabel "Албански региони"@sr ;
                               rdfs:label "Albanski regioni"@sh ;
-                              skos:prefLabel "Albanski regioni"@sh .
+                              skos:prefLabel "Albanski regioni"@sh ;
+                              rdfs:label "Okruzi u Albaniji"@hr ;
+                              skos:prefLabel "Okruzi u Albaniji"@hr .
   
   emergelModules:ALRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "Albanian county ISO codes" ;
@@ -69,6 +72,7 @@ CONSTRUCT {
                   skos:prefLabel ?itLabel ;
                   skos:prefLabel ?shLabel ;
                   skos:prefLabel ?srLabel ;
+                  skos:prefLabel ?hrLabel ;
                   skos:altLabel ?sqaltLabel ;
                   skos:altLabel ?elaltLabel ;
                   skos:prefLabel ?mkLabel ;
