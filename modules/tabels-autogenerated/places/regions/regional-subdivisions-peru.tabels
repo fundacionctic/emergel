@@ -12,12 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?qulabel,?aylabel,?Note,?FIPSCode,?ISOCode,?ubigeo] IN horizontal 
+    MATCH [?regionCode,?region,?qulabel,?aylabel,?Note,?FIPSCode,?ISOCode,?UBIGEOCode] IN horizontal 
     
   LET ?regionResource = resource(concat("PE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("PE_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
-  LET ?UBIGEOCodeResource = resource(concat("PE_DIVISION_LEVEL_1_UBIGEO_CODE_",?ubigeo),emergelModules)
+  LET ?UBIGEOCodeResource = resource(concat("PE_DIVISION_LEVEL_1_UBIGEO_CODE_",?UBIGEOCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?quLabel = setLangTag(?qulabel, "qu")
