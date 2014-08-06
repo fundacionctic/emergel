@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?nuts1,?nuts2,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?FIPSCode] IN horizontal 
+    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?nuts1,?nuts2,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?FIPSCode,?enlabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("BE_DIVISION_LEVEL_2_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?provinceCodeResource = resource(concat("BE_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -28,6 +28,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?vlsLangLabel = setLangTag(?vlslabel, "vls")
     LET ?lbLangLabel = setLangTag(?lblabel, "lb")
     LET ?liLangLabel = setLangTag(?lilabel, "li")
+    LET ?enLangLabel = setLangTag(?enlabel, "en")
     
 
 CONSTRUCT {
@@ -103,6 +104,7 @@ CONSTRUCT {
                   skos:prefLabel ?vlsLangLabel ;
                   skos:prefLabel ?lbLangLabel ;
                   skos:prefLabel ?liLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
                   skos:inScheme emergelModules:BEProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;

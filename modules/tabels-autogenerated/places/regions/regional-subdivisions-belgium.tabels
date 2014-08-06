@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?enlabel] IN horizontal 
   	
 	LET ?regionResource = resource(concat("BE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
 	LET ?regionCodeResource = resource(concat("BE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -26,6 +26,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?vlsLangLabel = setLangTag(?vlslabel, "vls")
     LET ?lbLangLabel = setLangTag(?lblabel, "lb")
     LET ?liLangLabel = setLangTag(?lilabel, "li")
+    LET ?enLangLabel = setLangTag(?enlabel, "en")
         
 
 CONSTRUCT {
@@ -74,6 +75,7 @@ CONSTRUCT {
                   skos:prefLabel ?vlsLangLabel ;
                   skos:prefLabel ?lbLangLabel ;
                   skos:prefLabel ?liLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
                   skos:inScheme emergelModules:BERegionList;
                   emergel:hasCode ?regionCodeResource ;
                   skos:broader ?ISOResource .
