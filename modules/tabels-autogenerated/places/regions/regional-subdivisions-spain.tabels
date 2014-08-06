@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?FIPSCode,?INECode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?FIPSCode,?INECode,?ptlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("ES_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("ES_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -26,6 +26,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?glLangLabel = setLangTag(?gllabel, "gl")
     LET ?anLangLabel = setLangTag(?anlabel, "an")
     LET ?ocLangLabel = setLangTag(?oclabel, "oc")
+    LET ?ptLangLabel = setLangTag(?ptlabel, "pt")
     LET ?extLangLabel = setLangTag(?extlabel, "ext")
     LET ?ladLangLabel = setLangTag(?ladlabel, "lad")
     LET ?note_enLang = setLangTag(?note_en, "en")
@@ -55,7 +56,9 @@ CONSTRUCT {
                               rdfs:label "Comunautats autonòmas d'Espanha"@oc ;
                               skos:prefLabel "Comunautats autonòmas d'Espanha"@oc ;
                               rdfs:label "Komunidades otonomas de Espanya"@lad ;
-                              skos:prefLabel "Komunidades otonomas de Espanya"@lad .
+                              skos:prefLabel "Komunidades otonomas de Espanya"@lad ;
+                              rdfs:label "Comunidades autónomas da Espanha"@pt ;
+                              skos:prefLabel "Comunidades autónomas da Espanha"@pt .
   
   emergelModules:ESRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the autonomous communities of Spain"@en ;
@@ -100,6 +103,7 @@ CONSTRUCT {
                   skos:prefLabel ?glLangLabel ;
                   skos:prefLabel ?anLangLabel ;
                   skos:prefLabel ?ocLangLabel ;
+                  skos:prefLabel ?ptLangLabel ;
                   skos:prefLabel ?extLangLabel ;
                   skos:prefLabel ?ladLangLabel ;
                   skos:note ?note_enLang ;
