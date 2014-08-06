@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?note,?nnlabel,?selabel,?fkvlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?note,?nnlabel,?selabel,?fkvlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?filabel] IN horizontal 
     
   LET ?regionResource = resource(concat("NO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("NO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -21,6 +21,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?noLabel = setLangTag(?region, "no")
   LET ?nnLangLabel = setLangTag(?nnlabel, "nn")
   LET ?seLangLabel = setLangTag(?selabel, "se")
+  LET ?fiLangLabel = setLangTag(?filabel, "fi")
   LET ?noteLang = setLangTag(?note, "en")
 
 
@@ -48,17 +49,27 @@ CONSTRUCT {
                               rdfs:label "Norges fylkeskommunen"@nn ;
                               skos:prefLabel "Norges fylkeskommunen"@nn ;
                               rdfs:label "Norges fylker"@se ;
-                              skos:prefLabel "Norges fylker"@se .
+                              skos:prefLabel "Norges fylker"@se ;
+                              rdfs:label "Norjan läänit"@fi ;
+                              skos:prefLabel "Norjan läänit"@fi ;
+                              rdfs:label "Фюльке Норвегии"@ru ;
+                              skos:prefLabel "Фюльке Норвегии"@ru .
   
   emergelModules:NORegionISOCodeList a emergelModules:Country;
-                                   rdfs:label "Norwegian-county ISO codes" ;
-                                   skos:prefLabel "Norwegian-county ISO codes" .
+                                   rdfs:label "ISO codes for the Counties of Norway" ;
+                                   skos:prefLabel "ISO codes for the Counties of Norway" ;
+                                   rdfs:label "ISO codes for the Counties of Norway"@en ;
+                                   skos:prefLabel "ISO codes for the Counties of Norway"@en ;
+                                   rdfs:label "ISO 3166-2:NO koder - Norges fylkeskommunen"@no ;
+                                   skos:prefLabel "ISO 3166-2:NO koder - Norges fylkeskommunen"@no .
 
   emergelModules:NORegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the Counties of Norway" ;
                                    skos:prefLabel "FIPS codes for the Counties of Norway" ;
                                    rdfs:label "FIPS codes for the Counties of Norway"@en ;
-                                   skos:prefLabel "FIPS codes for the Counties of Norway"@en .
+                                   skos:prefLabel "FIPS codes for the Counties of Norway"@en ;
+                                   rdfs:label "FIPS koder - Norges fylkeskommunen"@no ;
+                                   skos:prefLabel "FIPS koder - Norges fylkeskommunen"@no .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -79,6 +90,7 @@ CONSTRUCT {
                   skos:prefLabel ?noLabel ;
                   skos:prefLabel ?nnLangLabel ;
                   skos:prefLabel ?seLangLabel ;
+                  skos:prefLabel ?fiLangLabel ;
                   skos:note ?noteLang ;
                   skos:inScheme emergelModules:NORegionList;
                   emergel:hasCode ?regionCodeResource ;
