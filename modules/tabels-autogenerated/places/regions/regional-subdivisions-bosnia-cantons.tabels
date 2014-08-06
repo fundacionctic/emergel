@@ -1,0 +1,91 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/cantonsBA/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/cantonsBA/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?hr,?sralt,?sr,?sh,?mk,?sl,?regionSupCode,?ISOCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("BA_DIVISION_LEVEL_2_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("BA_DIVISION_LEVEL_2_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionSupResource = resource(concat("BA_DIVISION_LEVEL_1_",replace(?regionSupCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+
+  LET ?bsLangLabel = setLangTag(?region, "bs")
+  LET ?hrLangLabel = setLangTag(?hr, "hr")
+  LET ?mkLangLabel = setLangTag(?mk, "mk")
+  LET ?shLangLabel = setLangTag(?sh, "sh")
+  LET ?slLangLabel = setLangTag(?sl, "sl")
+  LET ?srLangLabel = setLangTag(?sr, "sr")
+  LET ?alt_srLangLabel = setLangTag(?sralt, "sr-Latn")
+    
+
+CONSTRUCT {
+  
+  emergelModules:BACantonList a emergelModules:Country;
+                              rdfs:label "Cantons of the Federation of Bosnia and Herzegovina" ;
+                              skos:prefLabel "Cantons of the Federation of Bosnia and Herzegovina" ;
+                              rdfs:label "Cantons of the Federation of Bosnia and Herzegovina"@en ;
+                              skos:prefLabel "Cantons of the Federation of Bosnia and Herzegovina"@en ;
+                              rdfs:label "Kantoni Federacije Bosne i Hercegovine"@bs ;
+                              skos:prefLabel "Kantoni Federacije Bosne i Hercegovine"@bs ;
+                              rdfs:label "Kantoni Federacije Bosne i Hercegovine"@hr ;
+                              skos:prefLabel "Kantoni Federacije Bosne i Hercegovine"@hr ;
+                              rdfs:label "Kantoni Federacije Bosne i Hercegovine"@sh ;
+                              skos:prefLabel "Kantoni Federacije Bosne i Hercegovine"@sh ;
+                              rdfs:label "Кантони Федерације Босне и Херцеговине"@sr ;
+                              skos:prefLabel "Кантони Федерације Босне и Херцеговине"@sr ;
+                              rdfs:label "Kantoni Federacije Bosne i Hercegovine"@sr-Latn ;
+                              skos:prefLabel "Kantoni Federacije Bosne i Hercegovine"@sr-Latn ;
+                              rdfs:label "Кантони во Федерацијата Босна и Херцеговина"@mk ;
+                              skos:prefLabel "Кантони во Федерацијата Босна и Херцеговина"@mk ;
+                              rdfs:label "Kantoni Bosne in Hercegovine"@sl ;
+                              skos:prefLabel "Kantoni Bosne in Hercegovine"@sl .
+  
+  emergelModules:BACantonISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the cantons of the Federation of Bosnia and Herzegovina" ;
+                                   skos:prefLabel "ISO codes for the cantons of the Federation of Bosnia and Herzegovina" ;
+                                   rdfs:label "ISO codes for the cantons of the Federation of Bosnia and Herzegovina"@en ;
+                                   skos:prefLabel "ISO codes for the cantons of the Federation of Bosnia and Herzegovina"@en ;
+                                   rdfs:label "Kantoni (samo za područje Federacije BiH) - kodovi ISO 3166-2:BA"@bs ;
+                                   skos:prefLabel "Kantoni (samo za područje Federacije BiH) - kodovi ISO 3166-2:BA"@bs ;
+                                   rdfs:label "Kantoni (samo za područje Federacije BiH) - kodovi ISO 3166-2:BA"@hr ;
+                                   skos:prefLabel "Kantoni (samo za područje Federacije BiH) - kodovi ISO 3166-2:BA"@hr ;
+                                   rdfs:label "Kantoni (samo za područje Federacije BiH) - kodovi ISO 3166-2:BA"@sh ;
+                                   skos:prefLabel "Kantoni (samo za područje Federacije BiH) - kodovi ISO 3166-2:BA"@sh ;
+                                   rdfs:label "Кантони (само за подручје Федерације БиХ) - кодови ISO 3166-2:BA"@sr ;
+                                   skos:prefLabel "Кантони (само за подручје Федерације БиХ) - кодови ISO 3166-2:BA"@sr .
+                               
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?bsLangLabel ;
+                  skos:prefLabel ?hrLangLabel ;
+                  skos:prefLabel ?shLangLabel ;
+                  skos:prefLabel ?mkLangLabel ;
+                  skos:prefLabel ?srLangLabel ;
+                  skos:altLabel ?alt_srLangLabel ;
+                  skos:inScheme emergelModules:BACantonList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?regionSupResource .
+  
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:BACantonISOCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?regionSupResource skos:narrower ?regionResource .
+                
+}
