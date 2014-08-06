@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altlabel,?rulabel,?altlabel1,?enlabel,?uklabel,?notebe,?noteru,?noteen,?ISOCode,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?altlabel,?rulabel,?altlabel1,?enlabel,?uklabel,?notebe,?noteru,?noteen,?ISOCode,?FIPSCode,?pllabel,?ltlabel,?lvlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("BY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -23,6 +23,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ruLanglabel = setLangTag(?rulabel, "ru")
   LET ?enLanglabel = setLangTag(?enlabel, "en")
   LET ?ukLanglabel = setLangTag(?uklabel, "uk")
+  LET ?plLanglabel = setLangTag(?pllabel, "pl")
+  LET ?ltLanglabel = setLangTag(?ltlabel, "lt")
+  LET ?lvLanglabel = setLangTag(?lvlabel, "lv")
   LET ?altLanglabel1 = setLangTag(?altlabel1, "ru")
   LET ?noteLangbe = setLangTag(?notebe, "be")
   LET ?noteLangru = setLangTag(?noteru, "ru")
@@ -40,8 +43,14 @@ CONSTRUCT {
                               skos:prefLabel "Административное деление Белоруссии"@ru ;
                               rdfs:label "Адміністрацыйны падзел Беларусі"@be ;
                               skos:prefLabel "Адміністрацыйны падзел Беларусі"@be ;
-                              rdfs:label "Адміністративно-територіальний поділ Білорусі "@uk ;
-                              skos:prefLabel "Адміністративно-територіальний поділ Білорусі "@uk .
+                              rdfs:label "Адміністративно-територіальний поділ Білорусі"@uk ;
+                              skos:prefLabel "Адміністративно-територіальний поділ Білорусі"@uk ;
+                              rdfs:label "Baltarusijos administracinis suskirstymas: Baltarusijos sritys"@lt ;
+                              skos:prefLabel "Baltarusijos administracinis suskirstymas: Baltarusijos sritys"@lt ;
+                              rdfs:label "Baltkrievijas administratīvais iedalījums: Apgabali"@lv ;
+                              skos:prefLabel "Baltkrievijas administratīvais iedalījums: Apgabali"@lv ;
+                              rdfs:label "Podział administracyjny Białorusi: obwody"@pl ;
+                              skos:prefLabel "Podział administracyjny Białorusi: obwody"@pl .
   
   emergelModules:BYProvinceISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Belarus" ;
@@ -72,6 +81,9 @@ CONSTRUCT {
                   skos:prefLabel ?ruLanglabel ;
                   skos:prefLabel ?enLanglabel ;
                   skos:prefLabel ?ukLanglabel ;
+                  skos:prefLabel ?plLanglabel ;
+                  skos:prefLabel ?ltLanglabel ;
+                  skos:prefLabel ?lvLanglabel ;
                   skos:altLabel ?altLanglabel ; 
                   skos:altLabel ?altLanglabel1 ; 
                   skos:note ?noteLangbe ; 
