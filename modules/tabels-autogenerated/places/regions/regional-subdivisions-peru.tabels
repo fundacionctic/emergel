@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?qulabel,?aylabel,?Note,?FIPSCode,?ISOCode] IN horizontal 
+    MATCH [?regionCode,?region,?qulabel,?aylabel,?Note,?FIPSCode,?ISOCode,?ubigeo] IN horizontal 
     
   LET ?regionResource = resource(concat("PE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("PE_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?UBIGEOCodeResource = resource(concat("PE_DIVISION_LEVEL_1_UBIGEO_CODE_",?ubigeo),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?quLabel = setLangTag(?qulabel, "qu")
@@ -48,6 +49,12 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the departments of Peru"@en ;
                                    rdfs:label "Códigos FIPS de los departamentos del Perú"@es ;
                                    skos:prefLabel "Códigos FIPS de los departamentos del Perú"@es .
+
+  emergelModules:PEDepartmentsUBIGEOCodeList a emergelModules:Country ;
+                                   rdfs:label "UBIGEO codes for the departments of Peru"@en ;
+                                   skos:prefLabel "UBIGEO codes for the departments of Peru"@en ;
+                                   rdfs:label "Códigos UBIGEO de los departamentos del Perú"@es ;
+                                   skos:prefLabel "Códigos UBIGEO de los departamentos del Perú"@es .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -74,6 +81,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:PEDepartmentsFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?UBIGEOCodeResource a skos:Concept;
+                  rdfs:label ?UBIGEOCode ;
+                  skos:prefLabel ?UBIGEOCode ; 
+                  skos:inScheme emergelModules:PEDepartmentsUBIGEOCodeList;
                   emergel:codeOf ?regionResource .
 }
 
