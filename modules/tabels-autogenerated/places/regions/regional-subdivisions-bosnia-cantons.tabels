@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?hr,?sralt,?sr,?sh,?mk,?sl,?regionSupCode,?ISOCode] IN horizontal 
+    MATCH [?regionCode,?region,?hr,?sralt,?sr,?sh,?mk,?sl,?regionSupCode,?ISOCode,?en] IN horizontal 
     
   LET ?regionResource = resource(concat("BA_DIVISION_LEVEL_2_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BA_DIVISION_LEVEL_2_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -25,6 +25,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?shLangLabel = setLangTag(?sh, "sh")
   LET ?slLangLabel = setLangTag(?sl, "sl")
   LET ?srLangLabel = setLangTag(?sr, "sr")
+  LET ?enLangLabel = setLangTag(?en, "en")
   LET ?alt_srLangLabel = setLangTag(?sralt, "sr-Latn")
     
 
@@ -73,6 +74,7 @@ CONSTRUCT {
                   skos:prefLabel ?hrLangLabel ;
                   skos:prefLabel ?shLangLabel ;
                   skos:prefLabel ?mkLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?srLangLabel ;
                   skos:altLabel ?alt_srLangLabel ;
                   skos:inScheme emergelModules:BACantonList;

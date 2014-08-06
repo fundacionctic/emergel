@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?hrgla,?ISOCode,?note_en,?bslabel,?cslabel,?hulabel,?itlabel,?mklabel,?shlabel,?sllabel,?srlabel,?veclabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?hrgla,?ISOCode,?note_en,?bslabel,?cslabel,?enlabel,?hulabel,?itlabel,?mklabel,?shlabel,?sllabel,?srlabel,?veclabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("HR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("HR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -27,6 +27,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?itLabel = setLangTag(?itlabel, "it")
   LET ?mkLabel = setLangTag(?mklabel, "mk")
   LET ?shLabel = setLangTag(?shlabel, "sh")
+  LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?slLabel = setLangTag(?sllabel, "sl")
   LET ?srLabel = setLangTag(?srlabel, "sr")
   LET ?vecLabel = setLangTag(?veclabel, "vec")
@@ -100,6 +101,7 @@ CONSTRUCT {
                   skos:prefLabel ?itLabel ;
                   skos:prefLabel ?mkLabel ;
                   skos:prefLabel ?shLabel ;
+                  skos:prefLabel ?enLabel ;
                   skos:prefLabel ?slLabel ;
                   skos:prefLabel ?srLabel ;
                   skos:prefLabel ?vecLabel ;

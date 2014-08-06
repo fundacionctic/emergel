@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?note_en,?note_bs,?note_hr,?note_mk,?note_sh,?note_sl,?note_sr,?note_sr_alt,?bs,?hr,?hrglag,?mk,?sh,?sl,?sr,?alt_sr,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?note_en,?note_bs,?note_hr,?note_mk,?note_sh,?note_sl,?note_sr,?note_sr_alt,?bs,?hr,?hrglag,?mk,?sh,?sl,?sr,?alt_sr,?FIPSCode,?enlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("BA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -24,6 +24,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?hrglagLangLabel = setLangTag(?hrglag, "hr-Glag")
   LET ?mkLangLabel = setLangTag(?mk, "mk")
   LET ?shLangLabel = setLangTag(?sh, "sh")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?slLangLabel = setLangTag(?sl, "sl")
   LET ?srLangLabel = setLangTag(?sr, "sr")
   LET ?alt_srLangLabel = setLangTag(?alt_sr, "sr-Latn")
@@ -87,6 +88,7 @@ CONSTRUCT {
                   skos:note ?note_srLangLabel ;
                   skos:note ?note_sr_altLangLabel ;
                   skos:prefLabel ?hrLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?hrglagLangLabel ;
                   skos:prefLabel ?shLangLabel ;
                   skos:prefLabel ?mkLangLabel ;
