@@ -13,7 +13,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?FIPSCode, ?region, ?faaltlabel, ?faaltlabel1, ?azlabel, ?azaltlabel, ?kalabel, ?kulabel, ?ckblabel, ?tklabel, ?enlabel, ?capital, ?capitalCode, ?timezone, ?timezonesummer] IN horizontal 
+    MATCH [?regionCode, ?FIPSCode, ?region, ?faaltlabel, ?faaltlabel1, ?azlabel, ?azaltlabel, ?kalabel, ?kulabel, ?ckblabel, ?tklabel, ?enlabel, ?capital, ?capitalCode, ?timezone, ?timezonesummer, ?trlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("IR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -24,6 +24,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?faaltLangLabel = setLangTag(?faaltlabel, "fa-Latn")
   LET ?faalt1LangLabel = setLangTag(?faaltlabel1, "fa-Latn")
   LET ?azLangLabel = setLangTag(?azlabel, "az")
+  LET ?trLangLabel = setLangTag(?trlabel, "tr")
   LET ?azaltlabelLangLabel = setLangTag(?azaltlabel, "az-Arab")
   LET ?kuLangLabel = setLangTag(?kulabel, "ku")
   LET ?ckbLangLabel = setLangTag(?ckblabel, "ckb")
@@ -46,6 +47,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:IRProvinceLevelDivisionList a emergelModules:Country;
+                              rdfs:label "Provinces of Iran" ;
+                              skos:prefLabel "Provinces of Iran" ;
                               rdfs:label "Provinces of Iran"@en ;
                               skos:prefLabel "Provinces of Iran"@en ;
                               rdfs:label "İran ostanları"@az ;
@@ -53,7 +56,9 @@ CONSTRUCT {
                               rdfs:label "یران ایالت‌لری"@az-Arab ;
                               skos:prefLabel "یران ایالت‌لری"@az-Arab ; 
                               rdfs:label "استان‌های ایران"@fa ;
-                              skos:prefLabel "استان‌های ایران"@fa .
+                              skos:prefLabel "استان‌های ایران"@fa ;
+                              rdfs:label "اİran'ın ostanları"@tr ;
+                              skos:prefLabel "اİran'ın ostanları"@tr .
   
   emergelModules:IRProvinceLevelDivisionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Iran"@en ;
@@ -80,6 +85,7 @@ CONSTRUCT {
                   skos:altLabel ?faaltLangLabel ;
                   skos:altLabel ?faalt1LangLabel ;
                   skos:prefLabel ?azLangLabel ;
+                  skos:prefLabel ?trLangLabel ;
                   skos:altLabel ?azaltlabelLangLabel ;
                   skos:prefLabel ?kuLangLabel ;
                   skos:prefLabel ?ckbLangLabel ;
