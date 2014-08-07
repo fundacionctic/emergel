@@ -14,7 +14,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?provinceCode,?province,?regionCode,?ISOCode,?nuts1,?nuts2,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?FIPSCode,?enlabel] IN horizontal 
     
-  LET ?provinceResource = resource(concat("BE_DIVISION_LEVEL_2_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
+  LET ?provinceResource = resource(concat("BE_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("BE_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("BE_DIVISION_LEVEL_2_FIPS_CODE_",?FIPSCode),emergelModules)
   LET ?regionResource = resource(concat("BE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
@@ -108,10 +108,10 @@ CONSTRUCT {
                   skos:inScheme emergelModules:BEProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
-                  skos:broader ?regionResource ;
-                  skos:broader ?ISOResource .
+                  skos:broader ?regionResource .
+                  //skos:broader ?ISOResource .
   
-  ?ISOResource skos:narrower ?provinceResource .
+  //?ISOResource skos:narrower ?provinceResource .
   ?regionResource skos:narrower ?provinceResource .
   
   ?provinceCodeResource a skos:Concept;
