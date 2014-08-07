@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?en,?it,?hr,?sh,?bs,?sr,?ISOCode,?nuts1,?nuts2,?de] IN horizontal 
+    MATCH [?regionCode,?region,?en,?it,?hr,?sh,?bs,?sr,?ISOCode,?nuts1,?nuts2,?de,?mk,?hu] IN horizontal 
     
   LET ?regionResource = resource(concat("SI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   //LET ?regionCodeResource = resource(concat("SI_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -25,6 +25,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?srLabel = setLangTag(?sr, "sr")
   LET ?enLabel = setLangTag(?en, "en")
   LET ?deLabel = setLangTag(?de, "de")
+  LET ?mkLabel = setLangTag(?mk, "mk")
+  LET ?huLabel = setLangTag(?hu, "hu")
 
   LET ?nut1Res = resource(?nuts1, nuts)
   LET ?nut2Res = resource(?nuts2, nuts)
@@ -48,7 +50,11 @@ CONSTRUCT {
                               rdfs:label "Статистичке регије Словеније"@sr ;
                               skos:prefLabel "Статистичке регије Словеније"@sr ;
                               rdfs:label "Statistische Regionen in Slowenien"@de ;
-                              skos:prefLabel "Statistische Regionen in Slowenien"@de .
+                              skos:prefLabel "Statistische Regionen in Slowenien"@de ;
+                              rdfs:label "Статистички региони на Словенија"@mk ;
+                              skos:prefLabel "Статистички региони на Словенија"@mk ;
+                              rdfs:label "Szlovénia régiói"@hu ;
+                              skos:prefLabel "Szlovénia régiói"@hu .
   
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
@@ -77,6 +83,8 @@ CONSTRUCT {
                   skos:prefLabel ?srLabel ;
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?deLabel ;
+                  skos:prefLabel ?mkLabel ;
+                  skos:prefLabel ?huLabel ;
                   skos:inScheme emergelModules:SIStatisticalRegionsList;
                   emergel:hasCode ?nut3Res ;
                   skos:broader ?ISOResource .
