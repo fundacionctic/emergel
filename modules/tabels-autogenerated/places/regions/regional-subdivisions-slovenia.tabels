@@ -24,6 +24,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?shLabel = setLangTag(?sh, "sh")
   LET ?srLabel = setLangTag(?sr, "sr")
   LET ?enLabel = setLangTag(?en, "en")
+  LET ?deLabel = setLangTag(?de, "de")
 
   LET ?nut1Res = resource(?nuts1, nuts)
   LET ?nut2Res = resource(?nuts2, nuts)
@@ -45,7 +46,9 @@ CONSTRUCT {
                               rdfs:label "Statistične regije Slovenije"@sl ;
                               skos:prefLabel "Statistične regije Slovenije"@sl ;
                               rdfs:label "Статистичке регије Словеније"@sr ;
-                              skos:prefLabel "Статистичке регије Словеније"@sr .
+                              skos:prefLabel "Статистичке регије Словеније"@sr ;
+                              rdfs:label "Statistische Regionen in Slowenien"@de ;
+                              skos:prefLabel "Statistische Regionen in Slowenien"@de .
   
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
@@ -73,6 +76,7 @@ CONSTRUCT {
                   skos:prefLabel ?shLabel ;
                   skos:prefLabel ?srLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?deLabel ;
                   skos:inScheme emergelModules:SIStatisticalRegionsList;
                   emergel:hasCode ?nut3Res ;
                   skos:broader ?ISOResource .
