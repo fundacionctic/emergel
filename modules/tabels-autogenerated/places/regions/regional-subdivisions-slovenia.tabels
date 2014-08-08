@@ -30,7 +30,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?nut1Res = resource(?nuts1, nuts)
   LET ?nut2Res = resource(?nuts2, nuts)
-  LET ?nut3Res = resource(?regionCode, nuts)
+  LET ?nut3Res = resource(replace(?regionCode,"-",""), nuts)
 
 CONSTRUCT {
   
