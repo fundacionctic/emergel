@@ -22,7 +22,7 @@ FOR ?rowId IN rows FILTER and(get-row(?rowId),not matches(?rowId,""))
   LET ?regionOKATOCodeResource = resource(concat("RU_DIVISION_LEVEL_1_OKATO_CODE_",replace(?OKATOCode,"-","_")),emergelModules)
   LET ?regionOKTMOCodeResource = resource(concat("RU_DIVISION_LEVEL_1_OKTMO_CODE_",replace(?OKTMOCode,"-","_")),emergelModules)
   LET ?regionSUBIEKTACodeResource = resource(concat("RU_DIVISION_LEVEL_1_SUBIEKTA_CODE_",replace(?SUBIEKTACode,"-","_")),emergelModules)
-  LET ?regionFDCodeResource = resource(concat("RU_FEDERAL_DISTRICT",?district),emergelModules)
+  LET ?regionFDCodeResource = resource(concat("RU_FEDERAL_DISTRICT_",?district),emergelModules)
 
   LET ?ISOResource = resource("RUS",euCountry)
   LET ?prefStyle = resource(?prefstyle,symbol)
