@@ -14,7 +14,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/russia
 
 SET Sheets "subdivisions"
 FOR ?rowId IN rows FILTER and(get-row(?rowId),not matches(?rowId,""))
-  MATCH [?regionCode, ?FIPSCode, ?OKATOCode, ?OKTMOCode, ?SUBIEKTACode, ?district, ?region, ?altLabel1, ?altLabel2, ?altLabel3, ?capital, ?capitalCode, ?ady, ?adyalt, ?alt, ?altalt, ?ba, ?baalt, ?be, ?bxr, ?bxralt, ?ce, ?cu, ?cv, ?en, ?eo, ?fi, ?he, ?inh, ?inhalt, ?kbd, ?kjh, ?krc, ?krl, ?kv, ?mdf, ?mhr, ?mrj, ?myv, ?os, ?sah, ?sahalt, ?tt, ?ttalt, ?tyv, ?udm, ?uk, ?vep, ?xal, ?xalalt, ?yi, ?yialt, ?yialt1, ?yialt2, ?ennote, ?countrycode, ?timezone, ?prefstyle, ?centralregion, ?centralblackregion, ?eastsiberian, ?fareastern, ?northern, ?northcaucasus, ?northwestern, ?volga, ?urals, ?volgavyatka, ?westsiberian, ?kaliningrad] IN horizontal 
+  MATCH [?regionCode, ?FIPSCode, ?OKATOCode, ?OKTMOCode, ?SUBIEKTACode, ?district, ?region, ?altLabel1, ?altLabel2, ?altLabel3, ?capital, ?capitalCode, ?ady, ?adyalt, ?alt, ?altalt, ?ba, ?baalt, ?be, ?bxr, ?bxralt, ?ce, ?cu, ?cv, ?en, ?eo, ?et, ?fi, ?he, ?inh, ?inhalt, ?kbd, ?kjh, ?krc, ?krl, ?kv, ?lt, ?lv, ?mdf, ?mhr, ?mrj, ?myv, ?no, ?os, ?pl, ?sah, ?sahalt, ?sv, ?tt, ?ttalt, ?tyv, ?udm, ?uk, ?vep, ?xal, ?xalalt, ?yi, ?yialt, ?yialt1, ?yialt2, ?ennote, ?countrycode, ?timezone, ?prefstyle, ?centralregion, ?centralblackregion, ?eastsiberian, ?fareastern, ?northern, ?northcaucasus, ?northwestern, ?volga, ?urals, ?volgavyatka, ?westsiberian, ?kaliningrad] IN horizontal 
     
   LET ?regionResource = resource(concat("RU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("RU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -47,6 +47,12 @@ FOR ?rowId IN rows FILTER and(get-row(?rowId),not matches(?rowId,""))
   LET ?sahLangLabel = setLangTag(?sah, "sah")
   LET ?ttLangLabel = setLangTag(?tt, "tt")
   LET ?ukLangLabel = setLangTag(?uk, "uk")
+  LET ?noLangLabel = setLangTag(?no, "no")
+  LET ?etLangLabel = setLangTag(?et, "et")
+  LET ?ltLangLabel = setLangTag(?lt, "lt")
+  LET ?lvLangLabel = setLangTag(?lv, "lv")
+  LET ?svLangLabel = setLangTag(?sv, "sv")
+  LET ?plLangLabel = setLangTag(?pl, "pl")
   LET ?vepLangLabel = setLangTag(?vep, "vep")
   LET ?ennoteLangLabel = setLangTag(?ennote, "en")
   
@@ -176,8 +182,20 @@ CONSTRUCT {
                               skos:prefLabel "Арассыыйа федераальнай уокуруктара"@sah ;
                               rdfs:label "Русиянең федератив төзелеше"@tt ;
                               skos:prefLabel "Русиянең федератив төзелеше"@tt ;
+                              rdfs:label "Суб'єкти Російської Федерації"@uk ;
                               skos:prefLabel "Суб'єкти Російської Федерації"@uk ;
-                              rdfs:label "Суб'єкти Російської Федерації"@uk .
+                              rdfs:label "Russlands føderale enheter: republikker, krajer, oblaster, føderale byer, autonome oblaster, autonome okruger"@no ;
+                              skos:prefLabel "Russlands føderale enheter: republikker, krajer, oblaster, føderale byer, autonome oblaster, autonome okruger"@no ;
+                              rdfs:label "Venemaa haldusjaotus: vabariigid, kraid, oblastid, keskalluvusega linnad, autonoomne oblast, autonoomsed ringkonnad"@et ;
+                              skos:prefLabel "Venemaa haldusjaotus: republikker, kraid, oblastid, keskalluvusega linnad, autonoomne oblast, utonoomsed ringkonnad"@et ;
+                              rdfs:label "Rusijos Federacijos subjektai"@lt ;
+                              skos:prefLabel "Rusijos Federacijos subjektai"@lt ;
+                              rdfs:label "Krievijas administratīvais iedalījums"@lv ;
+                              skos:prefLabel "Krievijas administratīvais iedalījums"@lv ;
+                              rdfs:label "Podział terytorialny Rosji"@pl ;
+                              skos:prefLabel "Podział terytorialny Rosji"@pl ;
+                              rdfs:label "Rysslands federationssubjekt: delrepubliker, oblaster, krajer, autonomt oblast, autonoma distrikt, federala städer"@sv ;
+                              skos:prefLabel "Rysslands federationssubjekt: delrepubliker, oblaster, krajer, autonomt oblast, autonoma distrikt, federala städer"@sv .
 
   emergelModules:RUFederalSubjectsISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the Russian Federal subjects" ;
@@ -279,9 +297,15 @@ CONSTRUCT {
                   skos:prefLabel ?mhrLangLabel ;
                   skos:prefLabel ?myvLangLabel ;
                   skos:prefLabel ?osLangLabel ;
+                  skos:prefLabel ?noLangLabel ;
+                  skos:prefLabel ?etLangLabel ;
                   skos:prefLabel ?sahLangLabel ;
                   skos:prefLabel ?ttLangLabel ;
+                  skos:prefLabel ?ltLangLabel ;
+                  skos:prefLabel ?lvLangLabel ;
+                  skos:prefLabel ?svLangLabel ;
                   skos:prefLabel ?ukLangLabel ;
+                  skos:prefLabel ?plLangLabel ;
                   skos:prefLabel ?vepLangLabel ;
                   skos:note ?ennoteLangLabel ;
                   skos:inScheme emergelModules:RUFederalSubjectsList;
