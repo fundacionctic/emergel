@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altlabel,?rulabel,?enlabel,?note_uk,?note_ru,?note_en,?bglabel,?crhlabel,?ellabel,?pllabel,?rolabel,?sklabel,?ISOCode,?koatuu,?fips,?WesUk,?EasUk,?SouUk,?CenUk] IN horizontal 
+    MATCH [?regionCode,?region,?altlabel,?rulabel,?enlabel,?note_uk,?note_ru,?note_en,?bglabel,?crhlabel,?ellabel,?hulabel,?pllabel,?rolabel,?sklabel,?ISOCode,?koatuu,?fips,?WesUk,?EasUk,?SouUk,?CenUk] IN horizontal 
     
   LET ?regionResource = resource(concat("UA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("UA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -28,6 +28,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?plLangLabel = setLangTag(?pllabel, "pl")
   LET ?skLangLabel = setLangTag(?sklabel, "sk")
   LET ?elLangLabel = setLangTag(?ellabel, "el")
+  LET ?huLangLabel = setLangTag(?hulabel, "hu")
   LET ?crhLangLabel = setLangTag(?crhlabel, "crh")
   LET ?note_ukLang = setLangTag(?note_uk, "uk")
   LET ?note_ruLang = setLangTag(?note_ru, "ru")
@@ -66,6 +67,8 @@ CONSTRUCT {
                               skos:prefLabel "Memuriy bölüvi"@crh ;
                               rdfs:label "Podział administracyjny Ukrainy"@pl ;
                               skos:prefLabel "Podział administracyjny Ukrainy"@pl ;
+                              rdfs:label "Ukrajna közigazgatása"@hu ;
+                              skos:prefLabel "Ukrajna közigazgatása"@hu ;
                               rdfs:label "Administratívne členenie Ukrajiny: oblastí a mestá"@sk ;
                               skos:prefLabel "Administratívne členenie Ukrajiny: oblastí a mestá"@sk .
   
@@ -127,6 +130,7 @@ CONSTRUCT {
                   skos:prefLabel ?skLangLabel ;
                   skos:prefLabel ?elLangLabel ;
                   skos:prefLabel ?plLangLabel ;
+                  skos:prefLabel ?huLangLabel ;
                   skos:prefLabel ?crhLangLabel ;
                   skos:altLabel ?ukAltLangLabel ;
                   skos:prefLabel ?bgLangLabel ;
