@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?selabel,?altCode,?nuts1,?nuts2,?nuts3,?FIPSCode,?enlabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?selabel,?altCode,?nuts1,?nuts2,?nuts3,?FIPSCode,?enlabel,?rulabel] IN horizontal 
     
   LET ?regionResource = resource(concat("SE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("SE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -21,6 +21,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?svLabel = setLangTag(?region, "sv")
   LET ?seLabel = setLangTag(?selabel, "se")
   LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
@@ -34,7 +35,9 @@ CONSTRUCT {
                               rdfs:label "Sveriges län"@sv ;
                               skos:prefLabel "Sveriges län"@sv ;
                               rdfs:label "Counties of Sweden"@en ;
-                              skos:prefLabel "Counties of Sweden"@en .
+                              skos:prefLabel "Counties of Sweden"@en ;
+                              rdfs:label "Административное деление Швеции: Лены Швеции"@ru ;
+                              skos:prefLabel "Административное деление Швеции: Лены Швеции"@ru .
   
   emergelModules:SERegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the counties of Sweden" ;
@@ -72,6 +75,7 @@ CONSTRUCT {
                   skos:prefLabel ?svLabel ;
                   skos:prefLabel ?seLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ruLabel ;
                   skos:inScheme emergelModules:SERegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
