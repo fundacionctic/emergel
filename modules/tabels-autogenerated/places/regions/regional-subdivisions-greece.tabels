@@ -1,0 +1,116 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/GRregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/GRregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/denmark/regions/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?elalt,?nuts1,?nuts2,?sq,?bg,?en,?mk,?tr,?capital,?capitalCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("GR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("GR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  //LET ?capitalResource = resource(concat("GR_PLACE_",replace(?capitalCode," ","_")),emergelModules)
+  //LET ?capitalCodeResource = resource(concat("GR_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?elLabel = setLangTag(?elalt, "el")
+  LET ?sqLabel = setLangTag(?sqlabel, "sq")
+  LET ?bgLabel = setLangTag(?bglabel, "bg")
+  LET ?mkLabel = setLangTag(?mklabel, "mk")
+  LET ?trLabel = setLangTag(?trlabel, "tr")
+  LET ?nut1Res = resource(?nuts1, nuts)
+  LET ?nut2Res = resource(?nuts2, nuts)
+
+    
+
+CONSTRUCT {
+  
+  emergelModules:GRRegionList a emergelModules:Country;
+                              rdfs:label "Administrative regions of Greece" ;
+                              skos:prefLabel "Administrative regions of Greece" ;
+                              rdfs:label "Administrative regions of Greece"@en ;
+                              skos:prefLabel "Administrative regions of Greece"@en ;
+                              rdfs:label "Rajonet administrative (periferitë) e Greqisë"@sq ;
+                              skos:prefLabel "Rajonet administrative (periferitë) e Greqisë"@sq ;
+                              rdfs:label "Области в Гърция"@bg ;
+                              skos:prefLabel "Области в Гърция"@bg ;
+                              rdfs:label "Областите на Грција"@mk ;
+                              skos:prefLabel "Областите на Грција"@mk ;
+                              rdfs:label "Yunanistan'ın coğrafi bölgeleri"@tr ;
+                              skos:prefLabel "Yunanistan'ın coğrafi bölgeleri"@tr ;
+                              rdfs:label "Περιφέρειες της Ελλάδας"@el ;
+                              skos:prefLabel "Περιφέρειες της Ελλάδας"@el .
+  
+  emergelModules:GRRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the administrative regions of Greece"@en ;
+                                   skos:prefLabel "ISO codes for the administrative regions of Greece"@en ;
+                                   rdfs:label "Περιφέρειες της Ελλάδας: Κωδικοί ISO 3166-2:GR"@el ;
+                                   skos:prefLabel "Περιφέρειες της Ελλάδας: Κωδικοί ISO 3166-2:GR"@el.
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+
+  //emergelModules:GRPlacesList a emergelModules:Country;
+                                   //rdfs:label "Places in Denmark"@en ;
+                                   //skos:prefLabel "Places in Denmark"@en ;
+                                   //rdfs:label "Steder i Danmark"@da ;
+                                   //skos:prefLabel "Steder i Danmark"@da.
+  
+  //emergelModules:GRPlacesLOCODEList a emergelModules:Country;
+                                   //rdfs:label "UN/LOCODEs for places in Denmark"@en ;
+                                   //skos:prefLabel "UN/LOCODEs for places in Denmark"@en ;
+                                   //rdfs:label "UN/LOCODEr i Danmark"@da ;
+                                   //skos:prefLabel "UN/LOCODEr i Danmark"@da .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?bgLabel ;
+                  skos:prefLabel ?sqLabel ;
+                  skos:prefLabel ?mkLabel ;
+                  skos:prefLabel ?trLabel ;
+                  skos:inScheme emergelModules:GRRegionList;
+                  //emergel:capital ?capitalResource ;
+                  //skos:narrower ?capitalResource ;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?nut2Res ;
+                  skos:broader ?ISOResource .  
+  
+  ?ISOResource skos:narrower ?regionResource .
+
+  //?capitalResource a skos:Concept ;
+                   //rdfs:label ?capital ;
+                   //skos:prefLabel ?capital ;
+                   //emergel:hasCode ?capitalCodeResource ;
+                   //skos:inScheme emergelModules:GRPlacesList ;
+                   //skos:broader ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:GRRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?nut2Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           skos:broader ?nut1Res .
+
+  ?nut1Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           skos:narrower ?nut2Res .
+}
