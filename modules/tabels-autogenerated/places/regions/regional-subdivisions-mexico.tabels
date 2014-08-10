@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altLabel,?mmcLabel,?nahLabel,?nahAltLabel,?otoLabel,?puaLabel,?tzhLabel,?tzoLabel,?yuaLabel,?zapLabel,?note,?noteEn,?noteNah,?FIPSCountry,?FIPS,?TLD] IN horizontal 
+    MATCH [?regionCode,?region,?altLabel,?mmcLabel,?nahLabel,?nahAltLabel,?otoLabel,?puaLabel,?tzhLabel,?tzoLabel,?yuaLabel,?zapLabel,?note,?noteEn,?noteNah,?FIPSCountry,?FIPS,?TLD,?en,?enalt] IN horizontal 
     
   LET ?regionResource = resource(concat("MX_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MX_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -21,7 +21,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?TLDCodeResource = resource(concat("TLD_COUNTRY_CODE_",?FIPS),emergelModules)
   LET ?ISOResource = resource("MEX",euCountry)
   LET ?esLabel = setLangTag(?region, "es")
+  LET ?enLabel = setLangTag(?en, "en")
   LET ?altEsLabel = setLangTag(?altLabel, "es")
+  LET ?altEsLabel = setLangTag(?enalt, "en")
   LET ?nahLabel = setLangTag(?nahLabel, "nah")
   LET ?altNahLabel = setLangTag(?nahAltLabel, "nah")
   LET ?NoteLabel = setLangTag(?note,"es")
@@ -64,16 +66,20 @@ CONSTRUCT {
                               skos:prefLabel "Mēxihco ītlahtohcāyōhuān"@nah .
   
   emergelModules:MXStatesISOCodeList a emergelModules:Country;
-                                   rdfs:label "States of Mexico ISO codes"@en ;
-                                   skos:prefLabel "States of Mexico ISO codes"@en ;
-                                   rdfs:label "States of Mexico ISO codes" ;
-                                   skos:prefLabel "States of Mexico ISO codes" .
+                                   rdfs:label "ISO codes for the states of Mexico"@en ;
+                                   skos:prefLabel "ISO codes for the states of Mexico"@en ;
+                                   rdfs:label "ISO codes for the states of Mexico" ;
+                                   skos:prefLabel "ISO codes for the states of Mexico" ;
+                                   rdfs:label "Códigos ISO de los estados de México"@es ;
+                                   skos:prefLabel "Códigos ISO de los estados de México"@es .
   
   emergelModules:MXStatesFIPSCodeList a emergelModules:Country;
-                                   rdfs:label "States of Mexico FIPS codes"@en ;
-                                   skos:prefLabel "States of Mexico FIPS codes"@en ;
-                                   rdfs:label "States of Mexico FIPS codes" ;
-                                   skos:prefLabel "States of Mexico FIPS codes" .
+                                   rdfs:label "FIPS codes for the states of Mexico"@en ;
+                                   skos:prefLabel "FIPS codes for the states of Mexico"@en ;
+                                   rdfs:label "FIPS codes for the states of Mexico" ;
+                                   skos:prefLabel "FIPS codes for the states of Mexico" ;
+                                   rdfs:label "Códigos FIPS de los estados de México"@es ;
+                                   skos:prefLabel "Códigos FIPS de los estados de México"@es .
   
   emergelModules:FIPSCountryCodeList a emergelModules:Country;
                                    rdfs:label "FIPS country codes"@en ;
@@ -104,12 +110,12 @@ CONSTRUCT {
                   rdfs:label ?region ;
                   skos:prefLabel ?esLabel ;
                   skos:altLabel ?altEsLabel ;
+                  skos:altLabel ?altEnLabel ;
                   skos:prefLabel ?nahLabel ;
                   skos:altLabel ?altNahLabel ;
                   skos:note ?NoteLabel ;
                   skos:note ?NoteEnLabel ;
                   skos:note ?NoteNahLabel ;
-                  skos:prefLabel ?region ; 
                   skos:inScheme emergelModules:MXStatesList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
