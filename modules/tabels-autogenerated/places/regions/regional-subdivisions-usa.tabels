@@ -1,0 +1,115 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/USstates/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/USstates/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode, ?FIPSCode, ?region, ?noteen, ?ISOCode, ?ru, ?runote, ?fr, ?frnote, ?es, ?esnote, ?nl, ?nlnote, ?it, ?itnote, ?sm, ?ch] IN horizontal 
+    
+  LET ?regionResource = resource(concat("USA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("USA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("USA_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?enLangLabel = setLangTag(?region, "en")
+  LET ?ruLangLabel = setLangTag(?ru, "ru")
+  LET ?frLangLabel = setLangTag(?fr, "fr")
+  LET ?esLangLabel = setLangTag(?es, "es")
+  LET ?nlLangLabel = setLangTag(?nl, "nl")
+  LET ?itLangLabel = setLangTag(?it, "it")
+  LET ?enNoteLangLabel = setLangTag(?ennote, "en")
+  LET ?frNoteLangLabel = setLangTag(?frnote, "fr")
+  LET ?ruNoteLangLabel = setLangTag(?runote, "ru")
+  LET ?nlNoteLangLabel = setLangTag(?nlnote, "nl")
+  LET ?itNoteLangLabel = setLangTag(?itnote, "it")
+  
+
+{
+  WHEN not matches(?sm,"") DO
+  LET ?smLangLabel = setLangTag(?sm, "sm")
+;
+  WHEN not matches(?ch,"") DO
+  LET ?chLangLabel = setLangTag(?ch, "ch")
+}
+
+CONSTRUCT {
+  
+  emergelModules:USStateList a emergelModules:Country;
+                              rdfs:label "Administrative divisions of the United States" ;
+                              skos:prefLabel "Administrative divisions of the United States" ;
+                              rdfs:label "Administrative divisions of the United States"@en ;
+                              skos:prefLabel "Administrative divisions of the United States"@en ;
+                              rdfs:label "Stati, distretti ed aree esterne degli Stati Uniti d'America"@it ;
+                              skos:prefLabel "Stati, distretti ed aree esterne degli Stati Uniti d'America"@it ;
+                              rdfs:label "Staten van de Verenigde Staten"@nl ;
+                              skos:prefLabel "Staten van de Verenigde Staten"@nl ;
+                              rdfs:label "Territorios de los Estados Unidos de América: estados, estados asociados, distritos y territorios no incorporados"@es ;
+                              skos:prefLabel "Territorios de los Estados Unidos de América: estados, estados asociados, distritos y territorios no incorporados"@es ;
+                              rdfs:label "Административное деление США: штаты, Федеральный округ, островные территории, внешние малые острова"@ru ;
+                              skos:prefLabel "Административное деление США: штаты, Федеральный округ, островные территории, внешние малые острова"@ru ;
+                              rdfs:label "États-Unis: états, districts et territoires non incorporés"@fr ;
+                              skos:prefLabel "États-Unis: états, districts et territoires non incorporés"@fr .
+  
+  emergelModules:USStateISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the administrative divisions of the United States" ;
+                                   skos:prefLabel "ISO codes for the administrative divisions of the United States" ;
+                                   rdfs:label "ISO codes for the administrative divisions of the United States"@en ;
+                                   skos:prefLabel "ISO codes for the administrative divisions of the United States"@en .
+
+  emergelModules:USStateFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the administrative divisions of the United States" ;
+                                   skos:prefLabel "FIPS codes for the administrative divisions of the United States" ;
+                                   rdfs:label "FIPS codes for the administrative divisions of the United States"@en ;
+                                   skos:prefLabel "FIPS codes for the administrative divisions of the United States"@en .
+
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?enLangLabel ; 
+                  skos:prefLabel ?esLangLabel ;
+                  skos:prefLabel ?frLangLabel ;
+                  skos:prefLabel ?ruLangLabel ;
+                  skos:prefLabel ?nlLangLabel ;
+                  skos:prefLabel ?itLangLabel ;
+                  skos:note ?enNoteLangLabel ;
+                  skos:note ?frNoteLangLabel ;
+                  skos:note ?esNoteLangLabel ;
+                  skos:note ?ruNoteLangLabel ;
+                  skos:note ?nlNoteLangLabel ;
+                  skos:note ?itNoteLangLabel ;
+                  skos:inScheme emergelModules:USStateList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:USStateISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:USStateFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?smLangLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?chLangLabel .
+}
