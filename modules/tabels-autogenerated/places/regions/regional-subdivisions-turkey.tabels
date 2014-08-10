@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?nuts3,?ellabel,?hylabel,?kulabel,?FIPSCode,?enlabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?nuts3,?ellabel,?hylabel,?kulabel,?FIPSCode,?enlabel,?rulabel] IN horizontal 
     
   LET ?regionResource = resource(concat("TR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("TR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -23,6 +23,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?hyLabel = setLangTag(?hylabel, "hy")
   LET ?kuLabel = setLangTag(?kulabel, "ku")
   LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
@@ -42,7 +43,9 @@ CONSTRUCT {
                               rdfs:label "Bajarên Komara Tirkiyeyê"@ku ;
                               skos:prefLabel "Bajarên Komara Tirkiyeyê"@ku ;
                               rdfs:label "Թուրքիայի վարչական բաժանում"@hy ;
-                              skos:prefLabel "Թուրքիայի վարչական բաժանում"@hy .
+                              skos:prefLabel "Թուրքիայի վարչական բաժանում"@hy ;
+                              rdfs:label "Административное деление Турции"@ru ;
+                              skos:prefLabel "Административное деление Турции"@ru .
   
   emergelModules:TRProvinceISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Turkey" ;
@@ -93,6 +96,7 @@ CONSTRUCT {
                   skos:prefLabel ?hyLabel ;
                   skos:prefLabel ?kuLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ruLabel ;
                   skos:inScheme emergelModules:TRProvinceList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
