@@ -89,7 +89,8 @@ CONSTRUCT {
                                    //rdfs:label "Internet TLD (top-level domains) country codes"@en ;
                                    //skos:prefLabel "Internet TLD (top-level domains) country codes"@en .
 }
-CONSTRUCT {
+
+//CONSTRUCT {
   //?ISOResource emergel:hasCode ?FIPSCountryResource .
                //emergel:hasCode ?TLDCodeResource .
   
@@ -104,7 +105,8 @@ CONSTRUCT {
                    //skos:prefLabel ?FIPSCountry ;
                    //skos:inScheme emergelModules:FIPSCountryCodeList ;
                    //emergel:codeOf ?ISOResource .
-}
+//}
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
