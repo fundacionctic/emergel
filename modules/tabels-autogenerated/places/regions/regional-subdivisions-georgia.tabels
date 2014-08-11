@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?kaaltlabel,?en,?ab,?hy,?az,?os,?ru,?noteen,?ISOCode,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?kaaltlabel,?en,?ab,?hy,?az,?os,?ru,?noteen,?ISOCode,?FIPSCode,?tr,?uk] IN horizontal 
     
   LET ?regionResource = resource(concat("GE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -22,6 +22,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?kaaltLangLabel = setLangTag(?kaaltlabel, "ka-Latn")
   LET ?abLangLabel = setLangTag(?ab, "ab")
   LET ?hyLangLabel = setLangTag(?hy, "hy")
+  LET ?trLangLabel = setLangTag(?tr, "tr")
+  LET ?ukLangLabel = setLangTag(?uk, "uk")
   LET ?azLangLabel = setLangTag(?az, "az")
   LET ?enLangLabel = setLangTag(?en, "en")
   LET ?osLangLabel = setLangTag(?os, "os")
@@ -49,7 +51,11 @@ CONSTRUCT {
                               rdfs:label "sakartvelos t’erit’oriuli mots’q’oba"@ka-Latn ;
                               skos:prefLabel "sakartvelos t’erit’oriuli mots’q’oba"@ka-Latn ;
                               rdfs:label "Административно-территориальное деление Грузии"@ru ;
-                              skos:prefLabel "Административно-территориальное деление Грузии"@ru .
+                              skos:prefLabel "Административно-территориальное деление Грузии"@ru ;
+                              rdfs:label "Регіони Грузії"@uk ;
+                              skos:prefLabel "Регіони Грузії"@uk ;
+                              rdfs:label "Gürcistan'ın idari bölgeleri"@tr ;
+                              skos:prefLabel "Gürcistan'ın idari bölgeleri"@tr .
   
   emergelModules:GERegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Georgia" ;
@@ -74,6 +80,8 @@ CONSTRUCT {
                   skos:prefLabel ?osLangLabel ;
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?ruLangLabel ;
+                  skos:prefLabel ?trLangLabel ;
+                  skos:prefLabel ?ukLangLabel ;
                   skos:note ?noteenLangLabel ;
                   skos:inScheme emergelModules:GERegionList;
                   emergel:hasCode ?regionCodeResource ;
