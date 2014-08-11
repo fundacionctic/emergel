@@ -109,11 +109,12 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource a skos:Concept;
-                  rdfs:label ?region ;
+                  rdfs:label ?esLabel ;
                   skos:prefLabel ?esLabel ;
                   skos:altLabel ?altEsLabel ;
                   skos:altLabel ?altEnLabel ;
                   skos:prefLabel ?nahLabel ;
+                  skos:prefLabel ?enLabel ;
                   skos:altLabel ?altNahLabel ;
                   skos:note ?NoteLabel ;
                   skos:note ?NoteEnLabel ;
