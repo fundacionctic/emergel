@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altLabel,?mmcLabel,?nahLabel,?nahAltLabel,?otoLabel,?puaLabel,?tzhLabel,?tzoLabel,?yuaLabel,?zapLabel,?note,?noteEn,?noteNah,?FIPSCountry,?FIPS,?en,?enalt] IN horizontal 
+    MATCH [?regionCode,?region,?altLabel,?mmcLabel,?nahlabel,?nahAltLabel,?otoLabel,?puaLabel,?tzhLabel,?tzoLabel,?yuaLabel,?zapLabel,?note,?noteEn,?noteNah,?FIPSCountry,?FIPS,?en,?enalt] IN horizontal 
     
   LET ?regionResource = resource(concat("MX_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MX_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -24,7 +24,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLabel = setLangTag(?en, "en")
   LET ?altEsLabel = setLangTag(?altLabel, "es")
   LET ?altEnLabel = setLangTag(?enalt, "en")
-  LET ?nahLabel = setLangTag(?nahLabel, "nah")
+  LET ?nahLabel = setLangTag(?nahlabel, "nah")
   LET ?altNahLabel = setLangTag(?nahAltLabel, "nah")
   LET ?NoteLabel = setLangTag(?note,"es")
   LET ?NoteEnLabel = setLangTag(?noteEn,"en")
@@ -109,7 +109,7 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource a skos:Concept;
-                  rdfs:label ?esLabel ;
+                  rdfs:label ?region ;
                   skos:prefLabel ?esLabel ;
                   skos:altLabel ?altEsLabel ;
                   skos:altLabel ?altEnLabel ;
