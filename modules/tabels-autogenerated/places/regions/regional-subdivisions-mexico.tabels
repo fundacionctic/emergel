@@ -12,13 +12,13 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altLabel,?mmcLabel,?nahLabel,?nahAltLabel,?otoLabel,?puaLabel,?tzhLabel,?tzoLabel,?yuaLabel,?zapLabel,?note,?noteEn,?noteNah,?FIPSCountry,?FIPS,?TLD,?en,?enalt] IN horizontal 
+    MATCH [?regionCode,?region,?altLabel,?mmcLabel,?nahLabel,?nahAltLabel,?otoLabel,?puaLabel,?tzhLabel,?tzoLabel,?yuaLabel,?zapLabel,?note,?noteEn,?noteNah,?FIPSCountry,?FIPS,?en,?enalt] IN horizontal 
     
   LET ?regionResource = resource(concat("MX_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MX_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("MX_DIVISION_LEVEL_1_FIPS_CODE_",?FIPS),emergelModules)
-  LET ?FIPSCountryResource = resource(concat("FIPS_COUNTRY_CODE_",?FIPSCountry),emergelModules)
-  LET ?TLDCodeResource = resource(concat("TLD_COUNTRY_CODE_",?FIPS),emergelModules)
+  //LET ?FIPSCountryResource = resource(concat("FIPS_COUNTRY_CODE_",?FIPSCountry),emergelModules)
+  //LET ?TLDCodeResource = resource(concat("TLD_COUNTRY_CODE_",?FIPS),emergelModules)
   LET ?ISOResource = resource("MEX",euCountry)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?enLabel = setLangTag(?en, "en")
@@ -81,29 +81,29 @@ CONSTRUCT {
                                    rdfs:label "Códigos FIPS de los estados de México"@es ;
                                    skos:prefLabel "Códigos FIPS de los estados de México"@es .
   
-  emergelModules:FIPSCountryCodeList a emergelModules:Country;
-                                   rdfs:label "FIPS country codes"@en ;
-                                   skos:prefLabel "FIPS country codes"@en .
+  //emergelModules:FIPSCountryCodeList a emergelModules:Country;
+                                   //rdfs:label "FIPS country codes"@en ;
+                                   //skos:prefLabel "FIPS country codes"@en .
   
-  emergelModules:TLDCountryCodeList a emergelModules:Country;
-                                   rdfs:label "Internet TLD (top-level domains) country codes"@en ;
-                                   skos:prefLabel "Internet TLD (top-level domains) country codes"@en .
+  //emergelModules:TLDCountryCodeList a emergelModules:Country;
+                                   //rdfs:label "Internet TLD (top-level domains) country codes"@en ;
+                                   //skos:prefLabel "Internet TLD (top-level domains) country codes"@en .
 }
 CONSTRUCT {
-  ?ISOResource emergel:hasCode ?FIPSCountryResource ;
-               emergel:hasCode ?TLDCodeResource .
+  ?ISOResource emergel:hasCode ?FIPSCountryResource .
+               //emergel:hasCode ?TLDCodeResource .
   
-  ?TLDCodeResource a skos:Concept ;
-                   rdfs:label ?TLD ;
-                   skos:prefLabel ?TLD ;
-                   skos:inScheme emergelModules:TLDCountryCodeList ;
-                   emergel:codeOf ?ISOResource .
+  //?TLDCodeResource a skos:Concept ;
+                   //rdfs:label ?TLD ;
+                   //skos:prefLabel ?TLD ;
+                   //skos:inScheme emergelModules:TLDCountryCodeList ;
+                   //emergel:codeOf ?ISOResource .
   
-  ?FIPSCountryResource a skos:Concept ;
-                   rdfs:label ?FIPSCountry ;
-                   skos:prefLabel ?FIPSCountry ;
-                   skos:inScheme emergelModules:FIPSCountryCodeList ;
-                   emergel:codeOf ?ISOResource .
+  //?FIPSCountryResource a skos:Concept ;
+                   //rdfs:label ?FIPSCountry ;
+                   //skos:prefLabel ?FIPSCountry ;
+                   //skos:inScheme emergelModules:FIPSCountryCodeList ;
+                   //emergel:codeOf ?ISOResource .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
