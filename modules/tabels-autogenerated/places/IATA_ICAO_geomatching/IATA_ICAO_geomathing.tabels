@@ -21,8 +21,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   WHEN not matches(?IATACode,"") DO
       LET ?IATACodeResource = resource(concat("IATA_COUNTRY_CODE_",?IATACode),emergelModules)
+      LET ?ISO2CodeResource = resource(concat("ISO_ALPHA_2_COUNTRY_CODE_",?IATACode),emergelModules)
   WHEN not matches(?ICAOCode,"") DO
-    LET ?ICAOResource = resource(concat("FIR_",replace(concat(?ICAOCode,?ICAOFir),"[ç '-]","")),emergelModules)
+    LET ?ICAOResource = resource(concat("FIR_",replace(concat(?ICAOCode,"_",?ICAOFir),"[ç '-]","")),emergelModules)
     LET ?ICAOCodeResource = resource(concat("ICAO_COUNTRY_CODE_",?ICAOCode),emergelModules)
     LET ?firLabel = setLangTag(?ICAOLabel,"en")
   {
@@ -59,6 +60,10 @@ CONSTRUCT {
     emergelModules:IATACountryClassification a emergelModules:Country ;
                                       skos:prefLabel "IATA Country designators";
                                       rdfs:label "IATA Country designators" .
+
+    emergelModules:ISOALPHA2CountryClassification a emergelModules:Country ;
+                                      skos:prefLabel "ISO-3166 alpha2 Country designators";
+                                      rdfs:label "ISO-3166 alpha2 Country designators" .
   
     emergelModules:CentralEuropeanFreeTradeAgreementList a emergelModules:Country ;
                                       skos:prefLabel "Central European Free Trade Agreement countries";
@@ -142,6 +147,13 @@ CONSTRUCT {
                       skos:prefLabel ?IATACode ;
                       rdfs:label ?IATACode ;
                       emergel:codeOf ?ISOResource.
+
+    ?ISO2CodeResource a skos:Concept ;
+                      skos:inScheme emergelModules:ISOALPHA2CountryClassification ;
+                      skos:notation ?IATACode ;
+                      skos:prefLabel ?IATACode ;
+                      rdfs:label ?IATACode ;
+                      emergel:codeOf ?ISOResource.
   
   ?ISOCodeResource a skos:Concept ;
                       skos:inScheme emergelModules:ISOALPHA3CountryClassification ;
@@ -160,6 +172,7 @@ CONSTRUCT {
     ?ISOResource a skos:Concept ;
                   emergel:hasCode ?IATACodeResource ;
                   emergel:hasCode ?ISOCodeResource ;
+                  emergel:hasCode ?ISO2CodeResource ;
                   emergel:hasCode ?ISONumericCodeResource ;
                   skos:inScheme emergelModules:CountryClassification .
 
@@ -200,6 +213,11 @@ CONSTRUCT
 }
 CONSTRUCT
 {
+  ?ICAOCodeResource skos:closeMatch ?ISO2CodeResource .
+  ?ISO2CodeResource skos:closeMatch ?ICAOCodeResource .
+}
+CONSTRUCT
+{
   ?ICAOCodeResource skos:closeMatch ?ISOCodeResource .
   ?ISOCodeResource skos:closeMatch ?ICAOCodeResource .
 }
@@ -208,7 +226,16 @@ CONSTRUCT
   ?ISOCodeResource skos:exactMatch ?IATACodeResource .
   ?IATACodeResource skos:exactMatch ?ISOCodeResource .
 }
-
+CONSTRUCT
+{
+  ?ISOCodeResource skos:exactMatch ?ISO2CodeResource .
+  ?ISO2CodeResource skos:exactMatch ?ISOCodeResource .
+}
+CONSTRUCT
+{
+  ?ISO2CodeResource skos:exactMatch ?IATACodeResource .
+  ?IATACodeResource skos:exactMatch ?ISO2CodeResource .
+}
 CONSTRUCT
 {
   ?ISOResourceCEU skos:inScheme emergelModules:CentralEuropeanFreeTradeAgreementList
