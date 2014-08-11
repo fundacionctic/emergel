@@ -14,18 +14,20 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/denmar
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?elalt,?nuts1,?nuts2,?sq,?bg,?en,?mk,?tr,?capital,?capitalCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?elalt,?nuts1,?nuts2,?sqlabel,?bglabel,?enlabel,?mklabel,?trlabel,?capital,?capitalCode] IN horizontal 
     
   LET ?regionResource = resource(concat("GR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   //LET ?capitalResource = resource(concat("GR_PLACE_",replace(?capitalCode," ","_")),emergelModules)
   //LET ?capitalCodeResource = resource(concat("GR_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
-  LET ?elLabel = setLangTag(?elalt, "el")
+  LET ?elLabel = setLangTag(?region, "el")
+  LET ?elAltLabel = setLangTag(?elalt, "el-Latn")
   LET ?sqLabel = setLangTag(?sqlabel, "sq")
   LET ?bgLabel = setLangTag(?bglabel, "bg")
   LET ?mkLabel = setLangTag(?mklabel, "mk")
   LET ?trLabel = setLangTag(?trlabel, "tr")
+  LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?nut1Res = resource(?nuts1, nuts)
   LET ?nut2Res = resource(?nuts2, nuts)
 
@@ -78,12 +80,14 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource a skos:Concept;
-                  rdfs:label ?region ;
-                  skos:prefLabel ?region ; 
+                  rdfs:label ?elLabel ;
+                  skos:prefLabel ?elLabel ;
                   skos:prefLabel ?bgLabel ;
                   skos:prefLabel ?sqLabel ;
+                  skos:prefLabel ?elAltLabel ;
                   skos:prefLabel ?mkLabel ;
                   skos:prefLabel ?trLabel ;
+                  skos:prefLabel ?enLabel ;
                   skos:inScheme emergelModules:GRRegionList;
                   //emergel:capital ?capitalResource ;
                   //skos:narrower ?capitalResource ;
