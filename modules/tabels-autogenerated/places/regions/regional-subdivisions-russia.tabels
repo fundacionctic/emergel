@@ -14,7 +14,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/russia
 
 SET Sheets "subdivisions"
 FOR ?rowId IN rows FILTER and(get-row(?rowId),not matches(?rowId,""))
-  MATCH [?regionCode, ?FIPSCode, ?OKATOCode, ?OKTMOCode, ?SUBIEKTACode, ?district, ?region, ?altLabel1, ?altLabel2, ?altLabel3, ?capital, ?capitalCode, ?ady, ?adyalt, ?alt, ?altalt, ?ba, ?baalt, ?be, ?bxr, ?bxralt, ?ce, ?cu, ?cv, ?en, ?eo, ?et, ?fi, ?he, ?inh, ?inhalt, ?kbd, ?kjh, ?krc, ?krl, ?kv, ?lt, ?lv, ?mdf, ?mhr, ?mrj, ?myv, ?no, ?os, ?pl, ?sah, ?sahalt, ?sv, ?tt, ?ttalt, ?tyv, ?udm, ?uk, ?vep, ?xal, ?xalalt, ?yi, ?yialt, ?yialt1, ?yialt2, ?ennote, ?countrycode, ?timezone, ?prefstyle, ?centralregion, ?centralblackregion, ?eastsiberian, ?fareastern, ?northern, ?northcaucasus, ?northwestern, ?volga, ?urals, ?volgavyatka, ?westsiberian, ?kaliningrad] IN horizontal 
+  MATCH [?regionCode, ?FIPSCode, ?OKATOCode, ?OKTMOCode, ?SUBIEKTACode, ?district, ?region, ?altLabel1, ?altLabel2, ?altLabel3, ?capital, ?capitalCode, ?ady, ?adyalt, ?alt, ?altalt, ?ba, ?baalt, ?be, ?bxr, ?bxralt, ?ce, ?cu, ?cv, ?en, ?eo, ?et, ?fi, ?he, ?inh, ?inhalt, ?ja, ?kbd, ?kjh, ?kk, ?ko, ?krc, ?krl, ?kv, ?lt, ?lv, ?mdf, ?mhr, ?mn, ?mrj, ?myv, ?no, ?os, ?pl, ?sah, ?sahalt, ?sv, ?tt, ?ttalt, ?tyv, ?udm, ?uk, ?vep, ?xal, ?xalalt, ?yi, ?yialt, ?yialt1, ?yialt2, ?zh, ?ennote, ?countrycode, ?timezone, ?prefstyle, ?centralregion, ?centralblackregion, ?eastsiberian, ?fareastern, ?northern, ?northcaucasus, ?northwestern, ?volga, ?urals, ?volgavyatka, ?westsiberian, ?kaliningrad] IN horizontal 
     
   LET ?regionResource = resource(concat("RU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("RU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -53,6 +53,11 @@ FOR ?rowId IN rows FILTER and(get-row(?rowId),not matches(?rowId,""))
   LET ?lvLangLabel = setLangTag(?lv, "lv")
   LET ?svLangLabel = setLangTag(?sv, "sv")
   LET ?plLangLabel = setLangTag(?pl, "pl")
+  LET ?koLangLabel = setLangTag(?ko, "ko")
+  LET ?kkLangLabel = setLangTag(?kk, "kk")
+  LET ?mnLangLabel = setLangTag(?mn, "mn")
+  LET ?zhLangLabel = setLangTag(?zh, "zh")
+  LET ?jaLangLabel = setLangTag(?ja, "ja")
   LET ?vepLangLabel = setLangTag(?vep, "vep")
   LET ?ennoteLangLabel = setLangTag(?ennote, "en")
   
@@ -195,7 +200,17 @@ CONSTRUCT {
                               rdfs:label "Podział terytorialny Rosji"@pl ;
                               skos:prefLabel "Podział terytorialny Rosji"@pl ;
                               rdfs:label "Rysslands federationssubjekt: delrepubliker, oblaster, krajer, autonomt oblast, autonoma distrikt, federala städer"@sv ;
-                              skos:prefLabel "Rysslands federationssubjekt: delrepubliker, oblaster, krajer, autonomt oblast, autonoma distrikt, federala städer"@sv .
+                              skos:prefLabel "Rysslands federationssubjekt: delrepubliker, oblaster, krajer, autonomt oblast, autonoma distrikt, federala städer"@sv ;
+                              rdfs:label "러시아의 연방주체"@ko ;
+                              skos:prefLabel "러시아의 연방주체"@ko ;
+                              rdfs:label "Ресейдің әкімшілік-аумақтық құрылымы"@kk ;
+                              skos:prefLabel "Ресейдің әкімшілік-аумақтық құрылымы"@kk ;
+                              rdfs:label "Ресейдің әкімшілік-аумақтық құрылымы"@mn ;
+                              skos:prefLabel "Ресейдің әкімшілік-аумақтық құрылымы"@mn ;
+                              rdfs:label "俄罗斯联邦主体"@zh ;
+                              skos:prefLabel "俄罗斯联邦主体"@zh ;
+                              rdfs:label "ロシア連邦の地方区分"@ja ;
+                              skos:prefLabel "ロシア連邦の地方区分"@ja .
 
   emergelModules:RUFederalSubjectsISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the Russian Federal subjects" ;
@@ -306,6 +321,11 @@ CONSTRUCT {
                   skos:prefLabel ?svLangLabel ;
                   skos:prefLabel ?ukLangLabel ;
                   skos:prefLabel ?plLangLabel ;
+                  skos:prefLabel ?koLangLabel ;
+                  skos:prefLabel ?kkLangLabel ;
+                  skos:prefLabel ?mnLangLabel ;
+                  skos:prefLabel ?zhLangLabel ;
+                  skos:prefLabel ?jaLangLabel ;
                   skos:prefLabel ?vepLangLabel ;
                   skos:note ?ennoteLangLabel ;
                   skos:inScheme emergelModules:RUFederalSubjectsList;
