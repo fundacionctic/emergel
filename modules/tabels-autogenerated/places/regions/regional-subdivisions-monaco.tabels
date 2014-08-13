@@ -12,11 +12,15 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?oclabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?oclabel,?lijlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("MC_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MC_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
+      /*name of the country in local languages*/
+      LET ?ocCountryLabel = setLangTag("Principat de Mónegue", "oc")
+      LET ?lijCountryLabel = setLangTag("Principatu de Múnegu", "lij")
+
   LET ?frLabel = setLangTag(?region, "fr")
   LET ?ocLangLabel = setLangTag(?oclabel, "oc")
 
@@ -50,7 +54,9 @@ CONSTRUCT {
                   emergel:hasCode ?regionCodeResource ;
                   skos:broader ?ISOResource .
   
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?ocCountryLabel ;
+               skos:prefLabel ?lijCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
