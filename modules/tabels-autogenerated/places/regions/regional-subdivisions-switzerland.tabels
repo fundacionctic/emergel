@@ -18,7 +18,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionCodeResource = resource(concat("CH_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("CH_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
-
   LET ?deLangLabel = setLangTag(?de, "de")
   LET ?itLangLabel = setLangTag(?it, "it")
   LET ?frLangLabel = setLangTag(?fr, "fr")
