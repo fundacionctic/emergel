@@ -22,6 +22,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   /*name of the country in local languages*/
   LET ?rueCountryLabel = setLangTag("Польско", "rue")
   LET ?yiCountryLabel = setLangTag("פוילן", "yi")
+  LET ?hsbCountryLabel = setLangTag("Pólska", "hsb")
+  LET ?dsbCountryLabel = setLangTag("Pólska", "dsb")
 
   LET ?plLabel = setLangTag(?region, "pl")
   LET ?altLangLabel = setLangTag(?altLabel, "pl")
