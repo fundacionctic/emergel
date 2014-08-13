@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?FIPSCode,?INECode,?ptlabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?FIPSCode,?INECode,?ptlabel,?mwl] IN horizontal 
     
   LET ?regionResource = resource(concat("ES_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("ES_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -66,7 +66,9 @@ CONSTRUCT {
                               rdfs:label "Komunidades otonomas de Espanya"@lad ;
                               skos:prefLabel "Komunidades otonomas de Espanya"@lad ;
                               rdfs:label "Comunidades autónomas da Espanha"@pt ;
-                              skos:prefLabel "Comunidades autónomas da Espanha"@pt .
+                              skos:prefLabel "Comunidades autónomas da Espanha"@pt ;
+                              rdfs:label "Quemunidades outónomas de la Spanha"@mwl ;
+                              skos:prefLabel "Quemunidades outónomas de la Spanha"@mwl .
   
   emergelModules:ESRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the autonomous communities of Spain"@en ;
@@ -114,6 +116,7 @@ CONSTRUCT {
                   skos:prefLabel ?ptLangLabel ;
                   skos:prefLabel ?extLangLabel ;
                   skos:prefLabel ?ladLangLabel ;
+                  skos:prefLabel ?mwlLangLabel ;
                   skos:note ?note_enLang ;
                   skos:inScheme emergelModules:ESRegionList;
                   emergel:hasCode ?regionCodeResource ;
