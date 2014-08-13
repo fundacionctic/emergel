@@ -88,7 +88,7 @@ CONSTRUCT {
                   emergel:hasCode ?regionCodeResource ;
                   skos:broader ?ISOResource .
   
-  ?ISOResource skos:narrower ?regionResource 
+  ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?waCountryLabel ;
                skos:prefLabel ?vlsCountryLabel ;
                skos:prefLabel ?liCountryLabel ;
