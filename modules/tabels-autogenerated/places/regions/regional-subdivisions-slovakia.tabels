@@ -18,6 +18,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionCodeResource = resource(concat("SK_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("SK_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+    LET ?rueCountryLabel = setLangTag("Словеньско", "rue")
+
   LET ?skLabel = setLangTag(?region, "sk")
   LET ?huLabel = setLangTag(?hu_label, "hu")
   LET ?enLabel = setLangTag(?enlabel, "en")
@@ -111,7 +114,8 @@ CONSTRUCT {
            skos:inScheme emergelModules:NUTS1CodeList ;
            skos:narrower ?nut2Res .
   
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+              skos:prefLabel ?rmyCountryLabel.
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
