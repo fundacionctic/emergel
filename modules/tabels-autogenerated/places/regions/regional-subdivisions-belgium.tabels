@@ -19,6 +19,14 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 	LET ?regionCodeResource = resource(concat("BE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?nut1Res = resource(?nuts1, nuts)
     LET ?ISOResource = resource(?ISOCode,euCountry)
+      /*name of the country in local languages*/
+      LET ?waCountryLabel = setLangTag("Beldjike", "wa")
+      LET ?vlsCountryLabel = setLangTag("België", "vls")
+      LET ?liCountryLabel = setLangTag("Belsj", "li")
+      LET ?lbCountryLabel = setLangTag("Belsch", "lb")
+      LET ?yiCountryLabel = setLangTag("בעלגיע", "yi")
+      LET ?pcdCountryLabel = setLangTag("Bergike", "pcd")
+
 	  LET ?frLangLabel = setLangTag(?frlabel, "fr")
     LET ?nlLangLabel = setLangTag(?nllabel, "nl")
     LET ?deLangLabel = setLangTag(?delabel, "de")
@@ -80,8 +88,14 @@ CONSTRUCT {
                   emergel:hasCode ?regionCodeResource ;
                   skos:broader ?ISOResource .
   
-  ?ISOResource skos:narrower ?regionResource .
-  
+  ?ISOResource skos:narrower ?regionResource 
+               skos:prefLabel ?waCountryLabel ;
+               skos:prefLabel ?vlsCountryLabel ;
+               skos:prefLabel ?liCountryLabel ;
+               skos:prefLabel ?lbCountryLabel ;
+               skos:prefLabel ?yiCountryLabel ;
+               skos:prefLabel ?pcdCountryLabel .
+
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
