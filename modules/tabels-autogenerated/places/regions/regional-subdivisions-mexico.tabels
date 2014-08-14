@@ -20,6 +20,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   //LET ?FIPSCountryResource = resource(concat("FIPS_COUNTRY_CODE_",?FIPSCountry),emergelModules)
   //LET ?TLDCodeResource = resource(concat("TLD_COUNTRY_CODE_",?FIPS),emergelModules)
   LET ?ISOResource = resource("MEX",euCountry)
+      /*name of the country in local languages*/
+      LET ?nahCountryLabel = setLangTag("Mēxihco", "nah")
+      LET ?nahAltCountryLabel = setLangTag("Mēxihcatl Tlacetilīlli Tlahtohcāyōtl", "nah")
+      LET ?nvCountryLabel = setLangTag("Méhigo", "nv")
+      LET ?nvAltCountryLabel = setLangTag("Naakaii Bikéyah", "nv")
+
   LET ?esLabel = setLangTag(?region, "es")
   LET ?enLabel = setLangTag(?en, "en")
   LET ?altEsLabel = setLangTag(?altLabel, "es")
@@ -124,7 +130,11 @@ CONSTRUCT {
                   emergel:hasCode ?FIPSCodeResource ;
                   skos:broader ?ISOResource .
   
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:altLabel ?nahAltCountryLabel ;
+               skos:prefLabel ?nahCountryLabel ;
+               skos:altLabel ?nvAltCountryLabel ;
+               skos:prefLabel ?nvCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
