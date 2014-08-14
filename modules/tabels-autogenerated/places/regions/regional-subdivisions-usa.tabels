@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?FIPSCode, ?region, ?ennote, ?ISOCode, ?ru, ?runote, ?fr, ?frnote, ?es, ?esnote, ?nl, ?nlnote, ?it, ?itnote, ?sm, ?ch, ?nah, ?nahnote, ?nv] IN horizontal 
+    MATCH [?regionCode, ?FIPSCode, ?region, ?ennote, ?ISOCode, ?ru, ?runote, ?fr, ?frnote, ?es, ?esnote, ?nl, ?nlnote, ?it, ?itnote, ?sm, ?ch, ?haw, ?nah, ?nahnote, ?nv] IN horizontal 
     
   LET ?regionResource = resource(concat("USA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("USA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -21,6 +21,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       /*name of the country in local languages*/
       LET ?nvCountryLabel = setLangTag("Wááshindoon Bikéyah Ałhidadiidzooígíí", "nv")
       LET ?nahCountryLabel = setLangTag("Tlacetilīlli Tlahtohcāyōtl Ixachitlān", "nah")
+      LET ?hawCountryLabel = setLangTag("‘Amelika Hui Pū ‘ia", "haw")
 
   LET ?enLangLabel = setLangTag(?region, "en")
   LET ?ruLangLabel = setLangTag(?ru, "ru")
@@ -51,6 +52,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 ;
   WHEN not matches(?nv,"") DO
   LET ?nvLangLabel = setLangTag(?nv, "nv")
+;
+  WHEN not matches(?haw,"") DO
+  LET ?hawLangLabel = setLangTag(?haw, "haw")
 }
 
 CONSTRUCT {
@@ -69,7 +73,11 @@ CONSTRUCT {
                               rdfs:label "Административное деление США: штаты, Федеральный округ, островные территории, внешние малые острова"@ru ;
                               skos:prefLabel "Административное деление США: штаты, Федеральный округ, островные территории, внешние малые острова"@ru ;
                               rdfs:label "États-Unis: états, districts et territoires non incorporés"@fr ;
-                              skos:prefLabel "États-Unis: états, districts et territoires non incorporés"@fr .
+                              skos:prefLabel "États-Unis: états, districts et territoires non incorporés"@fr ;
+                              rdfs:label "Tlacetilīlli Tlahtohcāyōtl Ixachitlān īxeliuhca"@nah ;
+                              skos:prefLabel "Tlacetilīlli Tlahtohcāyōtl Ixachitlān īxeliuhca"@nah ;
+                              rdfs:label "Wááshindoon Bikéyah bił hadahasdzooígíí"@nv ;
+                              skos:prefLabel "Wááshindoon Bikéyah bił hadahasdzooígíí"@nv .
   
   emergelModules:USStateISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the administrative divisions of the United States" ;
@@ -107,7 +115,8 @@ CONSTRUCT {
   
   ?ISOResource skos:narrower ?regionResource ;
               skos:prefLabel ?nvCountryLabel ;
-              skos:prefLabel ?nahCountryLabel .
+              skos:prefLabel ?nahCountryLabel ;
+              skos:prefLabel ?hawCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
@@ -140,4 +149,8 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:note ?nahNoteLangLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?hawLangLabel .
 }
