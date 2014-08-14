@@ -20,37 +20,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionFIPSCodeResource = resource(concat("FR_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?inseeResource = resource(?codeINSEE, inseeRegion)
   LET ?ISOResource = resource(?ISOCode,euCountry)
-      /*name of the country in local languages*/
-      LET ?nrmCountryLabel = setLangTag("Fraunce", "nrm")
-      LET ?frpCountryLabel = setLangTag("France", "frp")
-      LET ?gswCountryLabel = setLangTag("Frànkrich", "gsw")
-      LET ?barCountryLabel = setLangTag("Frankreich", "bar")
-      LET ?anCountryLabel = setLangTag("Francia", "an")
-      LET ?coCountryLabel = setLangTag("Francia", "co")
-      LET ?ocCountryLabel = setLangTag("França", "oc")
-      LET ?scCountryLabel = setLangTag("Frantza", "sc")
-      LET ?brCountryLabel = setLangTag("Bro-C'hall", "br")
-      LET ?emlCountryLabel = setLangTag("Fränza", "eml")
-      LET ?frpCountryLabel = setLangTag("France", "frp")
-      LET ?furCountryLabel = setLangTag("France", "fur")
-      LET ?htCountryLabel = setLangTag("Frans", "ht")
-      LET ?kshCountryLabel = setLangTag("Frankreich", "ksh")
-      LET ?lbCountryLabel = setLangTag("Frankräich", "lb")
-      LET ?liCountryLabel = setLangTag("Frankriek", "li")
-      LET ?lijCountryLabel = setLangTag("Fransa", "lij")
-      LET ?lmoCountryLabel = setLangTag("Frància", "lmo")
-      LET ?mlwCountryLabel = setLangTag("Fráncia", "mwl")
-      LET ?napCountryLabel = setLangTag("Franza", "nap")
-      LET ?ndsCountryLabel = setLangTag("Frankriek", "nds")
-      LET ?nrmCountryLabel = setLangTag("France", "nrm")
-      LET ?pcdCountryLabel = setLangTag("Franche", "pcd")
-      LET ?pdcCountryLabel = setLangTag("Frankreich", "pdc")
-      LET ?pflCountryLabel = setLangTag("Frongraisch", "pfl")
-      LET ?scnCountryLabel = setLangTag("Francia", "scn")
-      LET ?vecCountryLabel = setLangTag("Fransa", "vec")
-      LET ?vlsCountryLabel = setLangTag("Vrankryk", "vls")
-      LET ?astCountryLabel = setLangTag("Francia", "ast")
-      LET ?tyCountryLabel = setLangTag("Farāni", "ty")
 
   LET ?brLangLabel = setLangTag(?brlabel, "br")
   LET ?caLangLabel = setLangTag(?calabel, "ca")
@@ -82,7 +51,40 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     ;
     WHEN not matches(?nuts1,"") DO
       LET ?nuts1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
-      LET ?nuts2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)   
+      LET ?nuts2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
+    ;
+    WHEN matches(?ISOCode,"FRA") DO
+    /*name of the country in local languages*/
+      LET ?nrmCountryLabel = setLangTag("Fraunce", "nrm")
+      LET ?frpCountryLabel = setLangTag("France", "frp")
+      LET ?gswCountryLabel = setLangTag("Frànkrich", "gsw")
+      LET ?barCountryLabel = setLangTag("Frankreich", "bar")
+      LET ?anCountryLabel = setLangTag("Francia", "an")
+      LET ?coCountryLabel = setLangTag("Francia", "co")
+      LET ?ocCountryLabel = setLangTag("França", "oc")
+      LET ?scCountryLabel = setLangTag("Frantza", "sc")
+      LET ?brCountryLabel = setLangTag("Bro-C'hall", "br")
+      LET ?emlCountryLabel = setLangTag("Fränza", "eml")
+      LET ?frpCountryLabel = setLangTag("France", "frp")
+      LET ?furCountryLabel = setLangTag("France", "fur")
+      LET ?htCountryLabel = setLangTag("Frans", "ht")
+      LET ?kshCountryLabel = setLangTag("Frankreich", "ksh")
+      LET ?lbCountryLabel = setLangTag("Frankräich", "lb")
+      LET ?liCountryLabel = setLangTag("Frankriek", "li")
+      LET ?lijCountryLabel = setLangTag("Fransa", "lij")
+      LET ?lmoCountryLabel = setLangTag("Frància", "lmo")
+      LET ?mlwCountryLabel = setLangTag("Fráncia", "mwl")
+      LET ?napCountryLabel = setLangTag("Franza", "nap")
+      LET ?ndsCountryLabel = setLangTag("Frankriek", "nds")
+      LET ?nrmCountryLabel = setLangTag("France", "nrm")
+      LET ?pcdCountryLabel = setLangTag("Franche", "pcd")
+      LET ?pdcCountryLabel = setLangTag("Frankreich", "pdc")
+      LET ?pflCountryLabel = setLangTag("Frongraisch", "pfl")
+      LET ?scnCountryLabel = setLangTag("Francia", "scn")
+      LET ?vecCountryLabel = setLangTag("Fransa", "vec")
+      LET ?vlsCountryLabel = setLangTag("Vrankryk", "vls")
+      LET ?astCountryLabel = setLangTag("Francia", "ast")
+      LET ?tyCountryLabel = setLangTag("Farāni", "ty")
   }
 
 CONSTRUCT {
@@ -298,37 +300,7 @@ CONSTRUCT {
                   skos:exactMatch ?inseeResource.
                       
   
-  ?ISOResource skos:narrower ?regionResource ;
-               skos:prefLabel ?nrmCountryLabel ;
-               skos:prefLabel ?frpCountryLabel ;
-               skos:prefLabel ?gswCountryLabel ;
-               skos:prefLabel ?barCountryLabel ;
-               skos:prefLabel ?anCountryLabel ;
-               skos:prefLabel ?coCountryLabel ;
-               skos:prefLabel ?ocCountryLabel ;
-               skos:prefLabel ?scCountryLabel ;
-               skos:prefLabel ?brCountryLabel ;
-               skos:prefLabel ?emlCountryLabel ;
-               skos:prefLabel ?frpCountryLabel ;
-               skos:prefLabel ?furCountryLabel ;
-               skos:prefLabel ?htCountryLabel ;
-               skos:prefLabel ?kshCountryLabel ;
-               skos:prefLabel ?lbCountryLabel ;
-               skos:prefLabel ?liCountryLabel ;
-               skos:prefLabel ?lijCountryLabel ;
-               skos:prefLabel ?lmoCountryLabel ;
-               skos:prefLabel ?mlwCountryLabel ;
-               skos:prefLabel ?napCountryLabel ;
-               skos:prefLabel ?ndsCountryLabel ;
-               skos:prefLabel ?nrmCountryLabel ;
-               skos:prefLabel ?pcdCountryLabel ;
-               skos:prefLabel ?pdcCountryLabel ;
-               skos:prefLabel ?pflCountryLabel ;
-               skos:prefLabel ?scnCountryLabel ;
-               skos:prefLabel ?vecCountryLabel ;
-               skos:prefLabel ?vlsCountryLabel ;
-               skos:prefLabel ?astCountryLabel ;
-               skos:prefLabel ?tyCountryLabel .
+  ?ISOResource skos:narrower ?regionResource .
   
   ?inseeResource skos:exactMatch ?regionResource .
   
@@ -374,5 +346,39 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:prefLabel ?frpLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?ISOResource skos:prefLabel ?nrmCountryLabel ;
+               skos:prefLabel ?frpCountryLabel ;
+               skos:prefLabel ?gswCountryLabel ;
+               skos:prefLabel ?barCountryLabel ;
+               skos:prefLabel ?anCountryLabel ;
+               skos:prefLabel ?coCountryLabel ;
+               skos:prefLabel ?ocCountryLabel ;
+               skos:prefLabel ?scCountryLabel ;
+               skos:prefLabel ?brCountryLabel ;
+               skos:prefLabel ?emlCountryLabel ;
+               skos:prefLabel ?frpCountryLabel ;
+               skos:prefLabel ?furCountryLabel ;
+               skos:prefLabel ?htCountryLabel ;
+               skos:prefLabel ?kshCountryLabel ;
+               skos:prefLabel ?lbCountryLabel ;
+               skos:prefLabel ?liCountryLabel ;
+               skos:prefLabel ?lijCountryLabel ;
+               skos:prefLabel ?lmoCountryLabel ;
+               skos:prefLabel ?mlwCountryLabel ;
+               skos:prefLabel ?napCountryLabel ;
+               skos:prefLabel ?ndsCountryLabel ;
+               skos:prefLabel ?nrmCountryLabel ;
+               skos:prefLabel ?pcdCountryLabel ;
+               skos:prefLabel ?pdcCountryLabel ;
+               skos:prefLabel ?pflCountryLabel ;
+               skos:prefLabel ?scnCountryLabel ;
+               skos:prefLabel ?vecCountryLabel ;
+               skos:prefLabel ?vlsCountryLabel ;
+               skos:prefLabel ?astCountryLabel ;
+               skos:prefLabel ?tyCountryLabel .
  
 }
