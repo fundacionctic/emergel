@@ -18,10 +18,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?caLangLabel = setLangTag(?calabel, "ca")
   
 {
-  WHEN not matches(?etaltlabel1,"") DO
+  WHEN not matches(?caaltlabel1,"") DO
    LET ?caaltLangLabel = setLangTag(?caaltlabel, "ca")
 ;
-  WHEN not matches(?etaltlabel1,"") DO
+  WHEN not matches(?caaltlabel1,"") DO
    LET ?caaltLangLabel1 = setLangTag(?caaltlabel1, "ca")
 }
     
