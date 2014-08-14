@@ -15,8 +15,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?ISOCode,?etlabel,?etaltlabel,?etaltlabel1] IN horizontal 
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
-  LET ?gnLangLabel = setLangTag(?etlabel, "et")
-  LET ?gnaltLangLabel = setLangTag(?etaltlabel, "et")
+  LET ?etLangLabel = setLangTag(?etlabel, "et")
+  LET ?etaltLangLabel = setLangTag(?etaltlabel, "et")
   
   WHEN not matches(?etaltlabel1,"") DO
    LET ?etaltLangLabel1 = setLangTag(?etaltlabel1, "et")
