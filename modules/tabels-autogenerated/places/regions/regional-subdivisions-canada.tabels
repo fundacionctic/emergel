@@ -18,6 +18,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionCodeResource = resource(concat("CADIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("CADIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
+      /*name of the country in local languages*/
+      LET ?nvCountryLabel = setLangTag("Deeteel Bikéyah", "nv")
+
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?frLangLabel = setLangTag(?frlabel, "fr")
   LET ?NoteLabel = setLangTag(?Note,"en")
@@ -59,7 +62,8 @@ CONSTRUCT {
                   skos:note ?frNoteLabel ;
                   skos:note ?NoteLabel .
   
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?nvCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;

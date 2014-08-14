@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?FIPSCode, ?region, ?ennote, ?ISOCode, ?ru, ?runote, ?fr, ?frnote, ?es, ?esnote, ?nl, ?nlnote, ?it, ?itnote, ?sm, ?ch] IN horizontal 
+    MATCH [?regionCode, ?FIPSCode, ?region, ?ennote, ?ISOCode, ?ru, ?runote, ?fr, ?frnote, ?es, ?esnote, ?nl, ?nlnote, ?it, ?itnote, ?sm, ?ch, ?nah, ?nahnote, ?nv] IN horizontal 
     
   LET ?regionResource = resource(concat("USA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("USA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -20,6 +20,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
       LET ?nvCountryLabel = setLangTag("Wááshindoon Bikéyah Ałhidadiidzooígíí", "nv")
+      LET ?nahCountryLabel = setLangTag("Tlacetilīlli Tlahtohcāyōtl Ixachitlān", "nah")
 
   LET ?enLangLabel = setLangTag(?region, "en")
   LET ?ruLangLabel = setLangTag(?ru, "ru")
@@ -41,6 +42,15 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 ;
   WHEN not matches(?ch,"") DO
   LET ?chLangLabel = setLangTag(?ch, "ch")
+;
+  WHEN not matches(?nah,"") DO
+  LET ?nahLangLabel = setLangTag(?nah, "nah")
+;
+  WHEN not matches(?nahnote,"") DO
+  LET ?nahNoteLangLabel = setLangTag(?nahnote, "nah")
+;
+  WHEN not matches(?nv,"") DO
+  LET ?nvLangLabel = setLangTag(?nv, "nv")
 }
 
 CONSTRUCT {
@@ -96,7 +106,8 @@ CONSTRUCT {
   
   
   ?ISOResource skos:narrower ?regionResource ;
-              skos:prefLabel ?nvCountryLabel .
+              skos:prefLabel ?nvCountryLabel ;
+              skos:prefLabel ?nahCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
@@ -117,4 +128,16 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:prefLabel ?chLangLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?nvLangLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?nahLangLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:note ?nahNoteLangLabel .
 }
