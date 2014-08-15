@@ -12,13 +12,17 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?en,?es,?fr,?pt] IN horizontal 
     
   LET ?regionResource = resource(concat("AD_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AD_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("AD_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?caLabel = setLangTag(?region, "ca")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?esLabel = setLangTag(?es, "es")
+  LET ?frLabel = setLangTag(?fr, "fr")
+  LET ?ptLabel = setLangTag(?pt, "pt")
     
 
 CONSTRUCT {
@@ -29,25 +33,39 @@ CONSTRUCT {
                               rdfs:label "Andorran parishes"@en ;
                               skos:prefLabel "Andorran parishes"@en ;
                               rdfs:label "Parròquies d'Andorra"@ca ;
-                              skos:prefLabel "Parròquies d'Andorra"@ca .
+                              skos:prefLabel "Parròquies d'Andorra"@ca ;
+                              rdfs:label "Paroisses d'Andorra"@fr ;
+                              skos:prefLabel "Paroisses d'Andorra"@fr ;
+                              rdfs:label "Parroquias de Andorra"@es ;
+                              skos:prefLabel "Parroquias de Andorra"@es ;
+                              rdfs:label "Paróquias de Andorra"@pt ;
+                              skos:prefLabel "Paróquias de Andorra"@pt .
   
   emergelModules:ADParishISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the parishes of Andorra" ;
                                    skos:prefLabel "ISO codes for the parishes of Andorra" ;
                                    rdfs:label "ISO codes for the parishes of Andorra"@en ;
-                                   skos:prefLabel "ISO codes for the parishes of Andorra"@en .
+                                   skos:prefLabel "ISO codes for the parishes of Andorra"@en ;
+                                   rdfs:label "Codis ISO de les parròquies d'Andorra"@ca ;
+                                   skos:prefLabel "Codis ISO de les parròquies d'Andorra"@ca .
 
   emergelModules:ADRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the parishes of Andorra" ;
                                    skos:prefLabel "FIPS codes for the parishes of Andorra" ;
                                    rdfs:label "FIPS codes for the parishes of Andorra"@en ;
-                                   skos:prefLabel "FIPS codes for the parishes of Andorra"@en .
+                                   skos:prefLabel "FIPS codes for the parishes of Andorra"@en ;
+                                   rdfs:label "Codis FIPS de les parròquies d'Andorra"@ca ;
+                                   skos:prefLabel "Codis FIPS de les parròquies d'Andorra"@ca .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?caLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?frLabel ;
+                  skos:prefLabel ?ptLabel ;
                   skos:inScheme emergelModules:ADParishList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
