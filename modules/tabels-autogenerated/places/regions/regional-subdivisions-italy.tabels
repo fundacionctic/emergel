@@ -32,7 +32,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   //LET ?roa-taraCountryLabel = setLangTag("Itaglie", "roa-tara")
   LET ?scCountryLabel = setLangTag("Itàlia", "sc")
   LET ?scnCountryLabel = setLangTag("Tàlia", "scn")
-  LET ?vecCountryLabel = setLangTag("Itałia", "vec")
 
   LET ?nuts1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nuts2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)   
@@ -167,8 +166,7 @@ CONSTRUCT {
                //skos:prefLabel ?roa-taraCountryLabel ;
                skos:prefLabel ?emlCountryLabel ;
                skos:prefLabel ?scCountryLabel ;
-               skos:prefLabel ?scnCountryLabel ;
-               skos:prefLabel ?vecCountryLabel .
+               skos:prefLabel ?scnCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
