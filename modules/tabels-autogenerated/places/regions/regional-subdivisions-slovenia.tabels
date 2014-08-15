@@ -94,7 +94,7 @@ CONSTRUCT {
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;
-               skos:prefLabel ?vecCountryCode .
+               skos:prefLabel ?vecCountryLabel .
   
   ?nut3Res a skos:Concept;
            emergel:codeOf ?regionResource ;
