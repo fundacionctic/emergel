@@ -17,6 +17,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionResource = resource(concat("SI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   //LET ?regionCodeResource = resource(concat("SI_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
+  /*name of the country in local languages*/
+  LET ?vecCountryLabel = setLangTag("Slovenia", "vec")
+
+
   LET ?slLabel = setLangTag(?region, "sl")
   LET ?bsLabel = setLangTag(?bs, "bs")
   LET ?hrLabel = setLangTag(?hr, "hr")
@@ -89,7 +93,8 @@ CONSTRUCT {
                   emergel:hasCode ?nut3Res ;
                   skos:broader ?ISOResource .
   
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?vecCountryCode .
   
   ?nut3Res a skos:Concept;
            emergel:codeOf ?regionResource ;
