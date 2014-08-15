@@ -12,17 +12,19 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?en,?es,?fr,?pt] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?en,?es,?fr,?pt,?oc] IN horizontal 
     
   LET ?regionResource = resource(concat("AD_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AD_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("AD_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
+
   LET ?caLabel = setLangTag(?region, "ca")
   LET ?enLabel = setLangTag(?en, "en")
   LET ?esLabel = setLangTag(?es, "es")
   LET ?frLabel = setLangTag(?fr, "fr")
   LET ?ptLabel = setLangTag(?pt, "pt")
+  LET ?ocLabel = setLangTag(?oc, "oc")
     
 
 CONSTRUCT {
@@ -39,7 +41,9 @@ CONSTRUCT {
                               rdfs:label "Parroquias de Andorra"@es ;
                               skos:prefLabel "Parroquias de Andorra"@es ;
                               rdfs:label "Paróquias de Andorra"@pt ;
-                              skos:prefLabel "Paróquias de Andorra"@pt .
+                              skos:prefLabel "Paróquias de Andorra"@pt ;
+                              rdfs:label "Parròquias d'Andòrra"@oc ;
+                              skos:prefLabel "Parròquias d'Andòrra"@oc .
   
   emergelModules:ADParishISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the parishes of Andorra" ;
@@ -66,6 +70,7 @@ CONSTRUCT {
                   skos:prefLabel ?esLabel ;
                   skos:prefLabel ?frLabel ;
                   skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?ocLabel ;
                   skos:inScheme emergelModules:ADParishList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
