@@ -18,6 +18,22 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionCodeResource = resource(concat("IT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("IT_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+  LET ?ocCountryLabel = setLangTag("Itàlia", "oc")
+  LET ?frpCountryLabel = setLangTag("Étalie", "frp")
+  LET ?furCountryLabel = setLangTag("Italie", "fur")
+  LET ?emlCountryLabel = setLangTag("Itâglia", "eml")
+  LET ?lijCountryLabel = setLangTag("Italia", "lij")
+  LET ?lmoCountryLabel = setLangTag("Itàlia", "lmo")
+  LET ?laCountryLabel = setLangTag("Italia", "la")
+  LET ?rmCountryLabel = setLangTag("Italia", "rm")
+  LET ?napCountryLabel = setLangTag("Italia", "nap")
+  LET ?pmsCountryLabel = setLangTag("Italia", "pms")
+  LET ?roa-taraCountryLabel = setLangTag("Itaglie", "roa-tara")
+  LET ?scCountryLabel = setLangTag("Itàlia", "sc")
+  LET ?scnCountryLabel = setLangTag("Tàlia", "scn")
+  LET ?vecCountryLabel = setLangTag("Itałia", "vec")
+
   LET ?nuts1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nuts2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)   
   LET ?itLabel = setLangTag(?region, "it")
@@ -26,7 +42,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?deLangLabel = setLangTag(?de, "de")
   LET ?frLangLabel = setLangTag(?fr, "fr")
   LET ?frpLangLabel = setLangTag(?frp, "frp")
-  LET ?fuLangLabel = setLangTag(?fu, "fu")
+  LET ?furLangLabel = setLangTag(?fur, "fur")
   LET ?lijLangLabel = setLangTag(?lij, "lij")
   LET ?lmoLangLabel = setLangTag(?lmo, "lmo")
   LET ?napLangLabel = setLangTag(?nap, "nap")
@@ -49,8 +65,8 @@ CONSTRUCT {
                               skos:prefLabel "Regioni d'Italia"@it ;
                               rdfs:label "Regions d'Itàlia"@ca ;
                               skos:prefLabel "Regions d'Itàlia"@ca ;
-                              rdfs:label "Regjons de Italie"@fu ;
-                              skos:prefLabel "Regjons de Italie"@fu ;
+                              rdfs:label "Regjons de Italie"@fur ;
+                              skos:prefLabel "Regjons de Italie"@fur ;
                               rdfs:label "Regioin d'Italia"@lij ;
                               skos:prefLabel "Regioin d'Italia"@lij ;
                               rdfs:label "Regiones de s'Itàlia"@sc ;
@@ -74,7 +90,9 @@ CONSTRUCT {
                               rdfs:label "Region d'Italia"@pms ;
                               skos:prefLabel "Region d'Italia"@pms ;
                               rdfs:label "Règ·ions d'Étalie"@frp ;
-                              skos:prefLabel "Règ·ions d'Étalie"@frp .
+                              skos:prefLabel "Règ·ions d'Étalie"@frp ;
+                              rdfs:label "Upravna delitev Italije"@sl ;
+                              skos:prefLabel "Upravna delitev Italije"@sl .
   
   emergelModules:ITRegionISOCodeList a emergelModules:Country ;
                                    rdfs:label "ISO codes for the regions of Italy" ;
@@ -105,7 +123,7 @@ CONSTRUCT {
                   skos:prefLabel ?deLangLabel ;
                   skos:prefLabel ?frLangLabel ;
                   skos:prefLabel ?frpLangLabel ;
-                  skos:prefLabel ?fuLangLabel ;
+                  skos:prefLabel ?furLangLabel ;
                   skos:prefLabel ?lijLangLabel ;
                   skos:prefLabel ?lmoLangLabel ;
                   skos:prefLabel ?napLangLabel ;
@@ -120,7 +138,21 @@ CONSTRUCT {
                   emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
   
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?ocCountryLabel ;
+               skos:prefLabel ?laCountryLabel ;
+               skos:prefLabel ?lijCountryLabel ;
+               skos:prefLabel ?lmoCountryLabel ;
+               skos:prefLabel ?furCountryLabel ;
+               skos:prefLabel ?rmCountryLabel ;
+               skos:prefLabel ?pmsCountryLabel ;
+               skos:prefLabel ?frpCountryLabel ;
+               skos:prefLabel ?napCountryLabel ;
+               skos:prefLabel ?roa-taraCountryLabel ;
+               skos:prefLabel ?emlCountryLabel ;
+               skos:prefLabel ?scCountryLabel ;
+               skos:prefLabel ?scnCountryLabel ;
+               skos:prefLabel ?vecCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
