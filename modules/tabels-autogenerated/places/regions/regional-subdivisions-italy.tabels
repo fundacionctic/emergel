@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?ca,?de,?fr,?frp,?fu,?lij,?lmo,?nap,?oc,?pms,?sc,?scn,?sq,?vec,?FIPSCode,?nuts1,?nuts2,?en,?sl] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?ca,?de,?fr,?frp,?fu,?lij,?lmo,?nap,?oc,?pms,?sc,?scn,?sq,?vec,?FIPSCode,?nuts1,?nuts2,?en,?sl,?hr,?sh,?sr,?roatara] IN horizontal 
     
   LET ?regionResource = resource(concat("IT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -29,7 +29,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?rmCountryLabel = setLangTag("Italia", "rm")
   LET ?napCountryLabel = setLangTag("Italia", "nap")
   LET ?pmsCountryLabel = setLangTag("Italia", "pms")
-  LET ?roa-taraCountryLabel = setLangTag("Itaglie", "roa-tara")
+  //LET ?roa-taraCountryLabel = setLangTag("Itaglie", "roa-tara")
   LET ?scCountryLabel = setLangTag("Itàlia", "sc")
   LET ?scnCountryLabel = setLangTag("Tàlia", "scn")
   LET ?vecCountryLabel = setLangTag("Itałia", "vec")
@@ -50,6 +50,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?pmsLangLabel = setLangTag(?pms, "pms")
   LET ?scLangLabel = setLangTag(?sc, "sc")
   LET ?slLangLabel = setLangTag(?sl, "sl")
+  LET ?shLangLabel = setLangTag(?sh, "sh")
+  LET ?srLangLabel = setLangTag(?sr, "sr")
+  LET ?hrLangLabel = setLangTag(?hr, "hr")
   LET ?enLangLabel = setLangTag(?en, "en")
   LET ?scnLangLabel = setLangTag(?scn, "scn")
   LET ?sqLangLabel = setLangTag(?sq, "sq")
@@ -94,7 +97,13 @@ CONSTRUCT {
                               rdfs:label "Règ·ions d'Étalie"@frp ;
                               skos:prefLabel "Règ·ions d'Étalie"@frp ;
                               rdfs:label "Upravna delitev Italije"@sl ;
-                              skos:prefLabel "Upravna delitev Italije"@sl .
+                              skos:prefLabel "Upravna delitev Italije"@sl ;
+                              rdfs:label "Talijanske regije"@hr ;
+                              skos:prefLabel "Talijanske regije"@hr ;
+                              rdfs:label "Regije Italije"@sh ;
+                              skos:prefLabel "Regije Italije"@sh ;
+                              rdfs:label "Регије Италије"@sr ;
+                              skos:prefLabel "Регије Италије"@sr .
   
   emergelModules:ITRegionISOCodeList a emergelModules:Country ;
                                    rdfs:label "ISO codes for the regions of Italy" ;
@@ -134,6 +143,9 @@ CONSTRUCT {
                   skos:prefLabel ?ocLangLabel ;
                   skos:prefLabel ?pmsLangLabel ;
                   skos:prefLabel ?scLangLabel ;
+                  skos:prefLabel ?shLangLabel ;
+                  skos:prefLabel ?srLangLabel ;
+                  skos:prefLabel ?hrLangLabel ;
                   skos:prefLabel ?scnLangLabel ;
                   skos:prefLabel ?sqLangLabel ;
                   skos:prefLabel ?vecLangLabel ;
@@ -152,7 +164,7 @@ CONSTRUCT {
                skos:prefLabel ?pmsCountryLabel ;
                skos:prefLabel ?frpCountryLabel ;
                skos:prefLabel ?napCountryLabel ;
-               skos:prefLabel ?roa-taraCountryLabel ;
+               //skos:prefLabel ?roa-taraCountryLabel ;
                skos:prefLabel ?emlCountryLabel ;
                skos:prefLabel ?scCountryLabel ;
                skos:prefLabel ?scnCountryLabel ;
