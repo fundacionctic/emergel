@@ -1,5 +1,5 @@
-PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsDEU/>
-PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsDEU/resource/>
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsNLD/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsNLD/resource/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?dalabel,?nlLabel,?fylabel,?lilabel,?enlabel,?delabel,?frlabel,?ennote,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?dalabel,?nlLabel,?fylabel,?lilabel,?enlabel,?delabel,?frlabel,?ennote,?FIPSCode,?lblabel,?zealabel,?paplabel] IN horizontal 
     
   LET ?regionResource = resource(concat("NL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("NL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -24,6 +24,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?frLangLabel = setLangTag(?frlabel, "fr")
   LET ?deLangLabel = setLangTag(?delabel, "de")
+  LET ?lbLangLabel = setLangTag(?lblabel, "lb")
+  LET ?zeaLangLabel = setLangTag(?zealabel, "zea")
   LET ?enLangNote = setLangTag(?ennote, "en")
   
 {
@@ -33,6 +35,21 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 ;
   WHEN NOT MATCHES (?FIPSCode,"") DO
   LET ?regionFIPSCodeResource = resource(concat("NL_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+;
+    WHEN matches(?ISOCode,"NLD") DO
+    /*name of the country in local languages*/
+      LET ?zeaCountryLabel = setLangTag("Nederland", "zea")
+      LET ?liCountryLabel = setLangTag("Nederland", "li")
+      LET ?lbCountryLabel = setLangTag("Holland", "lb")
+      LET ?fyCountryLabel = setLangTag("Nederlân", "fy")
+      LET ?frrCountryLabel = setLangTag("Nederlönje", "frr")
+      LET ?vlsCountryLabel = setLangTag("Holland", "vls")
+      LET ?waCountryLabel = setLangTag("Bas Payis", "wa")
+      LET ?ndsCountryLabel = setLangTag("Nedderlannen", "nds")
+      LET ?papCountryLabel = setLangTag("Hulanda", "pap")
+;
+    WHEN not matches(?paplabel,"") DO
+      LET ?papLangLabel = setLangTag(?paplabel, "pap") 
 }
 CONSTRUCT {
   
@@ -52,7 +69,11 @@ CONSTRUCT {
                               rdfs:label "Provinsjes yn Nederlân"@fy ;
                               skos:prefLabel "Provinsjes yn Nederlân"@fy ;
                               rdfs:label "Nederlandske provinser"@da ;
-                              skos:prefLabel "Nederlandske provinser"@da .
+                              skos:prefLabel "Nederlandske provinser"@da ;
+                              rdfs:label "Hollännesch Provënzen"@lb ;
+                              skos:prefLabel "Hollännesch Provënzen"@lb ;
+                              rdfs:label "Administratieve indeêlienge in Nederland: Provincies"@zea ;
+                              skos:prefLabel "Administratieve indeêlienge in Nederland: Provincies"@zea .
   
   emergelModules:NLRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of the Netherlands" ;
@@ -90,9 +111,11 @@ CONSTRUCT {
                   skos:prefLabel ?fyLangLabel ;
                   skos:prefLabel ?daLangLabel ;
                   skos:prefLabel ?liLangLabel ;
+                  skos:prefLabel ?lbLangLabel ;
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?deLangLabel ;
                   skos:prefLabel ?frLangLabel ;
+                  skos:prefLabel ?zeaLangLabel ;
                   skos:note ?enLangNote ;
                   skos:inScheme emergelModules:NLRegionList;
                   emergel:hasCode ?regionCodeResource ;
@@ -129,4 +152,21 @@ CONSTRUCT {
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:NLRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?ISOResource skos:prefLabel ?zeaCountryLabel ;
+               skos:prefLabel ?liCountryLabel ;
+               skos:prefLabel ?lbCountryLabel ;
+               skos:prefLabel ?fyCountryLabel ;
+               skos:prefLabel ?frrCountryLabel ;
+               skos:prefLabel ?vlsCountryLabel ;
+               skos:prefLabel ?waCountryLabel ;
+               skos:prefLabel ?papCountryLabel ;
+               skos:prefLabel ?ndsCountryLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?papLangLabel .
+ 
 }
