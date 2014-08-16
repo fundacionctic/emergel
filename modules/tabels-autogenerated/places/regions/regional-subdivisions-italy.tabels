@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?ca,?de,?fr,?frp,?fur,?lij,?lmo,?nap,?oc,?pms,?sc,?scn,?sq,?vec,?FIPSCode,?nuts1,?nuts2,?en,?sl,?hr,?sh,?sr,?roatara] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?ca,?de,?fr,?frp,?fur,?lij,?lmo,?nap,?oc,?pms,?sc,?scn,?sq,?vec,?FIPSCode,?nuts1,?nuts2,?en,?sl,?hr,?sh,?sr,?mt,?mtalt,?roatara] IN horizontal 
     
   LET ?regionResource = resource(concat("IT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -56,7 +56,14 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?scnLangLabel = setLangTag(?scn, "scn")
   LET ?sqLangLabel = setLangTag(?sq, "sq")
   LET ?vecLangLabel = setLangTag(?vec, "vec")
-    
+
+    {
+    WHEN not matches(?mt,"") DO
+      LET ?mtLangLabel = setLangTag(?mt, "mt") 
+    ;
+    WHEN not matches(?mtalt,"") DO
+      LET ?mtaltLangLabel = setLangTag(?mtalt, "mt")
+    }
 
 CONSTRUCT {
   
@@ -102,7 +109,9 @@ CONSTRUCT {
                               rdfs:label "Regije Italije"@sh ;
                               skos:prefLabel "Regije Italije"@sh ;
                               rdfs:label "Регије Италије"@sr ;
-                              skos:prefLabel "Регије Италије"@sr .
+                              skos:prefLabel "Регије Италије"@sr ;
+                              rdfs:label "Italja: Reġjuni"@mt ;
+                              skos:prefLabel "Italja: Reġjuni"@mt .
   
   emergelModules:ITRegionISOCodeList a emergelModules:Country ;
                                    rdfs:label "ISO codes for the regions of Italy" ;
@@ -192,4 +201,14 @@ CONSTRUCT {
   ?nuts1Res a skos:Concept;
            skos:inScheme emergelModules:NUTS1CodeList ;
            skos:narrower ?nuts2Res .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?mtLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?regionResource skos:altLabel ?mtaltLangLabel .
+ 
 }
