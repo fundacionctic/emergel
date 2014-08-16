@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?enlabel,?frlabel,?iulabel,?Note,?frNote,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?enlabel,?frlabel,?iulabel,?Note,?frNote,?FIPSCode,?rulabel,?kllabel] IN horizontal 
     
   LET ?regionResource = resource(concat("CA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CADIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -21,9 +21,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       /*name of the country in local languages*/
       LET ?nvCountryLabel = setLangTag("Deeteel Bikéyah", "nv")
       LET ?nahCountryLabel = setLangTag("Canada", "nah")
+      LET ?klCountryLabel = setLangTag("Canada", "kl")
+      LET ?iuCountryLabel = setLangTag("ᑲᓇᑕ", "iu")
 
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?frLangLabel = setLangTag(?frlabel, "fr")
+  LET ?ruLangLabel = setLangTag(?rulabel, "ru")
+  LET ?klLangLabel = setLangTag(?kllabel, "kl")
   LET ?NoteLabel = setLangTag(?Note,"en")
   LET ?frNoteLabel = setLangTag(?frNote,"fr")
 
@@ -37,7 +41,11 @@ CONSTRUCT {
                               rdfs:label "Provinces of Canada"@en ;
                               skos:prefLabel "Provinces of Canada"@en ;
                               rdfs:label "Provinces du Canada"@fr ;
-                              skos:prefLabel "Provinces du Canada"@fr .
+                              skos:prefLabel "Provinces du Canada"@fr ;
+                              rdfs:label "Canadami nunatat killeqarfiillu"@kl ;
+                              skos:prefLabel "Canadami nunatat killeqarfiillu"@kl ;
+                              rdfs:label "Провинции и территории Канады"@ru ;
+                              skos:prefLabel "Провинции и территории Канады"@ru .
   
   emergelModules:CAProvinceISOCodeList a emergelModules:Country;
                                    rdfs:label "Canadian province ISO codes"@en ;
@@ -65,7 +73,9 @@ CONSTRUCT {
   
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?nvCountryLabel ;
-               skos:prefLabel ?nahCountryLabel .
+               skos:prefLabel ?nahCountryLabel ;
+               skos:prefLabel ?klCountryLabel ;
+               skos:prefLabel ?iuCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
