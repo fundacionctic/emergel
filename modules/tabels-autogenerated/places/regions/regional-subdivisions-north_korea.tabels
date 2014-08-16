@@ -18,6 +18,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionCodeResource = resource(concat("KP_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("KP_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+  LET ?koCountryLabel = setLangTag("조선민주주의인민공화국", "ko")
+  LET ?kohanCountryLabel = setLangTag("朝鮮民主主義人民共和國", "ko-Hani")
+  LET ?kolatCountryLabel = setLangTag("Chosŏn Minjujuŭi Inmin Konghwaguk", "ko-Latn")
+
   LET ?koLangLabel = setLangTag(?region, "ko")
   LET ?ko1LangLabel = setLangTag(?kolabel1, "ko-Hani")
   LET ?ko2LangLabel = setLangTag(?kolabel2, "ko-Latn")
@@ -86,7 +91,10 @@ CONSTRUCT {
                   skos:broader ?ISOResource .
 
   
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?koCountryLabel ;
+               skos:prefLabel ?kohanCountryLabel ;
+               skos:prefLabel ?kolatCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
