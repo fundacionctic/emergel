@@ -23,6 +23,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?capitalCodeResource = resource(concat("DK_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
   LET ?prefStyle = resource(?prefstyle,symbol)
   LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+    LET ?jutCountryLabel = setLangTag("Dænmark", "jut")
+    LET ?frrCountryLabel = setLangTag("Dånmark", "frr")
+
   LET ?daLabel = setLangTag(?region, "da")
   LET ?deLabel = setLangTag(?delabel, "de")
   LET ?foLabel = setLangTag(?folabel, "fo")
@@ -98,7 +102,9 @@ CONSTRUCT {
                   skos:inScheme emergelModules:DKRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .   
   
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?frrCountryLabel ;
+               skos:prefLabel ?jutCountryLabel .
 
   ?capitalResource a skos:Concept ;
                    rdfs:label ?capital ;
