@@ -26,8 +26,29 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?capitalResource = resource(concat("DE_PLACE_",replace(?capitalCode," ","_")),emergelModules)
   LET ?capitalCodeResource = resource(concat("DE_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+    LET ?stqCountryLabel = setLangTag("Düütsklound", "stq")
+    LET ?barCountryLabel = setLangTag("Deitschland", "bar")
+    LET ?dsbCountryLabel = setLangTag("Nimska", "dsb")
+    LET ?hsbCountryLabel = setLangTag("Němska", "hsb")
+    LET ?gswCountryLabel = setLangTag("Dytschland", "gsw")
+    LET ?kshCountryLabel = setLangTag("Dütschland", "ksh")
+    LET ?nsdCountryLabel = setLangTag("Düütschland", "nsd")
+    LET ?foCountryLabel = setLangTag("Týskland", "fo")
+    LET ?laCountryLabel = setLangTag("Germania", "la")
+    LET ?lbCountryLabel = setLangTag("Däitschland", "lb")
+    LET ?liCountryLabel = setLangTag("Duutsjlandj", "li")
+    LET ?fyCountryLabel = setLangTag("Dútslân", "fy")
+    LET ?frrCountryLabel = setLangTag("Tjüschlönj", "frr")
+    LET ?pdcCountryLabel = setLangTag("Deitschland", "pdc")
+    LET ?pflCountryLabel = setLangTag("Daitschlond", "pfl")
+    LET ?szlCountryLabel = setLangTag("Mjymcy", "szl")
+    LET ?yiCountryLabel = setLangTag("דייטשלאנד", "yi")
+    LET ?waCountryLabel = setLangTag("Almagne", "wa")
+    LET ?vlsCountryLabel = setLangTag("Duutsland", "vls")
+    LET ?zeaCountryLabel = setLangTag("Duutsland", "zea")
+
   LET ?deLabel = setLangTag(?region, "de")
-  
   LET ?gswLangLabel = setLangTag(?gswlabel, "gsw")
   LET ?barLangLabel = setLangTag(?barlabel, "bar")
   LET ?daLangLabel = setLangTag(?dalabel, "da")
@@ -162,7 +183,26 @@ CONSTRUCT {
                   emergel:hasCode ?nut1Res ;
                   skos:broader ?ISOResource .
   
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?stqCountryLabel ;
+               skos:prefLabel ?barCountryLabel ;
+               skos:prefLabel ?foCountryLabel ;
+               skos:prefLabel ?fyCountryLabel ;
+               skos:prefLabel ?frrCountryLabel ;
+               skos:prefLabel ?dsbCountryLabel ;
+               skos:prefLabel ?kshCountryLabel ;
+               skos:prefLabel ?gswCountryLabel ;
+               skos:prefLabel ?nsdCountryLabel ;
+               skos:prefLabel ?laCountryLabel ;
+               skos:prefLabel ?liCountryLabel ;
+               skos:prefLabel ?lbCountryLabel ;
+               skos:prefLabel ?yiCountryLabel ;
+               skos:prefLabel ?waCountryLabel ;
+               skos:prefLabel ?pdcCountryLabel ;
+               skos:prefLabel ?pflCountryLabel ;
+               skos:prefLabel ?szlCountryLabel ;
+               skos:prefLabel ?hsbCountryLabel ;
+               skos:prefLabel ?zeaCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
