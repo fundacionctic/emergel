@@ -1,5 +1,5 @@
-PREFIX project: <http://idi.fundacionctic.org/tabels/project/vecCountryLabels/>
-PREFIX my: <http://idi.fundacionctic.org/tabels/project/vecCountryLabels/resource/>
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/seCountryLabels/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/seCountryLabels/resource/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
@@ -12,10 +12,10 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?ruelabel] IN horizontal 
+    MATCH [?ISOCode,?selabel] IN horizontal 
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
-  LET ?rueLangLabel = setLangTag(?ruelabel, "rue")
+  LET ?seLangLabel = setLangTag(?selabel, "se")
   
 
     
@@ -23,5 +23,5 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 CONSTRUCT {
   
-  ?ISOResource skos:prefLabel ?rueLangLabel .
+  ?ISOResource skos:prefLabel ?seLangLabel .
 }
