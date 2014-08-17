@@ -20,7 +20,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   /*name of the country in local languages*/
   LET ?koCountryLabel = setLangTag("대한민국", "ko")
-  LET ?kohanCountryLabel = setLangTag("大韓民國", "ko-Han")
+  LET ?kohanCountryLabel = setLangTag("大韓民國", "ko-Hani")
   LET ?kolatCountryLabel = setLangTag("Daehan Minguk", "ko-Latn")
 
   LET ?koLangLabel = setLangTag(?region, "ko")
