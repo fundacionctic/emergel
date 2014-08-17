@@ -50,11 +50,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   
     // kk-Arab, kk-Latn, kk-Cyrl
 
-  {
-  When not matches(?capitalCode,"") do
-   LET ?capitalResource = resource(concat("KG_PLACE_",replace(?capitalCode," ","_")),emergelModules)
-   LET ?capitalCodeResource = resource(concat("KG_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
-  }  
+  /{
+  /When not matches(?capitalCode,"") do
+   /LET ?capitalResource = resource(concat("KG_PLACE_",replace(?capitalCode," ","_")),emergelModules)
+   /LET ?capitalCodeResource = resource(concat("KG_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+  /}  
   
     //The province type could be implemented as a scheme, concept type, subclass relation,...
      
@@ -97,13 +97,13 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the provinces of Kyrgyzstan"@en ;
                                    skos:prefLabel "FIPS codes for the provinces of Kyrgyzstan"@en .
   
-  emergelModules:KGPlacesList a emergelModules:Country;
-                                   rdfs:label "Places in Kyrgyzstan"@en ;
-                                   skos:prefLabel "Places in Kyrgyzstan"@en .
+  /emergelModules:KGPlacesList a emergelModules:Country;
+                                   /rdfs:label "Places in Kyrgyzstan"@en ;
+                                   /skos:prefLabel "Places in Kyrgyzstan"@en .
   
-  emergelModules:KGPlacesLOCODEList a emergelModules:Country;
-                                   rdfs:label "UN/LOCODEs for places in Kyrgyzstan"@en ;
-                                   skos:prefLabel "UN/LOCODEs for places in Kyrgyzstan"@en .
+  /emergelModules:KGPlacesLOCODEList a emergelModules:Country;
+                                   /rdfs:label "UN/LOCODEs for places in Kyrgyzstan"@en ;
+                                   /skos:prefLabel "UN/LOCODEs for places in Kyrgyzstan"@en .
 }
 
 CONSTRUCT {
