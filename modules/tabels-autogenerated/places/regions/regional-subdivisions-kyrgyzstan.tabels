@@ -131,9 +131,9 @@ CONSTRUCT {
                   skos:inScheme emergelModules:KGProvinceLevelDivisionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
-                  skos:broader ?ISOResource ;
-                  emergel:capital ?capitalResource ;
-                  skos:narrower ?capitalResource .
+                  skos:broader ?ISOResource .
+                  //emergel:capital ?capitalResource ;
+                  //skos:narrower ?capitalResource .
 
     
   ?ISOResource skos:narrower ?regionResource ;
