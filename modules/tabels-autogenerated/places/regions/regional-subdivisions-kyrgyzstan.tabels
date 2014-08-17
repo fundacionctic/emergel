@@ -15,7 +15,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/kazakh
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
   WHEN not matches(?rowId,"") DO
-    MATCH [?regionCode, ?FIPSCode, ?region, ?kyaltlabel, ?kylatlabel, ?rulabel, ?rulatlabel, ?rulatlabel1, ?ennote, ?runote, ?kynote, ?kanote, ?ISOCode, ?enlabel, ?falabel, ?kalabel, ?kalatlabel, ?kaaralabel, ?uzlabel, ?uzlatlabel, ?zhlabel, ?capital, ?capitalCode] IN horizontal 
+    MATCH [?regionCode, ?FIPSCode, ?region, ?kyaltlabel, ?kylatlabel, ?rulabel, ?rulatlabel, ?rulatlabel1, ?ennote, ?runote, ?kynote, ?kanote, ?zhnote, ?ISOCode, ?enlabel, ?falabel, ?kalabel, ?kalatlabel, ?kaaralabel, ?uzlabel, ?uzlatlabel, ?zhlabel, ?capital, ?capitalCode] IN horizontal 
       
     LET ?regionResource = resource(concat("KG_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
     LET ?regionCodeResource = resource(concat("KG_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
