@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?polishVoivodeshipCode,?nuts1,?nuts2,?altLabel,?csb_label,?cs_label,?de_label,?en_label,?he_label,?lt_label,?sk_label,?ru_label,?rue_label,?uk_label,?yi_label,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?polishVoivodeshipCode,?nuts1,?nuts2,?altLabel,?csb_label,?cs_label,?de_label,?en_label,?he_label,?lt_label,?sk_label,?ru_label,?rue_label,?uk_label,?yi_label,?FIPSCode,?szl] IN horizontal 
     
   LET ?regionResource = resource(concat("PL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -25,6 +25,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?hsbCountryLabel = setLangTag("Pólska", "hsb")
   LET ?dsbCountryLabel = setLangTag("Pólska", "dsb")
   LET ?szlCountryLabel = setLangTag("Polsko", "szl")
+  LET ?csbCountryLabel = setLangTag("Pòlskô", "csb")
 
   LET ?plLabel = setLangTag(?region, "pl")
   LET ?altLangLabel = setLangTag(?altLabel, "pl")
@@ -38,7 +39,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ruLangLabel = setLangTag(?ru_label, "ru")
   LET ?rueLangLabel = setLangTag(?rue_label, "rue")
   LET ?yiLangLabel = setLangTag(?yi_label, "yi")
-    
+
+  WHEN not matches(?szl,"") DO
+  LET ?szlLangLabel = setLangTag(?szl, "szl") 
 
 CONSTRUCT {
   
@@ -51,6 +54,8 @@ CONSTRUCT {
                               skos:label "Воєводства Польщі"@uk ;
                               rdfs:label "Voivodeships of Poland"@en ;
                               skos:prefLabel "Voivodeships of Poland"@en ;
+                              rdfs:label "Voivodeships of Poland" ;
+                              skos:prefLabel "Voivodeships of Poland" ;
                               rdfs:label "Polnische Woiwodschaften"@de ;
                               skos:prefLabel "Polnische Woiwodschaften"@de ;
                               rdfs:label "Polská vojvodství"@cs ;
@@ -66,7 +71,9 @@ CONSTRUCT {
                               rdfs:label "Lenkijos vaivadijos"@lt ;
                               skos:prefLabel "Lenkijos vaivadijos"@lt ;
                               rdfs:label "Pòlskô Repùblika - Wòjewództwa"@csb ;
-                              skos:prefLabel "Pòlskô Repùblika - Wòjewództwa"@csb .
+                              skos:prefLabel "Pòlskô Repùblika - Wòjewództwa"@csb ;
+                              rdfs:label "Polsko - Wojewůdztwa"@szl ;
+                              skos:prefLabel "Polsko - Wojewůdztwa"@szl .
   
   emergelModules:PLProvinceISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the Voivodeships of Poland" ;
@@ -120,6 +127,7 @@ CONSTRUCT {
               skos:prefLabel ?rueCountryLabel ;
               skos:prefLabel ?hsbCountryLabel ;
               skos:prefLabel ?dsbCountryLabel ;
+              skos:prefLabel ?csbCountryLabel ;
               skos:prefLabel ?szlCountryLabel .
   
   ?regionCodeResource a skos:Concept;
@@ -139,4 +147,8 @@ CONSTRUCT {
                   skos:prefLabel ?polishVoivodeshipCode ; 
                   skos:inScheme emergelModules:PLRegionPolishVoivodeshipCodeList;
                   emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?szlLangLabel .
 }
