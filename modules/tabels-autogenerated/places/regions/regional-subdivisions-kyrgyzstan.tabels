@@ -155,17 +155,17 @@ CONSTRUCT {
                   skos:inScheme emergelModules:KGProvinceLevelDivisionFIPSCodeList ;
                   emergel:codeOf ?regionResource .
   
-  ?capitalResource a skos:Concept ;
-                   rdfs:label ?capital ;
-                   skos:prefLabel ?capital ;
-                   emergel:hasCode ?capitalCodeResource ;
-                   skos:inScheme emergelModules:KGPlacesList ;
-                   skos:broader ?regionResource .
+  //?capitalResource a skos:Concept ;
+                   //rdfs:label ?capital ;
+                   //skos:prefLabel ?capital ;
+                   //emergel:hasCode ?capitalCodeResource ;
+                   //skos:inScheme emergelModules:KGPlacesList ;
+                   //skos:broader ?regionResource .
   
-  ?capitalCodeResource a skos:Concept ;
-                   rdfs:label ?capitalCode ;
-                   skos:prefLabel ?capitalCode ;
-                   emergel:codeOf ?capitalResource ;
-                   skos:inScheme emergelModules:KGPlacesLOCODEList .
+  //?capitalCodeResource a skos:Concept ;
+                   //rdfs:label ?capitalCode ;
+                   //skos:prefLabel ?capitalCode ;
+                   //emergel:codeOf ?capitalResource ;
+                   //skos:inScheme emergelModules:KGPlacesLOCODEList .
                      
 }
