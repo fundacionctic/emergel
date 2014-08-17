@@ -14,7 +14,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/russia
 
 SET Sheets "subdivisions"
 FOR ?rowId IN rows FILTER and(get-row(?rowId),not matches(?rowId,""))
-  MATCH [?regionCode, ?FIPSCode, ?OKATOCode, ?OKTMOCode, ?SUBIEKTACode, ?district, ?region, ?altLabel1, ?altLabel2, ?altLabel3, ?capital, ?capitalCode, ?ady, ?adyalt, ?alt, ?altalt, ?ba, ?baalt, ?be, ?bxr, ?bxralt, ?ce, ?cu, ?cv, ?en, ?eo, ?et, ?fi, ?he, ?inh, ?inhalt, ?ja, ?kbd, ?kjh, ?kk, ?ko, ?krc, ?krl, ?kv, ?lt, ?lv, ?mdf, ?mhr, ?mn, ?mrj, ?myv, ?no, ?os, ?pl, ?sah, ?sahalt, ?sv, ?tt, ?ttalt, ?tyv, ?udm, ?uk, ?vep, ?xal, ?xalalt, ?yi, ?yialt, ?yialt1, ?yialt2, ?zh, ?ennote, ?countrycode, ?timezone, ?prefstyle, ?centralregion, ?centralblackregion, ?eastsiberian, ?fareastern, ?northern, ?northcaucasus, ?northwestern, ?volga, ?urals, ?volgavyatka, ?westsiberian, ?kaliningrad] IN horizontal 
+  MATCH [?regionCode, ?FIPSCode, ?OKATOCode, ?OKTMOCode, ?SUBIEKTACode, ?district, ?region, ?altLabel1, ?altLabel2, ?altLabel3, ?capital, ?capitalCode, ?ady, ?adyalt, ?alt, ?altalt, ?ba, ?baalt, ?be, ?bxr, ?bxralt, ?ce, ?cu, ?cv, ?en, ?eo, ?et, ?fi, ?he, ?inh, ?inhalt, ?ja, ?kbd, ?kjh, ?kk, ?ko, ?krc, ?krl, ?kv, ?lt, ?lv, ?mdf, ?mhr, ?mn, ?mrj, ?myv, ?no, ?os, ?pl, ?sah, ?sahalt, ?sv, ?tt, ?ttalt, ?tyv, ?udm, ?uk, ?uz, ?uzlat, ?vep, ?xal, ?xalalt, ?yi, ?yialt, ?yialt1, ?yialt2, ?zh, ?ennote, ?countrycode, ?timezone, ?prefstyle, ?centralregion, ?centralblackregion, ?eastsiberian, ?fareastern, ?northern, ?northcaucasus, ?northwestern, ?volga, ?urals, ?volgavyatka, ?westsiberian, ?kaliningrad] IN horizontal 
     
   LET ?regionResource = resource(concat("RU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("RU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -47,6 +47,8 @@ FOR ?rowId IN rows FILTER and(get-row(?rowId),not matches(?rowId,""))
   LET ?sahLangLabel = setLangTag(?sah, "sah")
   LET ?ttLangLabel = setLangTag(?tt, "tt")
   LET ?ukLangLabel = setLangTag(?uk, "uk")
+  LET ?uzLangLabel = setLangTag(?uz, "uz")
+  LET ?uzlatLangLabel = setLangTag(?uzlat, "uz-Latn")
   LET ?noLangLabel = setLangTag(?no, "no")
   LET ?etLangLabel = setLangTag(?et, "et")
   LET ?ltLangLabel = setLangTag(?lt, "lt")
@@ -210,7 +212,11 @@ CONSTRUCT {
                               rdfs:label "俄罗斯联邦主体"@zh ;
                               skos:prefLabel "俄罗斯联邦主体"@zh ;
                               rdfs:label "ロシア連邦の地方区分"@ja ;
-                              skos:prefLabel "ロシア連邦の地方区分"@ja .
+                              skos:prefLabel "ロシア連邦の地方区分"@ja ;
+                              rdfs:label "Россиянинг федератив тузулилиши"@uz ;
+                              skos:prefLabel "Россиянинг федератив тузулилиши"@uz ;
+                              rdfs:label "Rossiyaning federativ tuzulilishi"@uz-Latn ;
+                              skos:prefLabel "Rossiyaning federativ tuzulilishi"@uz-Latn .
 
   emergelModules:RUFederalSubjectsISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the Russian Federal subjects" ;
@@ -320,6 +326,8 @@ CONSTRUCT {
                   skos:prefLabel ?lvLangLabel ;
                   skos:prefLabel ?svLangLabel ;
                   skos:prefLabel ?ukLangLabel ;
+                  skos:prefLabel ?uzLangLabel ;
+                  skos:prefLabel ?uzlatLangLabel ;
                   skos:prefLabel ?plLangLabel ;
                   skos:prefLabel ?koLangLabel ;
                   skos:prefLabel ?kkLangLabel ;
