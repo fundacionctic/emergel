@@ -22,6 +22,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?nvCountryLabel = setLangTag("Wááshindoon Bikéyah Ałhidadiidzooígíí", "nv")
       LET ?nahCountryLabel = setLangTag("Tlacetilīlli Tlahtohcāyōtl Ixachitlān", "nah")
       LET ?hawCountryLabel = setLangTag("‘Amelika Hui Pū ‘ia", "haw")
+      LET ?papCountryLabel = setLangTag("Estadonan Uni di Merka", "pap")
 
   LET ?enLangLabel = setLangTag(?region, "en")
   LET ?ruLangLabel = setLangTag(?ru, "ru")
@@ -116,6 +117,7 @@ CONSTRUCT {
   ?ISOResource skos:narrower ?regionResource ;
               skos:prefLabel ?nvCountryLabel ;
               skos:prefLabel ?nahCountryLabel ;
+              skos:prefLabel ?papCountryLabel ;
               skos:prefLabel ?hawCountryLabel .
   
   ?regionCodeResource a skos:Concept;

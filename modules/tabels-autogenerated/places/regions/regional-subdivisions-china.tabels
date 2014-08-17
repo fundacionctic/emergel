@@ -21,6 +21,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?GBCodeResource = resource(concat("CH_DIVISION_LEVEL_1_GB_CODE_",replace(?GBCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("CH_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource("CHN",euCountry)
+    /*name of the country in local languages*/
+    LET ?ugCountryLabel = setLangTag("جۇڭخۇا خەلق جۇمھۇرىيىتى", "ug")
   
   LET ?enLabel = setLangTag(?region, "en")
   LET ?zhLangLabel = setLangTag(?zhlabel, "zh")
@@ -136,7 +138,8 @@ CONSTRUCT {
                   skos:narrower ?capitalResource .
 
     
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?ugCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
