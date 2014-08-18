@@ -53,7 +53,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 {
     WHEN not matches(?kkaralabel,"") DO
-      LET ?kkArabLangLabel = setLangTag(?kkaralabel, "kk-Arab") 
+      LET ?kkArabLangLabel = setLangTag(?kkarablabel, "kk-Arab") 
     ;
     WHEN not matches(?tklabel,"") DO
       LET ?tkLangLabel = setLangTag(?tklabel, "tk")
