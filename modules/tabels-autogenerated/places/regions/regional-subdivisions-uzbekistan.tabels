@@ -1,0 +1,189 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/UZregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/UZregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/uzbekistan/provinces/symbols/>
+
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+  WHEN not matches(?rowId,"") DO
+    MATCH [?regionCode, ?FIPSCode, ?ISOCode, ?region, ?uzlatlabel, ?enlabel, ?falabel, ?kaalabel, ?kklabel, ?kklatlabel, ?kkarablabel, ?kylabel, ?rulabel, ?tglabel, ?tklabel, ?uglabel, ?ennote, ?kknote, ?kynote, ?runote, ?uznote, ?capital, ?capitalCode] IN horizontal 
+      
+    LET ?regionResource = resource(concat("UZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?regionCodeResource = resource(concat("UZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?FIPSCodeResource = resource(concat("UZ_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+    LET ?capitalResource = resource(concat("UZ_PLACE_",replace(?capitalCode," ","_")),emergelModules)
+    LET ?capitalCodeResource = resource(concat("UZ_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+    LET ?ISOResource = resource("UZB",euCountry)
+    /*name of the country in local languages*/
+    LET ?kkCountryLabel = setLangTag("Өзбекстан", "kk")
+    LET ?kaaCountryLabel = setLangTag("O'zbekstan", "kaa")
+    LET ?kyCountryLabel = setLangTag("Өзбекстан", "ky")
+    LET ?uzCountryLabel = setLangTag("Ўзбекистон", "uz")
+    LET ?tgCountryLabel = setLangTag("Ӯзбакистон", "tg")
+    LET ?ugCountryLabel = setLangTag("ئۆزبېكىستان", "ug")
+    LET ?ugCountryLabel = setLangTag("Özbegistan", "tk")
+    
+    LET ?uzLabel = setLangTag(?region, "uz")
+    LET ?uzlatLangLabel = setLangTag(?uzlatlabel, "uz-Latn")
+    LET ?enLangLabel = setLangTag(?enlabel, "en")
+    LET ?faLangLabel = setLangTag(?falabel, "fa")
+    LET ?kaaLangLabel = setLangTag(?kaalabel, "kaa")
+    LET ?kkLangLabel = setLangTag(?kklabel, "kk")
+    LET ?kkLatnLangLabel = setLangTag(?kklatlabel, "kk-Latn")
+    LET ?tgLangLabel = setLangTag(?tglabel, "tg")
+    LET ?kyLangLabel = setLangTag(?kylabel, "ky")
+    LET ?ruLangLabel = setLangTag(?rulabel, "ru")
+
+    LET ?notekkLang = setLangTag(?kknote, "kk")
+    LET ?noteruLang = setLangTag(?runote, "ru")
+    LET ?noteenLang = setLangTag(?ennote, "en")
+    LET ?notekyLang = setLangTag(?kynote, "ky")
+    LET ?noteuzLang = setLangTag(?uznote, "uz")
+  
+    // kk-Arab, kk-Latn, kk-Cyrl
+
+{
+    WHEN not matches(?kkaralabel,"") DO
+      LET ?kkArabLangLabel = setLangTag(?kkaralabel, "kk-Arab") 
+    ;
+    WHEN not matches(?tklabel,"") DO
+      LET ?tkLangLabel = setLangTag(?tklabel, "tk")
+
+}
+    
+  
+    //The province type could be implemented as a scheme, concept type, subclass relation,...
+
+CONSTRUCT {
+  
+  emergelModules:UZProvinceLevelDivisionList a emergelModules:Country;
+                              rdfs:label "Provinces of Uzbekistan" ;
+                              skos:prefLabel "Provinces of Uzbekistan" ;
+                              rdfs:label "Provinces of Uzbekistan"@en ;
+                              skos:prefLabel "Provinces of Uzbekistan"@en ;
+                              rdfs:label "Өзбекстанның әкімшілік бөлінісі"@kk ;
+                              skos:prefLabel "Өзбекстанның әкімшілік бөлінісі"@kk ;
+                              rdfs:label "Özbekstannıñ äkimşilik bölinisi"@kk-Latn ;
+                              skos:prefLabel "Özbekstannıñ äkimşilik bölinisi"@kk-Latn ;
+                              rdfs:label "Административно-территориальное деление Узбекистана - Первый уровень"@ru ;
+                              skos:prefLabel "Административно-территориальное деление Узбекистана - Первый уровень"@ru ;
+                              rdfs:label "Administrativnoe-territorial'noe delenie Uzbekistana - Pervyj uroven’"@ru-Latn ;
+                              skos:prefLabel "Administrativnoe-territorial'noe delenie Uzbekistana - Pervyj uroven’"@ru-Latn ;
+                              rdfs:label "Кыргызстандын административдик бөлүнүшү"@ky ;
+                              skos:prefLabel "Кыргызстандын административдик бөлүнүшү"@ky ;
+                              rdfs:label "O'zbekstan: walayatlari"@kaa ;
+                              skos:prefLabel "O'zbekstan: walayatlari"@kaa ;
+                              rdfs:label "Ўзбекистон вилоятлари"@uz ;
+                              skos:prefLabel "Ўзбекистон вилоятлари"@uz ;
+                              rdfs:label "Oʻzbekiston viloyatlari"@uz-Latn ;
+                              skos:prefLabel "Oʻzbekiston viloyatlari"@uz-Latn .
+  
+  emergelModules:UZProvinceLevelDivisionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of Uzbekistan" ;
+                                   skos:prefLabel "ISO codes for the provinces of Uzbekistan" ;
+                                   rdfs:label "ISO codes for the provinces of Uzbekistan"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Uzbekistan"@en .
+  
+  emergelModules:UZProvinceLevelDivisionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of Uzbekistan" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Uzbekistan" ;
+                                   rdfs:label "FIPS codes for the provinces of Uzbekistan"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Uzbekistan"@en .
+  
+  emergelModules:UZPlacesList a emergelModules:Country;
+                                   rdfs:label "Places in Uzbekistan"@en ;
+                                   skos:prefLabel "Places in Uzbekistan"@en .
+  
+  emergelModules:UZPlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for places in Uzbekistan"@en ;
+                                   skos:prefLabel "UN/LOCODEs for places in Uzbekistan"@en .
+
+  emergelModules:PlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODE Code List by Country"@en ;
+                                   skos:prefLabel "UN/LOCODE Code List by Country"@en .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?uzLabel ;
+                  skos:prefLabel ?uzlatLangLabel ;
+                  skos:prefLabel ?ruLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?faLangLabel ;
+                  skos:prefLabel ?tgLangLabel ;
+                  skos:prefLabel ?kaaLangLabel ;
+                  skos:prefLabel ?kkLangLabel ;
+                  skos:prefLabel ?kkLatnLangLabel ;
+                  skos:prefLabel ?kyLangLabel ;
+                  skos:note ?notekkLang ;
+                  skos:note ?noteruLang ;
+                  skos:note ?noteenLang ;
+                  skos:note ?noteuzLang ;
+                  skos:note ?notekyLang ;
+                  skos:inScheme emergelModules:UZProvinceLevelDivisionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?ISOResource .
+
+    
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?kkCountryLabel ;
+               skos:prefLabel ?kyCountryLabel ;
+               skos:prefLabel ?uzCountryLabel ;
+               skos:prefLabel ?tgCountryLabel ;
+               skos:prefLabel ?kaaCountryLabel ;
+               skos:prefLabel ?tkCountryLabel ;
+               skos:prefLabel ?ugCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:UZProvinceLevelDivisionISOCodeList ;
+                  emergel:codeOf ?regionResource .
+  
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:UZProvinceLevelDivisionFIPSCodeList ;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT{  
+   ?regionResource emergel:capital ?capitalResource ;
+                   skos:narrower ?capitalResource .
+  
+  ?capitalResource a skos:Concept ;
+                   rdfs:label ?capital ;
+                   skos:prefLabel ?capital ;
+                   emergel:hasCode ?capitalCodeResource ;
+                   skos:inScheme emergelModules:UZPlacesList ;
+                   skos:broader ?regionResource .
+  
+  ?capitalCodeResource a skos:Concept ;
+                   rdfs:label ?capitalCode ;
+                   skos:prefLabel ?capitalCode ;
+                   emergel:codeOf ?capitalResource ;
+                   skos:inScheme emergelModules:UZPlacesLOCODEList ;
+                   skos:inScheme emergelModules:PlacesLOCODEList .
+                     
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?kkArabLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?tkLangLabel .
+ 
+}
