@@ -30,7 +30,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?uzCountryLabel = setLangTag("Ўзбекистон", "uz")
     LET ?tgCountryLabel = setLangTag("Ӯзбакистон", "tg")
     LET ?ugCountryLabel = setLangTag("ئۆزبېكىستان", "ug")
-    LET ?ugCountryLabel = setLangTag("Özbegistan", "tk")
+    LET ?tkCountryLabel = setLangTag("Özbegistan", "tk")
     
     LET ?uzLabel = setLangTag(?region, "uz")
     LET ?uzlatLangLabel = setLangTag(?uzlatlabel, "uz-Latn")
