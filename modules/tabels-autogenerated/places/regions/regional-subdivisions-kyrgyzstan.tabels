@@ -38,10 +38,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?faLangLabel = setLangTag(?falabel, "fa")
     LET ?kkLangLabel = setLangTag(?kalabel, "kk")
     LET ?kkLatnLangLabel = setLangTag(?kalatlabel, "kk-Latn")
-    LET ?kkArabLangLabel = setLangTag(?kalabel, "kk-Arab")
+    LET ?kkArabLangLabel = setLangTag(?kaaralabel, "kk-Arab")
     LET ?uzLangLabel = setLangTag(?uzlabel, "uz")
     LET ?uzLatnLangLabel = setLangTag(?uzlatlabel, "uz-Latn")
-    LET ?zhLangLabel = setLangTag(?kaaralabel, "zh")
+    LET ?zhLangLabel = setLangTag(?zhlabel, "zh")
     LET ?notekkLang = setLangTag(?kanote, "kk")
     LET ?noteruLang = setLangTag(?runote, "ru")
     LET ?noteenLang = setLangTag(?ennote, "en")
@@ -109,7 +109,7 @@ CONSTRUCT {
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
-                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?kyLabel ; 
                   skos:prefLabel ?kylatLangLabel ;
                   skos:prefLabel ?ruLangLabel ;
                   skos:prefLabel ?rulatLangLabel ;
