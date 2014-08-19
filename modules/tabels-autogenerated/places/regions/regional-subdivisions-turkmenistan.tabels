@@ -1,0 +1,179 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/TMregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/TMregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/uzbekistan/provinces/symbols/>
+
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+  WHEN not matches(?rowId,"") DO
+    MATCH [?regionCode, ?FIPSCode, ?ISOCode, ?region, ?az, ?en, ?fa, ?kaa, ?kk, ?kklat, ?ru, ?tg, ?uz, ?uzlat, ?capital, ?capitalCode, ?ennote, ?aznote, ?runote, ?kknote, ?uznote] IN horizontal 
+      
+    LET ?regionResource = resource(concat("TM_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?regionCodeResource = resource(concat("TM_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource("TKM",euCountry)
+    /*name of the country in local languages*/
+    LET ?kkCountryLabel = setLangTag("Түрікменстан", "kk")
+    LET ?kaaCountryLabel = setLangTag("Tu'rkmenstan", "kaa")
+    LET ?kyCountryLabel = setLangTag("Түркмөнстан", "ky")
+    LET ?uzCountryLabel = setLangTag("Туркманистон", "uz")
+    LET ?tgCountryLabel = setLangTag("Туркманистон", "tg")
+    LET ?ugCountryLabel = setLangTag("تۈركمەنىستان", "ug")
+    LET ?tkCountryLabel = setLangTag("Türkmenistan", "tk")
+    
+    LET ?tkLabel = setLangTag(?region, "tk")
+    LET ?azLabel = setLangTag(?az, "az")
+    LET ?enLabel = setLangTag(?en, "en")
+    LET ?faLabel = setLangTag(?fa, "fa")
+    LET ?kaaLabel = setLangTag(?kaa, "kaa")
+    LET ?kkLabel = setLangTag(?kk, "kk")
+    LET ?kklatLabel = setLangTag(?kklat, "kk-Latn")
+    LET ?ruLabel = setLangTag(?ru, "ru")
+    LET ?tgLabel = setLangTag(?tg, "tg")
+    LET ?uzLabel = setLangTag(?uz, "uz")
+    LET ?uzlatLabel = setLangTag(?uzlat, "uz-Latn")
+
+    LET ?notekkLang = setLangTag(?kknote, "kk")
+    LET ?noteruLang = setLangTag(?runote, "ru")
+    LET ?noteenLang = setLangTag(?ennote, "en")
+    LET ?noteazLang = setLangTag(?aznote, "az")
+    LET ?noteuzLang = setLangTag(?uznote, "uz")
+  
+    // kk-Arab, kk-Latn, kk-Cyrl
+
+{
+  WHEN not matches(?capitalCode,"") do
+   LET ?capitalResource = resource(concat("TM_PLACE_",replace(?capitalCode," ","_")),emergelModules)
+   LET ?capitalCodeResource = resource(concat("TM_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+    ;
+  WHEN not matches(?FIPSCode,"") DO
+  LET ?regionFIPSCodeResource = resource(concat("TM_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+}
+    
+  
+    //The province type could be implemented as a scheme, concept type, subclass relation,...
+
+CONSTRUCT {
+  
+  emergelModules:TMProvinceLevelDivisionList a emergelModules:Country;
+                              rdfs:label "Provinces of Turkmenistan" ;
+                              skos:prefLabel "Provinces of Turkmenistan" ;
+                              rdfs:label "Provinces of Turkmenistan"@en ;
+                              skos:prefLabel "Provinces of Turkmenistan"@en ;
+                              rdfs:label "Түрікменстанның әкімшілік бөлінісі"@kk ;
+                              skos:prefLabel "Түрікменстанның әкімшілік бөлінісі"@kk ;
+                              rdfs:label "Türikmenstannıñ äkimşilik bölinisi"@kk-Latn ;
+                              skos:prefLabel "Türikmenstannıñ äkimşilik bölinisi"@kk-Latn ;
+                              rdfs:label "ААдминистративное деление Туркмении: Велаяты Туркменистана"@ru ;
+                              skos:prefLabel "Административное деление Туркмении: Велаяты Туркменистана"@ru ;
+                              rdfs:label "Tu'rkmenstan: walayatlari"@kaa ;
+                              skos:prefLabel "Tu'rkmenstan: walayatlari"@kaa ;
+                              rdfs:label "Туркманистон вилоятлари"@uz ;
+                              skos:prefLabel "Туркманистон вилоятлари"@uz ;
+                              rdfs:label "Turkmaniston viloyatlari"@uz-Latn ;
+                              skos:prefLabel "Turkmaniston viloyatlari"@uz-Latn .
+  
+  emergelModules:TMProvinceLevelDivisionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of Turkmenistan" ;
+                                   skos:prefLabel "ISO codes for the provinces of Turkmenistan" ;
+                                   rdfs:label "ISO codes for the provinces of Turkmenistan"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Turkmenistan"@en .
+  
+  emergelModules:TMProvinceLevelDivisionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of Turkmenistan" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Turkmenistan" ;
+                                   rdfs:label "FIPS codes for the provinces of Turkmenistan"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Turkmenistan"@en .
+  
+  emergelModules:TMPlacesList a emergelModules:Country;
+                                   rdfs:label "Places in Turkmenistan"@en ;
+                                   skos:prefLabel "Places in Turkmenistan"@en .
+  
+  emergelModules:TMPlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for places in Turkmenistan"@en ;
+                                   skos:prefLabel "UN/LOCODEs for places in Turkmenistan"@en .
+
+  emergelModules:PlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODE Code List by Country"@en ;
+                                   skos:prefLabel "UN/LOCODE Code List by Country"@en .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?tkLabel ;
+                  skos:prefLabel ?azLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?faLabel ;
+                  skos:prefLabel ?kaaLabel ;
+                  skos:prefLabel ?kkLabel ;
+                  skos:prefLabel ?kklatLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?tgLabel ;
+                  skos:prefLabel ?uzLabel ;
+                  skos:prefLabel ?uzlatLabel ;
+                  skos:note ?notekkLang ;
+                  skos:note ?noteruLang ;
+                  skos:note ?noteenLang ;
+                  skos:note ?noteuzLang ;
+                  skos:note ?noteazLang ;
+                  skos:inScheme emergelModules:TMProvinceLevelDivisionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+
+    
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?kkCountryLabel ;
+               skos:prefLabel ?kyCountryLabel ;
+               skos:prefLabel ?uzCountryLabel ;
+               skos:prefLabel ?tgCountryLabel ;
+               skos:prefLabel ?kaaCountryLabel ;
+               skos:prefLabel ?tkCountryLabel ;
+               skos:prefLabel ?ugCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:TMProvinceLevelDivisionISOCodeList ;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT{  
+   ?regionResource emergel:capital ?capitalResource ;
+                   skos:narrower ?capitalResource .
+  
+  ?capitalResource a skos:Concept ;
+                   rdfs:label ?capital ;
+                   skos:prefLabel ?capital ;
+                   emergel:hasCode ?capitalCodeResource ;
+                   skos:inScheme emergelModules:TMPlacesList ;
+                   skos:broader ?regionResource .
+  
+  ?capitalCodeResource a skos:Concept ;
+                   rdfs:label ?capitalCode ;
+                   skos:prefLabel ?capitalCode ;
+                   emergel:codeOf ?capitalResource ;
+                   skos:inScheme emergelModules:TMPlacesLOCODEList ;
+                   skos:inScheme emergelModules:PlacesLOCODEList .
+                     
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionFIPSCodeResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:TMProvinceLevelDivisionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
