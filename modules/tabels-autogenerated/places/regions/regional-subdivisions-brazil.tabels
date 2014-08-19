@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?gnlabel,?ISOCode,?Note,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?gnlabel,?ISOCode,?Note,?esnote,?frnote,?gnnote,?FIPSCode,?en,?es,?fr,?notation] IN horizontal 
     
   LET ?regionResource = resource(concat("BR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -20,19 +20,31 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?ptLabel = setLangTag(?region, "pt")
   LET ?gnLabel = setLangTag(?gnlabel, "gn")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?esLabel = setLangTag(?es, "es")
+  LET ?frLabel = setLangTag(?fr, "fr")
 
   LET ?NoteLabel = setLangTag(?Note,"en")
+  LET ?esNoteLabel = setLangTag(?esnote,"es")
+  LET ?gnNoteLabel = setLangTag(?gnnote,"gn")
+  LET ?frNoteLabel = setLangTag(?frnote,"fr")
     
 
 CONSTRUCT {
   
   emergelModules:BRStatesList a emergelModules:Country;
+                              rdfs:label "States of Brazil" ;
+                              skos:prefLabel "States of Brazil" ;
                               rdfs:label "States of Brazil"@en ;
                               skos:prefLabel "States of Brazil"@en ;
                               rdfs:label "Estados do Brasil"@pt ;
                               skos:prefLabel "Estados do Brasil"@pt ;                              
                               rdfs:label "Tetãvorekuéra Vrasilgui"@gn ;
-                              skos:prefLabel "Tetãvorekuéra Vrasilgui"@gn .
+                              skos:prefLabel "Tetãvorekuéra Vrasilgui"@gn ;                              
+                              rdfs:label "Estados del Brasil"@es ;
+                              skos:prefLabel "Estados del Brasil"@es ;                              
+                              rdfs:label "États du Brésil"@fr ;
+                              skos:prefLabel "États du Brésil"@fr .
   
   emergelModules:BRStatesISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the states of Brazil" ;
@@ -56,6 +68,13 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?ptLabel ;
                   skos:prefLabel ?gnLabel ;
+                  skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?frLabel ;
+                  skos:note ?NoteLabel ;
+                  skos:note ?esNoteLabel ;
+                  skos:note ?gnNoteLabel ;
+                  skos:note ?frNoteLabel ;
                   skos:inScheme emergelModules:BRStatesList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
