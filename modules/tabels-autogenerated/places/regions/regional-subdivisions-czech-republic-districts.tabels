@@ -12,30 +12,52 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?regionCode,?ISOCode] IN horizontal 
+    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?en,?sk,?de,?pl] IN horizontal 
     
   LET ?provinceResource = resource(concat("CZ_DIVISION_LEVEL_2_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?provinceCodeResource = resource(concat("CZ_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
-  LET ?regionResource = resource(concat("CZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("CZ_DIVISION_LEVEL_1_CZ_",replace(?regionCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?csLabel = setLangTag(?province, "cs")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?skLabel = setLangTag(?sk, "sk")
+  LET ?deLabel = setLangTag(?de, "de")
+  LET ?plLabel = setLangTag(?pl, "pl")
     
 
 CONSTRUCT {
   
   emergelModules:CZDistrictList a emergelModules:Country;
                               rdfs:label "Czech Republic districts" ;
-                              skos:prefLabel "Czech Republic districts" .
+                              skos:prefLabel "Czech Republic districts" ;
+                              rdfs:label "Czech Republic districts"@en ;
+                              skos:prefLabel "Czech Republic districts"@en ;
+                              rdfs:label "Okresy České Republiky"@cs ;
+                              skos:prefLabel "Okresy České Republiky"@cs ;
+                              rdfs:label "Zoznam okresov v Česku"@sk ;
+                              skos:prefLabel "Zoznam okresov v Česku"@sk ;
+                              rdfs:label "Okresy in Tschechien"@de ;
+                              skos:prefLabel "Okresy in Tschechien"@de ;
+                              rdfs:label "Powiaty w Czechach"@pl ;
+                              skos:prefLabel "Powiaty w Czechach"@pl .
   
   emergelModules:CZDistrictISOCodeList a emergelModules:Country;
                                    rdfs:label "Czech Republic district ISO codes" ;
-                                   skos:prefLabel "Czech Republic district ISO codes" .
+                                   skos:prefLabel "Czech Republic district ISO codes" ;
+                                   rdfs:label "Czech Republic district ISO codes"@en ;
+                                   skos:prefLabel "Czech Republic district ISO codes"@en ;
+                                   rdfs:label "Seznam kódů okresů České Republiky - ISO 3166-2:CZ"@cs ;
+                                   skos:prefLabel "Seznam kódů okresů České Republiky - ISO 3166-2:CZ"@cs .
 }
 CONSTRUCT {
   ?provinceResource a skos:Concept;
                   rdfs:label ?province ;
                   skos:prefLabel ?province ; 
                   skos:prefLabel ?csLabel ;
+                  skos:prefLabel ?skLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?deLabel ;
+                  skos:prefLabel ?plLabel ;
                   skos:inScheme emergelModules:CZDistrictList;
                   emergel:hasCode ?provinceCodeResource ;
                   skos:broader ?regionResource ;
