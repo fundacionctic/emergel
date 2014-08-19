@@ -60,10 +60,10 @@ CONSTRUCT {
                   skos:inScheme emergelModules:CVMunicipalityList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
-                  skos:broader ?regionResource ;
-                  skos:broader ?ISOResource .
+                  skos:broader ?regionResource .
+                  //skos:broader ?ISOResource .
   
-  ?ISOResource skos:narrower ?provinceResource .
+  //?ISOResource skos:narrower ?provinceResource .
   ?regionResource skos:narrower ?provinceResource .
   
   ?provinceCodeResource a skos:Concept;
