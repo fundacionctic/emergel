@@ -113,12 +113,6 @@ CONSTRUCT {
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:CODepartmentsFIPSCodeList;
                   emergel:codeOf ?regionResource .
-
-  ?UBIGEOCodeResource a skos:Concept;
-                  rdfs:label ?UBIGEOCode ;
-                  skos:prefLabel ?UBIGEOCode ; 
-                  skos:inScheme emergelModules:CODepartmentsUBIGEOCodeList;
-                  emergel:codeOf ?regionResource .
 }
 
 CONSTRUCT{  
