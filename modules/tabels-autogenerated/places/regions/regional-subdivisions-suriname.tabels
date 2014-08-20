@@ -1,0 +1,122 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/SRregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/SRregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?en,?fr,?pt,?srn,?capital,?capitalCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("SR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("SR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("SR_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+    LET ?srnCountryLabel = setLangTag("Sranankondre", "srn")
+    LET ?srnalt1CountryLabel = setLangTag("Sranan kondre", "srn")
+    LET ?srnalt2CountryLabel = setLangTag("Ripoliku Sranan", "srn")
+
+  LET ?nlLabel = setLangTag(?region, "nl")
+  LET ?frLabel = setLangTag(?fr, "fr")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?ptLabel = setLangTag(?pt, "pt")
+  LET ?srnLabel = setLangTag(?srn, "srn")
+
+  When not matches(?capitalCode,"") do
+   LET ?capitalResource = resource(concat("SR_PLACE_",replace(?capitalCode," ","_")),emergelModules)
+   LET ?capitalCodeResource = resource(concat("SR_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:SRDistrictList a emergelModules:Country;
+                              rdfs:label "Districts of Suriname" ;
+                              skos:prefLabel "Districts of Suriname" ;
+                              rdfs:label "Districts of Suriname"@en ;
+                              skos:prefLabel "Districts of Suriname"@en ;
+                              rdfs:label "Districten van Suriname"@nl ;
+                              skos:prefLabel "Districten van Suriname"@nl ;
+                              rdfs:label "Districts de Suriname"@fr ;
+                              skos:prefLabel "Districts de Suriname"@fr ;
+                              rdfs:label "Distritos do Suriname"@pt ;
+                              skos:prefLabel "Distritos do Suriname"@pt ;
+                              rdfs:label "Pasuni fu Sranankondre"@srn ;
+                              skos:prefLabel "Pasuni fu Sranankondre"@srn .
+  
+  emergelModules:SRDistrictISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the districts of Suriname" ;
+                                   skos:prefLabel "ISO codes for the districts of Suriname" ;
+                                   rdfs:label "ISO codes for the districts of Suriname"@en ;
+                                   skos:prefLabel "ISO codes for the districts of Suriname"@en ;
+                                   rdfs:label "ISO 3166-2:SR codes"@nl ;
+                                   skos:prefLabel "ISO 3166-2:SR codes"@nl .
+
+  emergelModules:SRDistrictFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the districts of Suriname" ;
+                                   skos:prefLabel "FIPS codes for the districts of Suriname" ;
+                                   rdfs:label "FIPS codes for the districts of Suriname"@en ;
+                                   skos:prefLabel "FIPS codes for the districts of Suriname"@en .
+
+  emergelModules:SRPlacesList a emergelModules:Country;
+                                   rdfs:label "Places in Suriname"@en ;
+                                   skos:prefLabel "Places in Suriname"@en .
+  
+  emergelModules:SRPlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for places in Suriname"@en ;
+                                   skos:prefLabel "UN/LOCODEs for places in Suriname"@en .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?nlLabel ; 
+                  skos:prefLabel ?frLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?srnLabel ;
+                  skos:inScheme emergelModules:SRDistrictList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?srnCountryLabel ;
+               skos:altLabel ?srnalt1CountryLabel ;
+               skos:altLabel ?srnalt2CountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:SRDistrictISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:SRRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT{  
+   ?regionResource emergel:capital ?capitalResource ;
+                   skos:narrower ?capitalResource .
+  
+  ?capitalResource a skos:Concept ;
+                   rdfs:label ?capital ;
+                   skos:prefLabel ?capital ;
+                   emergel:hasCode ?capitalCodeResource ;
+                   skos:inScheme emergelModules:SRPlacesList ;
+                   skos:broader ?regionResource .
+  
+  ?capitalCodeResource a skos:Concept ;
+                   rdfs:label ?capitalCode ;
+                   skos:prefLabel ?capitalCode ;
+                   emergel:codeOf ?capitalResource ;
+                   skos:inScheme emergelModules:SRPlacesLOCODEList .
+                     
+}
