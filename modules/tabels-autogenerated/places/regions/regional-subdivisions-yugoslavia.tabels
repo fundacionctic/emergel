@@ -18,8 +18,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionFIPSCodeResource = resource(concat("YU_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
-      LET ?shCountryLabel = setLangTag("FIXME", "sh")
-      LET ?shcyrlCountryLabel = setLangTag("FIXME", "sh-Cyrl")
+      LET ?shCountryLabel = setLangTag("Jugoslavija", "sh")
+      LET ?shcyrlCountryLabel = setLangTag("Југославија", "sh-Cyrl")
+      LET ?shcyrlaltCountryLabel = setLangTag("Социјалистичка Федеративна Република Југославија", "sh-Cyrl")
+      LET ?shaltCountryLabel = setLangTag("Socijalistička Federativna Republika Jugoslavija", "sh")
 
   LET ?enLabel = setLangTag(?region, "en")
   LET ?mkLabel = setLangTag(?mk, "mk")
@@ -69,8 +71,9 @@ CONSTRUCT {
   
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?shCountryLabel ;
+               skos:prefLabel ?shaltCountryLabel ;
+               skos:prefLabel ?shcyrlaltCountryLabel ;
                skos:prefLabel ?shcyrlCountryLabel .
-  
 
   ?regionFIPSCodeResource a skos:Concept;
                   rdfs:label ?FIPSCode ;
