@@ -1,0 +1,80 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/YUregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/YUregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?FIPSCode,?region,?status,?mk,?shcyrl,?sh,?shalt,?sl,?ISOCode] IN horizontal 
+    
+  LET ?regionResource = resource(concat("YU_DIVISION_LEVEL_1_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("YU_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+      /*name of the country in local languages*/
+      LET ?shCountryLabel = setLangTag("FIXME", "sh")
+      LET ?shcyrlCountryLabel = setLangTag("FIXME", "sh-Cyrl")
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?mkLabel = setLangTag(?mk, "mk")
+  LET ?slLabel = setLangTag(?sl, "sl")
+  LET ?shLabel = setLangTag(?sh, "sh")
+  LET ?shaltLabel = setLangTag(?shalt, "sh")
+  LET ?shcyrlLabel = setLangTag(?shcyrl, "sh-Cyrl")
+    
+
+CONSTRUCT {
+  
+  emergelModules:YURepublicList a emergelModules:Country;
+                              rdfs:label "Republics of the Socialist Federal Republic of Yugoslavia" ;
+                              skos:prefLabel "Republics of Socialist Federal Republic of Yugoslavia" ;
+                              rdfs:label "Republics of Socialist Federal Republic of Yugoslavia"@en ;
+                              skos:prefLabel "Republics of Socialist Federal Republic of Yugoslavia"@en ;
+                              rdfs:label "Socijalistička Federativna Republika Jugoslavija: Republike"@sh ;
+                              skos:prefLabel "Socijalistička Federativna Republika Jugoslavija: Republike"@sh ;
+                              rdfs:label "Социјалистичка Федеративна Република Југославија: Републике"@sh-Cyrl ;
+                              skos:prefLabel "Социјалистичка Федеративна Република Југославија: Републике"@sh-Cyrl ;
+                              rdfs:label "Социјалистичка Федеративна Република Југославија: Републике"@mk ;
+                              skos:prefLabel "Социјалистичка Федеративна Република Југославија: Републике"@mk ;
+                              rdfs:label "Socialistična federativna republika Jugoslavija: republike"@sl ;
+                              skos:prefLabel "Socialistična federativna republika Jugoslavija: republike"@sl .
+
+  emergelModules:YURepublicFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the republics of Yugoslavia" ;
+                                   skos:prefLabel "FIPS codes for the republics of Yugoslavia" ;
+                                   rdfs:label "FIPS codes for the republics of Yugoslavia"@en ;
+                                   skos:prefLabel "FIPS codes for the republics of Yugoslavia"@en ;
+                                   rdfs:label "Socijalistička Federativna Republika Jugoslavija: Kodovi FIPS za republike"@sh ;
+                                   skos:prefLabel "Socijalistička Federativna Republika Jugoslavija: Kodovi FIPS za republike"@sh .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?mkLabel ;
+                  skos:prefLabel ?slLabel ;
+                  skos:prefLabel ?shLabel ;
+                  skos:altLabel ?shaltLabel ;
+                  skos:prefLabel ?shcyrlLabel ;
+                  skos:inScheme emergelModules:YURepublicList;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?shCountryLabel ;
+               skos:prefLabel ?shcyrlCountryLabel .
+  
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:YURepublicFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
