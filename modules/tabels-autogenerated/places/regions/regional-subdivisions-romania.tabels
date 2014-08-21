@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?note_en,?ISOCode,?bglabel,?delabel,?hulabel,?srlabel,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?uklabel] IN horizontal 
+    MATCH [?regionCode,?region,?note_en,?ISOCode,?bglabel,?delabel,?hulabel,?srlabel,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?uklabel,?rmylabel] IN horizontal 
     
   LET ?regionResource = resource(concat("RO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("RO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -32,9 +32,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
 
+{
   WHEN not matches (?delabel, "") DO
   LET ?deLangLabel = setLangTag(?delabel, "de")
-    
+ ;   
+  WHEN not matches (?rmylabel, "") DO
+  LET ?rmyLangLabel = setLangTag(?rmylabel, "rmy")
+}
 
 CONSTRUCT {
   
@@ -138,4 +142,8 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:prefLabel ?deLangLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?rmyLangLabel .
 }
