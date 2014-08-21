@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?ptaltlabel,?kealabel,?keaaltlabel,?keaalt1label,?keaalt2label] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?ptaltlabel,?kealabel,?keaaltlabel,?keaalt1label,?keaalt2label,?en,?ennote] IN horizontal 
     
   LET ?regionResource = resource(concat("CV_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CV_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -25,6 +25,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ptalt = setLangTag(?ptaltlabel, "pt")
   LET ?kea = setLangTag(?kealabel, "kea")
   LET ?keaalt = setLangTag(?keaaltlabel, "kea")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?enNoteLabel = setLangTag(?ennote, "en")
   LET ?keaalt1 = setLangTag(?keaalt1label, "kea")
   LET ?keaalt2 = setLangTag(?keaalt2label, "kea")
     
@@ -56,6 +58,8 @@ CONSTRUCT {
                   skos:prefLabel ?ptLabel ;
                   skos:prefLabel ?kea ;
                   skos:altLabel ?ptalt ;
+                  skos:altLabel ?enLabel ;
+                  skos:altLabel ?enNoteLabel ;
                   skos:altLabel ?keaalt ;
                   skos:altLabel ?keaalt1 ;
                   skos:altLabel ?keaalt2 ;
