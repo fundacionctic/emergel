@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?de,?fr,?it,?rm,?en,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?de,?fr,?it,?rm,?en,?nuts1,?nuts2,?nuts3,?FIPSCode,?gsw] IN horizontal 
     
   LET ?regionResource = resource(concat("CH_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CH_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -27,6 +27,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?frLangLabel = setLangTag(?fr, "fr")
   LET ?rmLangLabel = setLangTag(?rm, "rm")
   LET ?enLangLabel = setLangTag(?en, "en")
+  LET ?gswLangLabel = setLangTag(?gsw, "gsw")
 
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
@@ -49,7 +50,9 @@ CONSTRUCT {
                               rdfs:label "Chantuns da la Svizra"@rm ;
                               skos:prefLabel "Chantuns da la Svizra"@rm ;
                               rdfs:label "Schweiza Kantone"@bar ;
-                              skos:prefLabel "Schweiza Kantone"@bar .
+                              skos:prefLabel "Schweiza Kantone"@bar ;
+                              rdfs:label "Schwiiz: Lischte vo de 26 Kantön"@gsw ;
+                              skos:prefLabel "Schwiiz: Lischte vo de 26 Kantön"@gsw .
   
   emergelModules:CHCantonISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the cantons of Switzerland" ;
@@ -92,6 +95,7 @@ CONSTRUCT {
                   skos:prefLabel ?itLangLabel ;
                   skos:prefLabel ?deLangLabel ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?gswLangLabel ;
                   skos:inScheme emergelModules:CHCantonList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
