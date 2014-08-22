@@ -79,7 +79,7 @@ CONSTRUCT {
   
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?lbCountryLabel ;
-               skos:alLabel ?lbaltCountryLabel ;
+               skos:altLabel ?lbaltCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
