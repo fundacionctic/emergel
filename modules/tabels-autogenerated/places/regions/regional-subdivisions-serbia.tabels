@@ -1,0 +1,145 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/RSdistricts/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/RSdistricts/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode, ?region, ?sraltlabel, ?bslabel , ?hrlabel, ?hulabel, ?mklabel, ?shlabel, ?sqlabel, ?ennote, ?srnote, ?bsnote, ?hrnote, ?hunote, ?mknote, ?shnote, ?inregion1, ?inregion2, ?ISOCode, ?nuts1, ?nuts2, ?nuts3, ?rolabel, ?enlabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("RS_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("RS_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  //LET ?regionFIPSCodeResource = resource(concat("RS_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+      /*name of the country in local languages*/
+      LET ?shCountryLabel = setLangTag("Srbija", "sh")
+      LET ?shcyrlCountryLabel = setLangTag("Србија", "sh-Cyrl")
+
+  LET ?srLangLabel = setLangTag(?region, "sr")
+  LET ?srAltLabel = setLangTag(?sraltlabel, "sr-Latn")
+  LET ?bsLangLabel = setLangTag(?bslabel, "bs")
+  LET ?hrLangLabel = setLangTag(?hrlabel, "hr")
+  LET ?huLangLabel = setLangTag(?hulabel, "hu")
+  LET ?mkLangLabel = setLangTag(?mklabel, "mk")
+  LET ?shLangLabel = setLangTag(?shlabel, "sh")
+  LET ?roLangLabel = setLangTag(?rolabel, "ro")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
+  LET ?sqLangLabel = setLangTag(?sqlabel, "sq")
+  LET ?enNoteLangLabel = setLangTag(?ennote, "en")
+  LET ?srNoteLangLabel = setLangTag(?srnote, "sr")
+  LET ?shNoteLangLabel = setLangTag(?shnote, "sh")
+  LET ?bsNoteLangLabel = setLangTag(?bsnote, "bs")
+  LET ?hrNoteLangLabel = setLangTag(?hrnote, "hr")
+  LET ?huNoteLangLabel = setLangTag(?hunote, "hu")
+  LET ?mkNoteLangLabel = setLangTag(?mknote, "mk")
+
+  LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
+  
+    
+
+CONSTRUCT {
+  
+  emergelModules:RSDistrictList a emergelModules:Country;
+                              rdfs:label "Districts of Serbia" ;
+                              skos:prefLabel "District of Serbia" ;
+                              rdfs:label "Districts of Serbia"@en ;
+                              skos:prefLabel "Districts of Serbia"@en ;
+                              rdfs:label "Окрузи Србије"@sr ;
+                              skos:prefLabel "Окрузи Србије"@sr ;
+                              rdfs:label "Districtele Serbiei"@ro ;
+                              skos:prefLabel "Districtele Serbiei"@ro ;
+                              rdfs:label "Okruzi Srbije"@sh ;
+                              skos:prefLabel "Okruzi Srbije"@sh ;
+                              rdfs:label "Okruzi Srbije"@sh-Latn ;
+                              skos:prefLabel "Okruzi Srbije"@sh-Latn ;
+                              rdfs:label "Окрузи во Србија"@mk ;
+                              skos:prefLabel "Окрузи во Србија"@mk ;
+                              rdfs:label "Szerbia körzetei"@hu ;
+                              skos:prefLabel "Szerbia körzetei"@hu ;
+                              rdfs:label "Окръзи в Сърбия"@bg ;
+                              skos:prefLabel "Окръзи в Сърбия"@bg ;
+                              rdfs:label "Upravni okruzi Srbije"@hr ;
+                              skos:prefLabel "Upravni okruzi Srbije"@hr .
+  
+  emergelModules:RSDistrictISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the districts of Serbia" ;
+                                   skos:prefLabel "ISO codes for the districts of Serbia" ;
+                                   rdfs:label "ISO codes for the districts of Serbia"@en ;
+                                   skos:prefLabel "ISO codes for the districts of Serbia"@en .
+
+  //emergelModules:RSDistrictFIPSCodeList a emergelModules:Country;
+                                   //rdfs:label "FIPS codes for the districts of Serbia" ;
+                                   //skos:prefLabel "FIPS codes for the districts of Serbia" ;
+                                   //rdfs:label "FIPS codes for the districts of Serbia"@en ;
+                                   //skos:prefLabel "FIPS codes for the districts of Serbia"@en .
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?srAltLabel ;
+                  skos:prefLabel ?bsLangLabel ;
+                  skos:prefLabel ?hrLangLabel ;
+                  skos:prefLabel ?shLangLabel ;
+                  skos:prefLabel ?huLangLabel ;
+                  skos:prefLabel ?sqLangLabel ;
+                  skos:prefLabel ?mkLangLabel ;
+                  skos:prefLabel ?roLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:note ?bsNoteLangLabel ;
+                  skos:note ?shNoteLangLabel ;
+                  skos:note ?hrNoteLangLabel ;
+                  skos:note ?srNoteLangLabel ;
+                  skos:note ?shNoteLangLabel ;
+                  skos:note ?huNoteLangLabel ;
+                  skos:note ?enNoteLangLabel ;
+                  skos:inScheme emergelModules:RSDistrictList;
+                  emergel:hasCode ?regionCodeResource ;
+                  //emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  //?nut2Res a skos:Concept;
+           //skos:narrower ?nut3Res ;
+           //skos:inScheme emergelModules:NUTS2CodeList ;
+           //skos:broader ?nut1Res .
+
+  ?nut1Res a skos:Concept;
+           //skos:narrower ?nut3Res ;
+           skos:inScheme emergelModules:NUTS1CodeList .
+           //skos:narrower ?nut2Res .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?shCountryLabel ;
+               skos:prefLabel ?shcyrlCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:RSDistrictISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  //?regionFIPSCodeResource a skos:Concept;
+                  //rdfs:label ?FIPSCode ;
+                  //skos:prefLabel ?FIPSCode ; 
+                  //skos:inScheme emergelModules:RSDistrictFIPSCodeList;
+                  //emergel:codeOf ?regionResource .
+}
