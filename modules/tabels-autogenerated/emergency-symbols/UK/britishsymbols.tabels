@@ -32,9 +32,9 @@ CONSTRUCT{
              rdfs:label ?engLabel ;
              emergel:prefStyle ?symbolRes ;
              skos:inScheme emergelModules:UKEmergencyConcept ;
-            // skos:exactMatch ?code1Res ;
-            // skos:exactMatch ?code2Res ;
-            // skos:exactMatch ?code3Res ;
+             skos:exactMatch ?code1Res ;
+             skos:exactMatch ?code2Res ;
+             skos:exactMatch ?code3Res ;
              skos:prefLabel  ?ConceptName.
              
              
