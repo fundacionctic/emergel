@@ -2,7 +2,7 @@
 #
 
 # properties
-SERVER="http://192.168.4.170:8080"
+SERVER="192.168.4.170:8080"
 USER="webadmin"
 APACHE_WWW="/var/www/"
 
