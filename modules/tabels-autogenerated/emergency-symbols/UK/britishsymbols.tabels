@@ -8,16 +8,20 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/>
 FOR ?rowId IN rows
     MATCH [?ConceptName,?ConceptID,?Description,?URI,?LabelDE,?LabelNL,?LabelUK] IN horizontal 
   LET ?symbolRes = resource(?URI,symbol)
-  LET ?conceptRes = resource(concat("UK_EMERGENCY_CONCEPT_",replace(?LabelUK,"[^a-zA-Z0-9]","")), emergelModules)
-  LET ?code1Res = resource(concat("DE_EMERGENCY_CONCEPT_",replace(?LabelUK,"[^a-zA-Z0-9]","")), emergelModules)
-  LET ?code2Res = resource(concat("DK_EMERGENCY_CONCEPT_",replace(?LabelUK,"[^a-zA-Z0-9]","")), emergelModules)
-  LET ?code3Res = resource(concat("NL_EMERGENCY_CONCEPT_",replace(?LabelUK,"[^a-zA-Z0-9]","")), emergelModules)
-  LET ?code4Res = resource(concat("FR_EMERGENCY_CONCEPT_",replace(?LabelUK,"[^a-zA-Z0-9]","")), emergelModules)
+  LET ?conceptRes = resource(concat("UK_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  
   LET ?symbolLabel = setLangTag(concat("UK symbol for ", ?ConceptName), "en")
   LET ?conceptLabel = setLangTag(?ConceptName, "en")
   LET ?engLabel = setLangTag(?LabelUK, "en")
-  WHEN not matches(?Description,"") DO
+{ WHEN not matches(?Description,"") DO
     LET ?descLabel = ?Description
+;
+  WHEN not matches (?LabelUK,"") DO
+  LET ?code1Res = resource(concat("DE_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code2Res = resource(concat("DK_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code3Res = resource(concat("NL_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code4Res = resource(concat("FR_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+}
 
 CONSTRUCT{
   emergelModules:UKEmergencySymbol a emergelModules:EmergencySymbol;
@@ -33,10 +37,6 @@ CONSTRUCT{
              rdfs:label ?engLabel ;
              emergel:prefStyle ?symbolRes ;
              skos:inScheme emergelModules:UKEmergencyConcept ;
-             skos:exactMatch ?code1Res ;
-             skos:exactMatch ?code2Res ;
-             skos:exactMatch ?code3Res ;
-             skos:exactMatch ?code4Res ;
              skos:prefLabel  ?ConceptName.
              
              
@@ -51,4 +51,11 @@ CONSTRUCT{
              skos:inScheme emergelModules:UKEmergencySymbol ;
              rdfs:label ?symbolLabel ;
              skos:prefLabel ?symbolLabel .
+}
+
+CONSTRUCT{
+  ?conceptRes  skos:exactMatch ?code1Res ;
+               skos:exactMatch ?code2Res ;
+               skos:exactMatch ?code3Res ;
+               skos:exactMatch ?code4Res .
 }
