@@ -6,13 +6,14 @@ PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/>
 
 FOR ?rowId IN rows
-    MATCH [?ConceptName,?ConceptID,?Description,?URI,?LabelDE,?LabelNL,?LabelUK,?LabelDA,?Label,?Class1,?Class2,?Class3] IN horizontal 
+    MATCH [?ConceptName,?ConceptID,?Description,?URI,?LabelDE,?LabelNL,?LabelUK,?LabelDA,?Label,?Class1,?Class2,?Class3,?Class4,?Class5] IN horizontal 
   LET ?symbolRes = resource(?URI,symbol)
   LET ?conceptRes = resource(concat("DK_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code1Res = resource(concat("DE_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code2Res = resource(concat("NL_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code3Res = resource(concat("UK_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code4Res = resource(concat("FR_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code5Res = resource(concat("ES_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?symbolLabel = setLangTag(concat("Danish symbol for ", ?ConceptName), "da")  
   LET ?conceptLabel = setLangTag(?ConceptName, "da")
   LET ?engLabel = setLangTag(?LabelUK, "en")
@@ -37,6 +38,7 @@ CONSTRUCT{
              skos:exactMatch ?code2Res ;
              skos:exactMatch ?code3Res ;
              skos:exactMatch ?code4Res ;
+             skos:exactMatch ?code5Res ;
              skos:prefLabel  ?conceptLabel.
              
              
