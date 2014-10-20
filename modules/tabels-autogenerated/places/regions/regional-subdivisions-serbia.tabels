@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?region, ?sraltlabel, ?bslabel , ?hrlabel, ?hulabel, ?mklabel, ?shlabel, ?sqlabel, ?ennote, ?srnote, ?bsnote, ?hrnote, ?hunote, ?mknote, ?shnote, ?inregion1, ?inregion2, ?ISOCode, ?nuts1, ?nuts2, ?nuts3, ?rolabel, ?enlabel] IN horizontal 
+    MATCH [?regionCode, ?region, ?sraltlabel, ?bslabel , ?hrlabel, ?hulabel, ?mklabel, ?shlabel, ?sqlabel, ?sklabel, ?ruelabel, ?ennote, ?srnote, ?bsnote, ?hrnote, ?hunote, ?mknote, ?shnote, ?inregion1, ?inregion2, ?ISOCode, ?nuts1, ?nuts2, ?nuts3, ?rolabel, ?enlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("RS_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("RS_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -41,7 +41,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?mkNoteLangLabel = setLangTag(?mknote, "mk")
 
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
-  
+
+  { WHEN not matches(?sklabel,"") DO
+    LET ?skLangLabel = setLangTag(?sklabel, "sk")
+  ;
+  WHEN not matches(?ruelabel,"") DO
+    LET ?rueLangLabel = setLangTag(?ruelabel, "rue")
+  }
     
 
 CONSTRUCT {
@@ -68,7 +74,9 @@ CONSTRUCT {
                               rdfs:label "Upravni okruzi Srbije"@hr ;
                               skos:prefLabel "Upravni okruzi Srbije"@hr ;
                               rdfs:label "Okruzi u Srbiji"@bs ;
-                              skos:prefLabel "Okruzi u Srbiji"@bs .
+                              skos:prefLabel "Okruzi u Srbiji"@bs ;
+                              rdfs:label "Administratívne členenie Srbska"@sk ;
+                              skos:prefLabel "Administratívne členenie Srbska"@sk .
   
   emergelModules:RSDistrictISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the districts of Serbia" ;
@@ -144,4 +152,11 @@ CONSTRUCT {
                   //skos:prefLabel ?FIPSCode ; 
                   //skos:inScheme emergelModules:RSDistrictFIPSCodeList;
                   //emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?skLangLabel .
+}
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?rueLangLabel .
 }
