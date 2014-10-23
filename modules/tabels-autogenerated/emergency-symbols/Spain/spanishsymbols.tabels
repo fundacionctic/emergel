@@ -8,7 +8,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/>
 FOR ?rowId IN rows
     MATCH [?ConceptName,?ConceptID,?Description,?URI,?LabelDE,?LabelNL,?LabelUK,?LabelDA,?LabelFR,?Label,?Class1,?Class2,?Class3,?Class4,?Class5] IN horizontal 
   LET ?symbolRes = resource(?URI,symbol)
-  LET ?conceptRes = resource(concat("ES_EMERGENCY_CONCEPT_",replace(?LabelUK,"[^a-zA-Z0-9]","")), emergelModules)
+  LET ?conceptRes = resource(concat("ES_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code1Res = resource(concat("NL_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code2Res = resource(concat("DK_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code3Res = resource(concat("UK_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
