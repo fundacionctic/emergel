@@ -6,7 +6,7 @@ PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/>
 
 FOR ?rowId IN rows
-    MATCH [?ConceptName,?ConceptID,?Description,?URI,?LabelDE,?LabelNL,?LabelUK,?LabelHRCYR,?LabelFR,?Label,?Class1,?Class2,?Class3,?Class4] IN horizontal 
+    MATCH [?ConceptName,?ConceptID,?Description,?URI,?LabelDE,?LabelNL,?LabelUK,?LabelHRCYR,?LabelGLAG,?LabelBSCYR,?LabelSHCYR,?LabelBS,?LabelSH,?Class1,?Class2,?Class3,?Class4] IN horizontal 
   LET ?symbolRes = resource(?URI,symbol)
   LET ?conceptRes = resource(concat("HR_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code1Res = resource(concat("NL_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
@@ -19,6 +19,11 @@ FOR ?rowId IN rows
   LET ?symbolLabel = setLangTag(concat("Croatian symbol for ", ?ConceptName), "en")
   LET ?conceptLabel = setLangTag(?ConceptName, "hr")
   LET ?conceptLabelCyrl = setLangTag(?LabelHRCYR, "hr-Cyrl")
+  LET ?conceptLabelGlag = setLangTag(?LabelGLAG, "hr-Glag")
+  LET ?conceptLabelBSCYR = setLangTag(?LabelBSCYR, "bs-Cyrl")
+  LET ?conceptLabelSHCYR = setLangTag(?LabelBSCYR, "sh-Cyrl")
+  LET ?conceptLabelBS = setLangTag(?LabelBS, "bs")
+  LET ?conceptLabelSH = setLangTag(?LabelSH, "sh")
   LET ?engLabel = setLangTag(?LabelUK, "en")
   WHEN not matches(?Description,"") DO
     LET ?descLabel = ?Description
@@ -45,7 +50,12 @@ CONSTRUCT{
              skos:exactMatch ?code6Res ;
              skos:exactMatch ?code7Res ;
              skos:prefLabel ?conceptLabel ;
-             skos:altLabel ?conceptLabelCyrl .
+             skos:altLabel ?conceptLabelCyrl ;
+             skos:altLabel ?conceptLabelGlag ;
+             skos:prefLabel ?conceptLabelBSCYR ;
+             skos:prefLabel ?conceptLabelSHCYR ;
+             skos:prefLabel ?conceptLabelBS ;
+             skos:prefLabel ?conceptLabelSH .
              
              
 }
