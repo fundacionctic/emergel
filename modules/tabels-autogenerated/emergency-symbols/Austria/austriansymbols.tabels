@@ -1,0 +1,62 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#> 
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/>
+
+FOR ?rowId IN rows
+    MATCH [?ConceptName,?ConceptID,?Description,?URI,?LabelDE,?LabelNL,?LabelUK,?LabelHRCYR,?LabelFR,?Label,?Class1,?Class2,?Class3,?Class4] IN horizontal 
+  LET ?symbolRes = resource(?URI,symbol)
+  LET ?conceptRes = resource(concat("AT_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code1Res = resource(concat("NL_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code2Res = resource(concat("DK_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code3Res = resource(concat("UK_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code4Res = resource(concat("DE_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code5Res = resource(concat("ES_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code6Res = resource(concat("BE_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code7Res = resource(concat("FR_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code8Res = resource(concat("HR_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?symbolLabel = setLangTag(concat("Austrian symbol for ", ?ConceptName), "en")
+  LET ?conceptLabel = setLangTag(?ConceptName, "de")
+  LET ?engLabel = setLangTag(?LabelUK, "en")
+  WHEN not matches(?Description,"") DO
+    LET ?descLabel = ?Description
+
+CONSTRUCT{
+  emergelModules:ATEmergencySymbol a emergelModules:EmergencySymbol;
+                                    rdfs:label "Austrian emergency symbols" .
+  
+  emergelModules:ATEmergencyConcept a emergelModules:EmergencySymbol;
+                               rdfs:label "Austrian emergency concepts" .
+                                      
+}
+
+CONSTRUCT{
+  ?conceptRes a skos:Concept ;
+             rdfs:label ?engLabel ;
+             emergel:prefStyle ?symbolRes ;
+             skos:inScheme emergelModules:ATEmergencyConcept ;
+             skos:exactMatch ?code1Res ;
+             skos:exactMatch ?code2Res ;
+             skos:exactMatch ?code3Res ;
+             skos:exactMatch ?code4Res ;
+             skos:exactMatch ?code5Res ;
+             skos:exactMatch ?code6Res ;
+             skos:exactMatch ?code7Res ;
+             skos:exactMatch ?code8Res ;
+             skos:prefLabel ?conceptLabel .
+             
+             
+}
+
+CONSTRUCT{
+  ?conceptRes skos:description ?descLabel .
+}
+
+CONSTRUCT{
+  ?symbolRes a emergel:Symbol ;
+             skos:inScheme emergelModules:ATEmergencySymbol ;
+             rdfs:label ?symbolLabel ;
+             skos:prefLabel ?symbolLabel .
+}
