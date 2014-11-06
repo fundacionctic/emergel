@@ -19,7 +19,7 @@ FOR ?rowId IN rows
   LET ?code8Res = resource(concat("HR_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code9Res = resource(concat("AT_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?symbolLabel = setLangTag(concat("Austrian symbol for ", ?ConceptName), "en")
-  LET ?conceptLabel = setLangTag(?ConceptName, "sw")
+  LET ?conceptLabel = setLangTag(?ConceptName, "sv")
   LET ?engLabel = setLangTag(?LabelUK, "en")
   WHEN not matches(?Description,"") DO
     LET ?descLabel = ?Description
