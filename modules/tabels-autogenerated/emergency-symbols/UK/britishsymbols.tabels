@@ -26,6 +26,7 @@ FOR ?rowId IN rows
   LET ?code7Res = resource(concat("HR_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code8Res = resource(concat("AT_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code9Res = resource(concat("AT_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code10Res = resource(concat("CH_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
 }
 
 CONSTRUCT{
@@ -67,5 +68,6 @@ CONSTRUCT{
                skos:exactMatch ?code6Res ;
                skos:exactMatch ?code7Res ;
                skos:exactMatch ?code8Res ;
-               skos:exactMatch ?code9Res .
+               skos:exactMatch ?code9Res ;
+               skos:exactMatch ?code10Res .
 }
