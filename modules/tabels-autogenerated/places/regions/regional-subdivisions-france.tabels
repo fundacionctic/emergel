@@ -9,17 +9,21 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX emergelModules: <http://purl.org/emergel/modules#> 
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/france/lands/>
 PREFIX inseeRegion: <http://id.insee.fr/geo/region/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?codeINSEE,?region,?ISOCode,?nuts1,?nuts2,?note_br,?note_ca,?note_co,?note_fr,?note_en,?note_nl,?note_oc,?brlabel,?calabel,?colabel,?eulabel,?frlabel,?frplabel,?gswlabel,?nllabel,?nrmlabel,?oclabel,?tylabel,?FIPSCode] IN horizontal 
+    MATCH [?prefstyle,?altstyle,?regionCode,?codeINSEE,?region,?ISOCode,?nuts1,?nuts2,?note_br,?note_ca,?note_co,?note_fr,?note_en,?note_nl,?note_oc,?brlabel,?calabel,?colabel,?eulabel,?frlabel,?frplabel,?gswlabel,?nllabel,?nrmlabel,?oclabel,?tylabel,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("FR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("FR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("FR_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?inseeResource = resource(?codeINSEE, inseeRegion)
   LET ?ISOResource = resource(?ISOCode,euCountry)
+
+  LET ?prefStyle = resource(?prefstyle,symbol)
+  LET ?altStyle = resource(?altstyle,symbol)
 
   LET ?brLangLabel = setLangTag(?brlabel, "br")
   LET ?caLangLabel = setLangTag(?calabel, "ca")
@@ -275,6 +279,20 @@ CONSTRUCT {
                                    rdfs:label "Номенклатура территориальных единиц для целей статистики (NUTS) - уровень 3"@ru ;
                                    skos:prefLabel "Номенклатура территориальных единиц для целей статистики (NUTS) - уровень 3"@ru .
 }
+
+  emergelModules:FRRegionFlagList a emergelModules:Country;
+                                   rdfs:label "Flags of the French regions"@en ;
+                                   skos:prefLabel "Flags of the French regions"@en ;
+                                   rdfs:label "Drapeaux des régions françaises"@fr ;
+                                   skos:prefLabel "Drapeaux des régions françaises"@fr .
+  
+   emergelModules:FRRegionCoatOfArmsList a emergelModules:Country;
+                                   rdfs:label "Coats of arms for the regions of France"@en ;
+                                   skos:prefLabel "Coats of arms for the regions of France"@en ;
+                                   rdfs:label "Armoiries des régions françaises"@fr ;
+                                   skos:prefLabel "Armoiries des régions françaises"@fr .
+
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -293,6 +311,8 @@ CONSTRUCT {
                   skos:note ?note_enLang ;
                   skos:note ?note_nlLang ;
                   skos:note ?note_ocLang ;
+                  emergel:prefStyle ?prefStyle ;
+                  emergel:altStyle ?altStyle ;
                   skos:inScheme emergelModules:FRRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
