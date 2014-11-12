@@ -9,7 +9,7 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX emergelModules: <http://purl.org/emergel/modules#> 
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
-PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/france/lands/>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/france/regions/>
 PREFIX inseeRegion: <http://id.insee.fr/geo/region/>
 
 
@@ -23,7 +23,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
 
   LET ?prefStyle = resource(?prefstyle,symbol)
-  LET ?altStyle = resource(?altstyle,symbol)
 
   LET ?brLangLabel = setLangTag(?brlabel, "br")
   LET ?caLangLabel = setLangTag(?calabel, "ca")
@@ -41,6 +40,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?note_ocLang = setLangTag(?note_oc, "oc")
 
   {
+    WHEN not matches(?altstyle,"") DO
+      LET ?altStyle = resource(?altstyle,symbol)
+    ;  
     WHEN not matches(?gswlabel,"") DO
       LET ?gswLangLabel = setLangTag(?gswlabel, "gsw") 
     ;
@@ -312,7 +314,6 @@ CONSTRUCT {
                   skos:note ?note_nlLang ;
                   skos:note ?note_ocLang ;
                   emergel:prefStyle ?prefStyle ;
-                  emergel:altStyle ?altStyle ;
                   skos:inScheme emergelModules:FRRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
@@ -320,6 +321,11 @@ CONSTRUCT {
                   skos:exactMatch ?inseeResource.
                       
   
+  ?prefStyle a emergel:Symbol ;
+             rdfs:label ?region ;
+             skos:inScheme emergelModules:FRRegionFlagList ;
+             skos:prefLabel ?region .
+
   ?ISOResource skos:narrower ?regionResource .
   
   ?inseeResource skos:exactMatch ?regionResource .
@@ -367,6 +373,16 @@ CONSTRUCT {
 CONSTRUCT {
   ?regionResource skos:prefLabel ?frpLangLabel .
  
+}
+
+CONSTRUCT {
+  ?regionResource emergel:altStyle ?altStyle .
+  
+  ?altStyle a emergel:Symbol ;
+             rdfs:label ?region ;
+             skos:inScheme emergelModules:FRRegionFlagList ;
+             skos:prefLabel ?region .
+
 }
 
 CONSTRUCT {
