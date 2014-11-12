@@ -14,7 +14,7 @@ PREFIX inseeRegion: <http://id.insee.fr/geo/region/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?prefstyle,?altstyle,?regionCode,?codeINSEE,?region,?ISOCode,?nuts1,?nuts2,?note_br,?note_ca,?note_co,?note_fr,?note_en,?note_nl,?note_oc,?brlabel,?calabel,?colabel,?eulabel,?frlabel,?frplabel,?gswlabel,?nllabel,?nrmlabel,?oclabel,?tylabel,?FIPSCode] IN horizontal 
+    MATCH [?prefstyle,?altstyle,?regionCode,?codeINSEE,?region,?ISOCode,?nuts1,?nuts2,?note_br,?note_ca,?note_co,?note_fr,?note_en,?note_nl,?note_oc,?brlabel,?calabel,?colabel,?eulabel,?frlabel,?frplabel,?gswlabel,?nllabel,?nrmlabel,?oclabel,?tylabel,?FIPSCode,?lijlabel,?sclabel] IN horizontal 
     
   LET ?regionResource = resource(concat("FR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("FR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -54,6 +54,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     ;
     WHEN not matches(?frplabel,"") DO
       LET ?frpLangLabel = setLangTag(?frplabel, "frp")
+    ;
+     WHEN not matches(?lijlabel,"") DO
+      LET ?lijLangLabel = setLangTag(?lijlabel, "lij")
+    ;
+     WHEN not matches(?sclabel,"") DO
+      LET ?scLangLabel = setLangTag(?sclabel, "sc")
     ;
     WHEN not matches(?nuts1,"") DO
       LET ?nuts1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
@@ -372,6 +378,16 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:prefLabel ?frpLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?lijLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?scLangLabel .
  
 }
 
