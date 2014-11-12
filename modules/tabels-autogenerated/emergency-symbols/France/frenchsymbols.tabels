@@ -19,6 +19,7 @@ FOR ?rowId IN rows
   LET ?code8Res = resource(concat("AT_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code9Res = resource(concat("SE_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code10Res = resource(concat("CH_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code11Res = resource(concat("FI_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?symbolLabel = setLangTag(concat("French symbol for ", ?ConceptName), "en")
   LET ?conceptLabel = setLangTag(?ConceptName, "fr")
   LET ?engLabel = setLangTag(?LabelUK, "en")
@@ -49,6 +50,7 @@ CONSTRUCT{
              skos:exactMatch ?code8Res ;
              skos:exactMatch ?code9Res ;
              skos:exactMatch ?code10Res ;
+             skos:exactMatch ?code11Res ;
              skos:prefLabel ?conceptLabel .
              
              
