@@ -25,7 +25,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
     {
     WHEN not matches(?ca,"") DO
-      LET ?caLangLabel = resource(?ca, "ca")
+      LET ?caLangLabel = setLangTag(?ca, "ca")
     ;  
     WHEN not matches(?sc,"") DO
       LET ?scLangLabel = setLangTag(?sc, "sc") 
