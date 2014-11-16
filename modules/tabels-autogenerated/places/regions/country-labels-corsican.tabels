@@ -18,7 +18,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?coLangLabel = setLangTag(?colabel, "co")
   
   WHEN not matches(?coaltlabel,"") DO
-   LET coaltLangLabel = setLangTag(?coaltlabel, "co")
+   LET ?coaltLangLabel = setLangTag(?coaltlabel, "co")
     
 
 
