@@ -1,0 +1,101 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsDEU/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsDEU/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?provinceCode,?INERegionCode,?INEMunicipalityCode,?ISOcode,?astLabel,?esLabel,?enLabel,?nuts2,?nuts3,?lau2] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("ES_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","")),emergelModules)
+  LET ?municipalityResource = resource(concat("ES_DIVISION_LEVEL_3_",replace(?INEMunicipalityCode,"-","_")),emergelModules)
+  LET ?municipalityINECodeResource = resource(concat("ES_DIVISION_LEVEL_3_INE_CODE_",replace(?INEMunicipalityCode,"-","_")),emergelModules)
+  LET ?municipalityLauCodeResource = resource(concat("ES_DIVISION_LEVEL_3_LAU_2_CODE_",replace(?lau2,"-","_")),emergelModules)
+  
+  LET ?esLangLabel = setLangTag(?esLabel, "es")
+  LET ?astLangLabel = setLangTag(?astLabel, "ast")
+  LET ?enLangLabel = setLangTag(?enLabel, "en")
+
+  /*  LET ?caLangLabel = setLangTag(?calabel, "ca")
+    LET ?euLangLabel = setLangTag(?eulabel, "eu")
+    LET ?glLangLabel = setLangTag(?gllabel, "gl")
+    LET ?anLangLabel = setLangTag(?anlabel, "an")
+    LET ?ocLangLabel = setLangTag(?oclabel, "oc")
+    LET ?ptLangLabel = setLangTag(?ptlabel, "pt")
+    LET ?note_enLang = setLangTag(?note_en, "en") */    
+
+CONSTRUCT {
+  
+  emergelModules:ESMunicipalityList a emergelModules:Country;
+                              rdfs:label "Asturian municipalities"@en ;
+                              skos:prefLabel "Asturian municipalities"@en ;
+                              rdfs:label "Concejos del Principado de Asturias"@es ;
+                              skos:prefLabel "Concejos del Principado de Asturias"@es ;
+                             
+                             /* rdfs:label "Municipis d'Astúries"@ca ;
+                              skos:prefLabel "Municipis d'Astúries"@ca ;
+                              rdfs:label "Asturiasko udalerrien zerrenda"@eu ;
+                              skos:prefLabel "Asturiasko udalerrien zerrenda"@eu ;*/
+
+                              rdfs:label "Conceyos d'Asturies"@ast ;
+                              skos:prefLabel "Conceyos d'Asturies"@ast 
+                            
+                             /* rdfs:label "Municipios d'Asturias"@an ;
+                              skos:prefLabel "Municipios d'Asturias"@an ;
+                              rdfs:label "Concellos de Asturias@gl ;
+                              skos:prefLabel "Concellos de Asturias"@gl ;
+                              rdfs:label "Municípios das Astúrias"@pt ;
+                              skos:prefLabel "Municípios das Astúrias"@pt */.
+  
+  emergelModules:ESMunicipalityINECodeList a emergelModules:Country;
+                                   rdfs:label "Spanish municipalitiy INE codes"@en ;
+                                   skos:prefLabel "Spanish municipalitiy INE codes"@en ;
+                                   rdfs:label "Códigos INE de los conceyos d'Asturies"@ast ;
+                                   skos:prefLabel "Códigos INE de los conceyos d'Asturies"@ast ;
+                                   rdfs:label "Códigos INE de los concejos de Asturias"@es ;
+                                   skos:prefLabel "Códigos INE de los concejos de Asturias"@es .
+
+  emergelModules:ESMunicipalityLAU2CodeList a emergelModules:Country;
+                                   rdfs:label "Spanish municipalitiy LAU2 codes"@en ;
+                                   skos:prefLabel "Spanish municipalitiy LAU2 codes"@en ;
+                                   rdfs:label "Códigos LAU2 de los conceyos d'Asturies"@ast ;
+                                   skos:prefLabel "Códigos LAU2 de los conceyos d'Asturies"@ast ;
+                                   rdfs:label "Códigos LAU2 de los concejos de Asturias"@es ;
+                                   skos:prefLabel "Códigos LAU2 de los concejos de Asturias"@es .
+
+  
+}
+CONSTRUCT {
+  ?municipalityResource a skos:Concept;
+                  rdfs:label ?astLabel ;
+                  skos:prefLabel ?esLangLabel ;
+                  skos:prefLabel ?astLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:inScheme emergelModules:ESMunicipalityList;
+                  emergel:hasCode ?municipalityLauCodeResource ;
+                  emergel:hasCode ?municipalityINECodeResource ;
+                  skos:broader ?provinceResource .
+
+  
+  ?provinceResource skos:narrower ?municipalityResource .
+  
+  ?municipalityINECodeResource a skos:Concept;
+                  rdfs:label ?INERegionCode ;
+                  skos:prefLabel ?INERegionCode ; 
+                  skos:inScheme emergelModules:ESMunicipalityINECodeList;
+                  emergel:codeOf ?municipalityResource .
+
+  ?municipalityLauCodeResource a skos:Concept;
+                  rdfs:label ?lau2 ;
+                  skos:prefLabel ?lau2 ; 
+                  skos:inScheme emergelModules:ESMunicipalityLAU2CodeList;
+                  emergel:codeOf ?municipalityResource .
+}
+ 
