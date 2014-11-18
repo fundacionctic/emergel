@@ -87,8 +87,8 @@ CONSTRUCT {
   ?provinceResource skos:narrower ?municipalityResource .
   
   ?municipalityINECodeResource a skos:Concept;
-                  rdfs:label ?INERegionCode ;
-                  skos:prefLabel ?INERegionCode ; 
+                  rdfs:label ?INEMunicipalityCode ;
+                  skos:prefLabel ?INEMunicipalityCode ; 
                   skos:inScheme emergelModules:ESMunicipalityINECodeList;
                   emergel:codeOf ?municipalityResource .
 
