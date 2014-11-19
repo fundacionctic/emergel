@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?provinceCode,?INERegionCode,?INEMunicipalityCode,?ISOcode,?astLabel,?esLabel,?enLabel,?nuts2,?nuts3,?lau2] IN horizontal 
+    MATCH [?regionCode,?provinceCode,?INERegionCode,?INEMunicipalityCode,?ISOcode,?astLabel,?esLabel,?enLabel,?nuts2,?nuts3,?lau2,?astaltLabel,?abrev] IN horizontal 
     
   LET ?provinceResource = resource(concat("ES_DIVISION_LEVEL_2_ES_",replace(?provinceCode,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?municipalityResource = resource(concat("ES_DIVISION_LEVEL_3_",replace(?INEMunicipalityCode,"-","_")),emergelModules)
@@ -22,6 +22,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?esLangLabel = setLangTag(?esLabel, "es")
   LET ?astLangLabel = setLangTag(?astLabel, "ast")
   LET ?enLangLabel = setLangTag(?enLabel, "en")
+
+  WHEN not matches(?astaltLabel,"") DO
+  LET ?astaltLangLabel = setLangTag(?astaltLabel,"ast")
 
   /*  LET ?caLangLabel = setLangTag(?calabel, "ca")
     LET ?euLangLabel = setLangTag(?eulabel, "eu")
@@ -33,7 +36,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 CONSTRUCT {
   
-  emergelModules:ESMunicipalityList a emergelModules:Country;
+  emergelModules:ESASOMunicipalityList a emergelModules:Country;
                               rdfs:label "Asturian municipalities"@en ;
                               skos:prefLabel "Asturian municipalities"@en ;
                               rdfs:label "Concejos del Principado de Asturias"@es ;
@@ -54,21 +57,21 @@ CONSTRUCT {
                               rdfs:label "Municípios das Astúrias"@pt ;
                               skos:prefLabel "Municípios das Astúrias"@pt */.
   
-  emergelModules:ESMunicipalityINECodeList a emergelModules:Country;
-                                   rdfs:label "Spanish municipalitiy INE codes"@en ;
-                                   skos:prefLabel "Spanish municipalitiy INE codes"@en ;
+  emergelModules:ESASOMunicipalityINECodeList a emergelModules:Country;
+                                   rdfs:label "INE codes for the municipalities of Asturias"@en ;
+                                   skos:prefLabel "INE codes for the municipalities of Asturias"@en ;
                                    rdfs:label "Códigos INE de los conceyos d'Asturies"@ast ;
                                    skos:prefLabel "Códigos INE de los conceyos d'Asturies"@ast ;
                                    rdfs:label "Códigos INE de los concejos de Asturias"@es ;
                                    skos:prefLabel "Códigos INE de los concejos de Asturias"@es .
 
-  emergelModules:ESMunicipalityLAU2CodeList a emergelModules:Country;
-                                   rdfs:label "Spanish municipalitiy LAU2 codes"@en ;
-                                   skos:prefLabel "Spanish municipalitiy LAU2 codes"@en ;
-                                   rdfs:label "Códigos LAU2 de los conceyos d'Asturies"@ast ;
-                                   skos:prefLabel "Códigos LAU2 de los conceyos d'Asturies"@ast ;
-                                   rdfs:label "Códigos LAU2 de los concejos de Asturias"@es ;
-                                   skos:prefLabel "Códigos LAU2 de los concejos de Asturias"@es .
+  emergelModules:ESASOMunicipalityLAU2CodeList a emergelModules:Country;
+                                   rdfs:label "LAU-2 codes for the municipalities of Asturias"@en ;
+                                   skos:prefLabel "LAU-2 codes for the municipalities of Asturias"@en ;
+                                   rdfs:label "Códigos LAU-2 de los conceyos d'Asturies"@ast ;
+                                   skos:prefLabel "Códigos LAU-2 de los conceyos d'Asturies"@ast ;
+                                   rdfs:label "Códigos LAU-2 de los concejos de Asturias"@es ;
+                                   skos:prefLabel "Códigos LAU-2 de los concejos de Asturias"@es .
 
   
 }
@@ -78,7 +81,7 @@ CONSTRUCT {
                   skos:prefLabel ?esLangLabel ;
                   skos:prefLabel ?astLangLabel ;
                   skos:prefLabel ?enLangLabel ;
-                  skos:inScheme emergelModules:ESMunicipalityList;
+                  skos:inScheme emergelModules:ESASOMunicipalityList;
                   emergel:hasCode ?municipalityLauCodeResource ;
                   emergel:hasCode ?municipalityINECodeResource ;
                   skos:broader ?provinceResource .
@@ -89,13 +92,17 @@ CONSTRUCT {
   ?municipalityINECodeResource a skos:Concept;
                   rdfs:label ?INEMunicipalityCode ;
                   skos:prefLabel ?INEMunicipalityCode ; 
-                  skos:inScheme emergelModules:ESMunicipalityINECodeList;
+                  skos:inScheme emergelModules:ESASOMunicipalityINECodeList;
                   emergel:codeOf ?municipalityResource .
 
   ?municipalityLauCodeResource a skos:Concept;
                   rdfs:label ?lau2 ;
                   skos:prefLabel ?lau2 ; 
-                  skos:inScheme emergelModules:ESMunicipalityLAU2CodeList;
+                  skos:inScheme emergelModules:ESASOMunicipalityLAU2CodeList;
                   emergel:codeOf ?municipalityResource .
 }
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?astaltLangLabel .
  
+}
