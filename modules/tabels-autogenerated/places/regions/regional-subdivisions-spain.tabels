@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?FIPSCode,?INECode,?ptlabel,?mwllabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?FIPSCode,?INECode,?ptlabel,?mwllabel,?enlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("ES_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("ES_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -35,6 +35,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?anLangLabel = setLangTag(?anlabel, "an")
     LET ?ocLangLabel = setLangTag(?oclabel, "oc")
     LET ?ptLangLabel = setLangTag(?ptlabel, "pt")
+    LET ?enLangLabel = setLangTag(?enlabel, "en")
     LET ?extLangLabel = setLangTag(?extlabel, "ext")
     LET ?ladLangLabel = setLangTag(?ladlabel, "lad")
     LET ?mwlLangLabel = setLangTag(?mwllabel, "mwl")
@@ -113,6 +114,7 @@ CONSTRUCT {
                   skos:prefLabel ?euLangLabel ;
                   skos:prefLabel ?glLangLabel ;
                   skos:prefLabel ?anLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?ocLangLabel ;
                   skos:prefLabel ?ptLangLabel ;
                   skos:prefLabel ?extLangLabel ;
