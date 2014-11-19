@@ -97,7 +97,7 @@ CONSTRUCT {
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?regionINECodeResource ;
                   skos:broader ?regionResource ;
-                  skos:broader ?ISOResource ;
+                  // skos:broader ?ISOResource ;
                   emergel:hasCode ?nut3Res .
 
   ?nut3Res a skos:Concept;
@@ -109,7 +109,7 @@ CONSTRUCT {
            skos:narrower ?nut3Res ;
            skos:inScheme emergelModules:NUTS2CodeList .
   
-  ?ISOResource skos:narrower ?provinceResource .
+  // ?ISOResource skos:narrower ?provinceResource .
   ?regionResource skos:narrower ?provinceResource .
   
   ?provinceCodeResource a skos:Concept;
