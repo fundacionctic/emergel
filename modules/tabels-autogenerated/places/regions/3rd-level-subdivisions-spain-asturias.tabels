@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?provinceCode,?INERegionCode,?INEMunicipalityCode,?ISOcode,?astLabel,?esLabel,?enLabel,?nuts2,?nuts3,?lau2,?astaltlabel,?abrev] IN horizontal 
+    MATCH [?regionCode,?provinceCode,?INERegionCode,?INEMunicipalityCode,?ISOcode,?astLabel,?esLabel,?enLabel,?nuts2,?nuts3,?lau2,?astaltLabel,?abrev] IN horizontal 
     
   LET ?provinceResource = resource(concat("ES_DIVISION_LEVEL_2_ES_",replace(?provinceCode,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?municipalityResource = resource(concat("ES_DIVISION_LEVEL_3_",replace(?INEMunicipalityCode,"-","_")),emergelModules)
@@ -23,8 +23,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?astLangLabel = setLangTag(?astLabel, "ast")
   LET ?enLangLabel = setLangTag(?enLabel, "en")
 
-  WHEN not matches(?astalt,"") DO
-  LET ?astaltLangLabel = resource(?astalt,"ast")
+  WHEN not matches(?astaltLabel,"") DO
+  LET ?astaltLangLabel = resource(?astaltLabel,"ast")
 
   /*  LET ?caLangLabel = setLangTag(?calabel, "ca")
     LET ?euLangLabel = setLangTag(?eulabel, "eu")
