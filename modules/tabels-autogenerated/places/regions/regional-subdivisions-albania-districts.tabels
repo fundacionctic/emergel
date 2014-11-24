@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?sqaltlabel,?ellabel,?mklabel,?enlabel] IN horizontal 
+    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?sqaltlabel,?ellabel,?mklabel,?enlabel,?srlabel,?shlabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("AL_DIVISION_LEVEL_2_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?provinceCodeResource = resource(concat("AL_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -22,6 +22,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?sqaltLabel = setLangTag(?sqaltlabel, "sq")
   LET ?mkLabel = setLangTag(?mklabel, "mk")
   LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?srLabel = setLangTag(?srlabel, "sr")
+  LET ?shLabel = setLangTag(?shlabel, "sh")
 
   WHEN not matches(?ellabel,"") DO
   LET ?elLabel = setLangTag(?ellabel, "el")
@@ -37,7 +39,11 @@ CONSTRUCT {
                               rdfs:label "Rrethet e Shqipërisë"@sq ;
                               skos:prefLabel "Rrethet e Shqipërisë"@sq ;
                               rdfs:label "Окрузи во Албанија"@mk ;
-                              skos:prefLabel "Окрузи во Албанија"@mk .
+                              skos:prefLabel "Окрузи во Албанија"@mk ;
+                              rdfs:label "Области Албаније"@sr ;
+                              skos:prefLabel "Области Албаније"@sr ;
+                              rdfs:label "Oblasti Albanije"@sh ;
+                              skos:prefLabel "Oblasti Albanije"@sh .
   
   emergelModules:ALDistrictISOCodeList a emergelModules:Country;
                                    rdfs:label "Albanian district ISO codes" ;
@@ -54,6 +60,8 @@ CONSTRUCT {
                   skos:prefLabel ?sqLabel ;
                   skos:prefLabel ?mkLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?srLabel ;
+                  skos:prefLabel ?shLabel ;
                   skos:inScheme emergelModules:ALDistrictList;
                   emergel:hasCode ?provinceCodeResource ;
                   skos:broader ?regionResource .
