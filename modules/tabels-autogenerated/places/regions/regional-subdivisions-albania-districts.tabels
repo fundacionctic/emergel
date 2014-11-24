@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?sqaltlabel,?ellabel,?mklabel] IN horizontal 
+    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?sqaltlabel,?ellabel,?mklabel,?enlabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("AL_DIVISION_LEVEL_2_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?provinceCodeResource = resource(concat("AL_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -21,6 +21,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?sqLabel = setLangTag(?province, "sq")
   LET ?sqaltLabel = setLangTag(?sqaltlabel, "sq")
   LET ?mkLabel = setLangTag(?mklabel, "mk")
+  LET ?enLabel = setLangTag(?enlabel, "en")
 
   WHEN not matches(?ellabel,"") DO
   LET ?elLabel = setLangTag(?ellabel, "el")
@@ -52,12 +53,13 @@ CONSTRUCT {
                   skos:prefLabel ?province ; 
                   skos:prefLabel ?sqLabel ;
                   skos:prefLabel ?mkLabel ;
+                  skos:prefLabel ?enLabel ;
                   skos:inScheme emergelModules:ALDistrictList;
                   emergel:hasCode ?provinceCodeResource ;
-                  skos:broader ?regionResource ;
-                  skos:broader ?ISOResource .
+                  skos:broader ?regionResource .
+                 // skos:broader ?ISOResource .
   
-  ?ISOResource skos:narrower ?provinceResource .
+  // ?ISOResource skos:narrower ?provinceResource .
   ?regionResource skos:narrower ?provinceResource .
   
   ?provinceCodeResource a skos:Concept;
