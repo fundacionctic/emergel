@@ -14,7 +14,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/denmar
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?elalt,?nuts1,?nuts2,?sqlabel,?bglabel,?enlabel,?mklabel,?trlabel,?capital,?capitalCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?elalt,?nuts1,?nuts2,?sqlabel,?bglabel,?enlabel,?mklabel,?trlabel,?itlabel,?capital,?capitalCode] IN horizontal 
     
   LET ?regionResource = resource(concat("GR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -28,6 +28,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?mkLabel = setLangTag(?mklabel, "mk")
   LET ?trLabel = setLangTag(?trlabel, "tr")
   LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?itLabel = setLangTag(?itlabel, "it")
   LET ?nut1Res = resource(?nuts1, nuts)
   LET ?nut2Res = resource(?nuts2, nuts)
 
@@ -49,13 +50,15 @@ CONSTRUCT {
                               rdfs:label "Yunanistan'ın coğrafi bölgeleri"@tr ;
                               skos:prefLabel "Yunanistan'ın coğrafi bölgeleri"@tr ;
                               rdfs:label "Περιφέρειες της Ελλάδας"@el ;
-                              skos:prefLabel "Περιφέρειες της Ελλάδας"@el .
+                              skos:prefLabel "Περιφέρειες της Ελλάδας"@el ;
+                              rdfs:label "Regioni amministrative (o periferie) della Grecia"@it ;
+                              skos:prefLabel "Regioni amministrative (o periferie) della Grecia"@it .
   
   emergelModules:GRRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the administrative regions of Greece"@en ;
                                    skos:prefLabel "ISO codes for the administrative regions of Greece"@en ;
                                    rdfs:label "Περιφέρειες της Ελλάδας: Κωδικοί ISO 3166-2:GR"@el ;
-                                   skos:prefLabel "Περιφέρειες της Ελλάδας: Κωδικοί ISO 3166-2:GR"@el.
+                                   skos:prefLabel "Περιφέρειες της Ελλάδας: Κωδικοί ISO 3166-2:GR"@el .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -88,6 +91,7 @@ CONSTRUCT {
                   skos:prefLabel ?mkLabel ;
                   skos:prefLabel ?trLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?itLabel ;
                   skos:inScheme emergelModules:GRRegionList;
                   //emergel:capital ?capitalResource ;
                   //skos:narrower ?capitalResource ;
