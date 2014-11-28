@@ -14,7 +14,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/denmar
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?prefstyle,?regionCode,?region,?ISOCode,?nuts1,?nuts2,?delabel,?folabel,?FIPSCode,?capital,?capitalCode] IN horizontal 
+    MATCH [?prefstyle,?regionCode,?region,?ISOCode,?nuts1,?nuts2,?delabel,?folabel,?enlabel,?FIPSCode,?capital,?capitalCode] IN horizontal 
     
   LET ?regionResource = resource(concat("DK_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("DK_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -31,6 +31,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?daLabel = setLangTag(?region, "da")
   LET ?deLabel = setLangTag(?delabel, "de")
+  LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?foLabel = setLangTag(?folabel, "fo")
   LET ?nut1Res = resource(?nuts1, nuts)
   LET ?nut2Res = resource(?nuts2, nuts)
@@ -89,6 +90,7 @@ CONSTRUCT {
                   skos:prefLabel ?daLabel ;
                   skos:prefLabel ?deLabel ;
                   skos:prefLabel ?foLabel ;
+                  skos:prefLabel ?enLabel ;
                   emergel:prefStyle ?prefStyle ;
                   skos:inScheme emergelModules:DKRegionList;
                   emergel:capital ?capitalResource ;
