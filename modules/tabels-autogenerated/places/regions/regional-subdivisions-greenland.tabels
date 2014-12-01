@@ -12,13 +12,14 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?da,?note_da,?note_en] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?da,?note_da,?note_en,?en] IN horizontal 
     
   LET ?regionResource = resource(concat("GL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?klLabel = setLangTag(?region, "kl")
   LET ?daLabel = setLangTag(?da, "da")
+  LET ?enLabel = setLangTag(?en, "en")
   LET ?note_enLangLabel = setLangTag(?note_en, "en")
   
   WHEN not matches(?note_da,"") DO
@@ -44,6 +45,7 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?klLabel ;
                   skos:prefLabel ?daLabel ;
+                  skos:prefLabel ?enLabel ;
                   skos:note ?note_enLangLabel ;
                   skos:inScheme emergelModules:GLMunicipalitiesList;
                   emergel:hasCode ?regionCodeResource ;
