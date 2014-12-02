@@ -13,7 +13,7 @@ PREFIX inseeRegion: <http://id.insee.fr/geo/departement/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?departmentCode,?codeINSEE,?region,?regionCode,?ISOCode,?nuts1,?nuts2,?nuts3,?brlabel,?calabel,?colabel,?delabel,?eulabel,?frplabel,?gswlabel,?nllabel,?oclabel] IN horizontal 
+    MATCH [?departmentCode,?codeINSEE,?region,?regionCode,?ISOCode,?nuts1,?nuts2,?nuts3,?brlabel,?calabel,?colabel,?delabel,?eulabel,?frplabel,?gswlabel,?nllabel,?oclabel,?mglabel,?swblabel,?rcflabel,?enlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("FR_DIVISION_LEVEL_2_",replace(?departmentCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("FR_DIVISION_LEVEL_2_ISO_CODE_",replace(?departmentCode,"-","_")),emergelModules)
@@ -28,6 +28,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?coLangLabel = setLangTag(?colabel, "co")
     LET ?deLangLabel = setLangTag(?delabel, "de")
     LET ?euLangLabel = setLangTag(?eulabel, "eu")
+    LET ?enLangLabel = setLangTag(?enlabel, "en")
     LET ?frLangLabel = setLangTag(?region, "fr")
     LET ?frpLangLabel = setLangTag(?frplabel, "frp")
     LET ?nlLangLabel = setLangTag(?nllabel, "nl")
@@ -35,9 +36,19 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
     LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
 
+{
     WHEN not matches(?gswlabel,"") DO
-      LET ?gswLangLabel = setLangTag(?gswlabel, "gsw")
-        
+    LET ?gswLangLabel = setLangTag(?gswlabel, "gsw")
+;
+    WHEN not matches(?swblabel,"") DO
+    LET ?swbLangLabel = setLangTag(?swblabel, "swb")
+;       
+    WHEN not matches(?mglabel,"") DO
+    LET ?mgLangLabel = setLangTag(?mglabel, "mg")
+;
+    WHEN not matches(?rcflabel,"") DO
+    LET ?rcfLangLabel = setLangTag(?rcflabel, "rcf")
+}
 
 CONSTRUCT {
   
@@ -159,6 +170,7 @@ CONSTRUCT {
                   skos:prefLabel ?caLangLabel ;
                   skos:prefLabel ?coLangLabel ;
                   skos:prefLabel ?euLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?deLangLabel ;
                   skos:prefLabel ?frLangLabel ;
                   skos:prefLabel ?frpLangLabel ;
@@ -192,5 +204,20 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:prefLabel ?gswLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?swbLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?mgLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?rcfLangLabel .
  
 }
