@@ -18,7 +18,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionCodeResource = resource(concat("MD_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
           /*name of the country in local languages*/
-      LET ?moCountryLabel = setLangTag("Република Молдова", "mo")
+      LET ?moaltCountryLabel = setLangTag("Република Молдова", "mo")
+      LET ?gagaltCountryLabel = setLangTag("Moldova", "gag")
+      LET ?moCountryLabel = setLangTag("Молдова", "mo")
       LET ?gagCountryLabel = setLangTag("Moldova Republikası", "gag")
 
   LET ?roLabel = setLangTag(?region, "ro")
@@ -91,7 +93,9 @@ CONSTRUCT {
 
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?gagCountryLabel ;
-               skos:prefLabel ?moCountryLabel .
+               skos:prefLabel ?moCountryLabel ;
+               skos:altLabel ?gagaltCountryLabel ;
+               skos:altLabel ?moaltCountryLabel .
 }
 
 CONSTRUCT {
