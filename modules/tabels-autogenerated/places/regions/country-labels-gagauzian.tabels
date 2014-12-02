@@ -1,5 +1,5 @@
-PREFIX project: <http://idi.fundacionctic.org/tabels/project/gnCountryLabels/>
-PREFIX my: <http://idi.fundacionctic.org/tabels/project/gnCountryLabels/resource/>
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/gagCountryLabels/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/gagCountryLabels/resource/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
@@ -15,7 +15,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?ISOCode,?gaglabel] IN horizontal 
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
-  LET ?gnLangLabel = setLangTag(?gaglabel, "gag")
+  LET ?gagLangLabel = setLangTag(?gaglabel, "gag")
 
  
     
