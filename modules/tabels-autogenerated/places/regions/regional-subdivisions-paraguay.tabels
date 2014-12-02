@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?Note,?gnlabel,?ISOCode,?FIPSCode,?esaltlabel] IN horizontal 
+    MATCH [?regionCode,?region,?Note,?gnlabel,?ISOCode,?FIPSCode,?esaltlabel,?enlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("PY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -20,6 +20,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?gnLabel = setLangTag(?gnlabel, "gn")
+  LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?NoteLabel = setLangTag(?Note,"en")
 
   WHEN not matches(?esaltlabel,"") DO
@@ -58,6 +59,7 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?esLabel ;
                   skos:prefLabel ?gnLabel ;
+                  skos:prefLabel ?enLabel ;
                   skos:altLabel ?esLabel ;
                   skos:inScheme emergelModules:PYDepartmentsList;
                   emergel:hasCode ?regionCodeResource ;
