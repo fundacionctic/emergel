@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?rgnlabel,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?rgnlabel,?FIPSCode,?enlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("SM_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("SM_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -20,6 +20,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?itLabel = setLangTag(?region, "it")
   LET ?rgnLabel = setLangTag(?rgnlabel, "rgn")
+  LET ?enLabel = setLangTag(?enlabel, "en")
     
 
 CONSTRUCT {
@@ -56,6 +57,7 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?itLabel ;
                   skos:prefLabel ?rgnLabel ;
+                  skos:prefLabel ?enLabel ;
                   skos:inScheme emergelModules:SMMunicipalityList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
