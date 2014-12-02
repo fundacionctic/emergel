@@ -14,7 +14,7 @@ PREFIX inseeRegion: <http://id.insee.fr/geo/region/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?prefstyle,?altstyle,?regionCode,?codeINSEE,?region,?ISOCode,?nuts1,?nuts2,?note_br,?note_ca,?note_co,?note_fr,?note_en,?note_nl,?note_oc,?brlabel,?calabel,?colabel,?eulabel,?frlabel,?frplabel,?gswlabel,?nllabel,?nrmlabel,?oclabel,?tylabel,?FIPSCode,?lijlabel,?sclabel,?enlabel,?swb,?mg,?rcf] IN horizontal 
+    MATCH [?prefstyle,?altstyle,?regionCode,?codeINSEE,?region,?ISOCode,?nuts1,?nuts2,?note_br,?note_ca,?note_co,?note_fr,?note_en,?note_nl,?note_oc,?brlabel,?calabel,?colabel,?eulabel,?frlabel,?frplabel,?gswlabel,?nllabel,?nrmlabel,?oclabel,?tylabel,?FIPSCode,?lijlabel,?sclabel,?enlabel,?swblabel,?mglabel,?rcflabel] IN horizontal 
     
   LET ?regionResource = resource(concat("FR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("FR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
