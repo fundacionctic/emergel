@@ -1,0 +1,147 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#> 
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+LET ?grapeAgrovoc = is-resource("http://aims.fao.org/aos/agrovoc/c_8403")
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?grapeName,?altName1,?altName2,?altName3,?altName4,?altName5,?altName6,?altName7,?altName8,?altName9,?altName10,?altName11,?altName12,?altName13,?altName14,?country,?region] IN horizontal 
+  LET ?conceptRes = resource(concat("RED_WINE_GRAPE_",replace(?grapeName,"[^a-zA-Z0-9]","")), emergelModules)
+  LET ?engLabel = setLangTag(?grapeName, "en")
+  LET ?dbpediaGrape = DBPedia-Disambiguation(?grapeName)
+  LET ?ISOResource = resource(replace(if not matches(substring-before(?country, "/"),"") then substring-before(?country, "/") else ?country,"[^a-zA-Z0-9]",""),euCountry)
+  
+
+  {
+   LET ?country2 = if not matches(substring-after(?country, "/"),"") then substring-after(?country, "/") else ""
+        WHEN not matches(?country2, "") DO
+          LET ?ISOResource2 = resource(replace(?country2,"[^a-zA-Z0-9]",""),euCountry)
+  ;
+   
+   WHEN not matches(?altName1,"") DO
+    LET ?altLangName1 = setLangTag(?altName1, "en")
+   ;
+    WHEN not matches(?altName2,"") DO
+    LET ?altLangName2 = setLangTag(?altName2, "en")
+   ;
+    WHEN not matches(?altName3,"") DO
+    LET ?altLangName3 = setLangTag(?altName3, "en")
+   ;
+    WHEN not matches(?altName4,"") DO
+    LET ?altLangName4 = setLangTag(?altName4, "en")                                  
+   ;
+    WHEN not matches(?altName5,"") DO
+    LET ?altLangName5 = setLangTag(?altName5, "en")                                  
+   ;
+    WHEN not matches(?altName6,"") DO
+    LET ?altLangName6 = setLangTag(?altName6, "en")                                  
+   ;
+    WHEN not matches(?altName7,"") DO
+    LET ?altLangName7 = setLangTag(?altName7, "en")                                  
+   ;
+    WHEN not matches(?altName8,"") DO
+    LET ?altLangName8 = setLangTag(?altName8, "en")                                  
+   ;
+    WHEN not matches(?altName9,"") DO
+    LET ?altLangName9 = setLangTag(?altName9, "en")                                  
+   ;
+    WHEN not matches(?altName10,"") DO
+    LET ?altLangName10 = setLangTag(?altName10, "en")
+   ;
+    WHEN not matches(?altName11,"") DO
+    LET ?altLangName11 = setLangTag(?altName11, "en")                                  
+   ;
+    WHEN not matches(?altName12,"") DO
+    LET ?altLangName12 = setLangTag(?altName12, "en")                                  
+   ;
+    WHEN not matches(?altName13,"") DO
+    LET ?altLangName13 = setLangTag(?altName13, "en")                                  
+   ;
+    WHEN not matches(?altName14,"") DO
+    LET ?altLangName14 = setLangTag(?altName14, "en")                                  
+  }
+
+CONSTRUCT{
+  emergelModules:RedWineGrapeVarieties a emergelModules:NaturalEnviroment;
+                                       rdfs:label "Red wine grape variety list"@en .
+                                        
+}
+
+CONSTRUCT{
+  ?conceptRes a skos:Concept ;
+             rdfs:label ?engLabel ;
+             skos:inScheme emergelModules:RedWineGrapeVarieties ;
+             skos:prefLabel  ?engLabel ;
+             skos:broader ?grapeAgrovoc ;
+             skos:related ?dbpediaGrape ;
+             emergel:country ?ISOResource .
+  
+  ?grapeAgrovoc skos:narrower ?conceptRes .
+
+}
+
+CONSTRUCT{
+  ?conceptRes emergel:country ?ISOResource2 .
+  
+}
+  
+CONSTRUCT{
+  ?conceptRes skos:altLabel ?altLangName1 .
+}
+
+CONSTRUCT{
+  ?conceptRes skos:altLabel ?altLangName2 .
+}
+
+CONSTRUCT{
+  ?conceptRes skos:altLabel ?altLangName3 .
+}
+
+
+CONSTRUCT{
+  ?conceptRes skos:altLabel ?altLangName4 .
+}
+
+CONSTRUCT{
+  ?conceptRes skos:altLabel ?altLangName5 .
+}
+
+CONSTRUCT{
+  ?conceptRes skos:altLabel ?altLangName6 .
+}
+
+CONSTRUCT{
+  ?conceptRes skos:altLabel ?altLangName7 .
+}
+
+CONSTRUCT{
+  ?conceptRes skos:altLabel ?altLangName8 .
+}
+
+CONSTRUCT{
+  ?conceptRes skos:altLabel ?altLangName9 .
+}
+
+CONSTRUCT{
+  ?conceptRes skos:altLabel ?altLangName10 .
+}
+
+CONSTRUCT{
+  ?conceptRes skos:altLabel ?altLangName11 .
+}
+
+CONSTRUCT{
+  ?conceptRes skos:altLabel ?altLangName12 .
+}
+
+CONSTRUCT{
+  ?conceptRes skos:altLabel ?altLangName13 .
+}
+
+CONSTRUCT{
+  ?conceptRes skos:altLabel ?altLangName14 .
+}
