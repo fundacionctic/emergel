@@ -74,6 +74,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:inScheme emergelModules:LIMunicipalityList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
