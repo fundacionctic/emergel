@@ -250,6 +250,17 @@
     
 
 
+    <!-- http://purl.org/emergel/core#geoDivision -->
+
+    <owl:ObjectProperty rdf:about="&purl;emergel/core#geoDivision">
+        <rdfs:label xml:lang="en">geo-division</rdfs:label>
+        <rdfs:comment xml:lang="en">a property to link a resource to a predefined geographical (or geopolitical) division</rdfs:comment>
+        <rdfs:range rdf:resource="&purl;emergel/modules#GeographicalArea"/>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:ObjectProperty>
+    
+
+
     <!-- http://purl.org/emergel/core#hasCode -->
 
     <owl:ObjectProperty rdf:about="&purl;emergel/core#hasCode">
@@ -2548,6 +2559,9 @@
         <rdf:type rdf:resource="&owl;NamedIndividual"/>
     </owl:Thing>
     <rdf:Description>
+        <dct:description xml:lang="en">RDF/XML file with the description of the EMERGEL ontology in OWL.</dct:description>
+    </rdf:Description>
+    <rdf:Description>
         <dcat:downloadURL rdf:resource="&purl;emergel.owl"/>
     </rdf:Description>
     <rdf:Description>
@@ -2564,9 +2578,6 @@
     </rdf:Description>
     <rdf:Description>
         <dct:title xml:lang="en">RDF/XML</dct:title>
-    </rdf:Description>
-    <rdf:Description>
-        <dct:description xml:lang="en">RDF/XML file with the description of the EMERGEL ontology in OWL.</dct:description>
     </rdf:Description>
 </rdf:RDF>
 
