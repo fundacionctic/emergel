@@ -52,7 +52,7 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the departments of Greece" ;
                                    skos:prefLabel "ISO codes for the departments of Greece" .
 
-  emergelModules:NUTS3CodeList a emergelModules:Country;
+  /* emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes" ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes" ;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
@@ -122,7 +122,7 @@ CONSTRUCT {
                                    rdfs:label "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 2"@sh ;
                                    skos:prefLabel "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 2"@sh ;
                                    rdfs:label "Spoločná nomenklatúra územných jednotiek pre štatistické účely (NUTS) - úroveň 2"@sk ;
-                                   skos:prefLabel "Spoločná nomenklatúra územných jednotiek pre štatistické účely (NUTS) - úroveň 2"@sk .
+                                   skos:prefLabel "Spoločná nomenklatúra územných jednotiek pre štatistické účely (NUTS) - úroveň 2"@sk . */
 }
 CONSTRUCT {
   ?provinceResource a skos:Concept;
@@ -140,14 +140,14 @@ CONSTRUCT {
                   skos:broader ?regionResource .
                   //skos:broader ?ISOResource .
 
-  ?nut3Res a skos:Concept;
-           emergel:codeOf ?regionResource ;
-           skos:inScheme emergelModules:NUTS3CodeList ;
-           skos:broader ?nut2Res .
+  //?nut3Res a skos:Concept;
+           //emergel:codeOf ?regionResource ;
+           //skos:inScheme emergelModules:NUTS3CodeList ;
+           //skos:broader ?nut2Res .
   
-  ?nut2Res a skos:Concept;
-           skos:narrower ?nut3Res ;
-           skos:inScheme emergelModules:NUTS2CodeList .
+  //?nut2Res a skos:Concept;
+           //skos:narrower ?nut3Res ;
+           //skos:inScheme emergelModules:NUTS2CodeList .
   
   //?ISOResource skos:narrower ?provinceResource .
   ?regionResource skos:narrower ?provinceResource .
