@@ -12,10 +12,11 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?note_en,?ISOCode,?bglabel,?gaglabel,?molabel,?rulabel,?uklabel,?ro_alt_label1,?tldCode,?enlabel,?ro_alt_label] IN horizontal 
+    MATCH [?regionCode,?region,?note_en,?ISOCode,?bglabel,?gaglabel,?molabel,?rulabel,?uklabel,?ro_alt_label1,?tldCode,?enlabel,?ro_alt_label,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("MD_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MD_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("MD_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
           /*name of the country in local languages*/
       LET ?moaltCountryLabel = setLangTag("Република Молдова", "mo")
@@ -63,10 +64,24 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the districts of Moldova"@en ;
                                    rdfs:label "ISO codes for the districts of Moldova" ;
                                    skos:prefLabel "ISO codes for the districts of Moldova" ;
-                                   rdfs:label "Moldovan-district ISO codes"@ro ;
-                                   skos:prefLabel "Moldovan-district ISO codes"@ro ;
+                                   rdfs:label "Listă de coduri ISO 3166-2:MD - Moldova"@ro ;
+                                   skos:prefLabel "Listă de coduri ISO 3166-2:MD - Moldova"@ro ;
+                                   rdfs:label "Листа де кодури ISO 3166-2:MD - Молдова"@mo ;
+                                   skos:prefLabel "Листа де кодури ISO 3166-2:MD - Молдова"@mo ;
                                    rdfs:label "Геокоди по стандарту ISO 3166-2:MD - Молдова"@uk ;
                                    skos:prefLabel "Геокоди по стандарту ISO 3166-2:MD - Молдова"@uk .
+
+  emergelModules:MDDistrictFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the districts of Moldova"@en ;
+                                   skos:prefLabel "FIPS codes for the districts of Moldova"@en ;
+                                   rdfs:label "FIPS codes for the districts of Moldova" ;
+                                   skos:prefLabel "FIPS codes for the districts of Moldova" ;
+                                   rdfs:label "Listă de coduri FIPS - Moldova"@ro ;
+                                   skos:prefLabel "Listă de coduri FIPS - Moldova"@ro ;
+                                   rdfs:label "Листа де кодури ФИПС/FIPS - Молдова"@mo ;
+                                   skos:prefLabel "Листа де кодури ФИПС/FIPS - Молдова"@mo ;
+                                   rdfs:label "Геокоди по стандарту FIPS - Молдова"@uk ;
+                                   skos:prefLabel "Геокоди по стандарту FIPS - Молдова"@uk .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -81,6 +96,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLangLabel ;
                   skos:inScheme emergelModules:MDDistrictList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -88,7 +104,7 @@ CONSTRUCT {
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
-                  skos:inScheme emergelModules:MDDistrictISOCodeList;
+                  skos:inScheme emergelModules:MDDistrictISOCodeList ;
                   emergel:codeOf ?regionResource .
 
   ?ISOResource skos:narrower ?regionResource ;
@@ -96,6 +112,12 @@ CONSTRUCT {
                skos:prefLabel ?moCountryLabel ;
                skos:altLabel ?gagaltCountryLabel ;
                skos:altLabel ?moaltCountryLabel .
+
+  ?regionFIPSCodeResource a skos:Concept;
+               rdfs:label ?FIPSCode ;
+               skos:prefLabel ?FIPSCode ; 
+               skos:inScheme emergelModules:MDDistrictFIPSCodeList ;
+               emergel:codeOf ?regionResource .
 }
 
 CONSTRUCT {
