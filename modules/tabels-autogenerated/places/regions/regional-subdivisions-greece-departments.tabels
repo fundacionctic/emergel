@@ -158,6 +158,7 @@ CONSTRUCT {
                   //skos:prefLabel ?trLabel ;
                   skos:inScheme emergelModules:GRDepartmentList;
                   emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?provinceFIPSCodeResource ;
                   skos:broader ?regionResource .
                   //skos:broader ?ISOResource .
 
