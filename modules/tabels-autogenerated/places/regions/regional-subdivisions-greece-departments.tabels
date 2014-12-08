@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?elaltlabel,?noteen,?noteel,?regionCode,?ISOCode,?nuts2,?nuts3,?it,?en,?tr,?FIPSCode] IN horizontal 
+    MATCH [?provinceCode,?province,?elaltlabel,?noteen,?noteel,?regionCode,?ISOCode,?nuts2,?nuts3,?it,?en,?tr,?FIPSCode,?bg] IN horizontal 
     
   LET ?provinceResource = resource(concat("GR_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("GR_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -24,6 +24,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?elaltLangLabel = setLangTag(?elaltlabel, "el-Latn")
   LET ?itLangLabel = setLangTag(?it, "it")
   LET ?enLangLabel = setLangTag(?en, "en")
+  LET ?trLangLabel = setLangTag(?tr, "tr")
+  LET ?bgLangLabel = setLangTag(?bg, "bg")
   LET ?noteEnLang = setLangTag(?noteen, "en")
   LET ?noteElLang = setLangTag(?noteel, "el")
 
@@ -33,9 +35,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     ;
     WHEN not matches (?nuts3,"") do 
     LET ?nuts3Res = resource(?nuts3, nuts)
-    ;  
-    WHEN not matches(?tr,"") DO
-    LET ?trLangLabel = setLangTag(?tr, "tr") 
   }
 
 
@@ -53,7 +52,9 @@ CONSTRUCT {
                               rdfs:label "Yunanistan'ın illeri"@tr ;
                               skos:prefLabel "Yunanistan'ın illeri"@tr ;
                               rdfs:label "Prefetture della Grecia"@it ;
-                              skos:prefLabel "Prefetture della Grecia"@it .
+                              skos:prefLabel "Prefetture della Grecia"@it ;
+                              rdfs:label "Областни единици в Гърция"@bg ;
+                              skos:prefLabel "Областни единици в Гърция"@bg .
   
   emergelModules:GRDepartmentISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the departments of Greece" ;
@@ -152,10 +153,10 @@ CONSTRUCT {
                   skos:prefLabel ?itLangLabel ;
                   skos:prefLabel ?enLangLabel ;
                   skos:preflabel ?elaltLangLabel ;
+                  skos:preflabel ?trLangLabel ;
+                  skos:preflabel ?bgLangLabel ;
                   skos:note ?noteEnLang ;
                   skos:note ?noteElLang ;
-                  //skos:prefLabel ?enLabel ;
-                  //skos:prefLabel ?trLabel ;
                   skos:inScheme emergelModules:GRDepartmentList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?provinceFIPSCodeResource ;
@@ -194,8 +195,4 @@ CONSTRUCT {
 
 ?provinceResource emergel:hasCode ?nuts3Res .
 
-}
-
-CONSTRUCT {
-  ?provinceResource skos:prefLabel ?trLangLabel .
 }
