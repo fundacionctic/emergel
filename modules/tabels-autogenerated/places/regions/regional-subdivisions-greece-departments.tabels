@@ -29,13 +29,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?noteEnLang = setLangTag(?noteen, "en")
   LET ?noteElLang = setLangTag(?noteel, "el")
 
-  {
-    WHEN not matches (?nuts2,"") do 
-    LET ?nuts2Res = resource(?nuts2, nuts)
-    ;
-    WHEN not matches (?nuts3,"") do 
-    LET ?nuts3Res = resource(?nuts3, nuts)
-  }
+  LET ?nuts2Res = resource(?nuts2, nuts)
+  LET ?nuts3Res = resource(?nuts3, nuts)
 
 
 CONSTRUCT {
@@ -179,21 +174,13 @@ CONSTRUCT {
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:GRDepartmentFIPSCodeList;
                   emergel:codeOf ?provinceResource .
-}
 
+   ?nuts2Res a skos:Concept;
+               skos:inScheme emergelModules:NUTS2CodeList ;
+               skos:narrower ?nuts3Res .
 
-CONSTRUCT {
-?nuts2Res a skos:Concept;
-           skos:inScheme emergelModules:NUTS2CodeList ;
-           skos:narrower ?nuts3Res .
-}
-
-CONSTRUCT {
-?nuts3Res a skos:Concept;
-           skos:inScheme emergelModules:NUTS3CodeList ;
-           emergel:codeOf ?provinceResource ;
-           skos:broader ?nuts2Res .
-
-?provinceResource emergel:hasCode ?nuts3Res .
-
+   ?nuts3Res a skos:Concept;
+               skos:inScheme emergelModules:NUTS3CodeList ;
+               emergel:codeOf ?provinceResource ;
+               skos:broader ?nuts2Res .
 }
