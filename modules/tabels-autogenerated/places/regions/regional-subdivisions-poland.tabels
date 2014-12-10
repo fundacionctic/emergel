@@ -9,6 +9,7 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX emergelModules: <http://purl.org/emergel/modules#> 
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
@@ -39,6 +40,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ruLangLabel = setLangTag(?ru_label, "ru")
   LET ?rueLangLabel = setLangTag(?rue_label, "rue")
   LET ?yiLangLabel = setLangTag(?yi_label, "yi")
+
+  LET ?nuts1Res = resource(?nuts1, nuts)
+  LET ?nuts2Res = resource(?nuts2, nuts)
 
   WHEN not matches(?szl,"") DO
   LET ?szlLangLabel = setLangTag(?szl, "szl") 
@@ -116,8 +120,9 @@ CONSTRUCT {
                   skos:prefLabel ?rueLangLabel ;
                   skos:prefLabel ?yiLangLabel ;
                   skos:notation ?polishVoivodeshipCode ;
-                  skos:inScheme emergelModules:PLProvinceList;
+                  skos:inScheme emergelModules:PLProvinceList ;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?nut2Res ;
                   emergel:hasCode ?regionFIPSCodeResource ;
                   emergel:hasCode ?regionPolishVoivodeshipCodeResource ;
                   skos:broader ?ISOResource .
@@ -147,6 +152,16 @@ CONSTRUCT {
                   skos:prefLabel ?polishVoivodeshipCode ; 
                   skos:inScheme emergelModules:PLRegionPolishVoivodeshipCodeList;
                   emergel:codeOf ?regionResource .
+
+  ?nuts2Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           skos:broader ?nuts1Res .
+
+  ?nuts1Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           skos:narrower ?nuts2Res .
 }
 
 CONSTRUCT {
