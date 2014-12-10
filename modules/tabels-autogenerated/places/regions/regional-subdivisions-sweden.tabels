@@ -106,7 +106,7 @@ CONSTRUCT {
                   emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource ;
                   emergel:prefStyle ?prefStyle ;
-                  emergel:hasCode ?nut3Res .
+                  emergel:hasCode ?nuts3Res .
 
   ?nuts3Res a skos:Concept;
            emergel:codeOf ?regionResource ;
@@ -133,7 +133,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:SERegionISOCodeList;
                   emergel:codeOf ?regionResource .
 
-  ?regionCodeResource a skos:Concept;
+  ?regionFIPSCodeResource a skos:Concept;
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:altLabel ?altCode ;
