@@ -9,10 +9,11 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX emergelModules: <http://purl.org/emergel/modules#> 
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/sweden/counties/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?selabel,?altCode,?nuts1,?nuts2,?nuts3,?FIPSCode,?enlabel,?rulabel,?dalabel,?nolabel,?filabel] IN horizontal 
+    MATCH [?prefstyle,?regionCode,?region,?ISOCode,?selabel,?altCode,?nuts1,?nuts2,?nuts3,?FIPSCode,?enlabel,?rulabel,?dalabel,?nolabel,?filabel,?lalabel] IN horizontal 
     
   LET ?regionResource = resource(concat("SE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("SE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -28,6 +29,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
+
+  LET ?prefStyle = resource(?prefstyle,symbol)
+  WHEN not matches(?lalabel,"") DO
+  LET ?laLabel = setLangTag(?lalabel, "la")
 
 
 CONSTRUCT {
@@ -76,7 +81,14 @@ CONSTRUCT {
   emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+
+   emergelModules:SECountyCoatOfArmsList a emergelModules:Country;
+                                   rdfs:label "Coats of arms for the counties of Sweden"@en ;
+                                   skos:prefLabel "Coats of arms for the counties of Sweden"@en ;
+                                   rdfs:label "Armoiries des régions françaises"@sv ;
+                                   skos:prefLabel "Armoiries des régions françaises"@sv .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -92,6 +104,7 @@ CONSTRUCT {
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource ;
+                  emergel:prefStyle ?prefStyle ;
                   emergel:hasCode ?nut3Res .
 
   ?nut3Res a skos:Concept;
@@ -125,4 +138,14 @@ CONSTRUCT {
                   skos:altLabel ?altCode ;
                   skos:inScheme emergelModules:SERegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
+
+   ?prefStyle a emergel:Symbol ;
+             rdfs:label ?region ;
+             skos:inScheme emergelModules:SECountyCoatOfArmsList ;
+             skos:prefLabel ?region .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?laLabel .
+ 
 }
