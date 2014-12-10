@@ -10,6 +10,7 @@ PREFIX emergelModules: <http://purl.org/emergel/modules#>
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/sweden/counties/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
@@ -26,11 +27,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?daLabel = setLangTag(?dalabel, "da")
   LET ?noLabel = setLangTag(?nolabel, "no")
   LET ?fiLabel = setLangTag(?filabel, "fi")
-  LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
-  LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
-  LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
-
+  LET ?nuts1Res = resource(?nuts1, nuts)
+  LET ?nuts2Res = resource(?nuts2, nuts)
+  LET ?nuts3Res = resource(?nuts3, nuts)
   LET ?prefStyle = resource(?prefstyle,symbol)
+
   WHEN not matches(?lalabel,"") DO
   LET ?laLabel = setLangTag(?lalabel, "la")
 
@@ -107,21 +108,21 @@ CONSTRUCT {
                   emergel:prefStyle ?prefStyle ;
                   emergel:hasCode ?nut3Res .
 
-  ?nut3Res a skos:Concept;
+  ?nuts3Res a skos:Concept;
            emergel:codeOf ?regionResource ;
            skos:inScheme emergelModules:NUTS3CodeList ;
-           skos:broader ?nut2Res ;
-           skos:broader ?nut1Res .
+           skos:broader ?nuts2Res ;
+           skos:broader ?nuts1Res .
   
-  ?nut2Res a skos:Concept;
-           skos:narrower ?nut3Res ;
+  ?nuts2Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
            skos:inScheme emergelModules:NUTS2CodeList ;
-           skos:broader ?nut1Res .
+           skos:broader ?nuts1Res .
 
-  ?nut1Res a skos:Concept;
-           skos:narrower ?nut3Res ;
+  ?nuts1Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
            skos:inScheme emergelModules:NUTS1CodeList ;
-           skos:narrower ?nut2Res .
+           skos:narrower ?nuts2Res .
   
   ?ISOResource skos:narrower ?regionResource .
   
