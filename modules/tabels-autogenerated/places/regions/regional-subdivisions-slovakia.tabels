@@ -9,6 +9,7 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX emergelModules: <http://purl.org/emergel/modules#> 
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
@@ -28,9 +29,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?plLabel = setLangTag(?pl, "pl")
   LET ?csLabel = setLangTag(?cs, "cs")
   LET ?ukLabel = setLangTag(?uk, "uk")
-  LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
-  LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
-  LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
+  LET ?nuts1Res = resource(?nuts1, nuts)
+  LET ?nuts2Res = resource(?nuts2, nuts)
+  LET ?nuts3Res = resource(?nuts3, nuts)
     
 
 CONSTRUCT {
@@ -98,21 +99,21 @@ CONSTRUCT {
                   skos:broader ?ISOResource ;
                   emergel:hasCode ?nut3Res.
 
-  ?nut3Res a skos:Concept;
+  ?nuts3Res a skos:Concept;
            emergel:codeOf ?regionResource ;
            skos:inScheme emergelModules:NUTS3CodeList ;
-           skos:broader ?nut2Res ;
-           skos:broader ?nut1Res .
+           skos:broader ?nuts2Res ;
+           skos:broader ?nuts1Res .
   
-  ?nut2Res a skos:Concept;
-           skos:narrower ?nut3Res ;
+  ?nuts2Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
            skos:inScheme emergelModules:NUTS2CodeList ;
-           skos:broader ?nut1Res .
+           skos:broader ?nuts1Res .
 
-  ?nut1Res a skos:Concept;
-           skos:narrower ?nut3Res ;
+  ?nuts1Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
            skos:inScheme emergelModules:NUTS1CodeList ;
-           skos:narrower ?nut2Res .
+           skos:narrower ?nuts2Res .
   
   ?ISOResource skos:narrower ?regionResource ;
               skos:prefLabel ?rueCountryLabel .
