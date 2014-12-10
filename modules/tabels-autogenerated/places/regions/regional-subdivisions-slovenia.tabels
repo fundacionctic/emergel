@@ -36,9 +36,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?huLabel = setLangTag(?hu, "hu")
   LET ?furLabel = setLangTag(?fur, "fur")
 
-  LET ?nut1Res = resource(?nuts1, nuts)
-  LET ?nut2Res = resource(?nuts2, nuts)
-  LET ?nut3Res = resource(replace(?regionCode,"-",""), nuts)
+  LET ?nuts1Res = resource(?nuts1, nuts)
+  LET ?nuts2Res = resource(?nuts2, nuts)
+  LET ?nuts3Res = resource(replace(?regionCode,"-",""), nuts)
 
 CONSTRUCT {
   
@@ -106,20 +106,20 @@ CONSTRUCT {
                skos:prefLabel ?shcyrlCountryLabel ;
                skos:prefLabel ?furCountryLabel .
   
-  ?nut3Res a skos:Concept;
+  ?nuts3Res a skos:Concept;
            emergel:codeOf ?regionResource ;
            skos:inScheme emergelModules:NUTS3CodeList ;
-           skos:broader ?nut2Res ;
-           skos:broader ?nut1Res .
+           skos:broader ?nuts2Res ;
+           skos:broader ?nuts1Res .
   
-  ?nut2Res a skos:Concept;
-           skos:narrower ?nut3Res ;
+  ?nuts2Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
            skos:inScheme emergelModules:NUTS2CodeList ;
-           skos:broader ?nut1Res .
+           skos:broader ?nuts1Res .
 
-  ?nut1Res a skos:Concept;
-           skos:narrower ?nut3Res ;
+  ?nuts1Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
            skos:inScheme emergelModules:NUTS1CodeList ;
-           skos:narrower ?nut2Res .
+           skos:narrower ?nuts2Res .
 
 }
