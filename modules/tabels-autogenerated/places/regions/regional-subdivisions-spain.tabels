@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?FIPSCode,?INECode,?ptlabel,?mwllabel,?enlabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?FIPSCode,?INECode,?ptlabel,?mwllabel,?enlabel,?arlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("ES_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("ES_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -40,6 +40,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?extLangLabel = setLangTag(?extlabel, "ext")
     LET ?ladLangLabel = setLangTag(?ladlabel, "lad")
     LET ?mwlLangLabel = setLangTag(?mwllabel, "mwl")
+    LET ?arLangLabel = setLangTag(?arlabel, "ar")
     LET ?note_enLang = setLangTag(?note_en, "en")
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
@@ -71,7 +72,9 @@ CONSTRUCT {
                               rdfs:label "Comunidades autónomas da Espanha"@pt ;
                               skos:prefLabel "Comunidades autónomas da Espanha"@pt ;
                               rdfs:label "Quemunidades outónomas de la Spanha"@mwl ;
-                              skos:prefLabel "Quemunidades outónomas de la Spanha"@mwl .
+                              skos:prefLabel "Quemunidades outónomas de la Spanha"@mwl ;
+                              rdfs:label "منطقة حكم ذاتي إسبانية"@ar ;
+                              skos:prefLabel "منطقة حكم ذاتي إسبانية"@ar .
   
   emergelModules:ESRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the autonomous communities of Spain"@en ;
@@ -121,6 +124,7 @@ CONSTRUCT {
                   skos:prefLabel ?extLangLabel ;
                   skos:prefLabel ?ladLangLabel ;
                   skos:prefLabel ?mwlLangLabel ;
+                  skos:prefLabel ?arLangLabel ;
                   skos:note ?note_enLang ;
                   skos:inScheme emergelModules:ESRegionList;
                   emergel:hasCode ?regionCodeResource ;
