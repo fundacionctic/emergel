@@ -157,12 +157,6 @@ CONSTRUCT {
                   skos:inScheme emergelModules:ESRegionISOCodeList;
                   emergel:codeOf ?regionResource .
 
-  ?regionFIPSCodeResource a skos:Concept;
-                  rdfs:label ?FIPSCode ;
-                  skos:prefLabel ?FIPSCode ; 
-                  skos:inScheme emergelModules:ESRegionFIPSCodeList;
-                  emergel:codeOf ?regionResource .
-
   ?regionINECodeResource a skos:Concept;
                   rdfs:label ?INECode ;
                   skos:prefLabel ?INECode ; 
