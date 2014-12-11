@@ -106,6 +106,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?vecCountryLabel = setLangTag("Fransa", "vec")
       LET ?vlsCountryLabel = setLangTag("Vrankryk", "vls")
       LET ?astCountryLabel = setLangTag("Francia", "ast")
+      LET ?arCountryLabel = setLangTag("فرنسا", "ar")
       LET ?tyCountryLabel = setLangTag("Farāni", "ty")
   }
 
@@ -457,6 +458,7 @@ CONSTRUCT {
                skos:prefLabel ?vecCountryLabel ;
                skos:prefLabel ?vlsCountryLabel ;
                skos:prefLabel ?astCountryLabel ;
+               skos:prefLabel ?arCountryLabel ;
                skos:prefLabel ?tyCountryLabel .
  
 }

@@ -26,6 +26,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?lijCountryLabel = setLangTag("Italia", "lij")
   LET ?lmoCountryLabel = setLangTag("Itàlia", "lmo")
   LET ?laCountryLabel = setLangTag("Italia", "la")
+  LET ?arCountryLabel = setLangTag("إيطاليا", "ar")
   LET ?rmCountryLabel = setLangTag("Italia", "rm")
   LET ?napCountryLabel = setLangTag("Italia", "nap")
   LET ?pmsCountryLabel = setLangTag("Italia", "pms")
@@ -165,6 +166,7 @@ CONSTRUCT {
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?ocCountryLabel ;
                skos:prefLabel ?laCountryLabel ;
+               skos:prefLabel ?arCountryLabel ;
                skos:prefLabel ?lijCountryLabel ;
                skos:prefLabel ?lmoCountryLabel ;
                skos:prefLabel ?furCountryLabel ;
