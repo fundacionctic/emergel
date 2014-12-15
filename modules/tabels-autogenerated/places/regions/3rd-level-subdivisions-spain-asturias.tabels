@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?provinceCode,?INERegionCode,?INEMunicipalityCode,?ISOcode,?astLabel,?esLabel,?enLabel,?nuts2,?nuts3,?lau2,?astaltLabel,?abrev] IN horizontal 
+    MATCH [?regionCode,?provinceCode,?INERegionCode,?INEMunicipalityCode,?ISOcode,?astLabel,?esLabel,?enLabel,?nuts2,?nuts3,?lau2,?astaltLabel,?capital,?capitalast,?capitales,?capitalCode] IN horizontal 
     
   LET ?provinceResource = resource(concat("ES_DIVISION_LEVEL_2_ES_",replace(?provinceCode,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?municipalityResource = resource(concat("ES_DIVISION_LEVEL_3_",replace(?INEMunicipalityCode,"-","_")),emergelModules)
@@ -23,8 +23,24 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?astLangLabel = setLangTag(?astLabel, "ast")
   LET ?enLangLabel = setLangTag(?enLabel, "en")
 
+{
+  WHEN not matches(?capitalCode,"") do
+  LET ?capitalResource = resource(concat("ES_PLACE_",replace(?capitalCode," ","_")),emergelModules)
+  LET ?capitalCodeResource = resource(concat("ES_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+;
   WHEN not matches(?astaltLabel,"") DO
   LET ?astaltLangLabel = setLangTag(?astaltLabel,"ast")
+;
+  WHEN not matches(?capital,"") DO
+  LET ?CapitalLangEn = setLangTag(?capital,"en")
+;
+  WHEN not matches(?capitalast,"") DO
+  LET ?CapitalLangAst = setLangTag(?capitalast,"ast")
+;
+  WHEN not matches(?capitales,"") DO
+  LET ?CapitalLangEs = setLangTag(?capitales,"es")
+
+}
 
   /*  LET ?caLangLabel = setLangTag(?calabel, "ca")
     LET ?euLangLabel = setLangTag(?eulabel, "eu")
@@ -73,7 +89,22 @@ CONSTRUCT {
                                    rdfs:label "Códigos LAU-2 de los concejos de Asturias"@es ;
                                    skos:prefLabel "Códigos LAU-2 de los concejos de Asturias"@es .
 
+  emergelModules:ESPlacesList a emergelModules:Country;
+                                   rdfs:label "Places in Spain"@en ;
+                                   skos:prefLabel "Places in Spain"@en ;
+                                   rdfs:label "Llugares n'España"@ast ;
+                                   skos:prefLabel "Llugares n'España"@ast .
   
+  emergelModules:ESPlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for places in Spain"@en ;
+                                   skos:prefLabel "UN/LOCODEs for places in Spain"@en ;
+                                   rdfs:label "Códigos UN/LOCODE de llugares n'España"@ast ;
+                                   skos:prefLabel "Códigos UN/LOCODE de llugares n'España"@ast .
+
+  emergelModules:PlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODE Code List by Country"@en ;
+                                   skos:prefLabel "UN/LOCODE Code List by Country"@en .
+
 }
 CONSTRUCT {
   ?municipalityResource a skos:Concept;
@@ -102,7 +133,43 @@ CONSTRUCT {
                   emergel:codeOf ?municipalityResource .
 }
 
+CONSTRUCT{  
+   ?municipalityResource emergel:capital ?capitalResource ;
+                   skos:narrower ?capitalResource .
+  
+  ?capitalResource a skos:Concept ;
+                   rdfs:label ?capital ;
+                   emergel:hasCode ?capitalCodeResource ;
+                   skos:inScheme emergelModules:ESPlacesList ;
+                   skos:broader ?municipalityResource .
+  
+  ?capitalCodeResource a skos:Concept ;
+                   rdfs:label ?capitalCode ;
+                   skos:prefLabel ?capitalCode ;
+                   emergel:codeOf ?capitalResource ;
+                   skos:inScheme emergelModules:ESPlacesLOCODEList ;
+                   skos:inScheme emergelModules:PlacesLOCODEList .
+                     
+}
+
 CONSTRUCT {
   ?municipalityResource skos:altLabel ?astaltLangLabel .
+ 
+}
+
+
+
+CONSTRUCT {
+  ?capitalResource skos:prefLabel ?CapitalLangEn .
+ 
+}
+
+CONSTRUCT {
+  ?capitalResource skos:prefLabel ?CapitalLangEs .
+ 
+}
+
+CONSTRUCT {
+  ?capitalResource skos:prefLabel ?CapitalLangAst .
  
 }
