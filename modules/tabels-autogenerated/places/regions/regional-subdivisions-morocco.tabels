@@ -34,7 +34,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?berLangLabel = setLangTag(?berlabel, "ber")
 ;
   WHEN not matches (?beraltlabel, "") DO
-  LET ?beraltLangLabel = setLangTag(?beraltlabel, "ber-")
+  LET ?beraltLangLabel = setLangTag(?beraltlabel, "ber-Tfng")
 ;
   WHEN not matches (?aralt1label, "") DO
   LET ?aralt1LangLabel = setLangTag(?aralt1label, "ar-Latn")
