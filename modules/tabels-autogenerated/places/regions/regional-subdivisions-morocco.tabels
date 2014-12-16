@@ -13,18 +13,17 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?region,?arlabel,?frlabel,?aralt1label,?berlabel,?beraltlabel,?FIPSCode,?eslabel,?enlabel] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?region,?arlabel,?frlabel,?aralt1label,?berlabel,?beraltlabel,?FIPSCode,?eslabel,?enlabel,?ptlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("MA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-  //LET ?capitalResource = resource(concat("MA_PLACE_",replace(?capitalCode," ","_")),emergelModules)
-  //LET ?capitalCodeResource = resource(concat("MA_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?ar1Label = setLangTag(?region, "ar-Latn")
   LET ?arLabel = setLangTag(?arlabel, "ar")
   LET ?esLabel = setLangTag(?eslabel, "es")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
 
 {
  WHEN NOT MATCHES (?FIPSCode,"") DO
@@ -51,16 +50,22 @@ CONSTRUCT {
                               skos:prefLabel "Régions administratives du Maroc"@fr ;
                               rdfs:label "Regiones de Marruecos"@es ;
                               skos:prefLabel "Regiones de Marruecos"@es ;
+                              rdfs:label "Regiões de Marrocos"@pt ;
+                              skos:prefLabel "Regiões de Marrocos"@pt ;
                               rdfs:label "التقسيم الإداري المغربي"@ar ;
                               skos:prefLabel "التقسيم الإداري المغربي"@ar .
   
   emergelModules:MARegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the administrative regions of Morocco" ;
+                                   skos:prefLabel "ISO codes for the administrative regions of Morocco" ;
                                    rdfs:label "ISO codes for the administrative regions of Morocco"@en ;
                                    skos:prefLabel "ISO codes for the administrative regions of Morocco"@en ;
                                    rdfs:label "Codes ISO 3166-2 pour les régions administratives du Marroc"@fr ;
                                    skos:prefLabel "Codes ISO 3166-2 pour les régions administratives du Marroc"@fr ;
                                    rdfs:label "Códigos ISO 3166-2 de las regiones administrativas de Marruecos"@es ;
                                    skos:prefLabel "Códigos ISO 3166-2 de las regiones administrativas de Marruecos"@es ;
+                                   rdfs:label "Códigos ISO 3166-2 das regiões administrativas de Marrocos"@pt ;
+                                   skos:prefLabel "Códigos ISO 3166-2 das regiões administrativas de Marrocos"@pt ;
                                    rdfs:label "Codis ISO 3166-2 de les regions administratives del Marroc"@ca ;
                                    skos:prefLabel "Codis ISO 3166-2 de les regions administratives del Marroc"@ca ;
                                    rdfs:label "أيزو 3166-2:MA - التقسيم الإداري المغربي"@ar ;
@@ -73,22 +78,12 @@ CONSTRUCT {
                                    skos:prefLabel "Codes FIPS pour les régions administratives du Marroc"@fr ;
                                    rdfs:label "Códigos FIPS de las regiones administrativas de Marruecos"@es ;
                                    skos:prefLabel "Códigos FIPS de las regiones administrativas de Marruecos"@es ;
+                                   rdfs:label "Códigos FIPS das regiões administrativas de Marrocos"@pt ;
+                                   skos:prefLabel "Códigos FIPS das regiões administrativas de Marrocos"@pt ;
                                    rdfs:label "Codis FIPS de les regions administratives del Marroc"@ca ;
                                    skos:prefLabel "Codis FIPS de les regions administratives del Marroc"@ca ;
                                    rdfs:label "FIPS - التقسيم الإداري المغربي"@ar ;
                                    skos:prefLabel "FIPS - التقسيم الإداري المغربي"@ar .
-
-  //emergelModules:MAPlacesList a emergelModules:Country;
-                                   //rdfs:label "Places in Morocco"@en ;
-                                   //skos:prefLabel "Places in Morocco"@en ;
-                                   //rdfs:label "Steder i Morocco"@da ;
-                                   //skos:prefLabel "Steder i Morocco"@da.
-  
-  //emergelModules:MAPlacesLOCODEList a emergelModules:Country;
-                                   //rdfs:label "UN/LOCODEs for places in Morocco"@en ;
-                                   //skos:prefLabel "UN/LOCODEs for places in Morocco"@en ;
-                                   //rdfs:label "UN/LOCODEr i Morocco"@da ;
-                                   //skos:prefLabel "UN/LOCODEr i Morocco"@da .
 }
 
 CONSTRUCT {
@@ -97,22 +92,14 @@ CONSTRUCT {
                   skos:prefLabel ?ar1Label ;
                   skos:prefLabel ?region ;
                   skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?ptLabel ;
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?frLabel ;
                   skos:inScheme emergelModules:MARegionList;
-                  //emergel:capital ?capitalResource ;
-                  //skos:narrower ?capitalResource ;
                   emergel:hasCode ?regionCodeResource ;
                   skos:broader ?ISOResource .  
   
   ?ISOResource skos:narrower ?regionResource .
-
-  //?capitalResource a skos:Concept ;
-                   //rdfs:label ?capital ;
-                   //skos:prefLabel ?capital ;
-                   //emergel:hasCode ?capitalCodeResource ;
-                   //skos:inScheme emergelModules:MAPlacesList ;
-                   //skos:broader ?regionResource .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
