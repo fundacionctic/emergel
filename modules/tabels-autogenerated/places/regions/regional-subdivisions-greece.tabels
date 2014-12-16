@@ -29,10 +29,14 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?trLabel = setLangTag(?trlabel, "tr")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?itLabel = setLangTag(?itlabel, "it")
-  LET ?nut1Res = resource(?nuts1, nuts)
-  LET ?nut2Res = resource(?nuts2, nuts)
 
 {
+    WHEN not matches(?nuts1,"") DO
+      LET ?nuts1Res = resource(?nuts1, nuts)
+    ;
+    WHEN not matches(?nuts2,"") DO
+      LET ?nuts2Res = resource(?nuts2, nuts)
+    ;
     WHEN not matches(?grc1label,"") DO
       LET ?grc1LangLabel = setLangTag(?grc1label, "grc") 
     ;
@@ -103,7 +107,6 @@ CONSTRUCT {
                   //emergel:capital ?capitalResource ;
                   //skos:narrower ?capitalResource ;
                   emergel:hasCode ?regionCodeResource ;
-                  emergel:hasCode ?nut2Res ;
                   skos:broader ?ISOResource .  
   
   ?ISOResource skos:narrower ?regionResource .
@@ -120,14 +123,21 @@ CONSTRUCT {
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:GRRegionISOCodeList;
                   emergel:codeOf ?regionResource .
+}
 
-  ?nut2Res a skos:Concept;
+CONSTRUCT {
+  ?nuts2Res a skos:Concept;
            skos:inScheme emergelModules:NUTS2CodeList ;
-           skos:broader ?nut1Res .
+           skos:broader ?nuts1Res ;
+           emergel:codeOf ?regionResource .
 
-  ?nut1Res a skos:Concept;
+  ?regionResource emergel:hasCode ?nuts2Res
+}
+
+CONSTRUCT {
+  ?nuts1Res a skos:Concept;
            skos:inScheme emergelModules:NUTS1CodeList ;
-           skos:narrower ?nut2Res .
+           skos:narrower ?nuts2Res .
 }
 
 CONSTRUCT {
