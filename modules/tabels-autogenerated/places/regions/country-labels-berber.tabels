@@ -16,7 +16,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?ber1LangLabel = setLangTag(?ber1label, "ber-Tfng")
-  LET ?ber2LangLabel = setLangTag(?ber1label, "ber-Latn")
+  LET ?ber2LangLabel = setLangTag(?ber2label, "ber-Latn")
   
 
     
