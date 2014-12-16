@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?nuts2,?nuts3,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?note_en,?INECode,?ptlabel,?enlabel] IN horizontal 
+    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?nuts2,?nuts3,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?note_en,?INECode,?ptlabel,?enlabel,?arlabel] IN horizontal 
     
   WHEN not matches (?provinceCode,"") do
   LET ?provinceResource = resource(concat("ES_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
@@ -27,6 +27,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?euLangLabel = setLangTag(?eulabel, "eu")
     LET ?glLangLabel = setLangTag(?gllabel, "gl")
     LET ?anLangLabel = setLangTag(?anlabel, "an")
+    LET ?arLangLabel = setLangTag(?arlabel, "ar")
     LET ?ocLangLabel = setLangTag(?oclabel, "oc")
     LET ?ptLangLabel = setLangTag(?ptlabel, "pt")
     LET ?enLangLabel = setLangTag(?enlabel, "en")
@@ -91,6 +92,7 @@ CONSTRUCT {
                   skos:prefLabel ?euLangLabel ;
                   skos:prefLabel ?glLangLabel ;
                   skos:prefLabel ?anLangLabel ;
+                  skos:prefLabel ?arLangLabel ;
                   skos:prefLabel ?ocLangLabel ;
                   skos:prefLabel ?ptLangLabel ;
                   skos:prefLabel ?enLangLabel ;
