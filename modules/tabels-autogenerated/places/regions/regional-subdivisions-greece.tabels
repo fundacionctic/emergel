@@ -14,7 +14,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/greece
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?elalt,?nuts1,?nuts2,?sqlabel,?bglabel,?enlabel,?mklabel,?trlabel,?itlabel,?capital,?capitalCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?elalt,?nuts1,?nuts2,?sqlabel,?bglabel,?enlabel,?mklabel,?trlabel,?itlabel,?grc1label,?grc2label,?capital,?capitalCode] IN horizontal 
     
   LET ?regionResource = resource(concat("GR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -32,6 +32,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nut1Res = resource(?nuts1, nuts)
   LET ?nut2Res = resource(?nuts2, nuts)
 
+{
+    WHEN not matches(?grc1label,"") DO
+      LET ?grc1LangLabel = setLangTag(?grc1label, "grc") 
+    ;
+    WHEN not matches(?grc2label,"") DO
+      LET ?grc2LangLabel = setLangTag(?grc2label, "grc-Latn")
+}
     
 
 CONSTRUCT {
@@ -121,4 +128,14 @@ CONSTRUCT {
   ?nut1Res a skos:Concept;
            skos:inScheme emergelModules:NUTS1CodeList ;
            skos:narrower ?nut2Res .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?grc1LangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?grc2LangLabel .
+ 
 }
