@@ -39,8 +39,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:ESProvinceList a emergelModules:Country;
-                              rdfs:label "Spanish provinces"@en ;
-                              skos:prefLabel "Spanish provinces"@en ;
+                              rdfs:label "Provinces of Spain"@en ;
+                              skos:prefLabel "Provinces of Spain"@en ;
                               rdfs:label "Provincias de España"@es ;
                               skos:prefLabel "Provincias de España"@es ;
                               rdfs:label "Províncies d'Espanya"@ca ;
@@ -59,8 +59,8 @@ CONSTRUCT {
                               skos:prefLabel "Províncias da Espanha"@pt .
   
   emergelModules:ESProvinceISOCodeList a emergelModules:Country;
-                                   rdfs:label "Spanish province ISO codes"@en ;
-                                   skos:prefLabel "Spanish province ISO codes"@en ;
+                                   rdfs:label "ISO codes for the provinces of Spain"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Spain"@en ;
                                    rdfs:label "Codis ISO de les províncies d'Espanya"@ca ;
                                    skos:prefLabel "Codis ISO de les províncies d'Espanya"@ca ;
                                    rdfs:label "Códigos ISO de las provincias de España"@es ;
