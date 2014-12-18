@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?da,?note_da,?note_en,?en] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?da,?note_da,?note_en,?en,?fo] IN horizontal 
     
   LET ?regionResource = resource(concat("GL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -20,6 +20,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?klLabel = setLangTag(?region, "kl")
   LET ?daLabel = setLangTag(?da, "da")
   LET ?enLabel = setLangTag(?en, "en")
+  LET ?foLabel = setLangTag(?fo, "fo")
   LET ?note_enLangLabel = setLangTag(?note_en, "en")
   
   WHEN not matches(?note_da,"") DO
@@ -31,9 +32,13 @@ CONSTRUCT {
                               rdfs:label "Municipalities of Greenland"@en ;
                               skos:prefLabel "Municipalities of Greenland"@en ;
                               rdfs:label "Kalaallit Nunaanni kommunit"@kl ;
-                              skos:prefLabel "Kalaallit Nunaanni kommunit"@kl .
+                              skos:prefLabel "Kalaallit Nunaanni kommunit"@kl ;
+                              rdfs:label "Kommuner i Grønland"@da ;
+                              skos:prefLabel "Kommuner i Grønland"@da ;
+                              rdfs:label "Kommunur í Grønlandi"@fo ;
+                              skos:prefLabel "Kommunur í Grønlandi"@fo .
   
-  emergelModules:GLMunicipalitiesList a emergelModules:Country;
+  emergelModules:GLMunicipalitiesISOCodeList a emergelModules:Country;
                                    rdfs:label "Greenlandic-municipality ISO codes" ;
                                    skos:prefLabel "Greenlandic-municipality ISO codes" ;
                                    rdfs:label "Greenlandic-municipality ISO codes"@en ;
@@ -46,6 +51,7 @@ CONSTRUCT {
                   skos:prefLabel ?klLabel ;
                   skos:prefLabel ?daLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?foLabel ;
                   skos:note ?note_enLangLabel ;
                   skos:inScheme emergelModules:GLMunicipalitiesList;
                   emergel:hasCode ?regionCodeResource ;
@@ -56,7 +62,7 @@ CONSTRUCT {
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
-                  skos:inScheme emergelModules:GLMunicipalitiesList;
+                  skos:inScheme emergelModules:GLMunicipalitiesISOCodeList;
                   emergel:codeOf ?regionResource .
 }
 CONSTRUCT {
