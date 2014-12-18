@@ -12,10 +12,11 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?da,?note_da,?note_en,?en,?fo] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?da,?note_da,?note_en,?en,?fo,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("GL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("GL_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?klLabel = setLangTag(?region, "kl")
   LET ?daLabel = setLangTag(?da, "da")
@@ -39,10 +40,16 @@ CONSTRUCT {
                               skos:prefLabel "Kommunur í Grønlandi"@fo .
   
   emergelModules:GLMunicipalitiesISOCodeList a emergelModules:Country;
-                                   rdfs:label "Greenlandic-municipality ISO codes" ;
-                                   skos:prefLabel "Greenlandic-municipality ISO codes" ;
-                                   rdfs:label "Greenlandic-municipality ISO codes"@en ;
-                                   skos:prefLabel "Greenlandic-municipality ISO codes"@en .
+                                   rdfs:label "ISO codes for the municipalities of Greenland" ;
+                                   skos:prefLabel "ISO codes for the municipalities of Greenland" ;
+                                   rdfs:label "ISO codes for the municipalities of Greenland"@en ;
+                                   skos:prefLabel "ISO codes for the municipalities of Greenland"@en .
+
+  emergelModules:GLMunicipalitiesFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the municipalities of Greenland" ;
+                                   skos:prefLabel "FIPS codes for the municipalities of Greenland" ;
+                                   rdfs:label "FIPS codes for the municipalities of Greenland"@en ;
+                                   skos:prefLabel "FIPS codes for the municipalities of Greenland"@en .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -63,6 +70,12 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:GLMunicipalitiesISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:GLMunicipalitiesFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
 CONSTRUCT {
