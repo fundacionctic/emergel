@@ -51,6 +51,7 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the municipalities of Greenland"@en ;
                                    skos:prefLabel "FIPS codes for the municipalities of Greenland"@en .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -62,6 +63,7 @@ CONSTRUCT {
                   skos:note ?note_enLangLabel ;
                   skos:inScheme emergelModules:GLMunicipalitiesList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
