@@ -1,0 +1,72 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/FOregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/FOregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?ISOCode,?region,?folabel,?foaltlabel,?dalabel,?daaltlabel,?enlabel,?lat,?long,?timezone] IN horizontal 
+    
+  LET ?regionResource = resource(concat("FO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("FO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?foLabel = setLangTag(?region, "fo")
+  LET ?daLangLabel = setLangTag(?dalabel, "da")
+  LET ?daaltLangLabel = setLangTag(?daaltlabel, "da")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
+
+WHEN not matches (?foaltlabel,"")
+LET ?foaltLangLabel = setLangTag(?foaltlabel, "fo")
+
+CONSTRUCT {
+  
+  emergelModules:FORegionList a emergelModules:Country;
+                              rdfs:label "Regions of the Faroe islands" ;
+                              skos:prefLabel "Regions of the Faroe islands" ;
+                              rdfs:label "Regions of the Faroe islands"@en ;
+                              skos:prefLabel "Regions of the Faroe islands"@en ;
+                              rdfs:label "Sýslur í Føroyum"@fo ;
+                              skos:prefLabel "Sýslur í Føroyum"@fo ;
+                              rdfs:label "Sysseler på Færøerne"@da ;
+                              skos:prefLabel "Sysseler på Færøerne"@da .
+  
+  emergelModules:FORegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the regions of the Faroe islands"@en ;
+                                   skos:prefLabel "ISO codes for the regions of the Faroe islands"@en .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?foLabel ;
+                  skos:prefLabel ?daLangLabel ;
+                  skos:altLabel ?daaltLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:inScheme emergelModules:FORegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:FORegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+}
+
+
+CONSTRUCT {
+  ?regionResource skos:altLabel ?foaltLangLabel .
+ 
+}
