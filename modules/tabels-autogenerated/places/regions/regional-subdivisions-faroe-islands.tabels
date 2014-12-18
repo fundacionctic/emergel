@@ -22,7 +22,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?daaltLangLabel = setLangTag(?daaltlabel, "da")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
 
-WHEN not matches (?foaltlabel,"")
+WHEN not matches (?foaltlabel,"") DO
 LET ?foaltLangLabel = setLangTag(?foaltlabel, "fo")
 
 CONSTRUCT {
