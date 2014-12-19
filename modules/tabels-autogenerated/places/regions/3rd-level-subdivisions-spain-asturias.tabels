@@ -27,19 +27,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   WHEN not matches(?capitalCode,"") do
   LET ?capitalResource = resource(concat("ES_PLACE_",replace(?capitalCode," ","_")),emergelModules)
   LET ?capitalCodeResource = resource(concat("ES_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+  LET ?CapitalLangEn = setLangTag(?capital,"en")
+  LET ?CapitalLangAst = setLangTag(?capitalast,"ast")
+  LET ?CapitalLangEs = setLangTag(?capitales,"es")
 ;
   WHEN not matches(?astaltLabel,"") DO
   LET ?astaltLangLabel = setLangTag(?astaltLabel,"ast")
-;
-  WHEN not matches(?capital,"") DO
-  LET ?CapitalLangEn = setLangTag(?capital,"en")
-;
-  WHEN not matches(?capitalast,"") DO
-  LET ?CapitalLangAst = setLangTag(?capitalast,"ast")
-;
-  WHEN not matches(?capitales,"") DO
-  LET ?CapitalLangEs = setLangTag(?capitales,"es")
-
 }
 
   /*  LET ?caLangLabel = setLangTag(?calabel, "ca")
