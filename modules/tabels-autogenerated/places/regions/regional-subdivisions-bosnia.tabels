@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?note_en,?note_bs,?note_hr,?note_mk,?note_sh,?note_sl,?note_sr,?note_sr_alt,?bs,?hr,?hrglag,?mk,?sh,?sl,?sr,?alt_sr,?FIPSCode,?enlabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?note_en,?note_bs,?note_hr,?note_mk,?note_sh,?note_sl,?note_sr,?note_sr_alt,?bs,?bsarab,?hr,?hrglag,?mk,?sh,?sl,?sr,?alt_sr,?FIPSCode,?enlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("BA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -23,6 +23,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?shcyrlCountryLabel = setLangTag("Босна и Херцеговина", "sh-Cyrl")
 
   LET ?bsLangLabel = setLangTag(?bs, "bs")
+  LET ?bsarabLangLabel = setLangTag(?bsarab, "bs-Arab")
   LET ?hrLangLabel = setLangTag(?hr, "hr")
   LET ?hrglagLangLabel = setLangTag(?hrglag, "hr-Glag")
   LET ?mkLangLabel = setLangTag(?mk, "mk")
@@ -82,6 +83,7 @@ CONSTRUCT {
                   rdfs:label ?region ;
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?bsLangLabel ;
+                  skos:prefLabel ?bsarabLangLabel ;
                   skos:note ?note_enLangLabel ;
                   skos:note ?note_bsLangLabel ;
                   skos:note ?note_hrLangLabel ;
