@@ -22,6 +22,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       /*name of the country in local languages*/
       LET ?shCountryLabel = setLangTag("Hrvatska", "sh")
       LET ?shcyrlCountryLabel = setLangTag("Хрватска", "sh-Cyrl")
+      LET ?shglagCountryLabel = setLangTag("Ⱍⱃⰲⰰⱅⱄⰽⰰ", "sh-Glag")
+      LET ?sharabCountryLabel = setLangTag("حروآتسقآ", "sh-Arab")
+      LET ?bsarabCountryLabel = setLangTag("حروآتسقآ", "bs-Arab")
+      LET ?hrglagCountryLabel = setLangTag("Ⱍⱃⰲⰰⱅⱄⰽⰰ", "hr-Glag")
   
   LET ?hrLabel = setLangTag(?region, "hr")
   LET ?hrglaLabel = setLangTag(?hrgla, "hr-Glag")
@@ -133,6 +137,10 @@ CONSTRUCT {
   
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?shCountryLabel ;
+               skos:prefLabel ?shglagCountryLabel ;
+               skos:prefLabel ?sharabCountryLabel ;
+               skos:prefLabel ?bsarabCountryLabel ;
+               skos:prefLabel ?hrglagCountryLabel ;
                skos:prefLabel ?shcyrlCountryLabel .
   
   ?regionCodeResource a skos:Concept;
