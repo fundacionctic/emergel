@@ -18,6 +18,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionCodeResource = resource(concat("MK_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("MK_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+      LET ?shCountryLabel = setLangTag("Makedonija", "sh")
+      LET ?shcyrlCountryLabel = setLangTag("Македонија", "sh-Cyrl")
+      LET ?shcyrlCountryLabel = setLangTag("Ⰿⰰⰽⰵⰴⱁⱀⰻⰺⰰ", "sh-Glag")
+      LET ?sharabCountryLabel = setLangTag("آياٖىنۉدەقآم", "sh-Arab")
+
   LET ?mkLabel = setLangTag(?region, "mk")
   LET ?sqLabel = setLangTag(?alblabel, "sq")
   LET ?bsLabel = setLangTag(?bs, "bs")
@@ -231,6 +237,12 @@ CONSTRUCT {
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:MKRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
+
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?shCountryLabel ;
+               skos:prefLabel ?shcyrlCountryLabel ;
+               skos:prefLabel ?sharabCountryLabel ;
+               skos:prefLabel ?shglagCountryLabel .
 }
 
 CONSTRUCT {
