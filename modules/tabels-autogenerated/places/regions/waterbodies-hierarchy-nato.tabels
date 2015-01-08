@@ -55,8 +55,16 @@ FOR ?rowId IN rows FILTER matches(?rowId, "[0-9]+[a-zA-Z]*") //Ocean Level
 
 CONSTRUCT{
   emergelModules:NATOSTANAGWaterBodiesCodeList a emergelModules:GeographicalArea ;
-                                       skos:prefLabel "NATO STANAG oceanic & sea region codes" ;
-                                       rdfs:label "NATO STANAG oceanic & sea region codes" ;
+                                       skos:prefLabel "Codes for the NATO STANAG oceanic & maritime regions" ;
+                                       rdfs:label "Codes for the NATO STANAG oceanic & maritime regions" ;
+                                       skos:prefLabel "NATO STANAG oceanic & sea region codes"@en ;
+                                       rdfs:label "NATO STANAG oceanic & sea region codes"@en ;
+                                       skos:prefLabel "Codes pour les étendues d'eau du STANAG de l'OTAN (9.ª éd.)"@fr ;
+                                       rdfs:label "Codes pour les étendues d'eau du STANAG de l'OTAN (9.ª éd.)"@fr ;
+                                       skos:prefLabel "Codis pels cossos d'aigua de l'STANAG de l'OTAN (9.ª ed.)"@ca ;
+                                       rdfs:label "Codis pels cossos d'aigua de l'STANAG de l'OTAN (9.ª ed.)"@ca ;
+                                       skos:prefLabel "Códigos para os corpos de água do STANAG da OTAN (9.ª ed.)"@pt ;
+                                       rdfs:label "Códigos para os corpos de água do STANAG da OTAN (9.ª ed.)"@pt ;
                                        dct:publisher ?NATOPublisher.  
   
   emergelModules:NATOSTANAGWaterBodies a emergelModules:GeographicalArea ;
@@ -68,6 +76,8 @@ CONSTRUCT{
                                        rdfs:label "Cossos d'aigua de l'STANAG de l'OTAN (9.ª ed.)"@ca ;
                                        skos:prefLabel "Corpos de água do STANAG da OTAN (9.ª ed.)"@pt ;
                                        rdfs:label "Corpos de água do STANAG da OTAN (9.ª ed.)"@pt ;
+                                       skos:prefLabel "Cuerpos de agua del STANAG de la OTAN (9.ª ed.)"@es ;
+                                       rdfs:label "Cuerpos de agua del STANAG de la OTAN (9.ª ed.)"@es ;
                                        dct:publisher ?NATOPublisher.    
 }
 
