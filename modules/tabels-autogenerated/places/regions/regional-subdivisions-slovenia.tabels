@@ -22,6 +22,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?furCountryLabel = setLangTag("Slovenie", "fur")
   LET ?shCountryLabel = setLangTag("Slovenija", "sh")
   LET ?shcyrlCountryLabel = setLangTag("Словениjа", "sh-Cyrl")
+  LET ?shglagCountryLabel = setLangTag("Ⱄⰾⱁⰲⰵⱀⰹⰻⰰ", "sh-Glag")
+  LET ?sharabCountryLabel = setLangTag("آياٖىنەوۉلس", "sh-Arab")
 
 
   LET ?slLabel = setLangTag(?region, "sl")
@@ -104,6 +106,8 @@ CONSTRUCT {
                skos:prefLabel ?vecCountryLabel ;
                skos:prefLabel ?shCountryLabel ;
                skos:prefLabel ?shcyrlCountryLabel ;
+               skos:prefLabel ?shglagCountryLabel ;
+               skos:prefLabel ?sharabCountryLabel ;
                skos:prefLabel ?furCountryLabel .
   
   ?nuts3Res a skos:Concept;
