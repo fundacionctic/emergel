@@ -1,0 +1,194 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/NATOWaterBodies/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/NATOWaterBodies/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#>
+PREFIX emergelCore: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX dbpedia: <http://dbpedia.org/resource/>
+
+LET ?NATOPublisher = resource("STANDARDIZATION_ORGANIZATION_NATO",emergelModules)
+
+
+FOR ?rowId IN rows FILTER matches(?rowId, "[0-9]+[a-zA-Z]*") //Ocean Level
+    MATCH [?NATOOceanCode,?oceanLabel] IN horizontal 
+    LET ?oceanResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOOceanCode),emergelModules)
+    LET ?oceanCodeResource = resource(concat("NATO_STANAG_WATER_BODIES_CODE_",?NATOOceanCode), emergelModules)
+
+    /*Ocean with an extra division  */
+    FOR ?division in rows STARTS AT 2 RIGHT OF ?rowId FILTER matches(?division, "[0-9]+[a-zA-Z]*")
+      MATCH [?NATOOceanDivisionCode,?oceanDivisionLabel] IN horizontal 
+      LET ?oceanDivResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOOceanDivisionCode),emergelModules)
+      LET ?oceanDivCodeResource = resource(concat("NATO_STANAG_WATER_BODIES_CODE_",?NATOOceanDivisionCode), emergelModules)
+    
+      /*Subdivision of the extra division*/
+      FOR ?geoDiv in rows STARTS AT 2 RIGHT OF ?division FILTER matches(?geoDiv, "[0-9]+[a-zA-Z]*")
+        MATCH [?NATOWaterDivisionCode,?waterDivisionLabel] IN horizontal 
+        LET ?waterSubDivResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterDivisionCode),emergelModules)
+        LET ?waterDivCodeResource = resource(concat("NATO_STANAG_WATER_BODIES_CODE_",?NATOWaterDivisionCode), emergelModules)
+        
+    /*Sea*/
+    FOR ?sea in rows STARTS AT 2 RIGHT OF ?geoDiv FILTER matches(?sea, "[0-9]+[a-zA-Z]*")
+          MATCH [?NATOseaCode,?seaLabel] IN horizontal 
+          LET ?seaCodeResource = resource(concat("NATO_STANAG_WATER_BODIES_CODE_",?NATOseaCode), emergelModules)
+          LET ?seaResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOseaCode),emergelModules)
+        
+        /*sea subdivision*/
+    FOR ?waterSubDiv in rows STARTS AT 2 RIGHT OF ?sea FILTER matches(?waterSubDiv, "[0-9]+[a-zA-Z]*")
+        MATCH [?NATOseaSubDivisionCode,?seaSubDivisionLabel] IN horizontal
+          LET ?seaSubDivisionCodeResource = resource(concat("NATO_STANAG_WATER_BODIES_CODE_",?NATOseaSubDivisionCode), emergelModules)
+          LET ?seaSubDivisionResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOseaSubDivisionCode),emergelModules)
+      
+      /*small water subdivision*/
+      FOR ?smallWaterDiv in rows STARTS AT 2 RIGHT OF ?waterSubDiv FILTER matches(?smallWaterDiv, "[0-9]+[a-zA-Z]*")
+          MATCH [?NATOSmallWaterSubDivisionCode,?SmallWaterSubDivisionLabel] IN horizontal 
+          LET ?smallWaterDivResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOSmallWaterSubDivisionCode),emergelModules)
+          LET ?smallWaterDivCodeResource = resource(concat("NATO_STANAG_WATER_BODIES_CODE_",?NATOSmallWaterSubDivisionCode), emergelModules)
+        
+        
+
+
+CONSTRUCT{
+  emergelModules:NATOSTANAGWaterBodiesCodeList a emergelModules:GeographicalArea ;
+                                       skos:prefLabel "NATO STANAG region codes" ;
+                                       rdfs:label "NATO STANAG region codes" ;
+                                       dct:publisher ?NATOPublisher.  
+  
+  emergelModules:NATOSTANAGWaterBodies a emergelModules:GeographicalArea ;
+                                       skos:prefLabel "UN macro geographical (continental) regions & geographical sub-regions"@en ;
+                                       rdfs:label "UN macro geographical (continental) regions & geographical sub-regions"@en ;
+                                       skos:prefLabel "Régions & sub-régions macro-géographiques (continentales) selon Nations Unies"@fr ;
+                                       rdfs:label "Régions & sub-régions macro-géographiques (continentales) selon Nations Unies"@fr ;
+                                       skos:prefLabel "Regions & sub-regions macro-geogràfiques (continentals) segons Nacions Unides"@ca ;
+                                       rdfs:label "Regions & sub-regions macro-geogràfiques (continentals) segons Nacions Unides"@ca ;
+                                       skos:prefLabel "Regiões e sub-regiões macro-geográficas (continentais) segundo Nações Unides"@pt ;
+                                       rdfs:label "Regiões e sub-regiões macro-geográficas (continentais) segundo Nações Unides"@pt ;
+                                       dct:publisher ?NATOPublisher.    
+}
+
+CONSTRUCT{
+  ?oceanResource emergelCore:hasCode ?oceanCodeResource ;
+                           skos:inScheme emergelModules:NATOSTANAGWaterBodies ;
+                           skos:prefLabel ?oceanLabel ;
+                           rdfs:label ?oceanLabel ;
+                           a skos:Concept .
+  
+    ?oceanCodeResource a skos:Concept ;
+                           skos:inScheme emergelModules:NATOSTANAGWaterBodiesCodeList ;
+                           skos:prefLabel  ?NATOOceanCode;
+                           rdfs:label ?NATOOceanCode ;
+                           emergelCore:codeOf ?oceanResource . 
+}
+
+/*Ocean Division level relations*/
+CONSTRUCT{
+    ?oceanDivResource emergelCore:hasCode ?oceanDivCodeResource ;
+                          skos:inScheme emergelModules:NATOSTANAGWaterBodies ;
+                          skos:prefLabel ?oceanDivisionLabel ;
+                          rdfs:label ?oceanDivisionLabel ;
+                          a skos:Concept .
+  
+    ?oceanDivCodeResource a skos:Concept ;
+                              skos:inScheme emergelModules:NATOSTANAGWaterBodiesCodeList ;
+                              skos:prefLabel  ?NATOOceanDivisionCode;
+                              rdfs:label ?NATOOceanDivisionCode ;
+                              emergelCore:codeOf ?oceanDivResource.
+}
+
+CONSTRUCT{
+    ?oceanDivResource skos:broader ?oceanResource .
+    ?oceanResource skos:narrower ?oceanDivResource .
+
+}
+/*water Division level relations*/
+
+CONSTRUCT{
+    ?waterSubDivResource emergelCore:hasCode ?waterDivCodeResource ;
+                             skos:inScheme emergelModules:NATOSTANAGWaterBodies ;
+                             skos:prefLabel ?waterDivisionLabel ;
+                             rdfs:label ?waterDivisionLabel ;
+                             a skos:Concept .
+  
+    ?waterDivCodeResource a skos:Concept ;
+                                skos:inScheme emergelModules:NATOSTANAGWaterBodiesCodeList ;
+                                skos:prefLabel  ?NATOWaterDivisionCode;
+                                rdfs:label ?NATOWaterDivisionCode ;
+                                emergelCore:codeOf ?waterSubDivResource.
+}
+
+CONSTRUCT{
+    ?waterSubDivResource skos:broader ?oceanDivResource .
+    ?oceanDivResource skos:narrower ?waterSubDivResource .
+
+}
+
+/*sea Division level relations*/
+
+CONSTRUCT{
+    ?seaResource emergelCore:hasCode ?seaCodeResource ;
+                             skos:inScheme emergelModules:NATOSTANAGWaterBodies ;
+                             skos:prefLabel ?seaLabel ;
+                             rdfs:label ?seaLabel ;
+                             a skos:Concept .
+  
+    ?seaCodeResource a skos:Concept ;
+                                skos:inScheme emergelModules:NATOSTANAGWaterBodiesCodeList ;
+                                skos:prefLabel  ?NATOseaCode;
+                                rdfs:label ?NATOseaCode ;
+                                emergelCore:codeOf ?seaResource.
+}
+
+CONSTRUCT{
+    ?seaResource skos:broader ?waterSubDivResource .
+    ?waterSubDivResource skos:narrower ?seaResource .
+
+}
+
+/*sea subdivision level relations*/
+
+CONSTRUCT{
+    ?seaSubDivisionResource emergelCore:hasCode ?seaSubDivisionCodeResource ;
+                             skos:inScheme emergelModules:NATOSTANAGWaterBodies ;
+                             skos:prefLabel ?seaSubDivisionLabel ;
+                             rdfs:label ?seaSubDivisionLabel ;
+                             a skos:Concept .
+  
+    ?seaSubDivisionCodeResource a skos:Concept ;
+                                skos:inScheme emergelModules:NATOSTANAGWaterBodiesCodeList ;
+                                skos:prefLabel  ?NATOseaSubDivisionCode;
+                                rdfs:label ?NATOseaSubDivisionCode ;
+                                emergelCore:codeOf ?seaSubDivisionResource.
+}
+
+CONSTRUCT{
+    ?seaSubDivisionResource skos:broader ?seaResource .
+    ?seaResource skos:narrower ?seaSubDivisionResource .
+
+}
+
+/*small water division level relations*/
+
+CONSTRUCT{
+    ?smallWaterDivResource emergelCore:hasCode ?smallWaterDivCodeResource ;
+                             skos:inScheme emergelModules:NATOSTANAGWaterBodies ;
+                             skos:prefLabel ?SmallWaterSubDivisionLabel ;
+                             rdfs:label ?SmallWaterSubDivisionLabel ;
+                             a skos:Concept .
+  
+    ?smallWaterDivCodeResource a skos:Concept ;
+                                skos:inScheme emergelModules:NATOSTANAGWaterBodiesCodeList ;
+                                skos:prefLabel  ?NATOSmallWaterSubDivisionCode;
+                                rdfs:label ?NATOSmallWaterSubDivisionCode ;
+                                emergelCore:codeOf ?smallWaterDivResource.
+}
+
+CONSTRUCT{
+    ?smallWaterDivResource skos:broader ?seaSubDivisionResource .
+    ?seaSubDivisionResource skos:narrower ?smallWaterDivResource .
+
+}
