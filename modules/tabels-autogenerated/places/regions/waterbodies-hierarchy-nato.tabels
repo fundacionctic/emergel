@@ -55,19 +55,19 @@ FOR ?rowId IN rows FILTER matches(?rowId, "[0-9]+[a-zA-Z]*") //Ocean Level
 
 CONSTRUCT{
   emergelModules:NATOSTANAGWaterBodiesCodeList a emergelModules:GeographicalArea ;
-                                       skos:prefLabel "NATO STANAG region codes" ;
-                                       rdfs:label "NATO STANAG region codes" ;
+                                       skos:prefLabel "NATO STANAG oceanic & sea region codes" ;
+                                       rdfs:label "NATO STANAG oceanic & sea region codes" ;
                                        dct:publisher ?NATOPublisher.  
   
   emergelModules:NATOSTANAGWaterBodies a emergelModules:GeographicalArea ;
-                                       skos:prefLabel "UN macro geographical (continental) regions & geographical sub-regions"@en ;
-                                       rdfs:label "UN macro geographical (continental) regions & geographical sub-regions"@en ;
-                                       skos:prefLabel "Régions & sub-régions macro-géographiques (continentales) selon Nations Unies"@fr ;
-                                       rdfs:label "Régions & sub-régions macro-géographiques (continentales) selon Nations Unies"@fr ;
-                                       skos:prefLabel "Regions & sub-regions macro-geogràfiques (continentals) segons Nacions Unides"@ca ;
-                                       rdfs:label "Regions & sub-regions macro-geogràfiques (continentals) segons Nacions Unides"@ca ;
-                                       skos:prefLabel "Regiões e sub-regiões macro-geográficas (continentais) segundo Nações Unides"@pt ;
-                                       rdfs:label "Regiões e sub-regiões macro-geográficas (continentais) segundo Nações Unides"@pt ;
+                                       skos:prefLabel "NATO STANAG Water bodies (9th edition)"@en ;
+                                       rdfs:label "NATO STANAG Water bodies (9th edition)"@en ;
+                                       skos:prefLabel "Étendues d'eau du STANAG de l'OTAN (9.ª éd.)"@fr ;
+                                       rdfs:label "Étendues d'eau du STANAG de l'OTAN (9.ª éd.)"@fr ;
+                                       skos:prefLabel "Cossos d'aigua de l'STANAG de l'OTAN (9.ª ed.)"@ca ;
+                                       rdfs:label "Cossos d'aigua de l'STANAG de l'OTAN (9.ª ed.)"@ca ;
+                                       skos:prefLabel "Corpos de água do STANAG da OTAN (9.ª ed.)"@pt ;
+                                       rdfs:label "Corpos de água do STANAG da OTAN (9.ª ed.)"@pt ;
                                        dct:publisher ?NATOPublisher.    
 }
 
