@@ -140,7 +140,16 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?euLangLabel = setLangTag(?eu, "eu")
     ;
     WHEN not matches(?br,"") DO
-      LET ?brLangLabel = setLangTag(?br, "br")                              
+      LET ?brLangLabel = setLangTag(?br, "br")      
+    ;
+    WHEN not matches(?lij,"") DO
+      LET ?lijLangLabel = setLangTag(?lij, "lij")     
+    ;
+    WHEN not matches(?da,"") DO
+      LET ?daLangLabel = setLangTag(?da, "da")  
+    ;
+    WHEN not matches(?ru,"") DO
+      LET ?ruLangLabel = setLangTag(?ru, "ru")                                      
      } 
 
 CONSTRUCT {
@@ -341,4 +350,19 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?NATOWaterbodyResource skos:prefLabel ?brLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?lijLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?daLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?ruLangLabel .
 }
