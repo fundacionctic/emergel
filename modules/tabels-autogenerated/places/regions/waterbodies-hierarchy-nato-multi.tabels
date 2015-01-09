@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?NATOWaterbodyCode,?en,?note,?enalt1,?enalt2,?enalt3,?enalt4,?fr,?fralt1,?fralt2,?de,?dealt1,?dealt2,?dealt3,?pt,?ptalt1,?ptalt2,?ptalt3,?es,?esalt1,?esalt2,?esalt3,?esalt4,?ca,?caalt1,?caalt2,?caalt3,?it,?italt1,?italt2,?italt3,?ar,?el,?co,?coalt1,?sc,?scalt1,?oc,?hr,?hralt1,?sh,?shalt1] IN horizontal 
+    MATCH [?NATOWaterbodyCode,?en,?note,?enalt1,?enalt2,?enalt3,?enalt4,?fr,?fralt1,?fralt2,?de,?dealt1,?dealt2,?dealt3,?pt,?ptalt1,?ptalt2,?ptalt3,?es,?esalt1,?esalt2,?esalt3,?esalt4,?ca,?caalt1,?caalt2,?caalt3,?it,?italt1,?italt2,?italt3,?ar,?el,?co,?coalt1,?sc,?scalt1,?oc,?hr,?hralt1,?sh,?shalt1,?eu,?br] IN horizontal 
     
   LET ?NATOWaterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
   LET ?enLangLabel = setLangTag(?en, "en")
@@ -103,6 +103,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     WHEN not matches(?italt2,"") DO
       LET ?italt2LangLabel = setLangTag(?italt2, "it") 
     ;
+    WHEN not matches(?italt3,"") DO
+      LET ?italt3LangLabel = setLangTag(?italt3, "it")       
+    ;
     WHEN not matches(?ar,"") DO
       LET ?arLangLabel = setLangTag(?ar, "ar")  
     ;
@@ -131,7 +134,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?shLangLabel = setLangTag(?sh, "sh")  
     ;
     WHEN not matches(?shalt1,"") DO
-      LET ?shalt1LangLabel = setLangTag(?shalt1, "sh")                           
+      LET ?shalt1LangLabel = setLangTag(?shalt1, "sh")   
+    ;
+    WHEN not matches(?eu,"") DO
+      LET ?euLangLabel = setLangTag(?eu, "eu")
+    ;
+    WHEN not matches(?br,"") DO
+      LET ?brLangLabel = setLangTag(?br, "br")                              
      } 
 
 CONSTRUCT {
@@ -322,4 +331,14 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?NATOWaterbodyResource skos:altLabel ?shalt1LangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?euLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?brLangLabel .
 }
