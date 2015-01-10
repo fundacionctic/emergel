@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?NATOWaterbodyCode,?en,?note,?enalt1,?enalt2,?enalt3,?enalt4,?fr,?fralt1,?fralt2,?de,?dealt1,?dealt2,?dealt3,?pt,?ptalt1,?ptalt2,?ptalt3,?es,?esalt1,?esalt2,?esalt3,?esalt4,?ca,?caalt1,?caalt2,?caalt3,?it,?italt1,?italt2,?italt3,?ar,?el,?co,?coalt1,?sc,?scalt1,?oc,?hr,?hralt1,?sh,?shalt1,?eu,?br,?lij,?da,?ru] IN horizontal 
+    MATCH [?NATOWaterbodyCode,?en,?note,?enalt1,?enalt2,?enalt3,?enalt4,?fr,?fralt1,?fralt2,?de,?dealt1,?dealt2,?dealt3,?pt,?ptalt1,?ptalt2,?ptalt3,?es,?esalt1,?esalt2,?esalt3,?esalt4,?ca,?caalt1,?caalt2,?caalt3,?it,?italt1,?italt2,?italt3,?ar,?el,?co,?coalt1,?sc,?scalt1,?oc,?hr,?hralt1,?sh,?shalt1,?eu,?br,?lij,?da,?ru,?kw,?nrm,?pcd,?cy,?fo] IN horizontal 
     
   LET ?NATOWaterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
   LET ?enLangLabel = setLangTag(?en, "en")
@@ -149,7 +149,22 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?daLangLabel = setLangTag(?da, "da")  
     ;
     WHEN not matches(?ru,"") DO
-      LET ?ruLangLabel = setLangTag(?ru, "ru")                                      
+      LET ?ruLangLabel = setLangTag(?ru, "ru")  
+    ;
+    WHEN not matches(?kw,"") DO
+      LET ?kwLangLabel = setLangTag(?kw, "kw") 
+    ;
+    WHEN not matches(?nrm,"") DO
+      LET ?nrmLangLabel = setLangTag(?nrm, "nrm") 
+    ;
+    WHEN not matches(?pcd,"") DO
+      LET ?pcdLangLabel = setLangTag(?pcd, "pcd")  
+    ;
+    WHEN not matches(?cy,"") DO
+      LET ?cyLangLabel = setLangTag(?cy, "cy")   
+    ;
+    WHEN not matches(?fo,"") DO
+      LET ?foLangLabel = setLangTag(?fo, "fo")                   
      } 
 
 CONSTRUCT {
@@ -365,4 +380,29 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?NATOWaterbodyResource skos:prefLabel ?ruLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?kwLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?nrmLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?pcdLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?cyLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?foLangLabel .
 }
