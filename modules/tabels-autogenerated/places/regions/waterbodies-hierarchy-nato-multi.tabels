@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?NATOWaterbodyCode,?en,?note,?enalt1,?enalt2,?enalt3,?enalt4,?fr,?fralt1,?fralt2,?de,?dealt1,?dealt2,?dealt3,?pt,?ptalt1,?ptalt2,?ptalt3,?es,?esalt1,?esalt2,?esalt3,?esalt4,?ca,?caalt1,?caalt2,?caalt3,?it,?italt1,?italt2,?italt3,?ar,?el,?co,?coalt1,?sc,?scalt1,?oc,?hr,?hralt1,?sh,?shalt1,?eu,?br,?lij,?da,?ru,?kw,?nrm,?pcd,?cy,?fo,?sq,?he,?nl,?is,?fy,?frr,?ast,?gl,?no,?sv] IN horizontal 
+    MATCH [?NATOWaterbodyCode,?en,?note,?enalt1,?enalt2,?enalt3,?enalt4,?fr,?fralt1,?fralt2,?de,?dealt1,?dealt2,?dealt3,?pt,?ptalt1,?ptalt2,?ptalt3,?es,?esalt1,?esalt2,?esalt3,?esalt4,?ca,?caalt1,?caalt2,?caalt3,?it,?italt1,?italt2,?italt3,?ar,?el,?co,?coalt1,?sc,?scalt1,?oc,?hr,?hralt1,?sh,?shalt1,?eu,?br,?lij,?da,?ru,?kw,?nrm,?pcd,?cy,?fo,?sq,?he,?nl,?is,?fy,?frr,?ast,?gl,?no,?sv,?fu,?eml,?vec,?nap,?scn] IN horizontal 
     
   LET ?NATOWaterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
   LET ?enLangLabel = setLangTag(?en, "en")
@@ -194,7 +194,22 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?noLangLabel = setLangTag(?no, "no") 
     ;
     WHEN not matches(?sv,"") DO
-      LET ?svLangLabel = setLangTag(?sv, "sv")                                                                           
+      LET ?svLangLabel = setLangTag(?sv, "sv")  
+    ;
+    WHEN not matches(?fu,"") DO
+      LET ?fuLangLabel = setLangTag(?fu, "fu")   
+    ;
+    WHEN not matches(?eml,"") DO
+      LET ?emlLangLabel = setLangTag(?eml, "eml") 
+    ;
+    WHEN not matches(?vec,"") DO
+      LET ?vecLangLabel = setLangTag(?vec, "vec")
+    ;
+    WHEN not matches(?nap,"") DO
+      LET ?napLangLabel = setLangTag(?nap, "nap")
+    ;
+    WHEN not matches(?scn,"") DO
+      LET ?scnLangLabel = setLangTag(?scn, "scn")                                                                                                         
      } 
 
 CONSTRUCT {
@@ -485,4 +500,29 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?NATOWaterbodyResource skos:prefLabel ?svLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?fuLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?emlLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?vecLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?napLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?scnLangLabel .
 }
