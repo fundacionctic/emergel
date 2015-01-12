@@ -1,0 +1,93 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/worldContinentsMultilingLabels/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/worldContinentsMultilingLabels/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?en,?fr,?de,?ca,?es,?it,?pt,?ru,?ar,?el] IN horizontal 
+    
+  LET ?continentCodeResource = resource(concat("UN_M49_REGION_CODE_",?UNContinentCode), emergelModules)
+  LET ?enLangLabel = setLangTag(?en, "en")
+  
+
+  { 
+    WHEN not matches(?fr,"") DO
+      LET ?frLangLabel = setLangTag(?fr, "fr")  
+    ;
+    WHEN not matches(?de,"") DO
+      LET ?deLangLabel = setLangTag(?de, "de")  
+    ;
+    WHEN not matches(?ca,"") DO
+      LET ?caLangLabel = setLangTag(?ca, "ca")
+    ;
+    WHEN not matches(?es,"") DO
+      LET ?esLangLabel = setLangTag(?es, "es") 
+    ;
+    WHEN not matches(?it,"") DO
+      LET ?itLangLabel = setLangTag(?it, "it")   
+    ;
+    WHEN not matches(?pt,"") DO
+      LET ?ptLangLabel = setLangTag(?pt, "pt")    
+    ;
+    WHEN not matches(?ru,"") DO
+      LET ?ruLangLabel = setLangTag(?ru, "ru")
+    ;
+    WHEN not matches(?ar,"") DO
+      LET ?arLangLabel = setLangTag(?ar, "ar")
+    ;
+    WHEN not matches(?el,"") DO
+      LET ?elLangLabel = setLangTag(?el, "el")
+    }
+
+CONSTRUCT {
+  
+  ?ISOResource skos:prefLabel ?frLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?ISOResource skos:prefLabel ?deLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?ISOResource skos:prefLabel ?caLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?ISOResource skos:prefLabel ?esLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?ISOResource skos:prefLabel ?itLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?ISOResource skos:prefLabel ?ptLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?ISOResource skos:prefLabel ?ruLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?ISOResource skos:prefLabel ?arLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?ISOResource skos:prefLabel ?elLangLabel .
+}
