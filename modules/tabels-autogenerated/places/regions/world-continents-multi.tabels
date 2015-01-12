@@ -12,13 +12,16 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?en,?fr,?de,?ca,?es,?it,?pt,?ru,?ar,?el] IN horizontal 
+    MATCH [?ISOCode,?en,?enalt,?fr,?de,?ca,?es,?it,?pt,?ru,?ar,?el] IN horizontal 
     
   LET ?continentCodeResource = resource(concat("UN_M49_REGION_CODE_",?UNContinentCode), emergelModules)
   LET ?enLangLabel = setLangTag(?en, "en")
   
 
   { 
+    WHEN not matches(?enalt,"") DO
+      LET ?enaltLangLabel = setLangTag(?enalt, "en")  
+    ;  
     WHEN not matches(?fr,"") DO
       LET ?frLangLabel = setLangTag(?fr, "fr")  
     ;
@@ -49,45 +52,50 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 CONSTRUCT {
   
-  ?ISOResource skos:prefLabel ?frLangLabel .
+  ?continentCodeResource skos:altLabel ?enaltLangLabel .
 }
 
 CONSTRUCT {
   
-  ?ISOResource skos:prefLabel ?deLangLabel .
+  ?continentCodeResource skos:prefLabel ?frLangLabel .
 }
 
 CONSTRUCT {
   
-  ?ISOResource skos:prefLabel ?caLangLabel .
+  ?continentCodeResource skos:prefLabel ?deLangLabel .
 }
 
 CONSTRUCT {
   
-  ?ISOResource skos:prefLabel ?esLangLabel .
+  ?continentCodeResource skos:prefLabel ?caLangLabel .
 }
 
 CONSTRUCT {
   
-  ?ISOResource skos:prefLabel ?itLangLabel .
+  ?continentCodeResource skos:prefLabel ?esLangLabel .
 }
 
 CONSTRUCT {
   
-  ?ISOResource skos:prefLabel ?ptLangLabel .
+  ?continentCodeResource skos:prefLabel ?itLangLabel .
 }
 
 CONSTRUCT {
   
-  ?ISOResource skos:prefLabel ?ruLangLabel .
+  ?continentCodeResource skos:prefLabel ?ptLangLabel .
 }
 
 CONSTRUCT {
   
-  ?ISOResource skos:prefLabel ?arLangLabel .
+  ?continentCodeResource skos:prefLabel ?ruLangLabel .
 }
 
 CONSTRUCT {
   
-  ?ISOResource skos:prefLabel ?elLangLabel .
+  ?continentCodeResource skos:prefLabel ?arLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?continentCodeResource skos:prefLabel ?elLangLabel .
 }
