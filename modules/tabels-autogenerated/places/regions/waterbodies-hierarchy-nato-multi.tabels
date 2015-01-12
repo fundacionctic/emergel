@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?NATOWaterbodyCode,?en,?note,?enalt1,?enalt2,?enalt3,?enalt4,?fr,?fralt1,?fralt2,?de,?dealt1,?dealt2,?dealt3,?pt,?ptalt1,?ptalt2,?ptalt3,?es,?esalt1,?esalt2,?esalt3,?esalt4,?ca,?caalt1,?caalt2,?caalt3,?it,?italt1,?italt2,?italt3,?ar,?el,?co,?coalt1,?sc,?scalt1,?oc,?hr,?hralt1,?sh,?shalt1,?eu,?br,?lij,?da,?ru,?kw,?nrm,?pcd,?cy,?fo,?sq,?he,?nl,?is,?fy,?frr,?ast,?gl,?no,?sv,?fu,?eml,?vec,?nap,?scn,?ga,?gv,?sco,?gd,?ko,?ja,?zh] IN horizontal 
+    MATCH [?NATOWaterbodyCode,?en,?note,?enalt1,?enalt2,?enalt3,?enalt4,?fr,?fralt1,?fralt2,?de,?dealt1,?dealt2,?dealt3,?pt,?ptalt1,?ptalt2,?ptalt3,?es,?esalt1,?esalt2,?esalt3,?esalt4,?ca,?caalt1,?caalt2,?caalt3,?it,?italt1,?italt2,?italt3,?ar,?el,?co,?coalt1,?sc,?scalt1,?oc,?hr,?hralt1,?sh,?shalt1,?eu,?br,?lij,?da,?ru,?kw,?nrm,?pcd,?cy,?fo,?sq,?he,?nl,?is,?fy,?frr,?ast,?gl,?no,?sv,?fu,?eml,?vec,?nap,?scn,?ga,?gv,?sco,?gd,?ko,?ja,?zh,?tr,?et,?lt,?lv,?csb] IN horizontal 
     
   LET ?NATOWaterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
   LET ?enLangLabel = setLangTag(?en, "en")
@@ -230,7 +230,25 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?jaLangLabel = setLangTag(?ja, "ja") 
     ;
     WHEN not matches(?zh,"") DO
-      LET ?zhLangLabel = setLangTag(?zh, "zh")                                                                                                                                                
+      LET ?zhLangLabel = setLangTag(?zh, "zh")   
+    ;
+    WHEN not matches(?tr,"") DO
+      LET ?trLangLabel = setLangTag(?tr, "tr") 
+    ;
+    WHEN not matches(?pl,"") DO
+      LET ?plLangLabel = setLangTag(?pl, "pl")  
+    ;
+    WHEN not matches(?et,"") DO
+      LET ?etLangLabel = setLangTag(?et, "et") 
+     ;
+    WHEN not matches(?lt,"") DO
+      LET ?ltLangLabel = setLangTag(?lt, "lt")  
+    ;
+    WHEN not matches(?lv,"") DO
+      LET ?lvLangLabel = setLangTag(?lv, "lv") 
+    ;
+    WHEN not matches(?csb,"") DO
+      LET ?csbLangLabel = setLangTag(?csb, "csb")                                                                                                                                                                               
      } 
 
 CONSTRUCT {
@@ -581,4 +599,34 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?NATOWaterbodyResource skos:prefLabel ?zhLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?trLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?plLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?etLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?ltLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?lvLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?csbLangLabel .
 }
