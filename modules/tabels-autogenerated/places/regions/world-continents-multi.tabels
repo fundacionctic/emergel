@@ -13,9 +13,9 @@ PREFIX dbpedia: <http://dbpedia.org/resource/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?continentLabel,?en,?enalt,?fr,?de,?ca,?es,?it,?pt,?ru,?ar,?el] IN horizontal 
+    MATCH [?code,?en,?enalt,?fr,?de,?ca,?es,?it,?pt,?ru,?ar,?el] IN horizontal 
     
-  LET ?continentResource = resource(replace(?continentLabel," ","_"),dbpedia)
+  LET ?continentResource = resource(replace(?en," ","_"),dbpedia)
   LET ?enLangLabel = setLangTag(?en, "en")
   
 
@@ -53,50 +53,50 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 CONSTRUCT {
   
-  ?continentLabel skos:altLabel ?enaltLangLabel .
+  ?continentResource skos:altLabel ?enaltLangLabel .
 }
 
 CONSTRUCT {
   
-  ?continentLabel skos:prefLabel ?frLangLabel .
+  ?continentResource skos:prefLabel ?frLangLabel .
 }
 
 CONSTRUCT {
   
-  ?continentLabel skos:prefLabel ?deLangLabel .
+  ?continentResource skos:prefLabel ?deLangLabel .
 }
 
 CONSTRUCT {
   
-  ?continentLabel skos:prefLabel ?caLangLabel .
+  ?continentResource skos:prefLabel ?caLangLabel .
 }
 
 CONSTRUCT {
   
-  ?continentLabel skos:prefLabel ?esLangLabel .
+  ?continentResource skos:prefLabel ?esLangLabel .
 }
 
 CONSTRUCT {
   
-  ?continentLabel skos:prefLabel ?itLangLabel .
+  ?continentResource skos:prefLabel ?itLangLabel .
 }
 
 CONSTRUCT {
   
-  ?continentLabel skos:prefLabel ?ptLangLabel .
+  ?continentResource skos:prefLabel ?ptLangLabel .
 }
 
 CONSTRUCT {
   
-  ?continentLabel skos:prefLabel ?ruLangLabel .
+  ?continentResource skos:prefLabel ?ruLangLabel .
 }
 
 CONSTRUCT {
   
-  ?continentLabel skos:prefLabel ?arLangLabel .
+  ?continentResource skos:prefLabel ?arLangLabel .
 }
 
 CONSTRUCT {
   
-  ?continentLabel skos:prefLabel ?elLangLabel .
+  ?continentResource skos:prefLabel ?elLangLabel .
 }
