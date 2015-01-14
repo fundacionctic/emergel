@@ -23,6 +23,9 @@ FOR ?rowId IN rows
   LET ?code12Res = resource(concat("SI_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code13Res = resource(concat("PL_FIREBRIGADE_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code14Res = resource(concat("PL_MILITARY_POLICE_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code15Res = resource(concat("CA_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code16Res = resource(concat("US_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
+  LET ?code17Res = resource(concat("AU_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)  
   LET ?symbolLabel = setLangTag(concat("Belgian symbol for ", ?ConceptName), "en")
   LET ?conceptLabel = setLangTag(?ConceptName, "nl")
   LET ?conceptLabelFR = setLangTag(?ConceptNameFR, "fr")
@@ -65,6 +68,9 @@ CONSTRUCT{
              skos:exactMatch ?code12Res ;
              skos:exactMatch ?code13Res ;
              skos:exactMatch ?code14Res ;
+             skos:exactMatch ?code15Res ;
+             skos:exactMatch ?code16Res ;
+             skos:exactMatch ?code17Res ;
              skos:prefLabel ?conceptLabel ;
              skos:prefLabel ?conceptLabelFR .
              
