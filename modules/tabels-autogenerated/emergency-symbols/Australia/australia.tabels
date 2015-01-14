@@ -29,6 +29,8 @@ FOR ?rowId IN rows
   LET ?symbolLabel = setLangTag(concat("US symbol for ", ?ConceptName), "en")
   LET ?conceptLabel = setLangTag(?ConceptName, "en")
   LET ?engLabel = setLangTag(?LabelUK, "en")
+    WHEN not matches(?Description,"") DO
+    LET ?descLabel = ?Description
 
 
 CONSTRUCT{

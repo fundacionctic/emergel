@@ -30,6 +30,8 @@ FOR ?rowId IN rows
   LET ?conceptLabel = setLangTag(?ConceptName, "en")
   LET ?conceptLabelFR = setLangTag(?ConceptNameFR, "fr")
   LET ?engLabel = setLangTag(?LabelUK, "en")
+    WHEN not matches(?Description,"") DO
+    LET ?descLabel = ?Description
 
 
 CONSTRUCT{
