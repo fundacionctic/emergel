@@ -6,7 +6,7 @@ PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/>
 
 FOR ?rowId IN rows
-    MATCH [?ConceptName,?ConceptID,?Description,?URI,?URIalt,?LabelDE,?LabelNL,?LabelUK,?ConceptNameFR,?LabelFR,?Label,?Class1,?Class2,?Class3,?Class4,?Class5,?Class6] IN horizontal 
+    MATCH [?ConceptName,?ConceptID,?Description,?URI,?LabelDE,?LabelNL,?LabelUK,?ConceptNameFR,?LabelFR,?Label,?Class1,?Class2,?Class3,?Class4,?Class5,?Class6] IN horizontal 
   LET ?symbolRes = resource(?URI,symbol)
   LET ?conceptRes = resource(concat("AU_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code1Res = resource(concat("NL_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
@@ -30,14 +30,6 @@ FOR ?rowId IN rows
   LET ?conceptLabel = setLangTag(?ConceptName, "en")
   LET ?engLabel = setLangTag(?LabelUK, "en")
 
-  {
-  WHEN not matches(?Description,"") DO
-    LET ?descLabel = ?Description
-  ;
-
-  WHEN not matches (?URIalt,"") DO
-  LET ?symbolResAlt = resource(?URIalt,symbol)
-  }
 
 CONSTRUCT{
   emergelModules:AUEmergencySymbol a emergelModules:EmergencySymbol;
@@ -84,15 +76,4 @@ CONSTRUCT{
              skos:inScheme emergelModules:AUEmergencySymbol ;
              rdfs:label ?symbolLabel ;
              skos:prefLabel ?symbolLabel .
-}
-
-CONSTRUCT{
-  ?symbolResAlt a emergel:Symbol ;
-             skos:inScheme emergelModules:AUEmergencySymbol ;
-             rdfs:label ?symbolLabel ;
-             skos:prefLabel ?symbolLabel .
-}
-
-CONSTRUCT{
-  ?conceptRes emergel:altStyle ?symbolResAlt .     
 }
