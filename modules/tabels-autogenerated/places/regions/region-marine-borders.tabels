@@ -19,7 +19,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
    WHEN not matches(?coastLine1,"") DO
     LET ?NATOcoastLine = resource(concat(substring-before(?coastLine1,"-"),"_DIVISION_LEVEL_1_",replace(?coastLine1,"-","_")),emergelModules);
    WHEN not matches(?coastLine2,"") DO
-    LET ?NATOcoastLine = resource(concat(substring-before(?coastLine2,"-"),"_DIVISION_LEVEL_2_",replace(?coastLine2,"-","_")),emergelModules);                               
+    LET ?NATOcoastLine = resource(concat(substring-before(?coastLine2,"-"),"_DIVISION_LEVEL_2_",replace(?coastLine2,"-","_")),emergelModules)                              
   }
 
 
