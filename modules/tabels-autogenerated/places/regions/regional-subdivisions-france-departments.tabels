@@ -10,6 +10,7 @@ PREFIX emergelModules: <http://purl.org/emergel/modules#>
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 PREFIX inseeRegion: <http://id.insee.fr/geo/departement/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
@@ -33,8 +34,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?frpLangLabel = setLangTag(?frplabel, "frp")
     LET ?nlLangLabel = setLangTag(?nllabel, "nl")
     LET ?ocLangLabel = setLangTag(?oclabel, "oc")
-  LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
-    LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
+    
+    LET ?nut2Res = resource(?nuts2, nuts)
+    LET ?nut3Res = resource(?nuts3, nuts)
+
 
 {
     WHEN not matches(?gswlabel,"") DO
