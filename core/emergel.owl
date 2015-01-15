@@ -334,6 +334,17 @@
         <rdfs:domain rdf:resource="&skos;Concept"/>
         <rdfs:range rdf:resource="&skos;Concept"/>
     </owl:ObjectProperty>
+
+
+
+    <!-- http://purl.org/emergel/core#coastLine -->
+
+    <owl:ObjectProperty rdf:about="&purl;emergel/core#coastLine">
+        <rdfs:label xml:lang="en">coast line</rdfs:label>
+        <rdfs:comment xml:lang="en">a territory owns a coast line with a body of water</rdfs:comment>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+        <rdfs:range rdf:resource="&skos;Concept"/>
+    </owl:ObjectProperty>
     
 
 
