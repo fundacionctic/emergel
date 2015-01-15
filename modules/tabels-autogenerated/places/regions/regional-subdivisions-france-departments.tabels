@@ -14,7 +14,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?departmentCode,?codeINSEE,?region,?regionCode,?ISOCode,?nuts1,?nuts2,?nuts3,?brlabel,?calabel,?colabel,?delabel,?eulabel,?frplabel,?gswlabel,?nllabel,?oclabel,?mglabel,?swblabel,?rcflabel,?enlabel] IN horizontal 
+    MATCH [?departmentCode,?codeINSEE,?region,?regionCode,?ISOCode,?nuts1,?nuts2,?nuts3,?brlabel,?calabel,?colabel,?delabel,?eulabel,?frplabel,?gswlabel,?nllabel,?oclabel,?mglabel,?swblabel,?rcflabel,?enlabel,?pcdlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("FR_DIVISION_LEVEL_2_",replace(?departmentCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("FR_DIVISION_LEVEL_2_ISO_CODE_",replace(?departmentCode,"-","_")),emergelModules)
@@ -34,7 +34,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?frpLangLabel = setLangTag(?frplabel, "frp")
     LET ?nlLangLabel = setLangTag(?nllabel, "nl")
     LET ?ocLangLabel = setLangTag(?oclabel, "oc")
-    
+    LET ?pcdLangLabel = setLangTag(?pcdlabel, "pcd")
+
     LET ?nut2Res = resource(?nuts2, nuts)
     LET ?nut3Res = resource(?nuts3, nuts)
 
@@ -50,7 +51,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?mgLangLabel = setLangTag(?mglabel, "mg")
 ;
     WHEN not matches(?rcflabel,"") DO
-    LET ?rcfLangLabel = setLangTag(?rcflabel, "rcf")
+    LET ?rcfLangLabel = setLangTag(?rcflabel, "rcf") 
 }
 
 CONSTRUCT {
@@ -79,7 +80,9 @@ CONSTRUCT {
                               rdfs:label "Dèpartements de la France"@frp ;
                               skos:prefLabel "Dèpartements de la France"@frp ;
                               rdfs:label "Französische Départements"@gsw ;
-                              skos:prefLabel "Französische Départements"@gsw .
+                              skos:prefLabel "Französische Départements"@gsw ;
+                              rdfs:label "Départémints del républike franchoèse"@pcd ;
+                              skos:prefLabel "Départémints del républike franchoèse"@pcd .
   
   emergelModules:FRDepartmentISOCodeList a emergelModules:Country;
                                    rdfs:label "France department ISO codes" ;
@@ -179,6 +182,7 @@ CONSTRUCT {
                   skos:prefLabel ?frpLangLabel ;
                   skos:prefLabel ?nlLangLabel ;
                   skos:prefLabel ?ocLangLabel ;
+                  skos:prefLabel ?pcdLangLabel ;
                   skos:inScheme emergelModules:FRDepartmentList;
                   emergel:hasCode ?regionCodeResource ;
                   skos:broader ?regionSupResource ;
