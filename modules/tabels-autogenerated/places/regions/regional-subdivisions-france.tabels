@@ -11,6 +11,7 @@ PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/france/regions/>
 PREFIX inseeRegion: <http://id.insee.fr/geo/region/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
@@ -72,8 +73,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?rcfLangLabel = setLangTag(?rcflabel, "rcf")
     ;
     WHEN not matches(?nuts1,"") DO
-      LET ?nuts1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
-      LET ?nuts2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
+      LET ?nuts1Res = resource(?nuts1, nuts)
+      LET ?nuts2Res = resource(?nuts2, nuts)
     ;
     WHEN matches(?ISOCode,"FRA") DO
     /*name of the country in local languages*/
@@ -360,6 +361,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:FRRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
+
 CONSTRUCT {
   ?regionResource emergel:hasCode ?nuts2Res .
   
