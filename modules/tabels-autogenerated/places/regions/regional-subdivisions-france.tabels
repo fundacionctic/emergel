@@ -15,7 +15,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?prefstyle,?altstyle,?regionCode,?codeINSEE,?region,?ISOCode,?nuts1,?nuts2,?note_br,?note_ca,?note_co,?note_fr,?note_en,?note_nl,?note_oc,?brlabel,?calabel,?colabel,?eulabel,?frlabel,?frplabel,?gswlabel,?nllabel,?nrmlabel,?oclabel,?tylabel,?FIPSCode,?lijlabel,?sclabel,?enlabel,?swblabel,?mglabel,?rcflabel] IN horizontal 
+    MATCH [?prefstyle,?altstyle,?regionCode,?codeINSEE,?region,?ISOCode,?nuts1,?nuts2,?note_br,?note_ca,?note_co,?note_fr,?note_en,?note_nl,?note_oc,?brlabel,?calabel,?colabel,?eulabel,?frlabel,?frplabel,?gswlabel,?nllabel,?nrmlabel,?oclabel,?tylabel,?FIPSCode,?lijlabel,?sclabel,?enlabel,?swblabel,?mglabel,?rcflabel,?pcdlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("FR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("FR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -71,6 +71,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     ;
      WHEN not matches(?rcflabel,"") DO
       LET ?rcfLangLabel = setLangTag(?rcflabel, "rcf")
+    ;
+     WHEN not matches(?pcdlabel,"") DO
+      LET ?pcdLangLabel = setLangTag(?pcdlabel, "pcd")      
     ;
     WHEN not matches(?nuts1,"") DO
       LET ?nuts1Res = resource(?nuts1, nuts)
@@ -417,6 +420,11 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:prefLabel ?rcfLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?pcdLangLabel .
  
 }
 
