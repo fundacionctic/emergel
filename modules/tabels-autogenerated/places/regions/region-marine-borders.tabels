@@ -1,0 +1,29 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/coast-lines/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/coast-lines/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+  MATCH [?NATOWaterbodyCode,?coastLine1,2coastLine2] IN horizontal 
+  LET ?waterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
+    
+ {
+   WHEN not matches(?coastLine1,"") DO
+    LET ?NATOcoastLine = resource(concat(substring-before(?coastLine1,"-"),"_DIVISION_LEVEL_1_",replace(?coastLine1,"-","_")),emergelModules);
+   WHEN not matches(?2coastLine2,"") DO
+    LET ?NATOcoastLine = resource(concat(substring-before(?2coastLine2,"-"),"_DIVISION_LEVEL_2_",replace(?coastLine2,"-","_")),emergelModules);                               
+  }
+
+
+CONSTRUCT {
+  ?waterbodyResource emergel:coastLine ?NATOcoastLine .
+  ?NATOcoastLine emergel:coastLine ?waterbodyResource .
+}
