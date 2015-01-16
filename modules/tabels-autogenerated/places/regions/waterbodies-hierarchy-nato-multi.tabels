@@ -122,7 +122,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?scLangLabel = setLangTag(?sc, "sc")  
     ;
     WHEN not matches(?scalt1,"") DO
-      LET ?scalt1LangLabel = setLangTag(?scalt1, "sc")       
+      LET ?scalt1LangLabel = setLangTag(?scalt1, "sc")   
+    ;
+    WHEN not matches(?oc,"") DO
+      LET ?ocLangLabel = setLangTag(?oc, "oc")            
     ;
     WHEN not matches(?hr,"") DO
       LET ?hrLangLabel = setLangTag(?hr, "hr")
@@ -418,6 +421,11 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?NATOWaterbodyResource skos:prefLabel ?scLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?ocLangLabel .
 }
 
 CONSTRUCT {
