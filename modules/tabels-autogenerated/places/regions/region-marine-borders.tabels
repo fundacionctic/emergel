@@ -12,18 +12,26 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-  MATCH [?NATOWaterbodyCode,?coastLine1,?coastLine2] IN horizontal 
+  MATCH [?NATOWaterbodyCode,?coastLine1,?coastLine2,?ISOCode] IN horizontal 
   LET ?waterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
-    
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+
  {
    WHEN not matches(?coastLine1,"") DO
     LET ?NATOcoastLine = resource(concat(substring-before(?coastLine1,"-"),"_DIVISION_LEVEL_1_",replace(?coastLine1,"-","_")),emergelModules);
    WHEN not matches(?coastLine2,"") DO
-    LET ?NATOcoastLine = resource(concat(substring-before(?coastLine2,"-"),"_DIVISION_LEVEL_2_",replace(?coastLine2,"-","_")),emergelModules)                              
+    LET ?NATOcoastLine = resource(concat(substring-before(?coastLine2,"-"),"_DIVISION_LEVEL_2_",replace(?coastLine2,"-","_")),emergelModules);
+   WHEN not matches(?ISOCode,"") DO
+    LET ?ISOResource = resource(?ISOCode,euCountry)                               
   }
 
 
 CONSTRUCT {
   ?waterbodyResource emergel:coastLine ?NATOcoastLine .
   ?NATOcoastLine emergel:coastLine ?waterbodyResource .
+}
+
+CONSTRUCT {
+  ?waterbodyResource emergel:coastLine ?ISOResource .
+  ?ISOResource emergel:coastLine ?waterbodyResource .
 }
