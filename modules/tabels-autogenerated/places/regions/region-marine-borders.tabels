@@ -14,7 +14,6 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
   MATCH [?NATOWaterbodyCode,?coastLine1,?coastLine2,?ISOCode] IN horizontal 
   LET ?waterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
-  LET ?ISOResource = resource(?ISOCode,euCountry)
 
  {
    WHEN not matches(?coastLine1,"") DO
