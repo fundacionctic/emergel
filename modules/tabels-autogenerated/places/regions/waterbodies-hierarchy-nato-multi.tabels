@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?NATOWaterbodyCode,?en,?note,?enalt1,?enalt2,?enalt3,?enalt4,?fr,?fralt1,?fralt2,?de,?dealt1,?dealt2,?dealt3,?pt,?ptalt1,?ptalt2,?ptalt3,?es,?esalt1,?esalt2,?esalt3,?esalt4,?ca,?caalt1,?caalt2,?caalt3,?it,?italt1,?italt2,?italt3,?ar,?el,?co,?coalt1,?sc,?scalt1,?oc,?ocalt1,?ocalt2,?hr,?hralt1,?sh,?shalt1,?eu,?br,?lij,?da,?ru,?kw,?nrm,?pcd,?wa,?cy,?fo,?sq,?he,?nl,?is,?fy,?frr,?ast,?gl,?no,?sv,?fu,?eml,?vec,?nap,?scn,?ga,?gv,?sco,?gd,?ko,?ja,?zh,?tr,?pl,?et,?lt,?lv,?csb,?fi,?nds] IN horizontal 
+    MATCH [?NATOWaterbodyCode,?en,?note,?enalt1,?enalt2,?enalt3,?enalt4,?fr,?fralt1,?fralt2,?de,?dealt1,?dealt2,?dealt3,?pt,?ptalt1,?ptalt2,?ptalt3,?es,?esalt1,?esalt2,?esalt3,?esalt4,?ca,?caalt1,?caalt2,?caalt3,?it,?italt1,?italt2,?italt3,?ar,?el,?co,?coalt1,?sc,?scalt1,?oc,?ocalt1,?ocalt2,?hr,?hralt1,?sh,?shalt1,?eu,?br,?lij,?da,?ru,?kw,?nrm,?pcd,?wa,?cy,?fo,?sq,?he,?nl,?is,?fy,?frr,?ast,?gl,?no,?sv,?fu,?eml,?vec,?nap,?scn,?ga,?gv,?sco,?gd,?ko,?ja,?zh,?tr,?pl,?et,?lt,?lv,?csb,?fi,?nds,?sl,?stq] IN horizontal 
     
   LET ?NATOWaterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
   LET ?enLangLabel = setLangTag(?en, "en")
@@ -266,7 +266,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?fiLangLabel = setLangTag(?fi, "fi")  
     ;
     WHEN not matches(?nds,"") DO
-      LET ?ndsLangLabel = setLangTag(?nds, "nds")                                                                                                                                                                                         
+      LET ?ndsLangLabel = setLangTag(?nds, "nds")    
+    ;
+    WHEN not matches(?sl,"") DO
+      LET ?slLangLabel = setLangTag(?sl, "sl")  
+    ;
+    WHEN not matches(?stq,"") DO
+      LET ?stqLangLabel = setLangTag(?stq, "stq")                                                                                                                                                                                                   
      } 
 
 CONSTRUCT {
@@ -677,4 +683,14 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?NATOWaterbodyResource skos:prefLabel ?ndsLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?slLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?stqLangLabel .
 }
