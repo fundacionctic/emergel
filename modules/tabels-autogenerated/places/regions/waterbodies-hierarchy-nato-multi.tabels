@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?NATOWaterbodyCode,?en,?note,?enalt1,?enalt2,?enalt3,?enalt4,?fr,?fralt1,?fralt2,?de,?dealt1,?dealt2,?dealt3,?pt,?ptalt1,?ptalt2,?ptalt3,?es,?esalt1,?esalt2,?esalt3,?esalt4,?ca,?caalt1,?caalt2,?caalt3,?it,?italt1,?italt2,?italt3,?ar,?el,?co,?coalt1,?sc,?scalt1,?oc,?hr,?hralt1,?sh,?shalt1,?eu,?br,?lij,?da,?ru,?kw,?nrm,?pcd,?wa,?cy,?fo,?sq,?he,?nl,?is,?fy,?frr,?ast,?gl,?no,?sv,?fu,?eml,?vec,?nap,?scn,?ga,?gv,?sco,?gd,?ko,?ja,?zh,?tr,?pl,?et,?lt,?lv,?csb,?fi,?nds] IN horizontal 
+    MATCH [?NATOWaterbodyCode,?en,?note,?enalt1,?enalt2,?enalt3,?enalt4,?fr,?fralt1,?fralt2,?de,?dealt1,?dealt2,?dealt3,?pt,?ptalt1,?ptalt2,?ptalt3,?es,?esalt1,?esalt2,?esalt3,?esalt4,?ca,?caalt1,?caalt2,?caalt3,?it,?italt1,?italt2,?italt3,?ar,?el,?co,?coalt1,?sc,?scalt1,?oc,?ocalt1,?ocalt2,?hr,?hralt1,?sh,?shalt1,?eu,?br,?lij,?da,?ru,?kw,?nrm,?pcd,?wa,?cy,?fo,?sq,?he,?nl,?is,?fy,?frr,?ast,?gl,?no,?sv,?fu,?eml,?vec,?nap,?scn,?ga,?gv,?sco,?gd,?ko,?ja,?zh,?tr,?pl,?et,?lt,?lv,?csb,?fi,?nds] IN horizontal 
     
   LET ?NATOWaterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
   LET ?enLangLabel = setLangTag(?en, "en")
@@ -125,7 +125,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?scalt1LangLabel = setLangTag(?scalt1, "sc")   
     ;
     WHEN not matches(?oc,"") DO
-      LET ?ocLangLabel = setLangTag(?oc, "oc")            
+      LET ?ocLangLabel = setLangTag(?oc, "oc")  
+    ;
+    WHEN not matches(?ocalt1,"") DO
+      LET ?ocalt1LangLabel = setLangTag(?ocalt1, "oc")  
+    ;
+    WHEN not matches(?ocalt2,"") DO
+      LET ?ocalt2LangLabel = setLangTag(?ocalt2, "oc")                      
     ;
     WHEN not matches(?hr,"") DO
       LET ?hrLangLabel = setLangTag(?hr, "hr")
@@ -426,6 +432,16 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?NATOWaterbodyResource skos:prefLabel ?ocLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:altLabel ?ocalt1LangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:altLabel ?ocalt2LangLabel .
 }
 
 CONSTRUCT {
