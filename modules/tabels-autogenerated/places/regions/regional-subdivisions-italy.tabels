@@ -9,6 +9,7 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX emergelModules: <http://purl.org/emergel/modules#> 
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
@@ -35,8 +36,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?scCountryLabel = setLangTag("Itàlia", "sc")
   LET ?scnCountryLabel = setLangTag("Tàlia", "scn")
 
-  LET ?nuts1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
-  LET ?nuts2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)   
+  LET ?nuts1Res = resource(?nuts1, nuts)
+  LET ?nuts2Res = resource(?nuts2, nuts)  
+   
   LET ?itLabel = setLangTag(?region, "it")
 
   LET ?caLangLabel = setLangTag(?ca, "ca")
