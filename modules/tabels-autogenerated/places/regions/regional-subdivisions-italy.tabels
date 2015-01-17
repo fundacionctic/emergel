@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?ca,?de,?fr,?frp,?fur,?lij,?lmo,?nap,?oc,?pms,?sc,?scn,?sq,?vec,?FIPSCode,?nuts1,?nuts2,?en,?sl,?hr,?sh,?sr,?mt,?mtalt,?roatara] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?ca,?de,?fr,?frp,?fur,?lij,?lmo,?nap,?oc,?pms,?sc,?scn,?sq,?vec,?FIPSCode,?nuts1,?nuts2,?en,?sl,?hr,?sh,?sr,?mt,?mtalt,?roatara,?ISTATCode] IN horizontal 
     
   LET ?regionResource = resource(concat("IT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("IT_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionISTATCodeResource = resource(concat("IT_DIVISION_LEVEL_1_ISTAT_CODE_",replace(?ISTATCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
     /*name of the country in local languages*/
   LET ?ocCountryLabel = setLangTag("Itàlia", "oc")
@@ -133,6 +134,16 @@ CONSTRUCT {
                                    skos:prefLabel "Codici FIPS delle regioni d'Italia"@it ;
                                    rdfs:label "Codis FIPS de les regions d'Itàlia"@ca ;
                                    skos:prefLabel "Codis FIPS de les regions d'Itàlia"@ca .
+
+  emergelModules:ITRegionISTATCodeList a emergelModules:Country;
+                                   rdfs:label "ISTAT codes for the regions of Italy" ;
+                                   skos:prefLabel "ISTAT codes for the regions of Italy" ;
+                                   rdfs:label "ISTAT codes for the regions of Italy"@en ;
+                                   skos:prefLabel "ISTAT codes for the regions of Italy"@en ;
+                                   rdfs:label "Codici ISTAT delle regioni d'Italia"@it ;
+                                   skos:prefLabel "Codici ISTAT delle regioni d'Italia"@it ;
+                                   rdfs:label "Codis ISTAT de les regions d'Itàlia"@ca ;
+                                   skos:prefLabel "Codis ISTAT de les regions d'Itàlia"@ca .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -161,6 +172,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:ITRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionISTATCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;
@@ -189,6 +201,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:ITRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionISTATCodeResource a skos:Concept;
+                  rdfs:label ?ISTATCode ;
+                  skos:prefLabel ?ISTATCode ; 
+                  skos:inScheme emergelModules:ITRegionISTATCodeList;
                   emergel:codeOf ?regionResource .
 }
 
