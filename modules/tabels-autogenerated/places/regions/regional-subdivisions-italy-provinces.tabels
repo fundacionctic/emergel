@@ -12,10 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?nuts2,?nuts3,?ca,?sc,?sdc,?sdn,?co,?en] IN horizontal 
+    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?nuts2,?nuts3,?ca,?sc,?sdc,?sdn,?co,?en,?ISTATCode,?PlateCode] IN horizontal 
     
   LET ?provinceResource = resource(concat("IT_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("IT_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceISTATCodeResource = resource(concat("IT_DIVISION_LEVEL_2_ISTAT_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provincePLATECodeResource = resource(concat("IT_DIVISION_LEVEL_2_REGIONPLATE_CODE_",replace(?PlateCode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("IT_DIVISION_LEVEL_1_IT_",?regionCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
@@ -56,8 +58,28 @@ CONSTRUCT {
                               skos:prefLabel "Provìntzias de Itàlia"@sc .
   
   emergelModules:ITProvinceISOCodeList a emergelModules:Country;
-                                   rdfs:label "Italian province ISO codes" ;
-                                   skos:prefLabel "Italian province ISO codes" .
+                                   rdfs:label "ISO codes for the provinces of Italy" ;
+                                   skos:prefLabel "ISO codes for the provinces of Italy" ;
+                                   rdfs:label "ISO codes for the provinces of Italy"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Italy"@en ;
+                                   rdfs:label "Codici ISO per le province dell'Italia"@it ;
+                                   skos:prefLabel "Codici ISO per le province dell'Italia"@it .
+
+  emergelModules:ITProvinceISTATCodeList a emergelModules:Country;
+                                   rdfs:label "ISTAT codes for the provinces of Italy" ;
+                                   skos:prefLabel "ISTAT codes for the provinces of Italy" ;
+                                   rdfs:label "ISTAT codes for the provinces of Italy"@en ;
+                                   skos:prefLabel "ISTAT codes for the provinces of Italy"@en ;
+                                   rdfs:label "Codici ISTAT per le province dell'Italia"@it ;
+                                   skos:prefLabel "Codici ISTAT per le province dell'Italia"@it .
+
+  emergelModules:ITProvincePLATECodeList a emergelModules:Country;
+                                   rdfs:label "Vehicle registration plate codes for the provinces of Italy" ;
+                                   skos:prefLabel "Vehicle registration plate codes for the provinces of Italy" ;
+                                   rdfs:label "Vehicle registration plate codes for the provinces of Italy"@en ;
+                                   skos:prefLabel "Vehicle registration plate codes for the provinces of Italy"@en ;
+                                   rdfs:label "Codici di provincia nelle targhe automobilistiche italiane"@it ;
+                                   skos:prefLabel "CCodici di provincia nelle targhe automobilistiche italiane"@it .
 
   emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes" ;
@@ -140,6 +162,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:ITProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?nut3Res ;
+                  emergel:hasCode ?provinceISTATCodeResource ;
                   skos:broader ?regionResource .
                   //skos:broader ?ISOResource .
 
@@ -159,6 +182,18 @@ CONSTRUCT {
                   rdfs:label ?provinceCode ;
                   skos:prefLabel ?provinceCode ; 
                   skos:inScheme emergelModules:ITProvinceISOCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceISTATCodeResource a skos:Concept;
+                  rdfs:label ?ISTATCode ;
+                  skos:prefLabel ?ISTATCode ; 
+                  skos:inScheme emergelModules:ITProvinceISTATCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provincePLATECodeResource a skos:Concept;
+                  rdfs:label ?PlateCode ;
+                  skos:prefLabel ?PlateCode ; 
+                  skos:inScheme emergelModules:ITProvincePLATECodeList;
                   emergel:codeOf ?provinceResource .
 }
 
