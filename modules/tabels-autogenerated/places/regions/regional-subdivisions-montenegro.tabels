@@ -18,7 +18,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionResource = resource(concat("ME_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("ME_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("ME_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
-  LET ?regionMONSTATCodeResource = resource(concat("ME_DIVISION_LEVEL_1_MONSTAT_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionMONSTATCodeResource = resource(concat("ME_DIVISION_LEVEL_1_MONSTAT_CODE_",replace(?MONSTATCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
       LET ?shCountryLabel = setLangTag("Crna Gora", "sh")
