@@ -42,7 +42,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 CONSTRUCT {
   
-  emergelModules:MERegionList a emergelModules:Country;
+  emergelModules:MEMunicipalityList a emergelModules:Country;
                               rdfs:label "Municipalities of Montenegro"@en ;
                               skos:prefLabel "Municipalities of Montenegro"@en ;
                               rdfs:label "Административна подела Црне Горе"@sr ;
@@ -62,7 +62,7 @@ CONSTRUCT {
                               rdfs:label "Општини во Црна Гора"@mk ;
                               skos:prefLabel "Општини во Црна Гора"@mk .
   
-  emergelModules:MERegionISOCodeList a emergelModules:Country;
+  emergelModules:MEMunicipalityISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the municipalities of Montenegro" ;
                                    skos:prefLabel "ISO codes for the municipalities of Montenegro" ;
                                    rdfs:label "ISO codes for the municipalities of Montenegro"@en ;
@@ -82,7 +82,7 @@ CONSTRUCT {
                                    rdfs:label "Кодови ISO 3166-2:ME - Први ниво"@sh-Cyrl ;
                                    skos:prefLabel "Кодови ISO 3166-2:ME - Први ниво"@sh-Cyrl .
 
-  emergelModules:MEProvinceFIPSCodeList a emergelModules:Country;
+  emergelModules:MEMunicipalityFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the municipalities of Montenegro" ;
                                    skos:prefLabel "FIPS codes for the municipalities of Montenegro" ;
                                    rdfs:label "FIPS codes for the municipalities of Montenegro"@en ;
@@ -102,7 +102,7 @@ CONSTRUCT {
                                    rdfs:label "Кодови ФИПС/FIPS - Први ниво"@sh-Cyrl ;
                                    skos:prefLabel "Кодови ФИПС/FIPS - Први ниво"@sh-Cyrl .
 
-  emergelModules:MEProvinceMONSTATCodeList a emergelModules:Country;
+  emergelModules:MEMunicipalityMONSTATCodeList a emergelModules:Country;
                                    rdfs:label "MONSTAT codes for the municipalities of Montenegro" ;
                                    skos:prefLabel "MONSTAT codes for the municipalities of Montenegro" ;
                                    rdfs:label "MONSTAT codes for the municipalities of Montenegro"@en ;
@@ -146,7 +146,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLangLabel ;
                   skos:altLabel ?AltLangLabel ;
                   skos:altLabel ?Alt2LangLabel ;
-                  skos:inScheme emergelModules:MERegionList;
+                  skos:inScheme emergelModules:MEMunicipalityList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
                   emergel:hasCode ?regionMONSTATCodeResource ;
@@ -161,19 +161,19 @@ CONSTRUCT {
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
-                  skos:inScheme emergelModules:MERegionISOCodeList;
+                  skos:inScheme emergelModules:MEMunicipalityISOCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionFIPSCodeResource a skos:Concept;
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
-                  skos:inScheme emergelModules:MEProvinceFIPSCodeList;
+                  skos:inScheme emergelModules:MEMunicipalityFIPSCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionMONSTATCodeResource a skos:Concept;
                   rdfs:label ?MONSTATCode ;
                   skos:prefLabel ?MONSTATCode ; 
-                  skos:inScheme emergelModules:MEProvinceMONSTATCodeList;
+                  skos:inScheme emergelModules:MEMunicipalityMONSTATCodeList;
                   emergel:codeOf ?regionResource .
 }
 
