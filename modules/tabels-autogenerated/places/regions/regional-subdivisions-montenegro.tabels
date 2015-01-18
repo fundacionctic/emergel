@@ -13,12 +13,13 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?altlabel,?altlabel2,?bslabel,?hrlabel,?mklabel,?shlabel,?sqlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?tldCode,?enlabel,?MONSTATCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?altlabel,?altlabel2,?bslabel,?hrlabel,?mklabel,?shlabel,?sqlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?tldCode,?enlabel,?MONSTATCode,?lau2] IN horizontal 
     
   LET ?regionResource = resource(concat("ME_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("ME_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("ME_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?regionMONSTATCodeResource = resource(concat("ME_DIVISION_LEVEL_1_MONSTAT_CODE_",replace(?MONSTATCode,"-","_")),emergelModules)
+  LET ?municipalityLauCodeResource = resource(concat("ME_DIVISION_LEVEL_1_LAU_1_CODE_",replace(?lau2,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
       LET ?shCountryLabel = setLangTag("Crna Gora", "sh")
@@ -115,6 +116,22 @@ CONSTRUCT {
                                    skos:prefLabel "Кодови МОНСТАТ - Први ниво: општине"@sr ;
                                    rdfs:label "Кодови МОНСТАТ - Први ниво: општине"@sh-Cyrl ;
                                    skos:prefLabel "Кодови МОНСТАТ - Први ниво: општине"@sh-Cyrl .
+
+  emergelModules:MEMunicipalityLAU1CodeList a emergelModules:Country;
+                                   rdfs:label "LAU-1 codes for the municipalities of Montenegro"@en ;
+                                   skos:prefLabel "LAU-1 codes for the municipalities of Montenegro"@en ;
+                                   rdfs:label "Kodovi LAU-1 - Prvi nivo: opštine"@bs ;
+                                   skos:prefLabel "Kodovi LAU-1 - Prvi nivo: opštine"@bs ;
+                                   rdfs:label "Kodovi LAU-1 - Prvi nivo: opštine"@hr ;
+                                   skos:prefLabel "Kodovi LAU-1 - Prvi nivo: opštine"@hr ;
+                                   rdfs:label "Kodovi LAU-1 - Prvi nivo: opštine"@sh ;
+                                   skos:prefLabel "Kodovi LAU-1 - Prvi nivo: opštine"@sh ;
+                                   rdfs:label "Kodovi LAU-1 - Prvi nivo: opštine"@sr-Latn ;
+                                   skos:prefLabel "Kodovi LAU-1 - Prvi nivo: opštine"@sr-Latn ;
+                                   rdfs:label "Кодови LAU-1 - Први ниво: општине"@sr ;
+                                   skos:prefLabel "Кодови LAU-1 - Први ниво: општине"@sr ;
+                                   rdfs:label "Кодови LAU-1 - Први ниво: општине"@sh-Cyrl ;
+                                   skos:prefLabel "Кодови LAU-1 - Први ниво: општине"@sh-Cyrl .
   
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -168,6 +185,12 @@ CONSTRUCT {
                   rdfs:label ?MONSTATCode ;
                   skos:prefLabel ?MONSTATCode ; 
                   skos:inScheme emergelModules:MEMunicipalityMONSTATCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?municipalityLauCodeResource a skos:Concept;
+                  rdfs:label ?lau1 ;
+                  skos:prefLabel ?lau1 ; 
+                  skos:inScheme emergelModules:MEMunicipalityLAU1CodeList;
                   emergel:codeOf ?regionResource .
 }
 
