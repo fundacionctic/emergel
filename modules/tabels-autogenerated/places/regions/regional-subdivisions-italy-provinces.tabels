@@ -163,19 +163,19 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:inScheme emergelModules:ITProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
-                  emergel:hasCode ?nut3Res ;
+                  emergel:hasCode ?nuts3Res ;
                   emergel:hasCode ?provinceISTATCodeResource ;
                   emergel:hasCode ?provincePLATECodeResource ;
                   skos:broader ?regionResource .
                   //skos:broader ?ISOResource .
 
-  ?nut3Res a skos:Concept;
+  ?nuts3Res a skos:Concept;
            emergel:codeOf ?regionResource ;
            skos:inScheme emergelModules:NUTS3CodeList ;
-           skos:broader ?nut2Res .
+           skos:broader ?nuts2Res .
   
-  ?nut2Res a skos:Concept;
-           skos:narrower ?nut3Res ;
+  ?nuts2Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
            skos:inScheme emergelModules:NUTS2CodeList .
   
   //?ISOResource skos:narrower ?provinceResource .
