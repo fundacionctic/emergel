@@ -1,0 +1,120 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/settlements-me/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/settlements-me/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+MATCH [?MONSTATsettlementCode,?settlement,?settlement_cyrl,?MONSTATmunicipalityCode,?municipality,?municipality_cyrl,?enlabel,?shlabel,?shcyrllabel,?bslabel,?hrlabel,?mklabel,?lau2] IN horizontal 
+    
+  LET ?settlementResource = resource(concat("ME_DIVISION_LEVEL_2_",replace(?MONSTATsettlementCode,"-","_")),emergelModules)
+  LET ?MONSTATsettlementCodeResource = resource(concat("ME_DIVISION_LEVEL_2_MONSTAT_CODE_",replace(?MONSTATsettlementCode,"-","_")),emergelModules)
+  LET ?settlementLauCodeResource = resource(concat("ME_DIVISION_LEVEL_2_LAU_2_CODE_",replace(?lau2,"-","_")),emergelModules)
+  LET ?municipalityResource = resource(concat("ME_DIVISION_LEVEL_1_ME_",?MONSTATmunicipalityCode),emergelModules)
+
+
+  LET ?settlementLangLabel = setLangTag(?settlement, "sr-Latn")
+  LET ?settlementLangLabel = setLangTag(?settlement_cyrl, "sr-Cyrl")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
+  LET ?shLangLabel = setLangTag(?shlabel, "sh")
+  LET ?shcyrlLangLabel = setLangTag(?shcyrllabel, "sh-Cyrl")
+  LET ?bsLangLabel = setLangTag(?bslabel, "bs")
+  LET ?hrLangLabel = setLangTag(?hrlabel, "hr")
+  LET ?mkLangLabel = setLangTag(?mklabel, "mk")
+  //LET ?sqLangLabel = setLangTag(?sqlabel, "sq")
+  
+
+CONSTRUCT {
+  
+  emergelModules:MESettlementList a emergelModules:Country;
+                              rdfs:label "Settlements of Montenegro"@en ;
+                              skos:prefLabel "Settlements of Montenegro"@en ;
+                              rdfs:label "Административна подела Црне Горе: насеља"@sr ;
+                              skos:prefLabel "Административна подела Црне Горе: насеља"@sr ;
+                              rdfs:label "Administrativna podela Crne Gore: naselja"@sr-Latn ;
+                              skos:prefLabel "Administrativna podela Crne Gore: naselja"@sr-Latn ;
+                              rdfs:label "Административна подела Црне Горе"@sh-Cyrl ;
+                              skos:prefLabel "Административна подела Црне Горе"@sh-Cyrl ;
+                              rdfs:label "Administrativna podela Crne Gore: naselja"@sh ;
+                              skos:prefLabel "Administrativna podela Crne Gore: naselja"@sh ;
+                              rdfs:label "Administrativna podjela Crne Gore: naselja"@bs ;
+                              skos:prefLabel "Administrativna podjela Crne Gore: naselja"@bs ;
+                              rdfs:label "Upravna podjela Crne Gore: naselja"@hr ;
+                              skos:prefLabel "Upravna podjela Crne Gore: naselja"@hr ;
+                              rdfs:label "Njësitë administrative të Malit të Zi"@sq ;
+                              skos:prefLabel "Njësitë administrative të Malit të Zi"@sq ;
+                              rdfs:label "Општини во Црна Гора: насеља"@mk ;
+                              skos:prefLabel "Општини во Црна Гора: насеља"@mk .
+  
+
+  emergelModules:MESettlementMONSTATCodeList a emergelModules:Country;
+                                   rdfs:label "MONSTAT codes for the settlements of Montenegro" ;
+                                   skos:prefLabel "MONSTAT codes for the settlements of Montenegro" ;
+                                   rdfs:label "MONSTAT codes for the settlements of Montenegro"@en ;
+                                   skos:prefLabel "MONSTAT codes for the settlements of Montenegro"@en ;
+                                   rdfs:label "Kodovi MONSTAT - Drugi nivo: naselja"@bs ;
+                                   skos:prefLabel "Kodovi MONSTAT - Drugi nivo: naselja"@bs ;
+                                   rdfs:label "Kodovi MONSTAT - Drugi nivo: naselja"@hr ;
+                                   skos:prefLabel "Kodovi MONSTAT - Drugi nivo: naselja"@hr ;
+                                   rdfs:label "Kodovi MONSTAT - Drugi nivo: naselja"@sh ;
+                                   skos:prefLabel "Kodovi MONSTAT - Drugi nivo: naselja"@sh ;
+                                   rdfs:label "Kodovi MONSTAT - Drugi nivo: naselja"@sr-Latn ;
+                                   skos:prefLabel "Kodovi MONSTAT - Drugi nivo: naselja"@sr-Latn ;
+                                   rdfs:label "Кодови МОНСТАТ - Други ниво: насеља"@sr ;
+                                   skos:prefLabel "Кодови МОНСТАТ - Други ниво: насеља"@sr ;
+                                   rdfs:label "Кодови МОНСТАТ - Други ниво: насеља"@sh-Cyrl ;
+                                   skos:prefLabel "Кодови МОНСТАТ - Други ниво: насеља"@sh-Cyrl .
+
+  emergelModules:MEMunicipalityLAU2CodeList a emergelModules:Country;
+                                   rdfs:label "LAU-2 codes for the municipalities of Montenegro"@en ;
+                                   skos:prefLabel "LAU-2 codes for the municipalities of Montenegro"@en ;
+                                   rdfs:label "Kodovi LAU-2 - Drugi nivo: naselja"@bs ;
+                                   skos:prefLabel "Kodovi LAU-2 - Drugi nivo: naselja"@bs ;
+                                   rdfs:label "Kodovi LAU-2 - Drugi nivo: naselja"@hr ;
+                                   skos:prefLabel "Kodovi LAU-2 - Drugi nivo: naselja"@hr ;
+                                   rdfs:label "Kodovi LAU-2 - Drugi nivo: naselja"@sh ;
+                                   skos:prefLabel "Kodovi LAU-2 - Drugi nivo: naselja"@sh ;
+                                   rdfs:label "Kodovi LAU-2 - Drugi nivo: naselja"@sr-Latn ;
+                                   skos:prefLabel "Kodovi LAU-2 - Drugi nivo: naselja"@sr-Latn ;
+                                   rdfs:label "Кодови LAU-2 - Други ниво: насеља"@sr ;
+                                   skos:prefLabel "Кодови LAU-2 - Други ниво: насеља"@sr ;
+                                   rdfs:label "Кодови LAU-2 - Други ниво: насеља"@sh-Cyrl ;
+                                   skos:prefLabel "Кодови LAU-2 - Други ниво: насеља"@sh-Cyrl .
+  
+}
+
+CONSTRUCT {
+  ?settlementResource a skos:Concept;
+                  rdfs:label ?settlement ;
+                  skos:prefLabel ?settlementLangLabel ; 
+                  skos:prefLabel ?bsLangLabel ;
+                  skos:prefLabel ?hrLangLabel ;
+                  skos:prefLabel ?mkLangLabel ;
+                  skos:prefLabel ?shLangLabel ;
+                  //skos:prefLabel ?sqLangLabel ;
+                  skos:prefLabel ?shcyrlLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:inScheme emergelModules:MESettlementList ;
+                  emergel:hasCode ?MONSTATsettlementCodeResource ;
+                  skos:broader ?municipalityResource .
+  
+
+  ?MONSTATsettlementCodeResource a skos:Concept;
+                  rdfs:label ?MONSTATsettlementCode ;
+                  skos:prefLabel ?MONSTATsettlementCode ; 
+                  skos:inScheme emergelModules:MONSTATsettlementCodeList;
+                  emergel:codeOf ?municipalityResource .
+
+  ?settlementLauCodeResource a skos:Concept;
+                  rdfs:label ?lau2 ;
+                  skos:prefLabel ?lau2 ; 
+                  skos:inScheme emergelModules:MEMunicipalityLAU2CodeList;
+                  emergel:codeOf ?municipalityResource .
+}
