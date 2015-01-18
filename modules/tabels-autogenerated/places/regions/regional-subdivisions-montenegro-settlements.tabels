@@ -118,4 +118,7 @@ CONSTRUCT {
                   skos:prefLabel ?lau2 ; 
                   skos:inScheme emergelModules:MEMunicipalityLAU2CodeList;
                   emergel:codeOf ?settlementResource .
+
+?municipalityResource skos:narrower ?settlementResource .
+
 }
