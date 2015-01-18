@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-MATCH [?MONSTATsettlementCode,?settlement,?settlement_cyrl,?MONSTATmunicipalityCode,?municipality,?municipality_cyrl,?enlabel,?shlabel,?shcyrllabel,?bslabel,?hrlabel,?mklabel,?lau2] IN horizontal 
+MATCH [?MONSTATsettlementCode,?settlement,?settlement_cyrl,?MONSTATmunicipalityCode,?municipality,?municipality_cyrl,?enlabel,?shlabel,?shcyrllabel,?bslabel,?hrlabel,?mklabel,?lau2,?sqlabel] IN horizontal 
     
   LET ?settlementResource = resource(concat("ME_DIVISION_LEVEL_2_",replace(?MONSTATsettlementCode,"-","_")),emergelModules)
   LET ?MONSTATsettlementCodeResource = resource(concat("ME_DIVISION_LEVEL_2_MONSTAT_CODE_",replace(?MONSTATsettlementCode,"-","_")),emergelModules)
@@ -28,7 +28,9 @@ MATCH [?MONSTATsettlementCode,?settlement,?settlement_cyrl,?MONSTATmunicipalityC
   LET ?bsLangLabel = setLangTag(?bslabel, "bs")
   LET ?hrLangLabel = setLangTag(?hrlabel, "hr")
   LET ?mkLangLabel = setLangTag(?mklabel, "mk")
-  //LET ?sqLangLabel = setLangTag(?sqlabel, "sq")
+
+  WHEN not matches(?sqlabel,"") DO
+  LET ?sqLangLabel = setLangTag(?sqlabel, "sq") 
   
 
 CONSTRUCT {
@@ -121,4 +123,9 @@ CONSTRUCT {
 
 ?municipalityResource skos:narrower ?settlementResource .
 
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?sqLangLabel .
+ 
 }
