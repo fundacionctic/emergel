@@ -35,7 +35,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 CONSTRUCT {
   
-  emergelModules:DKRegionList a emergelModules:Country;
+  emergelModules:DKLandsdeleList a emergelModules:Country;
+                              rdfs:label "Landsdele of Denmark" ;
+                              skos:prefLabel "Landsdele of Denmark" ;
                               rdfs:label "Landsdele of Denmark"@en ;
                               skos:prefLabel "Landsdele of Denmark"@en ;
                               rdfs:label "Danmarks landsdele"@da ;
@@ -67,7 +69,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?deLangLabel ;
                   skos:prefLabel ?foLangLabel ;
-                  skos:inScheme emergelModules:DKRegionList;
+                  skos:inScheme emergelModules:DKLandsdeleList;
                   emergel:hasCode ?nut3Res ;
                   skos:broader ?ISOResource .
 
