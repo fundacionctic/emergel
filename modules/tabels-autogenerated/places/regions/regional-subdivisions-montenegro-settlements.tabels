@@ -12,12 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-MATCH [?MONSTATsettlementCode,?settlement,?settlement_cyrl,?MONSTATmunicipalityCode,?municipality,?municipality_cyrl,?enlabel,?shlabel,?shcyrllabel,?bslabel,?hrlabel,?mklabel,?lau2,?sqlabel] IN horizontal 
+MATCH [?MONSTATsettlementCode,?settlement,?settlement_cyrl,?MONSTATmunicipalityCode,?ISOMunicipalityCode,?municipality,?municipality_cyrl,?enlabel,?shlabel,?shcyrllabel,?bslabel,?hrlabel,?mklabel,?lau2,?sqlabel] IN horizontal 
     
   LET ?settlementResource = resource(concat("ME_DIVISION_LEVEL_2_",replace(?MONSTATsettlementCode,"-","_")),emergelModules)
   LET ?MONSTATsettlementCodeResource = resource(concat("ME_DIVISION_LEVEL_2_MONSTAT_CODE_",replace(?MONSTATsettlementCode,"-","_")),emergelModules)
   LET ?settlementLauCodeResource = resource(concat("ME_DIVISION_LEVEL_2_LAU_2_CODE_",replace(?lau2,"-","_")),emergelModules)
-  LET ?municipalityResource = resource(concat("ME_DIVISION_LEVEL_1_ME_",?MONSTATmunicipalityCode),emergelModules)
+  LET ?municipalityResource = resource(concat("ME_DIVISION_LEVEL_1_",replace(?ISOMunicipalityCode,"-","_")),emergelModules)
 
 
   LET ?settlementLangLabel = setLangTag(?settlement, "sr-Latn")
