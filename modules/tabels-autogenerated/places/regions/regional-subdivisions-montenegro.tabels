@@ -31,8 +31,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?bsLangLabel = setLangTag(?bslabel, "bs")
   LET ?mkLangLabel = setLangTag(?mklabel, "mk")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
-  LET ?AltLangLabel = setLangTag(?altlabel, "sr")
-  LET ?Alt2LangLabel = setLangTag(?altlabel2, "sr-Latn")
+  LET ?AltLangLabel = setLangTag(?altlabel, "sr-Latn")
+  LET ?Alt2LangLabel = setLangTag(?altlabel2, "sr")
   LET ?sqLangLabel = setLangTag(?sqlabel, "sq")
   LET ?hrLangLabel = setLangTag(?hrlabel, "hr")
   LET ?shLangLabel = setLangTag(?shlabel, "sh")
@@ -155,7 +155,7 @@ CONSTRUCT {
                   skos:prefLabel ?shLangLabel ;
                   skos:prefLabel ?sqLangLabel ;
                   skos:prefLabel ?enLangLabel ;
-                  skos:altLabel ?AltLangLabel ;
+                  skos:prefLabel ?AltLangLabel ;
                   skos:altLabel ?Alt2LangLabel ;
                   skos:inScheme emergelModules:MEMunicipalityList;
                   emergel:hasCode ?regionCodeResource ;
