@@ -17,7 +17,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?euLangLabel = setLangTag(?eulabel, "eu")
   
-  WHEN not matches(?eualt,"") DO
+  WHEN not matches(?eualtlabel,"") DO
    LET ?eualtLangLabel = setLangTag(?eualtlabel, "eu")
     
 
