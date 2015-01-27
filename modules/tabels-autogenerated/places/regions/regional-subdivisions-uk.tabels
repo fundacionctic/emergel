@@ -1,0 +1,148 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/1stlevelGB/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/1stlevelGB/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/denmark/regions/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?chapmanRegioncode,?nuts1,?ISOCode,?region,?ISOCode,?cylabel,?scolabel,?frlabel,?galabel,?gdlabel,?gvlabel,?kwlabel,?dalabel,?delabel,?folabel,?frrlabel,?fylabel,?stqlabel,?nllabel,?nolabel,?ndslabel,?nrmlabel,?pcdlabel,?brlabel,?noteen] IN horizontal 
+    
+  LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("GB_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionChapmanCodeResource = resource(concat("GB_DIVISION_LEVEL_1_CHAPMAN_CODE_",replace(?chapmanRegioncode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+      /*name of the country in local languages*/
+      LET ?cyCountryLabel = setLangTag("Y Deyrnas Unedig", "cy")
+      LET ?scoCountryLabel = setLangTag("Unitit Kinrick", "sco")
+      LET ?gaCountryLabel = setLangTag("An Ríocht Aontaithe", "ga")
+      LET ?gdCountryLabel = setLangTag("An Rìoghachd Aonaichte", "gd")
+      LET ?gvCountryLabel = setLangTag("Reeriaght Unnaneysit", "gv")
+      LET ?kwCountryLabel = setLangTag("Ruwvaneth Unys", "kw")
+      LET ?fyCountryLabel = setLangTag("Grut-Brittanje", "fy")
+      LET ?frrCountryLabel = setLangTag("Feriind Kiningrik", "frr")
+      LET ?foCountryLabel = setLangTag("Stóra Bretland", "fo")
+      LET ?stqCountryLabel = setLangTag("Fereeniged Köönichriek fon Groot-Britannien un Noudirlound", "stq")
+      LET ?ndsCountryLabel = setLangTag("Vereenigt Königriek vun Grootbritannien un Noordirland", "nds")
+      LET ?nrmCountryLabel = setLangTag("Rouoyaume Unni", "nrm")
+      LET ?pcdCountryLabel = setLangTag("Roéyôme-Uni", "pcd")
+      LET ?brCountryLabel = setLangTag("Rouantelezh-Unanet", "br")
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?cyLabel = setLangTag(?cylabel, "cy")
+  LET ?scoLabel = setLangTag(?scolabel, "sco")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?gaLabel = setLangTag(?galabel, "ga")
+  LET ?gdLabel = setLangTag(?gdlabel, "gd")
+  LET ?gvLabel = setLangTag(?gvlabel, "gv")
+  LET ?kwLabel = setLangTag(?kwlabel, "kw")
+  LET ?daLabel = setLangTag(?dalabel, "da")
+  LET ?deLabel = setLangTag(?delabel, "de")
+  LET ?foLabel = setLangTag(?folabel, "fo")
+  LET ?frrLabel = setLangTag(?frrlabel, "frr")
+  LET ?fyLabel = setLangTag(?fylabel, "fy")
+  LET ?stqLabel = setLangTag(?stqlabel, "stq")
+  LET ?nlLabel = setLangTag(?nllabel, "nl")
+  LET ?noLabel = setLangTag(?nolabel, "no")
+  LET ?ndsLabel = setLangTag(?ndslabel, "nds")
+  LET ?nrmLabel = setLangTag(?nrmlabel, "nrm")
+  LET ?pcdLabel = setLangTag(?pcdlabel, "pcd")
+  LET ?brLabel = setLangTag(?brlabel, "br")
+
+  WHEN not matches(?nuts1,"") DO
+  LET ?nuts1Res = resource(?nuts1, nuts)
+    
+
+CONSTRUCT {
+  
+  emergelModules:GBRegionList a emergelModules:Country;
+                              rdfs:label "Countries and Provinces of the United Kingdom"@en ;
+                              skos:prefLabel "Countries and Provinces of the United Kingdom"@en .
+  
+  emergelModules:GBRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the countries and provinces of the United Kingdom"@en ;
+                                   skos:prefLabel "ISO codes for the countries and provinces of the United Kingdom"@en .
+
+  emergelModules:GBRegionChapmanCodeList a emergelModules:Country;
+                                   rdfs:label "Chapman codes for the countries and provinces of the United Kingdom"@en ;
+                                   skos:prefLabel "Chapman codes for the countries and provinces of the United Kingdom"@en .
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?daLabel ;
+                  skos:prefLabel ?deLabel ;
+                  skos:prefLabel ?foLabel ;
+                  skos:prefLabel ?cyLabel ;
+                  skos:prefLabel ?scoLabel ;
+                  skos:prefLabel ?gaLabel ;
+                  skos:prefLabel ?gdLabel ;
+                  skos:prefLabel ?gvLabel ;
+                  skos:prefLabel ?kwLabel ;
+                  skos:prefLabel ?frrLabel ;
+                  skos:prefLabel ?pcdLabel ;
+                  skos:prefLabel ?nlLabel ;
+                  skos:prefLabel ?brLabel ;
+                  skos:prefLabel ?ndsLabel ;
+                  skos:prefLabel ?stqLabel ;
+                  skos:prefLabel ?noLabel ;
+                  skos:prefLabel ?fyLabel ;
+                  skos:prefLabel ?frLabel ;
+                  skos:prefLabel ?nrmLabel ;
+                  skos:prefLabel ?scoLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:inScheme emergelModules:GBRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionChapmanCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:GBRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionChapmanCodeResource a skos:Concept;
+                  rdfs:label ?chapmanRegioncode ;
+                  skos:prefLabel ?chapmanRegioncode ; 
+                  skos:inScheme emergelModules:GBRegionChapmanCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?cyCountryLabel ;
+               skos:prefLabel ?scoCountryLabel ;
+               skos:prefLabel ?gaCountryLabel ;
+               skos:prefLabel ?gdCountryLabel ;
+               skos:prefLabel ?gvCountryLabel ;
+               skos:prefLabel ?kwCountryLabel ;
+               skos:prefLabel ?fyCountryLabel ;
+               skos:prefLabel ?frrCountryLabel ;
+               skos:prefLabel ?foCountryLabel ;
+               skos:prefLabel ?stqCountryLabel ;
+               skos:prefLabel ?ndsCountryLabel ;
+               skos:prefLabel ?nrmCountryLabel ;
+               skos:prefLabel ?pcdCountryLabel ;
+               skos:prefLabel ?brCountryLabel .
+
+  ?nuts1Res a skos:Concept ;
+           skos:inScheme emergelModules:NUTS1CodeList .
+}
+
+CONSTRUCT {
+  ?regionResource emergel:hasCode ?nuts1Res .
+
+}
