@@ -137,12 +137,11 @@ CONSTRUCT {
                skos:prefLabel ?nrmCountryLabel ;
                skos:prefLabel ?pcdCountryLabel ;
                skos:prefLabel ?brCountryLabel .
-
-  ?nuts1Res a skos:Concept ;
-           skos:inScheme emergelModules:NUTS1CodeList .
 }
 
 CONSTRUCT {
   ?regionResource emergel:hasCode ?nuts1Res .
 
+  ?nuts1Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS1CodeList .
 }
