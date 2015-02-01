@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?NATOWaterbodyCode,?en,?note,?enalt1,?enalt2,?enalt3,?enalt4,?fr,?fralt1,?fralt2,?de,?dealt1,?dealt2,?dealt3,?pt,?ptalt1,?ptalt2,?ptalt3,?es,?esalt1,?esalt2,?esalt3,?esalt4,?ca,?caalt1,?caalt2,?caalt3,?it,?italt1,?italt2,?italt3,?ar,?el,?co,?coalt1,?sc,?scalt1,?oc,?ocalt1,?ocalt2,?hr,?hralt1,?sh,?shalt1,?eu,?br,?lij,?da,?ru,?kw,?nrm,?pcd,?wa,?cy,?fo,?sq,?he,?nl,?is,?fy,?frr,?ast,?gl,?no,?sv,?fu,?eml,?vec,?nap,?scn,?ga,?gv,?sco,?gd,?ko,?ja,?zh,?tr,?pl,?et,?lt,?lv,?csb,?fi,?nds,?sl,?stq] IN horizontal 
+    MATCH [?NATOWaterbodyCode,?en,?note,?enalt1,?enalt2,?enalt3,?enalt4,?fr,?fralt1,?fralt2,?de,?dealt1,?dealt2,?dealt3,?pt,?ptalt1,?ptalt2,?ptalt3,?es,?esalt1,?esalt2,?esalt3,?esalt4,?ca,?caalt1,?caalt2,?caalt3,?it,?italt1,?italt2,?italt3,?ar,?el,?co,?coalt1,?sc,?scalt1,?oc,?ocalt1,?ocalt2,?hr,?hralt1,?sh,?shalt1,?eu,?br,?lij,?da,?ru,?kw,?nrm,?pcd,?wa,?cy,?fo,?sq,?he,?nl,?is,?fy,?frr,?ast,?gl,?no,?sv,?fu,?eml,?vec,?nap,?scn,?ga,?gv,?sco,?gd,?ko,?ja,?zh,?tr,?pl,?et,?lt,?lv,?csb,?fi,?nds,?sl,?stq,?uk,?bg,?sr,?crh,?ka,?lzz,?ab,?ady] IN horizontal 
     
   LET ?NATOWaterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
   LET ?enLangLabel = setLangTag(?en, "en")
@@ -272,7 +272,31 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?slLangLabel = setLangTag(?sl, "sl")  
     ;
     WHEN not matches(?stq,"") DO
-      LET ?stqLangLabel = setLangTag(?stq, "stq")                                                                                                                                                                                                   
+      LET ?stqLangLabel = setLangTag(?stq, "stq")
+    ;
+    WHEN not matches(?uk,"") DO
+      LET ?ukLangLabel = setLangTag(?uk, "uk")
+    ;
+    WHEN not matches(?bg,"") DO
+      LET ?bgLangLabel = setLangTag(?bg, "bg")
+    ;
+    WHEN not matches(?sr,"") DO
+      LET ?srLangLabel = setLangTag(?sr, "sr")
+    ;
+    WHEN not matches(?crh,"") DO
+      LET ?crhLangLabel = setLangTag(?crh, "crh")
+    ;
+    WHEN not matches(?ka,"") DO
+      LET ?kaLangLabel = setLangTag(?ka, "ka")
+    ;
+    WHEN not matches(?crh,"") DO
+      LET ?lzzLangLabel = setLangTag(?lzz, "lzz")
+    ;
+    WHEN not matches(?ab,"") DO
+      LET ?abLangLabel = setLangTag(?ab, "ab")
+    ;
+    WHEN not matches(?ady,"") DO
+      LET ?adyLangLabel = setLangTag(?ady, "ady")                                                                                                                                                                                                    
      } 
 
 CONSTRUCT {
@@ -693,4 +717,44 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?NATOWaterbodyResource skos:prefLabel ?stqLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?ukLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?bgLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?srLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?crhLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?kaLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?lzzLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?abLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?adyLangLabel .
 }
