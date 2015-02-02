@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altLabel,?ltAltLabel,?ISOCode,?enlabel,?rolabel,?trlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?ellabel,?mklabel,?srlabel,?shlabel] IN horizontal 
+    MATCH [?regionCode,?region,?altLabel,?ltAltLabel,?ISOCode,?enlabel,?rolabel,?trlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?ellabel,?mklabel,?srlabel,?shlabel,?kalabel] IN horizontal 
     
   LET ?regionResource = resource(concat("BG_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BG_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -28,6 +28,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?mkLabel = setLangTag(?mklabel, "mk")
   LET ?srLabel = setLangTag(?srlabel, "sr")
   LET ?shLabel = setLangTag(?shlabel, "sh")
+  LET ?kaLabel = setLangTag(?kalabel, "ka")
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
@@ -54,7 +55,9 @@ CONSTRUCT {
                               rdfs:label "Административна подела Бугарске: области"@sr ;
                               skos:prefLabel "Административна подела Бугарске: области"@sr ;
                               rdfs:label "Administrativna podela Bugarske: oblasti"@sh ;
-                              skos:prefLabel "Administrativna podela Bugarske: oblasti"@sh .
+                              skos:prefLabel "Administrativna podela Bugarske: oblasti"@sh ;
+                              rdfs:label "ბულგარეთის ადმინისტრაციული დაყოფა"@ka ;
+                              skos:prefLabel "ბულგარეთის ადმინისტრაციული დაყოფა"@ka .
   
   emergelModules:BGProvinceISOCodeList a emergelModules:Country;
                                    rdfs:label "Bulgarian-province ISO codes" ;
@@ -92,6 +95,7 @@ CONSTRUCT {
                   skos:prefLabel ?mkLabel ;
                   skos:prefLabel ?srLabel ;
                   skos:prefLabel ?shLabel ;
+                  skos:prefLabel ?kaLabel ;
                   skos:altLabel ?altLangLabel ;
                   skos:altLabel ?ltAltLangLabel ;
                   skos:inScheme emergelModules:BGProvinceList;
