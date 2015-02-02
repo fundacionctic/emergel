@@ -28,9 +28,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   ?ISOResource skos:prefLabel ?etLangLabel ; 
-               skos:altLabel ?etLangLabel  .
+               skos:altLabel ?etaltLangLabel  .
 }
 
 CONSTRUCT {
-  ?ISOResource skos:altLabel ?etaltLangLabel  .
+  ?ISOResource skos:altLabel ?etaltLangLabel1  .
 }
