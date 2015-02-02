@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?NATOWaterbodyCode,?en,?note,?enalt1,?enalt2,?enalt3,?enalt4,?fr,?fralt1,?fralt2,?de,?dealt1,?dealt2,?dealt3,?pt,?ptalt1,?ptalt2,?ptalt3,?es,?esalt1,?esalt2,?esalt3,?esalt4,?ca,?caalt1,?caalt2,?caalt3,?it,?italt1,?italt2,?italt3,?ar,?el,?co,?coalt1,?sc,?scalt1,?oc,?ocalt1,?ocalt2,?hr,?hralt1,?sh,?shalt1,?eu,?br,?lij,?da,?ru,?kw,?nrm,?pcd,?wa,?cy,?fo,?sq,?he,?nl,?is,?fy,?frr,?ast,?gl,?no,?sv,?fu,?eml,?vec,?nap,?scn,?ga,?gv,?sco,?gd,?ko,?ja,?zh,?tr,?pl,?et,?lt,?lv,?csb,?fi,?nds,?sl,?stq,?uk,?bg,?sr,?mk,?ro,?crh,?ka,?lzz,?ab,?ady] IN horizontal 
+    MATCH [?NATOWaterbodyCode,?en,?note,?enalt1,?enalt2,?enalt3,?enalt4,?fr,?fralt1,?fralt2,?de,?dealt1,?dealt2,?dealt3,?pt,?ptalt1,?ptalt2,?ptalt3,?es,?esalt1,?esalt2,?esalt3,?esalt4,?ca,?caalt1,?caalt2,?caalt3,?it,?italt1,?italt2,?italt3,?ar,?el,?el1,?co,?coalt1,?sc,?scalt1,?oc,?ocalt1,?ocalt2,?hr,?hralt1,?sh,?shalt1,?eu,?br,?lij,?da,?ru,?kw,?nrm,?pcd,?wa,?cy,?fo,?sq,?he,?nl,?is,?fy,?frr,?ast,?gl,?no,?sv,?fu,?eml,?vec,?nap,?scn,?ga,?gv,?sco,?gd,?ko,?ja,?zh,?tr,?pl,?et,?lt,?lv,?csb,?fi,?nds,?sl,?stq,?uk,?bg,?sr,?mk,?ro,?crh,?ka,?lzz,?ab,?ady,?bxr,?cv,?os,?krc,?kv,?mo,?ce,?mhr,?fa,?az,?kk,?tk,?kaa] IN horizontal 
     
   LET ?NATOWaterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
   LET ?enLangLabel = setLangTag(?en, "en")
@@ -110,7 +110,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?arLangLabel = setLangTag(?ar, "ar")  
     ;
     WHEN not matches(?el,"") DO
-      LET ?elLangLabel = setLangTag(?el, "el")  
+      LET ?elLangLabel = setLangTag(?el, "el")
+    ;
+    WHEN not matches(?el1,"") DO
+      LET ?el1LangLabel = setLangTag(?el1, "el")    
     ;
     WHEN not matches(?co,"") DO
       LET ?coLangLabel = setLangTag(?co, "co")  
@@ -302,7 +305,47 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?abLangLabel = setLangTag(?ab, "ab")
     ;
     WHEN not matches(?ady,"") DO
-      LET ?adyLangLabel = setLangTag(?ady, "ady")                                                                                                                                                                                                    
+      LET ?adyLangLabel = setLangTag(?ady, "ady")                                                              
+    ;
+    WHEN not matches(?bxr,"") DO
+      LET ?bxrLangLabel = setLangTag(?bxr, "bxr")   
+    ;
+    WHEN not matches(?cv,"") DO
+      LET ?cvLangLabel = setLangTag(?cv, "cv")
+    ;
+    WHEN not matches(?os,"") DO
+      LET ?osLangLabel = setLangTag(?os, "os")
+    ;
+    WHEN not matches(?krc,"") DO
+      LET ?krcLangLabel = setLangTag(?krc, "krc")
+    ;
+    WHEN not matches(?kv,"") DO
+      LET ?kvLangLabel = setLangTag(?kv, "kv") 
+    ;
+    WHEN not matches(?mo,"") DO
+      LET ?moLangLabel = setLangTag(?mo, "mo")
+    ;
+    WHEN not matches(?ce,"") DO
+      LET ?ceLangLabel = setLangTag(?ce, "ce")
+    ;
+    WHEN not matches(?mhr,"") DO
+      LET ?mhrLangLabel = setLangTag(?mhr, "mhr")  
+    ;
+    WHEN not matches(?fa,"") DO
+      LET ?faLangLabel = setLangTag(?fa, "fa")  
+    ;
+    WHEN not matches(?az,"") DO
+      LET ?azLangLabel = setLangTag(?az, "az") 
+    ;
+    WHEN not matches(?kk,"") DO
+      LET ?kkLangLabel = setLangTag(?kk, "kk") 
+    ;
+    WHEN not matches(?tk,"") DO
+      LET ?tkLangLabel = setLangTag(?tk, "tk")  
+    ;
+    WHEN not matches(?kaa,"") DO
+      LET ?kaaLangLabel = setLangTag(?kaa, "kaa") 
+
      } 
 
 CONSTRUCT {
@@ -453,6 +496,11 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?NATOWaterbodyResource skos:prefLabel ?elLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?el1LangLabel .
 }
 
 CONSTRUCT {
@@ -773,4 +821,69 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?NATOWaterbodyResource skos:prefLabel ?adyLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?bxrLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?cvLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?osLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?krcLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?kvLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?moLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?ceLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?mhrLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?faLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?azLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?kkLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?tkLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?NATOWaterbodyResource skos:prefLabel ?kaaLangLabel .
 }
