@@ -15,7 +15,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   MATCH [?NATOWaterbodyCode,?MRGID,?URL] IN horizontal 
   LET ?NATOWaterbodyCodeResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
   LET ?MRGIDResource = resource(concat("MARINE_REGIONS_GAZETTEER_ID_",?MRGID),emergelModules)
-  LET ?URLResource = isResource(?URL)
+  LET ?URLResource = is-resource(?URL)
 
 
 
