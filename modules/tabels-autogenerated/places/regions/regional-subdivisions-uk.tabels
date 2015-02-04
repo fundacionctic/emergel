@@ -10,11 +10,10 @@ PREFIX emergelModules: <http://purl.org/emergel/modules#>
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX nuts: <http://nuts.geovocab.org/id/>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
-PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/denmark/regions/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?chapmanRegioncode,?nuts1,?ISOCode,?region,?ISOCode,?cylabel,?scolabel,?frlabel,?galabel,?gdlabel,?gvlabel,?kwlabel,?dalabel,?delabel,?folabel,?frrlabel,?fylabel,?stqlabel,?nllabel,?nolabel,?ndslabel,?nrmlabel,?pcdlabel,?brlabel,?noteen] IN horizontal 
+    MATCH [?regionCode,?GSSCode,?chapmanRegioncode,?nuts1,?ISOCode,?region,?ISOCode,?cylabel,?scolabel,?frlabel,?galabel,?gdlabel,?gvlabel,?kwlabel,?dalabel,?delabel,?folabel,?frrlabel,?fylabel,?stqlabel,?nllabel,?nolabel,?ndslabel,?nrmlabel,?pcdlabel,?brlabel,?noteen] IN horizontal 
     
   LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GB_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -57,9 +56,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?pcdLabel = setLangTag(?pcdlabel, "pcd")
   LET ?brLabel = setLangTag(?brlabel, "br")
 
+{
   WHEN not matches(?nuts1,"") DO
   LET ?nuts1Res = resource(?nuts1, nuts)
-    
+  ;
+  WHEN not matches(?GSScode,"") DO
+  LET ?regionGSSCodeResource = resource(concat("GB_DIVISION_LEVEL_1_GSS_CODE_",replace(?GSScode,"-","_")),emergelModules)
+ }   
 
 CONSTRUCT {
   
@@ -143,5 +146,12 @@ CONSTRUCT {
   ?regionResource emergel:hasCode ?nuts1Res .
 
   ?nuts1Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS1CodeList .
+}
+
+CONSTRUCT {
+  ?regionResource emergel:hasCode ?regionGSSCodeResource .
+
+  ?regionGSSCodeResource a skos:Concept;
            skos:inScheme emergelModules:NUTS1CodeList .
 }
