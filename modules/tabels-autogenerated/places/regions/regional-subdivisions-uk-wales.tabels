@@ -1,0 +1,156 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/2nd-levelGB-WLS/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/2nd-levelGB-WLS/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+  MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?nuts3,?BSIALTCode,?province,?cyalt,?en,?enalt,?note_en,?regionCode,?ISOCode] IN horizontal 
+
+  LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceONSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ONS_CODE_",replace(?ONSCode,"-","_")),emergelModules)
+  LET ?provinceGSSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_GSS_CODE_",replace(?GSSCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_GB_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    LET ?cyLangLabel = setLangTag(?province, "cy")
+    LET ?enLangLabel = setLangTag(?en, "en")
+    LET ?note_enLang = setLangTag(?note_en, "en")
+  LET ?nuts1Res = resource(?nuts1, nuts)
+  LET ?nuts2Res = resource(?nuts2, nuts)
+
+{
+WHEN not matches(?nuts3,"") DO
+LET ?nuts3Res = resource(?nuts3, nuts)
+  ;
+WHEN not matches (?BSIALTCode,"") DO
+LET ?provinceBSIALTCodeResource = resource(concat("GB_DIVISION_LEVEL_2_BSI_ALTCODE_",replace(?BSIALTCode,"-","_")),emergelModules)
+  ;
+WHEN not matches(?enalt,"") DO
+LET ?enaltLangLabel = setLangTag(?enalt, "en")
+    ;
+WHEN not matches(?cyalt,"") DO
+LET ?cyaltLangLabel = setLangTag(?cyalt, "cy")
+}
+
+
+CONSTRUCT {
+  
+  emergelModules:GB_WLSProvinceList a emergelModules:Country;
+                              rdfs:label "Unitary authorities of Wales"@en ;
+                              skos:prefLabel "Unitary authorities of Wales"@en ;
+                              rdfs:label "Awdurdodau unedol yng Nghymru"@cy ;
+                              skos:prefLabel "Awdurdodau unedol yng Nghymru"@cy .
+  
+  emergelModules:GB_WLSProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the unitary authorities in Wales"@en ;
+                                   skos:prefLabel "ISO codes for the unitary authorities in Wales"@en .
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+
+  emergelModules:GB_WLSProvinceONSCodeList a emergelModules:Country;
+                                   rdfs:label "ONS codes for the unitary authorities in Wales"@en ;
+                                   skos:prefLabel "ONS codes for the unitary authorities in Wales"@en .
+
+  emergelModules:GB_WLSProvinceGSSCodeList a emergelModules:Country;
+                                   rdfs:label "GSS codes for the unitary authorities in Wales"@en ;
+                                   skos:prefLabel "GSS codes for the unitary authorities in Wales"@en .
+
+  emergelModules:GB_WLSProvinceBSIALTCodeList a emergelModules:Country;
+                                   rdfs:label "BSI alternative codes for the unitary authorities in Wales"@en ;
+                                   skos:prefLabel "BSI alternative codes for the unitary authorities in Wales"@en .
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?cyLangLabel ;
+                  skos:note ?note_enLang ;
+                  skos:inScheme emergelModules:GB_WLSProvinceList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?provinceONSCodeResource ;
+                  emergel:hasCode ?provinceGSSCodeResource ;
+                  skos:broader ?regionResource .
+
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:GB_WLSProvinceISOCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceGSSCodeResource a skos:Concept;
+                  rdfs:label ?GSSCode ;
+                  skos:prefLabel ?GSSCode ; 
+                  skos:inScheme emergelModules:GB_WLSProvinceGSSCodeList;
+                  emergel:codeOf ?provinceResource .
+
+
+  ?provinceONSCodeResource a skos:Concept;
+                  rdfs:label ?ONSCode ;
+                  skos:prefLabel ?ONSCode ; 
+                  skos:inScheme emergelModules:GB_WLSProvinceONSCodeList;
+                  emergel:codeOf ?provinceResource .
+
+}
+
+CONSTRUCT {
+  ?regionResource skos:narrower ?provinceResource .
+}
+
+CONSTRUCT {
+  ?nuts3Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS3CodeList ;
+           skos:broader ?nuts3Res ;
+           emergel:codeOf ?provinceResource .
+
+  ?provinceResource emergel:hasCode ?nuts3Res .
+}
+
+CONSTRUCT {
+  
+  ?nuts2Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList .
+
+  ?nuts1Res a skos:Concept;
+           skos:narrower ?nuts2Res ;
+           skos:inScheme emergelModules:NUTS1CodeList .
+ } 
+
+ CONSTRUCT {
+
+  ?provinceBSIALTCodeResource a skos:Concept;
+                  rdfs:label ?BSIALTCode ;
+                  skos:prefLabel ?BSIALTCode ; 
+                  skos:inScheme emergelModules:GB_WLSProvinceBSIALTCodeList;
+                  emergel:codeOf ?provinceResource .
+   
+  ?provinceResource emergel:hasCode ?provinceBSIALTCodeResource .
+}
+ 
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?enaltLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?cyaltLangLabel .
+}
