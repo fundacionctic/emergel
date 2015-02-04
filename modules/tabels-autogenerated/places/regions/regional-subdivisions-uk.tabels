@@ -60,8 +60,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   WHEN not matches(?nuts1,"") DO
   LET ?nuts1Res = resource(?nuts1, nuts)
   ;
-  WHEN not matches(?GSScode,"") DO
-  LET ?regionGSSCodeResource = resource(concat("GB_DIVISION_LEVEL_1_GSS_CODE_",replace(?GSScode,"-","_")),emergelModules)
+  WHEN not matches(?GSSCode,"") DO
+  LET ?regionGSSCodeResource = resource(concat("GB_DIVISION_LEVEL_1_GSS_CODE_",replace(?GSSCode,"-","_")),emergelModules)
  }   
 
 CONSTRUCT {
