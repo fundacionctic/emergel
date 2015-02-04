@@ -153,17 +153,13 @@ CONSTRUCT {
                   skos:inScheme emergelModules:GBRegionGSSCodeList;
                   emergel:codeOf ?regionResource .
 
-  ?regionResource emergel:hasCode ?nuts1Res .
+  ?regionResource emergel:hasCode ?regionGSSCodeResource .
 }
 
 CONSTRUCT {
   ?nuts1Res a skos:Concept;
            skos:inScheme emergelModules:NUTS1CodeList .
+
+  ?regionResource emergel:hasCode ?nuts1Res .
 }
 
-CONSTRUCT {
-  ?regionResource emergel:hasCode ?regionGSSCodeResource .
-
-  ?regionGSSCodeResource a skos:Concept;
-           skos:inScheme emergelModules:NUTS1CodeList .
-}
