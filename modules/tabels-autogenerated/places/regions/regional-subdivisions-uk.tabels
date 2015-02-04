@@ -74,6 +74,10 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the countries and provinces of the United Kingdom"@en ;
                                    skos:prefLabel "ISO codes for the countries and provinces of the United Kingdom"@en .
 
+  emergelModules:GBRegionGSSCodeList a emergelModules:Country;
+                                   rdfs:label "GSS codes for the countries and provinces of the United Kingdom"@en ;
+                                   skos:prefLabel "GSS codes for the countries and provinces of the United Kingdom"@en .
+
   emergelModules:GBRegionChapmanCodeList a emergelModules:Country;
                                    rdfs:label "Chapman codes for the countries and provinces of the United Kingdom"@en ;
                                    skos:prefLabel "Chapman codes for the countries and provinces of the United Kingdom"@en .
@@ -143,8 +147,16 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?regionResource emergel:hasCode ?nuts1Res .
+  ?regionGSSCodeResource a skos:Concept;
+                  rdfs:label ?GSSCode ;
+                  skos:prefLabel ?GSSCode ; 
+                  skos:inScheme emergelModules:GBRegionGSSCodeList;
+                  emergel:codeOf ?regionResource .
 
+  ?regionResource emergel:hasCode ?nuts1Res .
+}
+
+CONSTRUCT {
   ?nuts1Res a skos:Concept;
            skos:inScheme emergelModules:NUTS1CodeList .
 }
