@@ -22,5 +22,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   ?NATOWaterbodyCodeResource emergel:hasCode ?MRGIDResource .
   ?MRGIDResource emergel:codeOf ?NATOWaterbodyCodeResource ;
-                 rdfs:seeAlso ?URLResource .
+                 rdfs:seeAlso ?URLResource ;
+                 skos:prefLabel ?MRGID .
 }
