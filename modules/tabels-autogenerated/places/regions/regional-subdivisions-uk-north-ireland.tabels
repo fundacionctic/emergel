@@ -1,0 +1,118 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/2nd-levelGB-NIR/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/2nd-levelGB-NIR/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+  MATCH [?provinceCode,?ONSCode,?nuts1,?nuts2,?nuts3,?province,?ga,?sco,?note_en,?regionCode,?ISOCode] IN horizontal 
+
+  LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceONSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ONS_CODE_",replace(?ONSCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_GB_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    LET ?enLangLabel = setLangTag(?province, "en")
+    LET ?note_enLang = setLangTag(?note_en, "en")
+  LET ?nuts1Res = resource(?nuts1, nuts)
+  LET ?nuts2Res = resource(?nuts2, nuts)
+  LET ?nuts3Res = resource(?nuts3, nuts)
+
+{
+WHEN not matches(?ga,"") DO
+LET ?gaLangLabel = setLangTag(?ga, "ga")
+    ;
+WHEN not matches(?sco,"") DO
+LET ?scoLangLabel = setLangTag(?sco, "sco")
+}
+
+
+CONSTRUCT {
+  
+  emergelModules:GB_NIRProvinceList a emergelModules:Country;
+                              rdfs:label "District council areas of Northern Ireland"@en ;
+                              skos:prefLabel "District council areas of Northern Ireland"@en ;
+                              rdfs:label "FIXME"@ga ;
+                              skos:prefLabel "FIXME"@ga .
+  
+  emergelModules:GB_NIRProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the district council areas of Northern Ireland"@en ;
+                                   skos:prefLabel "ISO codes for the district council areas of Northern Ireland"@en .
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+
+  emergelModules:GB_NIRProvinceONSCodeList a emergelModules:Country;
+                                   rdfs:label "ONS codes for the district council areas of Northern Ireland"@en ;
+                                   skos:prefLabel "ONS codes for the district council areas of Northern Ireland"@en .
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?enLangLabel ;
+                  skos:note ?note_enLang ;
+                  skos:inScheme emergelModules:GB_NIRProvinceList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?provinceONSCodeResource ;
+                  skos:broader ?regionResource .
+
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:GB_NIRProvinceISOCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceONSCodeResource a skos:Concept;
+                  rdfs:label ?ONSCode ;
+                  skos:prefLabel ?ONSCode ; 
+                  skos:inScheme emergelModules:GB_NIRProvinceONSCodeList;
+                  emergel:codeOf ?provinceResource .
+
+}
+
+CONSTRUCT {
+  ?regionResource skos:narrower ?provinceResource .
+}
+
+
+CONSTRUCT {
+
+  ?nuts3Res a skos:Concept;
+           skos:broader ?nuts2Res ;
+           skos:inScheme emergelModules:NUTS3CodeList .
+
+  ?nuts2Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList .
+
+  ?nuts1Res a skos:Concept;
+           skos:narrower ?nuts2Res ;
+           skos:inScheme emergelModules:NUTS1CodeList .
+ } 
+ 
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?gaLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?scoLangLabel .
+}
