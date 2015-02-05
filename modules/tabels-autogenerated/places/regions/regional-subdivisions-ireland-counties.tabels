@@ -1,0 +1,105 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/IEcounties/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/IEcounties/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?countyCode,?county,?en,?regionCode,?ISOCode,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    
+  LET ?countyResource = resource(concat("IE_DIVISION_LEVEL_2_",replace(?countyCode,"-","_")),emergelModules)
+  LET ?countyCodeResource = resource(concat("IE_DIVISION_LEVEL_2_ISO_CODE_",replace(?countyCode,"-","_")),emergelModules)
+  LET ?countyFIPSCodeResource = resource(concat("IE_DIVISION_LEVEL_2_ISO_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("IE_DIVISION_LEVEL_1_IE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?gaLangLabel = setLangTag(?county, "ga")
+  LET ?enLangLabel = setLangTag(?en, "en")
+  LET ?nuts1Res = resource(?nuts1, nuts)
+  LET ?nuts2Res = resource(?nuts2, nuts)
+  LET ?nuts3Res = resource(?nuts3, nuts)
+
+
+
+CONSTRUCT {
+  
+  emergelModules:IECountyList a emergelModules:Country;
+                              rdfs:label "Counties of Ireland" ;
+                              skos:prefLabel "Counties of Ireland" ;
+                              rdfs:label "Counties of Ireland"@en ;
+                              skos:prefLabel "Counties of Ireland"@en ;
+                              rdfs:label "Contaetha na hÉireann"@ga ;
+                              skos:prefLabel "Contaetha na hÉireann"@ga ;
+                              rdfs:label "Coonties o Airlann"@sco ;
+                              skos:prefLabel "Coonties o Airlann"@sco .
+  
+  emergelModules:IECountyISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the counties of Ireland" ;
+                                   skos:prefLabel "ISO codes for the counties of Ireland" ;
+                                   rdfs:label "ISO codes for the counties of Ireland"@en ;
+                                   skos:prefLabel "ISO codes for the counties of Ireland"@en .
+
+  emergelModules:IECountyFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the counties of Ireland" ;
+                                   skos:prefLabel "FIPS codes for the counties of Ireland" ;
+                                   rdfs:label "FIPS codes for the counties of Ireland"@en ;
+                                   skos:prefLabel "FIPS codes for the counties of Ireland"@en .
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+
+}
+CONSTRUCT {
+  ?countyResource a skos:Concept;
+                  rdfs:label ?county ;
+                  skos:prefLabel ?enLangLabel ; 
+                  skos:prefLabel ?gaLangLabel ;
+                  skos:inScheme emergelModules:IECountyList;
+                  emergel:hasCode ?countyCodeResource ;
+                  skos:broader ?regionResource .
+  
+  ?regionResource skos:narrower ?countyResource .
+  
+  ?countyCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:IECountyISOCodeList;
+                  emergel:codeOf ?countyResource .
+
+  ?countyFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:IECountyFIPSCodeList;
+                  emergel:codeOf ?countyResource .
+
+  ?nuts3Res a skos:Concept;
+           skos:broader ?nuts2Res ;
+           skos:inScheme emergelModules:NUTS3CodeList .
+
+  ?nuts2Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList .
+
+  ?nuts1Res a skos:Concept;
+           skos:narrower ?nuts2Res ;
+           skos:inScheme emergelModules:NUTS1CodeList .
+
+}
+
