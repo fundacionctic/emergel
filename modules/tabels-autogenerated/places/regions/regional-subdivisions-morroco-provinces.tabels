@@ -1,0 +1,72 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/2nd-levelGB-WLS/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/2nd-levelGB-WLS/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+  MATCH [?ISOCode,?provinceCode,?province,?en,?fr,?aralt,?note_en,?note_ar,?regionCode] IN horizontal 
+
+  LET ?provinceResource = resource(concat("MA_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("MA_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("MA_DIVISION_LEVEL_1_MA_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    LET ?cyLangLabel = setLangTag(?province, "ar")
+    LET ?enLangLabel = setLangTag(?en, "en")
+    LET ?frLangLabel = setLangTag(?fr, "fr")
+    LET ?araltLangLabel = setLangTag(?aralt, "ar-Latn")
+    LET ?enLangLabel = setLangTag(?aralt, "ar-Latn")
+    LET ?note_enLang = setLangTag(?note_en, "en")
+    LET ?note_arLang = setLangTag(?note_ar, "ar")
+
+
+
+CONSTRUCT {
+  
+  emergelModules:GB_WLSProvinceList a emergelModules:Country;
+                              rdfs:label "Provinces and prefectures of Morocco"@en ;
+                              skos:prefLabel "Provinces and prefectures of Morocco"@en ;
+                              rdfs:label "الأقاليم والعمالات :التقسيم الإداري المغربي"@ar ;
+                              skos:prefLabel "الأقاليم والعمالات :التقسيم الإداري المغربي"@ar ;
+                              rdfs:label "Provinces et prefectures du Maroc"@fr ;
+                              skos:prefLabel "Provinces et prefectures du Maroc"@fr .
+  
+  emergelModules:MAProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces and of Morocco"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Morocco"@en ;
+                                   rdfs:label "ISO codes des provinces du Maroc"@fr ;
+                                   skos:prefLabel "ISO codes des provinces du Maroc"@fr .
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?frLangLabel ;
+                  skos:prefLabel ?araltLangLabel ;
+                  skos:note ?note_enLang ;
+                  skos:note ?note_arLang ;
+                  skos:inScheme emergelModules:MAProvinceList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  skos:broader ?regionResource .
+
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:MAProvinceISOCodeList;
+                  emergel:codeOf ?provinceResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:narrower ?provinceResource .
+}
+
