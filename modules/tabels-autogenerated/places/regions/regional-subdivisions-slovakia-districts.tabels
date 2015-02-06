@@ -23,8 +23,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?plLabel = setLangTag(?pl, "pl")
   LET ?ukLabel = setLangTag(?uk, "uk")
   LET ?rueLabel = setLangTag(?rue, "rue")
-
-  WHEN not matches(?hu, "hu") DO
   LET ?huLabel = setLangTag(?hu, "hu")
 
 
@@ -43,6 +41,8 @@ CONSTRUCT {
                               skos:prefLabel "Kerületek Szlovákiában"@hu ;
                               rdfs:label "Округи Словаччини"@uk ;
                               skos:prefLabel "Округи Словаччини"@uk ;
+                              rdfs:label "Окресы на Словеньску"@rue ;
+                              skos:prefLabel "Окресы на Словеньску"@rue 
                               rdfs:label "Powiaty Słowacji"@pl ;
                               skos:prefLabel "Powiaty Słowacji"@pl .
   
@@ -63,6 +63,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?plLabel ;
                   skos:prefLabel ?ukLabel ;
+                  skos:prefLabel ?huLabel ;
                   skos:prefLabel ?rueLabel ;
                   skos:inScheme emergelModules:SKDistrictList;
                   emergel:hasCode ?provinceCodeResource ;
@@ -77,8 +78,4 @@ CONSTRUCT {
                   skos:prefLabel ?provinceCode ; 
                   skos:inScheme emergelModules:SKDistrictLAU1CodeList;
                   emergel:codeOf ?provinceResource .
-}
-
-CONSTRUCT {
-  ?provinceResource skos:prefLabel ?huLabel .
 }
