@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?province,?regionCode,?provinceCode,?cs,?hu,?pl,?rue,?uk] IN horizontal 
+    MATCH [?province,?regionCode,?provinceCode,?en,?cs,?hu,?pl,?rue,?uk] IN horizontal 
     
   LET ?provinceResource = resource(concat("SK_DIVISION_LEVEL_2_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?provinceCodeResource = resource(concat("SK_DIVISION_LEVEL_2_LAU1_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -66,6 +66,7 @@ CONSTRUCT {
                   skos:prefLabel ?csLabel ;
                   skos:prefLabel ?skLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?plLabel ;
                   skos:inScheme emergelModules:SKDistrictList;
                   emergel:hasCode ?provinceCodeResource ;
                   skos:broader ?regionResource .
