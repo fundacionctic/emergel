@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?province,?regionCode,?provinceCode,?cs,?hu,?rue] IN horizontal 
+    MATCH [?province,?regionCode,?provinceCode,?cs,?hu,?pl,?rue,?uk] IN horizontal 
     
   LET ?provinceResource = resource(concat("SK_DIVISION_LEVEL_2_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?provinceCodeResource = resource(concat("SK_DIVISION_LEVEL_2_LAU1_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -23,11 +23,17 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?csLabel = setLangTag(?cs, "cs")
 
 {
-  WHEN not matches (?rue, "rue")
+  WHEN not matches(?rue, "rue") DO
   LET ?rueLabel = setLangTag(?rue, "rue")
   ;
-  WHEN not matches (?hu, "hu")
+  WHEN not matches(?hu, "hu") DO
   LET ?huLabel = setLangTag(?hu, "hu")
+  ;
+  WHEN not matches(?uk, "uk") DO
+  LET ?ukLabel = setLangTag(?uk, "uk")
+  ;
+  WHEN not matches(?pl, "pl") DO
+  LET ?plLabel = setLangTag(?pl, "pl")
 }
 
 CONSTRUCT {
@@ -80,4 +86,12 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?provinceResource skos:prefLabel ?huLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?ukLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?plLabel .
 }
