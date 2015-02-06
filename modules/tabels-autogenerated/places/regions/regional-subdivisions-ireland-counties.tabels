@@ -78,8 +78,8 @@ CONSTRUCT {
   ?regionResource skos:narrower ?countyResource .
   
   ?countyCodeResource a skos:Concept;
-                  rdfs:label ?regionCode ;
-                  skos:prefLabel ?regionCode ; 
+                  rdfs:label ?countyCode ;
+                  skos:prefLabel ?countyCode ; 
                   skos:inScheme emergelModules:IECountyISOCodeList;
                   emergel:codeOf ?countyResource .
 
