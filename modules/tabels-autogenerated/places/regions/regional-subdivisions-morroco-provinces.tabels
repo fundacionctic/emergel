@@ -19,11 +19,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?provinceCodeResource = resource(concat("MA_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("MA_DIVISION_LEVEL_1_MA_",replace(?regionCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
-    LET ?cyLangLabel = setLangTag(?province, "ar")
+    LET ?arLangLabel = setLangTag(?province, "ar")
     LET ?enLangLabel = setLangTag(?en, "en")
     LET ?frLangLabel = setLangTag(?fr, "fr")
     LET ?araltLangLabel = setLangTag(?aralt, "ar-Latn")
-    LET ?enLangLabel = setLangTag(?aralt, "ar-Latn")
     LET ?note_enLang = setLangTag(?note_en, "en")
     LET ?note_arLang = setLangTag(?note_ar, "ar")
 
@@ -48,8 +47,9 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?provinceResource a skos:Concept;
-                  rdfs:label ?province ;
-                  skos:prefLabel ?province ; 
+                  rdfs:label ?en ;
+                  skos:prefLabel ?en ; 
+                  skos:prefLabel ?arLangLabel ;
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?frLangLabel ;
                   skos:prefLabel ?araltLangLabel ;
