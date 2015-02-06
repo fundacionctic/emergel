@@ -30,7 +30,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 CONSTRUCT {
   
-  emergelModules:GB_WLSProvinceList a emergelModules:Country;
+  emergelModules:MAProvinceList a emergelModules:Country;
                               rdfs:label "Provinces and prefectures of Morocco"@en ;
                               skos:prefLabel "Provinces and prefectures of Morocco"@en ;
                               rdfs:label "الأقاليم والعمالات :التقسيم الإداري المغربي"@ar ;
