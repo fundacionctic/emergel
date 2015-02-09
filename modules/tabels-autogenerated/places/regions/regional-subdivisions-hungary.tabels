@@ -1,0 +1,144 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/HUregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/HUregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?region,?ISOCode,?ennote,?hunote,?nuts1,?nuts2,?nuts3,?en,?de,?hr,?sh,?sk,?sl,?sr,?ro,?rmy] IN horizontal 
+    
+  LET ?regionResource = resource(concat("HU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("HU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("HU_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+      /*name of the country in local languages*/
+      LET ?rueCountryLabel = setLangTag("Мадярьско", "rue")
+  LET ?huLabel = setLangTag(?region, "hu")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?deLabel = setLangTag(?de, "de")
+  LET ?hrLabel = setLangTag(?hr, "hr")
+  LET ?shLabel = setLangTag(?sh, "sh")
+  LET ?skLabel = setLangTag(?sk, "sk")
+  LET ?slLabel = setLangTag(?sl, "sl")
+  LET ?srLabel = setLangTag(?sr, "sr")
+  LET ?roLabel = setLangTag(?ro, "ro")
+
+  LET ?nuts1Res = resource(?nuts1, nuts)
+  LET ?nuts2Res = resource(?nuts2, nuts)
+
+{
+  WHEN not matches(?rmy,"") DO
+  LET ?rmyLabel = setLangTag(?rmy, "rmy")  
+;
+ WHEN not matches(?nuts3,"") DO
+ LET ?nuts3Res = resource(?nuts3, nuts)
+}
+    
+
+CONSTRUCT {
+  
+  emergelModules:HUCountyList a emergelModules:Country;
+                              rdfs:label "Counties of Hungary (counties, towns with county rights and capital)" ;
+                              skos:prefLabel "Counties of Hungary (counties, towns with county rights and capital)" ;
+                              rdfs:label "Counties of Hungary (counties, towns with county rights and capital)"@en ;
+                              skos:prefLabel "Counties of Hungary (counties, towns with county rights and capital)"@en ;
+                              rdfs:label "Județele Ungariei (județe, municipii cu statut special și capitală)"@ro ;
+                              skos:prefLabel "Județele Ungariei (județe, municipii cu statut special și capitală)"@ro ;
+                              rdfs:label "Administratívne členenie Maďarska: župy, mestá so župným právom i hlavné mesto"@sk ;
+                              skos:prefLabel "Administratívne členenie Maďarska: župy, mestá so župným právom i hlavné mesto"@sk ;
+                              rdfs:label "Административна подела Мађарске: жупаније, градски жупаније и главни град"@sr ;
+                              skos:prefLabel "Административна подела Мађарске: жупаније, градски жупаније и главни град"@sr ;
+                              rdfs:label "Županije Madžarske (županije in mestne županije)"@sl ;
+                              skos:prefLabel "Županije Madžarske (županije in mestne županije)"@sl ;
+                              rdfs:label "Ungarischen Komitate"@de ;
+                              skos:prefLabel "Ungarischen Komitate"@de .
+  
+  emergelModules:HUCountyISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the counties of Hungary" ;
+                                   skos:prefLabel "ISO codes for the counties of Hungary" ;
+                                   rdfs:label "ISO codes for the counties of Hungary"@en ;
+                                   skos:prefLabel "ISO codes for the counties of Hungary"@en .
+
+  emergelModules:HUCountyFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the counties of Hungary" ;
+                                   skos:prefLabel "FIPS codes for the counties of Hungary" ;
+                                   rdfs:label "FIPS codes for the counties of Hungary"@en ;
+                                   skos:prefLabel "FIPS codes for the counties of Hungary"@en .
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?huLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?deLabel ;
+                  skos:prefLabel ?hrLabel ;
+                  skos:prefLabel ?shLabel ;
+                  skos:prefLabel ?srLabel ;
+                  skos:prefLabel ?roLabel ;
+                  skos:prefLabel ?skLabel ;
+                  skos:inScheme emergelModules:HUCountyList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?rueCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:HUCountyISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:HUCountyFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?nuts2Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList ;
+           skos:broader ?nuts1Res .
+
+  ?nuts1Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
+           skos:inScheme emergelModules:NUTS1CodeList ;
+           skos:narrower ?nuts2Res .
+}
+
+CONSTRUCT {
+  ?nuts3Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS3CodeList ;
+           skos:broader ?nuts3Res ;
+           emergel:codeOf ?regionResource .
+
+  ?regionResource emergel:hasCode ?nuts3Res .
+}
+
+CONSTRUCT {
+?regionResource skos:prefLabel ?rmyLabel .
+
+}
