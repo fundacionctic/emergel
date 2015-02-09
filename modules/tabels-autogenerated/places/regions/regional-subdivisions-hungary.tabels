@@ -28,17 +28,19 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?skLabel = setLangTag(?sk, "sk")
   LET ?slLabel = setLangTag(?sl, "sl")
   LET ?srLabel = setLangTag(?sr, "sr")
-  LET ?roLabel = setLangTag(?ro, "ro")
 
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
 
 {
-  WHEN not matches(?rmy,"") DO
-  LET ?rmyLabel = setLangTag(?rmy, "rmy")  
+WHEN not matches(?rmy,"") DO
+LET ?rmyLabel = setLangTag(?rmy, "rmy")  
 ;
- WHEN not matches(?nuts3,"") DO
- LET ?nuts3Res = resource(?nuts3, nuts)
+WHEN not matches(?nuts3,"") DO
+LET ?nuts3Res = resource(?nuts3, nuts)
+;
+WHEN not matches(?ro,"") DO
+LET ?roLabel = setLangTag(?ro, "ro")  
 }
     
 
@@ -107,7 +109,6 @@ CONSTRUCT {
                   skos:prefLabel ?hrLabel ;
                   skos:prefLabel ?shLabel ;
                   skos:prefLabel ?srLabel ;
-                  skos:prefLabel ?roLabel ;
                   skos:prefLabel ?skLabel ;
                   skos:inScheme emergelModules:HUCountyList;
                   emergel:hasCode ?regionCodeResource ;
@@ -150,5 +151,8 @@ CONSTRUCT {
 
 CONSTRUCT {
 ?regionResource skos:prefLabel ?rmyLabel .
+}
 
+CONSTRUCT {
+?regionResource skos:prefLabel ?roLabel .
 }
