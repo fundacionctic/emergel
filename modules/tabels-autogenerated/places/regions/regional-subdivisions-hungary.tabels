@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?region,?ISOCode,?ennote,?hunote,?nuts1,?nuts2,?nuts3,?en,?de,?hr,?sh,?sk,?sl,?sr,?ro,?rmy] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?region,?ISOCode,?ennote,?hunote,?nuts1,?nuts2,?nuts3,?en,?de,?hr,?sh,?sk,?sl,?sr,?ro,?uk,?rmy] IN horizontal 
     
   LET ?regionResource = resource(concat("HU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("HU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -28,6 +28,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?skLabel = setLangTag(?sk, "sk")
   LET ?slLabel = setLangTag(?sl, "sl")
   LET ?srLabel = setLangTag(?sr, "sr")
+  LET ?ukLabel = setLangTag(?uk, "uk")
+  LET ?roLabel = setLangTag(?ro, "ro")
 
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
@@ -38,9 +40,6 @@ LET ?rmyLabel = setLangTag(?rmy, "rmy")
 ;
 WHEN not matches(?nuts3,"") DO
 LET ?nuts3Res = resource(?nuts3, nuts)
-;
-WHEN not matches(?ro,"") DO
-LET ?roLabel = setLangTag(?ro, "ro")  
 }
     
 
@@ -110,6 +109,8 @@ CONSTRUCT {
                   skos:prefLabel ?shLabel ;
                   skos:prefLabel ?srLabel ;
                   skos:prefLabel ?skLabel ;
+                  skos:prefLabel ?ukLabel ;
+                  skos:prefLabel ?roLabel ;
                   skos:inScheme emergelModules:HUCountyList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
@@ -151,8 +152,4 @@ CONSTRUCT {
 
 CONSTRUCT {
 ?regionResource skos:prefLabel ?rmyLabel .
-}
-
-CONSTRUCT {
-?regionResource skos:prefLabel ?roLabel .
 }
