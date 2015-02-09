@@ -14,7 +14,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?province,?regionCode,?CARPLATECode,?provinceCode,?en,?cs,?hu,?pl,?rue,?uk] IN horizontal 
     
-  LET ?provinceResource = resource(concat("SK_DIVISION_LEVEL_2_",replace(?province,"[^a-zA-Z0-9]","")),emergelModules)
+  LET ?provinceResource = resource(concat("SK_DIVISION_LEVEL_2_SK_",replace(?provinceCode,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?provinceCodeResource = resource(concat("SK_DIVISION_LEVEL_2_LAU1_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCPCodeResource = resource(concat("SK_DIVISION_LEVEL_2_CARPLATE_CODE_",replace(?CARPLATECode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("SK_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
