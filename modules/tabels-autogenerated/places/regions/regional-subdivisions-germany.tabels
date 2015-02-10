@@ -14,7 +14,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?prefstyle,?altstyle,?regionCode,?region,?ISOCode,?destatisCode,?gswlabel,?enlabel,?barlabel,?dalabel,?dsblabel,?frlabel,?frrlabel,?hsblabel,?kshlabel,?ndslabel,?pfllabel,?pllabel,?stqlabel,?yilabel,?nuts1,?nuts2,?FIPSCode,?areaKM,?areaMI,?capital,?capitalCode,?landborder,?maritimeborder] IN horizontal 
+    MATCH [?prefstyle,?altstyle,?regionCode,?region,?ISOCode,?destatisCode,?gswlabel,?enlabel,?enaltlabel,?barlabel,?dalabel,?dsblabel,?frlabel,?frrlabel,?hsblabel,?kshlabel,?ndslabel,?pfllabel,?pllabel,?stqlabel,?yilabel,?nuts1,?nuts2,?FIPSCode,?areaKM,?areaMI,?capital,?capitalCode,?landborder,?maritimeborder] IN horizontal 
     
   LET ?regionResource = resource(concat("DE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("DE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -56,6 +56,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?plLangLabel = setLangTag(?pllabel, "pl")
   LET ?dsbLangLabel = setLangTag(?dsblabel, "dsb")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
+  LET ?enaltLangLabel = setLangTag(?enaltlabel, "en")
   LET ?frrLangLabel = setLangTag(?frrlabel, "frr")
   LET ?hsbLangLabel = setLangTag(?hsblabel, "hsb")
   LET ?kshLangLabel = setLangTag(?kshlabel, "ksh")
@@ -164,6 +165,7 @@ CONSTRUCT {
                   skos:prefLabel ?plLangLabel ;
                   skos:prefLabel ?dsbLangLabel ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:altLabel ?enaltLangLabel ;
                   skos:prefLabel ?frrLangLabel ;
                   skos:prefLabel ?hsbLangLabel ;
                   skos:prefLabel ?kshLangLabel ;
