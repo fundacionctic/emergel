@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?region,?ISOCode,?ennote,?hunote,?nuts1,?nuts2,?nuts3,?en,?de,?hr,?sh,?sk,?sl,?sr,?ro,?uk,?rmy] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?region,?ISOCode,?ennote,?denote,?hunote,?sknote,?uknote,?hrnote,?shnote,?srnote,?nuts1,?nuts2,?nuts3,?en,?de,?hr,?sh,?sk,?sl,?sr,?ro,?uk,?rmy] IN horizontal 
     
   LET ?regionResource = resource(concat("HU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("HU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -31,7 +31,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ukLabel = setLangTag(?uk, "uk")
   LET ?roLabel = setLangTag(?ro, "ro")
   LET ?ennoteLabel = setLangTag(?ennote, "en")
+  LET ?denoteLabel = setLangTag(?denote, "de")
   LET ?hunoteLabel = setLangTag(?hunote, "hu")
+  LET ?sknoteLabel = setLangTag(?sknote, "sk")
+  LET ?uknoteLabel = setLangTag(?uknote, "uk")
+  LET ?hrnoteLabel = setLangTag(?hrnote, "hr")
+  LET ?shnoteLabel = setLangTag(?shnote, "sh")
+  LET ?srnoteLabel = setLangTag(?srnote, "sr")
 
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
@@ -115,6 +121,12 @@ CONSTRUCT {
                   skos:prefLabel ?roLabel ;
                   skos:note ?ennoteLabel ;
                   skos:note ?hunoteLabel ;
+                  skos:note ?denoteLabel ;
+                  skos:note ?sknoteLabel ;
+                  skos:note ?uknoteLabel ;
+                  skos:note ?hrnoteLabel ;
+                  skos:note ?shnoteLabel ;
+                  skos:note ?srnoteLabel ;
                   skos:inScheme emergelModules:HUCountyList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
