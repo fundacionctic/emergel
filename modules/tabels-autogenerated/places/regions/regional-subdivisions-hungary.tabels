@@ -30,6 +30,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?srLabel = setLangTag(?sr, "sr")
   LET ?ukLabel = setLangTag(?uk, "uk")
   LET ?roLabel = setLangTag(?ro, "ro")
+  LET ?ennoteLabel = setLangTag(?ennote, "en")
+  LET ?hunoteLabel = setLangTag(?hunote, "hu")
 
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
@@ -111,6 +113,8 @@ CONSTRUCT {
                   skos:prefLabel ?skLabel ;
                   skos:prefLabel ?ukLabel ;
                   skos:prefLabel ?roLabel ;
+                  skos:note ?ennoteLabel ;
+                  skos:note ?hunoteLabel ;
                   skos:inScheme emergelModules:HUCountyList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
