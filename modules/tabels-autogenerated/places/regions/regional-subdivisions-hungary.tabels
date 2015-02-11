@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?region,?ISOCode,?ennote,?denote,?hunote,?sknote,?uknote,?hrnote,?shnote,?srnote,?nuts1,?nuts2,?nuts3,?en,?de,?hr,?sh,?sk,?sl,?sr,?ro,?uk,?rmy] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?region,?ISOCode,?ennote,?denote,?hunote,?sknote,?uknote,?hrnote,?shnote,?srnote,?ronote,?nuts1,?nuts2,?nuts3,?en,?de,?hr,?sh,?sk,?sl,?sr,?ro,?uk,?rmy] IN horizontal 
     
   LET ?regionResource = resource(concat("HU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("HU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -38,6 +38,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?hrnoteLabel = setLangTag(?hrnote, "hr")
   LET ?shnoteLabel = setLangTag(?shnote, "sh")
   LET ?srnoteLabel = setLangTag(?srnote, "sr")
+  LET ?ronoteLabel = setLangTag(?ronote, "ro")
 
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
@@ -127,6 +128,7 @@ CONSTRUCT {
                   skos:note ?hrnoteLabel ;
                   skos:note ?shnoteLabel ;
                   skos:note ?srnoteLabel ;
+                  skos:note ?ronoteLabel ;
                   skos:inScheme emergelModules:HUCountyList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
