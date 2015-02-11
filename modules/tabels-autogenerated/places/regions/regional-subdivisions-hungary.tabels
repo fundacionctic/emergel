@@ -131,20 +131,24 @@ CONSTRUCT {
                   emergel:codeOf ?regionResource .
 
   ?nuts2Res a skos:Concept;
-           skos:narrower ?nuts3Res ;
            skos:inScheme emergelModules:NUTS2CodeList ;
            skos:broader ?nuts1Res .
 
   ?nuts1Res a skos:Concept;
-           skos:narrower ?nuts3Res ;
            skos:inScheme emergelModules:NUTS1CodeList ;
            skos:narrower ?nuts2Res .
 }
 
 CONSTRUCT {
+  
+  ?nuts2Res skos:narrower ?nuts3Res .
+
+}
+
+CONSTRUCT {
   ?nuts3Res a skos:Concept;
            skos:inScheme emergelModules:NUTS3CodeList ;
-           skos:broader ?nuts3Res ;
+           skos:broader ?nuts2Res ;
            emergel:codeOf ?regionResource .
 
   ?regionResource emergel:hasCode ?nuts3Res .

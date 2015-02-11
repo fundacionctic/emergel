@@ -14,6 +14,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
+WHEN not matches(?rowId,"") DO
     MATCH [?prefstyle,?altstyle,?regionCode,?region,?ISOCode,?destatisCode,?dealtlabel,?gswlabel,?enlabel,?enaltlabel,?barlabel,?dalabel,?dsblabel,?frlabel,?frrlabel,?hsblabel,?kshlabel,?ndslabel,?pfllabel,?pllabel,?stqlabel,?yilabel,?nuts1,?nuts2,?FIPSCode,?areaKM,?areaMI,?capital,?capitalCode,?landborder,?maritimeborder] IN horizontal 
     
   LET ?regionResource = resource(concat("DE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)

@@ -13,15 +13,15 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
   MATCH [?Region,?landBorder1,?landBorder2,?maritimeBorder] IN horizontal 
-  LET ?regionResource = resource(concat(substring-before(?Region,"-"),"_DIVISION_LEVEL_1_",replace(?Region,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat(substring(?Region,0,2),"_DIVISION_LEVEL_1_",replace(?Region,"-","_")),emergelModules)
     
  {
    WHEN not matches(?landBorder1,"") DO
-    LET ?ISOlandBorder = resource(concat(substring-before(?landBorder1,"-"),"_DIVISION_LEVEL_1_",replace(?landBorder1,"-","_")),emergelModules);
+    LET ?ISOlandBorder = resource(concat(substring(?landBorder1,0,2),"_DIVISION_LEVEL_1_",replace(?landBorder1,"-","_")),emergelModules);
    WHEN not matches(?landBorder2,"") DO
-    LET ?ISOlandBorder = resource(concat(substring-before(?landBorder2,"-"),"_DIVISION_LEVEL_2_",replace(?landBorder2,"-","_")),emergelModules);
+    LET ?ISOlandBorder = resource(concat(substring(?landBorder2,0,2),"_DIVISION_LEVEL_2_",replace(?landBorder2,"-","_")),emergelModules);
    WHEN not matches(?maritimeBorder,"") DO
-    LET ?ISOmaritimeBorder = resource(concat(substring-before(?maritimeBorder,"-"),"_DIVISION_LEVEL_1_",replace(?maritimeBorder,"-","_")),emergelModules)                                 
+    LET ?ISOmaritimeBorder = resource(concat(substring(?maritimeBorder,0,2),"_DIVISION_LEVEL_1_",replace(?maritimeBorder,"-","_")),emergelModules)                                 
   }
 
 
