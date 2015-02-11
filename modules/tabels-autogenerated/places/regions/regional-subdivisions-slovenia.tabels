@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?en,?it,?hr,?sh,?bs,?sr,?ISOCode,?nuts1,?nuts2,?de,?mk,?hu,?fur] IN horizontal 
+    MATCH [?regionCode,?region,?slalt,?en,?enalt,?it,?hr,?sh,?bs,?sr,?ISOCode,?nuts1,?nuts2,?de,?mk,?hu,?fur] IN horizontal 
     
   LET ?regionResource = resource(concat("SI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   //LET ?regionCodeResource = resource(concat("SI_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -27,12 +27,14 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 
   LET ?slLabel = setLangTag(?region, "sl")
+  LET ?slaltLabel = setLangTag(?slalt, "sl")
   LET ?bsLabel = setLangTag(?bs, "bs")
   LET ?hrLabel = setLangTag(?hr, "hr")
   LET ?itLabel = setLangTag(?it, "it")
   LET ?shLabel = setLangTag(?sh, "sh")
   LET ?srLabel = setLangTag(?sr, "sr")
   LET ?enLabel = setLangTag(?en, "en")
+  LET ?enaltLabel = setLangTag(?enalt, "en")
   LET ?deLabel = setLangTag(?de, "de")
   LET ?mkLabel = setLangTag(?mk, "mk")
   LET ?huLabel = setLangTag(?hu, "hu")
@@ -88,12 +90,14 @@ CONSTRUCT {
                   rdfs:label ?region ;
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?slLabel ;
+                  skos:altLabel ?slaltLabel ;
                   skos:prefLabel ?bsLabel ;
                   skos:prefLabel ?hrLabel ;
                   skos:prefLabel ?itLabel ;
                   skos:prefLabel ?shLabel ;
                   skos:prefLabel ?srLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:altLabel ?enaltLabel ;
                   skos:prefLabel ?deLabel ;
                   skos:prefLabel ?mkLabel ;
                   skos:prefLabel ?huLabel ;
