@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?italt,?italt1,?regionCode,?ISOCode,?nuts2,?nuts3,?ca,?de,?fr,?fur,?sc,?scn,?sdc,?sdn,?co,?vec,?en,?enalt,?ISTATCode,?PlateCode] IN horizontal 
+    MATCH [?provinceCode,?province,?italt,?italt1,?regionCode,?ISOCode,?nuts2,?nuts3,?ca,?de,?fr,?fur,?oc,?sc,?scn,?sdc,?sdn,?co,?vec,?en,?enalt,?ISTATCode,?PlateCode] IN horizontal 
     
   LET ?provinceResource = resource(concat("IT_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("IT_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -28,6 +28,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?frLabel = setLangTag(?fr, "fr")
   LET ?deLabel = setLangTag(?de, "de")
   LET ?caLabel = setLangTag(?ca, "ca")
+  LET ?ocLabel = setLangTag(?oc, "oc")
   LET ?italtLabel = setLangTag(?italt, "it")
   LET ?enaltLabel = setLangTag(?enalt, "en")
 
@@ -190,6 +191,7 @@ CONSTRUCT {
                   skos:prefLabel ?deLabel ;
                   skos:prefLabel ?frLabel ;
                   skos:prefLabel ?caLabel ;
+                  skos:prefLabel ?ocLabel ;
                   skos:altLabel ?italtLabel ;
                   skos:altLabel ?enaltLabel ;
                   skos:inScheme emergelModules:ITProvinceList;
