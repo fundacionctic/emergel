@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?italt,?regionCode,?ISOCode,?nuts2,?nuts3,?ca,?sc,?scn,?sdc,?sdn,?co,?en,?enalt,?ISTATCode,?PlateCode] IN horizontal 
+    MATCH [?provinceCode,?province,?italt,?regionCode,?ISOCode,?nuts2,?nuts3,?ca,?fur,?sc,?scn,?sdc,?sdn,?co,?vec,?en,?enalt,?ISTATCode,?PlateCode] IN horizontal 
     
   LET ?provinceResource = resource(concat("IT_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("IT_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -37,6 +37,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     WHEN not matches(?sc,"") DO
       LET ?scLangLabel = setLangTag(?sc, "sc") 
     ;
+    WHEN not matches(?fur,"") DO
+      LET ?furLangLabel = setLangTag(?fur, "fur") 
+    ;
+    WHEN not matches(?vec,"") DO
+      LET ?vecLangLabel = setLangTag(?vec, "vec") 
+    ;
     WHEN not matches(?sdc,"") DO
       LET ?sdcLangLabel = setLangTag(?sdc, "sdc")
     ;
@@ -59,7 +65,13 @@ CONSTRUCT {
                               rdfs:label "Províncies d'Itàlia"@ca ;
                               skos:prefLabel "Províncies d'Itàlia"@ca ;
                               rdfs:label "Provìntzias de Itàlia"@sc ;
-                              skos:prefLabel "Provìntzias de Itàlia"@sc .
+                              skos:prefLabel "Provìntzias de Itàlia"@sc ;
+                              rdfs:label "Provincis de Italie"@fur ;
+                              skos:prefLabel "Provincis de Italie"@fur ;
+                              rdfs:label "Province itałiane"@vec ;
+                              skos:prefLabel "Province itałiane"@vec 
+                              rdfs:label "Pruvincî d'Italia"@scn ;
+                              skos:prefLabel "Pruvincî d'Italia"@scn .
   
   emergelModules:ITProvinceISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Italy" ;
@@ -228,5 +240,15 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?provinceResource skos:prefLabel ?coLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?furLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?vecLangLabel .
  
 }
