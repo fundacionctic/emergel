@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?nuts2,?nuts3,?ca,?sc,?sdc,?sdn,?co,?en,?ISTATCode,?PlateCode] IN horizontal 
+    MATCH [?provinceCode,?province,?italt,?regionCode,?ISOCode,?nuts2,?nuts3,?ca,?sc,?scn,?sdc,?sdn,?co,?en,?enalt,?ISTATCode,?PlateCode] IN horizontal 
     
   LET ?provinceResource = resource(concat("IT_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("IT_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -25,12 +25,15 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nuts3Res = resource(?nuts3, nuts)
   LET ?itLabel = setLangTag(?province, "it")
   LET ?enLabel = setLangTag(?en, "en")
+  LET ?caLabel = setLangTag(?ca, "ca")
+  LET ?italtLabel = setLangTag(?italt, "it")
+  LET ?enaltLabel = setLangTag(?enalt, "en")
 
 
     {
-    WHEN not matches(?ca,"") DO
-      LET ?caLangLabel = setLangTag(?ca, "ca")
-    ;  
+    WHEN not matches(?scn,"") DO
+      LET ?scnLangLabel = setLangTag(?scn, "scn") 
+    ;
     WHEN not matches(?sc,"") DO
       LET ?scLangLabel = setLangTag(?sc, "sc") 
     ;
@@ -161,6 +164,9 @@ CONSTRUCT {
                   skos:prefLabel ?province ; 
                   skos:prefLabel ?itLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?caLabel ;
+                  skos:altLabel ?italtLabel ;
+                  skos:altLabel ?enaltLabel ;
                   skos:inScheme emergelModules:ITProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?nuts3Res ;
@@ -201,12 +207,12 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?provinceResource skos:prefLabel ?caLangLabel .
+  ?provinceResource skos:prefLabel ?scLangLabel .
  
 }
 
 CONSTRUCT {
-  ?provinceResource skos:prefLabel ?scLangLabel .
+  ?provinceResource skos:prefLabel ?scnLangLabel .
  
 }
 
