@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?italt,?regionCode,?ISOCode,?nuts2,?nuts3,?ca,?fur,?sc,?scn,?sdc,?sdn,?co,?vec,?en,?enalt,?ISTATCode,?PlateCode] IN horizontal 
+    MATCH [?provinceCode,?province,?italt,?italt1,?regionCode,?ISOCode,?nuts2,?nuts3,?ca,?de,?fr,?fur,?sc,?scn,?sdc,?sdn,?co,?vec,?en,?enalt,?ISTATCode,?PlateCode] IN horizontal 
     
   LET ?provinceResource = resource(concat("IT_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("IT_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -25,6 +25,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nuts3Res = resource(?nuts3, nuts)
   LET ?itLabel = setLangTag(?province, "it")
   LET ?enLabel = setLangTag(?en, "en")
+  LET ?frLabel = setLangTag(?fr, "fr")
+  LET ?deLabel = setLangTag(?de, "de")
   LET ?caLabel = setLangTag(?ca, "ca")
   LET ?italtLabel = setLangTag(?italt, "it")
   LET ?enaltLabel = setLangTag(?enalt, "en")
@@ -51,6 +53,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     ;
     WHEN not matches(?co,"") DO
       LET ?coLangLabel = setLangTag(?co, "co")
+    ;
+    WHEN not matches(?italt1,"") DO
+      LET ?italt1LangLabel = setLangTag(?italt1, "it") 
     }
 
 CONSTRUCT {
@@ -71,7 +76,11 @@ CONSTRUCT {
                               rdfs:label "Province itałiane"@vec ;
                               skos:prefLabel "Province itałiane"@vec ;
                               rdfs:label "Pruvincî d'Italia"@scn ;
-                              skos:prefLabel "Pruvincî d'Italia"@scn .
+                              skos:prefLabel "Pruvincî d'Italia"@scn ;
+                              rdfs:label "Provinces de l'Italie"@fr ;
+                              skos:prefLabel "Provinces de l'Italie"@fr ;
+                              rdfs:label "Italienische Provinzen"@de ;
+                              skos:prefLabel "Italienische Provinzen"@de .
   
   emergelModules:ITProvinceISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Italy" ;
@@ -95,7 +104,7 @@ CONSTRUCT {
                                    rdfs:label "Vehicle registration plate codes for the provinces of Italy"@en ;
                                    skos:prefLabel "Vehicle registration plate codes for the provinces of Italy"@en ;
                                    rdfs:label "Codici di provincia nelle targhe automobilistiche italiane"@it ;
-                                   skos:prefLabel "CCodici di provincia nelle targhe automobilistiche italiane"@it .
+                                   skos:prefLabel "Codici di provincia nelle targhe automobilistiche italiane"@it .
 
   emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes" ;
@@ -176,6 +185,8 @@ CONSTRUCT {
                   skos:prefLabel ?province ; 
                   skos:prefLabel ?itLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?deLabel ;
+                  skos:prefLabel ?frLabel ;
                   skos:prefLabel ?caLabel ;
                   skos:altLabel ?italtLabel ;
                   skos:altLabel ?enaltLabel ;
@@ -250,5 +261,10 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?provinceResource skos:prefLabel ?vecLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?italt1LangLabel .
  
 }
