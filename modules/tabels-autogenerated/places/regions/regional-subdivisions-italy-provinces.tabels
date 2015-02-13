@@ -29,6 +29,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?deLabel = setLangTag(?de, "de")
   LET ?caLabel = setLangTag(?ca, "ca")
   LET ?ocLabel = setLangTag(?oc, "oc")
+  LET ?coLabel = setLangTag(?co, "co")
   LET ?vecLabel = setLangTag(?vec, "vec")
   LET ?italtLabel = setLangTag(?italt, "it")
   LET ?enaltLabel = setLangTag(?enalt, "en")
@@ -49,9 +50,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     ;
     WHEN not matches(?sdn,"") DO
       LET ?sdnLangLabel = setLangTag(?sdn, "sdn")
-    ;
-    WHEN not matches(?co,"") DO
-      LET ?coLangLabel = setLangTag(?co, "co")
     ;
     WHEN not matches(?italt1,"") DO
       LET ?italt1LangLabel = setLangTag(?italt1, "it") 
@@ -189,6 +187,7 @@ CONSTRUCT {
                   skos:prefLabel ?deLabel ;
                   skos:prefLabel ?frLabel ;
                   skos:prefLabel ?caLabel ;
+                  skos:prefLabel ?coLabel ;
                   skos:prefLabel ?ocLabel ;
                   skos:prefLabel ?vecLabel ;
                   skos:altLabel ?italtLabel ;
@@ -249,11 +248,6 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?provinceResource skos:prefLabel ?sdnLangLabel .
- 
-}
-
-CONSTRUCT {
-  ?provinceResource skos:prefLabel ?coLangLabel .
  
 }
 
