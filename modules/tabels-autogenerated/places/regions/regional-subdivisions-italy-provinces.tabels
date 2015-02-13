@@ -29,6 +29,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?deLabel = setLangTag(?de, "de")
   LET ?caLabel = setLangTag(?ca, "ca")
   LET ?ocLabel = setLangTag(?oc, "oc")
+  LET ?vecLabel = setLangTag(?vec, "vec")
   LET ?italtLabel = setLangTag(?italt, "it")
   LET ?enaltLabel = setLangTag(?enalt, "en")
 
@@ -42,9 +43,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     ;
     WHEN not matches(?fur,"") DO
       LET ?furLangLabel = setLangTag(?fur, "fur") 
-    ;
-    WHEN not matches(?vec,"") DO
-      LET ?vecLangLabel = setLangTag(?vec, "vec") 
     ;
     WHEN not matches(?sdc,"") DO
       LET ?sdcLangLabel = setLangTag(?sdc, "sdc")
@@ -192,6 +190,7 @@ CONSTRUCT {
                   skos:prefLabel ?frLabel ;
                   skos:prefLabel ?caLabel ;
                   skos:prefLabel ?ocLabel ;
+                  skos:prefLabel ?vecLabel ;
                   skos:altLabel ?italtLabel ;
                   skos:altLabel ?enaltLabel ;
                   skos:inScheme emergelModules:ITProvinceList;
@@ -260,11 +259,6 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?provinceResource skos:prefLabel ?furLangLabel .
- 
-}
-
-CONSTRUCT {
-  ?provinceResource skos:prefLabel ?vecLangLabel .
  
 }
 
