@@ -14,7 +14,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
 WHEN not matches(?rowId,"") DO
-    MATCH [?provinceCode,?province,?italt,?italt1,?regionCode,?ISOCode,?nuts2,?nuts3,?ca,?de,?fr,?fur,?nap,?oc,?noteoc,?sc,?scn,?sdc,?sdn,?co,?vec,?en,?enalt,?ISTATCode,?PlateCode] IN horizontal 
+    MATCH [?provinceCode,?province,?italt,?italt1,?regionCode,?ISOCode,?nuts2,?nuts3,?ca,?de,?fr,?fur,?lij,?nap,?oc,?noteoc,?sc,?scn,?sdc,?sdn,?co,?vec,?en,?enalt,?ISTATCode,?PlateCode] IN horizontal 
     
   LET ?provinceResource = resource(concat("IT_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("IT_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -32,6 +32,7 @@ WHEN not matches(?rowId,"") DO
   LET ?ocLabel = setLangTag(?oc, "oc")
   LET ?coLabel = setLangTag(?co, "co")
   LET ?vecLabel = setLangTag(?vec, "vec")
+  LET ?lijLabel = setLangTag(?lij, "lij")
   LET ?italtLabel = setLangTag(?italt, "it")
   LET ?enaltLabel = setLangTag(?enalt, "en")
 
@@ -90,7 +91,9 @@ CONSTRUCT {
                               rdfs:label "Províncias d'Itàlia"@oc ;
                               skos:prefLabel "Províncias d'Itàlia"@oc ;
                               rdfs:label "Pruvincie 'e l'Italia"@nap ;
-                              skos:prefLabel "Pruvincie 'e l'Italia"@nap .
+                              skos:prefLabel "Pruvincie 'e l'Italia"@nap ;
+                              rdfs:label "Provinse d'Italia"@lij ;
+                              skos:prefLabel "Provinse d'Italia"@lij .
   
   emergelModules:ITProvinceISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Italy" ;
@@ -201,6 +204,7 @@ CONSTRUCT {
                   skos:prefLabel ?coLabel ;
                   skos:prefLabel ?ocLabel ;
                   skos:prefLabel ?vecLabel ;
+                  skos:prefLabel ?lijLabel ;
                   skos:altLabel ?italtLabel ;
                   skos:altLabel ?enaltLabel ;
                   skos:inScheme emergelModules:ITProvinceList;
