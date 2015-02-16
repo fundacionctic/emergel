@@ -1,0 +1,108 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/MTregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/MTregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?ISOCode,?region,?mt,?enalt,?it,?italt,?nuts1,?nuts2,?nuts3] IN horizontal 
+
+  LET ?regionResource = resource(concat("MT_DIVISION_LEVEL_1_",replace(?regionCode,"[^a-zA-Z0-9]","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("MT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    LET ?enLangLabel = setLangTag(?region, "en")
+    LET ?mtLangLabel = setLangTag(?mt, "mt")
+    LET ?itLangLabel = setLangTag(?it, "it")
+    LET ?italtLangLabel = setLangTag(?italt, "it")
+    LET ?enaltLangLabel = setLangTag(?enalt, "en")
+  LET ?nuts1Res = resource(?nuts1, nuts)
+  LET ?nuts2Res = resource(?nuts2, nuts)
+  LET ?nuts3Res = resource(?nuts3, nuts)
+    
+
+CONSTRUCT {
+  
+  emergelModules:MTRegionList a emergelModules:Country;
+                              rdfs:label "Statistical regions of Malta" ;
+                              skos:prefLabel "Statistical regions of Malta" ;
+                              rdfs:label "Statistical regions of Malta"@en ;
+                              skos:prefLabel "Statistical regions of Malta"@en ;
+                              rdfs:label "Regioni statistiche di Malta"@it ;
+                              skos:prefLabel "Regioni statistiche di Malta"@it ;
+                              rdfs:label "Reġjuni statistiċi ta' Malta"@mt ;
+                              skos:prefLabel "Reġjuni statistiċi ta' Malta"@mt .
+  
+  emergelModules:MTRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the statistical regions of Malta" ;
+                                   skos:prefLabel "ISO codes for the statistical regions of Malta" ;
+                                   rdfs:label "ISO codes for the statistical regions of Malta"@en ;
+                                   skos:prefLabel "ISO codes for the statistical regions of Malta"@en ;
+                                   rdfs:label "Codici ISO delle regioni statistiche di Malta"@it ;
+                                   skos:prefLabel "Codici ISO delle regioni statistiche di Malta"@it ;
+                                   rdfs:label "Kodiċi ISO tar-reġjuni statistiċi ta 'Malta"@it ;
+                                   skos:prefLabel "Kodiċi ISO tar-reġjuni statistiċi ta 'Malta"@it .
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   rdfs:label "Nomenklatura ta 'Unitajiet Territorjali għall-Istatistika (NUTS) kodiċi tal-livell 1"@mt ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) kodiċi tal-livell 1"@mt .
+
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   rdfs:label "Nomenklatura ta 'Unitajiet Territorjali għall-Istatistika (NUTS) kodiċi tal-livell 2"@mt ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) kodiċi tal-livell 2"@mt .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   rdfs:label "Nomenklatura ta 'Unitajiet Territorjali għall-Istatistika (NUTS) kodiċi tal-livell 3"@mt ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) kodiċi tal-livell 3"@mt .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?enLangLabel ; 
+                  skos:prefLabel ?mtLangLabel ;
+                  skos:prefLabel ?itLangLabel ;
+                  skos:altLabel ?italtLangLabel ;
+                  skos:altLabel ?enaltLangLabel ;
+                  skos:inScheme emergelModules:MTRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource ;
+                  emergel:hasCode ?nuts3Res .
+
+  ?nuts3Res a skos:Concept;
+           emergel:codeOf ?regionResource ;
+           skos:inScheme emergelModules:NUTS3CodeList ;
+           skos:broader ?nuts2Res .
+  
+  ?nuts2Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList .
+
+  ?nuts1Res a skos:Concept;
+           skos:narrower ?nuts2Res ;
+           skos:inScheme emergelModules:NUTS1CodeList .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:MTRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
+ 
