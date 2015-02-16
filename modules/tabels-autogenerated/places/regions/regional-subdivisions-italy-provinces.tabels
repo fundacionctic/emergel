@@ -31,6 +31,7 @@ WHEN not matches(?rowId,"") DO
   LET ?caLabel = setLangTag(?ca, "ca")
   LET ?ocLabel = setLangTag(?oc, "oc")
   LET ?coLabel = setLangTag(?co, "co")
+  LET ?scLabel = setLangTag(?sc, "sc")
   LET ?vecLabel = setLangTag(?vec, "vec")
   LET ?lijLabel = setLangTag(?lij, "lij")
   LET ?italtLabel = setLangTag(?italt, "it")
@@ -40,9 +41,6 @@ WHEN not matches(?rowId,"") DO
     {
     WHEN not matches(?scn,"") DO
       LET ?scnLangLabel = setLangTag(?scn, "scn") 
-    ;
-    WHEN not matches(?sc,"") DO
-      LET ?scLangLabel = setLangTag(?sc, "sc") 
     ;
     WHEN not matches(?fur,"") DO
       LET ?furLangLabel = setLangTag(?fur, "fur") 
@@ -203,6 +201,7 @@ CONSTRUCT {
                   skos:prefLabel ?caLabel ;
                   skos:prefLabel ?coLabel ;
                   skos:prefLabel ?ocLabel ;
+                  skos:prefLabel ?scLabel ;
                   skos:prefLabel ?vecLabel ;
                   skos:prefLabel ?lijLabel ;
                   skos:altLabel ?italtLabel ;
@@ -244,11 +243,6 @@ CONSTRUCT {
                   skos:prefLabel ?PlateCode ; 
                   skos:inScheme emergelModules:ITProvincePLATECodeList;
                   emergel:codeOf ?provinceResource .
-}
-
-CONSTRUCT {
-  ?provinceResource skos:prefLabel ?scLangLabel .
- 
 }
 
 CONSTRUCT {
