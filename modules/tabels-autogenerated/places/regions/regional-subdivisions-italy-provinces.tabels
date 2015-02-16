@@ -14,7 +14,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
 WHEN not matches(?rowId,"") DO
-    MATCH [?provinceCode,?province,?italt,?italt1,?regionCode,?ISOCode,?nuts2,?nuts3,?ca,?de,?fr,?fur,?lij,?lmo,?nap,?oc,?noteoc,?sc,?scn,?sdc,?sdn,?co,?vec,?en,?enalt,?ISTATCode,?PlateCode] IN horizontal 
+    MATCH [?provinceCode,?province,?italt,?italt1,?regionCode,?ISOCode,?nuts2,?nuts3,?ca,?de,?fr,?fur,?lij,?lmo,?mt,?nap,?oc,?noteoc,?sc,?scn,?sdc,?sdn,?co,?vec,?en,?enalt,?ISTATCode,?PlateCode] IN horizontal 
     
   LET ?provinceResource = resource(concat("IT_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("IT_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -62,6 +62,9 @@ WHEN not matches(?rowId,"") DO
     ;
     WHEN not matches(?lmo,"") DO
       LET ?lmoLangLabel = setLangTag(?lmo, "lmo") 
+    ;
+    WHEN not matches(?mt,"") DO
+      LET ?mtLangLabel = setLangTag(?mt, "mt") 
     }
 
 CONSTRUCT {
@@ -96,7 +99,9 @@ CONSTRUCT {
                               rdfs:label "Provinse d'Italia"@lij ;
                               skos:prefLabel "Provinse d'Italia"@lij ;
                               rdfs:label "Pruvinz d'Italia"@lmo ;
-                              skos:prefLabel "Pruvinz d'Italia"@lmo .
+                              skos:prefLabel "Pruvinz d'Italia"@lmo ;
+                              rdfs:label "Provinċji ta' L-Italja"@mt ;
+                              skos:prefLabel "Provinċji ta' L-Italja"@mt .
   
   emergelModules:ITProvinceISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Italy" ;
@@ -287,5 +292,10 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?provinceResource skos:prefLabel ?lmoLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?mtLangLabel .
  
 }
