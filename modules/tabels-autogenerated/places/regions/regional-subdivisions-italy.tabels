@@ -57,17 +57,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?srLangLabel = setLangTag(?sr, "sr")
   LET ?hrLangLabel = setLangTag(?hr, "hr")
   LET ?enLangLabel = setLangTag(?en, "en")
+  LET ?mtLangLabel = setLangTag(?mt, "mt")
+  LET ?mtaltLangLabel = setLangTag(?mtalt, "mt")
   LET ?scnLangLabel = setLangTag(?scn, "scn")
   LET ?sqLangLabel = setLangTag(?sq, "sq")
   LET ?vecLangLabel = setLangTag(?vec, "vec")
-
-    {
-    WHEN not matches(?mt,"") DO
-      LET ?mtLangLabel = setLangTag(?mt, "mt") 
-    ;
-    WHEN not matches(?mtalt,"") DO
-      LET ?mtaltLangLabel = setLangTag(?mtalt, "mt")
-    }
 
 CONSTRUCT {
   
@@ -170,7 +164,9 @@ CONSTRUCT {
                   skos:prefLabel ?hrLangLabel ;
                   skos:prefLabel ?scnLangLabel ;
                   skos:prefLabel ?sqLangLabel ;
+                  skos:prefLabel ?mtLangLabel ;
                   skos:prefLabel ?vecLangLabel ;
+                  skos:altLabel ?mtaltLangLabel ;
                   skos:inScheme emergelModules:ITRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
@@ -223,14 +219,4 @@ CONSTRUCT {
   ?nuts1Res a skos:Concept;
            skos:inScheme emergelModules:NUTS1CodeList ;
            skos:narrower ?nuts2Res .
-}
-
-CONSTRUCT {
-  ?regionResource skos:prefLabel ?mtLangLabel .
- 
-}
-
-CONSTRUCT {
-  ?regionResource skos:altLabel ?mtaltLangLabel .
- 
 }
