@@ -48,16 +48,16 @@ CONSTRUCT {
                               skos:prefLabel "Провинции и территории Канады"@ru .
   
   emergelModules:CAProvinceISOCodeList a emergelModules:Country;
-                                   rdfs:label "Canadian province ISO codes"@en ;
-                                   skos:prefLabel "Canadian province ISO codes"@en ;
+                                   rdfs:label "ISO codes for the provinces of Canada"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Canada"@en ;
                                    rdfs:label "Codes ISO des provinces du Canada"@fr ;
                                    skos:prefLabel "Codes ISO des provinces du Canada"@fr .
 
   emergelModules:CAProvinceFIPSCodeList a emergelModules:Country;
                                    rdfs:label "Codes FIPS des provinces du Canada"@fr ;
                                    skos:prefLabel "Codes FIPS des provinces du Canada"@fr ;
-                                   rdfs:label "Canadian province FIPS codes"@en ;
-                                   skos:prefLabel "Canadian province FIPS codes"@en .
+                                   rdfs:label "FIPS codes for the provinces of Canada"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Canada"@en .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
