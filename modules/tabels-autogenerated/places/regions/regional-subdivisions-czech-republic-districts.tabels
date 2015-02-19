@@ -28,10 +28,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:CZDistrictList a emergelModules:Country;
-                              rdfs:label "Czech Republic districts" ;
-                              skos:prefLabel "Czech Republic districts" ;
-                              rdfs:label "Czech Republic districts"@en ;
-                              skos:prefLabel "Czech Republic districts"@en ;
+                              rdfs:label "Districts of the Czech Republic" ;
+                              skos:prefLabel "Districts of the Czech Republic" ;
+                              rdfs:label "Districts of the Czech Republic"@en ;
+                              skos:prefLabel "Districts of the Czech Republic"@en ;
                               rdfs:label "Okresy České Republiky"@cs ;
                               skos:prefLabel "Okresy České Republiky"@cs ;
                               rdfs:label "Zoznam okresov v Česku"@sk ;
@@ -42,10 +42,10 @@ CONSTRUCT {
                               skos:prefLabel "Powiaty w Czechach"@pl .
   
   emergelModules:CZDistrictISOCodeList a emergelModules:Country;
-                                   rdfs:label "Czech Republic district ISO codes" ;
-                                   skos:prefLabel "Czech Republic district ISO codes" ;
-                                   rdfs:label "Czech Republic district ISO codes"@en ;
-                                   skos:prefLabel "Czech Republic district ISO codes"@en ;
+                                   rdfs:label "ISO codes for the districts of the Czech Republic" ;
+                                   skos:prefLabel "ISO codes for the districts of the Czech Republic" ;
+                                   rdfs:label "ISO codes for the districts of the Czech Republic"@en ;
+                                   skos:prefLabel "ISO codes for the districts of the Czech Republic"@en ;
                                    rdfs:label "Seznam kódů okresů České Republiky - ISO 3166-2:CZ"@cs ;
                                    skos:prefLabel "Seznam kódů okresů České Republiky - ISO 3166-2:CZ"@cs .
 }
