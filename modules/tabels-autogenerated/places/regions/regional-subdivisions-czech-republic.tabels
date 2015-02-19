@@ -44,15 +44,23 @@ CONSTRUCT {
                               skos:prefLabel "České kraje"@sk .
   
   emergelModules:CZRegionISOCodeList a emergelModules:Country;
-                                   rdfs:label "Czech region ISO codes" ;
-                                   skos:prefLabel "Czech region ISO codes" .
+                                   rdfs:label "ISO codes for the regions of the Czech Republic" ;
+                                   skos:prefLabel "ISO codes for the regions of the Czech Republic" ;
+                                   rdfs:label "ISO codes for the regions of the Czech Republic"@en ;
+                                   skos:prefLabel "ISO codes for the regions of the Czech Republic"@en ;
+                                   rdfs:label "Kódy ISO 3166-2 pro Česko identifikují českých krajů"@cs ;
+                                   skos:prefLabel "Kódy ISO 3166-2 pro Česko identifikují českých krajů"@cs .
 
   emergelModules:CZRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the regions of the Czech Republic" ;
                                    skos:prefLabel "FIPS codes for the regions of the Czech Republic" ;
                                    rdfs:label "FIPS codes for the regions of the Czech Republic"@en ;
-                                   skos:prefLabel "FIPS codes for the regions of the Czech Republic"@en .
+                                   skos:prefLabel "FIPS codes for the regions of the Czech Republic"@en ;
+                                   rdfs:label "Kódy FIPS pro Česko identifikují českých krajů"@cs ;
+                                   skos:prefLabel "Kódy FIPS pro Česko identifikují českých krajů"@cs .
 }
+
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
