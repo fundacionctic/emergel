@@ -58,12 +58,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
      
     emergelModules:IATACountryClassification a emergelModules:Country ;
-                                      skos:prefLabel "IATA Country designators";
-                                      rdfs:label "IATA Country designators" .
+                                      skos:prefLabel "IATA country designators";
+                                      rdfs:label "IATA country designators" .
 
     emergelModules:ISOALPHA2CountryClassification a emergelModules:Country ;
-                                      skos:prefLabel "ISO-3166 alpha2 Country designators";
-                                      rdfs:label "ISO-3166 alpha2 Country designators" .
+                                      skos:prefLabel "ISO-3166 alpha2 country designators";
+                                      rdfs:label "ISO-3166 alpha2 country designators" .
   
     emergelModules:CentralEuropeanFreeTradeAgreementList a emergelModules:Country ;
                                       skos:prefLabel "Central European Free Trade Agreement countries";
@@ -125,7 +125,21 @@ CONSTRUCT {
   
     emergelModules:CountryClassification a emergelModules:Country ;
                                skos:prefLabel "Countries";
-                               rdfs:label "Countries" .
+                               rdfs:label "Countries" ;
+                               skos:prefLabel "Countries"@en ;
+                               rdfs:label "Countries"@en ;
+                               skos:prefLabel "Pays"@fr ;
+                               rdfs:label "Pays"@fr ;
+                               skos:prefLabel "Ländern"@de ;
+                               rdfs:label "Ländern"@de ;
+                               skos:prefLabel "Países"@pt ;
+                               rdfs:label "Países"@pt ;
+                               skos:prefLabel "Paesi"@it ;
+                               rdfs:label "Paesi"@it ;
+                               skos:prefLabel "Països"@ca ;
+                               rdfs:label "Països"@ca ;
+                               skos:prefLabel "Países"@es ;
+                               rdfs:label "Países"@es .
   
     emergelModules:ICAOFirClassification a emergelModules:FIR ;
                               skos:prefLabel "ICAO FIR designators";
