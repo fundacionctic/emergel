@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?region, ?sraltlabel, ?bslabel , ?hrlabel, ?hulabel, ?mklabel, ?shlabel, ?sqlabel, ?sklabel, ?ruelabel, ?ennote, ?srnote, ?bsnote, ?hrnote, ?hunote, ?mknote, ?shnote, ?inregion1, ?inregion2, ?ISOCode, ?nuts1, ?nuts2, ?nuts3, ?rolabel, ?enlabel] IN horizontal 
+    MATCH [?regionCode, ?region, ?sraltlabel, ?bslabel , ?hrlabel, ?hulabel, ?mklabel, ?shlabel, ?sqlabel, ?sklabel, ?skaltlabel, ?ruelabel, ?ennote, ?srnote, ?bsnote, ?hrnote, ?hunote, ?mknote, ?shnote, ?inregion1, ?inregion2, ?ISOCode, ?nuts1, ?nuts2, ?nuts3, ?rolabel, ?enlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("RS_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("RS_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -33,6 +33,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?huLangLabel = setLangTag(?hulabel, "hu")
   LET ?mkLangLabel = setLangTag(?mklabel, "mk")
   LET ?shLangLabel = setLangTag(?shlabel, "sh")
+  LET ?skLangLabel = setLangTag(?sklabel, "sk")
   LET ?roLangLabel = setLangTag(?rolabel, "ro")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?sqLangLabel = setLangTag(?sqlabel, "sq")
@@ -46,8 +47,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?nuts1Res = resource(?nuts1, nuts)
 
-  { WHEN not matches(?sklabel,"") DO
-    LET ?skLangLabel = setLangTag(?sklabel, "sk")
+  { WHEN not matches(?skaltlabel,"") DO
+    LET ?skaltLangLabel = setLangTag(?skaltlabel, "sk")
   ;
   WHEN not matches(?ruelabel,"") DO
     LET ?rueLangLabel = setLangTag(?ruelabel, "rue")
@@ -174,7 +175,7 @@ CONSTRUCT {
 }
 
 CONSTRUCT{
-  ?regionResource skos:prefLabel ?skLangLabel .
+  ?regionResource skos:altLabel ?skaltLangLabel .
 }
 CONSTRUCT{
   ?regionResource skos:prefLabel ?rueLangLabel .
