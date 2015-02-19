@@ -59,23 +59,53 @@ CONSTRUCT {
      
     emergelModules:IATACountryClassification a emergelModules:Country ;
                                       skos:prefLabel "IATA country designators";
-                                      rdfs:label "IATA country designators" .
+                                      rdfs:label "IATA country designators" ;
+                                      skos:prefLabel "IATA country designators"@en ;
+                                      rdfs:label "IATA country designators"@en .
 
     emergelModules:ISOALPHA2CountryClassification a emergelModules:Country ;
-                                      skos:prefLabel "ISO-3166 alpha2 country designators";
-                                      rdfs:label "ISO-3166 alpha2 country designators" .
+                                      skos:prefLabel "ISO-3166 alpha-2 country designators" ;
+                                      rdfs:label "ISO-3166 alpha-2 country designators" ;
+                                      skos:prefLabel "ISO-3166 alpha-2 country designators"@en ;
+                                      rdfs:label "ISO-3166 alpha-2 country designators"@en ;
+                                      skos:prefLabel "Codes pays ISO-3166 alpha-2"@fr ;
+                                      rdfs:label "Codes pays ISO-3166 alpha-2"@fr ;
+                                      skos:prefLabel "Codici di paesi ISO-3166 alpha-3"@it ;
+                                      rdfs:label "Codici di paesi ISO-3166 alpha-3"@it ;
+                                      skos:prefLabel "Codis de país ISO-3166 alpha-3"@ca ;
+                                      rdfs:label "Codis de país ISO-3166 alpha-3"@ca .
   
     emergelModules:CentralEuropeanFreeTradeAgreementList a emergelModules:Country ;
-                                      skos:prefLabel "Central European Free Trade Agreement countries";
+                                      skos:prefLabel "Central European Free Trade Agreement countries" ;
                                       rdfs:label "Central European Free Trade Agreement countries" .
   
     emergelModules:CustomsUnionBelarusKazakhstanRussiaList a emergelModules:Country ;
-                                      skos:prefLabel "Customs Union of Belarus, Kazakhstan and Russia";
-                                      rdfs:label "Customs Union of Belarus, Kazakhstan and Russia" .
+                                      skos:prefLabel "Customs Union of Belarus, Kazakhstan and Russia" ;
+                                      rdfs:label "Customs Union of Belarus, Kazakhstan and Russia" ;
+                                      skos:prefLabel "Customs Union of Belarus, Kazakhstan and Russia"@en ;
+                                      rdfs:label "Customs Union of Belarus, Kazakhstan and Russia"@en ;
+                                      skos:prefLabel "Таможенный союз Белоруссии, Казахстана и России"@ru ;
+                                      rdfs:label "Таможенный союз Белоруссии, Казахстана и России"@ru ;
+                                      skos:prefLabel "Беларусь, Қазақстан және Ресей кедендік одағы"@kk ;
+                                      rdfs:label "Беларусь, Қазақстан және Ресей кедендік одағы"@kk ;
+                                      skos:prefLabel "Мытны саюз Беларусі, Казахстана і Расіі"@be ;
+                                      rdfs:label "Мытны саюз Беларусі, Казахстана і Расіі"@be .
   
     emergelModules:EUCustomsUnionList a emergelModules:Country ;
-                                      skos:prefLabel "EU Customs Union";
-                                      rdfs:label "EU Customs Union" .
+                                      skos:prefLabel "European Union Customs Union (EUCU)" ;
+                                      rdfs:label "European Union Customs Union (EUCU)" ;
+                                      skos:prefLabel "European Union Customs Union (EUCU)"@en ;
+                                      rdfs:label "European Union Customs Union (EUCU)"@en ;
+                                      skos:prefLabel "Union douanière de l'Union européenne"@fr ;
+                                      rdfs:label "Union douanière de l'Union européenne"@fr ;
+                                      skos:prefLabel "Unió Duanera de la Unió Europea"@ca ;
+                                      rdfs:label "Unió Duanera de la Unió Europea"@ca ;
+                                      skos:prefLabel "Europäische Zollunion"@de ;
+                                      rdfs:label "Europäische Zollunion"@de ;
+                                      skos:prefLabel "Ευρωπαϊκή Τελωνειακή Ένωση"@el ;
+                                      rdfs:label "Ευρωπαϊκή Τελωνειακή Ένωση"@el ;
+                                      skos:prefLabel "Unión aduanera de la Unión Europea"@es ;
+                                      rdfs:label "Unión aduanera de la Unión Europea"@es .
   
     emergelModules:EuropeanUnionList a emergelModules:Country ;
                                       skos:prefLabel "European Union";
@@ -116,12 +146,28 @@ CONSTRUCT {
                                       rdfs:label "Mercado Común del Sur"@es .                                  
   
     emergelModules:ISOALPHA3CountryClassification a emergelModules:Country ;
-                                      skos:prefLabel "ISO 3166-1 ALPHA-3 country designators";
-                                      rdfs:label "ISO 3166-1 ALPHA-3 country designators" .
+                                      skos:prefLabel "ISO 3166-1 alpha-3 country designators" ;
+                                      rdfs:label "ISO 3166-1 alpha-3 country designators" ;
+                                      skos:prefLabel "ISO 3166-1 alpha-3 country designators"@en ;
+                                      rdfs:label "ISO 3166-1 alpha-3 country designators"@en ;
+                                      skos:prefLabel "Codes pays ISO-3166 alpha-3"@fr ;
+                                      rdfs:label "Codes pays ISO-3166 alpha-3"@fr ;
+                                      skos:prefLabel "Codici di paesi ISO-3166 alpha-3"@it ;
+                                      rdfs:label "Codici di paesi ISO-3166 alpha-3"@it ;
+                                      skos:prefLabel "Codis de país ISO-3166 alpha-3"@ca ;
+                                      rdfs:label "Codis de país ISO-3166 alpha-3"@ca .
   
     emergelModules:ISO31661numericCountryClassification a emergelModules:Country ;
                                       skos:prefLabel "ISO 3166-1 numeric country designators";
-                                      rdfs:label "ISO 3166-1 numeric country designators" .
+                                      rdfs:label "ISO 3166-1 numeric country designators" ;
+                                      skos:prefLabel "ISO 3166-1 numeric country designators"@en ;
+                                      rdfs:label "ISO 3166-1 numeric country designators"@en ;
+                                      skos:prefLabel "Codes pays ISO-3166 numeric"@fr ;
+                                      rdfs:label "Codes pays ISO-3166 numeric"@fr ;
+                                      skos:prefLabel "Codici di paesi ISO-3166 numerico"@it ;
+                                      rdfs:label "Codici di paesi ISO-3166 numerico"@it ;
+                                      skos:prefLabel "Codis de país ISO-3166 numèric"@ca ;
+                                      rdfs:label "Codis de país ISO-3166 numèric"@ca .
   
     emergelModules:CountryClassification a emergelModules:Country ;
                                skos:prefLabel "Countries";
