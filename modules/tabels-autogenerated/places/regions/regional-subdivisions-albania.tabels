@@ -56,16 +56,20 @@ CONSTRUCT {
                               skos:prefLabel "Okruzi u Albaniji"@hr .
   
   emergelModules:ALRegionISOCodeList a emergelModules:Country;
-                                   rdfs:label "Albanian county ISO codes" ;
-                                   skos:prefLabel "Albanian county ISO codes" ;
-                                   rdfs:label "Albanian county ISO codes"@en ;
-                                   skos:prefLabel "Albanian county ISO codes"@en .
+                                   rdfs:label "ISO codes for the counties of Albania" ;
+                                   skos:prefLabel "ISO codes for the counties of Albania" ;
+                                   rdfs:label "ISO codes for the counties of Albania"@en ;
+                                   skos:prefLabel "ISO codes for the counties of Albania"@en ;
+                                   rdfs:label "Kodet ISO_3166-2:AL - Qarqet e Shqipërisë"@sq ;
+                                   skos:prefLabel "Kodet ISO_3166-2:AL - Qarqet e Shqipërisë"@sq .
 
   emergelModules:ALRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the counties of Albania" ;
                                    skos:prefLabel "FIPS codes for the counties of Albania" ;
                                    rdfs:label "FIPS codes for the counties of Albania"@en ;
-                                   skos:prefLabel "FIPS codes for the counties of Albania"@en .
+                                   skos:prefLabel "FIPS codes for the counties of Albania"@en ;
+                                   rdfs:label "Kodet FIPS - Qarqet e Shqipërisë"@sq ;
+                                   skos:prefLabel "Kodet FIPS - Qarqet e Shqipërisë"@sq .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
