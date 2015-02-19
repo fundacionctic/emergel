@@ -17,7 +17,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?regionResource = resource(concat("RS_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("RS_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-  //LET ?regionFIPSCodeResource = resource(concat("RS_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
       LET ?shCountryLabel = setLangTag("Srbija", "sh")
@@ -80,20 +79,34 @@ CONSTRUCT {
                               skos:prefLabel "Upravni okruzi Srbije"@hr ;
                               rdfs:label "Okruzi u Srbiji"@bs ;
                               skos:prefLabel "Okruzi u Srbiji"@bs ;
-                              rdfs:label "Administratívne členenie Srbska"@sk ;
-                              skos:prefLabel "Administratívne členenie Srbska"@sk .
+                              rdfs:label "Administratívne členenie Srbska: okresy"@sk ;
+                              skos:prefLabel "Administratívne členenie Srbska: okresy"@sk .
   
   emergelModules:RSDistrictISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the districts of Serbia" ;
                                    skos:prefLabel "ISO codes for the districts of Serbia" ;
                                    rdfs:label "ISO codes for the districts of Serbia"@en ;
-                                   skos:prefLabel "ISO codes for the districts of Serbia"@en .
-
-  //emergelModules:RSDistrictFIPSCodeList a emergelModules:Country;
-                                   //rdfs:label "FIPS codes for the districts of Serbia" ;
-                                   //skos:prefLabel "FIPS codes for the districts of Serbia" ;
-                                   //rdfs:label "FIPS codes for the districts of Serbia"@en ;
-                                   //skos:prefLabel "FIPS codes for the districts of Serbia"@en .
+                                   skos:prefLabel "ISO codes for the districts of Serbia"@en ;
+                                   rdfs:label "ISO 3166-2:RS - Окрузи Србије"@sr ;
+                                   skos:prefLabel "ISO 3166-2:RS - Окрузи Србије"@sr ;
+                                   rdfs:label "ISO 3166-2:RS - Okruzi Srbije"@sh ;
+                                   skos:prefLabel "ISO 3166-2:RS - Okruzi Srbije"@sh ;
+                                   rdfs:label "ISO 3166-2:RS - Okruzi u Srbiji"@bs ;
+                                   skos:prefLabel "ISO 3166-2:RS - Okruzi u Srbiji"@bs ;
+                                   rdfs:label "ISO 3166-2:RS - Upravni okruzi Srbije"@hr ;
+                                   skos:prefLabel "ISO 3166-2:RS - Upravni okruzi Srbije"@hr ;
+                                   rdfs:label "ISO 3166-2:RS - Districtele Serbiei"@ro ;
+                                   skos:prefLabel "ISO 3166-2:RS - Districtele Serbiei"@ro ;
+                                   rdfs:label "ISO 3166-2:RS - Szerbia körzetei"@hu ;
+                                   skos:prefLabel "ISO 3166-2:RS - Szerbia körzetei"@hu ;
+                                   rdfs:label "ISO 3166-2:RS - Окрузи во Србија"@mk ;
+                                   skos:prefLabel "ISO 3166-2:RS - Окрузи во Србија"@mk ;
+                                   rdfs:label "ISO 3166-2:RS - Окръзи в Сърбия"@bg ;
+                                   skos:prefLabel "ISO 3166-2:RS - Окръзи в Сърбия"@bg ;
+                                   rdfs:label "ISO 3166-2:RS - Okruzi Srbije"@sh-Latn ;
+                                   skos:prefLabel "ISO 3166-2:RS - Okruzi Srbije"@sh-Latn ;
+                                   rdfs:label "ISO 3166-2:RS - Okresy Srbska"@sk ;
+                                   skos:prefLabel "ISO 3166-2:RS - Okresy Srbska"@sk .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -129,7 +142,6 @@ CONSTRUCT {
                   skos:note ?enNoteLangLabel ;
                   skos:inScheme emergelModules:RSDistrictList;
                   emergel:hasCode ?regionCodeResource ;
-                  //emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
   
   //?nuts2Res a skos:Concept;
@@ -155,12 +167,6 @@ CONSTRUCT {
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:RSDistrictISOCodeList;
                   emergel:codeOf ?regionResource .
-
-  //?regionFIPSCodeResource a skos:Concept;
-                  //rdfs:label ?FIPSCode ;
-                  //skos:prefLabel ?FIPSCode ; 
-                  //skos:inScheme emergelModules:RSDistrictFIPSCodeList;
-                  //emergel:codeOf ?regionResource .
 }
 
 CONSTRUCT{
