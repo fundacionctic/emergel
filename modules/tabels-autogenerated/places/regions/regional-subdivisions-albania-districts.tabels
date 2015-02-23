@@ -25,6 +25,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?srLabel = setLangTag(?srlabel, "sr")
   LET ?shLabel = setLangTag(?shlabel, "sh")
 
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+
   WHEN not matches(?ellabel,"") DO
   LET ?elLabel = setLangTag(?ellabel, "el")
     
@@ -43,7 +45,8 @@ CONSTRUCT {
                               rdfs:label "Области Албаније"@sr ;
                               skos:prefLabel "Области Албаније"@sr ;
                               rdfs:label "Oblasti Albanije"@sh ;
-                              skos:prefLabel "Oblasti Albanije"@sh .
+                              skos:prefLabel "Oblasti Albanije"@sh ;
+                              dct:publisher ?ISOPublisher .
   
   emergelModules:ALDistrictISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the districts of Albania" ;

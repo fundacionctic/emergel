@@ -21,6 +21,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     /*name of the country in local languages*/
     LET ?ocCountryLabel = setLangTag("Andòrra", "oc")
 
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
   LET ?caLabel = setLangTag(?region, "ca")
   LET ?enLabel = setLangTag(?en, "en")
   LET ?esLabel = setLangTag(?es, "es")
@@ -53,7 +56,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the parishes of Andorra"@en ;
                                    skos:prefLabel "ISO codes for the parishes of Andorra"@en ;
                                    rdfs:label "Codis ISO de les parròquies d'Andorra"@ca ;
-                                   skos:prefLabel "Codis ISO de les parròquies d'Andorra"@ca .
+                                   skos:prefLabel "Codis ISO de les parròquies d'Andorra"@ca ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:ADRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the parishes of Andorra" ;
@@ -61,7 +65,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the parishes of Andorra"@en ;
                                    skos:prefLabel "FIPS codes for the parishes of Andorra"@en ;
                                    rdfs:label "Codis FIPS de les parròquies d'Andorra"@ca ;
-                                   skos:prefLabel "Codis FIPS de les parròquies d'Andorra"@ca .
+                                   skos:prefLabel "Codis FIPS de les parròquies d'Andorra"@ca ;
+                                   dct:publisher ?FIPSPublisher .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;

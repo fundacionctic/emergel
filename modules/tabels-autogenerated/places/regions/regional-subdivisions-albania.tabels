@@ -17,6 +17,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionResource = resource(concat("AL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("AL_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
         LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
@@ -60,8 +63,9 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the counties of Albania" ;
                                    rdfs:label "ISO codes for the counties of Albania"@en ;
                                    skos:prefLabel "ISO codes for the counties of Albania"@en ;
-                                   rdfs:label "Kodet ISO_3166-2:AL - Qarqet e Shqipërisë"@sq ;
-                                   skos:prefLabel "Kodet ISO_3166-2:AL - Qarqet e Shqipërisë"@sq .
+                                   rdfs:label "Kodet ISO 3166-2:AL - Qarqet e Shqipërisë"@sq ;
+                                   skos:prefLabel "Kodet ISO 3166-2:AL - Qarqet e Shqipërisë"@sq ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:ALRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the counties of Albania" ;
@@ -69,7 +73,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the counties of Albania"@en ;
                                    skos:prefLabel "FIPS codes for the counties of Albania"@en ;
                                    rdfs:label "Kodet FIPS - Qarqet e Shqipërisë"@sq ;
-                                   skos:prefLabel "Kodet FIPS - Qarqet e Shqipërisë"@sq .
+                                   skos:prefLabel "Kodet FIPS - Qarqet e Shqipërisë"@sq ;
+                                   dct:publisher ?FIPSPublisher .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;

@@ -17,6 +17,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionResource = resource(concat("AO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("AO_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
       LET ?kgCountryLabel = setLangTag("Ngola", "kg")
@@ -44,7 +47,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the provinces of Angola"@en ;
                                    skos:prefLabel "ISO codes for the provinces of Angola"@en ;
                                    rdfs:label "Códigos ISO das províncias de Angola"@pt ;
-                                   skos:prefLabel "Códigos ISO das províncias de Angola"@pt .
+                                   skos:prefLabel "Códigos ISO das províncias de Angola"@pt ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:AORegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the provinces of Angola" ;
@@ -52,7 +56,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the provinces of Angola"@en ;
                                    skos:prefLabel "FIPS codes for the provinces of Angola"@en ;
                                    rdfs:label "Códigos FIPS das províncias de Angola"@pt ;
-                                   skos:prefLabel "Códigos FIPS das províncias de Angola"@pt .
+                                   skos:prefLabel "Códigos FIPS das províncias de Angola"@pt ;
+                                   dct:publisher ?FIPSPublisher .
 }
 
 CONSTRUCT {

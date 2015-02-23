@@ -17,6 +17,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionResource = resource(concat("AM_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AM_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("AM_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+
+LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
   LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
       LET ?hyCountryLabel = setLangTag("Հայաստան", "hy")
@@ -53,7 +57,8 @@ CONSTRUCT {
                                    rdfs:label "Հայաստանի Հանրապետության վարչատարածքային բաժանում: ԻՍՈ/ISO 3166-2:AM"@hy ;
                                    skos:prefLabel "Հայաստանի Հանրապետության վարչատարածքային բաժանում: ԻՍՈ/ISO 3166-2:AM"@hy ;
                                    rdfs:label "Административно-территориальное деление Армении - ISO 3166-2:AM"@ru ;
-                                   skos:prefLabel "Административно-территориальное деление Армении - ISO 3166-2:AM"@ru .
+                                   skos:prefLabel "Административно-территориальное деление Армении - ISO 3166-2:AM"@ru ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:AMProvinceFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the provinces of Armenia" ;
@@ -61,7 +66,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the provinces of Armenia"@en ;
                                    skos:prefLabel "FIPS codes for the provinces of Armenia"@en ;
                                    rdfs:label "Հայաստանի Հանրապետության վարչատարածքային բաժանում: ՖԻՊՍ/FIPS"@hy ;
-                                   skos:prefLabel "Հայաստանի Հանրապետության վարչատարածքային բաժանում: ՖԻՊՍ/FIPS"@hy .
+                                   skos:prefLabel "Հայաստանի Հանրապետության վարչատարածքային բաժանում: ՖԻՊՍ/FIPS"@hy ;
+                                   dct:publisher ?FIPSPublisher .
 
 }
 CONSTRUCT {
