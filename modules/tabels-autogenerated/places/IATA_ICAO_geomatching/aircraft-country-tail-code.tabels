@@ -1,0 +1,40 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/tail-codes/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/tail-codes/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?TAILCode,?ISOCode] IN horizontal 
+    
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?TAILCodeResource = resource(concat("ICAO_AIRCRAFT_REGISTRATION_TAIL_CODE_PREFIX_",?TAILCode),emergelModules)
+ 
+CONSTRUCT {
+   emergelModules:ICAOAircraftRegistrationPrefixCodeList a emergelModules:Country;
+                                   rdfs:label "ICAO aircraft registration tail number prefixes for countries" ;
+                                   skos:prefLabel "ICAO aircraft registration tail number prefixes for countries" ;
+                                   rdfs:label "ICAO aircraft registration tail number prefixes for countries"@en ;
+                                   skos:prefLabel "ICAO aircraft registration tail number prefixes for countries"@en ;
+                                   rdfs:label "Prefixes des pays pour l'immatriculation des aéronefs (ICAO)"@fr ;
+                                   skos:prefLabel "Prefixes des pays pour l'immatriculation des aéronefs (ICAO)"@fr ;
+                                   rdfs:label "Prefixos aeronáuticos de país (ICAO)"@pt ;
+                                   skos:prefLabel "Prefixos aeronáuticos de país (ICAO)"@pt .
+}
+
+CONSTRUCT {
+   ?TAILCodeResource a skos:Concept;
+                  rdfs:label ?TAILCode ;
+                  skos:prefLabel ?TAILCode ; 
+                  skos:inScheme emergelModules:ICAOAircraftRegistrationPrefixCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?TAILCodeResource .
+}
