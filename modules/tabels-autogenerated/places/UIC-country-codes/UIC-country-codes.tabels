@@ -16,6 +16,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?ISOResource = resource(?country,euCountry)
     WHEN not matches(?UICcode,"") DO
     LET ?UICCodeResource = resource(concat("UIC_COUNTRY_CODE_",?UICcode),emergelModules)
+    LET ?UICPublisher = resource("STANDARDIZATION_ORGANIZATION_UIC",emergelModules)
    
 
 CONSTRUCT {
@@ -30,7 +31,8 @@ CONSTRUCT {
                                       skos:prefLabel "Identificador UIC de país"@pt ;
                                       rdfs:label "Identificador UIC de país"@pt ;
                                       skos:prefLabel "Identificador UIC de país"@es ;
-                                      rdfs:label "Identificador UIC de país"@es .
+                                      rdfs:label "Identificador UIC de país"@es ;
+                                      dct:publisher ?UICPublisher .
      
 }
   

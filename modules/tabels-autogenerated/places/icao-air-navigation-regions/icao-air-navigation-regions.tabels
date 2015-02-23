@@ -14,6 +14,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?ICAOResource = resource(concat("ICAO_AIR_NAVIGATION_REGION_",?ICAOCode),emergelModules)
     LET ?ICAOCodeResource = resource(concat("ICAO_AIR_NAVIGATION_REGION_CODE_",?ICAOCode),emergelModules)
     LET ?regionLabel = setLangTag(?ICAORegion,"en")
+    LET ?ICAOPublisher = resource("STANDARDIZATION_ORGANIZATION_ICAO",emergelModules)
 
 CONSTRUCT {
      
@@ -25,7 +26,8 @@ CONSTRUCT {
                               skos:prefLabel "Regiões aéreas de navegação ICAO"@pt ;
                               rdfs:label "Regiões aéreas de navegação ICAO"@pt ;
                               skos:prefLabel "Regions aériennes de navegation ICAO"@fr ;
-                              rdfs:label "Regions aériennes de navegation ICAO"@fr .
+                              rdfs:label "Regions aériennes de navegation ICAO"@fr ;
+                              dct:publisher ?ICAOPublisher .
   
     emergelModules:ICAOAirNavigationRegionCodeList a emergelModules:FIR ;
                               skos:prefLabel "ICAO Air Navigation Regions designators";
@@ -35,7 +37,8 @@ CONSTRUCT {
                               skos:prefLabel "Identificadores de regiões aéreas de navegação ICAO"@pt ;
                               rdfs:label "Identificadores de regiões aéreas de navegação ICAO"@pt ;
                               skos:prefLabel "Identificateurs de regions aériennes de navegation ICAO"@fr ;
-                              rdfs:label "Identificateurs de regions aériennes de navegation ICAO"@fr .
+                              rdfs:label "Identificateurs de regions aériennes de navegation ICAO"@fr ;
+                              dct:publisher ?ICAOPublisher .
 }
   
 
