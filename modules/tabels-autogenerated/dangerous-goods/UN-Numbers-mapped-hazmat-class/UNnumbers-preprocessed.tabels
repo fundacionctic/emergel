@@ -13,6 +13,7 @@ PREFIX emergel: <http://purl.org/emergel/core#>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?number,?hAZMATClass,?en] IN horizontal 
   LET ?resourceUNNumber = if contains(replace(replace(?number,"to","+"),"-","+"),"+") then resource(concat("UN_NUMBER_CODE_",int(replace(substring-before(replace(replace(?number,"to","+"),"-","+"),"+")," ",""))),emergelModules) else resource(replace(concat("UN_NUMBER_CODE_",?number)," ",""),emergelModules)
+  LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
   LET ?enLabel = setLangTag(?en, "en")
   LET ?numberLabel = setLangTag(concat("UN ", ?number),"en")
   WHEN not matches(replace(trim(?hAZMATClass),"NA",""),"") do
@@ -50,7 +51,8 @@ CONSTRUCT {
                        skos:prefLabel "국제 연합 번호"@ko ;
                        rdfs:label "국제 연합 번호"@ko ;
                        skos:prefLabel "Liste des numéros ONU"@fr ;
-                       rdfs:label "Liste des numéros ONU"@fr .
+                       rdfs:label "Liste des numéros ONU"@fr ;
+                       dct:publisher ?UNPublisher .
   
 }
 

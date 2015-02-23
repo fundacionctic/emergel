@@ -15,7 +15,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?iATACODE,?iCAOCODE,?manufacturer, ?model,?wakeCategory] IN horizontal 
 	  LET ?aircraft = trim(?model)
     LET ?resourceAircraft = resource(concat("AIRCRAFT_MODEL_",replace(concat(?manufacturer,"_",?aircraft),"[^A-Za-z0-9]","_")),emergelModules)
-    
+    LET ?ICAOPublisher = resource("STANDARDIZATION_ORGANIZATION_ICAO",emergelModules)
+    LET ?IATAPublisher = resource("STANDARDIZATION_ORGANIZATION_IATA",emergelModules)
 	{
     WHEN contains(?manufacturer,"/") DO 
        LET ?resourceManufacturer = resource(concat("AIRCRAFT_MANUFACTURER_",replace(substring-before(?manufacturer,"/"),"[^A-Za-z0-9]","_")),emergelModules)
@@ -41,11 +42,14 @@ CONSTRUCT {
     
     emergelModules:IATAAircraftClassification a emergelModules:Aircraft ;
                                               skos:prefLabel "IATA aircraft designators" ;
-                                              rdfs:label "IATA aircraft designators" .
+                                              rdfs:label "IATA aircraft designators" ;
+                                              dct:publisher ?IATAPublisher .
+
 
     emergelModules:ICAOAircraftClassification a emergelModules:Aircraft ;
                                               skos:prefLabel "ICAO aircraft designators" ;
-                                              rdfs:label "ICAO aircraft designators" .
+                                              rdfs:label "ICAO aircraft designators" ;
+                                              dct:publisher ?ICAOPublisher .
     
     emergelModules:AircraftClassification a emergelModules:Aircraft ;
                                           skos:prefLabel "Aircrafts" ;

@@ -38,6 +38,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
         LET ?resourceManufacturer = resource(concat("AIRCRAFT_MANUFACTURER_",replace(?manufacturer,"[^A-Za-z0-9]","_")),emergelModules)
         LET ?labelManufacturer =  ?manufacturer
         LET ?labelLangManufacturer =  setLangTag(?manufacturer, "en" )
+        LET ?ICAOPublisher = resource("STANDARDIZATION_ORGANIZATION_ICAO",emergelModules)
         WHEN not matches(?altLabel1,"") DO
           LET ?label1 = ?altLabel1
         WHEN not matches(?altLabel2,"") DO
@@ -52,7 +53,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
     emergelModules:ICAOAircraftClassification a emergelModules:Aircraft ;
                                        skos:prefLabel "ICAO aircraft designators" ;
-                                       rdfs:label "ICAO aircraft designators" .
+                                       rdfs:label "ICAO aircraft designators" ;
+                                       dct:publisher ?ICAOPublisher .
+
   
     emergelModules:AircraftClassification a emergelModules:Aircraft ;
                         skos:prefLabel "Aircrafts" ;
