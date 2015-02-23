@@ -16,6 +16,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?ISTATCodeResource = resource(concat("ISTAT_COUNTRY_CODE_",?ISTATCode),emergelModules)
+  LET ?ISTATPublisher = resource("STANDARDIZATION_ORGANIZATION_ISTAT",emergelModules)
  
 CONSTRUCT {
    emergelModules:ISTATCountryCodeList a emergelModules:Country;
@@ -24,7 +25,8 @@ CONSTRUCT {
                                    rdfs:label "ISTAT codes for foreign countries"@en ;
                                    skos:prefLabel "ISTAT codes for foreign countries"@en ;
                                    rdfs:label "Codici ISTAT degli Stati esteri"@it ;
-                                   skos:prefLabel "Codici ISTAT degli Stati esteri"@it .
+                                   skos:prefLabel "Codici ISTAT degli Stati esteri"@it ;
+                                   dct:publisher ?ISTATPublisher .
 }
 
 CONSTRUCT {

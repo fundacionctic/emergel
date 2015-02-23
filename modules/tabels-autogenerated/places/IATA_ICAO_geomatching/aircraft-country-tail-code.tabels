@@ -16,6 +16,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?TAILCodeResource = resource(concat("ICAO_AIRCRAFT_REGISTRATION_TAIL_CODE_PREFIX_",?TAILCode),emergelModules)
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
  
 CONSTRUCT {
    emergelModules:ICAOAircraftRegistrationPrefixCodeList a emergelModules:Country;
@@ -26,7 +27,8 @@ CONSTRUCT {
                                    rdfs:label "Prefixes des pays pour l'immatriculation des aéronefs (ICAO)"@fr ;
                                    skos:prefLabel "Prefixes des pays pour l'immatriculation des aéronefs (ICAO)"@fr ;
                                    rdfs:label "Prefixos aeronáuticos de país (ICAO)"@pt ;
-                                   skos:prefLabel "Prefixos aeronáuticos de país (ICAO)"@pt .
+                                   skos:prefLabel "Prefixos aeronáuticos de país (ICAO)"@pt ;
+                                   dct:publisher ?ICAOPublisher .
 }
 
 CONSTRUCT {
