@@ -16,7 +16,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?TAILCodeResource = resource(concat("ICAO_AIRCRAFT_REGISTRATION_TAIL_CODE_PREFIX_",?TAILCode),emergelModules)
-  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?ICAOPublisher = resource("STANDARDIZATION_ORGANIZATION_ICAO",emergelModules)
  
 CONSTRUCT {
    emergelModules:ICAOAircraftRegistrationPrefixCodeList a emergelModules:Country;
