@@ -18,6 +18,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?municipalityResource = resource(concat("ES_DIVISION_LEVEL_3_",replace(?INEMunicipalityCode,"-","_")),emergelModules)
   LET ?municipalityINECodeResource = resource(concat("ES_DIVISION_LEVEL_3_INE_CODE_",replace(?INEMunicipalityCode,"-","_")),emergelModules)
   LET ?municipalityLauCodeResource = resource(concat("ES_DIVISION_LEVEL_3_LAU_2_CODE_",replace(?lau2,"-","_")),emergelModules)
+  LET ?INEPublisher = resource("STANDARDIZATION_ORGANIZATION_INE",emergelModules)
+  LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
   
   LET ?esLangLabel = setLangTag(?esLabel, "es")
   LET ?astLangLabel = setLangTag(?astLabel, "ast")
@@ -72,7 +74,8 @@ CONSTRUCT {
                                    rdfs:label "Códigos INE de los conceyos d'Asturies"@ast ;
                                    skos:prefLabel "Códigos INE de los conceyos d'Asturies"@ast ;
                                    rdfs:label "Códigos INE de los concejos de Asturias"@es ;
-                                   skos:prefLabel "Códigos INE de los concejos de Asturias"@es .
+                                   skos:prefLabel "Códigos INE de los concejos de Asturias"@es ;
+                                   dct:publisher ?INEPublisher .
 
   emergelModules:ESASOMunicipalityLAU2CodeList a emergelModules:Country;
                                    rdfs:label "LAU-2 codes for the municipalities of Asturias"@en ;
@@ -92,7 +95,8 @@ CONSTRUCT {
                                    rdfs:label "UN/LOCODEs for places in Spain"@en ;
                                    skos:prefLabel "UN/LOCODEs for places in Spain"@en ;
                                    rdfs:label "Códigos UN/LOCODE de llugares n'España"@ast ;
-                                   skos:prefLabel "Códigos UN/LOCODE de llugares n'España"@ast .
+                                   skos:prefLabel "Códigos UN/LOCODE de llugares n'España"@ast ;
+                                   dct:publisher ?UNPublisher .
 
   emergelModules:PlacesLOCODEList a emergelModules:Country;
                                    rdfs:label "UN/LOCODE Code List by Country"@en ;
