@@ -14,6 +14,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?ICAOCode,?ICAOFir,?ICAOLabel,?IATACode,?IATACountry,?IATALabel,?ISONumber,?ISOLabel,?ISOCode,?FIPSCountry,?Ceufreetrade,?Customsunion,?EUcustoms,?Eu,?Eurozone,?Schengen,?Eueconomic,?Monetaryagreement,?CouncilEu,?Eufreetrade,?Mercosur] IN horizontal 
   
+LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+LET ?ICAOPublisher = resource("STANDARDIZATION_ORGANIZATION_ICAO",emergelModules)
+LET ?IATAPublisher = resource("STANDARDIZATION_ORGANIZATION_IATA",emergelModules)
+LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+
   WHEN not matches(?ISOCode,"") DO
     LET ?ISOResource = resource(?ISOCode,euCountry)
     LET ?ISOCodeResource = resource(concat("ISO_ALPHA_3_COUNTRY_CODE_",?ISOCode),emergelModules)
@@ -61,7 +67,8 @@ CONSTRUCT {
                                       skos:prefLabel "IATA country designators";
                                       rdfs:label "IATA country designators" ;
                                       skos:prefLabel "IATA country designators"@en ;
-                                      rdfs:label "IATA country designators"@en .
+                                      rdfs:label "IATA country designators"@en ;
+                                      dct:publisher ?IATAPublisher .
 
     emergelModules:ISOALPHA2CountryClassification a emergelModules:Country ;
                                       skos:prefLabel "ISO-3166 alpha-2 country designators" ;
@@ -73,7 +80,8 @@ CONSTRUCT {
                                       skos:prefLabel "Codici di paesi ISO-3166 alpha-3"@it ;
                                       rdfs:label "Codici di paesi ISO-3166 alpha-3"@it ;
                                       skos:prefLabel "Codis de país ISO-3166 alpha-3"@ca ;
-                                      rdfs:label "Codis de país ISO-3166 alpha-3"@ca .
+                                      rdfs:label "Codis de país ISO-3166 alpha-3"@ca ;
+                                      dct:publisher ?ISOPublisher .
   
     emergelModules:CentralEuropeanFreeTradeAgreementList a emergelModules:Country ;
                                       skos:prefLabel "Central European Free Trade Agreement countries" ;
@@ -155,7 +163,8 @@ CONSTRUCT {
                                       skos:prefLabel "Codici di paesi ISO-3166 alpha-3"@it ;
                                       rdfs:label "Codici di paesi ISO-3166 alpha-3"@it ;
                                       skos:prefLabel "Codis de país ISO-3166 alpha-3"@ca ;
-                                      rdfs:label "Codis de país ISO-3166 alpha-3"@ca .
+                                      rdfs:label "Codis de país ISO-3166 alpha-3"@ca ;
+                                      dct:publisher ?ISOPublisher .
   
     emergelModules:ISO31661numericCountryClassification a emergelModules:Country ;
                                       skos:prefLabel "ISO 3166-1 numeric country designators";
@@ -167,7 +176,8 @@ CONSTRUCT {
                                       skos:prefLabel "Codici di paesi ISO-3166 numerico"@it ;
                                       rdfs:label "Codici di paesi ISO-3166 numerico"@it ;
                                       skos:prefLabel "Codis de país ISO-3166 numèric"@ca ;
-                                      rdfs:label "Codis de país ISO-3166 numèric"@ca .
+                                      rdfs:label "Codis de país ISO-3166 numèric"@ca ;
+                                      dct:publisher ?ISOPublisher .
   
     emergelModules:CountryClassification a emergelModules:Country ;
                                skos:prefLabel "Countries";
@@ -189,15 +199,18 @@ CONSTRUCT {
   
     emergelModules:ICAOFirClassification a emergelModules:FIR ;
                               skos:prefLabel "ICAO FIR designators";
-                               rdfs:label "ICAO FIR designators" .
+                               rdfs:label "ICAO FIR designators" ;
+                               dct:publisher ?ICAOPublisher .
   
     emergelModules:FirClassification a emergelModules:FIR ;
                                skos:prefLabel "ICAO flight information regions (FIR)";
-                               rdfs:label "ICAO flight information regions (FIR)" .
+                               rdfs:label "ICAO flight information regions (FIR)" ;
+                               dct:publisher ?ICAOPublisher .
 
     emergelModules:FIPSCountryCodeList a emergelModules:Country;
                                    rdfs:label "FIPS country codes"@en ;
-                                   skos:prefLabel "FIPS country codes"@en .
+                                   skos:prefLabel "FIPS country codes"@en ;
+                                   dct:publisher ?FIPSPublisher .
 }
   
 CONSTRUCT {
