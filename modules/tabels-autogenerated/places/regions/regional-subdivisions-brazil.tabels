@@ -12,22 +12,28 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?gnlabel,?ISOCode,?Note,?esnote,?frnote,?gnnote,?FIPSCode,?en,?es,?fr,?notation] IN horizontal 
+    MATCH [?regionCode,?region,?gnlabel,?ISOCode,?Note,?esnote,?frnote,?gnnote,?FIPSCode,?en,?es,?fr,?de,?notation,?IBGECode] IN horizontal 
     
   LET ?regionResource = resource(concat("BR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("BR_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?IBGECodeResource = resource(concat("BR_DIVISION_LEVEL_1_IBGE_CODE_",?IBGECode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?ptLabel = setLangTag(?region, "pt")
   LET ?gnLabel = setLangTag(?gnlabel, "gn")
   LET ?enLabel = setLangTag(?en, "en")
   LET ?esLabel = setLangTag(?es, "es")
   LET ?frLabel = setLangTag(?fr, "fr")
+  LET ?deLabel = setLangTag(?de, "de")
 
   LET ?NoteLabel = setLangTag(?Note,"en")
   LET ?esNoteLabel = setLangTag(?esnote,"es")
   LET ?gnNoteLabel = setLangTag(?gnnote,"gn")
   LET ?frNoteLabel = setLangTag(?frnote,"fr")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?IBGEPublisher = resource("STANDARDIZATION_ORGANIZATION_IBGE",emergelModules)
     
 
 CONSTRUCT {
@@ -44,7 +50,9 @@ CONSTRUCT {
                               rdfs:label "Estados del Brasil"@es ;
                               skos:prefLabel "Estados del Brasil"@es ;                              
                               rdfs:label "États du Brésil"@fr ;
-                              skos:prefLabel "États du Brésil"@fr .
+                              skos:prefLabel "États du Brésil"@fr ;                              
+                              rdfs:label "Regionen und Bundesstaaten Brasiliens"@de ;
+                              skos:prefLabel "Regionen und Bundesstaaten Brasiliens"@de .
   
   emergelModules:BRStatesISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the states of Brazil" ;
@@ -52,7 +60,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the states of Brazil"@en ;
                                    skos:prefLabel "ISO codes for the states of Brazil"@en ;
                                    rdfs:label "Códigos ISO dos estados do Brasil"@pt ;
-                                   skos:prefLabel "Códigos ISO dos estados do Brasil"@pt .
+                                   skos:prefLabel "Códigos ISO dos estados do Brasil"@pt ;
+                                   dct:publisher ?ISOPublisher .
   
   emergelModules:BRStatesFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the states of Brazil" ;
@@ -60,8 +69,19 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the states of Brazil"@en ;
                                    skos:prefLabel "FIPS codes for the states of Brazil"@en ;
                                    rdfs:label "Códigos FIPS dos estados do Brasil"@pt ;
-                                   skos:prefLabel "Códigos FIPS dos estados do Brasil"@pt .                                   
+                                   skos:prefLabel "Códigos FIPS dos estados do Brasil"@pt ;
+                                   dct:publisher ?FIPSPublisher . 
+
+  emergelModules:BRStatesIBGECodeList a emergelModules:Country;
+                                   rdfs:label "IBGE codes for the states of Brazil" ;
+                                   skos:prefLabel "IBGE codes for the states of Brazil" ;
+                                   rdfs:label "IBGE codes for the states of Brazil"@en ;
+                                   skos:prefLabel "IBGE codes for the states of Brazil"@en ;
+                                   rdfs:label "Códigos IBGE dos estados do Brasil"@pt ;
+                                   skos:prefLabel "Códigos IBGE dos estados do Brasil"@pt ;
+                                   dct:publisher ?IBGEPublisher .                                
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -71,6 +91,7 @@ CONSTRUCT {
                   skos:prefLabel ?esLabel ;
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?frLabel ;
+                  skos:prefLabel ?deLabel ;
                   skos:note ?NoteLabel ;
                   skos:note ?esNoteLabel ;
                   skos:note ?gnNoteLabel ;
@@ -78,6 +99,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:BRStatesList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?IBGECodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -92,6 +114,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:BRStatesFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?IBGECodeResource a skos:Concept;
+                  rdfs:label ?IBGECode ;
+                  skos:prefLabel ?IBGECode ; 
+                  skos:inScheme emergelModules:BRStatesIBGECodeList;
                   emergel:codeOf ?regionResource .
 }
 
