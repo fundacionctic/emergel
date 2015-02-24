@@ -12,27 +12,54 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?station,?country,?ISOCode,?isoregion,?nuts3,?status,?reactorUnits,?capacity,?location] IN horizontal 
+    MATCH [?station,?country,?ISOCode,?geodivision1,?geodivision2,?status,?reactorUnits,?capacity,?location] IN horizontal 
   
 	LET	?stationResource = resource (concat("POWER_STATION_",replace(?station,"[^a-zA-Z0-9]","")),emergelModules)
  	LET ?ISOResource = resource(?ISOCode,euCountry)
+
+{
 	WHEN not matches(?reactorUnits, "") DO
 		LET ?units = ?reactorUnits
+;
+  WHEN not matches(?geodivision1, "") DO
+    LET ?geodivisionResource1 = resource(concat(substring(?geodivision1,0,2),"_DIVISION_LEVEL_1_",replace(?geodivision1,"-","_")),emergelModules)
+;
+  WHEN not matches(?geodivision2, "") DO
+    LET ?geodivisionResource2 = resource(concat(substring(?geodivision2,0,2),"_DIVISION_LEVEL_2_",replace(?geodivision2,"-","_")),emergelModules)
+}
 
-  WHEN not matches(?isoregion, "") DO
-    LET ?isoregion = ?isoregion
-
-  WHEN not matches(?nuts3, "") DO
-    LET ?nuts3 = ?nuts3
-    
 CONSTRUCT {
   emergelModules:PowerStationList a emergelModules:Facility;
-                              rdfs:label "Power stations";
-                              skos:prefLabel "Power stations".
+                              rdfs:label "Power stations" ;
+                              skos:prefLabel "Power stations" ;
+                              rdfs:label "Power stations"@en ;
+                              skos:prefLabel "Power stations"@en .
   
   emergelModules:NuclearPowerStationList a emergelModules:Facility;
-                              rdfs:label "Nuclear power stations";
-                              skos:prefLabel "Nuclear power stations".
+                              rdfs:label "Nuclear power stations" ;
+                              skos:prefLabel "Nuclear power stations" ;
+                              rdfs:label "Nuclear power stations"@en ;
+                              skos:prefLabel "Nuclear power stations"@en ;
+                              rdfs:label "Centrales nucleares"@es ;
+                              skos:prefLabel "Centrales nucleares"@es ;
+                              rdfs:label "Centrals nuclears"@ca ;
+                              skos:prefLabel "Centrals nuclears"@ca ;
+                              rdfs:label "Kernkraftwerke"@de ;
+                              skos:prefLabel "Kernkraftwerke"@de ;
+                              rdfs:label "Centrales nucléaires"@fr ;
+                              skos:prefLabel "Centrales nucléaires"@fr ;
+                              rdfs:label "Centrais nucleares"@pt ;
+                              skos:prefLabel "Centrais nucleares"@pt ;
+                              rdfs:label "Kerncentrales"@nl ;
+                              skos:prefLabel "Kerncentrales"@nl ;
+                              rdfs:label "核电站"@zh ;
+                              skos:prefLabel "核电站"@zh ;
+                              rdfs:label "Атомные электростанции"@ru ;
+                              skos:prefLabel "Атомные электростанции"@ru ;
+                              rdfs:label "Atomkraftværker"@da ;
+                              skos:prefLabel "Atomkraftværker"@da ;
+                              rdfs:label "Centrali elettronucleari"@it ;
+                              skos:prefLabel "Centrali elettronucleari"@it .
   
   
 }
@@ -49,13 +76,13 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?stationResource emergel:reactorUnits ?units.
+  ?stationResource emergel:reactorUnits ?units .
 }
 
 CONSTRUCT {
-  ?stationResource emergel:reactorUnits ?units.
+  ?stationResource emergel:geoDivision ?geodivisionResource1 .
 }
 
 CONSTRUCT {
-  ?stationResource emergel:reactorUnits ?units.
+  ?stationResource emergel:geoDivision ?geodivisionResource2 .
 }
