@@ -15,13 +15,18 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?prefstyle,?altstyle,?regionCode,?codeINSEE,?region,?ISOCode,?nuts1,?nuts2,?note_br,?note_ca,?note_co,?note_fr,?note_en,?note_nl,?note_oc,?brlabel,?calabel,?colabel,?eulabel,?frlabel,?frplabel,?gswlabel,?nllabel,?nrmlabel,?oclabel,?tylabel,?FIPSCode,?lijlabel,?sclabel,?enlabel,?swblabel,?mglabel,?rcflabel,?pcdlabel] IN horizontal 
+    MATCH [?prefstyle,?altstyle,?regionCode,?codeINSEE,?INSEECode,?region,?ISOCode,?nuts1,?nuts2,?note_br,?note_ca,?note_co,?note_fr,?note_en,?note_nl,?note_oc,?brlabel,?calabel,?colabel,?eulabel,?frlabel,?frplabel,?gswlabel,?nllabel,?nrmlabel,?oclabel,?tylabel,?FIPSCode,?lijlabel,?sclabel,?enlabel,?swblabel,?mglabel,?rcflabel,?pcdlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("FR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("FR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("FR_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionINSEE1CodeResource = resource(concat("FR_DIVISION_LEVEL_1_INSEE_CODE_",replace(?INSEECode,"-","_")),emergelModules)
   LET ?inseeResource = resource(?codeINSEE, inseeRegion)
   LET ?ISOResource = resource(?ISOCode,euCountry)
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?INSEEPublisher = resource("STANDARDIZATION_ORGANIZATION_INSEE",emergelModules)
 
   LET ?prefStyle = resource(?prefstyle,symbol)
 
@@ -156,7 +161,8 @@ CONSTRUCT {
                                    rdfs:label "Codis ISO de les regions franceses"@ca ;
                                    skos:prefLabel "Codis ISO de les regions franceses"@ca ;
                                    rdfs:label "Codici ISO di e regioni francesi"@co ;
-                                   skos:prefLabel "Codici ISO di e regioni francesi"@co .
+                                   skos:prefLabel "Codici ISO di e regioni francesi"@co ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:FRRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the regions of France" ;
@@ -168,7 +174,21 @@ CONSTRUCT {
                                    rdfs:label "Codis FIPS de les regions franceses"@ca ;
                                    skos:prefLabel "Codis FIPS de les regions franceses"@ca ;
                                    rdfs:label "Codici FIPS di e regioni francesi"@co ;
-                                   skos:prefLabel "Codici FIPS di e regioni francesi"@co .
+                                   skos:prefLabel "Codici FIPS di e regioni francesi"@co ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:FRRegionINSEECodeList a emergelModules:Country;
+                                   rdfs:label "INSEE codes for the regions of France" ;
+                                   skos:prefLabel "INSEE codes for the regions of France" ;
+                                   rdfs:label "INSEE codes for the regions of France"@en ;
+                                   skos:prefLabel "INSEE codes for the regions of France"@en ;
+                                   rdfs:label "Codes INSEE des régions françaises"@fr ;
+                                   skos:prefLabel "Codes INSEE des régions françaises"@fr ;
+                                   rdfs:label "Codis INSEE de les regions franceses"@ca ;
+                                   skos:prefLabel "Codis INSEE de les regions franceses"@ca ;
+                                   rdfs:label "Codici INSEE di e regioni francesi"@co ;
+                                   skos:prefLabel "Codici INSEE di e regioni francesi"@co ;
+                                   dct:publisher ?INSEEPublisher .
 
   
   emergelModules:NUTS1CodeList a emergelModules:Country;
@@ -341,6 +361,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:FRRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionINSEE1CodeResource ;
                   skos:broader ?ISOResource ;
                   skos:exactMatch ?inseeResource.
                       
@@ -364,6 +385,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:FRRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionINSEE1CodeResource a skos:Concept;
+                  rdfs:label ?INSEECode ;
+                  skos:prefLabel ?INSEECode ; 
+                  skos:inScheme emergelModules:FRRegionINSEECodeList;
                   emergel:codeOf ?regionResource .
 }
 
