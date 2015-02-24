@@ -19,6 +19,8 @@ MATCH [?MONSTATsettlementCode,?settlement,?settlement_cyrl,?MONSTATmunicipalityC
   LET ?settlementLauCodeResource = resource(concat("ME_DIVISION_LEVEL_2_LAU_2_CODE_",replace(?lau2,"-","_")),emergelModules)
   LET ?municipalityResource = resource(concat("ME_DIVISION_LEVEL_1_",replace(?ISOMunicipalityCode,"-","_")),emergelModules)
 
+  LET ?MONSTATPublisher = resource("STANDARDIZATION_ORGANIZATION_MONSTAT",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
 
   LET ?settlementLangLabel = setLangTag(?settlement, "sr-Latn")
   LET ?settlementLangLabel = setLangTag(?settlement_cyrl, "sr-Cyrl")
@@ -72,7 +74,8 @@ CONSTRUCT {
                                    rdfs:label "Кодови МОНСТАТ - Други ниво: насеља"@sr ;
                                    skos:prefLabel "Кодови МОНСТАТ - Други ниво: насеља"@sr ;
                                    rdfs:label "Кодови МОНСТАТ - Други ниво: насеља"@sh-Cyrl ;
-                                   skos:prefLabel "Кодови МОНСТАТ - Други ниво: насеља"@sh-Cyrl .
+                                   skos:prefLabel "Кодови МОНСТАТ - Други ниво: насеља"@sh-Cyrl ;
+                                   dct:publisher ?MONSTATPublisher .
 
   emergelModules:MEMunicipalityLAU2CodeList a emergelModules:Country;
                                    rdfs:label "LAU-2 codes for the municipalities of Montenegro"@en ;
@@ -88,7 +91,8 @@ CONSTRUCT {
                                    rdfs:label "Кодови LAU-2 - Други ниво: насеља"@sr ;
                                    skos:prefLabel "Кодови LAU-2 - Други ниво: насеља"@sr ;
                                    rdfs:label "Кодови LAU-2 - Други ниво: насеља"@sh-Cyrl ;
-                                   skos:prefLabel "Кодови LAU-2 - Други ниво: насеља"@sh-Cyrl .
+                                   skos:prefLabel "Кодови LAU-2 - Други ниво: насеља"@sh-Cyrl ;
+                                   dct:publisher ?EurostatPublisher .
   
 }
 

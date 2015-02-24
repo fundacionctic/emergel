@@ -19,6 +19,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionFIPSCodeResource = resource(concat("SI_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?regionSURSCodeResource = resource(concat("SI_DIVISION_LEVEL_1_SURS_CODE_",replace(?SURSCode,"-","_")),emergelModules)
   LET ?regionSupResource = resource(concat("SI_DIVISION_LEVEL_1_",replace(?regionSupCode,"-","_")),emergelModules)
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?SURSPublisher = resource("STANDARDIZATION_ORGANIZATION_SURS",emergelModules)
+
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?slLabel = setLangTag(?region, "sl")
   LET ?bsLabel = setLangTag(?bslabel, "bs")
@@ -69,7 +74,8 @@ CONSTRUCT {
                                    rdfs:label "Kode ISO 3166-2 na Slovenijo"@sl ;
                                    skos:prefLabel "Kode ISO 3166-2 na Slovenijo"@sl ;
                                    rdfs:label "Liste der ISO-3166-2-Codes für Slowenien"@de ;
-                                   skos:prefLabel "Liste der ISO-3166-2-Codes für Slowenien"@de .
+                                   skos:prefLabel "Liste der ISO-3166-2-Codes für Slowenien"@de ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:SIMunicipalitiesFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the municipalities of Slovenia" ;
@@ -81,7 +87,8 @@ CONSTRUCT {
                                    rdfs:label "Kode FIPS na Slovenijo"@sl ;
                                    skos:prefLabel "Kode FIPS na Slovenijo"@sl ;
                                    rdfs:label "Liste der FIPS-Codes für Slowenien" @de ;
-                                   skos:prefLabel "Liste der FIPS-Codes für Slowenien"@de .
+                                   skos:prefLabel "Liste der FIPS-Codes für Slowenien"@de ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:SIMunicipalitiesSURSCodeList a emergelModules:Country;
                                    rdfs:label "SURS (Statistični urad Republike Slovenije) codes for the municipalities of Slovenia" ;
@@ -93,7 +100,8 @@ CONSTRUCT {
                                    rdfs:label "Kode SURS (Statistični urad Republike Slovenije) na Slovenijo"@sl ;
                                    skos:prefLabel "Kode SURS (Statistični urad Republike Slovenije) na Slovenijo"@sl ;
                                    rdfs:label "Liste der SURS-Codes für Slowenien (Statistični urad Republike Slovenije)" @de ;
-                                   skos:prefLabel "Liste der SURS-Codes für Slowenien (Statistični urad Republike Slovenije)"@de .
+                                   skos:prefLabel "Liste der SURS-Codes für Slowenien (Statistični urad Republike Slovenije)"@de ;
+                                   dct:publisher ?SURSPublisher .
 }
 
 CONSTRUCT {
