@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?station,?country,?ISOCode,?geodivision1,?geodivision2,?status,?reactorUnits,?capacity,?location,?bg,?be,?ca,?cs,?de,?es,?eu,?fi,?fr,?hu,?ja,?ko,?lt,?nl,?pt,?ro,?ru,?sk,?sv,?uk,?zh,?rualt] IN horizontal 
+    MATCH [?station,?country,?ISOCode,?geodivision1,?geodivision2,?status,?reactorUnits,?capacity,?location,?bg,?be,?ca,?cs,?de,?es,?eu,?fi,?fr,?gu,?hi,?hu,?ja,?ko,?lt,?nl,?pt,?ro,?ru,?sk,?sv,?ta,?uk,?zh,?rualt] IN horizontal 
   
 	LET	?stationResource = resource (concat("POWER_STATION_",replace(?station,"[^a-zA-Z0-9]","")),emergelModules)
  	LET ?ISOResource = resource(?ISOCode,euCountry)
@@ -57,6 +57,12 @@ WHEN not matches (?fi, "") DO
 WHEN not matches (?fr, "") DO
   LET ?frLangLabel = setLangTag(?fr, "fr")
   ;
+WHEN not matches (?gu, "") DO
+  LET ?guLangLabel = setLangTag(?gu, "gu")
+  ;
+WHEN not matches (?hi, "") DO
+  LET ?hiLangLabel = setLangTag(?hi, "hi")
+  ;
 WHEN not matches (?hu, "") DO
   LET ?huLangLabel = setLangTag(?hu, "hu")
   ;
@@ -86,6 +92,9 @@ WHEN not matches (?sk, "") DO
   ;
 WHEN not matches (?sv, "") DO
   LET ?svLangLabel = setLangTag(?sv, "sv")
+    ;
+WHEN not matches (?ta, "") DO
+  LET ?taLangLabel = setLangTag(?ta, "ta")
   ;
 WHEN not matches (?uk, "") DO
   LET ?ukLangLabel = setLangTag(?uk, "uk")
@@ -194,6 +203,14 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
+  ?stationResource skos:prefLabel ?guLangLabel .
+}
+
+CONSTRUCT {
+  ?stationResource skos:prefLabel ?hiLangLabel .
+}
+
+CONSTRUCT {
   ?stationResource skos:prefLabel ?huLangLabel .
 }
 
@@ -227,6 +244,10 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?stationResource skos:prefLabel ?svLangLabel .
+}
+
+CONSTRUCT {
+  ?stationResource skos:prefLabel ?taLangLabel .
 }
 
 CONSTRUCT {
