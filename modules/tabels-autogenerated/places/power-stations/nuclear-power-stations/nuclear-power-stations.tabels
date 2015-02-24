@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?station,?country,?ISOCode,?geodivision1,?geodivision2,?status,?reactorUnits,?capacity,?location,?ca,?cs,?de,?es,?eu,?fr,?jp,?ko,?nl,?pt,?ro,?ru,?sk,?sv,?uk,?zh] IN horizontal 
+    MATCH [?station,?country,?ISOCode,?geodivision1,?geodivision2,?status,?reactorUnits,?capacity,?location,?bg,?ca,?cs,?de,?es,?eu,?fi,?fr,?hu,?ja,?ko,?lt,?nl,?pt,?ro,?ru,?sk,?sv,?uk,?zh,?rualt] IN horizontal 
   
 	LET	?stationResource = resource (concat("POWER_STATION_",replace(?station,"[^a-zA-Z0-9]","")),emergelModules)
  	LET ?ISOResource = resource(?ISOCode,euCountry)
@@ -27,6 +27,12 @@ LET ?geodivisionResource1 = resource(concat(substring(?geodivision1,0,2),"_DIVIS
 WHEN not matches(?geodivision2, "") DO
 LET ?geodivisionResource2 = resource(concat(substring(?geodivision2,0,2),"_DIVISION_LEVEL_2_",replace(?geodivision2,"-","_")),emergelModules)
  ;
+WHEN not matches (?be, "") DO
+  LET ?beLangLabel = setLangTag(?be, "be")
+ ;
+WHEN not matches (?bg, "") DO
+  LET ?bgLangLabel = setLangTag(?bg, "bg")
+;
 WHEN not matches (?ca, "") DO
   LET ?caLangLabel = setLangTag(?ca, "ca")
 ;
@@ -45,15 +51,24 @@ WHEN not matches (?es, "") DO
 WHEN not matches (?eu, "") DO
   LET ?euLangLabel = setLangTag(?eu, "eu")
   ;
+WHEN not matches (?fi, "") DO
+  LET ?fiLangLabel = setLangTag(?fi, "fi")
+  ;
 WHEN not matches (?fr, "") DO
   LET ?frLangLabel = setLangTag(?fr, "fr")
+  ;
+WHEN not matches (?hu, "") DO
+  LET ?huLangLabel = setLangTag(?hu, "hu")
   ;
 WHEN not matches (?ja, "") DO
   LET ?jaLangLabel = setLangTag(?ja, "ja")
   ;
 WHEN not matches (?ko, "") DO
-  LET ?csLangLabel = setLangTag(?ko, "ko")
+  LET ?koLangLabel = setLangTag(?ko, "ko")
   ;
+WHEN not matches (?lt, "") DO
+  LET ?ltLangLabel = setLangTag(?lt, "lt")
+;
 WHEN not matches (?nl, "") DO
   LET ?nlLangLabel = setLangTag(?nl, "nl")
   ;
@@ -77,6 +92,9 @@ WHEN not matches (?uk, "") DO
   ;
 WHEN not matches (?zh, "") DO
   LET ?zhLangLabel = setLangTag(?zh, "zh")
+  ;
+WHEN not matches (?rualt, "") DO
+  LET ?rualtLangLabel = setLangTag(?rualt, "rualt")
 }
 
 CONSTRUCT {
@@ -140,6 +158,14 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
+  ?stationResource skos:prefLabel ?beLangLabel .
+}
+
+CONSTRUCT {
+  ?stationResource skos:prefLabel ?bgLangLabel .
+}
+
+CONSTRUCT {
   ?stationResource skos:prefLabel ?caLangLabel .
 }
 
@@ -160,15 +186,27 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
+  ?stationResource skos:prefLabel ?fiLangLabel .
+}
+
+CONSTRUCT {
   ?stationResource skos:prefLabel ?frLangLabel .
 }
 
 CONSTRUCT {
-  ?stationResource skos:prefLabel ?jpLangLabel .
+  ?stationResource skos:prefLabel ?huLangLabel .
+}
+
+CONSTRUCT {
+  ?stationResource skos:prefLabel ?jaLangLabel .
 }
 
 CONSTRUCT {
   ?stationResource skos:prefLabel ?koLangLabel .
+}
+
+CONSTRUCT {
+  ?stationResource skos:prefLabel ?ltLangLabel .
 }
 
 CONSTRUCT {
@@ -197,4 +235,8 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?stationResource skos:prefLabel ?zhLangLabel .
+}
+
+CONSTRUCT {
+  ?stationResource skos:prefLabel ?rualtLangLabel .
 }
