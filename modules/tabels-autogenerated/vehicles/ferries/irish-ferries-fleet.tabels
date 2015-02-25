@@ -27,7 +27,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 
 CONSTRUCT{
-  emergelModules:HHFerriesFleet a emergelModules:Ship;
+  emergelModules:IrishFerriesFleet a emergelModules:Ship;
                                           skos:prefLabel "Irish Ferries fleet" ;
                                           rdfs:label "Irish Ferries fleet" ;
                                           skos:prefLabel "Irish Ferries fleet"@en ;
@@ -44,7 +44,7 @@ CONSTRUCT{
 
 CONSTRUCT{
   ?resourceShip a skos:Concept;
-                skos:inScheme emergelModules:HHFerries ;
+                skos:inScheme emergelModules:IrishFerriesFleet ;
                 skos:inScheme emergelModules:FerryList ;
                 rdfs:label ?ship ;
                 skos:prefLabel ?ship ;
