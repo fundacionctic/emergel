@@ -1,0 +1,75 @@
+ 
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/CargoShip/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/CargoShip/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/other/>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ship, ?imonumber, ?shipflag, ?ownedBy, ?status, ?note, ?shipprefix, ?route, ?note1, ?BALEARIAcallsign, ?gt] IN horizontal 
+    LET ?resourceShip = resource(concat("SHIP_FERRY_",replace(?ship,"[^a-zA-Z0-9]","")),emergelModules)
+    LET ?PassengerShipCompanyResource = resource(replace(concat("PASSENGER_SHIP_COMPANY_",?ownedBy),"[^a-zA-Z0-9]","_"),emergelModules)
+    LET ?CountryResource = resource(?shipflag,euCountry)
+    LET ?imonumberResource = resource(concat("IMO_NUMBER_",?imonumber),emergelModules)
+    LET ?noteLang = setLangTag (?note,"en")
+    LET ?routeLang = setLangTag (?route,"en")
+    LET ?note1Lang = setLangTag (?note1,"en")
+
+
+    LET ?shipprefixResource = resource(concat("SHIP_PREFIX_",replace(?shipprefix,"[^a-zA-Z0-9]","")),emergelModules)
+
+
+CONSTRUCT{
+  emergelModules:BaleariaFleet a emergelModules:Ship;
+                                          skos:prefLabel "Baleària fleet" ;
+                                          rdfs:label "Baleària fleet" ;
+                                          skos:prefLabel "Baleària fleet"@en ;
+                                          rdfs:label "Baleària fleet"@en ;
+                                          skos:prefLabel "Baleària: Flota de vaixells"@ca ;
+                                          rdfs:label "Baleària: Flota de vaixells"@ca ;
+                                          skos:prefLabel "Flota de Baleària"@es ;
+                                          rdfs:label "Flota de Baleària"@es .
+  
+  emergelModules:FerryList a emergelModules:Ship;
+                                          skos:prefLabel "Ferry ships" ;
+                                          rdfs:label "Ferry ships" .
+  
+  emergelModules:IMONumberList a emergelModules:Ship;
+                                          skos:prefLabel "IMO (International Maritime Organization) numbers" ;
+                                          rdfs:label "IMO (International Maritime Organization) numbers" .
+}
+
+CONSTRUCT{
+  ?resourceShip a skos:Concept;
+                skos:inScheme emergelModules:BaleariaFleet ;
+                skos:inScheme emergelModules:FerryList ;
+                rdfs:label ?ship ;
+                skos:prefLabel ?ship ;
+                emergel:ownedBy ?PassengerShipCompanyResource ;
+                emergel:country ?CountryResource ;
+                emergel:status ?status ;
+                skos:note ?noteLang ;
+                skos:note ?note1Lang ;
+                skos:note ?routeLang ;
+                emergel:callsign ?BALEARIAcallsign ;
+                emergel:grossTonnage ?gt ;
+                emergel:hasCode ?imonumberResource ;
+                emergel:hasCode ?shipprefixResource .
+  
+  ?imonumberResource a skos:Concept ;
+                     skos:inScheme emergelModules:IMONumberList ;
+                     rdfs:label ?imonumber ;
+                     skos:prefLabel ?imonumber;
+                     emergel:codeOf ?resourceShip .
+
+  ?PassengerShipCompanyResource emergel:owns ?resourceShip.
+
+  ?shipprefixResource emergel:codeOf ?resourceShip .
+}
