@@ -39,12 +39,12 @@ LET ?waterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterb
 CONSTRUCT {
   
   emergelModules:WorldSeaportsList a emergelModules:Country;
-                              rdfs:label "Seaports of the world"@en ;
-                              skos:prefLabel "Seaports of the world"@en .
+                              rdfs:label "Seaports and inland ports of the world"@en ;
+                              skos:prefLabel "Seaports and inland ports of the world"@en .
   
   emergelModules:WorldSeaportsLOCODEsList a emergelModules:Country;
-                                   rdfs:label "UN/LOCODEs for the ports of the world"@en ;
-                                   skos:prefLabel "UN/LOCODEs for the ports of the world"@en .
+                                   rdfs:label "UN/LOCODEs for the seaports and inland ports of the world"@en ;
+                                   skos:prefLabel "UN/LOCODEs for the seaports of the world"@en .
 }
 
 CONSTRUCT {
