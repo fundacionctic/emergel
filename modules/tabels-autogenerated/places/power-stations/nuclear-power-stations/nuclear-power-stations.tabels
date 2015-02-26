@@ -103,7 +103,7 @@ WHEN not matches (?zh, "") DO
   LET ?zhLangLabel = setLangTag(?zh, "zh")
   ;
 WHEN not matches (?rualt, "") DO
-  LET ?rualtLangLabel = setLangTag(?rualt, "rualt")
+  LET ?rualtLangLabel = setLangTag(?rualt, "ru")
 }
 
 CONSTRUCT {
@@ -259,5 +259,5 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?stationResource skos:prefLabel ?rualtLangLabel .
+  ?stationResource skos:altLabel ?rualtLangLabel .
 }
