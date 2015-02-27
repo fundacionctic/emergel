@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?lat_long,?timeZone,?note,?seeAlso,?NATOWaterbodyCode,?NATOWaterbodyCode2,?hr,?sq,?sr] IN horizontal 
+    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?lat_long,?timeZone,?note,?seeAlso,?NATOWaterbodyCode,?NATOWaterbodyCode2,?hr,?sq,?sr,?sk] IN horizontal 
 
 LET ?portResource = resource(concat("SEAPORT_",?portCode),emergelModules)
 LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
@@ -34,6 +34,18 @@ LET ?geodivisionResource2 = resource(concat(substring(?geodivision2,0,2),"_DIVIS
  ;
 WHEN not matches(?NATOWaterbodyCode,"") DO
 LET ?waterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
+ ;
+WHEN not matches(?hr,"") DO
+LET ?hrLangLabel = setLangTag(?hr,"hr")
+ ;
+WHEN not matches(?sq,"") DO
+LET ?sqLangLabel = setLangTag(?sq,"sq")
+ ;
+WHEN not matches(?sr,"") DO
+LET ?srLangLabel = setLangTag(?sr,"sr")
+ ;
+WHEN not matches(?sk,"") DO
+LET ?skLangLabel = setLangTag(?sk,"sk")
 }
 
 CONSTRUCT {
@@ -69,5 +81,21 @@ CONSTRUCT {
 CONSTRUCT {
   ?waterbodyResource emergel:coastLine ?portResource .
   ?portResource emergel:coastLine ?waterbodyResource .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?hrLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?sqLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?srLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?skLangLabel  .
 }
  
