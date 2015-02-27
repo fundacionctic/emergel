@@ -13,10 +13,10 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?lat_long,?timeZone,?note,?seeAlso,?NATOWaterbodyCode] IN horizontal 
+    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?place,?placeCode,?lat_long,?timeZone,?note,?seeAlso,?NATOWaterbodyCode] IN horizontal 
 
-LET ?portResource = resource (concat("SEAPORT_",replace(?portCode," ","_")),emergelModules)
-LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",replace(?portCode," ","_")),emergelModules)
+LET ?portResource = resource (concat("SEAPORT_",?portCode),emergelModules)
+LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
 
 LET ?ISOResource = resource(?ISOCode,euCountry)
 LET ?enLangLabel = setLangTag(?port, "en")
