@@ -81,6 +81,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:PEDepartmentsList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?UBIGEOCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;
