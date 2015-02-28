@@ -78,6 +78,7 @@ CONSTRUCT {
                   skos:prefLabel ?ayLabel ;
                   skos:prefLabel ?enLabel ;
                   skos:altLabel ?esLabel ;
+                  skos:note ?NoteLabel ;
                   skos:inScheme emergelModules:PEDepartmentsList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
@@ -105,9 +106,4 @@ CONSTRUCT {
                   skos:prefLabel ?UBIGEOCode ; 
                   skos:inScheme emergelModules:PEDepartmentsUBIGEOCodeList;
                   emergel:codeOf ?regionResource .
-}
-
-CONSTRUCT {
-  ?regionResource skos:note ?NoteLabel .
-
 }

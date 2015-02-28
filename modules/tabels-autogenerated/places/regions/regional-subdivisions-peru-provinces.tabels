@@ -1,0 +1,83 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/PEprovincess/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/PEprovincess/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?province,?region,?regionCode,?capital,?districtNumber,?provinceCode,?enlabel,?aylabel,?qulabel] IN horizontal 
+
+  LET ?provinceResource = resource(concat("PE_DIVISION_LEVEL_2_PE_",replace(?provinceCode,"[^a-zA-Z0-9]","")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("PE_DIVISION_LEVEL_2_UBIGEO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  
+  LET ?regionResource = resource(concat("PE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?UBIGEOPublisher = resource("STANDARDIZATION_ORGANIZATION_INEI",emergelModules)
+
+  LET ?esLabel = setLangTag(?province, "es")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+
+{
+WHEN not matches(?aylabel,"") DO
+LET ?ayLangLabel = setLangTag(?aylabel, "ay")
+;
+WHEN not matches(?qulabel,"") DO
+LET ?quLangLabel = setLangTag(?qulabel, "qu")
+}
+
+    
+
+CONSTRUCT {
+  
+  emergelModules:PEProvincesList a emergelModules:Country ;
+                              rdfs:label "Provinces of Peru"@en ;
+                              skos:prefLabel "Provinces of Peru"@en ;
+                              rdfs:label "Provincias del Perú"@es ;
+                              skos:prefLabel "Provincias del Perú"@es ;
+                              rdfs:label "Piruw - Pruwinsyakuna"@qu ;
+                              skos:prefLabel "Piruw - Pruwinsyakuna"@qu ;
+                              rdfs:label "Piruw - Jisk'a suyunaka"@ay ;
+                              skos:prefLabel "Piruw - Jisk'a suyunaka"@ay .
+
+  emergelModules:PEProvincesUBIGEOCodeList a emergelModules:Country ;
+                                   rdfs:label "UBIGEO codes for the provinces of Peru"@en ;
+                                   skos:prefLabel "UBIGEO codes for the provinces of Peru"@en ;
+                                   rdfs:label "Códigos UBIGEO de las provincias del Perú"@es ;
+                                   skos:prefLabel "Códigos UBIGEO de las provincias del Perú"@es ;
+                                   dct:publisher ?UBIGEOPublisher .
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:inScheme emergelModules:PEProvincesList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  skos:broader ?regionResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:PEProvincesUBIGEOCodeList;
+                  emergel:codeOf ?provinceResource .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?ayLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?quLangLabel .
+ 
+}
