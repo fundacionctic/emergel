@@ -1,0 +1,151 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/2nd-levelGBR/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/2nd-levelGBR/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?provinceCode,?ONSCode,?GSSCode,?OSGRIDCode,?nuts1,?nuts2,?nuts3,?province,?note_en,?regionCode,?ISOCode] IN horizontal 
+
+  LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?provinceONSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ONS_CODE_",replace(?ONSCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    LET ?enLangLabel = setLangTag(?province, "en")
+    LET ?note_enLang = setLangTag(?note_en, "en")
+  LET ?nuts1Res = resource(?nuts1, nuts)
+  LET ?nuts2Res = resource(?nuts2, nuts)
+
+{
+WHEN not matches(?nuts3,"") DO
+LET ?nuts3Res = resource(?nuts3, nuts)
+  ;
+WHEN not matches (?GSSCode,"") DO
+LET ?provinceGSSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_GSS_CODE_",replace(?GSSCode,"-","_")),emergelModules)
+  ;
+WHEN not matches (?OSGRIDCode,"") DO
+LET ?provinceOSGRIDCodeResource = resource(concat("GB_DIVISION_LEVEL_2_OSGRID_CODE_",replace(?OSGRIDCode,"-","_")),emergelModules)
+}
+  
+    
+
+CONSTRUCT {
+  
+  emergelModules:GB_ENGMetropolitanDistrictsProvinceList a emergelModules:Country;
+                              rdfs:label "Metropolitan districts of England"@en ;
+                              skos:prefLabel "Metropolitan districts of England"@en .
+
+  emergelModules:GB_ENGProvinceList a emergelModules:Country;
+                              rdfs:label "First-level subdivisions of England"@en ;
+                              skos:prefLabel "First-level subdivisions of England"@en .
+  
+  emergelModules:GB_ENGProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the metropolitan districts of England"@en ;
+                                   skos:prefLabel "ISO codes for the metropolitan districts of England"@en .
+
+  emergelModules:GB_ENGProvinceONSCodeList a emergelModules:Country;
+                                   rdfs:label "ONS codes for the metropolitan districts of England"@en ;
+                                   skos:prefLabel "ONS codes for the metropolitan districts of England"@en .
+
+  emergelModules:GB_ENGProvinceGSSCodeList a emergelModules:Country;
+                                   rdfs:label "GSS codes for the metropolitan districts of England"@en ;
+                                   skos:prefLabel "GSS codes for the metropolitan districts of England"@en .
+
+  emergelModules:GB_ENGProvinceOSGRIDReferenceCodeList a emergelModules:Country;
+                                   rdfs:label "Ordnance Survey National Grid reference codes for the metropolitan districts of England"@en ;
+                                   skos:prefLabel "Ordnance Survey National Grid reference codes for the metropolitan districts of England"@en .
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+
+
+}
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?enLangLabel ;
+                  skos:note ?note_enLang ;
+                  skos:inScheme emergelModules:GB_ENGProvinceList;
+                  skos:inScheme emergelModules:GB_ENGMetropolitanDistrictsProvinceList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?provinceONSCodeResource ;
+                  skos:broader ?regionResource .
+  
+  
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:GB_ENGProvinceISOCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceONSCodeResource a skos:Concept;
+                  rdfs:label ?ONSCode ;
+                  skos:prefLabel ?ONSCode ; 
+                  skos:inScheme emergelModules:GB_ENGRegionONSCodeList;
+                  emergel:codeOf ?provinceResource .
+}
+
+
+CONSTRUCT {
+  ?nuts3Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS3CodeList ;
+           skos:broader ?nuts3Res ;
+           emergel:codeOf ?provinceResource .
+
+  ?provinceResource emergel:hasCode ?nuts3Res .
+}
+
+
+CONSTRUCT {
+  
+  ?nuts2Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList .
+
+  ?nuts1Res a skos:Concept;
+           skos:narrower ?nuts2Res ;
+           skos:inScheme emergelModules:NUTS1CodeList .
+ } 
+
+  CONSTRUCT {
+
+  ?provinceGSSCodeResource a skos:Concept;
+                  rdfs:label ?GSSCode ;
+                  skos:prefLabel ?GSSCode ; 
+                  skos:inScheme emergelModules:GB_ENGProvinceGSSCodeList;
+                  emergel:codeOf ?provinceResource .
+   
+  ?provinceResource emergel:hasCode ?provinceGSSCodeResource .
+}
+
+  CONSTRUCT {
+
+  ?provinceOSGRIDCodeResource a skos:Concept;
+                  rdfs:label ?OSGRIDCode ;
+                  skos:prefLabel ?OSGRIDCode ; 
+                  skos:inScheme emergelModules:GB_ENGProvinceOSGRIDReferenceCodeList;
+                  emergel:codeOf ?provinceResource .
+   
+  ?provinceResource emergel:hasCode ?provinceOSGRIDCodeResource .
+}
