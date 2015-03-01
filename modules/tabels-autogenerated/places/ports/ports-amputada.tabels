@@ -1,0 +1,177 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/seaports/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/seaports/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?lat_long,?timeZone,?note,?seeAlso,?NATOWaterbodyCode,?NATOWaterbodyCode2,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk] IN horizontal 
+
+LET ?portResource = resource(concat("SEAPORT_",?portCode),emergelModules)
+LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
+
+LET ?ISOResource = resource(?ISOCode,euCountry)
+LET ?enLangLabel = setLangTag(?port, "en")
+LET ?noteenLang = setLangTag(?note, "en")
+LET ?notelatlonLang = setLangTag(?lat_long, "en")
+LET ?noteseealsoLang = setLangTag(?seeAlso, "en")
+LET ?notetimezoneLang = setLangTag(?timeZone, "en")
+
+{
+WHEN not matches(?geodivision1, "") DO
+LET ?geodivisionResource1 = resource(concat(substring(?geodivision1,0,2),"_DIVISION_LEVEL_1_",replace(?geodivision1,"-","_")),emergelModules)
+ ;
+WHEN not matches(?geodivision2, "") DO
+LET ?geodivisionResource2 = resource(concat(substring(?geodivision2,0,2),"_DIVISION_LEVEL_2_",replace(?geodivision2,"-","_")),emergelModules)
+ ;
+WHEN not matches(?NATOWaterbodyCode,"") DO
+LET ?waterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
+ ;
+WHEN not matches(?it,"") DO
+LET ?itLangLabel = setLangTag(?it,"it")
+ ;
+WHEN not matches(?ast,"") DO
+LET ?astLangLabel = setLangTag(?ast,"ast")
+ ;
+WHEN not matches(?ga,"") DO
+LET ?gaLangLabel = setLangTag(?ga,"ga")
+ ;
+WHEN not matches(?eu,"") DO
+LET ?euLangLabel = setLangTag(?eu,"eu")
+ ;
+WHEN not matches(?pt,"") DO
+LET ?ptLangLabel = setLangTag(?pt,"pt")
+ ;
+WHEN not matches(?mt,"") DO
+LET ?mtLangLabel = setLangTag(?mt,"mt")
+ ;
+WHEN not matches(?ro,"") DO
+LET ?roLangLabel = setLangTag(?ro,"ro")
+ ;
+WHEN not matches(?bg,"") DO
+LET ?bgLangLabel = setLangTag(?bg,"bg")
+ ;
+WHEN not matches(?ca,"") DO
+LET ?caLangLabel = setLangTag(?ca,"ca")
+ ;
+WHEN not matches(?es,"") DO
+LET ?esLangLabel = setLangTag(?es,"es")
+ ;
+WHEN not matches(?da,"") DO
+LET ?daLangLabel = setLangTag(?da,"da")
+ ;
+WHEN not matches(?hr,"") DO
+LET ?hrLangLabel = setLangTag(?hr,"hr")
+ ;
+WHEN not matches(?sq,"") DO
+LET ?sqLangLabel = setLangTag(?sq,"sq")
+ ;
+WHEN not matches(?sr,"") DO
+LET ?srLangLabel = setLangTag(?sr,"sr")
+ ;
+WHEN not matches(?sk,"") DO
+LET ?skLangLabel = setLangTag(?sk,"sk")
+}
+
+CONSTRUCT {
+  
+  emergelModules:WorldSeaportsList a emergelModules:Country;
+                              rdfs:label "Seaports and inland ports of the world"@en ;
+                              skos:prefLabel "Seaports and inland ports of the world"@en .
+  
+  emergelModules:WorldSeaportsLOCODEsList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for the seaports and inland ports of the world"@en ;
+                                   skos:prefLabel "UN/LOCODEs for the seaports of the world"@en .
+}
+
+CONSTRUCT {
+  ?portResource a skos:Concept;
+                  rdfs:label ?port ;
+                  skos:prefLabel ?port ; 
+                  skos:prefLabel ?enLangLabel ;
+                  skos:note ?noteenLang ;
+                  skos:note ?notelatlonLang ;
+                  skos:note ?noteseealsoLang ;
+                  skos:note ?notetimezoneLang ;
+                  skos:inScheme emergelModules:WorldSeaportsList;
+                  emergel:hasCode ?portCodeResource .
+  
+  ?portCodeResource a skos:Concept;
+                  rdfs:label ?portCode ;
+                  skos:prefLabel ?portCode ; 
+                  skos:inScheme emergelModules:WorldSeaportsLOCODEsList;
+                  emergel:codeOf ?portResource .
+}
+
+CONSTRUCT {
+  ?waterbodyResource emergel:coastLine ?portResource .
+  ?portResource emergel:coastLine ?waterbodyResource .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?hrLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?sqLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?srLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?skLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?ptLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?mtLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?roLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?bgLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?caLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?esLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?daLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?astLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?gaLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?euLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?itLangLabel  .
+}
