@@ -64,6 +64,8 @@ CONSTRUCT {
                   skos:inScheme emergelModules:PEProvincesList;
                   emergel:hasCode ?provinceCodeResource ;
                   skos:broader ?regionResource .
+
+  ?regionResource skos:narrower ?province resource .
   
   ?provinceCodeResource a skos:Concept;
                   rdfs:label ?provinceCode ;
