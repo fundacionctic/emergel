@@ -267,6 +267,17 @@
         <rdfs:domain rdf:resource="&skos;Concept"/>
     </owl:ObjectProperty>
     
+    
+
+    <!-- http://purl.org/emergel/core#harbour -->
+
+    <owl:ObjectProperty rdf:about="&purl;emergel/core#harbour">
+        <rdfs:label xml:lang="en">harbour</rdfs:label>
+        <rdfs:comment xml:lang="en">a property to link a port to a predefined geographical (or geopolitical) division</rdfs:comment>
+        <rdfs:range rdf:resource="&purl;emergel/modules#GeographicalArea"/>
+        <rdfs:domain rdf:resource="&skos;Concept"/>
+    </owl:ObjectProperty>
+
 
 
     <!-- http://purl.org/emergel/core#hasCode -->
