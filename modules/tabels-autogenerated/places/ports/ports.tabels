@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?lat_long,?timeZone,?note,?seeAlso,?NATOWaterbodyCode,?NATOWaterbodyCode2,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk] IN horizontal 
+    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?lat_long,?timeZone,?note,?seeAlso,?NATOWaterbodyCode,?NATOWaterbodyCode2,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk] IN horizontal 
 
 LET ?portResource = resource(concat("SEAPORT_",?portCode),emergelModules)
 LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
@@ -34,6 +34,12 @@ LET ?geodivisionResource2 = resource(concat(substring(?geodivision2,0,2),"_DIVIS
  ;
 WHEN not matches(?NATOWaterbodyCode,"") DO
 LET ?waterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
+ ;
+WHEN not matches(?nl,"") DO
+LET ?nlLangLabel = setLangTag(?nl,"nl")
+ ;
+WHEN not matches(?et,"") DO
+LET ?etLangLabel = setLangTag(?et,"et")
  ;
 WHEN not matches(?de,"") DO
 LET ?deLangLabel = setLangTag(?de,"de")
@@ -133,8 +139,8 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?waterbodyResource emergel:coastLine ?portResource .
-  ?portResource emergel:coastLine ?waterbodyResource .
+  ?waterbodyResource emergel:harbour ?portResource .
+  ?portResource emergel:harbour ?waterbodyResource .
 }
 
 CONSTRUCT {
@@ -223,4 +229,12 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?portResource skos:prefLabel ?deLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?etLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?nlLangLabel  .
 }
