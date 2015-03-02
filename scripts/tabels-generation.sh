@@ -12,14 +12,10 @@ tLen_tabels=${#fileArray_tabels[@]}
 # use for loop read all filenames
 for (( i=0; i<${tLen_tabels}; i++ ));
 do
-  File_path_tabels=$(abspath "${fileArray_tabels[$i]}")
+  File_path_tabels=$(abspath "${fileArray_tabels[$i]}") 
 
   File_path_rdf=$(abspath "${File_path_tabels/.tabels/.${TABELS_RDF_OUTPUT_FORMAT_EXTENSION}}")
 
-  if [ -f $File_path_rdf ]; then
-    rm -f ${File_path_rdf}
-  fi
-  
   File_path_tabular_data=$(abspath "${File_path_tabels/.tabels/.xls}")
   
   if [ ! -f $File_path_tabular_data ]; then
