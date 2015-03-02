@@ -31,8 +31,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:GB_ENGLondonBoroughProvinceList a emergelModules:Country;
-                              rdfs:label "Two-tier counties of England"@en ;
-                              skos:prefLabel "Two-tier counties of England"@en .
+                              rdfs:label "London boroughs in England"@en ;
+                              skos:prefLabel "London boroughs in England"@en .
 
   emergelModules:GB_ENGProvinceList a emergelModules:Country;
                               rdfs:label "First-level subdivisions of England"@en ;
