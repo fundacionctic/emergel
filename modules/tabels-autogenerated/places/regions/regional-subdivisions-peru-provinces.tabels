@@ -65,7 +65,7 @@ CONSTRUCT {
                   emergel:hasCode ?provinceCodeResource ;
                   skos:broader ?regionResource .
 
-  ?regionResource skos:narrower ?province resource .
+  ?regionResource skos:narrower ?provinceResource .
   
   ?provinceCodeResource a skos:Concept;
                   rdfs:label ?provinceCode ;
