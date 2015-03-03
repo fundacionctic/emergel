@@ -269,11 +269,11 @@
     
     
 
-    <!-- http://purl.org/emergel/core#harbour -->
+    <!-- http://purl.org/emergel/core#waterLocation -->
 
-    <owl:ObjectProperty rdf:about="&purl;emergel/core#harbour">
-        <rdfs:label xml:lang="en">harbour</rdfs:label>
-        <rdfs:comment xml:lang="en">a property to link a port to a predefined geographical (or geopolitical) division</rdfs:comment>
+    <owl:ObjectProperty rdf:about="&purl;emergel/core#waterLocation">
+        <rdfs:label xml:lang="en">water location</rdfs:label>
+        <rdfs:comment xml:lang="en">a property to link a port to a specific waterbody</rdfs:comment>
         <rdfs:range rdf:resource="&purl;emergel/modules#GeographicalArea"/>
         <rdfs:domain rdf:resource="&skos;Concept"/>
     </owl:ObjectProperty>
@@ -360,7 +360,7 @@
 
     <owl:ObjectProperty rdf:about="&purl;emergel/core#coastLine">
         <rdfs:label xml:lang="en">coast line</rdfs:label>
-        <rdfs:comment xml:lang="en">a territory owns a coast line with a body of water</rdfs:comment>
+        <rdfs:comment xml:lang="en">a territory holds a coast line linked to a body of water</rdfs:comment>
         <rdfs:domain rdf:resource="&skos;Concept"/>
         <rdfs:range rdf:resource="&skos;Concept"/>
     </owl:ObjectProperty>
