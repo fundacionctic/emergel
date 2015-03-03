@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?lat_long,?timeZone,?note,?seeAlso,?NATOWaterbodyCode,?NATOWaterbodyCode2,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk] IN horizontal 
+    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?lat_long,?timeZone,?note,?seeAlso,?NATOWaterbodyCode,?NATOWaterbodyCode2,?sl,?lij,?nap,?sc,?scd,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk] IN horizontal 
 
 LET ?portResource = resource(concat("SEAPORT_",?portCode),emergelModules)
 LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
@@ -34,6 +34,24 @@ LET ?geodivisionResource2 = resource(concat(substring(?geodivision2,0,2),"_DIVIS
  ;
 WHEN not matches(?NATOWaterbodyCode,"") DO
 LET ?waterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
+ ;
+WHEN not matches(?sl,"") DO
+LET ?slLangLabel = setLangTag(?sl,"sl")
+ ;
+WHEN not matches(?lij,"") DO
+LET ?lijLangLabel = setLangTag(?lij,"lij")
+ ;
+WHEN not matches(?nap,"") DO
+LET ?napLangLabel = setLangTag(?nap,"nap")
+ ;
+WHEN not matches(?sc,"") DO
+LET ?scLangLabel = setLangTag(?sc,"sc")
+ ;
+WHEN not matches(?sdc,"") DO
+LET ?sdcLangLabel = setLangTag(?sdc,"sdc")
+ ;
+WHEN not matches(?scn,"") DO
+LET ?scnLangLabel = setLangTag(?scn,"scn")
  ;
 WHEN not matches(?nl,"") DO
 LET ?nlLangLabel = setLangTag(?nl,"nl")
@@ -139,8 +157,7 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?waterbodyResource emergel:harbour ?portResource .
-  ?portResource emergel:harbour ?waterbodyResource .
+  ?portResource emergel:waterLocation ?waterbodyResource .
 }
 
 CONSTRUCT {
@@ -237,4 +254,28 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?portResource skos:prefLabel ?nlLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?scnLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?sdcLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?scLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?napLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?lijLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?slLangLabel  .
 }
