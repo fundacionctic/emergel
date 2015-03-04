@@ -13,16 +13,14 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?lat_long,?timeZone,?note,?seeAlso,?NATOWaterbodyCode,?NATOWaterbodyCode2,?sl,?lij,?nap,?sc,?scd,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk] IN horizontal 
+    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk] IN horizontal 
 
 LET ?portResource = resource(concat("SEAPORT_",?portCode),emergelModules)
 LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
 
 LET ?ISOResource = resource(?ISOCode,euCountry)
 LET ?enLangLabel = setLangTag(?port, "en")
-LET ?noteenLang = setLangTag(?note, "en")
 LET ?notelatlonLang = setLangTag(?lat_long, "en")
-LET ?noteseealsoLang = setLangTag(?seeAlso, "en")
 LET ?notetimezoneLang = setLangTag(?timeZone, "en")
 
 {
@@ -34,6 +32,12 @@ LET ?geodivisionResource2 = resource(concat(substring(?geodivision2,0,2),"_DIVIS
  ;
 WHEN not matches(?NATOWaterbodyCode,"") DO
 LET ?waterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
+;
+WHEN not matches(?URL,"") DO
+LET ?URLResource = is-resource(concat("http://",?URL))
+ ;
+WHEN not matches(?note,"") DO
+LET ?notePhone = ?note
  ;
 WHEN not matches(?sl,"") DO
 LET ?slLangLabel = setLangTag(?sl,"sl")
@@ -124,6 +128,7 @@ LET ?srLangLabel = setLangTag(?sr,"sr")
  ;
 WHEN not matches(?sk,"") DO
 LET ?skLangLabel = setLangTag(?sk,"sk")
+                                    
 }
 
 CONSTRUCT {
@@ -142,9 +147,7 @@ CONSTRUCT {
                   rdfs:label ?port ;
                   skos:prefLabel ?port ; 
                   skos:prefLabel ?enLangLabel ;
-                  skos:note ?noteenLang ;
                   skos:note ?notelatlonLang ;
-                  skos:note ?noteseealsoLang ;
                   skos:note ?notetimezoneLang ;
                   skos:inScheme emergelModules:WorldSeaportsList;
                   emergel:hasCode ?portCodeResource .
@@ -157,7 +160,23 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
+  ?portResource emergel:geoDivision ?geodivisionResource1 .
+}
+
+CONSTRUCT {
+  ?portResource emergel:geoDivision ?geodivisionResource2 .
+}
+
+CONSTRUCT {
   ?portResource emergel:waterLocation ?waterbodyResource .
+}
+
+CONSTRUCT {
+  ?portResource rdfs:seeAlso ?URLResource  .
+}
+
+CONSTRUCT {
+  ?portResource skos:note ?notePhone  .
 }
 
 CONSTRUCT {
