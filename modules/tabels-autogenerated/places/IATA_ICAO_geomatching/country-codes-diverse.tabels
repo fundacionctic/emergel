@@ -1,0 +1,256 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/ine-codes/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/ine-codes/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?ITUCode,?MARCCode,?WMOCode,?DSCode,?DIALCode,?FIFACode,?GAULCode,?IOCCode,?ISOCurrencyAlphCode,?CurrencyMinorUnit,?CurrencyName,?ISOCurrencyNumCode,?IndependenceNote] IN horizontal 
+    
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+
+{
+WHEN not matches(?ITUCode,"") DO
+  LET ?ITUCodeResource = resource(concat("ITU_COUNTRY_CODE_",?ITUCode),emergelModules)
+  ;
+WHEN not matches(?MARCCode,"") DO
+  LET ?MARCCodeResource = resource(concat("MARC_COUNTRY_CODE_",?MARCCode),emergelModules)
+  ;
+WHEN not matches(?WMOCode,"") DO
+  LET ?WMOCodeResource = resource(concat("WMO_COUNTRY_CODE_",?WMOCode),emergelModules)
+  ;
+WHEN not matches(?DSCode,"") DO
+  LET ?DSCodeResource = resource(concat("DS_COUNTRY_CODE_",?DSCode),emergelModules)
+  ;
+WHEN not matches(?DIALCode,"") DO
+  LET ?DIALCodeResource = resource(concat("DIAL_COUNTRY_CODE_",?DIALCode),emergelModules)
+  ;
+WHEN not matches(?FIFACode,"") DO
+  LET ?FIFACodeResource = resource(concat("FIFA_COUNTRY_CODE_",?FIFACode),emergelModules)
+  ;
+WHEN not matches(?GAULCode,"") DO
+  LET ?GAULCodeResource = resource(concat("GAUL_COUNTRY_CODE_",?GAULCode),emergelModules)
+  ;
+WHEN not matches(?IOCCode,"") DO
+  LET ?IOCCodeResource = resource(concat("IOC_COUNTRY_CODE_",?IOCCode),emergelModules)
+  ;
+WHEN not matches(?ISOCurrencyAlphCode,"") DO
+  LET ?ISOCurrencyAlphCodeResource = resource(concat("CURRENCY_ALPHA_COUNTRY_CODE_",?ISOCurrencyAlphCode),emergelModules)
+  ;
+WHEN not matches(?ISOCurrencyNumCode,"") DO
+  LET ?ISOCurrencyNumCodeResource = resource(concat("CURRENCY_NUMERIC_COUNTRY_CODE_",?ISOCurrencyNumCode),emergelModules)
+}
+
+
+  LET ?ITUPublisher = resource("STANDARDIZATION_ORGANIZATION_ITU",emergelModules)
+  LET ?DSPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
+  LET ?MARCPublisher = resource("STANDARDIZATION_ORGANIZATION_LOC",emergelModules)
+  LET ?WMOPublisher = resource("STANDARDIZATION_ORGANIZATION_WMO",emergelModules)
+  LET ?FIFAPublisher = resource("STANDARDIZATION_ORGANIZATION_FIFA",emergelModules)
+  LET ?GAULPublisher = resource("STANDARDIZATION_ORGANIZATION_FAO",emergelModules)
+  LET ?IOCPublisher = resource("STANDARDIZATION_ORGANIZATION_IOC",emergelModules)
+  LET ?ISO4217alphPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?ISO4217numPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+ 
+CONSTRUCT {
+   emergelModules:MARCCountryCodeList a emergelModules:Country;
+                                   rdfs:label "MAchine-Readable Cataloging (MARC) codes for countries from the Library of Congress" ;
+                                   skos:prefLabel "MAchine-Readable Cataloging (MARC) codes for countries from the Library of Congress" ;
+                                   rdfs:label "MAchine-Readable Cataloging (MARC) codes for countries from the Library of Congress"@en ;
+                                   skos:prefLabel "MAchine-Readable Cataloging (MARC) codes for countries from the Library of Congress"@en ;
+                                   rdfs:label "Códigos MARC para países y otros territorios"@es ;
+                                   skos:prefLabel "Códigos MARC para países y otros territorios"@es ;
+                                   rdfs:label "Codis MARC de la Library of Congress per a països i d'altres territoris"@ca ;
+                                   skos:prefLabel "Codis MARC de la Library of Congress per a països i d'altres territoris"@ca ;
+                                   dct:publisher ?MARCPublisher .
+}
+
+CONSTRUCT {
+   emergelModules:ITUCountryCodeList a emergelModules:Country;
+                                   rdfs:label "ITU (International Telecommunication Union) codes for countries" ;
+                                   skos:prefLabel "ITU (International Telecommunication Union) codes for countries" ;
+                                   rdfs:label "ITU (International Telecommunication Union) codes for countries"@en ;
+                                   skos:prefLabel "ITU (International Telecommunication Union) codes for countries"@en ;
+                                   rdfs:label "Códigos ITU (Unión Internacional de Telecomunicaciones) para países y otros territorios"@es ;
+                                   skos:prefLabel "Códigos ITU (Unión Internacional de Telecomunicaciones) para países y otros territorios"@es ;
+                                   dct:publisher ?ITUPublisher .
+}
+
+CONSTRUCT {
+   emergelModules:WMOCountryCodeList a emergelModules:Country;
+                                   rdfs:label "WMO (World Meteorological Organization) codes for countries" ;
+                                   skos:prefLabel "WMO (World Meteorological Organization) codes for countries" ;
+                                   rdfs:label "WMO (World Meteorological Organization) codes for countries"@en ;
+                                   skos:prefLabel "WMO (World Meteorological Organization) codes for countries"@en ;
+                                   dct:publisher ?WMOPublisher .
+}
+
+CONSTRUCT {
+   emergelModules:DSCountryCodeList a emergelModules:Country;
+                                   rdfs:label "UN Distinguishing signs of vehicles in international traffic (DS) for countries" ;
+                                   skos:prefLabel "UN Distinguishing signs of vehicles in international traffic (DS) for countries" ;
+                                   rdfs:label "UN Distinguishing signs of vehicles in international traffic (DS) for countries"@en ;
+                                   skos:prefLabel "UN Distinguishing signs of vehicles in international traffic (DS) for countries"@en ;
+                                   dct:publisher ?DSPublisher .
+}
+
+CONSTRUCT {
+   emergelModules:DIALCountryCodeList a emergelModules:Country;
+                                   rdfs:label "Country calling codes (ITU-T recommendation E.164)" ;
+                                   skos:prefLabel "Country calling codes (ITU-T recommendation E.164)" ;
+                                   rdfs:label "Country calling codes (ITU-T recommendation E.164)"@en ;
+                                   skos:prefLabel "Country calling codes (ITU-T recommendation E.164)"@en ;
+                                   dct:publisher ?ITUPublisher .
+}
+
+CONSTRUCT {
+   emergelModules:FIFACountryCodeList a emergelModules:Country;
+                                   rdfs:label "FIFA (Fédération Internationale de Football Association) codes for countries" ;
+                                   skos:prefLabel "FIFA (Fédération Internationale de Football Association) codes for countries" ;
+                                   rdfs:label "FIFA (Fédération Internationale de Football Association) codes for countries"@en ;
+                                   skos:prefLabel "FIFA (Fédération Internationale de Football Association) codes for countries"@en ;
+                                   dct:publisher ?FIFAPublisher .
+}
+
+CONSTRUCT {
+   emergelModules:GAULCountryCodeList a emergelModules:Country;
+                                   rdfs:label "GAUL (Global Administrative Unit Layers) codes for countries from the Food and Agriculture Organization (FAO)" ;
+                                   skos:prefLabel "GAUL (Global Administrative Unit Layers) codes for countries from the Food and Agriculture Organization (FAO)" ;
+                                   rdfs:label "GAUL (Global Administrative Unit Layers) codes for countries from the Food and Agriculture Organization (FAO)"@en ;
+                                   skos:prefLabel "GAUL (Global Administrative Unit Layers) codes for countries from the Food and Agriculture Organization (FAO)"@en ;
+                                   dct:publisher ?GAULPublisher .
+}
+
+CONSTRUCT {
+   emergelModules:IOCCountryCodeList a emergelModules:Country;
+                                   rdfs:label "IOC (International Olympic Committee) codes for countries" ;
+                                   skos:prefLabel "IOC (International Olympic Committee) codes for countries" ;
+                                   rdfs:label "IOC (International Olympic Committee) codes for countries"@en ;
+                                   skos:prefLabel "IOC (International Olympic Committee) codes for countries"@en ;
+                                   dct:publisher ?IOCPublisher .
+}
+
+CONSTRUCT {
+   emergelModules:ISOCurrencyAlphCodeList a emergelModules:Country;
+                                   rdfs:label "ISO 4217 alpha codes for countries" ;
+                                   skos:prefLabel "ISO 4217 alphacodes for countries" ;
+                                   rdfs:label "ISO 4217 alpha codes for countries"@en ;
+                                   skos:prefLabel "ISO 4217 alpha codes for countries"@en ;
+                                   dct:publisher ?ISO4217alphPublisher .
+}
+
+CONSTRUCT {
+   emergelModules:ISOCurrencyNumCodeList a emergelModules:Country;
+                                   rdfs:label "ISO 4217 alpha codes for countries" ;
+                                   skos:prefLabel "ISO 4217 alphacodes for countries" ;
+                                   rdfs:label "ISO 4217 alpha codes for countries"@en ;
+                                   skos:prefLabel "ISO 4217 alpha codes for countries"@en ;
+                                   dct:publisher ?ISO4217numPublisher .
+}
+
+CONSTRUCT {
+   ?ITUCodeResource a skos:Concept;
+                  rdfs:label ?ITUCode ;
+                  skos:prefLabel ?ITUCode ; 
+                  skos:inScheme emergelModules:ITUCountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?ITUCodeResource .
+}
+
+CONSTRUCT {
+   ?MARCCodeResource a skos:Concept;
+                  rdfs:label ?MARCCode ;
+                  skos:prefLabel ?MARCCode ; 
+                  skos:inScheme emergelModules:MARCCountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?MARCCodeResource .
+}
+
+CONSTRUCT {
+   ?WMOCodeResource a skos:Concept;
+                  rdfs:label ?WMOCode ;
+                  skos:prefLabel ?WMOCode ; 
+                  skos:inScheme emergelModules:WMOCountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?WMOCodeResource .
+}
+
+CONSTRUCT {
+   ?DSCodeResource a skos:Concept;
+                  rdfs:label ?DSCode ;
+                  skos:prefLabel ?DSCode ; 
+                  skos:inScheme emergelModules:DSCountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?DSCodeResource .
+}
+
+CONSTRUCT {
+   ?DIALCodeResource a skos:Concept;
+                  rdfs:label ?DIALCode ;
+                  skos:prefLabel ?DIALCode ; 
+                  skos:inScheme emergelModules:DIALCountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?DIALCodeResource .
+}
+
+CONSTRUCT {
+   ?FIFACodeResource a skos:Concept;
+                  rdfs:label ?FIFACode ;
+                  skos:prefLabel ?FIFACode ; 
+                  skos:inScheme emergelModules:FIFACountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?FIFACodeResource .
+}
+
+CONSTRUCT {
+   ?GAULCodeResource a skos:Concept;
+                  rdfs:label ?GAULCode ;
+                  skos:prefLabel ?GAULCode ; 
+                  skos:inScheme emergelModules:GAULCountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?GAULCodeResource .
+}
+
+CONSTRUCT {
+   ?IOCCodeResource a skos:Concept;
+                  rdfs:label ?IOCCode ;
+                  skos:prefLabel ?IOCCode ; 
+                  skos:inScheme emergelModules:IOCCountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?IOCCodeResource .
+}
+
+CONSTRUCT {
+   ?ISOCurrencyAlphCodeResource a skos:Concept;
+                  rdfs:label ?ISOCurrencyAlphCode ;
+                  skos:prefLabel ?ISOCurrencyAlphCode ; 
+                  skos:inScheme emergelModules:ISOCurrencyAlphCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?ISOCurrencyAlphCode .
+}
+
+CONSTRUCT {
+   ?ISOCurrencyNumCodeResource a skos:Concept;
+                  rdfs:label ?ISOCurrencyNumCode ;
+                  skos:prefLabel ?ISOCurrencyNumCode ; 
+                  skos:inScheme emergelModules:ISOCurrencyNumCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?ISOCurrencyNumCodeResource .
+}
