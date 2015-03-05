@@ -149,8 +149,8 @@ CONSTRUCT {
                   skos:prefLabel ?enLangLabel ;
                   skos:note ?notelatlonLang ;
                   skos:note ?notetimezoneLang ;
-                  emergel:country ;
-                  skos:inScheme emergelModules:WorldSeaportsList;
+                  emergel:country ?ISOResource ;
+                  skos:inScheme emergelModules:WorldSeaportsList ;
                   emergel:hasCode ?portCodeResource .
   
   ?portCodeResource a skos:Concept;
