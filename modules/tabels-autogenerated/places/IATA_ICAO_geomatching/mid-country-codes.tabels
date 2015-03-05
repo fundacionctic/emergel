@@ -16,7 +16,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?MIDCodeResource = resource(concat("MID_COUNTRY_CODE_",?MIDCode),emergelModules)
-  LET ?MIDPublisher = resource("STANDARDIZATION_ORGANIZATION_MID",emergelModules)
+  LET ?MIDPublisher = resource("STANDARDIZATION_ORGANIZATION_ITU",emergelModules)
  
 CONSTRUCT {
    emergelModules:MIDCountryCodeList a emergelModules:Country;
