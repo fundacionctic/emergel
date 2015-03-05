@@ -14,7 +14,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?ENICode,?country,?note] IN horizontal 
     LET ?ENICodeResource = resource(concat("ENI_PREFIX_",?ENICode),emergelModules)
-    LET ?ENIPublisher = resource("STANDARDIZATION_ORGANIZATION_ENI",emergelModules)
+    LET ?ENIPublisher = resource("STANDARDIZATION_ORGANIZATION_ITC",emergelModules)
     {
   WHEN not matches(?country,"") DO
     LET ?countryResource = resource(?country,euCountry)
