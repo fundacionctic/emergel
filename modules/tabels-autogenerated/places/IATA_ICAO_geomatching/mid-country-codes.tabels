@@ -1,0 +1,40 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/mid-codes/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/mid-codes/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?MIDCode] IN horizontal 
+    
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?MIDCodeResource = resource(concat("MID_COUNTRY_CODE_",?MIDCode),emergelModules)
+  LET ?MIDPublisher = resource("STANDARDIZATION_ORGANIZATION_MID",emergelModules)
+ 
+CONSTRUCT {
+   emergelModules:MIDCountryCodeList a emergelModules:Country;
+                                   rdfs:label "Maritime identification digits (MID) for countries" ;
+                                   skos:prefLabel "Maritime identification digits (MID) for countries" ;
+                                   rdfs:label "Maritime identification digits (MID) for countries"@en ;
+                                   skos:prefLabel "Maritime identification digits (MID) for countries"@en ;
+                                   rdfs:label "Codici MID (Maritime identification digits) degli Stati"@it ;
+                                   skos:prefLabel "Codici MID (Maritime identification digits) degli Stati"@it ;
+                                   dct:publisher ?MIDPublisher .
+}
+
+CONSTRUCT {
+   ?MIDCodeResource a skos:Concept;
+                  rdfs:label ?MIDCode ;
+                  skos:prefLabel ?MIDCode ; 
+                  skos:inScheme emergelModules:MIDCountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?MIDCodeResource .
+}
