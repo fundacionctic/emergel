@@ -1,0 +1,73 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/districtsSK/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/districtsSK/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?province,?notepl,?noteen,?provinceCode,?regionCode,?en] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("PL_DIVISION_LEVEL_2_PL_",replace(?provinceCode,"[^a-zA-Z0-9]","")),emergelModules)
+  LET ?provinceGUSCodeResource = resource(concat("PL_DIVISION_LEVEL_2_GUS_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+
+  LET ?regionResource = resource(concat("PL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?skLabel = setLangTag(?province, "pl")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?noteenLabel = setLangTag(?noteen, "en")
+  LET ?noteplLabel = setLangTag(?notepl, "pl")
+
+
+CONSTRUCT {
+  
+  emergelModules:PLCountyList a emergelModules:Country;
+                              rdfs:label "Counties of Poland" ;
+                              skos:prefLabel "Counties of Poland" ;
+                              rdfs:label "Counties of Poland"@en ;
+                              skos:prefLabel "Counties of Poland"@en ;
+                              rdfs:label "Powiaty w Polsce"@pl ;
+                              skos:prefLabel "Powiaty w Polsce"@pl ;
+                              rdfs:label "Okresy v Poľsku"@sk ;
+                              skos:prefLabel "Okresy v Poľsku"@sk ;
+                              rdfs:label "Повіти Польщі"@uk ;
+                              skos:prefLabel "Повіти Польщі"@uk ;
+                              rdfs:label "Спіс паветаў Польшчы"@be ;
+                              skos:prefLabel "Спіс паветаў Польшчы"@be ;
+                              rdfs:label "Список повятов Польши"@ru ;
+                              skos:prefLabel "Список повятов Польши"@ru .
+  
+  emergelModules:PLCountyGUSCodeList a emergelModules:Country;
+                                   rdfs:label "GUS codes for Poland" ;
+                                   skos:prefLabel "GUS codes for Poland" ;
+                                   rdfs:label "GUS codes for Poland"@en ;
+                                   skos:prefLabel "GUS codes for Poland"@en ;
+                                   rdfs:label "Kody GUS (Główny Urząd Statystyczny): Powiaty w Polsce"@pl ;
+                                   skos:prefLabel "Kody GUS (Główny Urząd Statystyczny): Powiaty w Polsce"@pl .
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:note ?noteenLabel ;
+                  skos:note ?noteplLabel ;
+                  skos:inScheme emergelModules:PLCountyList;
+                  emergel:hasCode ?provinceGUSCodeResource ;
+                  skos:broader ?regionResource .
+  
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceGUSCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:PLCountyGUSCodeList;
+                  emergel:codeOf ?provinceResource .
+
+}
