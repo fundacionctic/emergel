@@ -13,7 +13,7 @@ PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?IATACode, ?ICAOCode, ?AirportName, ?Location, ?isoRegion, ?nuts2, ?nuts3, ?lau1, ?lau2] IN horizontal 
+    MATCH [?IATACode, ?ICAOCode, ?AirportName, ?Location, ?geodivision1, ?geodivision2, ?geodivision3] IN horizontal 
   LET ?AirportResource = resource(concat("AIRPORT_",replace(replace(?AirportName,"[)( .'éèáíóúàìòù\"ãäëïöü)(-]",""),",","")), emergelModules)
 LET ?IATAPublisher = resource("STANDARDIZATION_ORGANIZATION_IATA",emergelModules)
 LET ?ICAOPublisher = resource("STANDARDIZATION_ORGANIZATION_ICAO",emergelModules)
@@ -29,6 +29,12 @@ LET ?ICAOPublisher = resource("STANDARDIZATION_ORGANIZATION_ICAO",emergelModules
     WHEN not matches(?IATACode,"") DO
     LET ?IATACodeResource = resource(concat("IATA_AIRPORT_CODE_",replace(?IATACode," ","")),emergelModules)
         LET ?IATALabel = replace(?IATACode, "", "")
+  ;
+    WHEN not matches(?geodivision1, "") DO
+    LET ?geodivisionResource1 = resource(concat(substring(?geodivision1,0,2),"_DIVISION_LEVEL_1_",replace(?geodivision1,"-","_")),emergelModules)
+ ;
+    WHEN not matches(?geodivision2, "") DO
+    LET ?geodivisionResource2 = resource(concat(substring(?geodivision2,0,2),"_DIVISION_LEVEL_2_",replace(?geodivision2,"-","_")),emergelModules)
   }
 
 CONSTRUCT {
@@ -82,4 +88,12 @@ CONSTRUCT{
                       emergel:codeOf ?AirportResource .
   
     ?AirportResource emergel:hasCode ?IATACodeResource .
+}
+
+CONSTRUCT {
+  ?AirportResource emergel:geoDivision ?geodivisionResource1 .
+}
+
+CONSTRUCT {
+  ?AirportResource emergel:geoDivision ?geodivisionResource2 .
 }
