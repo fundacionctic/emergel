@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?province,?notepl,?noteen,?provinceCode,?regionCode,?en] IN horizontal 
+    MATCH [?province,?notepl,?noteen,?provinceCode,?regionCode,?en,?de,?csb,?yi,?enalt] IN horizontal 
     
   LET ?provinceResource = resource(concat("PL_DIVISION_LEVEL_2_PL_",replace(?provinceCode,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?provinceGUSCodeResource = resource(concat("PL_DIVISION_LEVEL_2_GUS_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -22,6 +22,20 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLabel = setLangTag(?en, "en")
   LET ?noteenLabel = setLangTag(?noteen, "en")
   LET ?noteplLabel = setLangTag(?notepl, "pl")
+
+  {
+WHEN not matches(?de,"") DO
+LET ?deLangLabel = setLangTag(?de, "de")
+;
+WHEN not matches(?csb,"") DO
+LET ?csbLangLabel = setLangTag(?csb, "csb")
+;
+WHEN not matches(?yi,"") DO
+LET ?yiLangLabel = setLangTag(?yi, "yi")
+;
+WHEN not matches(?enalt,"") DO
+LET ?enaltLangLabel = setLangTag(?enalt, "en")
+  }
 
 
 CONSTRUCT {
@@ -70,4 +84,24 @@ CONSTRUCT {
                   skos:inScheme emergelModules:PLCountyGUSCodeList;
                   emergel:codeOf ?provinceResource .
 
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?deLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?csbLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?yiLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?enaltLangLabel .
+ 
 }
