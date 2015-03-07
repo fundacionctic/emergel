@@ -1,0 +1,105 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/landkreisesDEU/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/landkreisesDEU/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?destatisCode,?landkreis,?dealt,?da,?en,?pl,?sv,?regionCode,?nuts3] IN horizontal 
+    
+  LET ?regionResource = resource(concat("DE_DIVISION_LEVEL_2_",replace(?destatisCode,"-","_")),emergelModules)
+  LET ?regionDestatisCodeResource = resource(concat("DE_DIVISION_LEVEL_2_DESTATIS_CODE_",replace(?destatisCode,"-","_")),emergelModules)
+  LET ?regionSupResource = resource(concat("DE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?nut3Res = resource(?nuts3, nuts)
+
+  LET ?deLabel = setLangTag(?landkreis, "de")
+  LET ?dealtLabel = setLangTag(?dealt, "de")
+  LET ?daLabel = setLangTag(?da, "da")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?plLabel = setLangTag(?pl, "pl")
+  LET ?svLabel = setLangTag(?sv, "sv")
+  
+  
+    
+CONSTRUCT {
+  
+  emergelModules:DELandkreiseList a emergelModules:Country;
+                              rdfs:label "Landkreises of Germany" ;
+                              skos:prefLabel "Landkreises of Germany" ;
+                              rdfs:label "Landkreises of Germany"@en ;
+                              skos:prefLabel "Landkreises of Germany"@en ;
+                              rdfs:label "Landkreise und kreisfreie Städte in Deutschland"@de ;
+                              skos:prefLabel "Landkreise und kreisfreie Städte in Deutschland"@de ;
+                              rdfs:label "Powiaty w Niemczech"@pl ;
+                              skos:prefLabel "Powiaty w Niemczech"@pl ;
+                              rdfs:label "Landkreise og kreisfrie byer i Tyskland"@da ;
+                              skos:prefLabel "Landkreise og kreisfrie byer i Tyskland"@da ;
+                              rdfs:label "Distrikt och distriktsfria städer i Tyskland"@sv ;
+                              skos:prefLabel "Distrikt och distriktsfria städer i Tyskland"@sv .
+
+  emergelModules:DE_MPLandkreiseList a emergelModules:Country;
+                              rdfs:label "Landkreises in Mecklenburg-Vorpommern" ;
+                              skos:prefLabel "Landkreises in Mecklenburg-Vorpommern" ;
+                              rdfs:label "Landkreises in Mecklenburg-Vorpommern"@en ;
+                              skos:prefLabel "Landkreises in Mecklenburg-Vorpommern"@en ;
+                              rdfs:label "Landkreise und kreisfreie Städte in Mecklenburg-Vorpommern"@de ;
+                              skos:prefLabel "Landkreise und kreisfreie Städte in Mecklenburg-Vorpommern"@de ;
+                              rdfs:label "Powiaty i miasta na prawach powiatuin w Meklemburgii-Pomorzu Przednim"@pl ;
+                              skos:prefLabel "Powiaty i miasta na prawach powiatu w Meklemburgii-Pomorzu Przednim"@pl ;
+                              rdfs:label "Landkreise og kreisfrie byer i Mecklenburg-Vorpommern"@da ;
+                              skos:prefLabel "Landkreise og kreisfrie byer i Mecklenburg-Vorpommern"@da ;
+                              rdfs:label "Distrikt och distriktsfria städer i Mecklenburg-Vorpommern"@sv ;
+                              skos:prefLabel "Distrikt och distriktsfria städer i Mecklenburg-Vorpommern"@sv .
+  
+  emergelModules:DELandkreisDestatisCodeList a emergelModules:Country;
+                                   rdfs:label "Destatis codes for the Regierungsbezirke of Germany"@en ;
+                                   skos:prefLabel "Destatis codes for the Regierungsbezirke of Germany"@en ;
+                                   rdfs:label "Destatis-Codes fia Regiarungsbeziak in Deitschland"@bar ;
+                                   skos:prefLabel "Destatis-Codes fia Regiarungsbeziak in Deitschland"@bar ;
+                                   rdfs:label "Liste der Destatis-Codes für Regierungsbezirke in Deutschland"@de ;
+                                   skos:prefLabel "Liste der Destatis-Codes für Regierungsbezirke in Deutschland"@de .
+
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   rdfs:label "Liste der NUTS-Regionen 3"@de ;
+                                   skos:prefLabel "Liste der NUTS-Regionen 3"@de .
+
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?landkreis ;
+                  skos:prefLabel ?deLabel ; 
+                  skos:altLabel ?dealtLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?daLabel ;
+                  skos:prefLabel ?plLabel ;
+                  skos:prefLabel ?svLabel ;
+                  skos:inScheme emergelModules:DELandkreiseList;
+                  skos:inScheme emergelModules:DE_MPLandkreiseList;
+                  emergel:hasCode ?regionDestatisCodeResource ;
+                  emergel:hasCode ?nut3Res ;
+                  skos:broader ?regionSupResource .
+  
+  ?regionSupResource skos:narrower ?regionResource .
+
+
+  ?regionDestatisCodeResource a skos:Concept;
+                  rdfs:label ?destatisCode ;
+                  skos:prefLabel ?destatisCode ; 
+                  skos:inScheme emergelModules:DELandkreisDestatisCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?nut3Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS3CodeList .
+
+}
