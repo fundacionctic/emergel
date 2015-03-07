@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?province,?notepl,?noteen,?provinceCode,?regionCode,?en,?de,?csb,?yi,?enalt] IN horizontal 
+    MATCH [?province,?notepl,?noteen,?provinceCode,?regionCode,?en,?de,?dealt,?dealt1,?cs,?csb,?yi,?enalt] IN horizontal 
     
   LET ?provinceResource = resource(concat("PL_DIVISION_LEVEL_2_PL_",replace(?provinceCode,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?provinceGUSCodeResource = resource(concat("PL_DIVISION_LEVEL_2_GUS_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -26,6 +26,15 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   {
 WHEN not matches(?de,"") DO
 LET ?deLangLabel = setLangTag(?de, "de")
+;
+WHEN not matches(?dealt,"") DO
+LET ?dealtLangLabel = setLangTag(?dealt, "de")
+;
+WHEN not matches(?dealt1,"") DO
+LET ?dealt1LangLabel = setLangTag(?dealt1, "de")
+;
+WHEN not matches(?cs,"") DO
+LET ?csLangLabel = setLangTag(?cs, "cs")
 ;
 WHEN not matches(?csb,"") DO
 LET ?csbLangLabel = setLangTag(?csb, "csb")
@@ -92,6 +101,11 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
+  ?provinceResource skos:prefLabel ?csLangLabel .
+ 
+}
+
+CONSTRUCT {
   ?provinceResource skos:prefLabel ?csbLangLabel .
  
 }
@@ -103,5 +117,15 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?provinceResource skos:altLabel ?enaltLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?dealtLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?dealt1LangLabel .
  
 }
