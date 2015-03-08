@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk] IN horizontal 
+    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?lt,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk] IN horizontal 
 
 LET ?portResource = resource(concat("SEAPORT_",?portCode),emergelModules)
 LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
@@ -38,6 +38,21 @@ LET ?URLResource = is-resource(concat("http://",?URL))
  ;
 WHEN not matches(?note,"") DO
 LET ?notePhone = ?note
+ ;
+WHEN not matches(?lt,"") DO
+LET ?ltLangLabel = setLangTag(?lt,"lt")
+ ;
+WHEN not matches(?lv,"") DO
+LET ?lvLangLabel = setLangTag(?lv,"lv")
+ ;
+WHEN not matches(?ru,"") DO
+LET ?ruLangLabel = setLangTag(?ru,"ru")
+ ;
+WHEN not matches(?sv,"") DO
+LET ?svLangLabel = setLangTag(?sv,"sv")
+ ;
+WHEN not matches(?fi,"") DO
+LET ?fiLangLabel = setLangTag(?fi,"fi")
  ;
 WHEN not matches(?sl,"") DO
 LET ?slLangLabel = setLangTag(?sl,"sl")
@@ -298,4 +313,24 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?portResource skos:prefLabel ?slLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?fiLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?svLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?ruLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?lvLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?ltLangLabel  .
 }
