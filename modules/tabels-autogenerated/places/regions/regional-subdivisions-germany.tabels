@@ -15,7 +15,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
 WHEN not matches(?rowId,"") DO
-    MATCH [?prefstyle,?altstyle,?regionCode,?region,?ISOCode,?destatisCode,?dealtlabel,?gswlabel,?enlabel,?enaltlabel,?barlabel,?dalabel,?dsblabel,?frlabel,?frrlabel,?hsblabel,?kshlabel,?ndslabel,?pfllabel,?pllabel,?stqlabel,?yilabel,?nuts1,?nuts2,?FIPSCode,?areaKM,?areaMI,?capital,?capitalCode,?landborder,?maritimeborder] IN horizontal 
+    MATCH [?prefstyle,?altstyle,?regionCode,?region,?ISOCode,?destatisCode,?dealtlabel,?gswlabel,?enlabel,?enaltlabel,?barlabel,?dalabel,?dsblabel,?frlabel,?frrlabel,?hsblabel,?kshlabel,?ndslabel,?pfllabel,?pllabel,?stqlabel,?yilabel,?nuts1,?nuts2,?FIPSCode,?cslabel,?csb,?areaKM,?areaMI,?capital,?capitalCode,?landborder,?maritimeborder] IN horizontal 
     
   LET ?regionResource = resource(concat("DE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("DE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -54,6 +54,7 @@ WHEN not matches(?rowId,"") DO
   LET ?barLangLabel = setLangTag(?barlabel, "bar")
   LET ?daLangLabel = setLangTag(?dalabel, "da")
   LET ?frLangLabel = setLangTag(?frlabel, "fr")
+  LET ?csLangLabel = setLangTag(?cslabel, "cs")
   LET ?plLangLabel = setLangTag(?pllabel, "pl")
   LET ?dsbLangLabel = setLangTag(?dsblabel, "dsb")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
@@ -67,9 +68,13 @@ WHEN not matches(?rowId,"") DO
   LET ?stqLangLabel = setLangTag(?stqlabel, "stq")
   LET ?yiLangLabel = setLangTag(?yilabel, "yi")
 
-when not matches (?nuts2,"") do 
+{
+WHEN not matches (?nuts2,"") do 
 LET ?nuts2Res = resource(?nuts2, nuts)
-  
+;
+WHEN not matches (?csb, "") DO
+LET ?csbLangLabel = setLangTag(?csb, "csb")
+} 
     
 CONSTRUCT {
   
@@ -105,7 +110,9 @@ CONSTRUCT {
                               rdfs:label "États fédérés de la République fédérale d’Allemagne"@fr ;
                               skos:prefLabel "États fédérés de la République fédérale d’Allemagne"@fr ;
                               rdfs:label "Kraje związkowe Niemiec"@pl ;
-                              skos:prefLabel "Kraje związkowe Niemiec"@pl .
+                              skos:prefLabel "Kraje związkowe Niemiec"@pl 
+                              rdfs:label "Seznam německých spolkových zemí"@cs ;
+                              skos:prefLabel "Seznam německých spolkových zemí"@cs .
   
   emergelModules:DEStateISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the states of Germany"@en ;
@@ -164,6 +171,7 @@ CONSTRUCT {
                   skos:prefLabel ?daLangLabel ;
                   skos:prefLabel ?deLabel ;
                   skos:prefLabel ?frLangLabel ;
+                  skos:prefLabel ?csLangLabel ;
                   skos:prefLabel ?plLangLabel ;
                   skos:prefLabel ?dsbLangLabel ;
                   skos:prefLabel ?enLangLabel ;
@@ -262,4 +270,8 @@ CONSTRUCT {
 
 ?regionResource emergel:hasCode ?nuts2Res .
 
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?csbLangLabel .
 }
