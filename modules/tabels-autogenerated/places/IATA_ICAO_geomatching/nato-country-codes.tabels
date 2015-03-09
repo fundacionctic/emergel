@@ -1,0 +1,86 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/NATO-codes/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/NATO-codes/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?NATOCTRCode,?NATOMOECode,?NATONCBCode,?note] IN horizontal 
+    
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?NATOCTRCodeResource = resource(concat("NATO_CTR_COUNTRY_CODE_",?NATOCTRCode),emergelModules)
+  LET ?noteEn = setLangTag(?note, "en")
+
+ {
+WHEN not matches(?NATOMOECode,"") DO
+  LET ?NATOMOECodeResource = resource(concat("NATO_MOE_COUNTRY_CODE_",?NATOMOECode),emergelModules)
+  ;
+WHEN not matches(?NATONCBCode,"") DO
+  LET ?NATONCBCodeResource = resource(concat("NATO_NCB_COUNTRY_CODE_",?NATONCBCode),emergelModules)
+}
+  LET ?NATOCTRPublisher = resource("STANDARDIZATION_ORGANIZATION_NATO",emergelModules)
+  LET ?NATOMOEPublisher = resource("STANDARDIZATION_ORGANIZATION_NATO",emergelModules)
+  LET ?NATONCBPublisher = resource("STANDARDIZATION_ORGANIZATION_NATO",emergelModules)
+  LET ?NATONCAGEPublisher = resource("STANDARDIZATION_ORGANIZATION_NATO",emergelModules)
+ 
+CONSTRUCT {
+   emergelModules:NATOCTRCountryCodeList a emergelModules:Country;
+                                   rdfs:label "NATO tri-gram country codes" ;
+                                   skos:prefLabel "NATO tri-gram country codes" ;
+                                   rdfs:label "NATO tri-gram country codes"@en ;
+                                   skos:prefLabel "NATO tri-gram country codes"@en ;
+                                   dct:publisher ?NATOCTRPublisher .
+
+   emergelModules:NATOMOECountryCodeList a emergelModules:Country;
+                                   rdfs:label "NATO's MOE (Major Organizational Entity) codes for countries - DRN 2833" ;
+                                   skos:prefLabel "NATO's MOE (Major Organizational Entity) codes for countries - DRN 2833" ;
+                                   rdfs:label "NATO's MOE (Major Organizational Entity) codes for countries - DRN 2833"@en ;
+                                   skos:prefLabel "NATO's MOE (Major Organizational Entity) codes for countries - DRN 2833"@en ;
+                                   dct:publisher ?NATOMOEPublisher .
+
+   emergelModules:NATONCBCountryCodeList a emergelModules:Country;
+                                   rdfs:label "NATO's NCB (National Codification Bureau) codes for countries" ;
+                                   skos:prefLabel "NATO's NCB (National Codification Bureau) codes for countries" ;
+                                   rdfs:label "NATO's NCB (National Codification Bureau) codes for countries"@en ;
+                                   skos:prefLabel "NATO's NCB (National Codification Bureau) codes for countries"@en ;
+                                   dct:publisher ?NATONCBPublisher .
+}
+
+CONSTRUCT {
+   ?NATOCTRCodeResource a skos:Concept;
+                  rdfs:label ?NATOCTRCode ;
+                  skos:prefLabel ?NATOCTRCode ; 
+                  skos:inScheme emergelModules:NATOCTRCountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?NATOCTRCodeResource .
+
+   ?ISOResource skos:note ?noteEn .
+}
+
+CONSTRUCT {
+   ?NATOMOECodeResource a skos:Concept;
+                  rdfs:label ?NATOMOECode ;
+                  skos:prefLabel ?NATOMOECode ; 
+                  skos:inScheme emergelModules:NATOMOECountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?NATOMOECodeResource .
+}
+
+CONSTRUCT {
+   ?NATONCBCodeResource a skos:Concept;
+                  rdfs:label ?NATONCBCode ;
+                  skos:prefLabel ?NATONCBCode ; 
+                  skos:inScheme emergelModules:NATONCBCountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?NATONCBCodeResource .
+}
