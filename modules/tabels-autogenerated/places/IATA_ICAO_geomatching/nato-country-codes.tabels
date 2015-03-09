@@ -16,7 +16,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?NATOCTRCodeResource = resource(concat("NATO_CTR_COUNTRY_CODE_",?NATOCTRCode),emergelModules)
-  LET ?noteEn = setLangTag(?note, "en")
 
  {
 WHEN not matches(?NATOMOECode,"") DO
@@ -61,8 +60,6 @@ CONSTRUCT {
                   emergel:codeOf ?ISOResource .
 
    ?ISOResource emergel:hasCode ?NATOCTRCodeResource .
-
-   ?ISOResource skos:note ?noteEn .
 }
 
 CONSTRUCT {
