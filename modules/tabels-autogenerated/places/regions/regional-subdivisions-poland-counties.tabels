@@ -18,7 +18,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?provinceGUSCodeResource = resource(concat("PL_DIVISION_LEVEL_2_GUS_CODE_",replace(?provinceCode,"-","_")),emergelModules)
 
   LET ?regionResource = resource(concat("PL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?skLabel = setLangTag(?province, "pl")
+  LET ?plLabel = setLangTag(?province, "pl")
   LET ?enLabel = setLangTag(?en, "en")
   LET ?noteenLabel = setLangTag(?noteen, "en")
   LET ?noteplLabel = setLangTag(?notepl, "pl")
@@ -78,6 +78,7 @@ CONSTRUCT {
   ?provinceResource a skos:Concept;
                   rdfs:label ?province ;
                   skos:prefLabel ?province ; 
+                  skos:prefLabel ?plLabel ; 
                   skos:prefLabel ?enLabel ;
                   skos:note ?noteenLabel ;
                   skos:note ?noteplLabel ;
