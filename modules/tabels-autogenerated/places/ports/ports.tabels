@@ -14,14 +14,12 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?lt,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk] IN horizontal 
-
+when not matches(?rowId, "")do
 LET ?portResource = resource(concat("SEAPORT_",?portCode),emergelModules)
 LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
 
 LET ?ISOResource = resource(?ISOCode,euCountry)
 LET ?enLangLabel = setLangTag(?port, "en")
-LET ?notelatlonLang = setLangTag(?lat_long, "en")
-LET ?notetimezoneLang = setLangTag(?timeZone, "en")
 
 {
 WHEN not matches(?geodivision1, "") DO
@@ -162,8 +160,8 @@ CONSTRUCT {
                   rdfs:label ?port ;
                   skos:prefLabel ?port ; 
                   skos:prefLabel ?enLangLabel ;
-                  skos:note ?notelatlonLang ;
-                  skos:note ?notetimezoneLang ;
+                  skos:note ?lat_long ;
+                  skos:note ?timeZone ;
                   emergel:country ?ISOResource ;
                   skos:inScheme emergelModules:WorldSeaportsList ;
                   emergel:hasCode ?portCodeResource .
