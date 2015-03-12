@@ -26,7 +26,7 @@ FOR ?rowId IN rows
   LET ?code15Res = resource(concat("BE_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code16Res = resource(concat("CA_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
   LET ?code17Res = resource(concat("US_EMERGENCY_CONCEPT_",lower-case(replace(?LabelUK,"[^a-zA-Z0-9]",""))), emergelModules)
-  LET ?symbolLabel = setLangTag(concat("US symbol for ", ?ConceptName), "en")
+  LET ?symbolLabel = setLangTag(concat("Australian symbol for ", ?ConceptName), "en")
   LET ?conceptLabel = setLangTag(?ConceptName, "en")
   LET ?engLabel = setLangTag(?LabelUK, "en")
 
