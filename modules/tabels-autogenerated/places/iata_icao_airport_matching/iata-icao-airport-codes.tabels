@@ -92,10 +92,10 @@ CONSTRUCT{
 
 CONSTRUCT {
   ?AirportResource emergel:geoDivision ?geodivisionResource1 .
-  ?geodivisionResource1 emergel:transportationInfrastructure ?portResource .
+  ?geodivisionResource1 emergel:transportationInfrastructure ?AirportResource .
 }
 
 CONSTRUCT {
   ?AirportResource emergel:geoDivision ?geodivisionResource2 .
-  ?geodivisionResource2 emergel:transportationInfrastructure ?portResource .
+  ?geodivisionResource2 emergel:transportationInfrastructure ?AirportResource .
 }
