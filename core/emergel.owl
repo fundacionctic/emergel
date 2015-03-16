@@ -266,6 +266,15 @@
         <rdfs:range rdf:resource="&purl;emergel/modules#GeographicalArea"/>
         <rdfs:domain rdf:resource="&skos;Concept"/>
     </owl:ObjectProperty>
+
+        <!-- http://purl.org/emergel/core#transportationInfrastructure -->
+
+    <owl:ObjectProperty rdf:about="&purl;emergel/core#transportationInfrastructure">
+        <rdfs:label xml:lang="en">transportation infrastructure</rdfs:label>
+        <rdfs:comment xml:lang="en">a property linking a transportation infrastructure to a geodivision</rdfs:comment>
+        <rdfs:range rdf:resource="&skos;Concept"/>
+        <rdfs:domain rdf:resource="&purl;emergel/modules#GeographicalArea"/>
+    </owl:ObjectProperty>
     
     
 
