@@ -190,10 +190,12 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?portResource emergel:geoDivision ?geodivisionResource1 .
+  ?geodivisionResource1 emergel:transportationInfrastructure ?portResource .
 }
 
 CONSTRUCT {
   ?portResource emergel:geoDivision ?geodivisionResource2 .
+  ?geodivisionResource2 emergel:transportationInfrastructure ?portResource .
 }
 
 CONSTRUCT {
