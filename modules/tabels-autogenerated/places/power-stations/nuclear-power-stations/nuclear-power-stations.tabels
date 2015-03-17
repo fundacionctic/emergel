@@ -160,10 +160,12 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?stationResource emergel:geoDivision ?geodivisionResource1 .
+  ?geodivisionResource1 emergel:energyInfrastructure ?stationResource .
 }
 
 CONSTRUCT {
   ?stationResource emergel:geoDivision ?geodivisionResource2 .
+  ?geodivisionResource2 emergel:energyInfrastructure ?stationResource .
 }
 
 CONSTRUCT {
