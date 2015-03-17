@@ -275,6 +275,16 @@
         <rdfs:range rdf:resource="&skos;Concept"/>
         <rdfs:domain rdf:resource="&purl;emergel/modules#GeographicalArea"/>
     </owl:ObjectProperty>
+
+
+            <!-- http://purl.org/emergel/core#energyInfrastructure -->
+
+    <owl:ObjectProperty rdf:about="&purl;emergel/core#energyInfrastructure">
+        <rdfs:label xml:lang="en">energy infrastructure</rdfs:label>
+        <rdfs:comment xml:lang="en">a property linking an energy infrastructure to a geodivision</rdfs:comment>
+        <rdfs:range rdf:resource="&skos;Concept"/>
+        <rdfs:domain rdf:resource="&purl;emergel/modules#GeographicalArea"/>
+    </owl:ObjectProperty>
     
     
 
