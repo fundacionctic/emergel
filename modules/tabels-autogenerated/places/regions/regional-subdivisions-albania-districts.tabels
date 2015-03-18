@@ -45,8 +45,7 @@ CONSTRUCT {
                               rdfs:label "Области Албаније"@sr ;
                               skos:prefLabel "Области Албаније"@sr ;
                               rdfs:label "Oblasti Albanije"@sh ;
-                              skos:prefLabel "Oblasti Albanije"@sh ;
-                              dct:publisher ?ISOPublisher .
+                              skos:prefLabel "Oblasti Albanije"@sh .
   
   emergelModules:ALDistrictISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the districts of Albania" ;
@@ -54,7 +53,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the districts of Albania"@en ;
                                    skos:prefLabel "ISO codes for the districts of Albania"@en ;
                                    rdfs:label "ISO 3166-2:AL kodet - Rrethet e Shqipërisë"@sq ;
-                                   skos:prefLabel "ISO 3166-2:AL kodet - Rrethet e Shqipërisë"@sq .
+                                   skos:prefLabel "ISO 3166-2:AL kodet - Rrethet e Shqipërisë"@sq ;
+                                   dct:publisher ?ISOPublisher .
 }
 CONSTRUCT {
   ?provinceResource a skos:Concept;
