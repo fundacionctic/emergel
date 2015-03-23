@@ -14,7 +14,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?IATACode, ?ICAOCode, ?AirportName, ?Location, ?geodivision1, ?geodivision2, ?geodivision3] IN horizontal 
-  LET ?AirportResource = resource(concat("AIRPORT_",replace(replace(?AirportName,"[)( .'éèáíóúàìòù\"ãäëïöü)(-]",""),",","")), emergelModules)
+  LET ?AirportResource = resource(concat("AIRPORT_",replace(replace(?AirportName,"[^a-zA-Z0-9]",""),",","")), emergelModules)
 LET ?IATAPublisher = resource("STANDARDIZATION_ORGANIZATION_IATA",emergelModules)
 LET ?ICAOPublisher = resource("STANDARDIZATION_ORGANIZATION_ICAO",emergelModules)
 
