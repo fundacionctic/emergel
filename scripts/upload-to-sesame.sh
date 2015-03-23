@@ -8,7 +8,8 @@ source ./utils.sh
 # curl -i -v -X PUT -H "Content-Type: application/rdf+xml;charset=UTF-8"  -d @darius-hazards.rdf "http://localhost:8080/openrdf-sesame/repositories/emergel/statements?context=%3Chttp%3A%2F%2Fpurl.org%2Femergel%3E"
 
 # properties
-SERVER="http://192.168.4.170:8080"
+# SERVER="http://192.168.4.170:8080"
+SERVER="http://192.168.99.100:49153"
 # SERVER="http://localhost:8080"
 REPOSITORY="emergel"
 CONTEXT="%3Chttp%3A%2F%2Fpurl.org%2Femergel%3E"
@@ -26,7 +27,7 @@ if [ $response -ge 400 ]; then
 fi
 
 # post file to server
-response=$(curl --write-out %{http_code} --silent --output sesame-post-rdfcat.log  -i -v -X POST -H "Content-Type: text/turtle;charset=UTF-8"  --data-binary @$PWD/${RDFCAT_OUTPUT_FILE}.gz "$SERVER/openrdf-sesame/repositories/$REPOSITORY/statements?context=$CONTEXT")
+response=$(curl --write-out %{http_code} --output sesame-post-rdfcat.log  -i -v -X POST -H "Content-Type: text/turtle;charset=UTF-8"  --data-binary @$PWD/${RDFCAT_OUTPUT_FILE}.gz "$SERVER/openrdf-sesame/repositories/$REPOSITORY/statements?context=$CONTEXT")
 echo "response from curl 2 is $response"
 if [ $response -ge 400 ]; then
   echo ""
