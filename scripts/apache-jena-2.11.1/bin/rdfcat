@@ -21,7 +21,7 @@ if [ -z "$JENA_HOME" ]
 fi
 
 # ---- Setup
-JVM_ARGS=${JVM_ARGS:--Xmx1024M}
+JVM_ARGS=${JVM_ARGS:--Xmx2048M}
 # Expand JENA_HOME but literal *
 JENA_CP="$JENA_HOME"'/lib/*'
 SOCKS=
