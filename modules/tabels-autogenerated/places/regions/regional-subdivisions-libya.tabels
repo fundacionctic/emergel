@@ -1,0 +1,87 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsLY/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsLY/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?region,?arlabel,?enlabel,?ISOCode,?itlabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("LY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("LY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("LY_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?region = setLangTag(?region, "ar-Latn")
+  LET ?enLanglabel = setLangTag(?enlabel, "en")
+  LET ?itLanglabel = setLangTag(?itlabel, "it")
+  LET ?arLanglabel = setLangTag(?arlabel, "ar")
+
+CONSTRUCT {
+  
+  emergelModules:LYDistrictList a emergelModules:Country;
+                              rdfs:label "Districts of Libya" ;
+                              skos:prefLabel "Districts of Libya" ;
+                              rdfs:label "Districts of Libya"@en ;
+                              skos:prefLabel "Districts of Libya"@en ;
+                              rdfs:label "Municipalità della Libia"@it ;
+                              skos:prefLabel "Municipalità della Libia"@it ;
+                              rdfs:label "ليبيا شعبيات"@ar ;
+                              skos:prefLabel "ليبيا شعبيات"@ar ;
+                              rdfs:label "šaʿbiyyāt lybya"@ar-Latn ;
+                              skos:prefLabel "šaʿbiyyāt lybya"@ar-Latn .
+  
+  emergelModules:LYDistrictISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the districts of Libya" ;
+                                   skos:prefLabel "ISO codes for the districts of Libya" ;
+                                   rdfs:label "ISO codes for the districts of Libya"@en ;
+                                   skos:prefLabel "ISO codes for the districts of Libya"@en ;
+                                   rdfs:label "ISO 3166-2:LY - ليبيا شعبيات"@ar ;
+                                   skos:prefLabel "ISO 3166-2:LY - ليبيا شعبيات"@ar ;
+                                   rdfs:label "ISO 3166-2:LY - šaʿbiyyāt lybya"@ar-Latn ;
+                                   skos:prefLabel "ISO 3166-2:LY - šaʿbiyyāt lybya"@ar-Latn .
+
+  emergelModules:LYDistrictFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the districts of Libya" ;
+                                   skos:prefLabel "FIPS codes for the districts of Libya" ;
+                                   rdfs:label "FIPS codes for the districts of Libya"@en ;
+                                   skos:prefLabel "FIPS codes for the districts of Libya"@en ;
+                                   rdfs:label "FIPS - ليبيا شعبيات"@ar ;
+                                   skos:prefLabel "FIPS - ليبيا شعبيات"@ar ;
+                                   rdfs:label "FIPS - šaʿbiyyāt lybya"@ar-Latn ;
+                                   skos:prefLabel "FIPS - šaʿbiyyāt lybya"@ar-Latn .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:prefLabel ?arLanglabel ;
+                  skos:prefLabel ?itLanglabel ;
+                  skos:prefLabel ?enLanglabel ;
+                  skos:inScheme emergelModules:LYDistrictList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:LYDistrictISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:LYDistrictFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
