@@ -1,0 +1,137 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsEG/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsEG/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?enlabel,?arlabel,?FIPSCode,?ISOCode,?ennote,?frnote,?itnote,?arnote,?notear,?itlabel,?helabel,?frlabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("EG_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("EG_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?region = setLangTag(?region, "ar-Latn")
+  LET ?arLanglabel = setLangTag(?arlabel, "ar")
+  LET ?enLanglabel = setLangTag(?enlabel, "en")
+  LET ?itLanglabel = setLangTag(?itlabel, "it")
+  LET ?frLanglabel = setLangTag(?frlabel, "fr")
+  LET ?heLanglabel = setLangTag(?helabel, "he")
+  LET ?ennoteLangLabel = setLangTag(?ennote, "en")
+
+  {
+WHEN not matches(?frnote,"") DO
+LET ?frnoteLangLabel = setLangTag(?frnote, "fr")
+    ;
+WHEN not matches(?itnote,"") DO
+LET ?itnoteLangLabel = setLangTag(?itnote, "it")
+    ;
+WHEN not matches(?arnote,"") DO
+LET ?arnoteLangLabel = setLangTag(?arnote, "ar")
+    ;
+WHEN not matches(?FIPSCode,"") do
+LET ?regionFIPSCodeResource = resource(concat("EG_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  }
+
+CONSTRUCT {
+  
+  emergelModules:EGGovernorateList a emergelModules:Country;
+                              rdfs:label "Governorates of Egypt" ;
+                              skos:prefLabel "Governorates of Egypt" ;
+                              rdfs:label "Governorates of Egypt"@en ;
+                              skos:prefLabel "Governorates of Egypt"@en ;
+                              rdfs:label "Gouvernorats de Egypt"@fr ;
+                              skos:prefLabel "Gouvernorats de Egypt"@fr ;
+                              rdfs:label "محافظات سوريا"@ar ;
+                              skos:prefLabel "محافظات سوريا"@ar ;
+                              rdfs:label "Governatorati dell'Egitto"@it ;
+                              skos:prefLabel "Governatorati dell'Egitto"@it ;
+                              rdfs:label "מחוזות מצרים"@he ;
+                              skos:prefLabel "מחוזות מצרים"@he ;
+                              rdfs:label "mhafzat msr"@ar-Latn ;
+                              skos:prefLabel "mhafzat msr"@ar-Latn .
+  
+  emergelModules:EGGovernorateISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the governorates of Egypt" ;
+                                   skos:prefLabel "ISO codes for the governorates of Egypt" ;
+                                   rdfs:label "ISO codes for the governorates of Egypt"@en ;
+                                   skos:prefLabel "ISO codes for the governorates of Egypt"@en ;
+                                   rdfs:label "Codes ISO 3166-2:EG pour les gouvernorats de Egypt"@fr ;
+                                   skos:prefLabel "Codes ISO 3166-2:EG pour les gouvernorats de Egypt"@fr ;
+                                   rdfs:label "Codici ISO 3166-2:EG dei governatorati dell'Egitto"@it ;
+                                   skos:prefLabel "Codici ISO 3166-2:EG dei governatorati dell'Egitto"@it ;
+                                   rdfs:label "ISO 3166-2:EG - محافظات مصر"@ar ;
+                                   skos:prefLabel "ISO 3166-2:EG - محافظات مصر"@ar ;
+                                   rdfs:label "ISO 3166-2:EG - מחוזות מצרים"@he ;
+                                   skos:prefLabel "ISO 3166-2:EG - מחוזות מצרים"@he ;
+                                   rdfs:label "ISO 3166-2:EG - mhafzat msr"@ar-Latn ;
+                                   skos:prefLabel "ISO 3166-2:EG - mhafzat msr"@ar-Latn .
+
+  emergelModules:EGGovernorateFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the governorates of Egypt" ;
+                                   skos:prefLabel "FIPS codes for the governorates of Egypt" ;
+                                   rdfs:label "FIPS codes for the governorates of Egypt"@en ;
+                                   skos:prefLabel "FIPS codes for the governorates of Egypt"@en ;
+                                   rdfs:label "Codes FIPS pour les gouvernorats de Egypt"@fr ;
+                                   skos:prefLabel "Codes FIPS pour les gouvernorats de Egypt"@fr ;
+                                   rdfs:label "Codici FIPS dei governatorati dell'Egitto"@it ;
+                                   skos:prefLabel "Codici FIPS dei governatorati dell'Egitto"@it ;
+                                   rdfs:label "FIPS - محافظات مصر"@ar ;
+                                   skos:prefLabel "FIPS - محافظات مصر"@ar ;
+                                   rdfs:label "FIPS - מחוזות מצרים"@he ;
+                                   skos:prefLabel "FIPS - מחוזות מצרים"@he ;
+                                   rdfs:label "FIPS - mhafzat msr"@ar-Latn ;
+                                   skos:prefLabel "FIPS - mhafzat msr"@ar-Latn . 
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:prefLabel ?arLanglabel ;
+                  skos:prefLabel ?enLanglabel ;
+                  skos:prefLabel ?itLanglabel ;
+                  skos:prefLabel ?frLanglabel ;
+                  skos:prefLabel ?heLanglabel ;
+                  skos:note ?ennoteLangLabel ;
+                  skos:inScheme emergelModules:EGGovernorateList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:EGGovernorateISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+}
+
+CONSTRUCT {
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:EGGovernorateFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:note ?arnoteLangLabel
+}
+
+CONSTRUCT {
+  ?regionResource skos:note ?itnoteLangLabel
+}
+
+CONSTRUCT {
+  ?regionResource skos:note ?frnoteLangLabel
+}
