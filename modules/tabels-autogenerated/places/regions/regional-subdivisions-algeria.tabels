@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ONSCode,?region,?arlabel,?ISOCode,?enlabel,?frlabel,?fraltlabel,?fraltlabel1,?kabtflabel,?kablatlabel,?kablataltlabel] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ONSCode,?region,?arlabel,?araltlabel,?ISOCode,?enlabel,?frlabel,?fraltlabel,?fraltlabel1,?kabtflabel,?kablatlabel,?kablataltlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("DZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("DZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -26,6 +26,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?kablatLanglabel = setLangTag(?kablatlabel, "kab")
   LET ?fraltLanglabel1 = setLangTag(?fraltlabel1, "fr")
   LET ?arLanglabel = setLangTag(?arlabel, "ar")
+  LET ?araltLanglabel = setLangTag(?araltlabel, "ar")
 
 {
 WHEN not matches (?kablataltlabel, "") DO
@@ -93,6 +94,7 @@ CONSTRUCT {
                   rdfs:label ?region ;
                   skos:prefLabel ?region ;
                   skos:prefLabel ?arLanglabel ;
+                  skos:altLabel ?araltLanglabel ;
                   skos:prefLabel ?frLanglabel ;
                   skos:altLabel ?fraltLanglabel1 ;
                   skos:altLabel ?fraltLanglabel ;
