@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-  MATCH [?ISOCode,?provinceCode,?province,?en,?fr,?aralt,?note_en,?note_ar,?regionCode] IN horizontal 
+  MATCH [?ISOCode,?provinceCode,?province,?en,?fr,?aralt,?note_en,?note_ar,?regionCode,?bertf] IN horizontal 
 
   LET ?provinceResource = resource(concat("MA_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("MA_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -25,6 +25,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?araltLangLabel = setLangTag(?aralt, "ar-Latn")
     LET ?note_enLang = setLangTag(?note_en, "en")
     LET ?note_arLang = setLangTag(?note_ar, "ar")
+
+  WHEN not matches (?bertf, "") DO
+  LET ?berLangLabel = setLangTag(?bertf, "ber-Tfng")
 
 
 
@@ -70,3 +73,6 @@ CONSTRUCT {
   ?regionResource skos:narrower ?provinceResource .
 }
 
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?berLangLabel .
+}
