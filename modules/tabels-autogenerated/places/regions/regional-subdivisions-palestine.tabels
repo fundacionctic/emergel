@@ -1,0 +1,117 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsPS/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsPS/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?enlabel,?enlabel1,?enlabel2,?arlabel,?arlatlabel,?region,?helabel,?helabel1,?ISOCode,?westbank,?gazastrip] IN horizontal 
+    
+  LET ?regionResource = resource(concat("PS_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("PS_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?region = setLangTag(?region, "ar-Latn")
+  LET ?arLanglabel = setLangTag(?region, "ar-Latn")
+  LET ?enLanglabel = setLangTag(?enlabel, "en")
+  LET ?enLanglabel1 = setLangTag(?enlabel1, "en")
+  LET ?enLanglabel2 = setLangTag(?enlabel2, "en")
+  LET ?heLanglabel = setLangTag(?helabel, "he")
+  LET ?heLanglabel1 = setLangTag(?helabel1, "he")
+  LET ?arLanglabel = setLangTag(?arlabel, "ar")
+  LET ?arlatLanglabel = setLangTag(?arlatlabel, "ar-Latn")
+
+{
+  WHEN matches(?westbank, "yes") DO
+    LET ?westbankSchema = ?regionResource
+;
+  WHEN matches(?gazastrip, "yes") DO
+    LET ?gazastripSchema = ?regionResource
+}
+
+CONSTRUCT {
+  
+  emergelModules:PSGovernorateList a emergelModules:Country;
+                              rdfs:label "Governorates of Palestine" ;
+                              skos:prefLabel "Governorates of Palestine" ;
+                              rdfs:label "Governorates of Palestine"@en ;
+                              skos:prefLabel "Governorates of Palestine"@en ;
+                              rdfs:label "محافظات السلطة الوطنية الفلسطينية"@ar ;
+                              skos:prefLabel "محافظات السلطة الوطنية الفلسطينية"@ar ;
+                              rdfs:label "נפות הרשות הפלסטינית"@he ;
+                              skos:prefLabel "נפות הרשות הפלסטינית"@he ;
+                              rdfs:label "`mxhafz'at alslt'ah alut'niah alflst'iniah`"@ar-Latn ;
+                              skos:prefLabel "`mxhafz'at alslt'ah alut'niah alflst'iniah`"@ar-Latn .
+  
+  emergelModules:PSGovernorateISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the districts of Palestine" ;
+                                   skos:prefLabel "ISO codes for the districts of Palestine" ;
+                                   rdfs:label "ISO codes for the districts of Palestine"@en ;
+                                   skos:prefLabel "ISO codes for the districts of Palestine"@en ;
+                                   rdfs:label "ISO 3166-2:PS - محافظات السلطة الوطنية الفلسطينية"@ar ;
+                                   skos:prefLabel "ISO 3166-2:PS - محافظات السلطة الوطنية الفلسطينية"@ar ;
+                                   rdfs:label "ISO 3166-2:PS - נפות הרשות הפלסטינית"@he ;
+                                   skos:prefLabel "ISO 3166-2:PS - נפות הרשות הפלסטינית"@he ;
+                                   rdfs:label "ISO 3166-2:PS - `mxhafz'at alslt'ah alut'niah alflst'iniah`"@ar-Latn ;
+                                   skos:prefLabel "ISO 3166-2:PS - `mxhafz'at alslt'ah alut'niah alflst'iniah`"@ar-Latn .
+
+  emergelModules:PSWestBankRegionList a emergelModules:Country;
+                              rdfs:label "Districts of Palestine within the West Bank territory" ;
+                              skos:prefLabel "Districts of Palestine within the West Bank territory" ;
+                              rdfs:label "Districts of Palestine within the West Bank territory"@en ;
+                              skos:prefLabel "Districts of Palestine within the West Bank territory"@en ;
+                              rdfs:label "الضفة الغربية"@ar ;
+                              skos:prefLabel "الضفة الغربية"@ar ;
+                              rdfs:label "נפות הגדה המערבית"@he ;
+                              skos:prefLabel "נפות הגדה המערבית"@he .
+
+   emergelModules:PSGazaStripRegionList a emergelModules:Country;
+                              rdfs:label "Districts of Palestine within the Gaza Strip territory" ;
+                              skos:prefLabel "Districts of Palestine within the Gaza Strip territory" ;
+                              rdfs:label "Districts of Palestine within the Gaza Strip territory"@en ;
+                              skos:prefLabel "Districts of Palestine within the Gaza Strip territory"@en ;
+                              rdfs:label "قطاع غزة"@ar ;
+                              skos:prefLabel "قطاع غزة"@ar ;
+                              rdfs:label "נפות רצועת עזה"@he ;
+                              skos:prefLabel "נפות רצועת עזה"@he .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:prefLabel ?enLanglabel ;
+                  skos:prefLabel ?enLanglabel1 ;
+                  skos:prefLabel ?enLanglabel2 ;
+                  skos:prefLabel ?heLanglabel ;
+                  skos:prefLabel ?heLanglabel1 ;
+                  skos:prefLabel ?arLanglabel ;
+                  skos:prefLabel ?arlatLanglabel ;
+                  skos:inScheme emergelModules:PSGovernorateList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:PSGovernorateISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  
+  ?westbankSchema skos:inScheme emergelModules:PSWestBankRegionList .
+}
+
+CONSTRUCT {
+  
+  ?gazastripSchema skos:inScheme emergelModules:PSGazaStripRegionList .
+}
