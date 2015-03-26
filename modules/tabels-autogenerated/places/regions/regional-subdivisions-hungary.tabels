@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?region,?ISOCode,?ennote,?denote,?hunote,?sknote,?uknote,?hrnote,?shnote,?srnote,?ronote,?nuts1,?nuts2,?nuts3,?en,?de,?hr,?sh,?sk,?sl,?sr,?ro,?uk,?rmy] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?region,?ISOCode,?ennote,?denote,?hunote,?sknote,?uknote,?hrnote,?shnote,?srnote,?ronote,?nuts1,?nuts2,?nuts3,?en,?de,?hr,?sh,?sk,?sl,?sr,?ro,?uk,?rmy,?hy] IN horizontal 
     
   LET ?regionResource = resource(concat("HU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("HU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -49,6 +49,9 @@ LET ?rmyLabel = setLangTag(?rmy, "rmy")
 ;
 WHEN not matches(?nuts3,"") DO
 LET ?nuts3Res = resource(?nuts3, nuts)
+;
+WHEN not matches(?hy,"") DO
+LET ?hyLabel = setLangTag(?hy, "hy")
 }
     
 
@@ -76,7 +79,9 @@ CONSTRUCT {
                               rdfs:label "Županije u Mađarskoj"@hr ;
                               skos:prefLabel "Županije u Mađarskoj"@hr ;
                               rdfs:label "Županije u Mađarskoj"@sh ;
-                              skos:prefLabel "Županije u Mađarskoj"@sh .
+                              skos:prefLabel "Županije u Mađarskoj"@sh ;
+                              rdfs:label "Հունգարիայի վարչական բաժանում"@hy ;
+                              skos:prefLabel "Հունգարիայի վարչական բաժանում"@hy .
   
   emergelModules:HUCountyISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the counties of Hungary" ;
@@ -174,4 +179,8 @@ CONSTRUCT {
 
 CONSTRUCT {
 ?regionResource skos:prefLabel ?rmyLabel .
+}
+
+CONSTRUCT {
+?regionResource skos:prefLabel ?hyLabel .
 }
