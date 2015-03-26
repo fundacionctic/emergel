@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?GUSCode,?region,?ISOCode,?polishVoivodeshipCode,?nuts1,?nuts2,?altLabel,?csb_label,?cs_label,?de_label,?en_label,?he_label,?lt_label,?sk_label,?ru_label,?rue_label,?uk_label,?yi_label,?FIPSCode,?szl,?sv_label,?da_label] IN horizontal 
+    MATCH [?regionCode,?GUSCode,?region,?ISOCode,?polishVoivodeshipCode,?nuts1,?nuts2,?altLabel,?csb_label,?cs_label,?de_label,?en_label,?he_label,?lt_label,?sk_label,?ru_label,?rue_label,?uk_label,?yi_label,?FIPSCode,?szl,?sv_label,?da_label,?hy_label] IN horizontal 
     
   LET ?regionResource = resource(concat("PL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -43,6 +43,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ruLangLabel = setLangTag(?ru_label, "ru")
   LET ?rueLangLabel = setLangTag(?rue_label, "rue")
   LET ?yiLangLabel = setLangTag(?yi_label, "yi")
+  LET ?hyLangLabel = setLangTag(?hy_label, "hy")
 
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
@@ -84,7 +85,9 @@ CONSTRUCT {
                               rdfs:label "Polens administrativa indelning: provinser (vojvodskap)"@sv ;
                               skos:prefLabel "Polens administrativa indelning: provinser (vojvodskap)"@sv ;
                               rdfs:label "Polens administrativ inddeling: voivodskaber (provinser)"@da ;
-                              skos:prefLabel "Polens administrativ inddeling: voivodskaber (provinser)"@da .
+                              skos:prefLabel "Polens administrativ inddeling: voivodskaber (provinser)"@da ;
+                              rdfs:label "Լեհաստանի վարչական բաժանում"@hy ;
+                              skos:prefLabel "Լեհաստանի վարչական բաժանում"@hy .
   
   emergelModules:PLRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the Voivodeships of Poland" ;
@@ -136,6 +139,7 @@ CONSTRUCT {
                   skos:prefLabel ?ruLangLabel ;
                   skos:prefLabel ?rueLangLabel ;
                   skos:prefLabel ?yiLangLabel ;
+                  skos:prefLabel ?hyLangLabel ;
                   skos:notation ?polishVoivodeshipCode ;
                   skos:inScheme emergelModules:PLRegionList ;
                   emergel:hasCode ?regionCodeResource ;

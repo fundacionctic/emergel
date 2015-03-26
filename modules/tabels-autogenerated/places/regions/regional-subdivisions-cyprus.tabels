@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?altlabel,?trlabel,?traltlabel,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?altlabel,?trlabel,?traltlabel,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?hylabel] IN horizontal 
     
   LET ?regionResource = resource(concat("CY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -22,6 +22,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?trLangLabel = setLangTag(?trlabel, "tr")
   LET ?elAltLangLabel = setLangTag(?altlabel, "el-Latn")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
+  LET ?hyLangLabel = setLangTag(?hylabel, "hy")
   
   LET ?nuts1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nuts2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)   
@@ -40,7 +41,9 @@ CONSTRUCT {
                               rdfs:label "Kıbrıs Cumhuriyeti'nin bölgeleri"@tr ;
                               skos:prefLabel "Kıbrıs Cumhuriyeti'nin bölgeleri"@tr ;
                               rdfs:label "Διοικητική διαίρεση της Κύπρου"@el ;
-                              skos:prefLabel "Διοικητική διαίρεση της Κύπρου"@el .
+                              skos:prefLabel "Διοικητική διαίρεση της Κύπρου"@el ;
+                              rdfs:label "Կիպրոսի շրջաններ"@hy ;
+                              skos:prefLabel "Կիպրոսի շրջաններ"@hy .
   
   emergelModules:CYRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the regions of Cyprus" ;
@@ -72,6 +75,7 @@ CONSTRUCT {
                   skos:prefLabel ?regionLangLabel ; 
                   skos:prefLabel ?trLangLabel ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?hyLangLabel ;
                   skos:altLabel ?elAltLangLabel ;
                   skos:inScheme emergelModules:CYRegionList;
                   emergel:hasCode ?regionCodeResource ;
