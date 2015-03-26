@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altlabel1,?altlabel2,?ISOCode,?FIPSCode,?enlabel,?helabel] IN horizontal 
+    MATCH [?regionCode,?region,?altlabel1,?altlabel2,?ISOCode,?FIPSCode,?enlabel,?helabel,?hylabel,?hbolabel] IN horizontal 
     
   LET ?regionResource = resource(concat("LB_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("LB_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -22,9 +22,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?altLanglabel1 = setLangTag(?altlabel1, "ar-Latn")
   LET ?altLanglabel2 = setLangTag(?altlabel2, "ar-Latn")
   LET ?enLanglabel = setLangTag(?enlabel, "en")
-
-  WHEN not matches(?helabel,"") DO
+  LET ?hyLangLabel = setLangTag(?hylabel, "hy")
   LET ?heLangLabel = setLangTag(?helabel, "he")
+
+
+  WHEN not matches(?hbolabel,"") DO
+  LET ?hboLangLabel = setLangTag(?hbolabel, "hbo")
 
 CONSTRUCT {
   
@@ -64,6 +67,8 @@ CONSTRUCT {
                   rdfs:label ?region ;
                   skos:prefLabel ?region ;
                   skos:prefLabel ?enLanglabel ;
+                  skos:prefLabel ?hyLanglabel ;
+                  skos:prefLabel ?heLanglabel ;
                   skos:altLabel ?altLanglabel2 ; 
                   skos:altLabel ?altLanglabel1 ; 
                   skos:inScheme emergelModules:LBGovernorateList;
@@ -87,5 +92,5 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?regionResource skos:prefLabel ?heLangLabel  .
+  ?regionResource skos:prefLabel ?hboLangLabel  .
 }
