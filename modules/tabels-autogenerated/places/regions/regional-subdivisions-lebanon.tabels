@@ -22,8 +22,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?altLanglabel1 = setLangTag(?altlabel1, "ar-Latn")
   LET ?altLanglabel2 = setLangTag(?altlabel2, "ar-Latn")
   LET ?enLanglabel = setLangTag(?enlabel, "en")
-  LET ?hyLangLabel = setLangTag(?hylabel, "hy")
-  LET ?heLangLabel = setLangTag(?helabel, "he")
+  LET ?hyLanglabel = setLangTag(?hylabel, "hy")
+  LET ?heLanglabel = setLangTag(?helabel, "he")
 
 
   WHEN not matches(?hbolabel,"") DO
