@@ -12,19 +12,24 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?Note,?gnlabel,?ISOCode,?FIPSCode,?esaltlabel,?enlabel] IN horizontal 
+    MATCH [?regionCode,?region,?esaltlabel,?esaltlabel1,?Note,?esnote,?gnnote,?ptnote,?gnlabel,?ISOCode,?FIPSCode,?tld,?enlabel,?ptlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("PY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("PY_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
+  LET ?esaltLabel = setLangTag(?esaltlabel, "es")
   LET ?gnLabel = setLangTag(?gnlabel, "gn")
   LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
   LET ?NoteLabel = setLangTag(?Note,"en")
+  LET ?esnoteLabel = setLangTag(?esnote,"es")
+  LET ?ptnoteLabel = setLangTag(?ptnote,"pt")
+  LET ?gnnoteLabel = setLangTag(?gnnote,"gn")
 
-  WHEN not matches(?esaltlabel,"") DO
-  LET ?esAltLangLabel = setLangTag(?esaltlabel, "es")
+  WHEN not matches(?esaltlabel1,"") DO
+  LET ?esalt1LangLabel = setLangTag(?esaltlabel1, "es")
     
 
 CONSTRUCT {
@@ -35,13 +40,17 @@ CONSTRUCT {
                               rdfs:label "Departamentos del Paraguay"@es ;
                               skos:prefLabel "Departamentos del Paraguay"@es ;                              
                               rdfs:label "Tetãvore Paraguái"@gn ;
-                              skos:prefLabel "Tetãvore Paraguái"@gn .
+                              skos:prefLabel "Tetãvore Paraguái"@gn ;
+                              rdfs:label "Departamentos do Paraguai"@pt ;
+                              skos:prefLabel "Departamentos do Paraguai"@pt .
   
   emergelModules:PYDepartmentsISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the departments of Paraguay"@en ;
                                    skos:prefLabel "ISO codes for the departments of Paraguay"@en ;
                                    rdfs:label "Códigos ISO de los departamentos del Paraguay"@es ;
                                    skos:prefLabel "Códigos ISO de los departamentos del Paraguay"@es ;
+                                   rdfs:label "Códigos ISO dos departamentos do Paraguai"@pt ;
+                                   skos:prefLabel "Códigos ISO dos departamentos do Paraguai"@pt ;
                                    rdfs:label "Tetãvore Paraguái - ISO 3166-2:PY"@gn ;
                                    skos:prefLabel "Tetãvore Paraguái - ISO 3166-2:PY"@gn .
   
@@ -50,6 +59,8 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the departments of Paraguay"@en ;
                                    rdfs:label "Códigos FIPS de los departamentos del Paraguay"@es ;
                                    skos:prefLabel "Códigos FIPS de los departamentos del Paraguay"@es ;
+                                   rdfs:label "Códigos FIPS dos departamentos do Paraguai"@pt ;
+                                   skos:prefLabel "Códigos FIPS dos departamentos do Paraguai"@pt ;
                                    rdfs:label "Tetãvore Paraguái - FIPS"@gn ;
                                    skos:prefLabel "Tetãvore Paraguái - FIPS"@gn .
 }
@@ -60,7 +71,11 @@ CONSTRUCT {
                   skos:prefLabel ?esLabel ;
                   skos:prefLabel ?gnLabel ;
                   skos:prefLabel ?enLabel ;
-                  skos:altLabel ?esLabel ;
+                  skos:altLabel ?esaltLabel ;
+                  skos:note ?NoteLabel ;
+                  skos:note ?esnoteLabel ;
+                  skos:note ?gnnoteLabel ;
+                  skos:note ?ptnoteLabel ;
                   skos:inScheme emergelModules:PYDepartmentsList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
@@ -81,11 +96,6 @@ CONSTRUCT {
                   emergel:codeOf ?regionResource .
 }
 
-CONSTRUCT {
-  ?regionResource skos:note ?NoteLabel .
-
-}
-
 CONSTRUCT{
-  ?regionResource skos:altLabel ?esAltLangLabel .
+  ?regionResource skos:altLabel ?esalt1LangLabel .
 }
