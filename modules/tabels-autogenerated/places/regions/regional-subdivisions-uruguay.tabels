@@ -1,0 +1,96 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/UYDepartments/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/UYDepartments/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esaltlabel,?enlabel,?delabel,?gnlabel,?Note,?esnote,?ptnote,?gnnote,?denote] IN horizontal 
+    
+  LET ?regionResource = resource(concat("UY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("UY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("UY_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?esLabel = setLangTag(?region, "es")
+  LET ?deLabel = setLangTag(?delabel, "de")
+  LET ?gnLabel = setLangTag(?gnlabel, "gn")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?NoteLabel = setLangTag(?Note,"en")
+  LET ?esnoteLabel = setLangTag(?esnote,"es")
+  LET ?ptnoteLabel = setLangTag(?ptnote,"pt")
+  LET ?gnnoteLabel = setLangTag(?gnnote,"gn")
+  LET ?denoteLabel = setLangTag(?denote,"de")
+    
+
+CONSTRUCT {
+  
+  emergelModules:UYDepartmentsList a emergelModules:Country;
+                              rdfs:label "Departments of Uruguay"@en ;
+                              skos:prefLabel "Departments of Uruguay"@en ;
+                              rdfs:label "Departamentos del Uruguay"@es ;
+                              skos:prefLabel "Departamentos del Uruguay"@es ;                              
+                              rdfs:label "Departamentos do Uruguai"@pt ;
+                              skos:prefLabel "Departamentos do Uruguai"@pt ;                              
+                              rdfs:label "Uruguayische Departamentos"@de ;
+                              skos:prefLabel "Uruguayische Departamentos"@de ;                              
+                              rdfs:label "Tetãvore Uruguái"@gn ;
+                              skos:prefLabel "Tetãvore Uruguái"@gn .
+  
+  emergelModules:UYDepartmentsISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the departments of Uruguay"@en ;
+                                   skos:prefLabel "ISO codes for the departments of Uruguay"@en ;
+                                   rdfs:label "Códigos ISO de los departamentos del Uruguay"@es ;
+                                   skos:prefLabel "Códigos ISO de los departamentos del Uruguay"@es ;
+                                   rdfs:label "Tetãvore Uruguái - ISO 3166-2:UY"@gn ;
+                                   skos:prefLabel "Tetãvore Uruguái - ISO 3166-2:UY"@gn ;
+                                   rdfs:label "Uruguayische Departamentos - ISO 3166-2:UY"@de ;
+                                   skos:prefLabel "Uruguayische Departamentos - ISO 3166-2:UY"@de .
+  
+  emergelModules:UYDepartmentsFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the departments of Uruguay"@en ;
+                                   skos:prefLabel "FIPS codes for the departments of Uruguay"@en ;
+                                   rdfs:label "Códigos FIPS de los departamentos del Uruguay"@es ;
+                                   skos:prefLabel "Códigos FIPS de los departamentos del Uruguay"@es ;
+                                   rdfs:label "Uruguayische Departamentos - FIPS"@gn ;
+                                   skos:prefLabel "Uruguayische Departamentos - FIPS"@gn .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?gnLabel ;
+                  skos:prefLabel ?deLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:altLabel ?esLabel ;
+                  skos:note ?NoteLabel ;
+                  skos:note ?esnoteLabel ;
+                  skos:note ?ptnoteLabel ;
+                  skos:note ?denoteLabel ;
+                  skos:note ?gnnoteLabel ;
+                  skos:inScheme emergelModules:UYDepartmentsList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:UYDepartmentsISOCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:UYDepartmentsFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
