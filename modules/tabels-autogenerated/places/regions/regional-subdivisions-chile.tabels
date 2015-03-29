@@ -1,0 +1,113 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/CLRegions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/CLRegions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esalt,?esalt1,?NOTATIONCode,?Note,?esnote,?denote,?en,?de] IN horizontal 
+    
+  LET ?regionResource = resource(concat("CL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("CL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("CL_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?NOTATIONCodeResource = resource(concat("CL_DIVISION_LEVEL_1_IFAM_CODE_",?NOTATIONCode),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?esLabel = setLangTag(?region, "es")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?esaltLabel = setLangTag(?esalt, "es")
+  LET ?esalt1Label = setLangTag(?esalt1, "es")
+  LET ?deLabel = setLangTag(?de, "de")
+
+  LET ?NoteLabel = setLangTag(?Note,"en")
+  LET ?esNoteLabel = setLangTag(?esnote,"es")
+  LET ?deNoteLabel = setLangTag(?denote,"de")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+    
+
+CONSTRUCT {
+  
+  emergelModules:CLRegionsList a emergelModules:Country;
+                              rdfs:label "Regions of Chile" ;
+                              skos:prefLabel "Regions of Chile" ;
+                              rdfs:label "Regions of Chile"@en ;
+                              skos:prefLabel "Regions of Chile"@en ;                             
+                              rdfs:label "Regiones de Chile"@es ;
+                              skos:prefLabel "Regiones de Chile"@es ;                            
+                              rdfs:label "Verwaltungsgliederung Chiles"@de ;
+                              skos:prefLabel "Verwaltungsgliederung Chiles"@de .
+  
+  emergelModules:CLRegionsISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the regions of Chile" ;
+                                   skos:prefLabel "ISO codes for the regions of Chile" ;
+                                   rdfs:label "ISO codes for the regions of Chile"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Chile"@en ;
+                                   rdfs:label "Códigos ISO de las regiones de Chile"@es ;
+                                   skos:prefLabel "Códigos ISO de las regiones de Chile"@es ;
+                                   dct:publisher ?ISOPublisher .
+  
+  emergelModules:CLRegionsFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Chile" ;
+                                   skos:prefLabel "FIPS codes for the regions of Chile" ;
+                                   rdfs:label "FIPS codes for the regions of Chile"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Chile"@en ;
+                                   rdfs:label "Códigos FIPS de las regiones de Chile"@es ;
+                                   skos:prefLabel "Códigos FIPS de las regiones de Chile"@es ;
+                                   dct:publisher ?FIPSPublisher . 
+
+  emergelModules:CLRegionsNOTATIONCodeList a emergelModules:Country;
+                                   rdfs:label "Roman numeral codes for the regions of Chile" ;
+                                   skos:prefLabel "Roman numeral codes for the regions of Chile" ;
+                                   rdfs:label "Roman numeral codes for the regions of Chile"@en ;
+                                   skos:prefLabel "Roman numeral codes for the regions of Chile"@en ;
+                                   rdfs:label "Códigos numerales romanos de las regiones de Chile"@es ;
+                                   skos:prefLabel "Códigos numerales romanos de las regiones de Chile"@es .    
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?esLabel ;
+                  skos:altLabel ?esaltLabel ;
+                  skos:altLabel ?esalt1Label ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?deLabel ;
+                  skos:note ?NoteLabel ;
+                  skos:note ?esNoteLabel ;
+                  skos:note ?deNoteLabel ;
+                  skos:notation ?NOTATIONCode ;
+                  skos:inScheme emergelModules:CLRegionsList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?NOTATIONCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:CLRegionsISOCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:CLRegionsFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?NOTATIONCodeResource a skos:Concept;
+                  rdfs:label ?NOTATIONCode ;
+                  skos:prefLabel ?NOTATIONCode ; 
+                  skos:inScheme emergelModules:CLRegionsNOTATIONCodeList;
+                  emergel:codeOf ?regionResource .
+}
