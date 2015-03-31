@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?enlabel,?noteen,?rulabel,?noteru,?trlabel,?hylabel,?falabel] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?enlabel,?noteen,?rulabel,?noteru,?falabel,?notefa,?trlabel,?notetr,?hylabel,?notehy,?kalabel] IN horizontal 
     
   LET ?regionResource = resource(concat("AZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -22,8 +22,18 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLanglabel = setLangTag(?enlabel, "en")
   LET ?trLanglabel = setLangTag(?trlabel, "tr")
   LET ?hyLanglabel = setLangTag(?hylabel, "hy")
+  LET ?ruLanglabel = setLangTag(?rulabel, "ru")
   LET ?faLanglabel = setLangTag(?falabel, "fa")
 
+  LET ?ennoteLabel = setLangTag(?noteen,"en")
+  LET ?runoteLabel = setLangTag(?noteru,"ru")
+  LET ?fanoteLabel = setLangTag(?notefa,"fa")
+  LET ?trnoteLabel = setLangTag(?notetr,"tr")
+  LET ?hynoteLabel = setLangTag(?notehy,"hy")
+
+
+  WHEN not matches(?kalabel,"") DO
+  LET ?kaLanglabel = setLangTag(?kalabel, "ka")
 
 CONSTRUCT {
   
@@ -32,32 +42,30 @@ CONSTRUCT {
                               skos:prefLabel "Administrative divisions of Azerbaijan: autonomous republic, rayons (districts) and cities" ;
                               rdfs:label "Administrative divisions of Azerbaijan: autonomous republic, rayons (districts) and cities"@en ;
                               skos:prefLabel "Administrative divisions of Azerbaijan: autonomous republic, rayons (districts) and cities"@en ;
-                              rdfs:label "محافظات سوريا"@ar ;
-                              skos:prefLabel "محافظات سوريا"@ar ;
-                              rdfs:label "Suriye'nin illeri"@tr ;
-                              skos:prefLabel "Suriye'nin illeri"@tr ;
+                              rdfs:label "Azerbaycan'ın idari yapılanması"@tr ;
+                              skos:prefLabel "Azerbaycan'ın idari yapılanması"@tr ;
                               rdfs:label "بخش‌های جمهوری آذربایجان"@fa ;
                               skos:prefLabel "بخش‌های جمهوری آذربایجان"@fa ;
                               rdfs:label "Azərbaycanın şəhər və rayonları"@az ;
                               skos:prefLabel "Azərbaycanın şəhər və rayonları"@az ;
                               rdfs:label "Սիրիայի մարզեր"@hy ;
                               skos:prefLabel "Սիրիայի մարզեր"@hy ;
-                              rdfs:label "mhafzat swrya"@ar-Latn ;
-                              skos:prefLabel "mhafzat swrya"@ar-Latn .
+                              rdfs:label "Административно-территориальное деление Азербайджана"@ru ;
+                              skos:prefLabel "Административно-территориальное деление Азербайджана"@ru .
   
   emergelModules:AZDistrictISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the districts and cities of Azerbaijan" ;
                                    skos:prefLabel "ISO codes for the districts and cities of Azerbaijan" ;
                                    rdfs:label "ISO codes for the districts and cities of Azerbaijan"@en ;
                                    skos:prefLabel "ISO codes for the districts and cities of Azerbaijan"@en ;
-                                   rdfs:label "ISO 3166-2:AZ - محافظات سوريا"@ar ;
-                                   skos:prefLabel "ISO 3166-2:AZ - محافظات سوريا"@ar ;
                                    rdfs:label "ISO 3166-2:AZ - بخش‌های جمهوری آذربایجان"@fa ;
                                    skos:prefLabel "ISO 3166-2:AZ - بخش‌های جمهوری آذربایجان"@fa ;
-                                   rdfs:label "ISO 3166-2:AZ - מחוזות סוריה"@he ;
-                                   skos:prefLabel "ISO 3166-2:AZ - מחוזות סוריה"@he ;
-                                   rdfs:label "ISO 3166-2:AZ - mhafzat swrya"@ar-Latn ;
-                                   skos:prefLabel "ISO 3166-2:AZ - mhafzat swrya"@ar-Latn ;
+                                   rdfs:label "ISO 3166-2:AZ - Административно-территориальное деление Азербайджана"@ru ;
+                                   skos:prefLabel "ISO 3166-2:AZ - Административно-территориальное деление Азербайджана"@ru ;
+                                   rdfs:label "ISO 3166-2:AZ - Azərbaycanın şəhər və rayonları"@az ;
+                                   skos:prefLabel "ISO 3166-2:AZ - Azərbaycanın şəhər və rayonları"@az ;
+                                   rdfs:label "ISO 3166-2:AZ - Azerbaycan'ın idari yapılanması"@tr ;
+                                   skos:prefLabel "ISO 3166-2:AZ - Azerbaycan'ın idari yapılanması"@tr ;
                                    rdfs:label "ISO 3166-2:AZ - Սիրիայի մարզեր"@hy ;
                                    skos:prefLabel "ISO 3166-2:AZ - Սիրիայի մարզերה"@hy .
 
@@ -66,14 +74,14 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the districts and cities of Azerbaijan" ;
                                    rdfs:label "FIPS codes for the districts and cities of Azerbaijan"@en ;
                                    skos:prefLabel "FIPS codes for the districts and cities of Azerbaijan"@en ;
-                                   rdfs:label "FIPS - محافظات سوريا"@ar ;
-                                   skos:prefLabel "FIPS - محافظات سوريا"@ar ;
                                    rdfs:label "FIPS - بخش‌های جمهوری آذربایجان"@fa ;
                                    skos:prefLabel "FIPS - بخش‌های جمهوری آذربایجان"@fa ;
-                                   rdfs:label "FIPS - מחוזות סוריה"@he ;
-                                   skos:prefLabel "FIPS - מחוזות סוריה"@he ;
-                                   rdfs:label "FIPS - wlayat twns"@ar-Latn ;
-                                   skos:prefLabel "FIPS - wlayat twns"@ar-Latn ;
+                                   rdfs:label "FIPS - Административно-территориальное деление Азербайджана"@ru ;
+                                   skos:prefLabel "FIPS - Административно-территориальное деление Азербайджана"@ru ;
+                                   rdfs:label "FIPS - Azərbaycanın şəhər və rayonları"@az ;
+                                   skos:prefLabel "FIPS - Azərbaycanın şəhər və rayonları"@az ;
+                                   rdfs:label "FIPS - Azerbaycan'ın idari yapılanması"@tr ;
+                                   skos:prefLabel "FIPS - Azerbaycan'ın idari yapılanması"@tr ;
                                    rdfs:label "FIPS - Սիրիայի մարզեր"@hy ;
                                    skos:prefLabel "FIPS - Սիրիայի մարզեր"@hy .
 
@@ -84,10 +92,16 @@ CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
                   skos:prefLabel ?region ;
-                  skos:prefLabel ?faLanglabel ;
                   skos:prefLabel ?enLanglabel ;
                   skos:prefLabel ?trLanglabel ;
+                  skos:prefLabel ?ruLanglabel ;
                   skos:prefLabel ?hyLanglabel ;
+                  skos:prefLabel ?faLanglabel ;
+                  skos:note ?ennoteLabel ;
+                  skos:note ?runoteLabel ;
+                  skos:note ?fanoteLabel ;
+                  skos:note ?trnoteLabel ;
+                  skos:note ?hynoteLabel ;
                   skos:inScheme emergelModules:AZDistrictList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
@@ -106,4 +120,8 @@ CONSTRUCT {
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:AZDistrictFIPSCodeList;
                   emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?kaLanglabel .
 }
