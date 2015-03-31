@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?region,?ennote,?esnote,?frnote,?ptnote,?qunote,?ISOCode,?en,?fr,?guc,?pt,?qu,?capital,?capitalCode] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?region,?esalt,?ennote,?esnote,?frnote,?ptnote,?qunote,?ISOCode,?en,?fr,?guc,?pt,?qu,?capital,?capitalCode] IN horizontal 
     
   LET ?regionResource = resource(concat("CO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -25,6 +25,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ptLabel = setLangTag(?pt, "pt")
   LET ?frLabel = setLangTag(?fr, "fr")
   LET ?enLabel = setLangTag(?en, "en")
+  LET ?esaltLabel = setLangTag(?esalt, "es")
   LET ?quLabel = setLangTag(?qu, "qu")
   LET ?enNoteLabel = setLangTag(?ennote,"en")
   LET ?esNoteLabel = setLangTag(?esnote,"es")
@@ -86,6 +87,7 @@ CONSTRUCT {
                   rdfs:label ?region ;
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?esLabel ;
+                  skos:altLabel ?esaltLabel ;
                   skos:prefLabel ?frLabel ;
                   skos:prefLabel ?ptLabel ;
                   skos:prefLabel ?enLabel ;
