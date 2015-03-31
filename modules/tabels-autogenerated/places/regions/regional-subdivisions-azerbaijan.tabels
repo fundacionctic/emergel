@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?enlabel,?noteen,?rulabel,?noteru,?falabel,?notefa,?trlabel,?notetr,?hylabel,?notehy,?kalabel] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?enlabel,?noteen,?rulabel,?noteru,?falabel,?notefa,?trlabel,?notetr,?hylabel,?notehy,?kalabel,?kalatlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("AZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -31,9 +31,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?trnoteLabel = setLangTag(?notetr,"tr")
   LET ?hynoteLabel = setLangTag(?notehy,"hy")
 
-
+{
   WHEN not matches(?kalabel,"") DO
   LET ?kaLanglabel = setLangTag(?kalabel, "ka")
+  ;
+  WHEN not matches(?kalatlabel,"") DO
+  LET ?kalatLanglabel = setLangTag(?kalatlabel, "ka")
+}
 
 CONSTRUCT {
   
@@ -124,4 +128,8 @@ CONSTRUCT {
 
 CONSTRUCT{
   ?regionResource skos:prefLabel ?kaLanglabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?kalatLanglabel .
 }
