@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?en,?esalt,?qu,?ay,?gn,?pt] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?en,?esalt,?qu,?ay,?gn,?pt,?Note,?esnote,?gnnote,?aynote,?qunote,?ptnote] IN horizontal 
     
   LET ?regionResource = resource(concat("BO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -29,8 +29,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?NoteLabel = setLangTag(?Note,"en")
   LET ?esNoteLabel = setLangTag(?esnote,"es")
   LET ?gnNoteLabel = setLangTag(?gnnote,"gn")
-  LET ?frNoteLabel = setLangTag(?frnote,"fr")
-  LET ?deNoteLabel = setLangTag(?denote,"de")
+  LET ?ayNoteLabel = setLangTag(?aynote,"ay")
+  LET ?quNoteLabel = setLangTag(?qunote,"qu")
   LET ?ptNoteLabel = setLangTag(?ptnote,"pt")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
@@ -89,9 +89,9 @@ CONSTRUCT {
                   skos:note ?NoteLabel ;
                   skos:note ?esNoteLabel ;
                   skos:note ?gnNoteLabel ;
-                  skos:note ?frNoteLabel ;
+                  skos:note ?ayNoteLabel ;
                   skos:note ?ptNoteLabel ;
-                  skos:note ?deNoteLabel ;
+                  skos:note ?quNoteLabel ;
                   skos:inScheme emergelModules:BODepartmentList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
