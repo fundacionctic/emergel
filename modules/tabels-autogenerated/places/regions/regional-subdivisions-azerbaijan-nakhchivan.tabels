@@ -1,0 +1,128 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsAZNX/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsAZNX/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?ISOsubdivisionCode,?region,?enlabel,?noteen,?rulabel,?noteru,?falabel,?notefa,?trlabel,?notetr,?hylabel,?notehy,?kalabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("AZ_DIVISION_LEVEL_2_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("AZ_DIVISION_LEVEL_2_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("AZ_DIVISION_LEVEL_2_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?regionSupResource = resource(concat("AZ_DIVISION_LEVEL_1_",replace(?ISOsubdivisionCode,"-","_")),emergelModules)
+  LET ?region = setLangTag(?region, "az")
+  LET ?enLanglabel = setLangTag(?enlabel, "en")
+  LET ?trLanglabel = setLangTag(?trlabel, "tr")
+  LET ?hyLanglabel = setLangTag(?hylabel, "hy")
+  LET ?ruLanglabel = setLangTag(?rulabel, "ru")
+  LET ?faLanglabel = setLangTag(?falabel, "fa")
+
+  LET ?ennoteLabel = setLangTag(?noteen,"en")
+  LET ?runoteLabel = setLangTag(?noteru,"ru")
+  LET ?fanoteLabel = setLangTag(?notefa,"fa")
+  LET ?trnoteLabel = setLangTag(?notetr,"tr")
+  LET ?hynoteLabel = setLangTag(?notehy,"hy")
+
+
+  WHEN not matches(?kalabel,"") DO
+  LET ?kaLanglabel = setLangTag(?kalabel, "ka")
+
+CONSTRUCT {
+  
+  emergelModules:AZ_NXDistrictList a emergelModules:Country;
+                              rdfs:label "Administrative divisions of the Nakhchivan Republic" ;
+                              skos:prefLabel "Administrative divisions of the Nakhchivan Republic" ;
+                              rdfs:label "Administrative divisions of the Nakhchivan Republic"@en ;
+                              skos:prefLabel "Administrative divisions of the Nakhchivan Republic"@en ;
+                              rdfs:label "Azerbaycan'ın idari yapılanması: Nahçıvan Özerk Cumhuriyeti"@tr ;
+                              skos:prefLabel "Azerbaycan'ın idari yapılanması: Nahçıvan Özerk Cumhuriyeti"@tr ;
+                              rdfs:label "جمهوری خودمختار نخجوان :بخش‌های جمهوری آذربایجان"@fa ;
+                              skos:prefLabel "جمهوری خودمختار نخجوان :بخش‌های جمهوری آذربایجان"@fa ;
+                              rdfs:label "Azərbaycanın şəhər və rayonları: Naxçıvan Muxtar Respublikası"@az ;
+                              skos:prefLabel "Azərbaycanın şəhər və rayonları: Naxçıvan Muxtar Respublikası"@az ;
+                              rdfs:label "Սիրիայի մարզեր: Նախիջևանի Ինքնավար Հանրապետություն"@hy ;
+                              skos:prefLabel "Սիրիայի մարզեր: Նախիջևանի Ինքնավար Հանրապետություն"@hy ;
+                              rdfs:label "Административно-территориальное деление Азербайджана: Нахичеванская Автономная Республика"@ru ;
+                              skos:prefLabel "Административно-территориальное деление Азербайджана: Нахичеванская Автономная Республика"@ru .
+  
+  emergelModules:AZ_NXDistrictISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the districts and cities of the Nakhchivan Republic" ;
+                                   skos:prefLabel "ISO codes for the districts and cities of the Nakhchivan Republic" ;
+                                   rdfs:label "ISO codes for the districts and cities of the Nakhchivan Republic"@en ;
+                                   skos:prefLabel "ISO codes for the districts and cities of the Nakhchivan Republic"@en ;
+                                   rdfs:label "ISO 3166-2:AZ - جمهوری خودمختار نخجوان :بخش‌های جمهوری آذربایجان"@fa ;
+                                   skos:prefLabel "ISO 3166-2:AZ - جمهوری خودمختار نخجوان :بخش‌های جمهوری آذربایجان"@fa ;
+                                   rdfs:label "ISO 3166-2:AZ - Административно-территориальное деление Азербайджана: Нахичеванская Автономная Республика"@ru ;
+                                   skos:prefLabel "ISO 3166-2:AZ - Административно-территориальное деление Азербайджана: Нахичеванская Автономная Республика"@ru ;
+                                   rdfs:label "ISO 3166-2:AZ - Azərbaycanın şəhər və rayonları: Naxçıvan Muxtar Respublikası"@az ;
+                                   skos:prefLabel "ISO 3166-2:AZ - Azərbaycanın şəhər və rayonları: Naxçıvan Muxtar Respublikası"@az ;
+                                   rdfs:label "ISO 3166-2:AZ - Azerbaycan'ın idari yapılanması: Nahçıvan Özerk Cumhuriyeti"@tr ;
+                                   skos:prefLabel "ISO 3166-2:AZ - Azerbaycan'ın idari yapılanması: Nahçıvan Özerk Cumhuriyeti"@tr ;
+                                   rdfs:label "ISO 3166-2:AZ - Սիրիայի մարզեր: Նախիջևանի Ինքնավար Հանրապետություն"@hy ;
+                                   skos:prefLabel "ISO 3166-2:AZ - Սիրիայի մարզեր: Նախիջևանի Ինքնավար Հանրապետություն"@hy .
+
+  emergelModules:AZ_NXDistrictFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the districts and cities of the Nakhchivan Republic" ;
+                                   skos:prefLabel "FIPS codes for the districts and cities of the Nakhchivan Republic" ;
+                                   rdfs:label "FIPS codes for the districts and cities of the Nakhchivan Republic"@en ;
+                                   skos:prefLabel "FIPS codes for the districts and cities of the Nakhchivan Republic"@en ;
+                                   rdfs:label "FIPS - جمهوری خودمختار نخجوان :بخش‌های جمهوری آذربایجان"@fa ;
+                                   skos:prefLabel "FIPS - جمهوری خودمختار نخجوان :بخش‌های جمهوری آذربایجان"@fa ;
+                                   rdfs:label "FIPS - Административно-территориальное деление Азербайджана: Нахичеванская Автономная Республика"@ru ;
+                                   skos:prefLabel "FIPS - Административно-территориальное деление Азербайджана: Нахичеванская Автономная Республика"@ru ;
+                                   rdfs:label "FIPS - Azərbaycanın şəhər və rayonları: Naxçıvan Muxtar Respublikası"@az ;
+                                   skos:prefLabel "FIPS - Azərbaycanın şəhər və rayonları: Naxçıvan Muxtar Respublikası"@az ;
+                                   rdfs:label "FIPS - Azerbaycan'ın idari yapılanması: Nahçıvan Özerk Cumhuriyeti"@tr ;
+                                   skos:prefLabel "FIPS - Azerbaycan'ın idari yapılanması: Nahçıvan Özerk Cumhuriyeti"@tr ;
+                                   rdfs:label "FIPS - Սիրիայի մարզեր: Նախիջևանի Ինքնավար Հանրապետություն"@hy ;
+                                   skos:prefLabel "FIPS - Սիրիայի մարզեր: Նախիջևանի Ինքնավար Հանրապետություն"@hy .
+
+}
+
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:prefLabel ?enLanglabel ;
+                  skos:prefLabel ?trLanglabel ;
+                  skos:prefLabel ?ruLanglabel ;
+                  skos:prefLabel ?hyLanglabel ;
+                  skos:prefLabel ?faLanglabel ;
+                  skos:note ?ennoteLabel ;
+                  skos:note ?runoteLabel ;
+                  skos:note ?fanoteLabel ;
+                  skos:note ?trnoteLabel ;
+                  skos:note ?hynoteLabel ;
+                  skos:inScheme emergelModules:AZ_NXDistrictList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?regionSupResource .
+  
+  ?regionSupResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:AZ_NXDistrictISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:AZ_NXDistrictFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?kaLanglabel .
+}
