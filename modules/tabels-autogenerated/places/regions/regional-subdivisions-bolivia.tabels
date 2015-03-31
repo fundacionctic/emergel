@@ -1,0 +1,114 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/BODepartments/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/BODepartments/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?en,?esalt,?qu,?ay,?gn,?pt] IN horizontal 
+    
+  LET ?regionResource = resource(concat("BO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("BO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("BO_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?esLabel = setLangTag(?region, "es")
+  LET ?gnLabel = setLangTag(?gn, "gn")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?esaltLabel = setLangTag(?esalt, "es")
+  LET ?ayLabel = setLangTag(?ay, "ay")
+  LET ?quLabel = setLangTag(?qu, "qu")
+  LET ?ptLabel = setLangTag(?pt, "pt")
+
+  LET ?NoteLabel = setLangTag(?Note,"en")
+  LET ?esNoteLabel = setLangTag(?esnote,"es")
+  LET ?gnNoteLabel = setLangTag(?gnnote,"gn")
+  LET ?frNoteLabel = setLangTag(?frnote,"fr")
+  LET ?deNoteLabel = setLangTag(?denote,"de")
+  LET ?ptNoteLabel = setLangTag(?ptnote,"pt")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:BODepartmentList a emergelModules:Country;
+                              rdfs:label "Departments of Argentina" ;
+                              skos:prefLabel "Departments of Argentina" ;
+                              rdfs:label "Departments of Argentina"@en ;
+                              skos:prefLabel "Departments of Argentina"@en ;
+                              rdfs:label "Departamentos de Argentina"@pt ;
+                              skos:prefLabel "Departamentos de Argentina"@pt ;                              
+                              rdfs:label "Argentina Tetãmininguéra"@gn ;
+                              skos:prefLabel "Argentina Tetãmininguéra"@gn ;                              
+                              rdfs:label "Departamentos de la Argentina"@es ;
+                              skos:prefLabel "Departamentos del Argentina"@es ;                              
+                              rdfs:label "Jach'a suyunaka (Wuliwya)"@ay ;
+                              skos:prefLabel "Jach'a suyunaka (Wuliwya)"@ay ;                              
+                              rdfs:label "Suyukuna (Buliwya)"@qu ;
+                              skos:prefLabel "Suyukuna (Buliwya)"@qu .
+  
+  emergelModules:BODepartmentISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the departments of Argentina" ;
+                                   skos:prefLabel "ISO codes for the departments of Argentina" ;
+                                   rdfs:label "ISO codes for the departments of Argentina"@en ;
+                                   skos:prefLabel "ISO codes for the departments of Argentina"@en ;
+                                   rdfs:label "Códigos ISO dos departamentos da Bolívia"@pt ;
+                                   skos:prefLabel "Códigos ISO dos departamentos da Bolívia"@pt ;
+                                   dct:publisher ?ISOPublisher .
+  
+  emergelModules:BODepartmentFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of Argentina" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Argentina" ;
+                                   rdfs:label "FIPS codes for the provinces of Argentina"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Argentina"@en ;
+                                   rdfs:label "Códigos FIPS dos departamentos da Bolívia"@pt ;
+                                   skos:prefLabel "Códigos FIPS dos departamentos da Bolívia"@pt ;
+                                   dct:publisher ?FIPSPublisher . 
+                            
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?gnLabel ;
+                  skos:prefLabel ?esLabel ;
+                  skos:altLabel ?esaltLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?frLabel ;
+                  skos:altLabel ?fraltLabel ;
+                  skos:prefLabel ?deLabel ;
+                  skos:note ?NoteLabel ;
+                  skos:note ?esNoteLabel ;
+                  skos:note ?gnNoteLabel ;
+                  skos:note ?frNoteLabel ;
+                  skos:note ?ptNoteLabel ;
+                  skos:note ?deNoteLabel ;
+                  skos:inScheme emergelModules:BODepartmentList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?IFAMCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:BODepartmentISOCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:BODepartmentFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
