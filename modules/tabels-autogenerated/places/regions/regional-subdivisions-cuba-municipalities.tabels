@@ -1,0 +1,67 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/CUMunicipalities/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/CUMunicipalities/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?ONECode,?ONEMUNCode,?municipality,?esalt,?en] IN horizontal 
+    
+  LET ?municipalityResource = resource(concat("CU_DIVISION_LEVEL_2_",replace(?ONEMUNCode,"[^0-9]","_")),emergelModules)
+  LET ?ONEmunicipalityCodeResource = resource(concat("CU_DIVISION_LEVEL_2_ONE_CODE_",replace(?ONEMUNCode,"[^0-9]","_")),emergelModules)
+  
+  LET ?regionResource = resource(concat("CU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+
+  LET ?esLabel = setLangTag(?municipality, "es")
+  LET ?esaltLabel = setLangTag(?esalt, "es")
+  LET ?enLabel = setLangTag(?en, "en")
+
+  LET ?ONEPublisher = resource("STANDARDIZATION_ORGANIZATION_ONE",emergelModules)
+    
+
+CONSTRUCT {
+  
+  emergelModules:CUMunicipalitiesList a emergelModules:Country;
+                              rdfs:label "Municipalities of Cuba" ;
+                              skos:prefLabel "Municipalities of Cuba" ;
+                              rdfs:label "Municipalities of Cuba"@en ;
+                              skos:prefLabel "Municipalities of Cuba"@en ;                          
+                              rdfs:label "Municipios de Cuba"@es ;
+                              skos:prefLabel "Municipios de Cuba"@es .
+
+
+  emergelModules:CUMunicipalitiesONECodeList a emergelModules:Country;
+                                   rdfs:label "ONE (Oficina Nacional de Estadísticas) codes for the municipalities of Cuba" ;
+                                   skos:prefLabel "ONE (Oficina Nacional de Estadísticas) codes for the municipalities of Cuba" ;
+                                   rdfs:label "ONE (Oficina Nacional de Estadísticas) codes for the municipalities of Cuba"@en ;
+                                   skos:prefLabel "ONE (Oficina Nacional de Estadísticas) codes for the municipalities of Cuba"@en ;
+                                   rdfs:label "Códigos ONE (Oficina Nacional de Estadísticas) de los municipios de Cuba"@es ;
+                                   skos:prefLabel "Códigos ONE (Oficina Nacional de Estadísticas) de los municipios de Cuba"@es ;
+                                   dct:publisher ?ONEPublisher .                                
+}
+
+CONSTRUCT {
+  ?municipalityResource a skos:Concept;
+                  rdfs:label ?municipality ;
+                  skos:prefLabel ?municipality ;
+                  skos:prefLabel ?enLabel ;
+                  skos:altLabel ?esaltLabel ;
+                  skos:inScheme emergelModules:CUMunicipalitiesList;
+                  emergel:hasCode ?ONEmunicipalityCodeResource ;
+                  skos:broader ?regionResource .
+  
+  ?regionResource skos:narrower ?municipalityResource .
+
+  ?ONEmunicipalityCodeResource a skos:Concept;
+                  rdfs:label ?ONEMUNCode ;
+                  skos:prefLabel ?ONEMUNCode ; 
+                  skos:inScheme emergelModules:CUMunicipalitiesONECodeList;
+                  emergel:codeOf ?municipalityResource .
+}
