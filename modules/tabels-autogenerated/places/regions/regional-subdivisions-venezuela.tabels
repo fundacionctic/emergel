@@ -1,0 +1,143 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/VEStates/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/VEStates/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?INECode,?region,?en,?esalt,?esalt1,?esalt2,?pt,?nl,?Note,?esnote,?ptnote,?nlnote] IN horizontal 
+    
+  LET ?regionResource = resource(concat("VE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("VE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("VE_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?INEVCodeResource = resource(concat("VE_DIVISION_LEVEL_1_INEV_CODE_",?INECode),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?esLabel = setLangTag(?region, "es")
+  LET ?nlLabel = setLangTag(?nl, "nl")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?esaltLabel = setLangTag(?esalt, "es")
+  LET ?ptLabel = setLangTag(?pt, "pt")
+
+  LET ?NoteLabel = setLangTag(?Note,"en")
+  LET ?esNoteLabel = setLangTag(?esnote,"es")
+  LET ?ptNoteLabel = setLangTag(?ptnote,"pt")
+  LET ?nlNoteLabel = setLangTag(?nlnote,"nl")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?INEvPublisher = resource("STANDARDIZATION_ORGANIZATION_INEV",emergelModules)
+
+{
+  WHEN not matches(?esalt1,"") DO
+  LET ?esalt1LangLabel = setLangTag(?esalt1, "es")
+  ;
+  WHEN not matches(?esalt2,"") DO
+  LET ?esalt2LangLabel = setLangTag(?esalt2, "es")
+}
+
+CONSTRUCT {
+  
+  emergelModules:VEStatesList a emergelModules:Country;
+                              rdfs:label "States of Venezuela" ;
+                              skos:prefLabel "States of Venezuela" ;
+                              rdfs:label "States of Venezuela"@en ;
+                              skos:prefLabel "States of Venezuela"@en ;
+                              rdfs:label "Estados de Venezuela"@pt ;
+                              skos:prefLabel "Estados de Venezuela"@pt ;                              
+                              rdfs:label "Staten van Venezuela"@nl ;
+                              skos:prefLabel "Staten van Venezuela"@nl ;                              
+                              rdfs:label "Estados de Venezuela"@es ;
+                              skos:prefLabel "Estados de Venezuela"@es .
+  
+  emergelModules:VEStatesISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the states of Venezuela" ;
+                                   skos:prefLabel "ISO codes for the states of Venezuela" ;
+                                   rdfs:label "ISO codes for the states of Venezuela"@en ;
+                                   skos:prefLabel "ISO codes for the states of Venezuela"@en ;
+                                   rdfs:label "Códigos ISO dos estados de Venezuela"@pt ;
+                                   skos:prefLabel "Códigos ISO dos estados de Venezuela"@pt ;
+                                   rdfs:label "Códigos ISO de los estados de Venezuela"@es ;
+                                   skos:prefLabel "Códigos ISO de los estados de Venezuela"@es ;
+                                   rdfs:label "ISO 3166-2:VE - Staten van Venezuela"@nl ;
+                                   skos:prefLabel "ISO 3166-2:VE - Staten van Venezuela"@nl ;
+                                   dct:publisher ?ISOPublisher .
+  
+  emergelModules:VEStatesFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the states of Venezuela" ;
+                                   skos:prefLabel "FIPS codes for the states of Venezuela" ;
+                                   rdfs:label "FIPS codes for the states of Venezuela"@en ;
+                                   skos:prefLabel "FIPS codes for the states of Venezuela"@en ;
+                                   rdfs:label "Códigos FIPS dos estados de Venezuela"@pt ;
+                                   skos:prefLabel "Códigos FIPS dos estados de Venezuela"@pt ;
+                                   rdfs:label "Códigos FIPS de los estados de Venezuela"@es ;
+                                   skos:prefLabel "Códigos FIPS de los estados de Venezuela"@es ;
+                                   rdfs:label "FIPS - Staten van Venezuela"@nl ;
+                                   skos:prefLabel "FIPS - Staten van Venezuela"@nl ;
+                                   dct:publisher ?FIPSPublisher . 
+
+  emergelModules:VEStatesINECodeList a emergelModules:Country;
+                                   rdfs:label "INE codes for the states of Venezuela" ;
+                                   skos:prefLabel "INE codes for the states of Venezuela" ;
+                                   rdfs:label "INE codes for the states of Venezuela"@en ;
+                                   skos:prefLabel "INE codes for the states of Venezuela"@en ;
+                                   rdfs:label "Códigos INE dos estados do Venezuela"@pt ;
+                                   skos:prefLabel "Códigos INE dos estados do Venezuela"@pt ;
+                                   rdfs:label "Códigos INE de los estados de Venezuela"@es ;
+                                   skos:prefLabel "Códigos INE de los estados de Venezuela"@es ;
+                                   dct:publisher ?INEvPublisher .                                
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?nlLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:altLabel ?esaltLabel ;
+                  skos:note ?NoteLabel ;
+                  skos:note ?esNoteLabel ;
+                  skos:note ?ptNoteLabel ;
+                  skos:note ?nlNoteLabel ;
+                  skos:inScheme emergelModules:VEStatesList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?INEVCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:VEStatesISOCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:VEStatesFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?INEVCodeResource a skos:Concept;
+                  rdfs:label ?INECode ;
+                  skos:prefLabel ?INECode ; 
+                  skos:inScheme emergelModules:VEStatesINEVCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?esalt1LangLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?esalt2LangLabel .
+}
