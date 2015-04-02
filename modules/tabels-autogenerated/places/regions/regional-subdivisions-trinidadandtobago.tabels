@@ -1,0 +1,86 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsTT/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsTT/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?es,?enalt,?noteen,?notees] IN horizontal 
+    
+  LET ?regionResource = resource(concat("TT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("TT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("TT_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+   
+  LET ?enLabel = setLangTag(?region, "en")
+
+  LET ?esLangLabel = setLangTag(?es, "es")
+  LET ?enaltLangLabel = setLangTag(?enalt, "en")
+
+  LET ?noteenLabel = setLangTag(?noteen, "en")
+  LET ?noteesLabel = setLangTag(?notees, "es")
+
+CONSTRUCT {
+  
+  emergelModules:TTRegionList a emergelModules:Country;
+                              rdfs:label "Regions of Trinidad and Tobago" ;
+                              skos:prefLabel "Regions of Trinidad and Tobago" ;
+                              rdfs:label "Regions of Trinidad and Tobago"@en ;
+                              skos:prefLabel "Regions of Trinidad and Tobago"@en ;
+                              rdfs:label "Regiones y municipalidades de Trinidad y Tobago"@es ;
+                              skos:prefLabel "Regiones y municipalidades de Trinidad y Tobago"@es .
+  
+  emergelModules:TTRegionISOCodeList a emergelModules:Country ;
+                                   rdfs:label "ISO codes for the regions of Trinidad and Tobago" ;
+                                   skos:prefLabel "ISO codes for the regions of Trinidad and Tobago" ;
+                                   rdfs:label "ISO codes for the regions of Trinidad and Tobago"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Trinidad and Tobago"@en ;
+                                   rdfs:label "Códigos ISO del las regiones y municipalidades de Trinidad y Tobago"@es ;
+                                   skos:prefLabel "Códigos ISO del las regiones y municipalidades de Trinidad y Tobago"@es .
+
+  emergelModules:TTRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Trinidad and Tobago" ;
+                                   skos:prefLabel "FIPS codes for the regions of Trinidad and Tobago" ;
+                                   rdfs:label "FIPS codes for the regions of Trinidad and Tobago"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Trinidad and Tobago"@en ;
+                                   rdfs:label "Códigos FIPS del las regiones y municipalidades de Trinidad y Tobago"@es ;
+                                   skos:prefLabel "Códigos FIPS del las regiones y municipalidades de Trinidad y Tobago"@es .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?esLangLabel ;
+                  skos:altLabel ?enaltLangLabel ;
+                  skos:note ?noteenLabel ;
+                  skos:note ?noteesLabel ;
+                  skos:inScheme emergelModules:TTRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:TTRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:TTRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
