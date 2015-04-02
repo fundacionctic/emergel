@@ -1,0 +1,109 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsGY/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsGY/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?CENCode,?ISOCode,?region,?enalt,?es,?esalt,?fr,?fralt] IN horizontal 
+    
+  LET ?regionResource = resource(concat("GY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("GY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("GY_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionCENCodeResource = resource(concat("GY_DIVISION_LEVEL_1_CEN_CODE_",replace(?CENCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+   
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?enaltLangLabel = setLangTag(?enalt, "en")
+  LET ?esLangLabel = setLangTag(?es, "es")
+  LET ?esaltLangLabel = setLangTag(?esalt, "es")
+  LET ?frLangLabel = setLangTag(?fr, "fr")
+  LET ?fraltLangLabel = setLangTag(?fralt, "fr")
+
+CONSTRUCT {
+  
+  emergelModules:GYRegionList a emergelModules:Country;
+                              rdfs:label "Regions of Guyana" ;
+                              skos:prefLabel "Regions of Guyana" ;
+                              rdfs:label "Regions of Guyana"@en ;
+                              skos:prefLabel "Regions of Guyana"@en ;
+                              rdfs:label "Regiones de Guyana"@es ;
+                              skos:prefLabel "Regiones de Guyana"@es ;
+                              rdfs:label "Régions du Guyana"@fr ;
+                              skos:prefLabel "Régions du Guyana"@fr .
+  
+  emergelModules:GYRegionISOCodeList a emergelModules:Country ;
+                                   rdfs:label "ISO codes for the regions of Guyana" ;
+                                   skos:prefLabel "ISO codes for the regions of Guyana" ;
+                                   rdfs:label "ISO codes for the regions of Guyana"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Guyana"@en ;
+                                   rdfs:label "Códigos ISO del las regiones de Guyana"@es ;
+                                   skos:prefLabel "Códigos ISO del las regiones de Guyana"@es ;
+                                   rdfs:label "Codes ISO des régions du Guyana"@fr ;
+                                   skos:prefLabel "Codes ISO des régions du Guyana"@fr .
+
+  emergelModules:GYRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Guyana" ;
+                                   skos:prefLabel "FIPS codes for the regions of Guyana" ;
+                                   rdfs:label "FIPS codes for the regions of Guyana"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Guyana"@en ;
+                                   rdfs:label "Códigos FIPS de las regiones de Guyana"@es ;
+                                   skos:prefLabel "Códigos FIPS de las regiones de Guyana"@es ;
+                                   rdfs:label "Codes FIPS des régions du Guyana"@fr ;
+                                   skos:prefLabel "Codes FIPS des régions du Guyana"@fr .
+
+  emergelModules:GYRegionCENCodeList a emergelModules:Country;
+                                   rdfs:label "Census codes for the regions of Guyana" ;
+                                   skos:prefLabel "Census codes for the regions of Guyana" ;
+                                   rdfs:label "Census codes for the regions of Guyana"@en ;
+                                   skos:prefLabel "Census codes for the regions of Guyana"@en ;
+                                   rdfs:label "Códigos del Censo de las regiones de Guyana"@es ;
+                                   skos:prefLabel "Códigos del Censo de las regiones de Guyana"@es ;
+                                   rdfs:label "Codes du census des régions du Guyana"@fr ;
+                                   skos:prefLabel "Codes du census des régions du Guyana"@fr .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?esLangLabel ;
+                  skos:prefLabel ?frLangLabel ;
+                  skos:altLabel ?enaltLangLabel ;
+                  skos:altLabel ?esaltLangLabel ;
+                  skos:altLabel ?fraltLangLabel ;
+                  skos:inScheme emergelModules:GYRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionCENCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:GYRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:GYRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionCENCodeResource a skos:Concept;
+                  rdfs:label ?CENCode ;
+                  skos:prefLabel ?CENCode ; 
+                  skos:inScheme emergelModules:GYRegionCENCodeList;
+                  emergel:codeOf ?regionResource .
+}
