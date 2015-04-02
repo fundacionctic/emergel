@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?CENCode,?ISOCode,?region,?enalt,?es,?esalt,?fr,?fralt] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?CENCode,?ISOCode,?region,?enalt,?es,?esalt,?fr,?fralt,?nl,?nlalt1,?nlalt] IN horizontal 
     
   LET ?regionResource = resource(concat("GY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -27,6 +27,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?esaltLangLabel = setLangTag(?esalt, "es")
   LET ?frLangLabel = setLangTag(?fr, "fr")
   LET ?fraltLangLabel = setLangTag(?fralt, "fr")
+  LET ?nlLangLabel = setLangTag(?nl, "nl")
+  LET ?nlaltLangLabel = setLangTag(?nlalt, "nl")
+  LET ?nlalt1LangLabel = setLangTag(?nlalt1, "nl")
 
 CONSTRUCT {
   
@@ -38,7 +41,9 @@ CONSTRUCT {
                               rdfs:label "Regiones de Guyana"@es ;
                               skos:prefLabel "Regiones de Guyana"@es ;
                               rdfs:label "Régions du Guyana"@fr ;
-                              skos:prefLabel "Régions du Guyana"@fr .
+                              skos:prefLabel "Régions du Guyana"@fr ;
+                              rdfs:label "Regio's van Guyana"@nl ;
+                              skos:prefLabel "Regio's van Guyana"@nl .
   
   emergelModules:GYRegionISOCodeList a emergelModules:Country ;
                                    rdfs:label "ISO codes for the regions of Guyana" ;
@@ -78,9 +83,12 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?esLangLabel ;
                   skos:prefLabel ?frLangLabel ;
+                  skos:prefLabel ?nlLangLabel ;
                   skos:altLabel ?enaltLangLabel ;
                   skos:altLabel ?esaltLangLabel ;
                   skos:altLabel ?fraltLangLabel ;
+                  skos:altLabel ?nlaltLangLabel ;
+                  skos:altLabel ?nlalt1LangLabel ;
                   skos:inScheme emergelModules:GYRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
