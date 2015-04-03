@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?en,?esalt,?qu,?ay,?gn,?pt,?Note,?esnote,?gnnote,?aynote,?qunote,?ptnote] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?nute1,?nute2,?ISOCode,?region,?en,?esalt,?qu,?ay,?gn,?pt,?Note,?esnote,?gnnote,?aynote,?qunote,?ptnote] IN horizontal 
     
   LET ?regionResource = resource(concat("BO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -33,8 +33,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?quNoteLabel = setLangTag(?qunote,"qu")
   LET ?ptNoteLabel = setLangTag(?ptnote,"pt")
 
+  LET ?nute1Res = resource(concat("NUTE1_CODE_LIST_",?nute1), emergelModules)
+  LET ?nute2Res = resource(concat("NUTE2_CODE_LIST_",?nute2), emergelModules)
+
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?CANPublisher = resource("STANDARDIZATION_ORGANIZATION_CAN",emergelModules)
 
 CONSTRUCT {
   
@@ -63,6 +67,12 @@ CONSTRUCT {
                                    skos:prefLabel "Códigos ISO dos departamentos da Bolívia"@pt ;
                                    rdfs:label "Códigos ISO de los departamentos de Bolivia"@es ;
                                    skos:prefLabel "Códigos ISO de los departamentos de Bolivia"@es ;
+                                   rdfs:label "ISO_3166-2:BO - Jach'a suyunaka (Wuliwya)"@ay ;
+                                   skos:prefLabel "ISO_3166-2:BO - Jach'a suyunaka (Wuliwya)"@ay ;
+                                   rdfs:label "ISO_3166-2:BO - Volívia Tetãmininguéra"@gn ;
+                                   skos:prefLabel "ISO_3166-2:BO - Volívia Tetãmininguéra"@gn ;
+                                   rdfs:label "ISO_3166-2:BO - Suyukuna (Buliwya)"@qu ;
+                                   skos:prefLabel "ISO_3166-2:BO - Suyukuna (Buliwya)"@qu ;
                                    dct:publisher ?ISOPublisher .
   
   emergelModules:BODepartmentFIPSCodeList a emergelModules:Country;
@@ -74,8 +84,33 @@ CONSTRUCT {
                                    skos:prefLabel "Códigos FIPS dos departamentos da Bolívia"@pt ;
                                    rdfs:label "Códigos FIPS de los departamentos de Bolivia"@es ;
                                    skos:prefLabel "Códigos FIPS de los departamentos de Bolivia"@es ;
-                                   dct:publisher ?FIPSPublisher . 
-                            
+                                   rdfs:label "FIPS - Jach'a suyunaka (Wuliwya)"@ay ;
+                                   skos:prefLabel "FIPS - Jach'a suyunaka (Wuliwya)"@ay ;
+                                   rdfs:label "FIPS - Volívia Tetãmininguéra"@gn ;
+                                   skos:prefLabel "FIPS - Volívia Tetãmininguéra"@gn ;
+                                   rdfs:label "FIPS - Suyukuna (Buliwya)"@qu ;
+                                   skos:prefLabel "FIPS - Suyukuna (Buliwya)"@qu ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:NUTE1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTE ANDINA) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTE ANDINA) level 1 codes"@en ;
+                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 1"@es ;
+                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 1"@es ;
+                                   dct:publisher ?CANPublisher .
+
+  emergelModules:NUTE2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTE ANDINA) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTE ANDINA) level 2 codes"@en ;
+                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 2"@es ;
+                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 2"@es ;
+                                   rdfs:label "NUTE-2 - Wuliwya: Jach'a suyunaka"@ay ;
+                                   skos:prefLabel "NUTE-2 - Wuliwya: Jach'a suyunaka"@ay ;
+                                   rdfs:label "NUTE-2 - Volívia Tetãmininguéra"@gn ;
+                                   skos:prefLabel "NUTE-2 - Volívia Tetãmininguéra"@gn ;
+                                   rdfs:label "NUTE-2 - Buliwya: Suyukuna"@qu ;
+                                   skos:prefLabel "NUTE-2 - Buliwya: Suyukuna"@qu ;
+                                   dct:publisher ?CANPublisher .                  
 }
 
 CONSTRUCT {
@@ -98,7 +133,16 @@ CONSTRUCT {
                   skos:inScheme emergelModules:BODepartmentList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?nute2Res ;
                   skos:broader ?ISOResource .
+  
+  ?nute2Res a skos:Concept;
+           skos:inScheme emergelModules:NUTE2CodeList ;
+           skos:broader ?nute1Res .
+
+  ?nute1Res a skos:Concept;
+           skos:inScheme emergelModules:NUTE1CodeList ;
+           skos:narrower ?nute2Res .
   
   ?ISOResource skos:narrower ?regionResource .
   
