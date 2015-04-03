@@ -19,6 +19,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionFIPSCodeResource = resource(concat("JM_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?regionPCCodeResource = resource(concat("JM_DIVISION_LEVEL_1_PC_CODE_",replace(?PCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?jamCountryLabel = setLangTag("Jamaica", "jam")
+    LET ?arwCountryLabel = setLangTag("Xaymaca", "arw")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
@@ -88,7 +91,9 @@ CONSTRUCT {
                   skos:inScheme emergelModules:JMRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
   
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?arwCountryLabel ;
+               skos:prefLabel ?jamCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
