@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?qulabel,?ISOCode,?FIPSCode,?enlabel] IN horizontal 
+    MATCH [?regionCode,?region,?qulabel,?ISOCode,?FIPSCode,?enlabel,?esalt,?nute1,?nute2] IN horizontal 
     
   LET ?regionResource = resource(concat("EC_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("EC_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -21,6 +21,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?quLabel = setLangTag(?qulabel, "qu")
   LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?esaltLabel = setLangTag(?esalt, "es")
+
+  LET ?nute1Res = resource(concat("NUTE1_CODE_LIST_",?nute1), emergelModules)
+  LET ?nute2Res = resource(concat("NUTE2_CODE_LIST_",?nute2), emergelModules)
+
+  LET ?CANPublisher = resource("STANDARDIZATION_ORGANIZATION_CAN",emergelModules)
     
 
 CONSTRUCT {
@@ -48,6 +54,20 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the provinces of Ecuador"@en ;
                                    rdfs:label "Códigos FIPS de las provincias del Ecuador"@es ;
                                    skos:prefLabel "Códigos FIPS de las provincias del Ecuador"@es .
+
+  emergelModules:NUTE1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 1 codes"@en ;
+                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 1"@es ;
+                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 1"@es ;
+                                   dct:publisher ?CANPublisher .
+
+  emergelModules:NUTE2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 2 codes"@en ;
+                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 2"@es ;
+                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 2"@es ;
+                                   dct:publisher ?CANPublisher .  
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -56,11 +76,20 @@ CONSTRUCT {
                   skos:prefLabel ?esLabel ;
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?quLabel ;
-                  skos:altLabel ?esLabel ;
+                  skos:altLabel ?esaltLabel ;
                   skos:inScheme emergelModules:ECProvincesList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?nute2Res ;
                   skos:broader ?ISOResource .
+  
+  ?nute2Res a skos:Concept;
+           skos:inScheme emergelModules:NUTE2CodeList ;
+           skos:broader ?nute1Res .
+
+  ?nute1Res a skos:Concept;
+           skos:inScheme emergelModules:NUTE1CodeList ;
+           skos:narrower ?nute2Res .
   
   ?ISOResource skos:narrower ?regionResource .
   
