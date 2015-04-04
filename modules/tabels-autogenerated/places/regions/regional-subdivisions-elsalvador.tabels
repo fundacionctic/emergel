@@ -1,0 +1,82 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/SVDepartments/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/SVDepartments/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esalt,?en,?hasc] IN horizontal 
+    
+  LET ?regionResource = resource(concat("SV_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("SV_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("SV_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?esLabel = setLangTag(?region, "es")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?esaltLabel = setLangTag(?esalt, "es")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:SVDepartmentList a emergelModules:Country;
+                              rdfs:label "Departments of El Salvador" ;
+                              skos:prefLabel "Departments of El Salvador" ;
+                              rdfs:label "Departments of El Salvador"@en ;
+                              skos:prefLabel "Departments of El Salvador"@en ;                              
+                              rdfs:label "Departamentos de El Salvador"@es ;
+                              skos:prefLabel "Departamentos El Salvador"@es .
+  
+  emergelModules:SVDepartmentISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the departments of El Salvador" ;
+                                   skos:prefLabel "ISO codes for the departments of El Salvador" ;
+                                   rdfs:label "ISO codes for the departments of El Salvador"@en ;
+                                   skos:prefLabel "ISO codes for the departments of El Salvador"@en ;
+                                   rdfs:label "Códigos ISO de los departamentos de El Salvador"@es ;
+                                   skos:prefLabel "Códigos ISO de los departamentos de El Salvador"@es ;
+                                   dct:publisher ?ISOPublisher .
+  
+  emergelModules:SVDepartmentFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of El Salvador" ;
+                                   skos:prefLabel "FIPS codes for the provinces of El Salvador" ;
+                                   rdfs:label "FIPS codes for the provinces of El Salvador"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of El Salvador"@en ;
+                                   rdfs:label "Códigos FIPS de los departamentos de El Salvador"@es ;
+                                   skos:prefLabel "Códigos FIPS de los departamentos de El Salvador"@es ;
+                                   dct:publisher ?FIPSPublisher .
+                
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:altLabel ?esaltLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:inScheme emergelModules:SVDepartmentList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:SVDepartmentISOCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:SVDepartmentFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
