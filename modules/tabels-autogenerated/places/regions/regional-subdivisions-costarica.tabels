@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esalt,?en,?hasc] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esalt,?en,?nah,?hasc] IN horizontal 
     
   LET ?regionResource = resource(concat("CR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -20,6 +20,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?enLabel = setLangTag(?en, "en")
+  LET ?nahLabel = setLangTag(?nah, "nah")
   LET ?esaltLabel = setLangTag(?esalt, "es")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
@@ -33,7 +34,9 @@ CONSTRUCT {
                               rdfs:label "Provinces of Costa Rica"@en ;
                               skos:prefLabel "Provinces of Costa Rica"@en ;                            
                               rdfs:label "Provincias de Costa Rica"@es ;
-                              skos:prefLabel "Provincias de Costa Rica"@es .
+                              skos:prefLabel "Provincias de Costa Rica"@es ;                            
+                              rdfs:label "Costa Rica īxeliuhca"@nah ;
+                              skos:prefLabel "Costa Rica īxeliuhca"@nah .
   
   emergelModules:CRProvincesISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Costa Rica" ;
@@ -42,6 +45,8 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the provinces of Costa Rica"@en ;
                                    rdfs:label "Códigos ISO de las provincias de Costa Rica"@es ;
                                    skos:prefLabel "Códigos ISO de las provincias de Costa Rica"@es ;
+                                   rdfs:label "ISO 3166-2:CR - Costa Rica īxeliuhca"@nah ;
+                                   skos:prefLabel "ISO 3166-2:CR - Costa Rica īxeliuhca"@nah ;
                                    dct:publisher ?ISOPublisher .
   
   emergelModules:CRProvincesFIPSCodeList a emergelModules:Country;
@@ -51,6 +56,8 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the provinces of Costa Rica"@en ;
                                    rdfs:label "Códigos FIPS de las provincias de Costa Rica"@es ;
                                    skos:prefLabel "Códigos FIPS de las provincias de Costa Rica"@es ;
+                                   rdfs:label "FIPS: Costa Rica īxeliuhca"@nah ;
+                                   skos:prefLabel "FIPS: Costa Rica īxeliuhca"@nah ;
                                    dct:publisher ?FIPSPublisher .                             
 }
 
@@ -60,6 +67,7 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:altLabel ?esaltLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?nahLabel ;
                   skos:inScheme emergelModules:CRProvincesList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
