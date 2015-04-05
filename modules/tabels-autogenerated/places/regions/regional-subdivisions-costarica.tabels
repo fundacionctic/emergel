@@ -1,0 +1,81 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/CRProvinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/CRProvinces/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esalt,?en,?hasc] IN horizontal 
+    
+  LET ?regionResource = resource(concat("CR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("CR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("CR_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?esLabel = setLangTag(?region, "es")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?esaltLabel = setLangTag(?esalt, "es")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:CRProvincesList a emergelModules:Country;
+                              rdfs:label "Provinces of Costa Rica" ;
+                              skos:prefLabel "Provinces of Costa Rica" ;
+                              rdfs:label "Provinces of Costa Rica"@en ;
+                              skos:prefLabel "Provinces of Costa Rica"@en ;                            
+                              rdfs:label "Provincias de Costa Rica"@es ;
+                              skos:prefLabel "Provincias de Costa Rica"@es .
+  
+  emergelModules:CRProvincesISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of Costa Rica" ;
+                                   skos:prefLabel "ISO codes for the provinces of Costa Rica" ;
+                                   rdfs:label "ISO codes for the provinces of Costa Rica"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Costa Rica"@en ;
+                                   rdfs:label "Códigos ISO de las provincias de Costa Rica"@es ;
+                                   skos:prefLabel "Códigos ISO de las provincias de Costa Rica"@es ;
+                                   dct:publisher ?ISOPublisher .
+  
+  emergelModules:CRProvincesFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of Costa Rica" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Costa Rica" ;
+                                   rdfs:label "FIPS codes for the provinces of Costa Rica"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Costa Rica"@en ;
+                                   rdfs:label "Códigos FIPS de las provincias de Costa Rica"@es ;
+                                   skos:prefLabel "Códigos FIPS de las provincias de Costa Rica"@es ;
+                                   dct:publisher ?FIPSPublisher .                             
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:altLabel ?esaltLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:inScheme emergelModules:CRProvincesList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:CRProvincesISOCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:CRProvincesFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
