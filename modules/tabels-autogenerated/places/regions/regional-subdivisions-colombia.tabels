@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?region,?esalt,?ennote,?esnote,?frnote,?ptnote,?qunote,?ISOCode,?en,?fr,?guc,?pt,?qu,?capital,?capitalCode] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?nute1,?nute2,?region,?esalt,?ennote,?esnote,?frnote,?ptnote,?qunote,?ISOCode,?en,?fr,?guc,?pt,?qu,?capital,?capitalCode] IN horizontal 
     
   LET ?regionResource = resource(concat("CO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -33,6 +33,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ptNoteLabel = setLangTag(?ptnote,"pt")
   LET ?quNoteLabel = setLangTag(?qunote,"qu")
 
+  LET ?nute1Res = resource(concat("NUTE1_CODE_LIST_",?nute1), emergelModules)
+  LET ?nute2Res = resource(concat("NUTE2_CODE_LIST_",?nute2), emergelModules)
+
 {
   WHEN not matches(?capitalCode,"") do
    LET ?capitalResource = resource(concat("CO_PLACE_",replace(?capitalCode," ","_")),emergelModules)
@@ -41,6 +44,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   WHEN not matches(?guc,"") DO
   LET ?gucLangLabel = setLangTag(?guc, "guc") 
 }
+
+LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+LET ?CANPublisher = resource("STANDARDIZATION_ORGANIZATION_CAN",emergelModules)
+LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
     
 
 CONSTRUCT {
@@ -61,25 +69,47 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the departments of Colombia"@en ;
                                    skos:prefLabel "ISO codes for the departments of Colombia"@en ;
                                    rdfs:label "Códigos ISO de los departamentos de Colombia"@es ;
-                                   skos:prefLabel "Códigos ISO de los departamentos de Colombia"@es .
+                                   skos:prefLabel "Códigos ISO de los departamentos de Colombia"@es ;
+                                   dct:publisher ?ISOPublisher .
   
   emergelModules:CODepartmentsFIPSCodeList a emergelModules:Country ;
                                    rdfs:label "FIPS codes for the departments of Colombia"@en ;
                                    skos:prefLabel "FIPS codes for the departments of Colombia"@en ;
                                    rdfs:label "Códigos FIPS de los departamentos de Colombia"@es ;
-                                   skos:prefLabel "Códigos FIPS de los departamentos de Colombia"@es .
+                                   skos:prefLabel "Códigos FIPS de los departamentos de Colombia"@es ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:COPlacesList a emergelModules:Country;
                                    rdfs:label "Places in Colombia"@en ;
-                                   skos:prefLabel "Places in Colombia"@en .
+                                   skos:prefLabel "Places in Colombia"@en ;
+                                   rdfs:label "Lugares en Colombia"@es ;
+                                   skos:prefLabel "Lugares en Colombia"@es .
   
   emergelModules:COPlacesLOCODEList a emergelModules:Country;
                                    rdfs:label "UN/LOCODEs for places in Colombia"@en ;
-                                   skos:prefLabel "UN/LOCODEs for places in Colombia"@en .
+                                   skos:prefLabel "UN/LOCODEs for places in Colombia"@en ;
+                                   rdfs:label "Códigos UN/LOCODEs para lugares en Colombia"@es ;
+                                   skos:prefLabel "Códigos UN/LOCODEs para lugares en Colombia"@es ;
+                                   dct:publisher ?UNPublisher .
 
   emergelModules:PlacesLOCODEList a emergelModules:Country;
                                    rdfs:label "UN/LOCODE Code List by Country"@en ;
-                                   skos:prefLabel "UN/LOCODE Code List by Country"@en .
+                                   skos:prefLabel "UN/LOCODE Code List by Country"@en ;
+                                   dct:publisher ?UNPublisher .
+
+  emergelModules:NUTE1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 1 codes"@en ;
+                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 1"@es ;
+                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 1"@es ;
+                                   dct:publisher ?CANPublisher .
+
+  emergelModules:NUTE2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 2 codes"@en ;
+                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 2"@es ;
+                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 2"@es ;
+                                   dct:publisher ?CANPublisher . 
 }
 
 CONSTRUCT {
@@ -100,7 +130,16 @@ CONSTRUCT {
                   skos:inScheme emergelModules:CODepartmentsList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?nute2Res ;
                   skos:broader ?ISOResource .
+  
+  ?nute2Res a skos:Concept;
+           skos:inScheme emergelModules:NUTE2CodeList ;
+           skos:broader ?nute1Res .
+
+  ?nute1Res a skos:Concept;
+           skos:inScheme emergelModules:NUTE1CodeList ;
+           skos:narrower ?nute2Res .
   
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?quCountryLabel .
