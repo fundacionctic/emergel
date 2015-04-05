@@ -1,0 +1,86 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/PAProvinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/PAProvinces/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esalt,?en,?Note,?esnote] IN horizontal 
+    
+  LET ?regionResource = resource(concat("PA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("PA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("PA_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?esLabel = setLangTag(?region, "es")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?esaltLabel = setLangTag(?esalt, "es")
+
+  LET ?NoteLabel = setLangTag(?Note,"en")
+  LET ?esNoteLabel = setLangTag(?esnote,"es")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:PAProvincesList a emergelModules:Country;
+                              rdfs:label "Provinces and indigenous comarcas of Panama" ;
+                              skos:prefLabel "Provinces and indigenous comarcas of Panama" ;
+                              rdfs:label "Provinces and indigenous comarcas of Panama"@en ;
+                              skos:prefLabel "Provinces and indigenous comarcas of Panama"@en ;                            
+                              rdfs:label "Provincias y comarcas indígenas de Panamá"@es ;
+                              skos:prefLabel "Provincias y comarcas indígenas de Panamá"@es .
+  
+  emergelModules:PAProvincesISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces and indigenous comarcas of Panama" ;
+                                   skos:prefLabel "ISO codes for the provinces and indigenous comarcas of Panama" ;
+                                   rdfs:label "ISO codes for the provinces and indigenous comarcas of Panama"@en ;
+                                   skos:prefLabel "ISO codes for the provinces and indigenous comarcas of Panama"@en ;
+                                   rdfs:label "Códigos ISO de las provincias y comarcas indígenas de Panamá"@es ;
+                                   skos:prefLabel "Códigos ISO de las provincias y comarcas indígenas de Panamá"@es ;
+                                   dct:publisher ?ISOPublisher .
+  
+  emergelModules:PAProvincesFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces and indigenous comarcas of Panama" ;
+                                   skos:prefLabel "FIPS codes for the provinces and indigenous comarcas of Panama" ;
+                                   rdfs:label "FIPS codes for the provinces and indigenous comarcas of Panama"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces and indigenous comarcas of Panama"@en ;
+                                   rdfs:label "Códigos FIPS de las provincias y comarcas indígenas de Panamá"@es ;
+                                   skos:prefLabel "Códigos FIPS de las provincias y comarcas indígenas de Panamá"@es ;
+                                   dct:publisher ?FIPSPublisher .                             
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:altLabel ?esaltLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:note ?NoteLabel ;
+                  skos:note ?esNoteLabel ;
+                  skos:inScheme emergelModules:PAProvincesList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:PAProvincesISOCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:PAProvincesFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
