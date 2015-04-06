@@ -12,11 +12,13 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esaltlabel,?enlabel,?delabel,?ptlabel,?gnlabel,?Note,?esnote,?ptnote,?gnnote,?denote] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esaltlabel,?enlabel,?delabel,?ptlabel,?gnlabel,?Note,?esnote,?ptnote,?gnnote,?denote,?PLATECode,?PCCode] IN horizontal 
     
   LET ?regionResource = resource(concat("UY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("UY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("UY_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?PLATECodeResource = resource(concat("UY_DIVISION_LEVEL_1_DEPARTMENT_CARPLATE_CODE_",?PLATECode),emergelModules)
+  LET ?PCCodeResource = resource(concat("UY_DIVISION_LEVEL_1_DEPARTMENT_POSTAL_PREFIX_",?PCCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?deLabel = setLangTag(?delabel, "de")
@@ -50,6 +52,8 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the departments of Uruguay"@en ;
                                    rdfs:label "Códigos ISO de los departamentos del Uruguay"@es ;
                                    skos:prefLabel "Códigos ISO de los departamentos del Uruguay"@es ;
+                                   rdfs:label "Códigos ISO dos departamentos do Uruguai"@pt ;
+                                   skos:prefLabel "Códigos ISO dos departamentos do Uruguai"@pt ;
                                    rdfs:label "Tetãvore Uruguái - ISO 3166-2:UY"@gn ;
                                    skos:prefLabel "Tetãvore Uruguái - ISO 3166-2:UY"@gn ;
                                    rdfs:label "Uruguayische Departamentos - ISO 3166-2:UY"@de ;
@@ -60,8 +64,26 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the departments of Uruguay"@en ;
                                    rdfs:label "Códigos FIPS de los departamentos del Uruguay"@es ;
                                    skos:prefLabel "Códigos FIPS de los departamentos del Uruguay"@es ;
-                                   rdfs:label "Uruguayische Departamentos - FIPS"@gn ;
-                                   skos:prefLabel "Uruguayische Departamentos - FIPS"@gn .
+                                   rdfs:label "Códigos FIPS dos departamentos do Uruguai"@pt ;
+                                   skos:prefLabel "Códigos FIPS dos departamentos do Uruguai"@pt ;
+                                   rdfs:label "Tetãvore Uruguái - FIPS"@gn ;
+                                   skos:prefLabel "Tetãvore Uruguái - FIPS"@gn .
+
+  emergelModules:UYDepartmentsPLATECodeList a emergelModules:Country;
+                                   rdfs:label "Car plate prefixes for the departments of Uruguay"@en ;
+                                   skos:prefLabel "Car plate prefixes for the departments of Uruguay"@en ;
+                                   rdfs:label "Prefijos de departamento de las matrículas automovilísticas (patente de rodados) de Uruguay"@es ;
+                                   skos:prefLabel "Prefijos de departamento de las matrículas automovilísticas (patente de rodados) de Uruguay"@es ;
+                                   rdfs:label "Prefixos de departamento das matrículas automovilísticas do Uruguai"@pt ;
+                                   skos:prefLabel "Prefixos de departamento das matrículas automovilísticas do Uruguai"@pt .
+
+  emergelModules:UYDepartmentsPCCodeList a emergelModules:Country;
+                                   rdfs:label "Postal code prefixes for the departments of Uruguay"@en ;
+                                   skos:prefLabel "Postal code prefixes for the departments of Uruguay"@en ;
+                                   rdfs:label "Prefijos postales de los departamentos del Uruguay"@es ;
+                                   skos:prefLabel "Prefijos postales de los departamentos del Uruguay"@es ;
+                                   rdfs:label "Prefixos postais dos departamentos do Uruguai"@pt ;
+                                   skos:prefLabel "Prefixos postais dos departamentos do Uruguai"@pt .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -81,6 +103,8 @@ CONSTRUCT {
                   skos:inScheme emergelModules:UYDepartmentsList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?PLATECodeResource ;
+                  emergel:hasCode ?PCCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -95,5 +119,17 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:UYDepartmentsFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?PLATECodeResource a skos:Concept;
+                  rdfs:label ?PLATECode ;
+                  skos:prefLabel ?PLATECode ; 
+                  skos:inScheme emergelModules:UYDepartmentsPLATECodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?PCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:UYDepartmentsPCCodeList;
                   emergel:codeOf ?regionResource .
 }
