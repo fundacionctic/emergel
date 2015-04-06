@@ -153,3 +153,11 @@ CONSTRUCT {
                   skos:inScheme emergelModules:PEDepartmentsUBIGEOCodeList;
                   emergel:codeOf ?regionResource .
 }
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?esalt1Label .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?enaltLabel .
+}
