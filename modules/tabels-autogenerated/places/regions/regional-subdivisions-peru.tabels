@@ -12,16 +12,20 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?qulabel,?aylabel,?Note,?FIPSCode,?ISOCode,?UBIGEOCode,?enlabel] IN horizontal 
+    MATCH [?regionCode,?region,?esalt,?esalt1,?qulabel,?aylabel,?Note,?notees,?noteay,?notequ,?FIPSCode,?ISOCode,?UBIGEOCode,?enlabel,?enalt,?nute1,?nute2] IN horizontal 
     
   LET ?regionResource = resource(concat("PE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("PE_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
   LET ?UBIGEOCodeResource = resource(concat("PE_DIVISION_LEVEL_1_UBIGEO_CODE_",?UBIGEOCode),emergelModules)
 
+  LET ?nute1Res = resource(concat("NUTE1_CODE_LIST_",?nute1), emergelModules)
+  LET ?nute2Res = resource(concat("NUTE2_CODE_LIST_",?nute2), emergelModules)
+
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?UBIGEOPublisher = resource("STANDARDIZATION_ORGANIZATION_INEI",emergelModules)
+  LET ?CANPublisher = resource("STANDARDIZATION_ORGANIZATION_CAN",emergelModules)
 
   LET ?ISOResource = resource(?ISOCode,euCountry)
   /*name of the country in local languages*/
@@ -29,11 +33,22 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?quCountryLabel = setLangTag("Piruw", "qu")
 
   LET ?esLabel = setLangTag(?region, "es")
+  LET ?esaltLabel = setLangTag(?esalt, "es")
   LET ?quLabel = setLangTag(?qulabel, "qu")
   LET ?ayLabel = setLangTag(?aylabel, "ay")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?NoteLabel = setLangTag(?Note,"en")
+  LET ?noteesLabel = setLangTag(?notees,"es")
+  LET ?noteayLabel = setLangTag(?noteay,"ay")
+  LET ?notequLabel = setLangTag(?notequ,"qu")
 
+{
+WHEN not matches(?esalt1, "en") DO
+  LET ?esalt1Label = setLangTag(?esalt1, "es")
+;
+WHEN not matches(?enalt, "en") DO
+  LET ?enaltLabel = setLangTag(?enalt, "en")
+}
     
 
 CONSTRUCT {
@@ -68,7 +83,22 @@ CONSTRUCT {
                                    rdfs:label "Códigos UBIGEO de los departamentos del Perú"@es ;
                                    skos:prefLabel "Códigos UBIGEO de los departamentos del Perú"@es ;
                                    dct:publisher ?UBIGEOPublisher .
+
+  emergelModules:NUTE1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 1 codes"@en ;
+                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 1"@es ;
+                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 1"@es ;
+                                   dct:publisher ?CANPublisher .
+
+  emergelModules:NUTE2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 2 codes"@en ;
+                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 2"@es ;
+                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 2"@es ;
+                                   dct:publisher ?CANPublisher .  
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -79,11 +109,27 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:altLabel ?esLabel ;
                   skos:note ?NoteLabel ;
+                  skos:note ?noteesLabel ;
+                  skos:note ?noteayLabel ;
+                  skos:note ?notequLabel ;
                   skos:inScheme emergelModules:PEDepartmentsList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
                   emergel:hasCode ?UBIGEOCodeResource ;
+                  emergel:hasCode ?nute2Res ;
                   skos:broader ?ISOResource .
+
+  ?nute2Res a skos:Concept;
+           rdfs:label ?nute2 ;
+           skos:prefLabel ?nute2 ; 
+           skos:inScheme emergelModules:NUTE2CodeList ;
+           skos:broader ?nute1Res .
+
+  ?nute1Res a skos:Concept;
+           rdfs:label ?nute1 ;
+           skos:prefLabel ?nute1 ; 
+           skos:inScheme emergelModules:NUTE1CodeList ;
+           skos:narrower ?nute2Res .
   
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?ayCountryLabel ;
