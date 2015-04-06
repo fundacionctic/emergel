@@ -134,10 +134,14 @@ CONSTRUCT {
                   skos:broader ?ISOResource .
   
   ?nute2Res a skos:Concept;
+           rdfs:label ?nute2 ;
+           skos:prefLabel ?nute2 ; 
            skos:inScheme emergelModules:NUTE2CodeList ;
            skos:broader ?nute1Res .
 
   ?nute1Res a skos:Concept;
+           rdfs:label ?nute1 ;
+           skos:prefLabel ?nute1 ; 
            skos:inScheme emergelModules:NUTE1CodeList ;
            skos:narrower ?nute2Res .
   

@@ -16,7 +16,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?NUTECodeResource = resource(concat("NUTE_COUNTRY_CODE_",?NUTECode),emergelModules)
-  LET ?nute0Res = resource(concat("NUTE0_CODE_LIST_",?nute0), emergelModules)
   LET ?nute1Res = resource(concat("NUTE1_CODE_LIST_",?nute1), emergelModules)
   LET ?regionResource = resource(concat("NUTE1_CODE_LIST_",?nute1), emergelModules)
   LET ?esLabel = setLangTag(?region, "es")
@@ -28,22 +27,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?CANPublisher = resource("STANDARDIZATION_ORGANIZATION_CAN",emergelModules)
  
 CONSTRUCT {
-   emergelModules:NUTECountryCodeList a emergelModules:Country;
-                                   rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 0: country codes" ;
-                                   skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 0: country codes" ;
-                                   rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 0: country codes"@en ;
-                                   skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 0: country codes"@en ;
-                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 0: códigos de país"@es ;
-                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 0: códigos de país"@es ;
-                                   dct:publisher ?CANPublisher .
-
   emergelModules:NUTE0CodeList a emergelModules:Country;
-                                   rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 0 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 0 codes"@en ;
-                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 0"@es ;
-                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 0"@es ;
-                                   rdfs:label "Nomenclatura das Unidades Territoriais Estatísticas da Comunidade Andina (NUTE ANDINA) nível 0"@pt ;
-                                   skos:prefLabel "Nomenclatura das Unidades Territoriais Estatísticas da Comunidade Andina (NUTE ANDINA) nível 0"@pt ;
+                                   rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 0 codes: countries"@en ;
+                                   skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 0 codes:countries"@en ;
+                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 0: países"@es ;
+                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 0: países"@es ;
+                                   rdfs:label "Nomenclatura das Unidades Territoriais Estatísticas da Comunidade Andina (NUTE ANDINA) nível 0: países"@pt ;
+                                   skos:prefLabel "Nomenclatura das Unidades Territoriais Estatísticas da Comunidade Andina (NUTE ANDINA) nível 0: países"@pt ;
                                    dct:publisher ?CANPublisher .
 
   emergelModules:NUTE1CodeList a emergelModules:Country;
@@ -60,8 +50,16 @@ CONSTRUCT {
    ?NUTECodeResource a skos:Concept;
                   rdfs:label ?NUTECode ;
                   skos:prefLabel ?NUTECode ; 
-                  skos:inScheme emergelModules:NUTECountryCodeList;
-                  emergel:codeOf ?ISOResource .
+                  skos:inScheme emergelModules:NUTE0CodeList;
+                  emergel:codeOf ?ISOResource ;
+                  skos:narrower ?nute1Res .
+
+    ?nute1Res a skos:Concept;
+           rdfs:label ?nute1 ;
+           skos:prefLabel ?nute1 ; 
+           skos:inScheme emergelModules:NUTE1CodeList ;
+           emergel:codeOf ?regionResource ;
+           skos:broader ?NUTECodeResource .
 
    ?regionResource a skos:Concept;
            rdfs:label ?region ;
@@ -71,15 +69,6 @@ CONSTRUCT {
            skos:altLabel ?esaltLabel ;
            skos:altLabel ?ptaltLabel ;
            emergel:hasCode ?nute1Res .
-
-   ?nute1Res a skos:Concept;
-           skos:inScheme emergelModules:NUTE1CodeList ;
-           emergel:codeOf ?regionResource ;
-           skos:broader ?nute0Res .
-
-   ?nute0Res a skos:Concept;
-           skos:inScheme emergelModules:NUTE0CodeList ;
-           skos:narrower ?nute1Res .
 
    ?ISOResource emergel:hasCode ?NUTECodeResource .
 }
