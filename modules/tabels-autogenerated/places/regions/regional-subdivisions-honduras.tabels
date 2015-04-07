@@ -1,0 +1,90 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/HNDepartments/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/HNDepartments/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esaltlabel,?enlabel,?nahlabel,?hasc] IN horizontal 
+    
+  LET ?regionResource = resource(concat("HN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("HN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("HN_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?esLabel = setLangTag(?region, "es")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?nahLabel = setLangTag(?nahlabel, "nah")
+  LET ?esaltLabel = setLangTag(?esaltlabel, "es")
+    
+
+CONSTRUCT {
+  
+  emergelModules:HNDepartmentsList a emergelModules:Country;
+                              rdfs:label "Departments of Honduras"@en ;
+                              skos:prefLabel "Departments of Honduras"@en ;
+                              rdfs:label "Departamentos de Honduras"@es ;
+                              skos:prefLabel "Departamentos de Honduras"@es ;
+                              rdfs:label "Departamentos de Honduras"@pt ;
+                              skos:prefLabel "Departamentos de Honduras"@pt ;
+                              rdfs:label "Honduras īxeliuhca"@nah ;
+                              skos:prefLabel "Honduras īxeliuhca"@nah .
+  
+  emergelModules:HNDepartmentsISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the departments of Honduras"@en ;
+                                   skos:prefLabel "ISO codes for the departments of Honduras"@en ;
+                                   rdfs:label "Códigos ISO de los departamentos de Honduras"@es ;
+                                   skos:prefLabel "Códigos ISO de los departamentos de Honduras"@es ;
+                                   rdfs:label "Códigos ISO dos departamentos de Honduras"@pt ;
+                                   skos:prefLabel "Códigos ISO dos departamentos de Honduras"@pt ;
+                                   rdfs:label "Tetãvore Honduras - ISO 3166-2:HN"@gn ;
+                                   skos:prefLabel "Tetãvore Honduras - ISO 3166-2:HN"@gn ;
+                                   rdfs:label "Honduras īxeliuhca - ISO 3166-2:GT"@nah ;
+                                   skos:prefLabel "Honduras īxeliuhca - ISO 3166-2:GT"@nah .
+  
+  emergelModules:HNDepartmentsFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the departments of Honduras"@en ;
+                                   skos:prefLabel "FIPS codes for the departments of Honduras"@en ;
+                                   rdfs:label "Códigos FIPS de los departamentos de Honduras"@es ;
+                                   skos:prefLabel "Códigos FIPS de los departamentos de Honduras"@es ;
+                                   rdfs:label "Códigos FIPS dos departamentos de Honduras"@pt ;
+                                   skos:prefLabel "Códigos FIPS dos departamentos de Honduras"@pt ;
+                                   rdfs:label "Tetãvore Honduras - FIPS"@gn ;
+                                   skos:prefLabel "Tetãvore Honduras - FIPS"@gn ;
+                                   rdfs:label "Honduras īxeliuhca - FIPS"@nah ;
+                                   skos:prefLabel "Honduras īxeliuhca - FIPS"@nah .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?nahLabel ;
+                  skos:altLabel ?esaltLabel ;
+                  skos:inScheme emergelModules:HNDepartmentsList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:HNDepartmentsISOCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:HNDepartmentsFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
