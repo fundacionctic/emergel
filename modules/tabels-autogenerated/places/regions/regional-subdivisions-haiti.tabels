@@ -1,0 +1,110 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/HTDepartments/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/HTDepartments/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?htlabel,?fraltlabel,?htaltlabel,?eslabel,?esaltlabel,?esalt1label,?enlabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("HT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("HT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("HT_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?frLabel = setLangTag(?region, "fr")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?esLabel = setLangTag(?eslabel, "es")
+  LET ?htLabel = setLangTag(?htlabel, "ht")
+  LET ?esaltLabel = setLangTag(?esaltlabel, "es")
+  LET ?esalt1Label = setLangTag(?esalt1label, "es")
+  LET ?fraltLabel = setLangTag(?fraltlabel, "fr")
+  LET ?htaltLabel = setLangTag(?htaltlabel, "ht")
+    
+
+CONSTRUCT {
+  
+  emergelModules:HTDepartmentsList a emergelModules:Country;
+                              rdfs:label "Departments of Haiti"@en ;
+                              skos:prefLabel "Departments of Haiti"@en ;
+                              rdfs:label "Departamentos de Haiti"@es ;
+                              skos:prefLabel "Departamentos de Haiti"@es ;
+                              rdfs:label "Départements d'Haïti"@fr ;
+                              skos:prefLabel "Départements d'Haïti"@fr ;
+                              rdfs:label "Depatman nan Ayiti"@ht ;
+                              skos:prefLabel "Depatman nan Ayiti"@ht ;
+                              rdfs:label "Departamentos de Haiti"@pt ;
+                              skos:prefLabel "Departamentos de Haiti"@pt ;
+                              rdfs:label "Haiti īxeliuhca"@nah ;
+                              skos:prefLabel "Haiti īxeliuhca"@nah .
+  
+  emergelModules:HTDepartmentsISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the departments of Haiti"@en ;
+                                   skos:prefLabel "ISO codes for the departments of Haiti"@en ;
+                                   rdfs:label "Códigos ISO de los departamentos de Haiti"@es ;
+                                   skos:prefLabel "Códigos ISO de los departamentos de Haiti"@es ;
+                                   rdfs:label "Códigos ISO dos departamentos de Haiti"@pt ;
+                                   skos:prefLabel "Códigos ISO dos departamentos de Haiti"@pt ;
+                                   rdfs:label "Codes ISO des départements d'Haïti"@fr ;
+                                   skos:prefLabel "Codes ISO des départements d'Haïti"@fr ;
+                                   rdfs:label "Tetãvore Haiti - ISO 3166-2:HT"@gn ;
+                                   skos:prefLabel "Tetãvore Haiti - ISO 3166-2:HT"@gn ;
+                                   rdfs:label "ISO 3166-2:HT - Depatman nan Ayiti"@ht ;
+                                   skos:prefLabel "ISO 3166-2:HT - Depatman nan Ayiti"@ht ;
+                                   rdfs:label "Haiti īxeliuhca - ISO 3166-2:HT"@nah ;
+                                   skos:prefLabel "Haiti īxeliuhca - ISO 3166-2:HT"@nah .
+  
+  emergelModules:HTDepartmentsFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the departments of Haiti"@en ;
+                                   skos:prefLabel "FIPS codes for the departments of Haiti"@en ;
+                                   rdfs:label "Códigos FIPS de los departamentos de Haiti"@es ;
+                                   skos:prefLabel "Códigos FIPS de los departamentos de Haiti"@es ;
+                                   rdfs:label "Códigos FIPS dos departamentos de Haiti"@pt ;
+                                   skos:prefLabel "Códigos FIPS dos departamentos de Haiti"@pt ;
+                                   rdfs:label "Codes FIPS des départements d'Haïti"@fr ;
+                                   skos:prefLabel "Codes FIPS des départements d'Haïti"@fr ;
+                                   rdfs:label "FIPS - Depatman nan Ayiti"@ht ;
+                                   skos:prefLabel "FIPS - Depatman nan Ayiti"@ht ;
+                                   rdfs:label "Tetãvore Haiti - FIPS"@gn ;
+                                   skos:prefLabel "Tetãvore Haiti - FIPS"@gn ;
+                                   rdfs:label "Haiti īxeliuhca - FIPS"@nah ;
+                                   skos:prefLabel "Haiti īxeliuhca - FIPS"@nah .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:prefLabel ?enLabel ;
+                  skos:altLabel ?fraltLabel ;
+                  skos:altLabel ?htaltLabel ;
+                  skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?htLabel ;
+                  skos:altLabel ?esaltLabel ;
+                  skos:altLabel ?esalt1Label ;
+                  skos:inScheme emergelModules:HTDepartmentsList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:HTDepartmentsISOCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:HTDepartmentsFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
