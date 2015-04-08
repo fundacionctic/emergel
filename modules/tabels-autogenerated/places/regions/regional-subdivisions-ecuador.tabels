@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?qulabel,?ISOCode,?FIPSCode,?enlabel,?esalt,?nute1,?nute2] IN horizontal 
+    MATCH [?regionCode,?region,?qulabel,?ISOCode,?FIPSCode,?enlabel,?esalt,?gnlabel,?nute1,?nute2] IN horizontal 
     
   LET ?regionResource = resource(concat("EC_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("EC_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -24,6 +24,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?esLabel = setLangTag(?region, "es")
   LET ?quLabel = setLangTag(?qulabel, "qu")
+  LET ?gnLabel = setLangTag(?gnlabel, "gn")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?esaltLabel = setLangTag(?esalt, "es")
 
@@ -41,13 +42,17 @@ CONSTRUCT {
                               rdfs:label "Provincias del Ecuador"@es ;
                               skos:prefLabel "Provincias del Ecuador"@es ;                              
                               rdfs:label "Ikwadurpa markankuna"@qu ;
-                              skos:prefLabel "Ikwadurpa markankuna"@qu .
+                              skos:prefLabel "Ikwadurpa markankuna"@qu ;                              
+                              rdfs:label "Tetãvore Ekuator"@qu ;
+                              skos:prefLabel "Tetãvore Ekuator"@qu .
   
   emergelModules:ECProvincesISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Ecuador" ;
                                    skos:prefLabel "ISO codes for the provinces of Ecuador" ;
                                    rdfs:label "ISO codes for the provinces of Ecuador"@en ;
                                    skos:prefLabel "ISO codes for the provinces of Ecuador"@en ;
+                                   rdfs:label "ISO 3166-2:EC - Tetãvore Ekuator"@gn ;
+                                   skos:prefLabel "ISO 3166-2:EC - Tetãvore Ekuator"gn ;
                                    rdfs:label "Códigos ISO de las provincias del Ecuador"@es ;
                                    skos:prefLabel "Códigos ISO de las provincias del Ecuador"@es .
   
@@ -56,6 +61,8 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the provinces of Ecuador" ;
                                    rdfs:label "FIPS codes for the provinces of Ecuador"@en ;
                                    skos:prefLabel "FIPS codes for the provinces of Ecuador"@en ;
+                                   rdfs:label "FIPS - Tetãvore Ekuator"@gn ;
+                                   skos:prefLabel "FIPS - Tetãvore Ekuator"gn ;
                                    rdfs:label "Códigos FIPS de las provincias del Ecuador"@es ;
                                    skos:prefLabel "Códigos FIPS de las provincias del Ecuador"@es .
 
@@ -79,6 +86,7 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?esLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?gnLabel ;
                   skos:prefLabel ?quLabel ;
                   skos:altLabel ?esaltLabel ;
                   skos:inScheme emergelModules:ECProvincesList;
