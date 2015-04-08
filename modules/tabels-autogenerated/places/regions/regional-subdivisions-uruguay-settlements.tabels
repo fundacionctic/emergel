@@ -1,0 +1,82 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/settlementsUY/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/settlementsUY/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+MATCH [?SGMsettlementCode,?SGMsettlementAltCode,?settlement,?department,?SGMsettlementSimpleCode,?ISOdepartmentCode,?enlabel] IN horizontal 
+    
+  LET ?settlementResource = resource(concat("UY_DIVISION_LEVEL_2_",replace(?SGMsettlementCode,"-","_")),emergelModules)
+  LET ?SGMsettlementCodeResource = resource(concat("UY_DIVISION_LEVEL_2_SGM_CODE_",replace(?SGMsettlementCode,"-","_")),emergelModules)
+  LET ?SGMsettlementAltCodeResource = resource(concat("UY_DIVISION_LEVEL_2_SGM_ALT_CODE_",replace(?SGMsettlementAltCode,"-","_")),emergelModules)
+  LET ?departmentResource = resource(concat("UY_DIVISION_LEVEL_1_",replace(?ISOdepartmentCode,"-","_")),emergelModules)
+
+  LET ?SGMPublisher = resource("STANDARDIZATION_ORGANIZATION_SGM",emergelModules)
+
+  LET ?settlementLangLabel = setLangTag(?settlement, "es")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
+  
+
+CONSTRUCT {
+  
+  emergelModules:UYSettlementList a emergelModules:Country;
+                              rdfs:label "Settlements of Uruguay"@en ;
+                              skos:prefLabel "Settlements of Uruguay"@en ;
+                              rdfs:label "Centros poblados de Uruguay"@es ;
+                              skos:prefLabel "Centros poblados de Uruguay"@es .
+  
+
+  emergelModules:UYSettlementSGMCodeList a emergelModules:Country;
+                                   rdfs:label "SGM (Servicio Geográfico Militar) codes for the settlements of Uruguay" ;
+                                   skos:prefLabel "SGM (Servicio Geográfico Militar) codes for the settlements of Uruguay" ;
+                                   rdfs:label "SGM (Servicio Geográfico Militar) codes for the settlements of Uruguay"@en ;
+                                   skos:prefLabel "SGM (Servicio Geográfico Militar) codes for the settlements of Uruguay"@en ;
+                                   rdfs:label "Códigos SGM (Servicio Geográfico Militar de Uruguay) de los centros poblados de Uruguay"@es ;
+                                   skos:prefLabel "Códigos SGM (Servicio Geográfico Militar de Uruguay) de los centros poblados de Uruguay"@es ;
+                                   dct:publisher ?SGMPublisher .
+
+  emergelModules:UYSettlementSGMAltCodeList a emergelModules:Country;
+                                   rdfs:label "SGM (Servicio Geográfico Militar) codes for the settlements of Uruguay" ;
+                                   skos:prefLabel "SGM (Servicio Geográfico Militar) codes for the settlements of Uruguay" ;
+                                   rdfs:label "SGM (Servicio Geográfico Militar) codes for the settlements of Uruguay"@en ;
+                                   skos:prefLabel "SGM (Servicio Geográfico Militar) codes for the settlements of Uruguay"@en ;
+                                   rdfs:label "Códigos SGM (Servicio Geográfico Militar de Uruguay) de los centros poblados de Uruguay"@es ;
+                                   skos:prefLabel "Códigos SGM (Servicio Geográfico Militar de Uruguay) de los centros poblados de Uruguay"@es ;
+                                   dct:publisher ?SGMPublisher .
+  
+}
+
+CONSTRUCT {
+  ?settlementResource a skos:Concept;
+                  rdfs:label ?settlement ;
+                  skos:prefLabel ?settlementLangLabel ; 
+                  skos:prefLabel ?enLangLabel ;
+                  skos:inScheme emergelModules:UYSettlementList ;
+                  emergel:hasCode ?SGMsettlementCodeResource ;
+                  emergel:hasCode ?SGMsettlementAltCodeResource ;
+                  skos:broader ?departmentResource .
+  
+
+  ?SGMsettlementCodeResource a skos:Concept;
+                  rdfs:label ?SGMsettlementCode ;
+                  skos:prefLabel ?SGMsettlementCode ; 
+                  skos:inScheme emergelModules:UYSettlementSGMCodeList;
+                  emergel:codeOf ?departmentResource .
+
+  ?SGMsettlementAltCodeResource a skos:Concept;
+                  rdfs:label ?SGMsettlementAltCode ;
+                  skos:prefLabel ?SGMsettlementAltCode ; 
+                  skos:inScheme emergelModules:UYSettlementSGMAltCodeList;
+                  emergel:codeOf ?settlementResource .
+
+?departmentResource skos:narrower ?settlementResource .
+
+}
