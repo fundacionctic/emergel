@@ -1,0 +1,117 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/districtsAT/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/districtsAT/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+MATCH [?district,?ISOLandCode,?AKZCode,?GKZCode,?nuts2,?nuts3,?hasc,?noteen,?notede,?enlabel] IN horizontal 
+    
+  LET ?districtResource = resource(concat("AT_DIVISION_LEVEL_2_",replace(?GKZCode,"-","_")),emergelModules)
+  LET ?GKZdistrictCodeResource = resource(concat("AT_DIVISION_LEVEL_2_GKZ_CODE_",replace(?GKZCode,"-","_")),emergelModules)
+  LET ?AKZdistrictCodeResource = resource(concat("AT_DIVISION_LEVEL_2_AKZ_CODE_",replace(?AKZCode,"-","_")),emergelModules)
+  LET ?landResource = resource(concat("AT_DIVISION_LEVEL_1_",replace(?ISOLandCode,"-","_")),emergelModules)
+
+  LET ?GKZPublisher = resource("STANDARDIZATION_ORGANIZATION_GKZ",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
+
+  LET ?districtLangLabel = setLangTag(?district, "de")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
+
+  LET ?noteenLangLabel = setLangTag(?noteen, "en")
+  LET ?notedeLangLabel = setLangTag(?notede, "de")
+
+  LET ?nuts2Res = resource(?nuts2, nuts)
+
+WHEN not matches(?nuts3,"") DO
+LET ?nuts3Res = resource(?nuts3, nuts)
+  
+
+CONSTRUCT {
+  
+  emergelModules:ATDistrictList a emergelModules:Country;
+                              rdfs:label "Districts of Austria"@en ;
+                              skos:prefLabel "Districts of Austria"@en ;
+                              rdfs:label "Politischen Bezirke und Statutarstädte Österreichs"@de ;
+                              skos:prefLabel "Politischen Bezirke und Statutarstädte Österreichs"@de .
+  
+
+  emergelModules:ATDistrictGKZdistrictCodeList a emergelModules:Country;
+                                   rdfs:label "Gemeindekennziffer codes for the districts of Austria" ;
+                                   skos:prefLabel "Gemeindekennziffer codes for the districts of Austria" ;
+                                   rdfs:label "Gemeindekennziffer codes for the districts of Austria"@en ;
+                                   skos:prefLabel "Gemeindekennziffer codes for the districts of Austria"@en ;
+                                   rdfs:label "Politischen Bezirke und Statutarstädte Österreichs - Gemeindekennziffern"@de ;
+                                   skos:prefLabel "Politischen Bezirke und Statutarstädte Österreichs - Gemeindekennziffern"@de ;
+                                   dct:publisher ?GKZPublisher .
+
+  emergelModules:ATDistrictAKZdistrictCodeList a emergelModules:Country;
+                                   rdfs:label "Car plate codes of the districts of Austria"@en ;
+                                   skos:prefLabel "Car plate codes of the districts of Austria"@en ;
+                                   rdfs:label "Autokennzeichen - Politischen Bezirke und Statutarstädte Österreichs"@de ;
+                                   skos:prefLabel "Autokennzeichen - Politischen Bezirke und Statutarstädte Österreichs"@de ;
+                                   dct:publisher ?EurostatPublisher .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
+  
+}
+
+CONSTRUCT {
+  ?districtResource a skos:Concept;
+                  rdfs:label ?district ;
+                  skos:prefLabel ?districtLangLabel ; 
+                  skos:prefLabel ?enLangLabel ;
+                  skos:inScheme emergelModules:ATDistrictList ;
+                  emergel:hasCode ?GKZdistrictCodeResource ;
+                  emergel:hasCode ?AKZdistrictCodeResource ;
+                  skos:broader ?landResource .
+  
+
+  ?GKZdistrictCodeResource a skos:Concept;
+                  rdfs:label ?GKZCode ;
+                  skos:prefLabel ?GKZCode ; 
+                  skos:inScheme emergelModules:ATDistrictGKZdistrictCodeList;
+                  emergel:codeOf ?landResource .
+
+  ?AKZdistrictCodeResource a skos:Concept;
+                  rdfs:label ?AKZCode ;
+                  skos:prefLabel ?AKZCode ; 
+                  skos:inScheme emergelModules:ATDistrictAKZdistrictCodeList;
+                  emergel:codeOf ?districtResource .
+
+?landResource skos:narrower ?districtResource .
+
+}
+
+CONSTRUCT {
+  ?nuts3Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS3CodeList ;
+           skos:broader ?nuts3Res ;
+           emergel:codeOf ?districtResource .
+
+  ?districtResource emergel:hasCode ?nuts3Res .
+}
+
+
+CONSTRUCT {
+  
+  ?nuts2Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList .
+ } 
