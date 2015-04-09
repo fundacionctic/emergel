@@ -13,11 +13,11 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?FIPSCode,?INECode,?ptlabel,?mwllabel,?enlabel,?arlabel,?ber1label,?ber2label] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?FIPSCode,?INEESCode,?ptlabel,?mwllabel,?enlabel,?arlabel,?ber1label,?ber2label] IN horizontal 
     
   LET ?regionResource = resource(concat("ES_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("ES_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionINECodeResource = resource(concat("ES_DIVISION_LEVEL_1_INE_CODE_",replace(?INECode,"-","_")),emergelModules)
+  LET ?regionINEESCodeResource = resource(concat("ES_DIVISION_LEVEL_1_INEES_CODE_",replace(?INEESCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   /*name of the country in local languages*/
   LET ?astCountryLabel = setLangTag("España", "ast")
@@ -44,6 +44,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?note_enLang = setLangTag(?note_en, "en")
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
+
+  LET ?INEESPublisher = resource("STANDARDIZATION_ORGANIZATION_INEES",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
 
  {
  WHEN NOT MATCHES (?FIPSCode,"") DO
@@ -102,21 +105,24 @@ CONSTRUCT {
                                    rdfs:label "Codis FIPS de les comunitats autònomes d'Espanya"@ca ;
                                    skos:prefLabel "Codis FIPS de les comunitats autònomes d'Espanya"@ca .
 
-  emergelModules:ESRegionINECodeList a emergelModules:Country;
+  emergelModules:ESRegionINEESCodeList a emergelModules:Country;
                                    rdfs:label "INE codes for the autonomous communities of Spain"@en ;
                                    skos:prefLabel "INE codes for the autonomous communities of Spain"@en ;
                                    rdfs:label "Códigos INE de las comunidades autónomas de España"@es ;
                                    skos:prefLabel "Códigos INE de las comunidades autónomas de España"@es ;
                                    rdfs:label "Codis INE de les comunitats autònomes d'Espanya"@ca ;
-                                   skos:prefLabel "Codis INE de les comunitats autònomes d'Espanya"@ca .
+                                   skos:prefLabel "Codis INE de les comunitats autònomes d'Espanya"@ca ;
+                                   dct:publisher ?INEESPublisher .
   
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -138,7 +144,7 @@ CONSTRUCT {
                   skos:note ?note_enLang ;
                   skos:inScheme emergelModules:ESRegionList;
                   emergel:hasCode ?regionCodeResource ;
-                  emergel:hasCode ?regionINECodeResource ;
+                  emergel:hasCode ?regionINEESCodeResource ;
                   skos:broader ?ISOResource ;
                   emergel:hasCode ?nuts2Res .
   
@@ -166,10 +172,10 @@ CONSTRUCT {
                   skos:inScheme emergelModules:ESRegionISOCodeList;
                   emergel:codeOf ?regionResource .
 
-  ?regionINECodeResource a skos:Concept;
-                  rdfs:label ?INECode ;
-                  skos:prefLabel ?INECode ; 
-                  skos:inScheme emergelModules:ESRegionINECodeList;
+  ?regionINEESCodeResource a skos:Concept;
+                  rdfs:label ?INEESCode ;
+                  skos:prefLabel ?INEESCode ; 
+                  skos:inScheme emergelModules:ESRegionINEESCodeList;
                   emergel:codeOf ?regionResource .
 }
  

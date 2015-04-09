@@ -24,7 +24,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
-  LET ?UBIGEOPublisher = resource("STANDARDIZATION_ORGANIZATION_INEI",emergelModules)
+  LET ?UBIGEOPublisher = resource("STANDARDIZATION_ORGANIZATION_INEIPE",emergelModules)
   LET ?CANPublisher = resource("STANDARDIZATION_ORGANIZATION_CAN",emergelModules)
 
   LET ?ISOResource = resource(?ISOCode,euCountry)

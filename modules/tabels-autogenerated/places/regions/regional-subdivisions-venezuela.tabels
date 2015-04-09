@@ -12,12 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?INECode,?region,?en,?esalt,?esalt1,?esalt2,?pt,?nl,?Note,?esnote,?ptnote,?nlnote,?hasc,?nute1,?nute2] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?INEVECode,?region,?en,?esalt,?esalt1,?esalt2,?pt,?nl,?Note,?esnote,?ptnote,?nlnote,?hasc,?nute1,?nute2] IN horizontal 
     
   LET ?regionResource = resource(concat("VE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("VE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("VE_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
-  LET ?INEVCodeResource = resource(concat("VE_DIVISION_LEVEL_1_INEV_CODE_",?INECode),emergelModules)
+  LET ?INEVECodeResource = resource(concat("VE_DIVISION_LEVEL_1_INEVE_CODE_",?INEVECode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?nlLabel = setLangTag(?nl, "nl")
@@ -35,7 +35,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
-  LET ?INEvPublisher = resource("STANDARDIZATION_ORGANIZATION_INEV",emergelModules)
+  LET ?INEVEPublisher = resource("STANDARDIZATION_ORGANIZATION_INEVE",emergelModules)
   LET ?CANPublisher = resource("STANDARDIZATION_ORGANIZATION_CAN",emergelModules)
 
 {
@@ -86,7 +86,7 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS - Staten van Venezuela"@nl ;
                                    dct:publisher ?FIPSPublisher . 
 
-  emergelModules:VEStatesINEVCodeList a emergelModules:Country;
+  emergelModules:VEStatesINEVECodeList a emergelModules:Country;
                                    rdfs:label "INE codes for the states of Venezuela" ;
                                    skos:prefLabel "INE codes for the states of Venezuela" ;
                                    rdfs:label "INE codes for the states of Venezuela"@en ;
@@ -95,7 +95,7 @@ CONSTRUCT {
                                    skos:prefLabel "Códigos INE dos estados do Venezuela"@pt ;
                                    rdfs:label "Códigos INE de los estados de Venezuela"@es ;
                                    skos:prefLabel "Códigos INE de los estados de Venezuela"@es ;
-                                   dct:publisher ?INEvPublisher .
+                                   dct:publisher ?INEVEPublisher .
 
   emergelModules:NUTE1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 1 codes"@en ;
@@ -157,10 +157,10 @@ CONSTRUCT {
                   skos:inScheme emergelModules:VEStatesFIPSCodeList;
                   emergel:codeOf ?regionResource .
 
-  ?INEVCodeResource a skos:Concept;
-                  rdfs:label ?INECode ;
-                  skos:prefLabel ?INECode ; 
-                  skos:inScheme emergelModules:VEStatesINEVCodeList;
+  ?INEVECodeResource a skos:Concept;
+                  rdfs:label ?INEVECode ;
+                  skos:prefLabel ?INEVECode ; 
+                  skos:inScheme emergelModules:VEStatesINEVECodeList;
                   emergel:codeOf ?regionResource .
 }
 
