@@ -19,7 +19,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?INEPTPublisher = resource("STANDARDIZATION_ORGANIZATION_INEPT",emergelModules)
  
 CONSTRUCT {
-   emergelModules:INECountryCodeList a emergelModules:Country;
+   emergelModules:INEPTCountryCodeList a emergelModules:Country;
                                    rdfs:label "INE (Portugal) codes for foreign countries" ;
                                    skos:prefLabel "INE (Portugal) codes for foreign countries" ;
                                    rdfs:label "INE (Portugal) codes for foreign countries"@en ;
