@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?note_en,?note_pt,?note_mwl,?enlabel,?mwllabel,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ptaltlabel,?ISOCode,?nuts1,?nuts2,?note_en,?note_pt,?note_es,?note_mwl,?enlabel,?mwllabel,?mwlaltlabel,?eslabel,?FIPSCode,?INEptCode] IN horizontal 
     
   LET ?regionResource = resource(concat("PT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("PT_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionINEptCodeResource = resource(concat("PT_DIVISION_LEVEL_1_INEPT_CODE_",replace(?INEptCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   /*name of the country in local languages*/
   LET ?mwlCountryLabel = setLangTag("Pertual", "mwl")
@@ -26,7 +27,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ptLabel = setLangTag(?region, "pt")
   LET ?mwlLangLabel = setLangTag(?mwllabel, "mwl")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
+  LET ?esLangLabel = setLangTag(?eslabel, "es")
+  LET ?ptaltLangLabel = setLangTag(?ptaltlabel, "pt")
+  LET ?mwlaltLangLabel = setLangTag(?mwlaltlabel, "mwl")
   LET ?note_enLang = setLangTag(?note_en, "en")
+  LET ?note_esLang = setLangTag(?note_es, "es")
   LET ?note_ptLang = setLangTag(?note_pt, "pt")
   LET ?note_mwlLang = setLangTag(?note_mwl, "mwl")
     
@@ -38,6 +43,8 @@ CONSTRUCT {
                               skos:prefLabel "Districts and regions of Portugal"@en ;
                               rdfs:label "Distritos e regiões de Portugal"@pt ;
                               skos:prefLabel "Distritos e regiões de Portugal"@pt ;
+                              rdfs:label "Distritos y regiones de Portugal"@es ;
+                              skos:prefLabel "Distritos y regiones de Portugal"@es ;
                               rdfs:label "Çtritos e regiones outónomas de Pertual"@mwl ;
                               skos:prefLabel "Çtritos e regiones outónomas de Pertual"@mwl .
   
@@ -46,6 +53,8 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the districts and regions of Portugal"@en ;
                                    rdfs:label "Códigos ISO dos distritos e regiões portuguesas"@pt ;
                                    skos:prefLabel "Códigos ISO dos distritos e regiões portuguesas"@pt ;
+                                   rdfs:label "Códigos ISO de los distritos y regiones portuguesas"@es ;
+                                   skos:prefLabel "Códigos ISO de los distritos y regiones portuguesas"@es ;
                                    rdfs:label "Códigos ISO de ls çtritos e regiones pertuesas"@mwl ;
                                    skos:prefLabel "Códigos ISO de ls çtritos e regiones pertuesas"@mwl .
 
@@ -54,22 +63,39 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the districts and regions of Portugal"@en ;
                                    rdfs:label "Códigos FIPS dos distritos e regiões portuguesas"@pt ;
                                    skos:prefLabel "Códigos FIPS dos distritos e regiões portuguesas"@pt ;
+                                   rdfs:label "Códigos FIPS de los distritos y regiones portuguesas"@es ;
+                                   skos:prefLabel "Códigos FIPS de los distritos y regiones portuguesas"@es ;
                                    rdfs:label "Códigos FIPS de ls çtritos e regiones pertuesas"@mwl ;
                                    skos:prefLabel "Códigos FIPS de ls çtritos e regiones pertuesas"@mwl .
+
+  emergelModules:PTRegionINEptCodeList a emergelModules:Country;
+                                   rdfs:label "INE (Instituto Nacional de Estatística de Portugal) codes for the districts and regions of Portugal"@en ;
+                                   skos:prefLabel "INE (Instituto Nacional de Estatística de Portugal) codes for the districts and regions of Portugal"@en ;
+                                   rdfs:label "Códigos INE (Instituto Nacional de Estatística de Portugal) dos distritos e regiões portuguesas"@pt ;
+                                   skos:prefLabel "Códigos INE (Instituto Nacional de Estatística de Portugal) dos distritos e regiões portuguesas"@pt ;
+                                   rdfs:label "Códigos INE (Instituto Nacional de Estatística de Portugal) de los distritos y regiones portuguesas"@es ;
+                                   skos:prefLabel "Códigos INE (Instituto Nacional de Estatística de Portugal) de los distritos y regiones portuguesas"@es ;
+                                   rdfs:label "Códigos INE (Instituto Nacional de Estatística de Portugal) de ls çtritos e regiones pertuesas"@mwl ;
+                                   skos:prefLabel "Códigos INE (Instituto Nacional de Estatística de Portugal) de ls çtritos e regiones pertuesas"@mwl .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?ptLabel ;
+                  skos:altLabel ?ptaltLangLabel ;
+                  skos:altLabel ?mwlaltLangLabel ;
                   skos:prefLabel ?mwlLangLabel ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?esLangLabel ;
                   skos:note ?note_enLang ;
+                  skos:note ?note_esLang ;
                   skos:note ?note_ptLang ;
                   skos:note ?note_mwlLang ;
                   skos:inScheme emergelModules:PTRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionINEptCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;
@@ -87,5 +113,11 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:PTRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionINEptCodeResource a skos:Concept;
+                  rdfs:label ?INEptCode ;
+                  skos:prefLabel ?INEptCode ; 
+                  skos:inScheme emergelModules:PTRegionINEptCodeList;
                   emergel:codeOf ?regionResource .
 }
