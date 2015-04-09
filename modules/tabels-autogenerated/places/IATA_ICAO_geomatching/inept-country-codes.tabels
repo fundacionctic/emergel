@@ -1,0 +1,42 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/ine-codes/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/ine-codes/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?label,?INEPTCode] IN horizontal 
+    
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?INEPTCodeResource = resource(concat("INEPT_COUNTRY_CODE_",?INEPTCode),emergelModules)
+  LET ?INEPTPublisher = resource("STANDARDIZATION_ORGANIZATION_INEPT",emergelModules)
+ 
+CONSTRUCT {
+   emergelModules:INECountryCodeList a emergelModules:Country;
+                                   rdfs:label "INE (Portugal) codes for foreign countries" ;
+                                   skos:prefLabel "INE (Portugal) codes for foreign countries" ;
+                                   rdfs:label "INE (Portugal) codes for foreign countries"@en ;
+                                   skos:prefLabel "INE (Portugal) codes for foreign countries"@en ;
+                                   rdfs:label "Códigos INE (Portugal) para países y otros territorios"@es ;
+                                   skos:prefLabel "Códigos INE (Portugal) para países y otros territorios"@es ;
+                                   rdfs:label "Codis INE (Portugal) per a països i d'altres territoris"@ca ;
+                                   skos:prefLabel "Codis INE (Portugal) per a països i d'altres territoris"@ca ;
+                                   dct:publisher ?INEPTPublisher .
+}
+
+CONSTRUCT {
+   ?INEPTCodeResource a skos:Concept;
+                  rdfs:label ?INEPTCode ;
+                  skos:prefLabel ?INEPTCode ; 
+                  skos:inScheme emergelModules:INEPTCountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?INEPTCodeResource .
+}
