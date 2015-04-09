@@ -10,13 +10,16 @@ PREFIX emergelModules: <http://purl.org/emergel/modules#>
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 PREFIX nuts: <http://nuts.geovocab.org/id/>
+PREFIX lau1: <http://dd.eionet.europa.eu/vocabulary/lau1/>
+PREFIX lau2: <http://dd.eionet.europa.eu/vocabulary/lau2/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-MATCH [?municipality,?enlabel,?eslabel,?mwllabel,?mwlaltlabel,?nuts2,?nuts3,?INEPTmunicipalityCode,?hasc,?ISOdistrictCode,?noteen,?notept,?notemwl,?notees] IN horizontal 
+MATCH [?municipality,?ptaltlabel,?enlabel,?eslabel,?mwllabel,?mwlaltlabel,?nuts2,?nuts3,?lau1,?lau2,?INEPTmunicipalityCode,?hasc,?ISOdistrictCode,?noteen,?notept,?notemwl,?notees] IN horizontal 
     
   LET ?municipalityResource = resource(concat("PT_DIVISION_LEVEL_2_",replace(?INEPTmunicipalityCode,"-","_")),emergelModules)
   LET ?INEPTmunicipalityCodeResource = resource(concat("PT_DIVISION_LEVEL_2_INEPT_CODE_",replace(?INEPTmunicipalityCode,"-","_")),emergelModules)
+  LET ?LAU2municipalityCodeResource = resource(concat("PT_DIVISION_LEVEL_2_LAU2_CODE_",replace(?lau2,"-","_")),emergelModules)
   LET ?districtResource = resource(concat("PT_DIVISION_LEVEL_1_",replace(?ISOdistrictCode,"-","_")),emergelModules)
 
   LET ?INEPTPublisher = resource("STANDARDIZATION_ORGANIZATION_INEPT",emergelModules)
@@ -25,6 +28,7 @@ MATCH [?municipality,?enlabel,?eslabel,?mwllabel,?mwlaltlabel,?nuts2,?nuts3,?INE
   LET ?municipalityLangLabel = setLangTag(?municipality, "pt")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?esLangLabel = setLangTag(?eslabel, "es")
+  LET ?ptaltLangLabel = setLangTag(?ptaltlabel, "pt")
 
   LET ?noteenLangLabel = setLangTag(?noteen, "en")
   LET ?noteesLangLabel = setLangTag(?notees, "es")
@@ -33,6 +37,9 @@ MATCH [?municipality,?enlabel,?eslabel,?mwllabel,?mwlaltlabel,?nuts2,?nuts3,?INE
 
   LET ?nuts2Res = resource(?nuts2, nuts)
   LET ?nuts3Res = resource(?nuts3, nuts)
+
+  LET ?lau2Res = resource(?lau2, lau2)
+  LET ?lau1Res = resource(?lau1, lau1)
 
 {
 WHEN not matches(?mwllabel,"") DO
@@ -58,11 +65,22 @@ CONSTRUCT {
                                    skos:prefLabel "INE (Portugal's National Office for Statistics) codes for the municipalities of Portugal" ;
                                    rdfs:label "INE (Portugal's National Office for Statistics) codes for the municipalities of Portugal"@en ;
                                    skos:prefLabel "INE (Portugal's National Office for Statistics) codes for the municipalities of Portugal"@en ;
-                                   rdfs:label "Códigos INE (Instituto Nacional de Estatística de Portugal) de los municipios de Portugal"@es ;
-                                   skos:prefLabel "Códigos INE (Instituto Nacional de Estatística de Portugal) de los municipios de Portugal"@es ;
+                                   rdfs:label "Códigos INE (Instituto Nacional de Estadística de Portugal) de los municipios de Portugal"@es ;
+                                   skos:prefLabel "Códigos INE (Instituto Nacional de Estadística de Portugal) de los municipios de Portugal"@es ;
                                    rdfs:label "Códigos INE (Instituto Nacional de Estatística de Portugal) dos municípios de Portugal"@pt ;
                                    skos:prefLabel "Códigos INE (Instituto Nacional de Estatística de Portugal) dos municípios de Portugal"@pt ;
                                    dct:publisher ?INEPTPublisher .
+
+  emergelModules:PTMunicipalityLAU2CodeList a emergelModules:Country;
+                                   rdfs:label "Local Administrative Units (LAU) level 2 codes for the municipalities of Portugal" ;
+                                   skos:prefLabel "Local Administrative Units (LAU) level 2 codes for the municipalities of Portugal" ;
+                                   rdfs:label "Local Administrative Units (LAU) level 2 codes for the municipalities of Portugal"@en ;
+                                   skos:prefLabel "Local Administrative Units (LAU) level 2 codes for the municipalities of Portugal"@en ;
+                                   rdfs:label "Códigos LAU (Local Administrative Units) de nivel 2 de los municipios de Portugal"@es ;
+                                   skos:prefLabel "Códigos LAU (Local Administrative Units) de nivel 2 de los municipios de Portugal"@es ;
+                                   rdfs:label "Códigos LAU (Local Administrative Units) de nível 2 dos municípios de Portugal"@pt ;
+                                   skos:prefLabel "Códigos LAU (Local Administrative Units) de nível 2 dos municípios de Portugal"@pt ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
@@ -82,13 +100,14 @@ CONSTRUCT {
                   skos:prefLabel ?municipalityLangLabel ; 
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?esLangLabel ;
+                  skos:altLabel ?ptaltLangLabel ;
                   skos:note ?noteenLangLabel ;
                   skos:note ?noteesLangLabel ;
                   skos:note ?noteptLangLabel ;
                   skos:note ?notemwlLangLabel ;
                   skos:inScheme emergelModules:PTMunicipalityList ;
                   emergel:hasCode ?INEPTmunicipalityCodeResource ;
-                  emergel:hasCode ?nuts3Res ;
+                  emergel:hasCode ?LAU2municipalityCodeResource ;
                   skos:broader ?districtResource .
   
 
@@ -98,18 +117,33 @@ CONSTRUCT {
                   skos:inScheme emergelModules:PTMunicipalityINEPTCodeList;
                   emergel:codeOf ?districtResource .
 
+  ?LAU2municipalityCodeResource a skos:Concept;
+                  rdfs:label ?lau2 ;
+                  skos:prefLabel ?lau2 ; 
+                  skos:inScheme emergelModules:PTMunicipalityLAU2CodeList;
+                  emergel:codeOf ?districtResource .
+
 ?districtResource skos:narrower ?municipalityResource .
 }
 
 CONSTRUCT {
   ?nuts3Res a skos:Concept;
            skos:inScheme emergelModules:NUTS3CodeList ;
-           skos:broader ?nuts3Res ;
-           emergel:codeOf ?municipalityResource .
+           skos:broader ?nuts2Res .
 
   ?nuts2Res a skos:Concept;
            skos:narrower ?nuts3Res ;
            skos:inScheme emergelModules:NUTS2CodeList .
+ }
+
+ CONSTRUCT {
+  ?lau2Res a skos:Concept;
+           skos:inScheme emergelModules:LAU2CodeList ;
+           skos:broader ?lau1Res .
+
+  ?lau1Res a skos:Concept;
+           skos:narrower ?lau2Res ;
+           skos:inScheme emergelModules:LAU1CodeList .
  }
 
  CONSTRUCT {
