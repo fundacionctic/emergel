@@ -1,0 +1,121 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/municipalitiesPT/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/municipalitiesPT/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+MATCH [?municipality,?enlabel,?eslabel,?mwllabel,?mwlaltlabel,?nuts2,?nuts3,?INEPTmunicipalityCode,?hasc,?ISOdistrictCode,?noteen,?notept,?notemwl,?notees] IN horizontal 
+    
+  LET ?municipalityResource = resource(concat("PT_DIVISION_LEVEL_2_",replace(?INEPTmunicipalityCode,"-","_")),emergelModules)
+  LET ?INEPTmunicipalityCodeResource = resource(concat("PT_DIVISION_LEVEL_2_INEPT_CODE_",replace(?INEPTmunicipalityCode,"-","_")),emergelModules)
+  LET ?districtResource = resource(concat("PT_DIVISION_LEVEL_1_",replace(?ISOdistrictCode,"-","_")),emergelModules)
+
+  LET ?INEPTPublisher = resource("STANDARDIZATION_ORGANIZATION_INEPT",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
+
+  LET ?municipalityLangLabel = setLangTag(?municipality, "pt")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
+  LET ?esLangLabel = setLangTag(?eslabel, "es")
+
+  LET ?noteenLangLabel = setLangTag(?noteen, "en")
+  LET ?noteesLangLabel = setLangTag(?notees, "es")
+  LET ?noteptLangLabel = setLangTag(?notept, "pt")
+  LET ?notemwlLangLabel = setLangTag(?notemwl, "mwl")
+
+  LET ?nuts2Res = resource(?nuts2, nuts)
+  LET ?nuts3Res = resource(?nuts3, nuts)
+
+{
+WHEN not matches(?mwllabel,"") DO
+LET ?mwlLangLabel = setLangTag(?mwllabel, "mwl")
+;
+WHEN not matches(?mwlaltlabel,"") DO
+LET ?mwlaltLangLabel = setLangTag(?mwlaltlabel, "mwl")
+}
+
+CONSTRUCT {
+  
+  emergelModules:PTMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities of Portugal"@en ;
+                              skos:prefLabel "Municipalities of Portugal"@en ;
+                              rdfs:label "Municipios de Portugal"@es ;
+                              skos:prefLabel "Municipios de Portugal"@es ;
+                              rdfs:label "Municípios de Portugal"@pt ;
+                              skos:prefLabel "Municípios de Portugal"@pt .
+  
+
+  emergelModules:PTMunicipalityINEPTCodeList a emergelModules:Country;
+                                   rdfs:label "INE (Portugal's National Office for Statistics) codes for the municipalities of Portugal" ;
+                                   skos:prefLabel "INE (Portugal's National Office for Statistics) codes for the municipalities of Portugal" ;
+                                   rdfs:label "INE (Portugal's National Office for Statistics) codes for the municipalities of Portugal"@en ;
+                                   skos:prefLabel "INE (Portugal's National Office for Statistics) codes for the municipalities of Portugal"@en ;
+                                   rdfs:label "Códigos INE (Instituto Nacional de Estatística de Portugal) de los municipios de Portugal"@es ;
+                                   skos:prefLabel "Códigos INE (Instituto Nacional de Estatística de Portugal) de los municipios de Portugal"@es ;
+                                   rdfs:label "Códigos INE (Instituto Nacional de Estatística de Portugal) dos municípios de Portugal"@pt ;
+                                   skos:prefLabel "Códigos INE (Instituto Nacional de Estatística de Portugal) dos municípios de Portugal"@pt ;
+                                   dct:publisher ?INEPTPublisher .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
+
+  emergelModules:NUTS3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
+  
+}
+
+CONSTRUCT {
+  ?municipalityResource a skos:Concept;
+                  rdfs:label ?municipality ;
+                  skos:prefLabel ?municipalityLangLabel ; 
+                  skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?esLangLabel ;
+                  skos:note ?noteenLangLabel ;
+                  skos:note ?noteesLangLabel ;
+                  skos:note ?noteptLangLabel ;
+                  skos:note ?notemwlLangLabel ;
+                  skos:inScheme emergelModules:PTMunicipalityList ;
+                  emergel:hasCode ?INEPTmunicipalityCodeResource ;
+                  emergel:hasCode ?nuts3Res ;
+                  skos:broader ?districtResource .
+  
+
+  ?INEPTmunicipalityCodeResource a skos:Concept;
+                  rdfs:label ?INEPTmunicipalityCode ;
+                  skos:prefLabel ?INEPTmunicipalityCode ; 
+                  skos:inScheme emergelModules:PTMunicipalityINEPTCodeList;
+                  emergel:codeOf ?districtResource .
+
+?districtResource skos:narrower ?municipalityResource .
+}
+
+CONSTRUCT {
+  ?nuts3Res a skos:Concept;
+           skos:inScheme emergelModules:NUTS3CodeList ;
+           skos:broader ?nuts3Res ;
+           emergel:codeOf ?municipalityResource .
+
+  ?nuts2Res a skos:Concept;
+           skos:narrower ?nuts3Res ;
+           skos:inScheme emergelModules:NUTS2CodeList .
+ }
+
+ CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?mwlLangLabel .
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:altLabel ?mwlaltLangLabel .
+}
