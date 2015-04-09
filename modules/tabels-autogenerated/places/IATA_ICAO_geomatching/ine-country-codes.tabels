@@ -12,29 +12,31 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?label,?INECode] IN horizontal 
+    MATCH [?ISOCode,?label,?INEESCode] IN horizontal 
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
-  LET ?INECodeResource = resource(concat("INE_COUNTRY_CODE_",?INECode),emergelModules)
-  LET ?INEPublisher = resource("STANDARDIZATION_ORGANIZATION_INE",emergelModules)
+  LET ?INEESCodeResource = resource(concat("INEES_COUNTRY_CODE_",?INEESCode),emergelModules)
+  LET ?INEESPublisher = resource("STANDARDIZATION_ORGANIZATION_INEES",emergelModules)
  
 CONSTRUCT {
    emergelModules:INECountryCodeList a emergelModules:Country;
-                                   rdfs:label "INE codes for foreign countries" ;
-                                   skos:prefLabel "INE codes for foreign countries" ;
-                                   rdfs:label "INE codes for foreign countries"@en ;
-                                   skos:prefLabel "INE codes for foreign countries"@en ;
-                                   rdfs:label "Códigos INE para países y otros territorios"@es ;
-                                   skos:prefLabel "Códigos INE para países y otros territorios"@es ;
-                                   dct:publisher ?INEPublisher .
+                                   rdfs:label "INE (Spain) codes for foreign countries" ;
+                                   skos:prefLabel "INE (Spain) codes for foreign countries" ;
+                                   rdfs:label "INE (Spain) codes for foreign countries"@en ;
+                                   skos:prefLabel "INE (Spain) codes for foreign countries"@en ;
+                                   rdfs:label "Códigos INE (España) para países y otros territorios"@es ;
+                                   skos:prefLabel "Códigos INE (España) para países y otros territorios"@es ;
+                                   rdfs:label "Codis INE (Espanya) per a països i d'altres territoris"@ca ;
+                                   skos:prefLabel "Codis INE (Espanya) per a països i d'altres territoris"@ca ;
+                                   dct:publisher ?INEESPublisher .
 }
 
 CONSTRUCT {
-   ?INECodeResource a skos:Concept;
-                  rdfs:label ?INECode ;
-                  skos:prefLabel ?INECode ; 
-                  skos:inScheme emergelModules:INECountryCodeList;
+   ?INEESCodeResource a skos:Concept;
+                  rdfs:label ?INEESCode ;
+                  skos:prefLabel ?INEESCode ; 
+                  skos:inScheme emergelModules:INEESCountryCodeList;
                   emergel:codeOf ?ISOResource .
 
-   ?ISOResource emergel:hasCode ?INECodeResource .
+   ?ISOResource emergel:hasCode ?INEESCodeResource .
 }
