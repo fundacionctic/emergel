@@ -102,7 +102,7 @@ CONSTRUCT {
 CONSTRUCT {
   ?nuts3Res a skos:Concept;
            skos:inScheme emergelModules:NUTS3CodeList ;
-           skos:broader ?nuts3Res ;
+           skos:broader ?nuts2Res ;
            emergel:codeOf ?districtResource .
 
   ?districtResource emergel:hasCode ?nuts3Res .
