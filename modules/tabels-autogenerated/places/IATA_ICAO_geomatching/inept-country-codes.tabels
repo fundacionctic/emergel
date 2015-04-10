@@ -12,14 +12,14 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?label,?INEPTCode] IN horizontal 
+    MATCH [?ISOCode,?INEPTCode] IN horizontal 
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?INEPTCodeResource = resource(concat("INEPT_COUNTRY_CODE_",?INEPTCode),emergelModules)
   LET ?INEPTPublisher = resource("STANDARDIZATION_ORGANIZATION_INEPT",emergelModules)
  
 CONSTRUCT {
-   emergelModules:INECountryCodeList a emergelModules:Country;
+   emergelModules:INEPTCountryCodeList a emergelModules:Country;
                                    rdfs:label "INE (Portugal) codes for foreign countries" ;
                                    skos:prefLabel "INE (Portugal) codes for foreign countries" ;
                                    rdfs:label "INE (Portugal) codes for foreign countries"@en ;

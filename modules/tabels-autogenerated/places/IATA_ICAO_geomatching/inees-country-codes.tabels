@@ -19,7 +19,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?INEESPublisher = resource("STANDARDIZATION_ORGANIZATION_INEES",emergelModules)
  
 CONSTRUCT {
-   emergelModules:INECountryCodeList a emergelModules:Country;
+   emergelModules:INEESCountryCodeList a emergelModules:Country;
                                    rdfs:label "INE (Spain) codes for foreign countries" ;
                                    skos:prefLabel "INE (Spain) codes for foreign countries" ;
                                    rdfs:label "INE (Spain) codes for foreign countries"@en ;
