@@ -1,0 +1,171 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/ZAProvinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/ZAProvinces/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?region, ?hasc, ?regionCode, ?FIPSCode, ?CSSCode, ?ABBRCode, ?ISOCode, ?af, ?nr, ?nso, ?st, ?ss, ?ts, ?tn, ?ve, ?hx, ?zu, ?pt] IN horizontal 
+    
+  LET ?regionResource = resource(concat("ZA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("ZA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("ZA_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionCSSCodeResource = resource(concat("ZA_DIVISION_LEVEL_1_CSS_CODE_",replace(?CSSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  /*name of the country in local languages*/
+  LET ?koCountryLabel = setLangTag("Republiek van Suid-Afrika", "af")
+  LET ?nrCountryLabel = setLangTag("iRiphabliki yeSewula Afrika", "nr")
+  LET ?nsoCountryLabel = setLangTag("Repabliki ya Afrika-Borwa", "nso")
+  LET ?stCountryLabel = setLangTag("Rephaboliki ya Afrika Borwa", "st")
+  LET ?ssCountryLabel = setLangTag("iRiphabhulikhi yeNingizimu Afrika", "ss")
+  LET ?tsCountryLabel = setLangTag("Riphabliki ra Afrika Dzonga", "ts")
+  LET ?tnCountryLabel = setLangTag("Rephaboliki ya Aforika Borwa", "tn")
+  LET ?veCountryLabel = setLangTag("Riphabuḽiki ya Afurika Tshipembe", "ve")
+  LET ?hxCountryLabel = setLangTag("iRiphabliki yomZantsi Afrika", "hx")
+  LET ?zuCountryLabel = setLangTag("iRiphabhuliki yaseNingizimu Afrika", "zu")
+
+  LET ?enLangLabel = setLangTag(?region, "en")
+  LET ?afLangLabel = setLangTag(?af, "af")
+  LET ?nrLangLabel = setLangTag(?nr, "nr")
+  LET ?nsoLangLabel = setLangTag(?nso, "nso")
+  LET ?stLangLabel = setLangTag(?st, "st")
+  LET ?tsLangLabel = setLangTag(?ts, "ts")
+  LET ?tnLangLabel = setLangTag(?tn, "tn")
+  LET ?veLangLabel = setLangTag(?ve, "ve")
+  LET ?xhLangLabel = setLangTag(?xh, "xh")
+  LET ?zuLangLabel = setLangTag(?zu, "zu")
+  LET ?ptLangLabel = setLangTag(?pt, "pt")
+
+WHEN not matches(?ss, "ss") do
+LET ?ssLangLabel = setLangTag(?ss, "ss")
+
+CONSTRUCT {
+  
+  emergelModules:ZAProvinceList a emergelModules:Country;
+                              rdfs:label "Provinces of South Africa" ;
+                              skos:prefLabel "Provinces of South Africa" ;
+                              rdfs:label "Provinces of South Africa"@en ;
+                              skos:prefLabel "Provinces of South Africa"@en ;
+                              rdfs:label "Provinsies van Suid-Afrika"@af ;
+                              skos:prefLabel "Provinsies van Suid-Afrika"@af ;
+                              rdfs:label "Uluhlu lweendawo eMzantsi Afrika"@xh ;
+                              skos:prefLabel "Uluhlu lweendawo eMzantsi Afrika"@xh ;
+                              rdfs:label "Diporofensi tsa Afrika Borwa"@st ;
+                              skos:prefLabel "Diporofensi tsa Afrika Borwa"@st ;
+                              rdfs:label "Izifundazwe zaseNingizimu Afrika"@zu ;
+                              skos:prefLabel "Izifundazwe zaseNingizimu Afrika"@zu ;
+                              rdfs:label "Províncias da África do Sul"@pt ;
+                              skos:prefLabel "Províncias da África do Sul"@pt .
+  
+  emergelModules:ZAProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of South Africa" ;
+                                   skos:prefLabel "ISO codes for the provinces of South Africa" ;
+                                   rdfs:label "ISO codes for the provinces of South Africa"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of South Africa"@en ;
+                                   rdfs:label "Códigos ISO das províncias de África do Sul"@pt ;
+                                   skos:prefLabel "Códigos ISO das províncias de África do Sul"@pt ;
+                                   rdfs:label "Izifundazwe zaseNingizimu Afrika - ISO 3166-2:ZA"@zu ;
+                                   skos:prefLabel "Izifundazwe zaseNingizimu Afrika - ISO 3166-2:ZA"@zu ;
+                                   rdfs:label "Diporofensi tsa Afrika Borwa - ISO 3166-2:ZA"@st ;
+                                   skos:prefLabel "Diporofensi tsa Afrika Borwa - ISO 3166-2:ZA"@st ;
+                                   rdfs:label "Uluhlu lweendawo eMzantsi Afrika - ISO 3166-2:ZA"@xh ;
+                                   skos:prefLabel "Uluhlu lweendawo eMzantsi Afrika - ISO 3166-2:ZA"@xh ;
+                                   rdfs:label "Provinsies van Suid-Afrika - ISO 3166-2:ZA"@af ;
+                                   skos:prefLabel "Provinsies van Suid-Afrika - ISO 3166-2:ZA"@af .
+
+  emergelModules:ZAProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of South Africa" ;
+                                   skos:prefLabel "FIPS codes for the provinces of South Africa" ;
+                                   rdfs:label "FIPS codes for the provinces of South Africa"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of South Africa"@en ;
+                                   rdfs:label "Códigos FIPS das províncias de África do Sul"@pt ;
+                                   skos:prefLabel "Códigos FIPS das províncias de África do Sul"@pt ;
+                                   rdfs:label "Izifundazwe zaseNingizimu Afrika - FIPS"@zu ;
+                                   skos:prefLabel "Izifundazwe zaseNingizimu Afrika - FIPS"@zu ;
+                                   rdfs:label "Diporofensi tsa Afrika Borwa - FIPS"@st ;
+                                   skos:prefLabel "Diporofensi tsa Afrika Borwa - FIPS"@st ;
+                                   rdfs:label "Uluhlu lweendawo eMzantsi Afrika - FIPS"@xh ;
+                                   skos:prefLabel "Uluhlu lweendawo eMzantsi Afrika - FIPS"@xh ;
+                                   rdfs:label "Provinsies van Suid-Afrika - FIPS"@af ;
+                                   skos:prefLabel "Provinsies van Suid-Afrika - FIPS"@af .
+
+  emergelModules:ZAProvinceCSSCodeList a emergelModules:Country;
+                                   rdfs:label "Codes from the Central Statistical Service of South Africa (CSS) for the provinces of South Africa" ;
+                                   skos:prefLabel "Codes from the Central Statistical Service of South Africa (CSS) for the provinces of South Africa" ;
+                                   rdfs:label "Codes from the Central Statistical Service of South Africa (CSS) for the provinces of South Africa"@en ;
+                                   skos:prefLabel "Codes from the Central Statistical Service of South Africa (CSS) for the provinces of South Africa"@en ;
+                                   rdfs:label "Códigos CSS (Serviço estatístico de África do Sul) das províncias de África do Sul"@pt ;
+                                   skos:prefLabel "Códigos CSS (Serviço estatístico de África do Sul) das províncias de África do Sul"@pt ;
+                                   rdfs:label "Izifundazwe zaseNingizimu Afrika - CSS"@zu ;
+                                   skos:prefLabel "Izifundazwe zaseNingizimu Afrika - CSS"@zu ;
+                                   rdfs:label "Diporofensi tsa Afrika Borwa - CSS"@st ;
+                                   skos:prefLabel "Diporofensi tsa Afrika Borwa - CSS"@st ;
+                                   rdfs:label "Uluhlu lweendawo eMzantsi Afrika - CSS"@xh ;
+                                   skos:prefLabel "Uluhlu lweendawo eMzantsi Afrika - CSS"@xh ;
+                                   rdfs:label "Provinsies van Suid-Afrika - CSS"@af ;
+                                   skos:prefLabel "Provinsies van Suid-Afrika - CSS"@af .
+  
+ 
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?afLangLabel ;
+                  skos:prefLabel ?nrLangLabel ;
+                  skos:prefLabel ?nsoLangLabel ;
+                  skos:prefLabel ?stLangLabel ;
+                  skos:prefLabel ?tsLangLabel ;
+                  skos:prefLabel ?tnLangLabel ;
+                  skos:prefLabel ?veLangLabel ;
+                  skos:prefLabel ?xhLangLabel ;
+                  skos:prefLabel ?zuLangLabel ;
+                  skos:prefLabel ?ptLangLabel ;
+                  skos:inScheme emergelModules:ZAProvinceList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?afCountryLabel ;
+               skos:prefLabel ?nrCountryLabel ;
+               skos:prefLabel ?nsoCountryLabel ;
+               skos:prefLabel ?stCountryLabel ;
+               skos:prefLabel ?ssCountryLabel ;
+               skos:prefLabel ?tsCountryLabel ;
+               skos:prefLabel ?tnCountryLabel ;
+               skos:prefLabel ?veCountryLabel ;
+               skos:prefLabel ?hxCountryLabel ;
+               skos:prefLabel ?zuCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:ZAProvinceISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:ZAProvinceFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionCSSCodeResource a skos:Concept;
+                  rdfs:label ?CSSCode ;
+                  skos:prefLabel ?CSSCode ; 
+                  skos:inScheme emergelModules:ZAProvinceCSSCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?ssLangLabel .
+}
