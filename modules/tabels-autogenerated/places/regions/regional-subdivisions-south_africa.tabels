@@ -20,7 +20,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionCSSCodeResource = resource(concat("ZA_DIVISION_LEVEL_1_CSS_CODE_",replace(?CSSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   /*name of the country in local languages*/
-  LET ?koCountryLabel = setLangTag("Republiek van Suid-Afrika", "af")
+  LET ?afCountryLabel = setLangTag("Republiek van Suid-Afrika", "af")
   LET ?nrCountryLabel = setLangTag("iRiphabliki yeSewula Afrika", "nr")
   LET ?nsoCountryLabel = setLangTag("Repabliki ya Afrika-Borwa", "nso")
   LET ?stCountryLabel = setLangTag("Rephaboliki ya Afrika Borwa", "st")
