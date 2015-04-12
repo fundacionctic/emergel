@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?region, ?hasc, ?regionCode, ?FIPSCode, ?CSSCode, ?ABBRCode, ?ISOCode, ?af, ?nr, ?nso, ?st, ?ss, ?ts, ?tn, ?ve, ?hx, ?zu, ?pt] IN horizontal 
+    MATCH [?region, ?hasc, ?regionCode, ?FIPSCode, ?CSSCode, ?ABBRCode, ?ISOCode, ?af, ?nr, ?nso, ?st, ?ss, ?ts, ?tn, ?ve, ?xh, ?zu, ?pt] IN horizontal 
     
   LET ?regionResource = resource(concat("ZA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("ZA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -28,7 +28,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?tsCountryLabel = setLangTag("Riphabliki ra Afrika Dzonga", "ts")
   LET ?tnCountryLabel = setLangTag("Rephaboliki ya Aforika Borwa", "tn")
   LET ?veCountryLabel = setLangTag("Riphabuḽiki ya Afurika Tshipembe", "ve")
-  LET ?hxCountryLabel = setLangTag("iRiphabliki yomZantsi Afrika", "hx")
+  LET ?xhCountryLabel = setLangTag("iRiphabliki yomZantsi Afrika", "xh")
   LET ?zuCountryLabel = setLangTag("iRiphabhuliki yaseNingizimu Afrika", "zu")
 
   LET ?enLangLabel = setLangTag(?region, "en")
@@ -126,7 +126,7 @@ CONSTRUCT {
                   skos:prefLabel ?tsLangLabel ;
                   skos:prefLabel ?tnLangLabel ;
                   skos:prefLabel ?veLangLabel ;
-                  skos:prefLabel ?hxLangLabel ;
+                  skos:prefLabel ?xhLangLabel ;
                   skos:prefLabel ?zuLangLabel ;
                   skos:prefLabel ?ptLangLabel ;
                   skos:inScheme emergelModules:ZAProvinceList;
@@ -144,7 +144,7 @@ CONSTRUCT {
                skos:prefLabel ?tsCountryLabel ;
                skos:prefLabel ?tnCountryLabel ;
                skos:prefLabel ?veCountryLabel ;
-               skos:prefLabel ?hxCountryLabel ;
+               skos:prefLabel ?xhCountryLabel ;
                skos:prefLabel ?zuCountryLabel .
   
   ?regionCodeResource a skos:Concept;
