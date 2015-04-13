@@ -8,7 +8,7 @@ PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX emergelModules: <http://purl.org/emergel/modules#>
-PREFIX emergelCore: <http://purl.org/emergel/core#>
+PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 PREFIX dbpedia: <http://dbpedia.org/resource/>
 
@@ -87,7 +87,7 @@ CONSTRUCT{
 }
 
 CONSTRUCT{
-  ?continentResource emergelCore:hasCode ?continentCodeResource ;
+  ?continentResource emergel:hasCode ?continentCodeResource ;
                            skos:inScheme emergelModules:UNRegions ;
                            skos:prefLabel ?continentLabel ;
                            rdfs:label ?continentLabel ;
@@ -98,7 +98,7 @@ CONSTRUCT{
                            skos:inScheme emergelModules:UNM49RegionCodeList ;
                            skos:prefLabel ?UNContinentCode;
                            rdfs:label ?UNContinentCode ;
-                           emergelCore:codeOf ?continentResource .
+                           emergel:codeOf ?continentResource .
 
     ?worldResource a skos:Concept ;
                    emergel:hasCode ?worldCodeResource;
@@ -112,7 +112,7 @@ CONSTRUCT{
 
 /*Continent Division level relations*/
 CONSTRUCT{
-    ?continentDivResource emergelCore:hasCode ?continentDivCodeResource ;
+    ?continentDivResource emergel:hasCode ?continentDivCodeResource ;
                           skos:inScheme emergelModules:UNRegions ;
                           skos:prefLabel ?continentDivisionLabel ;
                           rdfs:label ?continentDivisionLabel ;
@@ -122,7 +122,7 @@ CONSTRUCT{
                               skos:inScheme emergelModules:UNM49RegionCodeList ;
                               skos:prefLabel  ?UNContinentDivisionCode;
                               rdfs:label ?UNContinentDivisionCode ;
-                              emergelCore:codeOf ?continentDivResource.
+                              emergel:codeOf ?continentDivResource.
 }
 
 CONSTRUCT{
@@ -133,7 +133,7 @@ CONSTRUCT{
 /*GEO Division level relations*/
 
 CONSTRUCT{
-    ?continentGeoDivResource emergelCore:hasCode ?continentGeoDivCodeResource ;
+    ?continentGeoDivResource emergel:hasCode ?continentGeoDivCodeResource ;
                              skos:inScheme emergelModules:UNRegions ;
                              skos:prefLabel ?GeographicDivisionLabel ;
                              rdfs:label ?GeographicDivisionLabel ;
@@ -143,7 +143,7 @@ CONSTRUCT{
                                 skos:inScheme emergelModules:UNM49RegionCodeList ;
                                 skos:prefLabel  ?UNGeographicDivisionCode;
                                 rdfs:label ?UNGeographicDivisionCode ;
-                                emergelCore:codeOf ?continentGeoDivResource.
+                                emergel:codeOf ?continentGeoDivResource.
 }
 
 CONSTRUCT{
@@ -155,7 +155,7 @@ CONSTRUCT{
 /*GEO Sub Division level relations*/
 
 CONSTRUCT{
-    ?continentGeoSubDivResource emergelCore:hasCode ?continentGeoDivCodeResource ;
+    ?continentGeoSubDivResource emergel:hasCode ?continentGeoDivCodeResource ;
                              skos:inScheme emergelModules:UNRegions ;
                              skos:prefLabel ?GeographicDivisionLabel ;
                              rdfs:label ?GeographicDivisionLabel ;
@@ -165,7 +165,7 @@ CONSTRUCT{
                                 skos:inScheme emergelModules:UNM49RegionCodeList ;
                                 skos:prefLabel  ?UNGeographicDivisionCode;
                                 rdfs:label ?UNGeographicDivisionCode ;
-                                emergelCore:codeOf ?continentGeoSubDivResource.
+                                emergel:codeOf ?continentGeoSubDivResource.
 }
 
 CONSTRUCT{
@@ -190,16 +190,16 @@ CONSTRUCT{
 }
 
 CONSTRUCT{
-    ?countryResource emergelCore:hasCode ?UNCountryCodeResource ;
+    ?countryResource emergel:hasCode ?UNCountryCodeResource ;
                      skos:exactMatch ?DBPcountryResource .
   
-    ?UNCountryCodeResource emergelCore:codeOf ?countryResource.
+    ?UNCountryCodeResource emergel:codeOf ?countryResource.
 }
 
 CONSTRUCT{
-    ?DBPcountryResource emergelCore:hasCode ?UNCountryCodeResource .
+    ?DBPcountryResource emergel:hasCode ?UNCountryCodeResource .
   
-    ?UNCountryCodeResource emergelCore:codeOf ?DBPcountryResource.
+    ?UNCountryCodeResource emergel:codeOf ?DBPcountryResource.
 }
 
 
@@ -213,10 +213,10 @@ CONSTRUCT{
 
 
 CONSTRUCT{
-    ?countrySubResource emergelCore:hasCode ?UNCountryCodeResource ;
+    ?countrySubResource emergel:hasCode ?UNCountryCodeResource ;
                      skos:exactMatch ?DBPcountryResource .
   
-    ?UNCountryCodeResource emergelCore:codeOf ?countrySubResource.
+    ?UNCountryCodeResource emergel:codeOf ?countrySubResource.
 }
 
 CONSTRUCT{
