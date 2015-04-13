@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?district,?enlabel,?gnlabel,?hasc,?districtCode,?regionCode,] IN horizontal 
+    MATCH [?district,?enlabel,?gnlabel,?hasc,?districtCode,?regionCode] IN horizontal 
 
   LET ?districtResource = resource(concat("PY_DIVISION_LEVEL_2_PY_",replace(?districtCode,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?districtCodeResource = resource(concat("PY_DIVISION_LEVEL_2_UBIGEO_CODE_",replace(?districtCode,"-","_")),emergelModules)
