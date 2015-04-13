@@ -88,7 +88,7 @@ CONSTRUCT {
   ?regionPCCodeResource a skos:Concept;
                   rdfs:label ?PCCode ;
                   skos:prefLabel ?PCCode ; 
-                  skos:inScheme emergelModules:JMRegionFIPSCodeList;
+                  skos:inScheme emergelModules:JMRegionPCCodeList;
                   emergel:codeOf ?regionResource .
   
   ?ISOResource skos:narrower ?regionResource ;
