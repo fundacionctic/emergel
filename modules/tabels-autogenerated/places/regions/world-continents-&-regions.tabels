@@ -13,6 +13,9 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 PREFIX dbpedia: <http://dbpedia.org/resource/>
 
 LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
+LET ?worldResource = resource("Earth",dbpedia)
+LET ?worldCodeResource = resource("UN_M49_REGION_CODE_001", emergelModules)
+
 
 
 FOR ?rowId IN rows FILTER matches(?rowId, "[0-9]+") //Continent Level
@@ -88,13 +91,23 @@ CONSTRUCT{
                            skos:inScheme emergelModules:UNRegions ;
                          skos:prefLabel ?continentLabel ;
                            rdfs:label ?continentLabel ;
+                           skos:broader ?worldResource ;
                            a skos:Concept .
   
     ?continentCodeResource a skos:Concept ;
                            skos:inScheme emergelModules:UNM49RegionCodeList ;
                            skos:prefLabel  ?UNContinentCode;
                            rdfs:label ?UNContinentCode ;
-                           emergelCore:codeOf ?continentResource . 
+                           emergelCore:codeOf ?continentResource .
+
+    ?worldResource a skos:Concept ;
+                   emergel:hasCode ?worldCodeResource;
+                   skos:inScheme emergelModules:UNRegions ; 
+                   skos:narrower ?continentResource . 
+
+    ?worldCodeResource emergel:codeOf ?worldResource ;
+                       skos:inScheme emergelModules:UNContinentCode .                    
+
 }
 
 /*Continent Division level relations*/
