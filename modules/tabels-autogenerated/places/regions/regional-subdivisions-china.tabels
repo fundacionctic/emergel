@@ -1,5 +1,5 @@
-PREFIX project: <http://idi.fundacionctic.org/tabels/project/MKregions/>
-PREFIX my: <http://idi.fundacionctic.org/tabels/project/MKregions/resource/>
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/CNregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/CNregions/resource/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
@@ -16,10 +16,10 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/china/
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?GBCode,?regionCode, ?FIPSCode, ?region, ?altLabel,?note, ?zhlabel ,?zh_pylabel, ?capital, ?capitalCode, ?population, ?density, ?area, ?symbol, ?altSymbol, ?abbreviation, ?altAbbr, ?north, ?northEast, ?east, ?southCentral, ?southWest, ?northWest] IN horizontal 
     
-  LET ?regionResource = resource(concat("CH_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("CH_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?GBCodeResource = resource(concat("CH_DIVISION_LEVEL_1_GB_CODE_",replace(?GBCode,"-","_")),emergelModules)
-  LET ?FIPSCodeResource = resource(concat("CH_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("CN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("CN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?GBCodeResource = resource(concat("CN_DIVISION_LEVEL_1_GB_CODE_",replace(?GBCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("CN_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource("CHN",euCountry)
     /*name of the country in local languages*/
     LET ?ugCountryLabel = setLangTag("جۇڭخۇا خەلق جۇمھۇرىيىتى", "ug")
@@ -33,8 +33,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?zh_pyAltSymbol = setLangTag(?altAbbr, "zh-Latn")
 
   
-  LET ?capitalResource = resource(concat("CH_PLACE_",replace(?capitalCode," ","_")),emergelModules)
-  LET ?capitalCodeResource = resource(concat("CH_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+  LET ?capitalResource = resource(concat("CN_PLACE_",replace(?capitalCode," ","_")),emergelModules)
+  LET ?capitalCodeResource = resource(concat("CN_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
   
   LET ?prefStyle = resource(concat(lower-case(?GBCode),".svg"),symbol)
   
@@ -69,55 +69,55 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 CONSTRUCT {
   
-  emergelModules:CHProvinceLevelDivisionList a emergelModules:Country;
+  emergelModules:CNProvinceLevelDivisionList a emergelModules:Country;
                               rdfs:label "Province-level divisions of China"@en ;
                               skos:prefLabel "Province-level divisions of China"@en .
   
-  emergelModules:CHProvinceLevelDivisionSymbolList a emergelModules:Country;
+  emergelModules:CNProvinceLevelDivisionSymbolList a emergelModules:Country;
                               rdfs:label "Symbols for the China province-level divisions"@en ;
                               skos:prefLabel "Symbols for the China province-level divisions"@en .
   
-  emergelModules:CHProvinceLevelDivisionISOCodeList a emergelModules:Country;
+  emergelModules:CNProvinceLevelDivisionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the China province-level divisions"@en ;
                                    skos:prefLabel "ISO codes for the China province-level divisions"@en .
   
-  emergelModules:CHProvinceLevelDivisionGBCodeList a emergelModules:Country;
+  emergelModules:CNProvinceLevelDivisionGBCodeList a emergelModules:Country;
                                    rdfs:label "GB codes for the China province-level divisions"@en ;
                                    skos:prefLabel "GB codes for the China province-level divisions"@en .
   
-  emergelModules:CHProvinceLevelDivisionFIPSCodeList a emergelModules:Country;
+  emergelModules:CNProvinceLevelDivisionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the China province-level divisions"@en ;
                                    skos:prefLabel "FIPS codes for the China province-level divisions"@en .
   
-  emergelModules:CHEasternRegionList a emergelModules:Country;
+  emergelModules:CNEasternRegionList a emergelModules:Country;
                               rdfs:label "Eastern province-level divisions of China"@en ;
                               skos:prefLabel "Eastern province-level divisions of China"@en .
   
-  emergelModules:CHNortheasternRegionList a emergelModules:Country;
+  emergelModules:CNNortheasternRegionList a emergelModules:Country;
                               rdfs:label "Northeastern province-level divisions of China"@en ;
                               skos:prefLabel "Northeastern province-level divisions of China"@en .
   
-  emergelModules:CHNorthernRegionList a emergelModules:Country;
+  emergelModules:CNNorthernRegionList a emergelModules:Country;
                               rdfs:label "Northern province-level divisions of China"@en ;
                               skos:prefLabel "Northern province-level divisions of China"@en .
   
-  emergelModules:CHSouthCentralRegionList a emergelModules:Country;
+  emergelModules:CNSouthCentralRegionList a emergelModules:Country;
                               rdfs:label "Southern-central province-level divisions of China"@en ;
                               skos:prefLabel "Southern-central province-level divisions of China"@en .
   
-  emergelModules:CHNorthwesternRegionList a emergelModules:Country;
+  emergelModules:CNNorthwesternRegionList a emergelModules:Country;
                               rdfs:label "Northwestern province-level divisions of China"@en ;
                               skos:prefLabel "Northwestern province-level divisions of China"@en .
   
-  emergelModules:CHSouthweasternRegionList a emergelModules:Country;
+  emergelModules:CNSouthweasternRegionList a emergelModules:Country;
                               rdfs:label "Southwestern province-level divisions of China"@en ;
                               skos:prefLabel "Southwestern province-level divisions of China"@en .
   
-  emergelModules:CHPlacesList a emergelModules:Country;
+  emergelModules:CNPlacesList a emergelModules:Country;
                                    rdfs:label "China places"@en ;
                                    skos:prefLabel "China places"@en .
   
-  emergelModules:CHPlacesLOCODEList a emergelModules:Country;
+  emergelModules:CNPlacesLOCODEList a emergelModules:Country;
                                    rdfs:label "China place UN/LOCODEs"@en ;
                                    skos:prefLabel "China place UN/LOCODEs"@en .
 }
@@ -128,7 +128,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?zhLangLabel ;
                   skos:prefLabel ?zh_pyLangLabel ;
-                  skos:inScheme emergelModules:CHProvinceLevelDivisionList;
+                  skos:inScheme emergelModules:CNProvinceLevelDivisionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?GBCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
@@ -144,33 +144,33 @@ CONSTRUCT {
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
-                  skos:inScheme emergelModules:CHProvinceLevelDivisionISOCodeList ;
+                  skos:inScheme emergelModules:CNProvinceLevelDivisionISOCodeList ;
                   emergel:codeOf ?regionResource .
   
   ?GBCodeResource a skos:Concept;
                   rdfs:label ?GBCode ;
                   skos:prefLabel ?GBCode ; 
-                  skos:inScheme emergelModules:CHProvinceLevelDivisionGBCodeList ;
+                  skos:inScheme emergelModules:CNProvinceLevelDivisionGBCodeList ;
                   emergel:codeOf ?regionResource .
   
   ?FIPSCodeResource a skos:Concept;
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
-                  skos:inScheme emergelModules:CHProvinceLevelDivisionFIPSCodeList ;
+                  skos:inScheme emergelModules:CNProvinceLevelDivisionFIPSCodeList ;
                   emergel:codeOf ?regionResource .
   
   ?capitalResource a skos:Concept ;
                    rdfs:label ?capital ;
                    skos:prefLabel ?capital ;
                    emergel:hasCode ?capitalCodeResource ;
-                   skos:inScheme emergelModules:CHPlacesList ;
+                   skos:inScheme emergelModules:CNPlacesList ;
                    skos:broader ?regionResource .
   
   ?capitalCodeResource a skos:Concept ;
                    rdfs:label ?capitalCode ;
                    skos:prefLabel ?capitalCode ;
                    emergel:codeOf ?capitalResource ;
-                   skos:inScheme emergelModules:CHPlacesLOCODEList .
+                   skos:inScheme emergelModules:CNPlacesLOCODEList .
                      
 }
 
@@ -186,7 +186,7 @@ CONSTRUCT {
               skos:prefLabel ?zhSymbol ;
               rdfs:label ?zh_pySymbol ;
               skos:prefLabel ?zh_pySymbol ;
-              skos:inScheme emergelModules:CHProvinceLevelDivisionSymbolList .
+              skos:inScheme emergelModules:CNProvinceLevelDivisionSymbolList .
 }
 
 CONSTRUCT {
@@ -197,7 +197,7 @@ CONSTRUCT {
               skos:prefLabel ?zhAltSymbol ;
               rdfs:label ?zh_pyAltSymbol ;
               skos:prefLabel ?zh_pyAltSymbol ;
-              skos:inScheme emergelModules:CHProvinceLevelDivisionSymbolList .
+              skos:inScheme emergelModules:CNProvinceLevelDivisionSymbolList .
   
    ?regionResource emergel:altStyle ?altStyle .
 
@@ -205,30 +205,30 @@ CONSTRUCT {
 
 CONSTRUCT {
   
-  ?easternSchema skos:inScheme emergelModules:CHEasternRegionList .
+  ?easternSchema skos:inScheme emergelModules:CNEasternRegionList .
 }
 
 CONSTRUCT {
   
-  ?northeasternSchema skos:inScheme emergelModules:CHNortheasternRegionList .
+  ?northeasternSchema skos:inScheme emergelModules:CNNortheasternRegionList .
 }
 
 CONSTRUCT {
   
-  ?northernSchema skos:inScheme emergelModules:CHNorthernRegionList .
+  ?northernSchema skos:inScheme emergelModules:CNNorthernRegionList .
 }
 
 CONSTRUCT {
   
-  ?southcentralSchema skos:inScheme emergelModules:CHSouthCentralRegionList .
+  ?southcentralSchema skos:inScheme emergelModules:CNSouthCentralRegionList .
 }
 
 CONSTRUCT {
   
-  ?northwesternSchema skos:inScheme emergelModules:CHNorthwesternRegionList .
+  ?northwesternSchema skos:inScheme emergelModules:CNNorthwesternRegionList .
 }
 
 CONSTRUCT {
   
-  ?southwesternSchema skos:inScheme emergelModules:CHSouthweasternRegionList .
+  ?southwesternSchema skos:inScheme emergelModules:CNSouthweasternRegionList .
 }
