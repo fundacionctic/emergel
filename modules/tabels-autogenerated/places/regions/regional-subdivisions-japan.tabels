@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?jpalt, ?region, ?zh, ?ISOCode, ?ko, ?ru, ?runote, ?ennote, ?konote, ?FIPSCode, ?en] IN horizontal 
+    MATCH [?regionCode, ?NSCode, ?jpalt, ?region, ?zh, ?ISOCode, ?ko, ?ru, ?runote, ?ennote, ?konote, ?FIPSCode, ?en] IN horizontal 
     
   LET ?regionResource = resource(concat("JP_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("JP_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("JP_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionNSCodeResource = resource(concat("JP_DIVISION_LEVEL_1_NS_CODE_",replace(?NSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?jaLangLabel = setLangTag(?region, "ja")
   LET ?ja1LangLabel = setLangTag(?jpalt, "ja-Latn")
@@ -61,6 +62,14 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the prefectures of Japan"@en ;
                                    rdfs:label "日本: 道府県 - FIPS"@ja ;
                                    skos:prefLabel "日本: 道府県 - FIPS"@ja .
+
+  emergelModules:JPPrefectureNSCodeList a emergelModules:Country;
+                                   rdfs:label "National Statistics (NS) codes for the prefectures of Japan" ;
+                                   skos:prefLabel "National Statistics (NS) codes for the prefectures of Japan" ;
+                                   rdfs:label "National Statistics (NS) codes for the prefectures of Japan"@en ;
+                                   skos:prefLabel "National Statistics (NS) codes for the prefectures of Japan"@en ;
+                                   rdfs:label "日本: 道府県 - NS"@ja ;
+                                   skos:prefLabel "日本: 道府県 - NS"@ja .
   
  
 }
@@ -95,5 +104,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:JPPrefectureFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+
+  ?regionNSCodeResource a skos:Concept;
+                  rdfs:label ?NSCode ;
+                  skos:prefLabel ?NSCode ; 
+                  skos:inScheme emergelModules:JPPrefectureNSCodeList;
                   emergel:codeOf ?regionResource .
 }
