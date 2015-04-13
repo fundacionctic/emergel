@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?barlabel,?bslabel,?cslabel,?eolabel,?gswlabel,?hrlabel,?hulabel,?shlabel,?sklabel,?sllabel,?srlabel,?nuts1,?nuts2,?FIPSCode,?enlabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?barlabel,?bslabel,?cslabel,?eolabel,?gswlabel,?hrlabel,?hulabel,?shlabel,?sklabel,?sllabel,?srlabel,?nuts1,?nuts2,?FIPSCode,?enlabel,?itlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("AT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -36,6 +36,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?slLangLabel = setLangTag(?sllabel, "sl")
   LET ?srLangLabel = setLangTag(?srlabel, "sr")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
+  LET ?itLangLabel = setLangTag(?itlabel, "it")
 
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
@@ -70,7 +71,9 @@ CONSTRUCT {
                               rdfs:label "Federaciaj landoj de Aŭstrio"@eo ;
                               skos:prefLabel "Federaciaj landoj de Aŭstrio"@eo ;
                               rdfs:label "Аустријске савезне земље"@sr ;
-                              skos:prefLabel "Аустријске савезне земље"@sr .
+                              skos:prefLabel "Аустријске савезне земље"@sr ;
+                              rdfs:label "Stati Federati dell'Austria"@it ;
+                              skos:prefLabel "Stati Federati dell'Austria"@it .
   
   emergelModules:ATRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the federal lands of Austria" ;
@@ -113,6 +116,7 @@ CONSTRUCT {
                   skos:prefLabel ?slLangLabel ;
                   skos:prefLabel ?srLangLabel ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?itLangLabel ;
                   skos:inScheme emergelModules:ATRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
