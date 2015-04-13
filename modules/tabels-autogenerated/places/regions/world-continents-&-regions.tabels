@@ -14,7 +14,7 @@ PREFIX dbpedia: <http://dbpedia.org/resource/>
 
 LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
 LET ?worldResource = resource("Earth",dbpedia)
-LET ?worldCodeResource = resource("UN_M49_REGION_CODE_001", emergelModules)
+LET ?worldCodeResource = resource("UN_M49_REGION_CODE_001",emergelModules)
 
 
 
@@ -89,14 +89,14 @@ CONSTRUCT{
 CONSTRUCT{
   ?continentResource emergelCore:hasCode ?continentCodeResource ;
                            skos:inScheme emergelModules:UNRegions ;
-                         skos:prefLabel ?continentLabel ;
+                           skos:prefLabel ?continentLabel ;
                            rdfs:label ?continentLabel ;
                            skos:broader ?worldResource ;
                            a skos:Concept .
   
     ?continentCodeResource a skos:Concept ;
                            skos:inScheme emergelModules:UNM49RegionCodeList ;
-                           skos:prefLabel  ?UNContinentCode;
+                           skos:prefLabel ?UNContinentCode;
                            rdfs:label ?UNContinentCode ;
                            emergelCore:codeOf ?continentResource .
 
