@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?ship,?country,?note] IN horizontal 
-    LET ?shipResource = resource(concat("EMERGENCY_TOW_VESSEL_",replace(?ship,"[ 'áéíóúýćàèìòùäëïöüâêîôûãõůžřčšěđñ\"-]","")),emergelModules)
+    LET ?shipResource = resource(concat("EMERGENCY_TOW_VESSEL_",replace(?ship,"[^a-zA-Z0-9]","")),emergelModules)
     LET ?CountryResource = resource(replace(?country,"[ '-]",""),euCountry)
     WHEN not matches(?note,"") DO
     	LET ?NoteLabel = setLangTag(?note,"en")
