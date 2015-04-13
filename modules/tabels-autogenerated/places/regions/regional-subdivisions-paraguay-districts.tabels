@@ -1,0 +1,63 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/PYdistricts/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/PYdistricts/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?district,?enlabel,?gnlabel,?hasc,?districtCode,?regionCode,] IN horizontal 
+
+  LET ?districtResource = resource(concat("PY_DIVISION_LEVEL_2_PY_",replace(?districtCode,"[^a-zA-Z0-9]","")),emergelModules)
+  LET ?districtCodeResource = resource(concat("PY_DIVISION_LEVEL_2_UBIGEO_CODE_",replace(?districtCode,"-","_")),emergelModules)
+  
+  LET ?regionResource = resource(concat("PY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+
+  LET ?esLabel = setLangTag(?district, "es")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?gnLabel = setLangTag(?gnlabel, "gn")
+
+    
+
+CONSTRUCT {
+  
+  emergelModules:PYDistrictsList a emergelModules:Country ;
+                              rdfs:label "Districts of Paraguay"@en ;
+                              skos:prefLabel "Districts of Paraguay"@en ;
+                              rdfs:label "Distritos del Paraguay"@es ;
+                              skos:prefLabel "Distritos del Paraguay"@es ;
+                              rdfs:label "Piruw - Pruwinsyakuna"@gn ;
+                              skos:prefLabel "Piruw - Pruwinsyakuna"@gn .
+
+  emergelModules:PYDistrictsCENSUSCodeList a emergelModules:Country ;
+                                   rdfs:label "Census codes for the districts of Paraguay"@en ;
+                                   skos:prefLabel "Census codes for the districts of Paraguay"@en ;
+                                   rdfs:label "Códigos del Censo de las provincias del Paraguay"@es ;
+                                   skos:prefLabel "Códigos del Censo de las provincias del Paraguay"@es .
+}
+
+CONSTRUCT {
+  ?districtResource a skos:Concept;
+                  rdfs:label ?district ;
+                  skos:prefLabel ?district ; 
+                  skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?gnLabel ;
+                  skos:inScheme emergelModules:PYDistrictsList;
+                  emergel:hasCode ?districtCodeResource ;
+                  skos:broader ?regionResource .
+
+  ?regionResource skos:narrower ?districtResource .
+  
+  ?districtCodeResource a skos:Concept;
+                  rdfs:label ?districtCode ;
+                  skos:prefLabel ?districtCode ; 
+                  skos:inScheme emergelModules:PYDistrictsCENSUSCodeList;
+                  emergel:codeOf ?districtResource .
+}
