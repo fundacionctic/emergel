@@ -12,27 +12,29 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?province,?region,?regionCode,?capital,?districtNumber,?provinceCode,?enlabel,?aylabel,?qulabel] IN horizontal 
+    MATCH [?province,?region,?regionCode,?capital,?districtNumber,?provinceCode,?enlabel,?aylabel,?qulabel,?nute2,?nute3] IN horizontal 
 
   LET ?provinceResource = resource(concat("PE_DIVISION_LEVEL_2_PE_",replace(?provinceCode,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?provinceCodeResource = resource(concat("PE_DIVISION_LEVEL_2_UBIGEO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   
   LET ?regionResource = resource(concat("PE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
 
-  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?UBIGEOPublisher = resource("STANDARDIZATION_ORGANIZATION_INEI",emergelModules)
+  LET ?CANPublisher = resource("STANDARDIZATION_ORGANIZATION_CAN",emergelModules)
 
   LET ?esLabel = setLangTag(?province, "es")
   LET ?enLabel = setLangTag(?enlabel, "en")
 
-{
-WHEN not matches(?aylabel,"") DO
-LET ?ayLangLabel = setLangTag(?aylabel, "ay")
-;
-WHEN not matches(?qulabel,"") DO
-LET ?quLangLabel = setLangTag(?qulabel, "qu")
-}
+  LET ?nute2Res = resource(concat("NUTE2_CODE_LIST_",?nute2), emergelModules)
+  LET ?nute3Res = resource(concat("NUTE3_CODE_LIST_",?nute3), emergelModules)
 
+  {
+  WHEN not matches(?aylabel,"") DO
+  LET ?ayLangLabel = setLangTag(?aylabel, "ay")
+  ;
+  WHEN not matches(?qulabel,"") DO
+  LET ?quLangLabel = setLangTag(?qulabel, "qu")
+  }
     
 
 CONSTRUCT {
@@ -53,6 +55,20 @@ CONSTRUCT {
                                    rdfs:label "Códigos UBIGEO de las provincias del Perú"@es ;
                                    skos:prefLabel "Códigos UBIGEO de las provincias del Perú"@es ;
                                    dct:publisher ?UBIGEOPublisher .
+
+  emergelModules:NUTE2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 2 codes"@en ;
+                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 2"@es ;
+                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 2"@es ;
+                                   dct:publisher ?CANPublisher .
+
+  emergelModules:NUTE3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 3 codes"@en ;
+                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 3"@es ;
+                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 3"@es ;
+                                   dct:publisher ?CANPublisher .  
 }
 
 CONSTRUCT {
@@ -63,6 +79,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:inScheme emergelModules:PEProvincesList;
                   emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?nute3Res ;
                   skos:broader ?regionResource .
 
   ?regionResource skos:narrower ?provinceResource .
@@ -72,6 +89,18 @@ CONSTRUCT {
                   skos:prefLabel ?provinceCode ; 
                   skos:inScheme emergelModules:PEProvincesUBIGEOCodeList;
                   emergel:codeOf ?provinceResource .
+
+  ?nute3Res a skos:Concept;
+           rdfs:label ?nute3 ;
+           skos:prefLabel ?nute3 ; 
+           skos:inScheme emergelModules:NUTE3CodeList ;
+           skos:broader ?nute2Res .
+
+  ?nute2Res a skos:Concept;
+           rdfs:label ?nute2 ;
+           skos:prefLabel ?nute2 ; 
+           skos:inScheme emergelModules:NUTE2CodeList ;
+           skos:narrower ?nute3Res .
 }
 
 CONSTRUCT {
