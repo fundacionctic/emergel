@@ -1,0 +1,85 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/BOprovincess/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/BOprovincess/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?province,?hasc,?nute2,?nute3,?regionCode,?enlabel,?esalt,?aylabel,?qulabel] IN horizontal 
+
+  LET ?provinceResource = resource(concat("BO_DIVISION_LEVEL_2_BO_",replace(?nute3,"[^a-zA-Z0-9]","")),emergelModules)
+  
+  LET ?regionResource = resource(concat("BO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+
+  LET ?esLabel = setLangTag(?province, "es")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?esaltLabel = setLangTag(?esalt, "es")
+  LET ?ayLangLabel = setLangTag(?aylabel, "ay")
+  LET ?quLangLabel = setLangTag(?qulabel, "qu")
+
+  LET ?nute2Res = resource(concat("NUTE2_CODE_LIST_",?nute2), emergelModules)
+  LET ?nute3Res = resource(concat("NUTE3_CODE_LIST_",?nute3), emergelModules)
+  LET ?CANPublisher = resource("STANDARDIZATION_ORGANIZATION_CAN",emergelModules)
+
+
+CONSTRUCT {
+  
+  emergelModules:BOProvincesList a emergelModules:Country ;
+                              rdfs:label "Provinces of Bolivia"@en ;
+                              skos:prefLabel "Provinces of Bolivia"@en ;
+                              rdfs:label "Provincias de Bolivia"@es ;
+                              skos:prefLabel "Provincias de Bolivia"@es ;
+                              rdfs:label "Buliwya - Pruwinsyakuna"@qu ;
+                              skos:prefLabel "Buliwya - Pruwinsyakuna"@qu ;
+                              rdfs:label "Wuliwya jisk'a suyunaka"@ay ;
+                              skos:prefLabel "Wuliwya jisk'a suyunaka"@ay .
+
+  emergelModules:NUTE2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 2 codes"@en ;
+                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 2"@es ;
+                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 2"@es ;
+                                   dct:publisher ?CANPublisher .
+
+  emergelModules:NUTE3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 3 codes"@en ;
+                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 3"@es ;
+                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 3"@es ;
+                                   dct:publisher ?CANPublisher .      
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?esLabel ;
+                  skos:altLabel ?esaltLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ayLangLabel ;
+                  skos:prefLabel ?quLangLabel ;
+                  skos:inScheme emergelModules:BOProvincesList;
+                  emergel:hasCode ?nute3Res ;
+                  skos:broader ?regionResource .
+
+  ?regionResource skos:narrower ?provinceResource .
+
+  ?nute3Res a skos:Concept;
+           rdfs:label ?nute3 ;
+           skos:prefLabel ?nute3 ; 
+           skos:inScheme emergelModules:NUTE3CodeList ;
+           skos:broader ?nute2Res .
+
+  ?nute2Res a skos:Concept;
+           rdfs:label ?nute2 ;
+           skos:prefLabel ?nute2 ; 
+           skos:inScheme emergelModules:NUTE2CodeList ;
+           skos:narrower ?nute3Res .
+}
