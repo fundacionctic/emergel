@@ -18,6 +18,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?provinceResource = resource(concat("MA_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("MA_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("MA_DIVISION_LEVEL_1_MA_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("MA_DIVISION_LEVEL_1_ISO_CODE_MA_",?regionCode),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     LET ?arLangLabel = setLangTag(?province, "ar")
     LET ?enLangLabel = setLangTag(?en, "en")
@@ -64,9 +65,12 @@ CONSTRUCT {
 
   ?provinceCodeResource a skos:Concept;
                   rdfs:label ?provinceCode ;
-                  skos:prefLabel ?provinceCode ; 
+                  skos:prefLabel ?provinceCode ;
+                  skos:narrower ?regionCodeResource ; 
                   skos:inScheme emergelModules:MAProvinceISOCodeList;
                   emergel:codeOf ?provinceResource .
+
+  ?regionCodeResource skos:broader provinceCodeResource .
 }
 
 CONSTRUCT {
