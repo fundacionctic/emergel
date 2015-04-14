@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?esaltlabel,?esaltlabel1,?Note,?esnote,?gnnote,?ptnote,?gnlabel,?ISOCode,?FIPSCode,?tld,?enlabel,?ptlabel] IN horizontal 
+    MATCH [?regionCode,?DGEECCode,?region,?esaltlabel,?esaltlabel1,?Note,?esnote,?gnnote,?ptnote,?gnlabel,?ISOCode,?FIPSCode,?tld,?enlabel,?ptlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("PY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("PY_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?DGEECCodeResource = resource(concat("PY_DIVISION_LEVEL_1_DGEEC_CODE_",?DGEECCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?esaltLabel = setLangTag(?esaltlabel, "es")
@@ -27,6 +28,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?esnoteLabel = setLangTag(?esnote,"es")
   LET ?ptnoteLabel = setLangTag(?ptnote,"pt")
   LET ?gnnoteLabel = setLangTag(?gnnote,"gn")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?DGEECPublisher = resource("STANDARDIZATION_ORGANIZATION_DGEEC",emergelModules)
 
   WHEN not matches(?esaltlabel1,"") DO
   LET ?esalt1LangLabel = setLangTag(?esaltlabel1, "es")
@@ -52,7 +57,8 @@ CONSTRUCT {
                                    rdfs:label "Códigos ISO dos departamentos do Paraguai"@pt ;
                                    skos:prefLabel "Códigos ISO dos departamentos do Paraguai"@pt ;
                                    rdfs:label "Tetãvore Paraguái - ISO 3166-2:PY"@gn ;
-                                   skos:prefLabel "Tetãvore Paraguái - ISO 3166-2:PY"@gn .
+                                   skos:prefLabel "Tetãvore Paraguái - ISO 3166-2:PY"@gn ;
+                                   dct:publisher ?ISOPublisher .
   
   emergelModules:PYDepartmentsFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the departments of Paraguay"@en ;
@@ -62,7 +68,19 @@ CONSTRUCT {
                                    rdfs:label "Códigos FIPS dos departamentos do Paraguai"@pt ;
                                    skos:prefLabel "Códigos FIPS dos departamentos do Paraguai"@pt ;
                                    rdfs:label "Tetãvore Paraguái - FIPS"@gn ;
-                                   skos:prefLabel "Tetãvore Paraguái - FIPS"@gn .
+                                   skos:prefLabel "Tetãvore Paraguái - FIPS"@gn ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:PYDepartmentsDGEECCodeList a emergelModules:Country;
+                                   rdfs:label "DGEEC (Dirección General de Estadística, Encuestas y Censos) codes for the departments of Paraguay"@en ;
+                                   skos:prefLabel "DGEEC (Dirección General de Estadística, Encuestas y Censos) codes for the departments of Paraguay"@en ;
+                                   rdfs:label "Códigos DGEEC (Dirección General de Estadística, Encuestas y Censos) de los departamentos del Paraguay"@es ;
+                                   skos:prefLabel "Códigos DGEEC (Dirección General de Estadística, Encuestas y Censos) de los departamentos del Paraguay"@es ;
+                                   rdfs:label "Códigos DGEEC (Dirección General de Estadística, Encuestas y Censos) dos departamentos do Paraguai"@pt ;
+                                   skos:prefLabel "Códigos DGEEC (Dirección General de Estadística, Encuestas y Censos) dos departamentos do Paraguai"@pt ;
+                                   rdfs:label "Tetãvore Paraguái - DGEEC"@gn ;
+                                   skos:prefLabel "Tetãvore Paraguái - DGEEC"@gn ;
+                                   dct:publisher ?DGEECPublisher .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -79,6 +97,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:PYDepartmentsList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?DGEECCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -93,6 +112,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:PYDepartmentsFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?DGEECCodeResource a skos:Concept;
+                  rdfs:label ?DGEECCode ;
+                  skos:prefLabel ?DGEECCode ; 
+                  skos:inScheme emergelModules:PYDepartmentsDGEECCodeList;
                   emergel:codeOf ?regionResource .
 }
 
