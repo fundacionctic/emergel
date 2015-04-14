@@ -10,8 +10,8 @@ PREFIX emergelModules: <http://purl.org/emergel/modules#>
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 PREFIX nuts: <http://nuts.geovocab.org/id/>
-PREFIX lau1: <http://dd.eionet.europa.eu/vocabulary/lau1/>
-PREFIX lau2: <http://dd.eionet.europa.eu/vocabulary/lau2/>
+PREFIX lau1: <http://dd.eionet.europa.eu/vocabulary/lau1/pt/>
+PREFIX lau2: <http://dd.eionet.europa.eu/vocabulary/lau2/pt/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
@@ -125,6 +125,7 @@ CONSTRUCT {
                   rdfs:label ?lau2 ;
                   skos:prefLabel ?lau2 ; 
                   skos:inScheme emergelModules:PTMunicipalityLAU2CodeList;
+                  skos:exactMatch ?lau2Res ;
                   emergel:codeOf ?districtResource .
 
 ?districtResource skos:narrower ?municipalityResource .
@@ -138,16 +139,6 @@ CONSTRUCT {
   ?nuts2Res a skos:Concept;
            skos:narrower ?nuts3Res ;
            skos:inScheme emergelModules:NUTS2CodeList .
- }
-
- CONSTRUCT {
-  ?lau2Res a skos:Concept;
-           skos:inScheme emergelModules:LAU2CodeList ;
-           skos:broader ?lau1Res .
-
-  ?lau1Res a skos:Concept;
-           skos:narrower ?lau2Res ;
-           skos:inScheme emergelModules:LAU1CodeList .
  }
 
  CONSTRUCT {
