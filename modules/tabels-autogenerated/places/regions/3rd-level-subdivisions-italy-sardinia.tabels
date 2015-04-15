@@ -1,0 +1,261 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/municipalitiesSARD/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/municipalitiesSARD/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry: <http://publications.europa.eu/resource/authority/country/>
+PREFIX lau2: <http://dd.eionet.europa.eu/vocabulary/lau2/it/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?provinceCode,?ISTATProvinceCode,?ISTATMunicipalityCode,?ISOcode,?itLabel,?scLabel,?enLabel,?caLabel,?sdnLabel,?nuts2,?nuts3,?lau2] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("IT_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
+  LET ?municipalityResource = resource(concat("IT_DIVISION_LEVEL_3_",replace(?ISTATMunicipalityCode,"-","_")),emergelModules)
+  LET ?municipalityISTATCodeResource = resource(concat("IT_DIVISION_LEVEL_3_ISTAT_CODE_",replace(?ISTATMunicipalityCode,"-","_")),emergelModules)
+  LET ?municipalityLau2CodeResource = resource(concat("IT_DIVISION_LEVEL_3_LAU_2_CODE_",replace(?lau2,"-","_")),emergelModules)
+  
+  LET ?itLangLabel = setLangTag(?itLabel, "it")
+  LET ?scLangLabel = setLangTag(?scLabel, "sc")
+  LET ?enLangLabel = setLangTag(?enLabel, "en")
+
+  LET ?lau2Res = resource(?lau2, lau2)
+
+{
+ WHEN not matches(?caLabel,"") DO
+      LET ?caLangLabel = setLangTag(?caLabel, "ca")
+  ;  
+ WHEN not matches(?sdnLabel,"") DO
+      LET ?sdnLangLabel = setLangTag(?sdnLabel, "sdn") 
+ ;
+ WHEN matches(?provinceCode,"IT-CA") DO
+      LET ?cagliariMunicipalityResource = ?municipalityResource
+ ;
+ WHEN matches(?provinceCode,"IT-SS") DO
+      LET ?sassariMunicipalityResource = ?municipalityResource
+ ;
+ WHEN matches(?provinceCode,"IT-OR") DO
+      LET ?oristanoMunicipalityResource = ?municipalityResource
+ ;
+ WHEN matches(?provinceCode,"IT-OT") DO
+      LET ?olbiatempioMunicipalityResource = ?municipalityResource
+ ;
+ WHEN matches(?provinceCode,"IT-OG") DO
+      LET ?ogliastraMunicipalityResource = ?municipalityResource
+ ;
+ WHEN matches(?provinceCode,"IT-NU") DO
+      LET ?nuoroMunicipalityResource = ?municipalityResource
+ ;
+ WHEN matches(?provinceCode,"IT-VS") DO
+      LET ?mediocampidanoMunicipalityResource = ?municipalityResource
+ ;
+ WHEN matches(?provinceCode,"IT-CI") DO
+      LET ?carboniaiglesiasMunicipalityResource = ?municipalityResource
+}
+
+CONSTRUCT {
+  
+  emergelModules:IT88MunicipalityList a emergelModules:Country;
+                              rdfs:label "Sardinian municipalities"@en ;
+                              skos:prefLabel "Sardinian municipalities"@en ;
+                              rdfs:label "Comuni della Sardegna"@it ;
+                              skos:prefLabel "Comuni della Sardegna"@it ;
+                              rdfs:label "Municipis de Sardenya"@ca ;
+                              skos:prefLabel "Municipis de Sardenya"@ca ;
+                              rdfs:label "Comunes de sa Sardigna"@sc ;
+                              skos:prefLabel "Comunes de sa Sardigna"@sc ;
+                              rdfs:label "Comuni di a Sardigna"@sdn ;
+                              skos:prefLabel "Comuni di a Sardigna"@sdn .
+
+  emergelModules:IT88CAMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities of Cagliari"@en ;
+                              skos:prefLabel "Municipalities of Cagliari"@en ;
+                              rdfs:label "Comuni di Cagliari"@it ;
+                              skos:prefLabel "Comuni di Cagliari"@it ;
+                              rdfs:label "Municipis de Càller"@ca ;
+                              skos:prefLabel "Municipis de Càller"@ca ;
+                              rdfs:label "Comunes de Casteddu"@sc ;
+                              skos:prefLabel "Comunes de Casteddu"@sc .
+
+  emergelModules:IT88SSMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities of Sassari"@en ;
+                              skos:prefLabel "Municipalities of Sassari"@en ;
+                              rdfs:label "Comuni di Sassari"@it ;
+                              skos:prefLabel "Comuni di Sassari"@it ;
+                              rdfs:label "Municipis de Sàsser"@ca ;
+                              skos:prefLabel "Municipis de Sàsser"@ca ;
+                              rdfs:label "Comunes de Tàtari"@sc ;
+                              skos:prefLabel "Comunes de Tàtari"@sc ;
+                              rdfs:label "Cumuni de Sàssari"@sdc ;
+                              skos:prefLabel "Cumuni de Sàssari"@sdc .
+
+  emergelModules:IT88ORMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities of Oristano"@en ;
+                              skos:prefLabel "Municipalities of Oristano"@en ;
+                              rdfs:label "Comuni di Oristano"@it ;
+                              skos:prefLabel "Comuni di Oristano"@it ;
+                              rdfs:label "Municipis d'Oristany"@ca ;
+                              skos:prefLabel "Municipis d'Oristany"@ca ;
+                              rdfs:label "Comunes de Aristanis"@sc ;
+                              skos:prefLabel "Comunes de Aristanis"@sc .
+
+  emergelModules:IT88OTMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities of Olbia-Tempio"@en ;
+                              skos:prefLabel "Municipalities of Olbia-Tempio"@en ;
+                              rdfs:label "Comuni di Olbia-Tempio"@it ;
+                              skos:prefLabel "Comuni di Olbia-Tempio"@it ;
+                              rdfs:label "Municipis d'Olbia-Tempio"@ca ;
+                              skos:prefLabel "Municipis d'Olbia-Tempio"@ca ;
+                              rdfs:label "Comunes de Terranòa-Tèmpiu"@sc ;
+                              skos:prefLabel "Comunes de Terranòa-Tèmpiu"@sc .
+
+  emergelModules:IT88OGMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities of Ogliastra"@en ;
+                              skos:prefLabel "Municipalities of Ogliastra"@en ;
+                              rdfs:label "Comuni di Ogliastra"@it ;
+                              skos:prefLabel "Comuni di Ogliastra"@it ;
+                              rdfs:label "Municipis d'Ogliastra"@ca ;
+                              skos:prefLabel "Municipis d'Ogliastra"@ca ;
+                              rdfs:label "Comunes de s'Ogiastra"@sc ;
+                              skos:prefLabel "Comunes de s'Ogiastra"@sc .
+
+  emergelModules:IT88NUMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities of Nuoro"@en ;
+                              skos:prefLabel "Municipalities of Nuoro"@en ;
+                              rdfs:label "Comuni di Nuoro"@it ;
+                              skos:prefLabel "Comuni di Nuoro"@it ;
+                              rdfs:label "Municipis de Nuoro"@ca ;
+                              skos:prefLabel "Municipis de Nuoro"@ca ;
+                              rdfs:label "Comunes de Nùgoro"@sc ;
+                              skos:prefLabel "Comunes de Nùgoro"@sc .
+
+  emergelModules:IT88VSMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities of Medio Campidano"@en ;
+                              skos:prefLabel "Municipalities of Medio Campidano"@en ;
+                              rdfs:label "Comuni del Medio Campidano"@it ;
+                              skos:prefLabel "Comuni del Medio Campidano"@it ;
+                              rdfs:label "Municipis del Medio Campidano"@ca ;
+                              skos:prefLabel "Municipis del Medio Campidano"@ca ;
+                              rdfs:label "Comunes de su Campidanu de Mesu"@sc ;
+                              skos:prefLabel "Comunes de su Campidanu de Mesu"@sc .
+
+  emergelModules:IT88CIMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities of Carbonia-Iglesias"@en ;
+                              skos:prefLabel "Municipalities of Carbonia-Iglesias"@en ;
+                              rdfs:label "Comuni di Carbonia-Iglesias"@it ;
+                              skos:prefLabel "Comuni di Carbonia-Iglesias"@it ;
+                              rdfs:label "Municipis de Carbonia-Iglesias"@ca ;
+                              skos:prefLabel "Municipis de Carbonia-Iglesias"@ca ;
+                              rdfs:label "Comunes de Carbònia-Igrèsias"@sc ;
+                              skos:prefLabel "Comunes de Carbònia-Igrèsias"@sc .
+  
+  emergelModules:ITMunicipalityISTATCodeList a emergelModules:Country;
+                                   rdfs:label "Italian municipality ISTAT codes"@en ;
+                                   skos:prefLabel "Italian municipality ISTAT codes"@en ;
+                                   rdfs:label "Codici ISTAT dei comuni di Italia"@it ;
+                                   skos:prefLabel "Codici ISTAT dei comuni di Italia"@it ;
+                                   rdfs:label "Codis ISTAT dels municipis d'Itàlia"@ca ;
+                                   skos:prefLabel "Códigos ISTAT dels municipis d'Itàlia"@ca .
+
+  emergelModules:IT88MunicipalityISTATCodeList a emergelModules:Country;
+                                   rdfs:label "Sardinian municipalitiy ISTAT codes"@en ;
+                                   skos:prefLabel "Sardinian municipalitiy ISTAT codes"@en ;
+                                   rdfs:label "Codici ISTAT dei comuni di Sardegna"@it ;
+                                   skos:prefLabel "Codici ISTAT dei comuni di Sardegna"@it ;
+                                   rdfs:label "Codis ISTAT dels municipis de Sardenya"@ca ;
+                                   skos:prefLabel "Códigos ISTAT dels municipis de Sardenya"@ca .
+
+  emergelModules:IT88CAMunicipalityISTATCodeList a emergelModules:Country;
+                                   rdfs:label "Cagliari municipalitiy ISTAT codes"@en ;
+                                   skos:prefLabel "Cagliari municipalitiy ISTAT codes"@en ;
+                                   rdfs:label "Codici ISTAT dei comuni di Cagliari"@it ;
+                                   skos:prefLabel "Codici ISTAT dei comuni di Cagliari"@it ;
+                                   rdfs:label "Códigos ISTAT de los concejos de Asturias"@sc ;
+                                   skos:prefLabel "Códigos ISTAT de los concejos de Asturias"@sc .
+
+  emergelModules:IT88MunicipalityLAU2CodeList a emergelModules:Country;
+                                   rdfs:label "Sardinian municipalitiy LAU2 codes"@en ;
+                                   skos:prefLabel "Sardinian municipalitiy LAU2 codes"@en ;
+                                   rdfs:label "Codici LAU2 dei comuni di Sardegna"@it ;
+                                   skos:prefLabel "Codici LAU2 dei comuni di Sardegna"@it ;
+                                   rdfs:label "Códigos LAU2 de los concejos de Asturias"@sc ;
+                                   skos:prefLabel "Códigos LAU2 de los concejos de Asturias"@sc .
+
+  
+}
+
+CONSTRUCT {
+  ?municipalityResource a skos:Concept;
+                  rdfs:label ?scLabel ;
+                  skos:prefLabel ?itLangLabel ;
+                  skos:prefLabel ?scLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:inScheme emergelModules:ITMunicipalityList;
+                  skos:inScheme emergelModules:IT88MunicipalityList;
+                  emergel:hasCode ?municipalityLau2CodeResource ;
+                  emergel:hasCode ?municipalityISTATCodeResource ;
+                  skos:broader ?provinceResource .
+
+  
+  ?provinceResource skos:narrower ?municipalityResource .
+  
+  ?municipalityISTATCodeResource a skos:Concept;
+                  rdfs:label ?ISTATMunicipalityCode ;
+                  skos:prefLabel ?ISTATMunicipalityCode ; 
+                  skos:inScheme emergelModules:ITMunicipalityISTATCodeList;
+                  emergel:codeOf ?municipalityResource .
+
+  ?municipalityLau2CodeResource a skos:Concept;
+                  rdfs:label ?lau2 ;
+                  skos:prefLabel ?lau2 ; 
+                  skos:inScheme emergelModules:ITMunicipalityLAU2CodeList;
+                  skos:exactMatch ?lau2Res ;
+                  emergel:codeOf ?municipalityResource .
+}
+ 
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?caLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?sdnLangLabel .
+ 
+}
+
+CONSTRUCT{
+  ?cagliariMunicipalityResource skos:inScheme emergelModules:IT88CAMunicipalityList .
+}
+
+CONSTRUCT{
+  ?sassariMunicipalityResource skos:inScheme emergelModules:IT88SSMunicipalityList .
+}
+
+CONSTRUCT{
+  ?oristanoMunicipalityResource skos:inScheme emergelModules:IT88ORMunicipalityList .
+}
+
+CONSTRUCT{
+  ?olbiatempioMunicipalityResource skos:inScheme emergelModules:IT88OTMunicipalityList .
+}
+
+CONSTRUCT{
+  ?ogliastraMunicipalityResource skos:inScheme emergelModules:IT88OGMunicipalityList .
+}
+
+CONSTRUCT{
+  ?nuoroMunicipalityResource skos:inScheme emergelModules:IT88NUMunicipalityList .
+}
+
+CONSTRUCT{
+  ?mediocampidanoMunicipalityResource skos:inScheme emergelModules:IT88VSMunicipalityList .
+}
+
+CONSTRUCT{
+  ?carboniaiglesiasMunicipalityResource skos:inScheme emergelModules:IT88CIMunicipalityList .
+}
