@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?araltlabel,?araltlabel1,?arlabel,?kuarablabel,?kulabel,?ckblatlabel,?ckblabel,?enlabel,?FIPSCode,?ISOCode,?trlabel,?traltlabel,?helabel,?hylabel] IN horizontal 
+    MATCH [?regionCode,?region,?araltlabel,?araltlabel1,?arlabel,?kuarablabel,?kulabel,?ckblatlabel,?ckblabel,?enlabel,?FIPSCode,?ISOCode,?trlabel,?traltlabel,?helabel,?hylabel,?azlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("SY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("SY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -26,6 +26,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?trLanglabel = setLangTag(?trlabel, "tr")
   LET ?heLanglabel = setLangTag(?helabel, "he")
   LET ?hyLanglabel = setLangTag(?hylabel, "hy")
+  LET ?azLanglabel = setLangTag(?azlabel, "az")
   LET ?ckbLanglabel = setLangTag(?ckblabel, "ckb")
   LET ?ckblatLanglabel = setLangTag(?ckblatlabel, "ckb")
 
@@ -59,6 +60,8 @@ CONSTRUCT {
                               skos:prefLabel "מחוזות סוריה"@he ;
                               rdfs:label "Սիրիայի մարզեր"@hy ;
                               skos:prefLabel "Սիրիայի մարզեր"@hy ;
+                              rdfs:label "ՍSuriya mühafazaları"@az ;
+                              skos:prefLabel "Suriya mühafazaları"@az ;
                               rdfs:label "mhafzat swrya"@ar-Latn ;
                               skos:prefLabel "mhafzat swrya"@ar-Latn .
   
@@ -110,6 +113,7 @@ CONSTRUCT {
                   skos:prefLabel ?trLanglabel ;
                   skos:prefLabel ?heLanglabel ;
                   skos:prefLabel ?hyLanglabel ;
+                  skos:prefLabel ?azLanglabel ;
                   skos:prefLabel ?ckbLanglabel ;
                   skos:prefLabel ?ckblatLanglabel ;
                   skos:altLabel ?araltLanglabel ;
