@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?araltlabel,?araltlabel1,?arlabel,?kmrlabel,?kmrlatlabel,?ckblatlabel,?ckblabel,?enlabel,?FIPSCode,?ISOCode,?trlabel,?traltlabel,?helabel,?hylabel] IN horizontal 
+    MATCH [?regionCode,?region,?araltlabel,?araltlabel1,?arlabel,?kuarablabel,?kulabel,?ckblatlabel,?ckblabel,?enlabel,?FIPSCode,?ISOCode,?trlabel,?traltlabel,?helabel,?hylabel] IN horizontal 
     
   LET ?regionResource = resource(concat("SY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("SY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -30,11 +30,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ckblatLanglabel = setLangTag(?ckblatlabel, "ckb")
 
   {
-WHEN not matches(?kmrlabel,"") DO
-LET ?kmrLangLabel = setLangTag(?kmrlabel, "kmr")
+WHEN not matches(?kuarablabel,"") DO
+LET ?kuarabLangLabel = setLangTag(?kuarablabel, "ku-Arab")
     ;
-WHEN not matches(?kmrlatlabel,"") DO
-LET ?kmrlatLangLabel = setLangTag(?kmrlatlabel, "kmr-Latn")
+WHEN not matches(?kulabel,"") DO
+LET ?kuLangLabel = setLangTag(?kulabel, "ku")
     ;
 WHEN not matches(?trlabel,"") DO
 LET ?traltLangLabel = setLangTag(?traltlabel, "tr")
@@ -135,11 +135,11 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?regionResource skos:prefLabel ?kmrLangLabel .
+  ?regionResource skos:prefLabel ?kuarabLangLabel .
 }
 
 CONSTRUCT {
-  ?regionResource skos:prefLabel ?kmrlatLangLabel .
+  ?regionResource skos:prefLabel ?kuLangLabel .
 }
 
 CONSTRUCT {
