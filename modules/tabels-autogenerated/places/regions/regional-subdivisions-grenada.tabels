@@ -1,0 +1,121 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsGD/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsGD/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?hasc,?ISOCode,?region,?enalt,?es,?esalt,?fr,?fralt,?pt,?ptalt,?noteen,?notees,?notefr,?notept] IN horizontal 
+    
+  LET ?regionResource = resource(concat("GD_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("GD_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("GD_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?enaltLabel = setLangTag(?enalt, "en")
+  LET ?esLabel = setLangTag(?es, "es")
+  LET ?esaltLabel = setLangTag(?esalt, "es")
+  LET ?frLabel = setLangTag(?fr, "fr")
+  LET ?fraltLabel = setLangTag(?fralt, "fr")
+  LET ?ptLabel = setLangTag(?pt, "pt")
+  LET ?ptaltLabel = setLangTag(?ptalt, "pt")
+
+  LET ?noteenLabel = setLangTag(?noteen, "en")
+  LET ?noteesLabel = setLangTag(?notees, "es")
+  LET ?notefrLabel = setLangTag(?notefr, "fr")
+  LET ?noteptLabel = setLangTag(?notept, "pt")
+
+WHEN not matches(?FIPSCode,"") do
+  LET ?regionFIPSCodeResource = resource(concat("GD_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+
+
+CONSTRUCT {
+  
+  emergelModules:GDParishList a emergelModules:Country;
+                              rdfs:label "Parishes of Grenada" ;
+                              skos:prefLabel "Parishes of Grenada" ;
+                              rdfs:label "Parishes of Grenada"@en ;
+                              skos:prefLabel "Parishes of Grenada"@en ;
+                              rdfs:label "Parroquias de Granada"@es ;
+                              skos:prefLabel "Parroquias de Granada"@es ;
+                              rdfs:label "Paróquias de Granada"@pt ;
+                              skos:prefLabel "Paróquias de Granada"@pt ;
+                              rdfs:label "Paroisses de Grenade"@fr ;
+                              skos:prefLabel "Paroisses de Grenade"@fr .
+  
+  emergelModules:GDParishISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the parishes of Grenada" ;
+                                   skos:prefLabel "ISO codes for the parishes of Grenada" ;
+                                   rdfs:label "ISO codes for the parishes of Grenada"@en ;
+                                   skos:prefLabel "ISO codes for the parishes of Grenada"@en ;
+                                   rdfs:label "Códigos ISO de las parroquias de Granada"@es ;
+                                   skos:prefLabel "Códigos ISO de las parroquias de Granada"@es ;
+                                   rdfs:label "Códigos ISO das paróquias de Granada"@pt ;
+                                   skos:prefLabel "Códigos ISO das paróquias de Granada"@pt ;
+                                   rdfs:label "Codes ISO des paroisses de Grenade"@fr ;
+                                   skos:prefLabel "Codes ISO des paroisses de Grenade"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:GDRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the parishes of Grenada" ;
+                                   skos:prefLabel "FIPS codes for the parishes of Grenada" ;
+                                   rdfs:label "FIPS codes for the parishes of Grenada"@en ;
+                                   skos:prefLabel "FIPS codes for the parishes of Grenada"@en ;
+                                   rdfs:label "Códigos FIPS de las parroquias de Granada"@es ;
+                                   skos:prefLabel "Códigos FIPS de las parroquias de Granada"@es ;
+                                   rdfs:label "Códigos FIPS das paróquias de Granada"@pt ;
+                                   skos:prefLabel "Códigos FIPS das paróquias de Granada"@pt ;
+                                   rdfs:label "Codes FIPS des paroisses de Grenade"@fr ;
+                                   skos:prefLabel "Codes FIPS des paroisses de Grenade"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:altLabel ?enaltLabel ; 
+                  skos:prefLabel ?esLabel ;
+                  skos:altLabel ?esaltLabel ; 
+                  skos:prefLabel ?ptLabel ;
+                  skos:altLabel ?ptaltLabel ; 
+                  skos:prefLabel ?frLabel ;
+                  skos:altLabel ?fraltLabel ;
+                  skos:note ?noteenLabel ;
+                  skos:note ?noteesLabel ;
+                  skos:note ?notefrLabel ;
+                  skos:note ?noteptLabel ;
+                  skos:inScheme emergelModules:GDParishList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:GDParishISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:GDRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionResource emergel:hasCode ?regionFIPSCodeResource .
+}
