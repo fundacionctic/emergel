@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?ITUCode,?MARCCode,?WMOCode,?DSCode,?DIALCode,?FIFACode,?GAULCode,?IOCCode,?ISOCurrencyAlphCode,?CurrencyMinorUnit,?CurrencyName,?ISOCurrencyNumCode,?IndependenceNote] IN horizontal 
+    MATCH [?ISOCode,?ITUCode,?MARCCode,?WMOCode,?DSCode,?DIALCode,?FIFACode,?GAULCode,?IOCCode,?ATPCode,?ISOCurrencyAlphCode,?CurrencyMinorUnit,?CurrencyName,?ISOCurrencyNumCode,?IndependenceNote] IN horizontal 
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
 
@@ -41,6 +41,9 @@ WHEN not matches(?GAULCode,"") DO
 WHEN not matches(?IOCCode,"") DO
   LET ?IOCCodeResource = resource(concat("IOC_COUNTRY_CODE_",?IOCCode),emergelModules)
   ;
+WHEN not matches(?ATPCode,"") DO
+  LET ?ATPCodeResource = resource(concat("ATP_COUNTRY_CODE_",?ATPCode),emergelModules)
+  ;
 WHEN not matches(?ISOCurrencyAlphCode,"") DO
   LET ?ISOCurrencyAlphCodeResource = resource(concat("CURRENCY_ALPHA_COUNTRY_CODE_",?ISOCurrencyAlphCode),emergelModules)
   ;
@@ -56,6 +59,7 @@ WHEN not matches(?ISOCurrencyNumCode,"") DO
   LET ?FIFAPublisher = resource("STANDARDIZATION_ORGANIZATION_FIFA",emergelModules)
   LET ?GAULPublisher = resource("STANDARDIZATION_ORGANIZATION_FAO",emergelModules)
   LET ?IOCPublisher = resource("STANDARDIZATION_ORGANIZATION_IOC",emergelModules)
+  LET ?ATPPublisher = resource("STANDARDIZATION_ORGANIZATION_ATP",emergelModules)
   LET ?ISO4217alphPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?ISO4217numPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
  
@@ -135,6 +139,15 @@ CONSTRUCT {
                                    rdfs:label "IOC (International Olympic Committee) codes for countries"@en ;
                                    skos:prefLabel "IOC (International Olympic Committee) codes for countries"@en ;
                                    dct:publisher ?IOCPublisher .
+}
+
+CONSTRUCT {
+   emergelModules:ATPCountryCodeList a emergelModules:Country;
+                                   rdfs:label "ATP (Association of Tennis Professionals) codes for countries" ;
+                                   skos:prefLabel "ATP (Association of Tennis Professionals) codes for countries" ;
+                                   rdfs:label "ATP (Association of Tennis Professionals) codes for countries"@en ;
+                                   skos:prefLabel "ATP (Association of Tennis Professionals) codes for countries"@en ;
+                                   dct:publisher ?ATPPublisher .
 }
 
 CONSTRUCT {
@@ -233,6 +246,16 @@ CONSTRUCT {
                   emergel:codeOf ?ISOResource .
 
    ?ISOResource emergel:hasCode ?IOCCodeResource .
+}
+
+CONSTRUCT {
+   ?ATPCodeResource a skos:Concept;
+                  rdfs:label ?ATPCode ;
+                  skos:prefLabel ?ATPCode ; 
+                  skos:inScheme emergelModules:ATPCountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?ATPCodeResource .
 }
 
 CONSTRUCT {
