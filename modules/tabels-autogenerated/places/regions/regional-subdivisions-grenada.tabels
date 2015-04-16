@@ -16,7 +16,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?regionResource = resource(concat("GD_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GD_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionFIPSCodeResource = resource(concat("GD_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
