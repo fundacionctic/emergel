@@ -1,0 +1,118 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/USindeep/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/USindeep/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?stateCode, ?stateFIPSCode, ?countyFIPSCode,?entityFIPScode, ?ANSICode, ?region,?description] IN horizontal 
+    
+  LET ?stateResource = resource(concat("US_DIVISION_LEVEL_1_",replace(?stateCode,"-","_")),emergelModules)
+  LET ?stateFIPSCodeResource = resource(concat("US_DIVISION_LEVEL_1_FIPS_CODE_",replace(?stateFIPSCode,"-","_")),emergelModules)
+
+  LET ?enLangLabel = setLangTag(?region, "en")
+  LET ?enNoteLangLabel = setLangTag(?description, "en")
+
+  LET ?countyResource = resource(concat("US_DIVISION_LEVEL_2_",concat(?stateCode,"_",?countyFIPSCode)),emergelModules)
+  
+
+  {
+  WHEN matches(?entityFIPScode, "00000") DO
+    LET ?countyFIPSCodeResource = resource(concat("US_DIVISION_LEVEL_2_FIPS_CODE_",concat(?stateCode,"_",?countyFIPSCode)),emergelModules)
+    LET ?countyCodeResource = resource(concat("US_DIVISION_LEVEL_2_ANSI_CODE_",replace(?ANSICode,"-","_")),emergelModules)
+      
+  ;
+               
+  WHEN not matches(?entityFIPScode, "00000") DO
+    LET ?entityResource = resource(concat("US_DIVISION_LEVEL_3_",replace(?ANSICode,"-","_")),emergelModules)
+    LET ?entityCodeResource = resource(concat("US_DIVISION_LEVEL_3_ANSI_CODE_",replace(?ANSICode,"-","_")),emergelModules)
+    LET ?regionFIPSCodeResource = resource(concat("US_DIVISION_LEVEL_3_FIPS_CODE_",concat(?stateCode,"_",?entityFIPScode)),emergelModules)
+  }
+  
+
+CONSTRUCT {
+  
+  emergelModules:USCountyList a emergelModules:Country;
+                              rdfs:label "Second-level administrative divisions of the United States" ;
+                              skos:prefLabel "Second-level administrative divisions of the United States" ;
+                              rdfs:label "Second-level administrative divisions of the United States"@en ;
+                              skos:prefLabel "Second-level administrative divisions of the United States"@en .
+  
+  emergelModules:USRegionList a emergelModules:Country;
+                              rdfs:label "Third-level administrative divisions of the United States" ;
+                              skos:prefLabel "Third-level administrative divisions of the United States" ;
+                              rdfs:label "Third-level administrative divisions of the United States"@en ;
+                              skos:prefLabel "Third-level administrative divisions of the United States"@en .
+  
+  
+  emergelModules:USANSICodeList a emergelModules:Country;
+                                   rdfs:label "ANSI codes for the administrative divisions of the United States" ;
+                                   skos:prefLabel "ANSI codes for the administrative divisions of the United States" ;
+                                   rdfs:label "ANSI codes for the administrative divisions of the United States"@en ;
+                                   skos:prefLabel "ANSI codes for the administrative divisions of the United States"@en .
+
+  emergelModules:USFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the administrative divisions of the United States" ;
+                                   skos:prefLabel "FIPS codes for the administrative divisions of the United States" ;
+                                   rdfs:label "FIPS codes for the administrative divisions of the United States"@en ;
+                                   skos:prefLabel "FIPS codes for the administrative divisions of the United States"@en .
+
+}
+CONSTRUCT {
+  ?countyResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?enLangLabel ; 
+                  skos:note ?enNoteLangLabel ;
+                  skos:inScheme emergelModules:USCountyList;
+                  emergel:hasCode ?countyFIPSCodeResource ;
+                  emergel:hasCode ?countyCodeResource ;
+                  skos:broader ?stateResource .
+  
+  
+  ?stateResource skos:narrower ?countyResource .
+  
+  ?countyCodeResource a skos:Concept;
+                  rdfs:label ?ANSICode ;
+                  skos:prefLabel ?ANSICode ; 
+                  skos:inScheme emergelModules:USANSICodeList;
+                  emergel:codeOf ?countyResource .
+
+  ?countyFIPSCodeResource a skos:Concept;
+                  rdfs:label ?countyFIPSCode ;
+                  skos:prefLabel ?countyFIPSCode ; 
+                  skos:inScheme emergelModules:USFIPSCodeList;
+                  emergel:codeOf ?countyResource .
+}
+
+CONSTRUCT {
+  ?entityResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?enLangLabel ; 
+                  skos:note ?enNoteLangLabel ;
+                  skos:inScheme emergelModules:USRegionList;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?entityCodeResource ;
+                  skos:broader ?countyResource .
+  
+  
+  ?countyResource skos:narrower ?entityResource .
+  
+  ?entityCodeResource a skos:Concept;
+                  rdfs:label ?ANSICode ;
+                  skos:prefLabel ?ANSICode ; 
+                  skos:inScheme emergelModules:USANSICodeList;
+                  emergel:codeOf ?entityResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?entityFIPScode ;
+                  skos:prefLabel ?entityFIPScode ; 
+                  skos:inScheme emergelModules:USFIPSCodeList;
+                  emergel:codeOf ?entityResource .
+}
