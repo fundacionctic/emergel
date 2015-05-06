@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?stateCode, ?stateFIPSCode, ?countyFIPSCode,?entityFIPScode, ?ANSICode, ?region,?description] IN horizontal 
+    MATCH [?stateCode, ?stateFIPSCode, ?countyFIPSCode, ?entityFIPScode, ?ANSICode, ?region, ?description] IN horizontal 
     
   LET ?stateResource = resource(concat("US_DIVISION_LEVEL_1_",replace(?stateCode,"-","_")),emergelModules)
   LET ?stateFIPSCodeResource = resource(concat("US_DIVISION_LEVEL_1_FIPS_CODE_",replace(?stateFIPSCode,"-","_")),emergelModules)
@@ -40,29 +40,29 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:USCountyList a emergelModules:Country;
-                              rdfs:label "Second-level administrative divisions of the United States" ;
-                              skos:prefLabel "Second-level administrative divisions of the United States" ;
-                              rdfs:label "Second-level administrative divisions of the United States"@en ;
-                              skos:prefLabel "Second-level administrative divisions of the United States"@en .
+                              rdfs:label "Second-level administrative divisions of the United States of America" ;
+                              skos:prefLabel "Second-level administrative divisions of the United States of America" ;
+                              rdfs:label "Second-level administrative divisions of the United States of America"@en ;
+                              skos:prefLabel "Second-level administrative divisions of the United States of America"@en .
   
   emergelModules:USRegionList a emergelModules:Country;
-                              rdfs:label "Third-level administrative divisions of the United States" ;
-                              skos:prefLabel "Third-level administrative divisions of the United States" ;
-                              rdfs:label "Third-level administrative divisions of the United States"@en ;
-                              skos:prefLabel "Third-level administrative divisions of the United States"@en .
+                              rdfs:label "Third-level administrative divisions of the United States of America" ;
+                              skos:prefLabel "Third-level administrative divisions of the United States of America" ;
+                              rdfs:label "Third-level administrative divisions of the United States of America"@en ;
+                              skos:prefLabel "Third-level administrative divisions of the United States of America"@en .
   
   
   emergelModules:USANSICodeList a emergelModules:Country;
-                                   rdfs:label "ANSI codes for the administrative divisions of the United States" ;
-                                   skos:prefLabel "ANSI codes for the administrative divisions of the United States" ;
-                                   rdfs:label "ANSI codes for the administrative divisions of the United States"@en ;
-                                   skos:prefLabel "ANSI codes for the administrative divisions of the United States"@en .
+                                   rdfs:label "ANSI codes for the administrative divisions of the United States of America" ;
+                                   skos:prefLabel "ANSI codes for the administrative divisions of the United States of America" ;
+                                   rdfs:label "ANSI codes for the administrative divisions of the United States of America"@en ;
+                                   skos:prefLabel "ANSI codes for the administrative divisions of the United States of America"@en .
 
   emergelModules:USFIPSCodeList a emergelModules:Country;
-                                   rdfs:label "FIPS codes for the administrative divisions of the United States" ;
-                                   skos:prefLabel "FIPS codes for the administrative divisions of the United States" ;
-                                   rdfs:label "FIPS codes for the administrative divisions of the United States"@en ;
-                                   skos:prefLabel "FIPS codes for the administrative divisions of the United States"@en .
+                                   rdfs:label "FIPS codes for the administrative divisions of the United States of America" ;
+                                   skos:prefLabel "FIPS codes for the administrative divisions of the United States of America" ;
+                                   rdfs:label "FIPS codes for the administrative divisions of the United States of America"@en ;
+                                   skos:prefLabel "FIPS codes for the administrative divisions of the United States of America"@en .
 
 }
 CONSTRUCT {
