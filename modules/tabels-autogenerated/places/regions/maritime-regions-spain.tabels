@@ -1,0 +1,116 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/ESmaritimeprovinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/ESmaritimeprovinces/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/spanishmaritimeprovinces/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?provinceCode, ?ISOCode, ?NATOWaterbodyCode, ?prefstyle, ?province, ?esalt, ?en, ?enalt, ?ca, ?caalt, ?ga, ?esnote, ?ennote, ?canote] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("ES_MARITIME_DIVISION_LEVEL_1_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("ES_MARITIME_LEVEL_1_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?waterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
+
+  LET ?esLangLabel = setLangTag(?province, "es")
+  LET ?caLangLabel = setLangTag(?ca, "ca")
+  LET ?caaltLangLabel = setLangTag(?caalt, "ca")
+  LET ?esaltLangLabel = setLangTag(?esalt, "es")
+  LET ?enLangLabel = setLangTag(?en, "en")
+  LET ?enaltLangLabel = setLangTag(?enalt, "en")
+  LET ?gaLangLabel = setLangTag(?ga, "ga")
+  LET ?enaltLangLabel = setLangTag(?enalt, "en")
+  LET ?enNoteLangLabel = setLangTag(?ennote, "en")
+  LET ?esNoteLangLabel = setLangTag(?esnote, "es")
+  LET ?caNoteLangLabel = setLangTag(?canote, "ca")
+
+{
+  WHEN not matches(?prefstyle,"") DO
+  LET ?prefStyle = resource(?prefstyle,symbol)
+}
+
+CONSTRUCT {
+  
+  emergelModules:ESMaritimeProvincesList a emergelModules:Country;
+                              rdfs:label "Maritime provinces of Spain" ;
+                              skos:prefLabel "Maritime provinces of Spain" ;
+                              rdfs:label "Maritime provinces of Spain"@en ;
+                              skos:prefLabel "Maritime provinces of Spain"@en ;
+                              rdfs:label "Provincias marítimas de España"@es ;
+                              skos:prefLabel "Provincias marítimas de España"@es ;
+                              rdfs:label "Provincíes marítimes d'Espanya"@ca ;
+                              skos:prefLabel "Provincíes marítimes d'Espanya"@ca ;
+                              rdfs:label "Provincias marítimas de España"@ga ;
+                              skos:prefLabel "Provincias marítimas de España"@ga .
+  
+  emergelModules:ESMaritimeProvincesCodeList a emergelModules:Country;
+                                   rdfs:label "Codes for the maritime provinces of Spain" ;
+                                   skos:prefLabel "Codes for the maritime provinces of Spain" ;
+                                   rdfs:label "Codes for the maritime provinces of Spain"@en ;
+                                   skos:prefLabel "Codes for the maritime provinces of Spain"@en ;
+                                   rdfs:label "Codis de les províncies marítimes d'Espanya"@ca ;
+                                   skos:prefLabel "Codis de les províncies marítimes d'Espanya"@ca ;
+                                   rdfs:label "Códigos de las provincias marítimas de España"@es ;
+                                   skos:prefLabel "Códigos de las provincias marítimas de España"@es ;
+                                   rdfs:label "Códigos das provincias marítimas de España"@ga ;
+                                   skos:prefLabel "Códigos das provincias marítimas de España"@ga .
+
+  emergelModules:ESMaritimeProvinceFlagList a emergelModules:Country;
+                                   rdfs:label "Flags of the maritime provinces of Spain"@en ;
+                                   skos:prefLabel "Flags of the maritime provinces of Spain"@en ;
+                                   rdfs:label "Banderes de les províncies marítimes d'Espanya"@ca ;
+                                   skos:prefLabel "Banderes de les províncies marítimes d'Espanya"@ca ;
+                                   rdfs:label "Banderas de las provincias marítimas de España"@es ;
+                                   skos:prefLabel "Banderas de las provincias marítimas de España"@es ;
+                                   rdfs:label "Bandeiras das provincias marítimas de España"@ga ;
+                                   skos:prefLabel "Bandeiras das provincias marítimas de España"@ga ;
+                                   rdfs:label "Drapeaux des provinces maritimes de l'Espagne"@fr ;
+                                   skos:prefLabel "Drapeaux des provinces maritimes de l'Espagne"@fr .
+
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?enLangLabel ; 
+                  skos:prefLabel ?esLangLabel ;
+                  skos:prefLabel ?gaLangLabel ;
+                  skos:prefLabel ?caLangLabel ;
+                  skos:altLabel ?enaltLangLabel ;
+                  skos:altLabel ?caaltLangLabel ;
+                  skos:altLabel ?esaltLangLabel ;
+                  skos:note ?enNoteLangLabel ;
+                  skos:note ?esNoteLangLabel ;
+                  skos:note ?caNoteLangLabel ;
+                  skos:inScheme emergelModules:ESMaritimeProvincesList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  emergel:waterLocation ?waterbodyResource ;
+                  skos:broader ?ISOResource .
+  
+  
+  ?ISOResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:ESMaritimeProvincesCodeList;
+                  emergel:codeOf ?provinceResource .
+}
+
+CONSTRUCT {
+  ?provinceResource emergel:prefStyle ?prefStyle .
+  
+  ?prefStyle a emergel:Symbol ;
+             rdfs:label ?province ;
+             skos:inScheme emergelModules:ESMaritimeProvinceFlagList ;
+             skos:prefLabel ?province .
+
+}
