@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?fa,?ar,?ab,?el,?tr,?ka,?lt,?ga,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk] IN horizontal 
+    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?fa,?ar,?ab,?el,?tr,?ka,?lt,?ga,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4] IN horizontal 
 when not matches(?rowId, "")do
 LET ?portResource = resource(concat("SEAPORT_",?portCode),emergelModules)
 LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
@@ -27,6 +27,12 @@ LET ?geodivisionResource1 = resource(concat(substring(?geodivision1,0,2),"_DIVIS
  ;
 WHEN not matches(?geodivision2, "") DO
 LET ?geodivisionResource2 = resource(concat(substring(?geodivision2,0,2),"_DIVISION_LEVEL_2_",replace(?geodivision2,"-","_")),emergelModules)
+ ;
+WHEN not matches(?geodivision3, "") DO
+LET ?geodivisionResource3 = resource(concat(substring(?geodivision3,0,2),"_MARITIME_DIVISION_LEVEL_1_",replace(?geodivision3,"-","_")),emergelModules)
+ ;
+WHEN not matches(?geodivision4, "") DO
+LET ?geodivisionResource4 = resource(concat(substring(?geodivision4,0,2),"_MARITIME_DIVISION_LEVEL_2_",replace(?geodivision4,"-","_")),emergelModules)
  ;
 WHEN not matches(?NATOWaterbodyCode,"") DO
 LET ?waterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
@@ -202,6 +208,16 @@ CONSTRUCT {
 CONSTRUCT {
   ?portResource emergel:geoDivision ?geodivisionResource2 .
   ?geodivisionResource2 emergel:transportationInfrastructure ?portResource .
+}
+
+CONSTRUCT {
+  ?portResource emergel:geoDivision ?geodivisionResource3 .
+  ?geodivisionResource3 emergel:transportationInfrastructure ?portResource .
+}
+
+CONSTRUCT {
+  ?portResource emergel:geoDivision ?geodivisionResource4 .
+  ?geodivisionResource4 emergel:transportationInfrastructure ?portResource .
 }
 
 CONSTRUCT {
