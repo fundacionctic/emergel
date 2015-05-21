@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altlabel,?notehy,?noteen,?ISOCode,?FIPSCode,?enlabel,?azlabel,?rulabel] IN horizontal 
+    MATCH [?regionCode,?region,?altlabel,?notehy,?noteen,?ISOCode,?FIPSCode,?enlabel,?azlabel,?rulabel,?kalabel] IN horizontal 
     
   LET ?regionResource = resource(concat("AM_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AM_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -30,6 +30,7 @@ LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?azLangLabel = setLangTag(?azlabel, "az")
   LET ?ruLangLabel = setLangTag(?rulabel, "ru")
+  LET ?kaLangLabel = setLangTag(?kalabel, "ka")
   LET ?altLangLabel = setLangTag(?altlabel, "hy-Latn")
   LET ?notehy = setLangTag(?notehy, "hy")
   LET ?noteen = setLangTag(?noteen, "en")
@@ -47,7 +48,9 @@ CONSTRUCT {
                               rdfs:label "Ermənistan Respublikasının inzibati-ərazi bölgüsü"@az ;
                               skos:prefLabel "Ermənistan Respublikasının inzibati-ərazi bölgüsü"@az ;
                               rdfs:label "Административно-территориальное деление Армении"@ru ;
-                              skos:prefLabel "Административно-территориальное деление Армении"@ru .
+                              skos:prefLabel "Административно-территориальное деление Армении"@ru ;
+                              rdfs:label "სომხეთის ადმინისტრაციული დაყოფა"@ka ;
+                              skos:prefLabel "სომხეთის ადმინისტრაციული დაყოფა"@ka .
   
   emergelModules:AMProvinceISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Armenia" ;
@@ -58,6 +61,8 @@ CONSTRUCT {
                                    skos:prefLabel "Հայաստանի Հանրապետության վարչատարածքային բաժանում: ԻՍՈ/ISO 3166-2:AM"@hy ;
                                    rdfs:label "Административно-территориальное деление Армении - ISO 3166-2:AM"@ru ;
                                    skos:prefLabel "Административно-территориальное деление Армении - ISO 3166-2:AM"@ru ;
+                                   rdfs:label "სომხეთის ადმინისტრაციული დაყოფა - ISO 3166-2:AM"@ka ;
+                                   skos:prefLabel "სომხეთის ადმინისტრაციული დაყოფა - ISO 3166-2:AM"@ka ;
                                    dct:publisher ?ISOPublisher .
 
   emergelModules:AMProvinceFIPSCodeList a emergelModules:Country;
@@ -67,6 +72,8 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the provinces of Armenia"@en ;
                                    rdfs:label "Հայաստանի Հանրապետության վարչատարածքային բաժանում: ՖԻՊՍ/FIPS"@hy ;
                                    skos:prefLabel "Հայաստանի Հանրապետության վարչատարածքային բաժանում: ՖԻՊՍ/FIPS"@hy ;
+                                   rdfs:label "სომხეთის ადმინისტრაციული დაყოფა - FIPS"@ka ;
+                                   skos:prefLabel "სომხეთის ადმინისტრაციული დაყოფა - FIPS"@ka ;
                                    dct:publisher ?FIPSPublisher .
 
 }
@@ -78,6 +85,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?azLangLabel ;
                   skos:prefLabel ?ruLangLabel ;
+                  skos:prefLabel ?kaLangLabel ;
                   skos:note ?notehy ; 
                   skos:note ?noteen ;
                   skos:inScheme emergelModules:AMProvinceList;
