@@ -70,12 +70,12 @@ CONSTRUCT{
              skos:exactMatch ?code16Res ;
              skos:exactMatch ?code17Res ;
              skos:prefLabel ?conceptLabel ;
-             skos:altLabel ?conceptLabelCyrl ;
-             skos:altLabel ?conceptLabelGlag ;
-             skos:altLabel ?conceptLabelBSCYR ;
-             skos:altLabel ?conceptLabelSHCYR ;
-             skos:altLabel ?conceptLabelBS ;
-             skos:altLabel ?conceptLabelSH .
+             skos:prefLabel ?conceptLabelCyrl ;
+             skos:prefLabel ?conceptLabelGlag ;
+             skos:prefLabel ?conceptLabelBSCYR ;
+             skos:prefLabel ?conceptLabelSHCYR ;
+             skos:prefLabel ?conceptLabelBS ;
+             skos:prefLabel ?conceptLabelSH .
              
              
 }
