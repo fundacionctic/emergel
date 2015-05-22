@@ -13,7 +13,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/spanis
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode, ?ISOCode, ?NATOWaterbodyCode, ?prefstyle, ?province, ?esalt, ?en, ?enalt, ?ca, ?caalt, ?ga, ?esnote, ?ennote, ?canote] IN horizontal 
+    MATCH [?provinceCode, ?ISOCode, ?NATOWaterbodyCode, ?prefstyle, ?province, ?esalt, ?en, ?enalt, ?ca, ?caalt, ?ga, ?ast, ?esnote, ?ennote, ?canote] IN horizontal 
     
   LET ?provinceResource = resource(concat("ES_MARITIME_DIVISION_LEVEL_1_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("ES_MARITIME_LEVEL_1_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -27,6 +27,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLangLabel = setLangTag(?en, "en")
   LET ?enaltLangLabel = setLangTag(?enalt, "en")
   LET ?gaLangLabel = setLangTag(?ga, "ga")
+  LET ?astLangLabel = setLangTag(?ast, "ast")
   LET ?enaltLangLabel = setLangTag(?enalt, "en")
   LET ?enNoteLangLabel = setLangTag(?ennote, "en")
   LET ?esNoteLangLabel = setLangTag(?esnote, "es")
@@ -49,7 +50,9 @@ CONSTRUCT {
                               rdfs:label "Provincíes marítimes d'Espanya"@ca ;
                               skos:prefLabel "Provincíes marítimes d'Espanya"@ca ;
                               rdfs:label "Provincias marítimas de España"@ga ;
-                              skos:prefLabel "Provincias marítimas de España"@ga .
+                              skos:prefLabel "Provincias marítimas de España"@ga ;
+                              rdfs:label "Provincies marítimes d'España"@ast ;
+                              skos:prefLabel "Provincies marítimes d'España"@ast .
   
   emergelModules:ESMaritimeProvincesCodeList a emergelModules:Country;
                                    rdfs:label "Codes for the maritime provinces of Spain" ;
@@ -61,7 +64,9 @@ CONSTRUCT {
                                    rdfs:label "Códigos de las provincias marítimas de España"@es ;
                                    skos:prefLabel "Códigos de las provincias marítimas de España"@es ;
                                    rdfs:label "Códigos das provincias marítimas de España"@ga ;
-                                   skos:prefLabel "Códigos das provincias marítimas de España"@ga .
+                                   skos:prefLabel "Códigos das provincias marítimas de España"@ga ;
+                                   rdfs:label "Códigos de les provincies marítimes d'España"@ast ;
+                                   skos:prefLabel "Códigos de les provincies marítimes d'España"@ast .
 
   emergelModules:ESMaritimeProvinceFlagList a emergelModules:Country;
                                    rdfs:label "Flags of the maritime provinces of Spain"@en ;
@@ -73,7 +78,9 @@ CONSTRUCT {
                                    rdfs:label "Bandeiras das provincias marítimas de España"@ga ;
                                    skos:prefLabel "Bandeiras das provincias marítimas de España"@ga ;
                                    rdfs:label "Drapeaux des provinces maritimes de l'Espagne"@fr ;
-                                   skos:prefLabel "Drapeaux des provinces maritimes de l'Espagne"@fr .
+                                   skos:prefLabel "Drapeaux des provinces maritimes de l'Espagne"@fr ;
+                                   rdfs:label "Banderes de les provincies marítimes d'España"@ast ;
+                                   skos:prefLabel "Banderes de les provincies marítimes d'España"@ast .
 
 }
 
@@ -83,6 +90,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLangLabel ; 
                   skos:prefLabel ?esLangLabel ;
                   skos:prefLabel ?gaLangLabel ;
+                  skos:prefLabel ?astLangLabel ;
                   skos:prefLabel ?caLangLabel ;
                   skos:altLabel ?enaltLangLabel ;
                   skos:altLabel ?caaltLangLabel ;
