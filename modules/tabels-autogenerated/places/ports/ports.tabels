@@ -29,10 +29,10 @@ WHEN not matches(?geodivision2, "") DO
 LET ?geodivisionResource2 = resource(concat(substring(?geodivision2,0,2),"_DIVISION_LEVEL_2_",replace(?geodivision2,"-","_")),emergelModules)
  ;
 WHEN not matches(?geodivision3, "") DO
-LET ?geodivisionResource3 = resource(concat(substring(?geodivision3,0,2),"_MARITIME_DIVISION_LEVEL_1_",replace(?geodivision3,"-","_")),emergelModules)
+LET ?geodivisionResource3 = resource(concat("ES_MARITIME_DIVISION_LEVEL_1_",replace(?geodivision3,"-","_")),emergelModules)
  ;
 WHEN not matches(?geodivision4, "") DO
-LET ?geodivisionResource4 = resource(concat(substring(?geodivision4,0,2),"_MARITIME_DIVISION_LEVEL_2_",replace(?geodivision4,"-","_")),emergelModules)
+LET ?geodivisionResource4 = resource(concat("ES_MARITIME_DIVISION_LEVEL_2_",replace(?geodivision4,"-","_")),emergelModules)
  ;
 WHEN not matches(?NATOWaterbodyCode,"") DO
 LET ?waterbodyResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
@@ -175,7 +175,17 @@ CONSTRUCT {
   
   emergelModules:WorldSeaportsList a emergelModules:Country;
                               rdfs:label "Seaports and inland ports of the world"@en ;
-                              skos:prefLabel "Seaports and inland ports of the world"@en .
+                              skos:prefLabel "Seaports and inland ports of the world"@en ;
+                              rdfs:label "Ports de mar i fluvials del món"@ca ;
+                              skos:prefLabel "Ports de mar i fluvials del món"@ca ;
+                              rdfs:label "Portos de mar e fluviais do mundo"@pt ;
+                              skos:prefLabel "Portos de mar e fluviais do mundo"@pt ;
+                              rdfs:label "Puertos de mar y fluviales del mundo"@es ;
+                              skos:prefLabel "Puertos de mar y fluviales del mundo"@es ;
+                              rdfs:label "Ports de mer et fluviaux du monde"@fr ;
+                              skos:prefLabel "Ports de mer et fluviaux du monde"@fr ;
+                              rdfs:label "Porti di mare e fluviali del mondo"@it ;
+                              skos:prefLabel "Porti di mare e fluviali del mondo"@it .
   
   emergelModules:WorldSeaportsLOCODEsList a emergelModules:Country;
                                    rdfs:label "UN/LOCODEs for the seaports and inland ports of the world"@en ;
