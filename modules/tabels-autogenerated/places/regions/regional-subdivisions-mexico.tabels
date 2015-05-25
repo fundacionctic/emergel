@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altLabel,?mmcLabel,?nahlabel,?nahAltLabel,?otoLabel,?puaLabel,?tzhLabel,?tzoLabel,?yuaLabel,?zapLabel,?note,?noteEn,?noteNah,?FIPSCountry,?FIPS,?en,?enalt] IN horizontal 
+    MATCH [?regionCode,?INEGICode,?region,?altLabel,?mmcLabel,?nahlabel,?nahAltLabel,?otoLabel,?puaLabel,?tzhLabel,?tzoLabel,?yuaLabel,?zapLabel,?note,?noteEn,?noteNah,?FIPSCountry,?FIPS,?en,?enalt] IN horizontal 
     
   LET ?regionResource = resource(concat("MX_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MX_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("MX_DIVISION_LEVEL_1_FIPS_CODE_",?FIPS),emergelModules)
+  LET ?INEGICodeResource = resource(concat("MX_DIVISION_LEVEL_1_INEGI_CODE_",?INEGICode),emergelModules)
   //LET ?FIPSCountryResource = resource(concat("FIPS_COUNTRY_CODE_",?FIPSCountry),emergelModules)
   //LET ?TLDCodeResource = resource(concat("TLD_COUNTRY_CODE_",?FIPS),emergelModules)
   LET ?ISOResource = resource("MEX",euCountry)
@@ -86,6 +87,14 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the states of Mexico" ;
                                    rdfs:label "Códigos FIPS de los estados de México"@es ;
                                    skos:prefLabel "Códigos FIPS de los estados de México"@es .
+
+  emergelModules:MXStatesINEGICodeList a emergelModules:Country;
+                                   rdfs:label "INEGI codes for the states of Mexico"@en ;
+                                   skos:prefLabel "INEGI codes for the states of Mexico"@en ;
+                                   rdfs:label "INEGI codes for the states of Mexico" ;
+                                   skos:prefLabel "INEGI codes for the states of Mexico" ;
+                                   rdfs:label "Códigos INEGI de los estados de México"@es ;
+                                   skos:prefLabel "Códigos INEGI de los estados de México"@es .
   
   //emergelModules:FIPSCountryCodeList a emergelModules:Country;
                                    //rdfs:label "FIPS country codes"@en ;
@@ -128,6 +137,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:MXStatesList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?INEGICodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;
@@ -146,6 +156,12 @@ CONSTRUCT {
                   rdfs:label ?FIPS ;
                   skos:prefLabel ?FIPS ; 
                   skos:inScheme emergelModules:MXStatesFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?INEGICodeResource a skos:Concept;
+                  rdfs:label ?INEGICode ;
+                  skos:prefLabel ?INEGICode ; 
+                  skos:inScheme emergelModules:MXStatesINEGICodeList;
                   emergel:codeOf ?regionResource .
 }
 
