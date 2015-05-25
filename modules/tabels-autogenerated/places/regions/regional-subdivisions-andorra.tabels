@@ -18,6 +18,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionCodeResource = resource(concat("AD_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("AD_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?regionCPCodeResource = resource(concat("AD_CP_CODE_",replace(?CPCode,"-","_")),emergelModules)
+  LET ?regionNotationResource = resource(concat("AD_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSNotationResource = resource(concat("AD_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionCPNotationResource = resource(concat("AD_CP_CODE_",replace(?CPCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     /*name of the country in local languages*/
     LET ?ocCountryLabel = setLangTag("Andòrra", "oc")
@@ -114,6 +117,24 @@ CONSTRUCT {
                skos:prefLabel ?ocCountryLabel .
   
   ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:ADParishISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSNotationResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:ADRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionCPNotationResource a skos:Concept;
+                  rdfs:label ?CPCode ;
+                  skos:prefLabel ?CPCode ; 
+                  skos:inScheme emergelModules:ADRegionCPCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionNotationResource a skos:Concept;
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:ADParishISOCodeList;
