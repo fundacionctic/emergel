@@ -28,9 +28,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enaltLangLabel = setLangTag(?enalt, "en")
   LET ?astLangLabel = setLangTag(?ast, "ast")
   LET ?enaltLangLabel = setLangTag(?enalt, "en")
-  LET ?enNoteLangLabel = setLangTag(?ennote, "en")
-  LET ?esNoteLangLabel = setLangTag(?esnote, "es")
-  LET ?caNoteLangLabel = setLangTag(?canote, "ca")
 
 {
   WHEN not matches(?ennote,"") DO
