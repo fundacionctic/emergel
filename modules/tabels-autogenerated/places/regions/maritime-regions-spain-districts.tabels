@@ -13,7 +13,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/spanis
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?districtCode, ?provinceCode, ?NATOWaterbodyCode, ?district, ?esalt, ?en, ?enalt, ?ca, ?caalt, ?ast, ?esnote, ?ennote, ?canote] IN horizontal 
+    MATCH [?districtCode, ?provinceCode, ?NATOWaterbodyCode, ?district, ?esalt, ?en, ?enalt, ?ca, ?caalt, ?ast, ?esnote, ?ennote, ?canote, ?gl] IN horizontal 
     
   LET ?districtResource = resource(concat("ES_MARITIME_DIVISION_LEVEL_2_",replace(?districtCode,"-","_")),emergelModules)
   LET ?districtCodeResource = resource(concat("ES_MARITIME_LEVEL_2_CODE_",replace(?districtCode,"-","_")),emergelModules)
@@ -28,6 +28,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enaltLangLabel = setLangTag(?enalt, "en")
   LET ?astLangLabel = setLangTag(?ast, "ast")
   LET ?enaltLangLabel = setLangTag(?enalt, "en")
+  LET ?glLangLabel = setLangTag(?gl, "gl")
 
 {
   WHEN not matches(?ennote,"") DO
@@ -52,7 +53,9 @@ CONSTRUCT {
                               rdfs:label "Districtes marítims d'Espanya"@ca ;
                               skos:prefLabel "Districtes marítims d'Espanya"@ca ;
                               rdfs:label "Distritos marítimos d'España"@ast ;
-                              skos:prefLabel "Distritos marítimos d'España"@ast .
+                              skos:prefLabel "Distritos marítimos d'España"@ast ;
+                              rdfs:label "Distritos marítimos de España"@gl ;
+                              skos:prefLabel "Distritos marítimos de España"@gl .
   
   emergelModules:ESMaritimeDistrictsCodeList a emergelModules:Country;
                                    rdfs:label "Codes for the maritime districts of Spain" ;
@@ -64,7 +67,9 @@ CONSTRUCT {
                                    rdfs:label "Códigos de los distritos marítimos de España"@es ;
                                    skos:prefLabel "Códigos de los distritos marítimos de España"@es ;
                                    rdfs:label "Códigos de los distritos marítimos d'España"@ast ;
-                                   skos:prefLabel "Códigos de los distritos marítimos d'España"@ast .
+                                   skos:prefLabel "Códigos de los distritos marítimos d'España"@ast ;
+                                   rdfs:label "Códigos dos distritos marítimos de España"@gl ;
+                                   skos:prefLabel "Códigos dos distritos marítimos de España"@gl .
 
 }
 
@@ -75,6 +80,7 @@ CONSTRUCT {
                   skos:prefLabel ?esLangLabel ;
                   skos:prefLabel ?astLangLabel ;
                   skos:prefLabel ?caLangLabel ;
+                  skos:prefLabel ?glLangLabel ;
                   skos:altLabel ?enaltLangLabel ;
                   skos:altLabel ?caaltLangLabel ;
                   skos:altLabel ?esaltLangLabel ;
