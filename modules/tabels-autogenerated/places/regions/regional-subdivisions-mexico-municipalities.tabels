@@ -1,0 +1,63 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/MXStates/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/MXStates/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?municipality,?regionCode,?INEGIregionCode,?INEGICode,?hasc1,?hasc2,?en] IN horizontal 
+    
+  LET ?municipalityResource = resource(concat("MX_DIVISION_LEVEL_2_",replace(?INEGICode,"-","_")),emergelModules)
+  LET ?INEGICodeResource = resource(concat("MX_DIVISION_LEVEL_2_INEGI_CODE_",?INEGICode),emergelModules)
+
+  LET ?regionResource = resource(concat("MX_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+
+  LET ?esLabel = setLangTag(?municipality, "es")
+  LET ?enLabel = setLangTag(?en, "en")
+
+CONSTRUCT {
+  
+  emergelModules:MXMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities of Mexico"@en ;
+                              skos:prefLabel "Municipalities of Mexico"@en ;
+                              rdfs:label "Municipalities of Mexico" ;
+                              skos:prefLabel "Municipalities of Mexico" ;
+                              rdfs:label "Municipios de México"@es ;
+                              skos:prefLabel "Municipios de México"@es ;                              
+                              rdfs:label "Mēxihco ītlahtohcāyōhuān"@nah ;
+                              skos:prefLabel "Mēxihco ītlahtohcāyōhuān"@nah .
+
+  emergelModules:MXMunicipalityINEGICodeList a emergelModules:Country;
+                                   rdfs:label "INEGI codes for the municipalities of Mexico"@en ;
+                                   skos:prefLabel "INEGI codes for the municipalities of Mexico"@en ;
+                                   rdfs:label "INEGI codes for the municipalities of Mexico" ;
+                                   skos:prefLabel "INEGI codes for the municipalities of Mexico" ;
+                                   rdfs:label "Códigos INEGI de los municipios de México"@es ;
+                                   skos:prefLabel "Códigos INEGI de los municipios de México"@es .
+}
+
+
+CONSTRUCT {
+  ?municipalityResource a skos:Concept;
+                  rdfs:label ?municipality ;
+                  skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:inScheme emergelModules:MXMunicipalityList;
+                  emergel:hasCode ?INEGICodeResource ;
+                  skos:broader ?regionResource .
+  
+  ?regionResource skos:narrower ?municipalityResource .
+
+  ?INEGICodeResource a skos:Concept;
+                  rdfs:label ?INEGICode ;
+                  skos:prefLabel ?INEGICode ; 
+                  skos:inScheme emergelModules:MXMunicipalityINEGICodeList;
+                  emergel:codeOf ?municipalityResource .
+}
