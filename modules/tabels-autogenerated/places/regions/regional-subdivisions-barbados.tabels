@@ -1,0 +1,145 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsBB/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsBB/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?CPCode,?PCCode,?hasc,?region,?enalt,?es,?esalt,?pt,?ptalt,?fr,?fralt] IN horizontal 
+    
+  LET ?regionResource = resource(concat("BB_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("BB_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("BB_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionCPCodeResource = resource(concat("BB_DIVISION_LEVEL_1_CAR_PLATE_CODE_",replace(?CPCode,"-","_")),emergelModules)
+  LET ?regionPCCodeResource = resource(concat("BB_DIVISION_LEVEL_1_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?enaltLabel = setLangTag(?enalt, "en")
+  LET ?esLabel = setLangTag(?es, "es")
+  LET ?esaltLabel = setLangTag(?esalt, "es")
+  LET ?ptLabel = setLangTag(?pt, "pt")
+  LET ?ptaltLabel = setLangTag(?ptalt, "pt")
+  LET ?frLabel = setLangTag(?fr, "fr")
+  LET ?fraltLabel = setLangTag(?fralt, "fr")
+    
+
+CONSTRUCT {
+  
+  emergelModules:BBParishList a emergelModules:Country;
+                              rdfs:label "Parishes of Barbados" ;
+                              skos:prefLabel "Parishes of Barbados" ;
+                              rdfs:label "Parishes of Barbados"@en ;
+                              skos:prefLabel "Parishes of Barbados"@en ;
+                              rdfs:label "Parroquias de Barbados"@es ;
+                              skos:prefLabel "Parroquias de Barbados"@es ;
+                              rdfs:label "Paróquias de Barbados"@pt ;
+                              skos:prefLabel "Paróquias de Barbados"@pt ;
+                              rdfs:label "Paroisses de Barbados"@fr ;
+                              skos:prefLabel "Paroisses de Barbados"@fr .
+  
+  emergelModules:BBParishISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the parishes of Barbados" ;
+                                   skos:prefLabel "ISO codes for the parishes of Barbados" ;
+                                   rdfs:label "ISO codes for the parishes of Barbados"@en ;
+                                   skos:prefLabel "ISO codes for the parishes of Barbados"@en ;
+                                   rdfs:label "Códigos ISO de las parroquias de Barbados"@es ;
+                                   skos:prefLabel "Códigos ISO de las parroquias de Barbados"@es ;
+                                   rdfs:label "Códigos ISO das paróquias de Barbados"@pt ;
+                                   skos:prefLabel "Códigos ISO das paróquias de Barbados"@pt ;
+                                   rdfs:label "Codes ISO des paroisses de Barbados"@fr ;
+                                   skos:prefLabel "Codes ISO des paroisses de Barbados"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:BBRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the parishes of Barbados" ;
+                                   skos:prefLabel "FIPS codes for the parishes of Barbados" ;
+                                   rdfs:label "FIPS codes for the parishes of Barbados"@en ;
+                                   skos:prefLabel "FIPS codes for the parishes of Barbados"@en ;
+                                   rdfs:label "Códigos FIPS de las parroquias de Barbados"@es ;
+                                   skos:prefLabel "Códigos FIPS de las parroquias de Barbados"@es ;
+                                   rdfs:label "Códigos FIPS das paróquias de Barbados"@pt ;
+                                   skos:prefLabel "Códigos FIPS das paróquias de Barbados"@pt ;
+                                   rdfs:label "Codes FIPS des paroisses de Barbados"@fr ;
+                                   skos:prefLabel "Codes FIPS des paroisses de Barbados"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:BBRegionPCCodeList a emergelModules:Country;
+                                   rdfs:label "Postal codes for the parishes of Barbados" ;
+                                   skos:prefLabel "Postal codes for the parishes of Barbados" ;
+                                   rdfs:label "Postal codes for the parishes of Barbados"@en ;
+                                   skos:prefLabel "Postal codes for the parishes of Barbados"@en ;
+                                   rdfs:label "Códigos postales de las parroquias de Barbados"@es ;
+                                   skos:prefLabel "Códigos postales de las parroquias de Barbados"@es ;
+                                   rdfs:label "Códigos postais das paróquias de Barbados"@pt ;
+                                   skos:prefLabel "Códigos postais das paróquias de Barbados"@pt ;
+                                   rdfs:label "Codes postaux des paroisses de Barbados"@fr ;
+                                   skos:prefLabel "Codes postaux des paroisses de Barbados"@fr .
+
+  emergelModules:BBRegionCPCodeList a emergelModules:Country;
+                                   rdfs:label "Car plates for the parishes of Barbados" ;
+                                   skos:prefLabel "Car plates codes for the parishes of Barbados" ;
+                                   rdfs:label "Car plates codes for the parishes of Barbados"@en ;
+                                   skos:prefLabel "Car plates codes for the parishes of Barbados"@en ;
+                                   rdfs:label "Códigos de matrículas de las parroquias de Barbados"@es ;
+                                   skos:prefLabel "Códigos de matrículas de las parroquias de Barbados"@es ;
+                                   rdfs:label "Códigos de matrículas das paróquias de Barbados"@pt ;
+                                   skos:prefLabel "Códigos de matrículas das paróquias de Barbados"@pt ;
+                                   rdfs:label "Plaques d'immatriculation des paroisses de Barbados"@fr ;
+                                   skos:prefLabel "Plaques d'immatriculation des paroisses de Barbados"@fr .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?frLabel ;
+                  skos:altLabel ?esaltLabel ; 
+                  skos:altLabel ?enaltLabel ; 
+                  skos:altLabel ?ptaltLabel ; 
+                  skos:altLabel ?fraltLabel ; 
+                  skos:inScheme emergelModules:BBParishList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionPCCodeResource ;
+                  emergel:hasCode ?regionCPCodeResource ;
+                  skos:broader ?ISOResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:BBRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionPCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:BBRegionPCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionCPCodeResource a skos:Concept;
+                  rdfs:label ?CPCode ;
+                  skos:prefLabel ?CPCode ; 
+                  skos:inScheme emergelModules:BBRegionCPCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:BBParishISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
