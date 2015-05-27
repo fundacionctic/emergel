@@ -1,0 +1,74 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/VIregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/VIregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?FIPSCode,?ISOCode,?hasc,?region,?eslabel,?esalt,?ptlabel,?ptalt,?frlabel,?fralt] IN horizontal 
+    
+  LET ?regionResource = resource(concat("VI_DIVISION_LEVEL_1_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("VI_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?esLangLabel = setLangTag(?eslabel, "es")
+  LET ?ptLangLabel = setLangTag(?ptlabel, "pt")
+  LET ?frLangLabel = setLangTag(?frlabel, "fr")
+  LET ?ptaltLangLabel = setLangTag(?ptalt, "pt")
+  LET ?esaltLangLabel = setLangTag(?esalt, "es")
+  LET ?fraltLangLabel = setLangTag(?fralt, "fr")
+    
+
+CONSTRUCT {
+  
+  emergelModules:VIRegionList a emergelModules:Country;
+                              rdfs:label "Districts of the United States Virgin Islands"@en ;
+                              skos:prefLabel "Districts of the United States Virgin Islands"@en ;
+                              rdfs:label "Distritos das Ilhas Virgens Americanas"@pt ;
+                              skos:prefLabel "Distritos das Ilhas Virgens Americanas"@pt ;
+                              rdfs:label "Distritos de las Islas Vírgenes de los Estados Unidos"@es ;
+                              skos:prefLabel "Distritos de las Islas Vírgenes de los Estados Unidos"@es ;
+                              rdfs:label "Districts des Îles Vierges des États-Unis"@fr ;
+                              skos:prefLabel "Districts des Îles Vierges des États-Unis"@fr .
+
+  emergelModules:VIRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the districts of the United States Virgin Islands"@en ;
+                                   skos:prefLabel "FIPS codes for the districts of the United States Virgin Islands"@en ;
+                                   rdfs:label "Códigos FIPS dos distritos das Ilhas Virgens Americanas"@pt ;
+                                   skos:prefLabel "Códigos FIPS dos distritos das Ilhas Virgens Americanas"@pt ;
+                                   rdfs:label "Códigos FIPS de los distritos de las Islas Vírgenes de los Estados Unidos"@es ;
+                                   skos:prefLabel "Códigos FIPS de los distritos de las Islas Vírgenes de los Estados Unidos"@es ;
+                                   rdfs:label "Codes des districts des Îles Vierges des États-Unis"@fr ;
+                                   skos:prefLabel "Codes des districts des Îles Vierges des États-Unis"@fr .
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?esLangLabel ;
+                  skos:prefLabel ?ptLangLabel ;
+                  skos:prefLabel ?frLangLabel ;
+                  skos:altLabel ?fraltLangLabel ;
+                  skos:altLabel ?esaltLangLabel ;
+                  skos:altLabel ?ptaltLangLabel ;
+                  skos:inScheme emergelModules:VIRegionList;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:VIRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
