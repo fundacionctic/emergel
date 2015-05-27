@@ -119,14 +119,14 @@ CONSTRUCT {
                   rdfs:label ?INEPTmunicipalityCode ;
                   skos:prefLabel ?INEPTmunicipalityCode ; 
                   skos:inScheme emergelModules:PTMunicipalityINEPTCodeList;
-                  emergel:codeOf ?districtResource .
+                  emergel:codeOf ?municipalityResource .
 
   ?LAU2municipalityCodeResource a skos:Concept;
                   rdfs:label ?lau2 ;
                   skos:prefLabel ?lau2 ; 
                   skos:inScheme emergelModules:PTMunicipalityLAU2CodeList;
                   skos:exactMatch ?lau2Res ;
-                  emergel:codeOf ?districtResource .
+                  emergel:codeOf ?municipalityResource .
 
 ?districtResource skos:narrower ?municipalityResource .
 }
