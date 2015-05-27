@@ -96,20 +96,19 @@ CONSTRUCT {
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
                   emergel:hasCode ?regionCPCodeResource ;
-                  skos:notation ?regionCodeResource ;
-                  skos:notation ?regionFIPSCodeResource ;
-                  skos:notation ?regionCPCodeResource ;
                   skos:broader ?ISOResource .
 
   ?regionFIPSCodeResource a skos:Concept;
                   rdfs:label ?FIPSCode ;
-                  skos:prefLabel ?FIPSCode ; 
+                  skos:prefLabel ?FIPSCode ;
+                  skos:notation ?regionFIPSCodeResource ;
                   skos:inScheme emergelModules:ADRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionCPCodeResource a skos:Concept;
                   rdfs:label ?CPCode ;
-                  skos:prefLabel ?CPCode ; 
+                  skos:prefLabel ?CPCode ;
+                  skos:notation ?regionCPCodeResource ;
                   skos:inScheme emergelModules:ADRegionCPCodeList;
                   emergel:codeOf ?regionResource .
   
@@ -118,7 +117,8 @@ CONSTRUCT {
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
-                  skos:prefLabel ?regionCode ; 
+                  skos:prefLabel ?regionCode ;
+                  skos:notation ?regionCodeResource ;
                   skos:inScheme emergelModules:ADParishISOCodeList;
                   emergel:codeOf ?regionResource .
 
