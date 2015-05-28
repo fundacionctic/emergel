@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-  MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?nuts3,?BSIALTCode,?province,?cyalt,?en,?enalt,?note_en,?regionCode,?ISOCode] IN horizontal 
+  MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?nuts3,?BSIALTCode,?province,?cyalt,?en,?enalt,?note_en,?regionCode,?ISOCode,?cor,?kw] IN horizontal 
 
   LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -39,6 +39,12 @@ LET ?enaltLangLabel = setLangTag(?enalt, "en")
     ;
 WHEN not matches(?cyalt,"") DO
 LET ?cyaltLangLabel = setLangTag(?cyalt, "cy")
+  ;
+WHEN not matches(?cor,"") DO
+LET ?corLangLabel = setLangTag(?cor, "cor")
+  ;
+WHEN not matches(?kw,"") DO
+LET ?kwLangLabel = setLangTag(?kw, "kw")
 }
 
 
@@ -154,4 +160,12 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?provinceResource skos:altLabel ?cyaltLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?corLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?kwLangLabel .
 }
