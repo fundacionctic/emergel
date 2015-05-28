@@ -101,7 +101,7 @@ CONSTRUCT {
   ?provinceONSCodeResource a skos:Concept;
                   rdfs:label ?ONSCode ;
                   skos:prefLabel ?ONSCode ; 
-                  skos:inScheme emergelModules:GB_ENGRegionONSCodeList;
+                  skos:inScheme emergelModules:GB_ENGProvinceONSCodeList;
                   emergel:codeOf ?provinceResource .
 }
 
