@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?hasc,?region,?esaltlabel,?esaltlabel1,?enlabel,?esnote,?ennote] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?hasc,?region,?esaltlabel,?esaltlabel1,?esaltlabel2,?esaltlabel3,?enlabel,?enaltlabel,?enaltlabel1,?esnote,?ennote] IN horizontal 
     
   LET ?regionResource = resource(concat("NI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("NI_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -21,12 +21,23 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?esaltLabel = setLangTag(?esaltlabel, "es")
+  LET ?enaltLabel = setLangTag(?enaltlabel, "en")
   LET ?NoteLabel = setLangTag(?ennote,"en")
   LET ?esnoteLabel = setLangTag(?esnote,"es")
 
+{
   WHEN not matches(?esaltlabel1, "es") do
   LET ?esalt1Label = setLangTag(?esaltlabel1, "es")
-    
+  ;
+  WHEN not matches(?esaltlabel2, "es") do
+  LET ?esalt2Label = setLangTag(?esaltlabel2, "es")
+  ;
+  WHEN not matches(?esaltlabel3, "es") do
+  LET ?esalt3Label = setLangTag(?esaltlabel3, "es")
+  ;
+  WHEN not matches(?enaltlabel1, "en") do
+  LET ?enalt1Label = setLangTag(?enaltlabel1, "en")
+}
 
 CONSTRUCT {
   
@@ -71,6 +82,7 @@ CONSTRUCT {
                   skos:prefLabel ?region ;
                   skos:prefLabel ?enLabel ;
                   skos:altLabel ?esaltLabel ;
+                  skos:altLabel ?enaltLabel ;
                   skos:note ?NoteLabel ;
                   skos:note ?esnoteLabel ;
                   skos:inScheme emergelModules:NIDepartmentsList;
@@ -95,4 +107,16 @@ CONSTRUCT {
 
 CONSTRUCT{
   ?regionResource skos:altLabel ?esalt1Label .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?esalt2Label .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?esalt3Label .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?enalt1Label .
 }
