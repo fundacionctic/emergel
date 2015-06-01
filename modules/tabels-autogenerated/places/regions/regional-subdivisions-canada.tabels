@@ -74,6 +74,8 @@ CONSTRUCT {
                   skos:prefLabel ?frLangLabel ;
                   skos:inScheme emergelModules:CAProvinceList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?SGCCodeResource ;
                   skos:broader ?ISOResource ;
                   skos:note ?frNoteLabel ;
                   skos:note ?NoteLabel .
@@ -95,6 +97,7 @@ CONSTRUCT {
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:CAProvinceFIPSCodeList;
                   emergel:codeOf ?regionResource .
+                  
   ?SGCCodeResource a skos:Concept;
                   rdfs:label ?SGCCode ;
                   skos:prefLabel ?SGCCode ; 

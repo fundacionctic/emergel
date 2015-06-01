@@ -63,6 +63,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLangLabel ;
                   skos:inScheme emergelModules:MCQuarterList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionPCCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;
