@@ -27,6 +27,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?INSEEPublisher = resource("STANDARDIZATION_ORGANIZATION_INSEE",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
 
   LET ?prefStyle = resource(?prefstyle,symbol)
 
@@ -233,7 +234,8 @@ CONSTRUCT {
                                    rdfs:label "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 1"@hr ;
                                    skos:prefLabel "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 1"@hr ;
                                    rdfs:label "Номенклатура территориальных единиц для целей статистики (NUTS) - уровень 1"@ru ;
-                                   skos:prefLabel "Номенклатура территориальных единиц для целей статистики (NUTS) - уровень 1"@ru .
+                                   skos:prefLabel "Номенклатура территориальных единиц для целей статистики (NUTS) - уровень 1"@ru ;
+                                   dct:publisher ?EurostatPublisher .
 
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
@@ -278,7 +280,8 @@ CONSTRUCT {
                                    rdfs:label "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 2"@hr ;
                                    skos:prefLabel "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 2"@hr ;
                                    rdfs:label "Номенклатура территориальных единиц для целей статистики (NUTS) - уровень 2"@ru ;
-                                   skos:prefLabel "Номенклатура территориальных единиц для целей статистики (NUTS) - уровень 2"@ru .
+                                   skos:prefLabel "Номенклатура территориальных единиц для целей статистики (NUTS) - уровень 2"@ru ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes" ;
@@ -322,7 +325,8 @@ CONSTRUCT {
                                    rdfs:label "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 3"@hr ;
                                    skos:prefLabel "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 3"@hr ;
                                    rdfs:label "Номенклатура территориальных единиц для целей статистики (NUTS) - уровень 3"@ru ;
-                                   skos:prefLabel "Номенклатура территориальных единиц для целей статистики (NUTS) - уровень 3"@ru .
+                                   skos:prefLabel "Номенклатура территориальных единиц для целей статистики (NUTS) - уровень 3"@ru ;
+                                   dct:publisher ?EurostatPublisher .
                                    
 
   emergelModules:FRRegionFlagList a emergelModules:Country;

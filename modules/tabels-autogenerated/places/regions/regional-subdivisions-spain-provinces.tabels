@@ -34,6 +34,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?note_enLang = setLangTag(?note_en, "en")
   LET ?nuts2Res = resource(?nuts2, nuts)
   LET ?nuts3Res = resource(?nuts3, nuts)
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?INEESPublisher = resource("STANDARDIZATION_ORGANIZATION_INEES",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
     
 
 CONSTRUCT {
@@ -64,15 +67,18 @@ CONSTRUCT {
                                    rdfs:label "Codis ISO de les províncies d'Espanya"@ca ;
                                    skos:prefLabel "Codis ISO de les províncies d'Espanya"@ca ;
                                    rdfs:label "Códigos ISO de las provincias de España"@es ;
-                                   skos:prefLabel "Códigos ISO de las provincias de España"@es .
+                                   skos:prefLabel "Códigos ISO de las provincias de España"@es ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:ESRegionINECodeList a emergelModules:Country;
                                    rdfs:label "INE codes for the autonomous communities of Spain"@en ;
@@ -80,7 +86,8 @@ CONSTRUCT {
                                    rdfs:label "Códigos INE de las comunidades autónomas de España"@es ;
                                    skos:prefLabel "Códigos INE de las comunidades autónomas de España"@es ;
                                    rdfs:label "Codis INE de les comunitats autònomes d'Espanya"@ca ;
-                                   skos:prefLabel "Codis INE de les comunitats autònomes d'Espanya"@ca .
+                                   skos:prefLabel "Codis INE de les comunitats autònomes d'Espanya"@ca ;
+                                   dct:publisher ?INEESPublisher .
 }
 CONSTRUCT {
   ?provinceResource a skos:Concept;

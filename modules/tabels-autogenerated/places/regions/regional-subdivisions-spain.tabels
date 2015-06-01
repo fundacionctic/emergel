@@ -45,6 +45,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
 
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?INEESPublisher = resource("STANDARDIZATION_ORGANIZATION_INEES",emergelModules)
   LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
 
@@ -95,7 +97,8 @@ CONSTRUCT {
                                    rdfs:label "Códigos ISO de las comunidades autónomas de España"@es ;
                                    skos:prefLabel "Códigos ISO de las comunidades autónomas de España"@es ;
                                    rdfs:label "Codis ISO de les comunitats autònomes d'Espanya"@ca ;
-                                   skos:prefLabel "Codis ISO de les comunitats autònomes d'Espanya"@ca .
+                                   skos:prefLabel "Codis ISO de les comunitats autònomes d'Espanya"@ca ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:ESRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the autonomous communities of Spain"@en ;
@@ -103,7 +106,8 @@ CONSTRUCT {
                                    rdfs:label "Códigos FIPS de las comunidades autónomas de España"@es ;
                                    skos:prefLabel "Códigos FIPS de las comunidades autónomas de España"@es ;
                                    rdfs:label "Codis FIPS de les comunitats autònomes d'Espanya"@ca ;
-                                   skos:prefLabel "Codis FIPS de les comunitats autònomes d'Espanya"@ca .
+                                   skos:prefLabel "Codis FIPS de les comunitats autònomes d'Espanya"@ca ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:ESRegionINEESCodeList a emergelModules:Country;
                                    rdfs:label "INE codes for the autonomous communities of Spain"@en ;
