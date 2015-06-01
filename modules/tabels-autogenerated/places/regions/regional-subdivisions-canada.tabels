@@ -31,6 +31,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?klLangLabel = setLangTag(?kllabel, "kl")
   LET ?NoteLabel = setLangTag(?Note,"en")
   LET ?frNoteLabel = setLangTag(?frNote,"fr")
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?STATCANPublisher = resource("STANDARDIZATION_ORGANIZATION_STATCAN",emergelModules)
 
   WHEN not matches(?iulabel,"") DO
     LET ?iuLangLabel = setLangTag(?iulabel, "iu")
@@ -52,19 +55,22 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the provinces of Canada"@en ;
                                    skos:prefLabel "ISO codes for the provinces of Canada"@en ;
                                    rdfs:label "Codes ISO des provinces du Canada"@fr ;
-                                   skos:prefLabel "Codes ISO des provinces du Canada"@fr .
+                                   skos:prefLabel "Codes ISO des provinces du Canada"@fr ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:CAProvinceFIPSCodeList a emergelModules:Country;
                                    rdfs:label "Codes FIPS des provinces du Canada"@fr ;
                                    skos:prefLabel "Codes FIPS des provinces du Canada"@fr ;
                                    rdfs:label "FIPS codes for the provinces of Canada"@en ;
-                                   skos:prefLabel "FIPS codes for the provinces of Canada"@en .
+                                   skos:prefLabel "FIPS codes for the provinces of Canada"@en ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:CAProvinceSGCCodeList a emergelModules:Country;
                                    rdfs:label "Codes SGC (Standard Geographical Classification) des provinces du Canada"@fr ;
                                    skos:prefLabel "Codes SGC (Standard Geographical Classification) des provinces du Canada"@fr ;
                                    rdfs:label "SGC (Standard Geographical Classification) codes for the provinces of Canada"@en ;
-                                   skos:prefLabel "SGC (Standard Geographical Classification) codes for the provinces of Canada"@en .
+                                   skos:prefLabel "SGC (Standard Geographical Classification) codes for the provinces of Canada"@en ;
+                                   dct:publisher ?STATCANPublisher .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;

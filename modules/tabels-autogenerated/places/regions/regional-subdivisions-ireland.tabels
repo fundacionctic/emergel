@@ -20,6 +20,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?enLangLabel = setLangTag(?region, "en")
   LET ?gaLangLabel = setLangTag(?ga, "ga")
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?CSOPublisher = resource("STANDARDIZATION_ORGANIZATION_CSO",emergelModules)
 
   //LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
 
@@ -38,13 +41,15 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the provinces of Ireland" ;
                                    skos:prefLabel "ISO codes for the provinces of Ireland" ;
                                    rdfs:label "ISO codes for the provinces of Ireland"@en ;
-                                   skos:prefLabel "ISO codes for the provinces of Ireland"@en .
+                                   skos:prefLabel "ISO codes for the provinces of Ireland"@en ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:IEProvinceCSOCodeList a emergelModules:Country;
                                    rdfs:label "CSO (Central Statistics Office) codes for the provinces of Ireland" ;
                                    skos:prefLabel "CSO (Central Statistics Office) codes for the provinces of Ireland" ;
                                    rdfs:label "CSO (Central Statistics Office) codes for the provinces of Ireland"@en ;
-                                   skos:prefLabel "CSO (Central Statistics Office) codes for the provinces of Ireland"@en .
+                                   skos:prefLabel "CSO (Central Statistics Office) codes for the provinces of Ireland"@en ;
+                                   dct:publisher ?CSOPublisher .
 
   //emergelModules:NUTS1CodeList a emergelModules:Country;
                                    //rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
