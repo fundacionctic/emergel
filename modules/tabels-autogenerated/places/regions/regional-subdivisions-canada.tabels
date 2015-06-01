@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?enlabel,?frlabel,?iulabel,?Note,?frNote,?FIPSCode,?rulabel,?kllabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?enlabel,?frlabel,?iulabel,?Note,?frNote,?FIPSCode,?rulabel,?kllabel,?SGCCode] IN horizontal 
     
   LET ?regionResource = resource(concat("CA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CADIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("CADIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?SGCCodeResource = resource(concat("CADIVISION_LEVEL_1_SGC_CODE_",?SGCCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
       LET ?nvCountryLabel = setLangTag("Deeteel Bikéyah", "nv")
@@ -58,6 +59,12 @@ CONSTRUCT {
                                    skos:prefLabel "Codes FIPS des provinces du Canada"@fr ;
                                    rdfs:label "FIPS codes for the provinces of Canada"@en ;
                                    skos:prefLabel "FIPS codes for the provinces of Canada"@en .
+
+  emergelModules:CAProvinceSGCCodeList a emergelModules:Country;
+                                   rdfs:label "Codes SGC (Standard Geographical Classification) des provinces du Canada"@fr ;
+                                   skos:prefLabel "Codes SGC (Standard Geographical Classification) des provinces du Canada"@fr ;
+                                   rdfs:label "SGC (Standard Geographical Classification) codes for the provinces of Canada"@en ;
+                                   skos:prefLabel "SGC (Standard Geographical Classification) codes for the provinces of Canada"@en .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -87,7 +94,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:CAProvinceFIPSCodeList;
-                  emergel:codeOf ?regionResource .                  
+                  emergel:codeOf ?regionResource .
+  ?SGCCodeResource a skos:Concept;
+                  rdfs:label ?SGCCode ;
+                  skos:prefLabel ?SGCCode ; 
+                  skos:inScheme emergelModules:CAProvinceSGCCodeList;
+                  emergel:codeOf ?regionResource .  
 }
 
 CONSTRUCT {
