@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esalt,?en,?Note,?esnote] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esalt,?en,?Note,?esnote,?INECCode] IN horizontal 
     
   LET ?regionResource = resource(concat("PA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("PA_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?INECCodeResource = resource(concat("PA_DIVISION_LEVEL_1_INEC_CODE_",?INECCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?enLabel = setLangTag(?en, "en")
@@ -27,6 +28,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?INECPublisher = resource("STANDARDIZATION_ORGANIZATION_INEC",emergelModules)
 
 CONSTRUCT {
   
@@ -54,7 +56,16 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the provinces and indigenous comarcas of Panama"@en ;
                                    rdfs:label "Códigos FIPS de las provincias y comarcas indígenas de Panamá"@es ;
                                    skos:prefLabel "Códigos FIPS de las provincias y comarcas indígenas de Panamá"@es ;
-                                   dct:publisher ?FIPSPublisher .                             
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:PAProvincesINECCodeList a emergelModules:Country;
+                                   rdfs:label "INEC (National Institut for Statistics and Census) codes for the provinces and indigenous comarcas of Panama" ;
+                                   skos:prefLabel "INEC (National Institut for Statistics and Census) codes for the provinces and indigenous comarcas of Panama" ;
+                                   rdfs:label "INEC (National Institut for Statistics and Census) codes for the provinces and indigenous comarcas of Panama"@en ;
+                                   skos:prefLabel "INEC (National Institut for Statistics and Census) codes for the provinces and indigenous comarcas of Panama"@en ;
+                                   rdfs:label "Códigos INEC (Instituto Nacional de Estadística y Censo) de las provincias y comarcas indígenas de Panamá"@es ;
+                                   skos:prefLabel "Códigos INEC (Instituto Nacional de Estadística y Censo) de las provincias y comarcas indígenas de Panamá"@es ;
+                                   dct:publisher ?INECPublisher .                          
 }
 
 CONSTRUCT {
@@ -82,5 +93,11 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:PAProvincesFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?INECCodeResource a skos:Concept;
+                  rdfs:label ?INECCode ;
+                  skos:prefLabel ?INECCode ; 
+                  skos:inScheme emergelModules:PAProvincesINECCodeList;
                   emergel:codeOf ?regionResource .
 }
