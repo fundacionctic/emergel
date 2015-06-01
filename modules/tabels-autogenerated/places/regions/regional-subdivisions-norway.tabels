@@ -13,11 +13,12 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?note,?nnlabel,?selabel,?fkvlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?filabel,?rulabel,?svlabel,?enlabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?note,?nnlabel,?selabel,?fkvlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?filabel,?rulabel,?svlabel,?enlabel,?STATCode] IN horizontal 
     
   LET ?regionResource = resource(concat("NO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("NO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("NO_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionSTATCodeResource = resource(concat("NO_DIVISION_LEVEL_1_STATSENTBYRA_CODE_",replace(?STATCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?noLabel = setLangTag(?region, "no")
     /*name of the country in local languages*/
@@ -79,6 +80,14 @@ CONSTRUCT {
                                    rdfs:label "FIPS koder - Norges fylkeskommunen"@no ;
                                    skos:prefLabel "FIPS koder - Norges fylkeskommunen"@no .
 
+  emergelModules:NORegionSTATCodeList a emergelModules:Country;
+                                   rdfs:label "Statistisk Sentralbyra codes for the Counties of Norway" ;
+                                   skos:prefLabel "Statistisk Sentralbyra codes for the Counties of Norway" ;
+                                   rdfs:label "Statistisk Sentralbyra codes for the Counties of Norway"@en ;
+                                   skos:prefLabel "Statistisk Sentralbyra codes for the Counties of Norway"@en ;
+                                   rdfs:label "Statistisk Sentralbyra koder - Norges fylkeskommunen"@no ;
+                                   skos:prefLabel "Statistisk Sentralbyra koder - Norges fylkeskommunen"@no .
+
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
@@ -105,6 +114,7 @@ CONSTRUCT {
                   skos:note ?noteLang ;
                   skos:inScheme emergelModules:NORegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionSTATCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;
@@ -115,8 +125,13 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:NORegionISOCodeList;
-                  emergel:codeOf ?regionResource ;
-                  emergel:hasCode ?regionFIPSCodeResource .
+                  emergel:codeOf ?regionResource .
+
+  ?regionSTATCodeResource a skos:Concept;
+                  rdfs:label ?STATCode ;
+                  skos:prefLabel ?STATCode ; 
+                  skos:inScheme emergelModules:NORegionSTATCodeList;
+                  emergel:codeOf ?regionResource .
 }
 
 CONSTRUCT {
@@ -124,7 +139,8 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?regionResource emergel:hasCode ?nuts3Res .
+  ?regionResource emergel:hasCode ?nuts3Res ;
+                  emergel:hasCode ?regionFIPSCodeResource .
   
   ?nuts3Res a skos:Concept;
            skos:inScheme emergelModules:NUTS3CodeList ;
