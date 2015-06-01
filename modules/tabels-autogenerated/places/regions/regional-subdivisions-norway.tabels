@@ -18,7 +18,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionResource = resource(concat("NO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("NO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("NO_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
-  LET ?regionSTATCodeResource = resource(concat("NO_DIVISION_LEVEL_1_STATSENTBYRA_CODE_",replace(?STATCode,"-","_")),emergelModules)
+  LET ?regionSTATCodeResource = resource(concat("NO_DIVISION_LEVEL_1_SSB_CODE_",replace(?STATCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?noLabel = setLangTag(?region, "no")
     /*name of the country in local languages*/
@@ -32,6 +32,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ruLangLabel = setLangTag(?rulabel, "ru")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?noteLang = setLangTag(?note, "en")
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?SSBPublisher = resource("STANDARDIZATION_ORGANIZATION_SSB",emergelModules)
 
   {
    WHEN not matches(?fkvlabel,"") DO
@@ -70,7 +73,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the Counties of Norway"@en ;
                                    skos:prefLabel "ISO codes for the Counties of Norway"@en ;
                                    rdfs:label "ISO 3166-2:NO koder - Norges fylkeskommunen"@no ;
-                                   skos:prefLabel "ISO 3166-2:NO koder - Norges fylkeskommunen"@no .
+                                   skos:prefLabel "ISO 3166-2:NO koder - Norges fylkeskommunen"@no ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:NORegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the Counties of Norway" ;
@@ -78,15 +82,17 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the Counties of Norway"@en ;
                                    skos:prefLabel "FIPS codes for the Counties of Norway"@en ;
                                    rdfs:label "FIPS koder - Norges fylkeskommunen"@no ;
-                                   skos:prefLabel "FIPS koder - Norges fylkeskommunen"@no .
+                                   skos:prefLabel "FIPS koder - Norges fylkeskommunen"@no ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:NORegionSTATCodeList a emergelModules:Country;
-                                   rdfs:label "Statistisk Sentralbyra codes for the Counties of Norway" ;
-                                   skos:prefLabel "Statistisk Sentralbyra codes for the Counties of Norway" ;
-                                   rdfs:label "Statistisk Sentralbyra codes for the Counties of Norway"@en ;
-                                   skos:prefLabel "Statistisk Sentralbyra codes for the Counties of Norway"@en ;
-                                   rdfs:label "Statistisk Sentralbyra koder - Norges fylkeskommunen"@no ;
-                                   skos:prefLabel "Statistisk Sentralbyra koder - Norges fylkeskommunen"@no .
+                                   rdfs:label "SSB (Statistisk sentralbyrå) codes for the Counties of Norway" ;
+                                   skos:prefLabel "SSB (Statistisk sentralbyrå) codes for the Counties of Norway" ;
+                                   rdfs:label "SSB (Statistisk sentralbyrå) codes for the Counties of Norway"@en ;
+                                   skos:prefLabel "SSB (Statistisk sentralbyrå) codes for the Counties of Norway"@en ;
+                                   rdfs:label "SSB (Statistisk sentralbyrå) koder - Norges fylkeskommunen"@no ;
+                                   skos:prefLabel "SSB (Statistisk sentralbyrå) koder - Norges fylkeskommunen"@no ;
+                                   dct:publisher ?SSBPublisher .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
