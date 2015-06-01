@@ -10,7 +10,7 @@ PREFIX emergelModules: <http://purl.org/emergel/modules#>
 PREFIX emergel: <http://purl.org/emergel/core#>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?standOrg,?note,?en,?altlabel,?ar,?ast,?az,?be,?bg,?bs,?ca,?cs,?da,?de,?et,?eo,?el,?es,?eu,?fi,?fr,?gl,?he,?hr,?hu,?hy,?is,?it,?ja,?ka,?kk,?ko,?lt,?lv,?mk,?nl,?no,?pl,?pt,?ro,?rmy,?ru,?sh,?sk,?sl,?sq,?sr,?sv,?tk,?tr,?uk,?zh] IN horizontal 
+    MATCH [?standOrg,?note,?en,?altlabel,?ar,?ast,?az,?be,?bg,?bs,?ca,?cs,?da,?de,?et,?eo,?el,?es,?eu,?fi,?fr,?ga,?gl,?he,?hr,?hu,?hy,?is,?it,?ja,?ka,?kk,?ko,?lt,?lv,?mk,?nl,?no,?pl,?pt,?ro,?rmy,?ru,?sh,?sk,?sl,?sq,?sr,?sv,?tk,?tr,?uk,?zh] IN horizontal 
     LET ?standOrgResource = resource(concat("STANDARDIZATION_ORGANIZATION_",replace(?altlabel,"[ ,'-]","")),emergelModules)
    LET ?enlabel = setLangTag (?en, "en")
    LET ?calabel = setLangTag (?ca, "ca")
@@ -59,6 +59,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   ;
    WHEN not matches(?fr, "") DO
       LET ?frLabelLang= setLangTag(?fr, "fr")
+  ;
+   WHEN not matches(?ga, "") DO
+      LET ?gaLabelLang= setLangTag(?ga, "ga")
   ;
    WHEN not matches(?gl, "") DO
       LET ?glLabelLang= setLangTag(?gl, "gl")
@@ -213,6 +216,9 @@ CONSTRUCT {
 }
 CONSTRUCT {
   ?standOrgResource skos:prefLabel ?frLabelLang .
+}
+CONSTRUCT {
+  ?standOrgResource skos:prefLabel ?gaLabelLang .
 }
 CONSTRUCT {
   ?standOrgResource skos:prefLabel ?glLabelLang .
