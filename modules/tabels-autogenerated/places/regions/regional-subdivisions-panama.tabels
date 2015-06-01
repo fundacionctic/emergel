@@ -79,6 +79,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:PAProvincesList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?INECCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
