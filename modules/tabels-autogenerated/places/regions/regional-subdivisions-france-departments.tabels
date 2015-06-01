@@ -14,11 +14,12 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?departmentCode,?codeINSEE,?region,?regionCode,?ISOCode,?nuts1,?nuts2,?nuts3,?brlabel,?calabel,?colabel,?delabel,?eulabel,?frplabel,?gswlabel,?nllabel,?oclabel,?mglabel,?swblabel,?rcflabel,?enlabel,?pcdlabel] IN horizontal 
+    MATCH [?departmentCode,?codeINSEE,?INSEECode,?region,?regionCode,?ISOCode,?nuts1,?nuts2,?nuts3,?brlabel,?calabel,?colabel,?delabel,?eulabel,?frplabel,?gswlabel,?nllabel,?oclabel,?mglabel,?swblabel,?rcflabel,?enlabel,?pcdlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("FR_DIVISION_LEVEL_2_",replace(?departmentCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("FR_DIVISION_LEVEL_2_ISO_CODE_",replace(?departmentCode,"-","_")),emergelModules)
   LET ?inseeResource = resource(?codeINSEE, inseeRegion)
+  LET ?regionINSEE1CodeResource = resource(concat("FR_DIVISION_LEVEL_2_INSEE_CODE_",replace(?INSEECode,"-","_")),emergelModules)
   LET ?regionSupResource = resource(concat("FR_DIVISION_LEVEL_1_FR_",?regionCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
 
@@ -38,6 +39,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
     LET ?nut2Res = resource(?nuts2, nuts)
     LET ?nut3Res = resource(?nuts3, nuts)
+    LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+    LET ?INSEEPublisher = resource("STANDARDIZATION_ORGANIZATION_INSEE",emergelModules)
 
 
 {
@@ -94,7 +97,21 @@ CONSTRUCT {
                                    rdfs:label "Codis ISO dels departaments francesos"@ca ;
                                    skos:prefLabel "Codis ISO dels departaments francesos"@ca ;
                                    rdfs:label "Codici ISO di i dipartimenti francesi"@co ;
-                                   skos:prefLabel "Codici ISO di i dipartimenti francesi"@co .
+                                   skos:prefLabel "Codici ISO di i dipartimenti francesi"@co ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:FRDepartmentINSEECodeList a emergelModules:Country;
+                                   rdfs:label "INSEE codes for the departments of France" ;
+                                   skos:prefLabel "INSEE codes for the departments of France" ;
+                                   rdfs:label "INSEE codes for the departments of France"@en ;
+                                   skos:prefLabel "INSEE codes for the departments of France"@en ;
+                                   rdfs:label "Codes INSEE des départements françaises"@fr ;
+                                   skos:prefLabel "Codes INSEE des départements françaises"@fr ;
+                                   rdfs:label "Codis INSEE dels departaments franceses"@ca ;
+                                   skos:prefLabel "Codis INSEE dels departaments franceses"@ca ;
+                                   rdfs:label "Codici INSEE di i dipartimenti francesi"@co ;
+                                   skos:prefLabel "Codici INSEE di i dipartimenti francesi"@co ;
+                                   dct:publisher ?INSEEPublisher .
   
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes" ;
@@ -206,6 +223,12 @@ CONSTRUCT {
                   rdfs:label ?departmentCode ;
                   skos:prefLabel ?departmentCode ; 
                   skos:inScheme emergelModules:FRDepartmentISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionINSEE1CodeResource a skos:Concept;
+                  rdfs:label ?INSEECode ;
+                  skos:prefLabel ?INSEECode ; 
+                  skos:inScheme emergelModules:FRDepartmentINSEECodeList;
                   emergel:codeOf ?regionResource .
 }
 
