@@ -12,10 +12,11 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?region, ?ga, ?ISOCode, ?nuts1] IN horizontal 
+    MATCH [?regionCode, ?region, ?ga, ?ISOCode, ?nuts1, ?tld, ?CSOCode] IN horizontal 
     
   LET ?regionResource = resource(concat("IE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCSOCodeResource = resource(concat("IE_DIVISION_LEVEL_1_CSO_CODE_",replace(?CSOCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?enLangLabel = setLangTag(?region, "en")
   LET ?gaLangLabel = setLangTag(?ga, "ga")
@@ -39,6 +40,12 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the provinces of Ireland"@en ;
                                    skos:prefLabel "ISO codes for the provinces of Ireland"@en .
 
+  emergelModules:IEProvinceCSOCodeList a emergelModules:Country;
+                                   rdfs:label "CSO (Central Statistics Office) codes for the provinces of Ireland" ;
+                                   skos:prefLabel "CSO (Central Statistics Office) codes for the provinces of Ireland" ;
+                                   rdfs:label "CSO (Central Statistics Office) codes for the provinces of Ireland"@en ;
+                                   skos:prefLabel "CSO (Central Statistics Office) codes for the provinces of Ireland"@en .
+
   //emergelModules:NUTS1CodeList a emergelModules:Country;
                                    //rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
                                    //skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
@@ -51,6 +58,7 @@ CONSTRUCT {
                   skos:prefLabel ?gaLangLabel ;
                   skos:inScheme emergelModules:IEProvinceList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionCSOCodeResource ;
                   skos:broader ?ISOResource .
   
   
@@ -60,6 +68,12 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:IEProvinceISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionCSOCodeResource a skos:Concept;
+                  rdfs:label ?CSOCode ;
+                  skos:prefLabel ?CSOCode ; 
+                  skos:inScheme emergelModules:IEProvinceCSOCodeList;
                   emergel:codeOf ?regionResource .
 
   //?nut1Res a skos:Concept;
