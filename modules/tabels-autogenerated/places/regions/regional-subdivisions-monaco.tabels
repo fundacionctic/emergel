@@ -12,10 +12,11 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?oclabel,?lijlabel,?tldCode,?enlabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?oclabel,?lijlabel,?tldCode,?enlabel,?PCCode] IN horizontal 
     
   LET ?regionResource = resource(concat("MC_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MC_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionPCCodeResource = resource(concat("MC_DIVISION_LEVEL_1_PC_CODE_",replace(?regionCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
       LET ?ocCountryLabel = setLangTag("Principat de Mónegue", "oc")
@@ -44,6 +45,14 @@ CONSTRUCT {
                                    skos:prefLabel "Codes ISO des quartiers de la Principauté de Monaco"@fr ;
                                    rdfs:label "Codis ISO dels quartièrs del Principat de Mónegue"@oc ;
                                    skos:prefLabel "Codis ISO dels quartièrs del Principat de Mónegue"@oc .
+
+  emergelModules:MCQuarterPCCodeList a emergelModules:Country;
+                                   rdfs:label "Postal codes for the wards of Monaco"@en ;
+                                   skos:prefLabel "Postal codes for the wards of Monaco"@en ;
+                                   rdfs:label "Codes postaux des quartiers de la Principauté de Monaco"@fr ;
+                                   skos:prefLabel "Codes postaux des quartiers de la Principauté de Monaco"@fr ;
+                                   rdfs:label "Codis postals dels quartièrs del Principat de Mónegue"@oc ;
+                                   skos:prefLabel "Codis postals dels quartièrs del Principat de Mónegue"@oc .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -64,5 +73,11 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:MCQuarterISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionPCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:MCQuarterPCCodeList;
                   emergel:codeOf ?regionResource .
 }
