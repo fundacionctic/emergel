@@ -205,6 +205,7 @@ CONSTRUCT {
                   skos:prefLabel ?pcdLangLabel ;
                   skos:inScheme emergelModules:FRDepartmentList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionINSEE1CodeResource ;
                   skos:broader ?regionSupResource ;
                   skos:exactMatch ?inseeResource ;
                   emergel:hasCode ?nut3Res .
