@@ -12,16 +12,20 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esaltlabel,?enlabel,?nahlabel,?hasc] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?SENCode,?ISOCode,?region,?esaltlabel,?enlabel,?nahlabel,?hasc] IN horizontal 
     
   LET ?regionResource = resource(concat("HN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("HN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("HN_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?SENCodeResource = resource(concat("HN_DIVISION_LEVEL_1_SEN_CODE_",?SENCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?nahLabel = setLangTag(?nahlabel, "nah")
   LET ?esaltLabel = setLangTag(?esaltlabel, "es")
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?INEHNPublisher = resource("STANDARDIZATION_ORGANIZATION_INEHN",emergelModules)
     
 
 CONSTRUCT {
@@ -46,7 +50,8 @@ CONSTRUCT {
                                    rdfs:label "Tetãvore Honduras - ISO 3166-2:HN"@gn ;
                                    skos:prefLabel "Tetãvore Honduras - ISO 3166-2:HN"@gn ;
                                    rdfs:label "Honduras īxeliuhca - ISO 3166-2:HN"@nah ;
-                                   skos:prefLabel "Honduras īxeliuhca - ISO 3166-2:HN"@nah .
+                                   skos:prefLabel "Honduras īxeliuhca - ISO 3166-2:HN"@nah ;
+                                   dct:publisher ?ISOPublisher .
   
   emergelModules:HNDepartmentsFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the departments of Honduras"@en ;
@@ -58,7 +63,21 @@ CONSTRUCT {
                                    rdfs:label "Tetãvore Honduras - FIPS"@gn ;
                                    skos:prefLabel "Tetãvore Honduras - FIPS"@gn ;
                                    rdfs:label "Honduras īxeliuhca - FIPS"@nah ;
-                                   skos:prefLabel "Honduras īxeliuhca - FIPS"@nah .
+                                   skos:prefLabel "Honduras īxeliuhca - FIPS"@nah ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:HNDepartmentsSENCodeList a emergelModules:Country;
+                                   rdfs:label "SEN (National statistics system) codes for the departments of Honduras"@en ;
+                                   skos:prefLabel "SEN (National statistics system) codes for the departments of Honduras"@en ;
+                                   rdfs:label "Códigos SEN (Sistema estadístico nacional) de los departamentos de Honduras"@es ;
+                                   skos:prefLabel "Códigos SEN (Sistema estadístico nacional) de los departamentos de Honduras"@es ;
+                                   rdfs:label "Códigos SEN (Sistema estatístico nacional) dos departamentos de Honduras"@pt ;
+                                   skos:prefLabel "Códigos SEN (Sistema estatístico nacional) dos departamentos de Honduras"@pt ;
+                                   rdfs:label "Tetãvore Honduras - SEN"@gn ;
+                                   skos:prefLabel "Tetãvore Honduras - SEN"@gn ;
+                                   rdfs:label "Honduras īxeliuhca - SEN"@nah ;
+                                   skos:prefLabel "Honduras īxeliuhca - SEN"@nah ;
+                                   dct:publisher ?INEHNPublisher .
 
 }
 
@@ -72,6 +91,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:HNDepartmentsList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?SENCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -86,5 +106,11 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:HNDepartmentsFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?SENCodeResource a skos:Concept;
+                  rdfs:label ?SENCode ;
+                  skos:prefLabel ?SENCode ; 
+                  skos:inScheme emergelModules:HNDepartmentsSENCodeList;
                   emergel:codeOf ?regionResource .
 }
