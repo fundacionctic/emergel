@@ -131,6 +131,7 @@ CONSTRUCT {
                   //skos:narrower ?capitalResource ;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?YPESregionCodeResource ;
+                  emergel:hasCode ?FIPSregionCodeResource ;
                   skos:broader ?ISOResource .  
   
   ?ISOResource skos:narrower ?regionResource .
