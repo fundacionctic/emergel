@@ -12,12 +12,13 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?PCCode,?ISOCode,?region,?es,?esalt,?hasc] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?PCCode,?ISOCode,?region,?es,?esalt,?hasc,?STATINCode] IN horizontal 
     
   LET ?regionResource = resource(concat("JM_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("JM_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("JM_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?regionPCCodeResource = resource(concat("JM_DIVISION_LEVEL_1_PC_CODE_",replace(?PCCode,"-","_")),emergelModules)
+  LET ?regionSTATINCodeResource = resource(concat("JM_DIVISION_LEVEL_1_STATIN_CODE_",replace(?STATINCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
         /*name of the country in local languages*/
     LET ?jamCountryLabel = setLangTag("Jamaica", "jam")
@@ -25,6 +26,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?STATINPublisher = resource("STANDARDIZATION_ORGANIZATION_STATIN",emergelModules)
 
   LET ?enLabel = setLangTag(?region, "en")
   LET ?esLabel = setLangTag(?es, "es")
@@ -59,6 +61,15 @@ CONSTRUCT {
                                    skos:prefLabel "Códigos FIPS de las parroquias de Jamaica"@es ;
                                    dct:publisher ?FIPSPublisher .
 
+  emergelModules:JMRegionSTATINCodeList a emergelModules:Country;
+                                   rdfs:label "STATIN codes for the parishes of Jamaica" ;
+                                   skos:prefLabel "STATIN codes for the parishes of Jamaica" ;
+                                   rdfs:label "STATIN codes for the parishes of Jamaica"@en ;
+                                   skos:prefLabel "STATIN codes for the parishes of Jamaica"@en ;
+                                   rdfs:label "Códigos STATIN de las parroquias de Jamaica"@es ;
+                                   skos:prefLabel "Códigos STATIN de las parroquias de Jamaica"@es ;
+                                   dct:publisher ?STATINPublisher .
+
   emergelModules:JMRegionPCCodeList a emergelModules:Country;
                                    rdfs:label "Postal code prefixes for the parishes of Jamaica" ;
                                    skos:prefLabel "Postal code prefixes for the parishes of Jamaica" ;
@@ -76,6 +87,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:JMParishList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionSTATINCodeResource ;
                   emergel:hasCode ?regionPCCodeResource ;
                   skos:broader ?ISOResource .
 
@@ -83,6 +95,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:JMRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionSTATINCodeResource a skos:Concept;
+                  rdfs:label ?STATINCode ;
+                  skos:prefLabel ?STATINCode ; 
+                  skos:inScheme emergelModules:JMRegionSTATINCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionPCCodeResource a skos:Concept;
