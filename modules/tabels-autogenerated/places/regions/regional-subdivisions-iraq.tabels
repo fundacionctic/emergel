@@ -31,18 +31,20 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?kuLangLabel = setLangTag(?ku, "ku")
   LET ?kualtLangLabel = setLangTag(?kualt, "ku")
   LET ?ckbLangLabel = setLangTag(?ckb, "ckb")
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
 
 {
-WHEN not matches(?arc, "arc") do
+WHEN not matches(?arc,"") do
 LET ?arcLangLabel = setLangTag(?arc, "arc")
 ;
-WHEN not matches(?syc, "syc") do
+WHEN not matches(?syc,"") do
 LET ?sycLangLabel = setLangTag(?syc, "syc")
 ;
-WHEN not matches(?enalt1, "en") do
+WHEN not matches(?enalt1,"") do
 LET ?enalt1LangLabel = setLangTag(?enalt1, "en")
 ;
-WHEN not matches(?enalt2, "en") do
+WHEN not matches(?enalt2,"") do
 LET ?enalt2LangLabel = setLangTag(?enalt2, "en")
 }
 
@@ -77,7 +79,8 @@ CONSTRUCT {
                                    rdfs:label "کد ISO 3166-2:IQ - استان‌های عراق"@fa ;
                                    skos:prefLabel "کد ISO 3166-2:IQ - استان‌های عراق"@fa ;
                                    rdfs:label "کد ISO 3166-2:IQ - محافظات العراق"@ar ;
-                                   skos:prefLabel "کد ISO 3166-2:IQ - محافظات العراق"@ar .
+                                   skos:prefLabel "کد ISO 3166-2:IQ - محافظات العراق"@ar ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:IQProvinceFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the provinces of Iraq" ;
@@ -87,10 +90,11 @@ CONSTRUCT {
                                    rdfs:label "کد FIPS - استان‌های عراق"@fa ;
                                    skos:prefLabel "کد FIPS - استان‌های عراق"@fa ;
                                    rdfs:label "کد FIPS - محافظات العراق"@ar ;
-                                   skos:prefLabel "کد FIPS - محافظات العراق"@ar .
-  
- 
+                                   skos:prefLabel "کد FIPS - محافظات العراق"@ar ;
+                                   dct:publisher ?FIPSPublisher .
+
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
