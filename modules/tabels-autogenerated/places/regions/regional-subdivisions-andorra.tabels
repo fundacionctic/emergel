@@ -24,6 +24,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     /*name of the country in local languages*/
     LET ?ocCountryLabel = setLangTag("Andòrra", "oc")
+    LET ?euCountryLabel = setLangTag("Andorra", "eu")
+    LET ?rmyCountryLabel = setLangTag("Andorra", "rmy")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
@@ -113,7 +115,9 @@ CONSTRUCT {
                   emergel:codeOf ?regionResource .
   
   ?ISOResource skos:narrower ?regionResource ;
-               skos:prefLabel ?ocCountryLabel .
+               skos:prefLabel ?ocCountryLabel ;
+               skos:prefLabel ?rmyCountryLabel ;
+               skos:prefLabel ?euCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
