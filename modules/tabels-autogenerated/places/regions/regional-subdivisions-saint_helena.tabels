@@ -1,0 +1,127 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsSH/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsSH/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?ISO2Code,?region,?frlabel,?ptlabel,?noteen,?notefr] IN horizontal 
+    
+  LET ?regionResource = resource(concat("SH_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("SH_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("SH_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+
+    LET ?esLangLabel = setLangTag(?region, "es")
+    LET ?frLangLabel = setLangTag(?frlabel, "fr")
+    LET ?ptLangLabel = setLangTag(?ptlabel, "pt")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+{
+ WHEN not matches(?ISO2Code,"") DO
+ LET ?regionISO2CodeResource = resource(concat("ISO_ALPHA_2_COUNTRY_CODE_",?ISO2Code),emergelModules)
+;
+ WHEN not matches(?noteen,"") DO
+ LET ?note_enLang = setLangTag(?noteen, "en")
+;
+ WHEN not matches(?notefr,"") DO
+ LET ?note_frLang = setLangTag(?notefr, "fr")
+}
+
+CONSTRUCT {
+  
+  emergelModules:SHRegionList a emergelModules:Country;
+                              rdfs:label "Geographical entities of Saint Helena, Ascension and Tristan da Cunha"@en ;
+                              skos:prefLabel "Geographical entities of Saint Helena, Ascension and Tristan da Cunha"@en ;
+                              rdfs:label "Entités géographiques de Sainte-Hélène, Ascension et Tristan da Cunha"@fr ;
+                              skos:prefLabel "Entités géographiques de Sainte-Hélène, Ascension et Tristan da Cunha"@fr ;
+                              rdfs:label "Entidades geográficas de Santa Helena, Ascensão e Tristão da Cunha"@pt ;
+                              skos:prefLabel "Entidades geográficas de Santa Helena, Ascensão e Tristão da Cunha"@pt .
+  
+  emergelModules:SHRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the geographical entities of Saint Helena, Ascension and Tristan da Cunha"@en ;
+                                   skos:prefLabel "ISO codes for the geographical entities of Saint Helena, Ascension and Tristan da Cunha"@en ;
+                                   rdfs:label "Codes ISO des entités géographiques de Sainte-Hélène, Ascension et Tristan da Cunha"@fr ;
+                                   skos:prefLabel "Codes ISO des entités géographiques de Sainte-Hélène, Ascension et Tristan da Cunha"@fr ;
+                                   rdfs:label "Códigos ISO das entidades geográficas de Santa Helena, Ascensão e Tristão da Cunha"@pt ;
+                                   skos:prefLabel "Códigos ISO das entidades geográficas de Santa Helena, Ascensão e Tristão da Cunha"@pt ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:SHRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the geographical entities of Saint Helena, Ascension and Tristan da Cunha"@en ;
+                                   skos:prefLabel "FIPS codes for the geographical entities of Saint Helena, Ascension and Tristan da Cunha"@en ;
+                                   rdfs:label "Codes FIPS des entités géographiques de Sainte-Hélène, Ascension et Tristan da Cunha"@fr ;
+                                   skos:prefLabel "Codes FIPS des entités géographiques de Sainte-Hélène, Ascension et Tristan da Cunha"@fr ;
+                                   rdfs:label "Códigos FIPS das entidades geográficas de Santa Helena, Ascensão e Tristão da Cunha"@pt ;
+                                   skos:prefLabel "Códigos FIPS das entidades geográficas de Santa Helena, Ascensão e Tristão da Cunha"@pt ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:ISOALPHA2CountryClassification a emergelModules:Country ;
+                                   skos:prefLabel "ISO-3166 alpha-2 designators for countries, dependent territories and special areas of geographical interest" ;
+                                   rdfs:label "ISO-3166 alpha-2 designators for countries, dependent territories and special areas of geographical interest" ;
+                                   skos:prefLabel "ISO-3166 alpha-2 designators for countries, dependent territories and special areas of geographical interest"@en ;
+                                   rdfs:label "ISO-3166 alpha-2 designators for countries, dependent territories and special areas of geographical interest"@en ;
+                                   skos:prefLabel "Codes pays ISO-3166 alpha-2"@fr ;
+                                   rdfs:label "Codes pays ISO-3166 alpha-2"@fr ;
+                                   skos:prefLabel "Codici di paesi ISO-3166 alpha-2"@it ;
+                                   rdfs:label "Codici di paesi ISO-3166 alpha-2"@it ;
+                                   skos:prefLabel "Codis de país ISO-3166 alpha-2"@ca ;
+                                   rdfs:label "Codis de país ISO-3166 alpha-2"@ca ;
+                                   dct:publisher ?ISOPublisher .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?esLangLabel ;
+                  skos:prefLabel ?frLangLabel ;
+                  skos:prefLabel ?ptLangLabel ;
+                  skos:inScheme emergelModules:SHRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:SHRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:SHRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionISO2CodeResource .
+
+  ?regionISO2CodeResource a skos:Concept;
+                  rdfs:label ?ISO2Code ;
+                  skos:prefLabel ?ISO2Code ;
+                  skos:inScheme emergelModules:ISOALPHA2CountryClassification;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionISO2CodeResource skos:note ?note_enLang .
+}
+
+CONSTRUCT {
+  ?regionISO2CodeResource skos:note ?note_frLang .
+}
