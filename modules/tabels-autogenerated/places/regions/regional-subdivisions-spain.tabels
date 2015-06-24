@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?FIPSCode,?INEESCode,?ptlabel,?mwllabel,?enlabel,?arlabel,?ber1label,?ber2label] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?FIPSCode,?INEESCode,?ISO2Code,?ptlabel,?mwllabel,?enlabel,?arlabel,?ber1label,?ber2label] IN horizontal 
     
   LET ?regionResource = resource(concat("ES_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("ES_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -58,7 +58,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
  LET ?ber1LangLabel = setLangTag(?ber1label, "ber-Latn")
  ;       
  WHEN NOT MATCHES (?ber2label,"") DO
- LET ?ber2LangLabel = setLangTag(?ber2label, "ber-Tfng")  
+ LET ?ber2LangLabel = setLangTag(?ber2label, "ber-Tfng")
+ ;
+ WHEN not matches(?ISO2Code,"") DO
+ LET ?ISO2CodeResource = resource(concat("ISO_ALPHA_2_COUNTRY_CODE_",?ISO2Code),emergelModules)
  }
 
 CONSTRUCT {
@@ -127,7 +130,21 @@ CONSTRUCT {
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
                                    dct:publisher ?EurostatPublisher .
+
+  emergelModules:ISOALPHA2CountryClassification a emergelModules:Country ;
+                                   skos:prefLabel "ISO-3166 alpha-2 designators for countries, dependent territories and special areas of geographical interest" ;
+                                   rdfs:label "ISO-3166 alpha-2 designators for countries, dependent territories and special areas of geographical interest" ;
+                                   skos:prefLabel "ISO-3166 alpha-2 designators for countries, dependent territories and special areas of geographical interest"@en ;
+                                   rdfs:label "ISO-3166 alpha-2 designators for countries, dependent territories and special areas of geographical interest"@en ;
+                                   skos:prefLabel "Codes pays ISO-3166 alpha-2"@fr ;
+                                   rdfs:label "Codes pays ISO-3166 alpha-2"@fr ;
+                                   skos:prefLabel "Codici di paesi ISO-3166 alpha-2"@it ;
+                                   rdfs:label "Codici di paesi ISO-3166 alpha-2"@it ;
+                                   skos:prefLabel "Codis de país ISO-3166 alpha-2"@ca ;
+                                   rdfs:label "Codis de país ISO-3166 alpha-2"@ca ;
+                                   dct:publisher ?ISOPublisher .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -191,6 +208,17 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:ESRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionISO2CodeResource .
+
+  ?regionISO2CodeResource a skos:Concept;
+                  rdfs:label ?ISO2Code ;
+                  skos:prefLabel ?ISO2Code ; 
+                  skos:inScheme emergelModules:ISOALPHA2CountryClassification;
                   emergel:codeOf ?regionResource .
 }
 
