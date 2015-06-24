@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?FIPSCode,?INEESCode,?ISO2Code,?ptlabel,?mwllabel,?enlabel,?arlabel,?ber1label,?ber2label] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?note_es,?note_ca,?FIPSCode,?INEESCode,?ISO2Code,?ptlabel,?mwllabel,?enlabel,?arlabel,?ber1label,?ber2label,?codenoteEn,?codenoteEs,?codenoteCa] IN horizontal 
     
   LET ?regionResource = resource(concat("ES_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("ES_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -42,6 +42,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?mwlLangLabel = setLangTag(?mwllabel, "mwl")
     LET ?arLangLabel = setLangTag(?arlabel, "ar")
     LET ?note_enLang = setLangTag(?note_en, "en")
+    LET ?note_esLang = setLangTag(?note_es, "es")
+    LET ?note_caLang = setLangTag(?note_ca, "ca")
+
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
 
@@ -62,6 +65,15 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
  ;
  WHEN not matches(?ISO2Code,"") DO
  LET ?regionISO2CodeResource = resource(concat("ISO_ALPHA_2_COUNTRY_CODE_",?ISO2Code),emergelModules)
+ ;
+ WHEN not matches(?codenoteEn,"") DO
+ LET ?codenote_en = setLangTag(?codenoteEn, "en")
+ ;
+ WHEN not matches(?codenoteEs,"") DO
+ LET ?codenote_es = setLangTag(?codenoteEs, "es")
+ ;
+ WHEN not matches(?codenoteCa,"") DO
+ LET ?codenote_ca = setLangTag(?codenoteCa, "ca")
  }
 
 CONSTRUCT {
@@ -163,6 +175,8 @@ CONSTRUCT {
                   skos:prefLabel ?mwlLangLabel ;
                   skos:prefLabel ?arLangLabel ;
                   skos:note ?note_enLang ;
+                  skos:note ?note_esLang ;
+                  skos:note ?note_caLang ;
                   skos:inScheme emergelModules:ESRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionINEESCodeResource ;
@@ -217,7 +231,7 @@ CONSTRUCT {
 
   ?regionISO2CodeResource a skos:Concept;
                   rdfs:label ?ISO2Code ;
-                  skos:prefLabel ?ISO2Code ; 
+                  skos:prefLabel ?ISO2Code ;
                   skos:inScheme emergelModules:ISOALPHA2CountryClassification;
                   emergel:codeOf ?regionResource .
 }
@@ -229,5 +243,20 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:prefLabel ?ber2LangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?regionISO2CodeResource skos:note ?codenote_en .
+ 
+}
+
+CONSTRUCT {
+  ?regionISO2CodeResource skos:note ?codenote_es .
+ 
+}
+
+CONSTRUCT {
+  ?regionISO2CodeResource skos:note ?codenote_ca .
  
 }
