@@ -61,7 +61,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
  LET ?ber2LangLabel = setLangTag(?ber2label, "ber-Tfng")
  ;
  WHEN not matches(?ISO2Code,"") DO
- LET ?ISO2CodeResource = resource(concat("ISO_ALPHA_2_COUNTRY_CODE_",?ISO2Code),emergelModules)
+ LET ?regionISO2CodeResource = resource(concat("ISO_ALPHA_2_COUNTRY_CODE_",?ISO2Code),emergelModules)
  }
 
 CONSTRUCT {
