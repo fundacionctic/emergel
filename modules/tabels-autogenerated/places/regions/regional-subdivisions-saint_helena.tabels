@@ -114,14 +114,8 @@ CONSTRUCT {
   ?regionISO2CodeResource a skos:Concept;
                   rdfs:label ?ISO2Code ;
                   skos:prefLabel ?ISO2Code ;
+                  skos:note ?note_enLang ;
+                  skos:note ?note_frLang ;
                   skos:inScheme emergelModules:ISOALPHA2CountryClassification;
                   emergel:codeOf ?regionResource .
-}
-
-CONSTRUCT {
-  ?regionISO2CodeResource skos:note ?note_enLang .
-}
-
-CONSTRUCT {
-  ?regionISO2CodeResource skos:note ?note_frLang .
 }
