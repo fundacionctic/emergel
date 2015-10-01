@@ -19,6 +19,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_GB_",replace(?regionCode,"-","_")),emergelModules)
   LET ?provinceONSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ONS_CODE_",replace(?ONSCode,"-","_")),emergelModules)
+  LET ?provinceGSSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_GSS_CODE_",replace(?GSSCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     LET ?enLangLabel = setLangTag(?province, "en")
     LET ?note_enLang = setLangTag(?note_en, "en")
@@ -28,9 +29,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 {
 WHEN not matches(?nuts3,"") DO
 LET ?nuts3Res = resource(?nuts3, nuts)
-  ;
-WHEN not matches (?GSSCode,"") DO
-LET ?provinceGSSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_GSS_CODE_",replace(?GSSCode,"-","_")),emergelModules)
   ;
 WHEN not matches (?OSGRIDCode,"") DO
 LET ?provinceOSGRIDCodeResource = resource(concat("GB_DIVISION_LEVEL_2_OSGRID_CODE_",replace(?OSGRIDCode,"-","_")),emergelModules)
@@ -88,6 +86,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:GB_ENGMetropolitanDistrictsProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?provinceONSCodeResource ;
+                  emergel:hasCode ?provinceGSSCodeResource ;
                   skos:broader ?regionResource .
   
   
@@ -103,6 +102,12 @@ CONSTRUCT {
                   rdfs:label ?ONSCode ;
                   skos:prefLabel ?ONSCode ; 
                   skos:inScheme emergelModules:GB_ENGRegionONSCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceGSSCodeResource a skos:Concept;
+                  rdfs:label ?GSSCode ;
+                  skos:prefLabel ?GSSCode ; 
+                  skos:inScheme emergelModules:GB_ENGProvinceGSSCodeList;
                   emergel:codeOf ?provinceResource .
 }
 
@@ -127,17 +132,6 @@ CONSTRUCT {
            skos:narrower ?nuts2Res ;
            skos:inScheme emergelModules:NUTS1CodeList .
  } 
-
-  CONSTRUCT {
-
-  ?provinceGSSCodeResource a skos:Concept;
-                  rdfs:label ?GSSCode ;
-                  skos:prefLabel ?GSSCode ; 
-                  skos:inScheme emergelModules:GB_ENGProvinceGSSCodeList;
-                  emergel:codeOf ?provinceResource .
-   
-  ?provinceResource emergel:hasCode ?provinceGSSCodeResource .
-}
 
   CONSTRUCT {
 
