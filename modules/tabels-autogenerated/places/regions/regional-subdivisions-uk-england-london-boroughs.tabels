@@ -20,7 +20,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_GB_",replace(?regionCode,"-","_")),emergelModules)
   LET ?provinceONSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ONS_CODE_",replace(?ONSCode,"-","_")),emergelModules)
   LET ?provinceGSSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_GSS_CODE_",replace(?GSSCode,"-","_")),emergelModules)
-  LET ?provincePCAREACodeResource = resource(concat("GB_DIVISION_LEVEL_2_POSTAL_AREA_CODE_",replace(?PCAREACode,"-","_")),emergelModules)
+  LET ?provincePCAREACodeResource = resource(concat("GB_POSTAL_AREA_CODE_",replace(?PCAREACode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     LET ?enLangLabel = setLangTag(?province, "en")
     LET ?note_enLang = setLangTag(?note_en, "en")
@@ -55,10 +55,6 @@ CONSTRUCT {
   emergelModules:GB_ENGProvinceGSSCodeList a emergelModules:Country;
                                    rdfs:label "GSS codes for the London boroughs in England"@en ;
                                    skos:prefLabel "GSS codes for the London boroughs in England"@en .
-
-  emergelModules:GB_ENGProvincePCAREACodeList a emergelModules:Country;
-                                   rdfs:label "Postal area codes for the London boroughs in England"@en ;
-                                   skos:prefLabel "Postal area codes for the London boroughs in England"@en .
 
   emergelModules:GBRegionPCAREACodeList a emergelModules:Country;
                                    rdfs:label "United Kingdom postcode areas"@en ;
@@ -117,7 +113,6 @@ CONSTRUCT {
    ?provincePCAREACodeResource a skos:Concept;
                   rdfs:label ?PCAREACode ;
                   skos:prefLabel ?PCAREACode ; 
-                  skos:inScheme emergelModules:GB_ENGProvincePCAREACodeList;
                   skos:inScheme emergelModules:GBRegionPCAREACodeList;
                   emergel:codeOf ?provinceResource .
 }

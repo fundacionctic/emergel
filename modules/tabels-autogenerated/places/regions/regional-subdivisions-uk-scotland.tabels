@@ -19,7 +19,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceONSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ONS_CODE_",replace(?ONSCode,"-","_")),emergelModules)
   LET ?provinceGSSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_GSS_CODE_",replace(?GSSCode,"-","_")),emergelModules)
-  LET ?provincePCAREACodeResource = resource(concat("GB_DIVISION_LEVEL_2_POSTAL_AREA_CODE_",replace(?PCAREACode,"-","_")),emergelModules)
+  LET ?provincePCAREACodeResource = resource(concat("GB_POSTAL_AREA_CODE_",replace(?PCAREACode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_GB_",replace(?regionCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     LET ?enLangLabel = setLangTag(?province, "en")
@@ -87,10 +87,6 @@ CONSTRUCT {
                                    rdfs:label "GSS codes for the council areas of Scotland"@en ;
                                    skos:prefLabel "GSS codes for the council areas of Scotland"@en .
 
-  emergelModules:GB_SCTProvincePCAREACodeList a emergelModules:Country;
-                                   rdfs:label "Postal codes for the council areas of Scotland"@en ;
-                                   skos:prefLabel "Postal codes for the council areas of Scotland"@en .
-
   emergelModules:GBRegionPCAREACodeList a emergelModules:Country;
                                    rdfs:label "United Kingdom postcode areas"@en ;
                                    skos:prefLabel "United Kingdom postcode areas"@en .
@@ -128,8 +124,7 @@ CONSTRUCT {
 
   ?provincePCAREACodeResource a skos:Concept;
                   rdfs:label ?PCAREACode ;
-                  skos:prefLabel ?PCAREACode ; 
-                  skos:inScheme emergelModules:GB_SCTProvincePCAREACodeList;
+                  skos:prefLabel ?PCAREACode ;
                   skos:inScheme emergelModules:GBRegionPCAREACodeList;
                   emergel:codeOf ?provinceResource .
 
