@@ -85,6 +85,10 @@ CONSTRUCT {
                                    rdfs:label "Postal area codes for the unitary authorities in Wales"@en ;
                                    skos:prefLabel "Postal area codes for the unitary authorities in Wales"@en .
 
+  emergelModules:GBRegionPCAREACodeList a emergelModules:Country;
+                                   rdfs:label "United Kingdom postcode areas"@en ;
+                                   skos:prefLabel "United Kingdom postcode areas"@en .
+
   emergelModules:GB_WLSProvinceBSIALTCodeList a emergelModules:Country;
                                    rdfs:label "BSI alternative codes for the unitary authorities in Wales"@en ;
                                    skos:prefLabel "BSI alternative codes for the unitary authorities in Wales"@en .
@@ -120,6 +124,7 @@ CONSTRUCT {
                   rdfs:label ?PCAREACode ;
                   skos:prefLabel ?PCAREACode ; 
                   skos:inScheme emergelModules:GB_WLSProvincePCAREACodeList;
+                  skos:inScheme emergelModules:GBRegionPCAREACodeList;
                   emergel:codeOf ?provinceResource .
 
 

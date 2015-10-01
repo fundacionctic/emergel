@@ -91,6 +91,10 @@ CONSTRUCT {
                                    rdfs:label "Postal codes for the council areas of Scotland"@en ;
                                    skos:prefLabel "Postal codes for the council areas of Scotland"@en .
 
+  emergelModules:GBRegionPCAREACodeList a emergelModules:Country;
+                                   rdfs:label "United Kingdom postcode areas"@en ;
+                                   skos:prefLabel "United Kingdom postcode areas"@en .
+
   emergelModules:GB_SCTProvinceCHAPMANCodeList a emergelModules:Country;
                                    rdfs:label "Chapman codes for the counties/regions of Scotland"@en ;
                                    skos:prefLabel "Chapman codes for the counties/regions of Scotland"@en .
@@ -126,6 +130,7 @@ CONSTRUCT {
                   rdfs:label ?PCAREACode ;
                   skos:prefLabel ?PCAREACode ; 
                   skos:inScheme emergelModules:GB_SCTProvincePCAREACodeList;
+                  skos:inScheme emergelModules:GBRegionPCAREACodeList;
                   emergel:codeOf ?provinceResource .
 
 
