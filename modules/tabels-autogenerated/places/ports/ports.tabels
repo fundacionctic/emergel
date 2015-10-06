@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?fa,?ar,?ab,?el,?tr,?ka,?lt,?ga,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4] IN horizontal 
+    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?HTSUSCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?fa,?ar,?ab,?el,?tr,?ka,?lt,?ga,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4] IN horizontal 
 when not matches(?rowId, "")do
 LET ?portResource = resource(concat("SEAPORT_",?portCode),emergelModules)
 LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
@@ -22,6 +22,9 @@ LET ?ISOResource = resource(?ISOCode,euCountry)
 LET ?enLangLabel = setLangTag(?port, "en")
 
 {
+WHEN not matches(?HTSUSCode, "") DO
+LET ?HTSUSportCodeResource = resource(concat("SEAPORT_HTSUS_CODE_",?HTSUSCode),emergelModules)
+ ;
 WHEN not matches(?geodivision1, "") DO
 LET ?geodivisionResource1 = resource(concat(substring(?geodivision1,0,2),"_DIVISION_LEVEL_1_",replace(?geodivision1,"-","_")),emergelModules)
  ;
@@ -187,7 +190,7 @@ CONSTRUCT {
                               rdfs:label "Porti di mare e fluviali del mondo"@it ;
                               skos:prefLabel "Porti di mare e fluviali del mondo"@it .
   
-  emergelModules:WorldSeaportsLOCODEsList a emergelModules:Country;
+  emergelModules:WorldSeaportsLOCODEsList a emergelModules:Country ;
                                    rdfs:label "UN/LOCODEs for the seaports and inland ports of the world"@en ;
                                    skos:prefLabel "UN/LOCODEs for the seaports of the world"@en ;
                                    rdfs:label "Codis UN/LOCODE dels ports de mar i fluvials del món"@ca ;
@@ -200,6 +203,20 @@ CONSTRUCT {
                                    skos:prefLabel "Codici UN/LOCODE dei porti di mare e fluviali del mondo"@it ;
                                    rdfs:label "Códigos UN/LOCODE de los puertos de mar y fluviales del mundo"@es ;
                                    skos:prefLabel "Códigos UN/LOCODE de los puertos de mar y fluviales del mundo"@es .
+
+  emergelModules:WorldSeaportsHTSUSCodeList a emergelModules:Country ;
+                                   rdfs:label "HTSUS codes for foreign seaports and inland ports"@en ;
+                                   skos:prefLabel "HTSUS codes for foreign seaports"@en ;
+                                   rdfs:label "Codis HTSUS per ports de mar i fluvials estrangers"@ca ;
+                                   skos:prefLabel "Codis HTSUS per ports de mar i fluvials estrangers"@ca ;
+                                   rdfs:label "Codes HTSUS pour ports de mer et fluviaux étrangers"@fr ;
+                                   skos:prefLabel "Codes HTSUS pour ports de mer et fluviaux étrangers"@fr ;
+                                   rdfs:label "Códigos HTSUS para portos de mar e fluviais estrangeiros"@pt ;
+                                   skos:prefLabel "Códigos HTSUS para portos de mar e fluviais estrangeiros"@pt ;
+                                   rdfs:label "Codici HTSUS dei porti di mare e fluviali stranieri"@it ;
+                                   skos:prefLabel "Codici HTSUS dei porti di mare e fluviali stranieri"@it ;
+                                   rdfs:label "Códigos HTSUS para puertos de mar y fluviales extranjeros"@es ;
+                                   skos:prefLabel "Códigos HTSUS para puertos de mar y fluviales extranjeros"@es .
 }
 
 CONSTRUCT {
@@ -218,6 +235,16 @@ CONSTRUCT {
                   skos:prefLabel ?portCode ; 
                   skos:inScheme emergelModules:WorldSeaportsLOCODEsList;
                   emergel:codeOf ?portResource .
+}
+
+CONSTRUCT {
+  ?HTSUSportCodeResource a skos:Concept;
+                  rdfs:label ?HTSUSCode ;
+                  skos:prefLabel ?HTSUSCode ; 
+                  skos:inScheme emergelModules:WorldSeaportsHTSUSCodeList;
+                  emergel:codeOf ?portResource .
+
+  ?portResource emergel:hasCode ?HTSUSportCodeResource .
 }
 
 CONSTRUCT {
