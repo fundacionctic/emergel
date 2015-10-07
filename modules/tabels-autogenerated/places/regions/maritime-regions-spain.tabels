@@ -101,10 +101,10 @@ CONSTRUCT {
                   skos:inScheme emergelModules:ESMaritimeProvincesList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:waterLocation ?waterbodyResource ;
-                  skos:broader ?ISOResource .
+                  skos:broader ?waterbodyResource .
   
   
-  ?ISOResource skos:narrower ?provinceResource .
+  ?waterbodyResource skos:narrower ?provinceResource .
   
   ?provinceCodeResource a skos:Concept;
                   rdfs:label ?provinceCode ;
