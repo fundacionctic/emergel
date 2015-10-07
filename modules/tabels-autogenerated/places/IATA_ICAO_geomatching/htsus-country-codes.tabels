@@ -1,0 +1,74 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/htsus-codes/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/htsus-codes/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?HTSUSCode,?HTSUS1Code,?enlabel,?ISOCode,?ABBRECode] IN horizontal 
+    
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?HTSUSCodeResource = resource(concat("HTSUS_COUNTRY_CODE_",?HTSUSCode),emergelModules)
+  LET ?HTSUS1CodeResource = resource(concat("HTSUS_COUNTRY_ALTCODE_",replace(?HTSUS1Code,".","_")),emergelModules)
+  LET ?ABBRECodeResource = resource(concat("HTSUS_ABBREVIATED_DESIGNATION_",?ABBRECode),emergelModules)
+  LET ?HTSUSPublisher = resource("STANDARDIZATION_ORGANIZATION_HTSUS",emergelModules)
+ 
+CONSTRUCT {
+   emergelModules:HTSUSCountryCodeList a emergelModules:Country;
+                                   rdfs:label "Harmonized Tariff Schedule of the United States (HTSUS) codes for foreign countries" ;
+                                   skos:prefLabel "Harmonized Tariff Schedule of the United States (HTSUS) codes for foreign countries" ;
+                                   rdfs:label "Harmonized Tariff Schedule of the United States (HTSUS) codes for foreign countries"@en ;
+                                   skos:prefLabel "Harmonized Tariff Schedule of the United States (HTSUS) codes for foreign countries"@en ;
+                                   dct:publisher ?HTSUSPublisher .
+
+   emergelModules:HTSUS1CountryCodeList a emergelModules:Country;
+                                   rdfs:label "Harmonized Tariff Schedule of the United States (HTSUS) alternative codes for foreign countries" ;
+                                   skos:prefLabel "Harmonized Tariff Schedule of the United States (HTSUS) alternative codes for foreign countries" ;
+                                   rdfs:label "Harmonized Tariff Schedule of the United States (HTSUS) alternative codes for foreign countries"@en ;
+                                   skos:prefLabel "Harmonized Tariff Schedule of the United States (HTSUS) alternative codes for foreign countries"@en ;
+                                   dct:publisher ?HTSUSPublisher .
+
+     emergelModules:HTSUSABBRECountryCodeList a emergelModules:Country;
+                                   rdfs:label "Harmonized Tariff Schedule of the United States (HTSUS) abbreviated designations for foreign countries" ;
+                                   skos:prefLabel "Harmonized Tariff Schedule of the United States (HTSUS) abbreviated designations for foreign countries" ;
+                                   rdfs:label "Harmonized Tariff Schedule of the United States (HTSUS) abbreviated designations for foreign countries"@en ;
+                                   skos:prefLabel "Harmonized Tariff Schedule of the United States (HTSUS) abbreviated designations for foreign countries"@en ;
+                                   dct:publisher ?HTSUSPublisher .
+}
+
+CONSTRUCT {
+   ?HTSUSCodeResource a skos:Concept;
+                  rdfs:label ?HTSUSCode ;
+                  skos:prefLabel ?HTSUSCode ; 
+                  skos:inScheme emergelModules:HTSUSCountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?HTSUSCodeResource .
+}
+
+CONSTRUCT {
+   ?HTSUS1CodeResource a skos:Concept;
+                  rdfs:label ?HTSUS1Code ;
+                  skos:prefLabel ?HTSUS1Code ; 
+                  skos:inScheme emergelModules:HTSUS1CountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?HTSUS1CodeResource .
+}
+
+CONSTRUCT {
+   ?ABBRECodeResource a skos:Concept;
+                  rdfs:label ?ABBRECode ;
+                  skos:prefLabel ?ABBRECode ; 
+                  skos:inScheme emergelModules:HTSUSABBRECountryCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?ABBRECodeResource .
+}
