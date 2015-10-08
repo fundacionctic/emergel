@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?HTSUSCode,?HTSUS1Code,?enlabel,?ISOCode,?ABBRECode] IN horizontal 
+    MATCH [?HTSUSCode,?enlabel,?ISOCode,?ABBRECode,?HTSUS1Code] IN horizontal 
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?HTSUSCodeResource = resource(concat("HTSUS_COUNTRY_CODE_",?HTSUSCode),emergelModules)
