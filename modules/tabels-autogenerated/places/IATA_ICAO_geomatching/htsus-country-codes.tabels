@@ -16,7 +16,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?HTSUSCodeResource = resource(concat("HTSUS_COUNTRY_CODE_",?HTSUSCode),emergelModules)
-  LET ?HTSUS1CodeResource = resource(concat("HTSUS_COUNTRY_ALTCODE_",replace(?HTSUS1Code,".","_")),emergelModules)
+  //LET ?HTSUS1CodeResource = resource(concat("HTSUS_COUNTRY_ALTCODE_",replace(?HTSUS1Code,".","_")),emergelModules)
   LET ?ABBRECodeResource = resource(concat("HTSUS_ABBREVIATED_DESIGNATION_",replace(replace(?ABBRECode,"[^a-zA-Z0-9]",""),",","")),emergelModules)
   LET ?HTSUSPublisher = resource("STANDARDIZATION_ORGANIZATION_HTSUS",emergelModules)
  
@@ -28,12 +28,6 @@ CONSTRUCT {
                                    skos:prefLabel "Harmonized Tariff Schedule of the United States (HTSUS) codes for foreign countries (Schedule C - Classification of Country and Territory Designations for U.S. Foreign Trade Statistics)"@en ;
                                    dct:publisher ?HTSUSPublisher .
 
-   emergelModules:HTSUS1CountryCodeList a emergelModules:Country;
-                                   rdfs:label "Harmonized Tariff Schedule of the United States (HTSUS) alternative codes for foreign countries (Schedule C - Classification of Country and Territory Designations for U.S. Foreign Trade Statistics)" ;
-                                   skos:prefLabel "Harmonized Tariff Schedule of the United States (HTSUS) alternative codes for foreign countries (Schedule C - Classification of Country and Territory Designations for U.S. Foreign Trade Statistics)" ;
-                                   rdfs:label "Harmonized Tariff Schedule of the United States (HTSUS) alternative codes for foreign countries (Schedule C - Classification of Country and Territory Designations for U.S. Foreign Trade Statistics)"@en ;
-                                   skos:prefLabel "Harmonized Tariff Schedule of the United States (HTSUS) alternative codes for foreign countries (Schedule C - Classification of Country and Territory Designations for U.S. Foreign Trade Statistics)"@en ;
-                                   dct:publisher ?HTSUSPublisher .
 
      emergelModules:HTSUSABBRECountryCodeList a emergelModules:Country;
                                    rdfs:label "Harmonized Tariff Schedule of the United States (HTSUS) abbreviated designations for foreign countries (Schedule C - Classification of Country and Territory Designations for U.S. Foreign Trade Statistics)" ;
@@ -51,16 +45,6 @@ CONSTRUCT {
                   emergel:codeOf ?ISOResource .
 
    ?ISOResource emergel:hasCode ?HTSUSCodeResource .
-}
-
-CONSTRUCT {
-   ?HTSUS1CodeResource a skos:Concept;
-                  rdfs:label ?HTSUS1Code ;
-                  skos:prefLabel ?HTSUS1Code ; 
-                  skos:inScheme emergelModules:HTSUS1CountryCodeList;
-                  emergel:codeOf ?ISOResource .
-
-   ?ISOResource emergel:hasCode ?HTSUS1CodeResource .
 }
 
 CONSTRUCT {
