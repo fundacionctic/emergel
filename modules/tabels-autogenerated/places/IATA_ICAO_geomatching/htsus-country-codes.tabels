@@ -17,7 +17,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?HTSUSCodeResource = resource(concat("HTSUS_COUNTRY_CODE_",?HTSUSCode),emergelModules)
   LET ?HTSUS1CodeResource = resource(concat("HTSUS_COUNTRY_ALTCODE_",replace(?HTSUS1Code,".","_")),emergelModules)
-  LET ?ABBRECodeResource = resource(concat("HTSUS_ABBREVIATED_DESIGNATION_",?ABBRECode),emergelModules)
+  LET ?ABBRECodeResource = resource(concat("HTSUS_ABBREVIATED_DESIGNATION_",replace(replace(?ABBRECode,"[^a-zA-Z0-9]",""),",","")),emergelModules)
   LET ?HTSUSPublisher = resource("STANDARDIZATION_ORGANIZATION_HTSUS",emergelModules)
  
 CONSTRUCT {
