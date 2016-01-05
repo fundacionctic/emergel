@@ -13,7 +13,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?FIPSCode, ?district, ?region, ?faaltlabel, ?faaltlabel1, ?azlabel, ?azaltlabel, ?kalabel, ?kulabel, ?ckblabel, ?tklabel, ?enlabel, ?capital, ?capitalCode, ?timezone, ?timezonesummer, ?trlabel, ?arlabel] IN horizontal 
+    MATCH [?regionCode, ?FIPSCode, ?district, ?region, ?faaltlabel, ?faaltlabel1, ?azlabel, ?azaltlabel, ?kalabel, ?kulabel, ?ckblabel, ?tklabel, ?enlabel, ?capital, ?capitalCode, ?timezone, ?timezonesummer, ?trlabel, ?arlabel, ?mznlabel, ?glklabel, ?lrclabel, ?pslabel, ?urlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("IR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -28,6 +28,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?trLangLabel = setLangTag(?trlabel, "tr")
   LET ?azaltlabelLangLabel = setLangTag(?azaltlabel, "az-Arab")
   LET ?kuLangLabel = setLangTag(?kulabel, "ku")
+  LET ?urLangLabel = setLangTag(?urlabel, "ur")
   LET ?ckbLangLabel = setLangTag(?ckblabel, "ckb")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?arLangLabel = setLangTag(?arlabel, "ar")
@@ -44,6 +45,18 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
  ;
   WHEN not matches(?tklabel,"") DO
   LET ?tkLangLabel = setLangTag(?tklabel, "tk")
+;
+  WHEN not matches(?mznlabel,"") DO
+  LET ?mznLangLabel = setLangTag(?mznlabel, "mzn")
+;
+  WHEN not matches(?glklabel,"") DO
+  LET ?glkLangLabel = setLangTag(?glklabel, "glk")
+;
+  WHEN not matches(?lrclabel,"") DO
+  LET ?lrcLangLabel = setLangTag(?lrclabel, "lrc")
+;
+  WHEN not matches(?pslabel,"") DO
+  LET ?psLangLabel = setLangTag(?pslabel, "ps")
  }   
 
 CONSTRUCT {
@@ -61,16 +74,46 @@ CONSTRUCT {
                               skos:prefLabel "استان‌های ایران"@fa ;
                               rdfs:label "İran'ın ostanları"@tr ;
                               skos:prefLabel "İran'ın ostanları"@tr ;
+                              rdfs:label "ایران کے صوبے"@ur ;
+                              skos:prefLabel "ایران کے صوبے"@ur ;
                               rdfs:label "محافظات إيران"@ar ;
-                              skos:prefLabel "محافظات إيران"@ar .
+                              skos:prefLabel "محافظات إيران"@ar ;
+                              rdfs:label "mhafzat ayran"@ar-Latn ;
+                              skos:prefLabel "mhafzat ayran"@ar-Latn ;
+                              rdfs:label "astan‌hafa afaran"@fa-Latn ;
+                              skos:prefLabel "astan‌hafa afaran"@fa-Latn .
   
   emergelModules:IRProvinceLevelDivisionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Iran"@en ;
-                                   skos:prefLabel "ISO codes for the provinces of Iran"@en .
+                                   skos:prefLabel "ISO codes for the provinces of Iran"@en ;
+                                   rdfs:label "ISO 3166-2:IR - محافظات إيران"@ar ;
+                                   skos:prefLabel "ISO 3166-2:IR - محافظات إيران"@ar ;
+                                   rdfs:label "ISO 3166-2:IR - mhafzat ayran"@ar-Latn ;
+                                   skos:prefLabel "ISO 3166-2:IR - mhafzat ayran"@ar-Latn ;
+                                   rdfs:label "ISO 3166-2:IR - astan‌hafa afaran"@fa-Latn ;
+                                   skos:prefLabel "ISO 3166-2:IR - astan‌hafa afaran"@fa-Latn ;
+                                   rdfs:label "ISO 3166-2:IR - İran ostanları"@az ;
+                                   skos:prefLabel "ISO 3166-2:IR - İran ostanları"@az ; 
+                                   rdfs:label "ISO 3166-2:IR - یران ایالت‌لری"@az-Arab ;
+                                   skos:prefLabel "ISO 3166-2:IR - یران ایالت‌لری"@az-Arab ;
+                                   rdfs:label "ISO 3166-2:IR - ایران کے صوبے"@ur ;
+                                   skos:prefLabel "ISO 3166-2:IR - ایران کے صوبے"@ur .
   
   emergelModules:IRProvinceLevelDivisionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the provinces of Iran"@en ;
-                                   skos:prefLabel "FIPS codes for the provinces of Iran"@en .
+                                   skos:prefLabel "FIPS codes for the provinces of Iran"@en ;
+                                   rdfs:label "FIPS - محافظات إيران"@ar ;
+                                   skos:prefLabel "FIPS - محافظات إيران"@ar ;
+                                   rdfs:label "FIPS - mhafzat ayran"@ar-Latn ;
+                                   skos:prefLabel "FIPS - mhafzat ayran"@ar-Latn ;
+                                   rdfs:label "FIPS - astan‌hafa afaran"@fa-Latn ;
+                                   skos:prefLabel "FIPS - astan‌hafa afaran"@fa-Latn ;
+                                   rdfs:label "FIPS- İran ostanları"@az ;
+                                   skos:prefLabel "FIPS - İran ostanları"@az ; 
+                                   rdfs:label "FIPS - یران ایالت‌لری"@az-Arab ;
+                                   skos:prefLabel "FIPS - یران ایالت‌لری"@az-Arab ;
+                                   rdfs:label "FIPS - ایران کے صوبے"@ur ;
+                                   skos:prefLabel "FIPS - ایران کے صوبے"@ur .
   
   emergelModules:IRPlacesList a emergelModules:Country;
                                    rdfs:label "Places in Iran"@en ;
@@ -92,6 +135,7 @@ CONSTRUCT {
                   skos:prefLabel ?trLangLabel ;
                   skos:altLabel ?azaltlabelLangLabel ;
                   skos:prefLabel ?kuLangLabel ;
+                  skos:prefLabel ?urLangLabel ;
                   skos:prefLabel ?ckbLangLabel ;
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?arLangLabel ;
@@ -139,4 +183,20 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:prefLabel ?tkLangLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?mznLangLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?glkLangLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?lrcLangLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?psLangLabel  .
 }
