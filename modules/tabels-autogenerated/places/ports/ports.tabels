@@ -13,13 +13,14 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?HTSUSCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?fa,?ar,?ab,?el,?tr,?ka,?lt,?ga,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4,?enalt] IN horizontal 
+    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?HTSUSCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?fa,?ar,?ab,?el,?tr,?ka,?lt,?ga,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4,?enalt1,?enalt2] IN horizontal 
 when not matches(?rowId, "")do
 LET ?portResource = resource(concat("SEAPORT_",?portCode),emergelModules)
 LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
 
 LET ?ISOResource = resource(?ISOCode,euCountry)
 LET ?enLangLabel = setLangTag(?port, "en")
+LET ?enalt2LangLabel = setLangTag(?enalt2,"en")
 
 {
 WHEN not matches(?HTSUSCode, "") DO
@@ -172,8 +173,8 @@ LET ?srLangLabel = setLangTag(?sr,"sr")
 WHEN not matches(?sk,"") DO
 LET ?skLangLabel = setLangTag(?sk,"sk")
  ;
-WHEN not matches(?enalt,"") DO
-LET ?enaltLangLabel = setLangTag(?enalt,"enalt")
+WHEN not matches(?enalt1,"") DO
+LET ?enalt1LangLabel = setLangTag(?enalt1,"en")
                                     
 }
 
@@ -227,6 +228,7 @@ CONSTRUCT {
                   rdfs:label ?port ;
                   skos:prefLabel ?port ; 
                   skos:prefLabel ?enLangLabel ;
+                  skos:altLabel ?enalt2LangLabel ;
                   skos:note ?lat_long ;
                   skos:note ?timeZone ;
                   emergel:country ?ISOResource ;
@@ -455,5 +457,5 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?portResource skos:altLabel ?enaltLangLabel  .
+  ?portResource skos:altLabel ?enalt1LangLabel  .
 }
