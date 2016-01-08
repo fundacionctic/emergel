@@ -77,4 +77,10 @@ CONSTRUCT {
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:MZProvinceISOCodeList;
                   emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:MZProvinceFIPSCodeList;
+                  emergel:codeOf ?regionResource .
 }
