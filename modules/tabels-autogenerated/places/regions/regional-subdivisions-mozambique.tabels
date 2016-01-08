@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?noteen,?notept,?FIPSCode,?en,?sw] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?noteen,?notept,?FIPSCode,?en,?sw,?ptalt] IN horizontal 
     
   LET ?regionResource = resource(concat("MZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -21,6 +21,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ptLabel = setLangTag(?region, "pt")
   LET ?enLabel = setLangTag(?en, "en")
   LET ?swLabel = setLangTag(?sw, "sw")
+  LET ?ptaltLabel = setLangTag(?ptalt, "pt")
   LET ?enNoteLabel = setLangTag(?noteen, "en")
   LET ?ptNoteLabel = setLangTag(?notept, "pt")
     
@@ -61,6 +62,7 @@ CONSTRUCT {
                   skos:prefLabel ?ptLabel ;
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?swLabel ;
+                  skos:prefLabel ?ptaltLabel ;
                   skos:note ?ptNoteLabel ;
                   skos:note ?enNoteLabel ;
                   skos:inScheme emergelModules:MZProvinceList;
