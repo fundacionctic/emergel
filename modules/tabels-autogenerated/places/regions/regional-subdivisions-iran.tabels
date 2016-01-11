@@ -13,7 +13,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?FIPSCode, ?district, ?region, ?faaltlabel, ?faaltlabel1, ?azlabel, ?azaltlabel, ?kalabel, ?kulabel, ?ckblabel, ?tklabel, ?enlabel, ?capital, ?capitalCode, ?timezone, ?timezonesummer, ?trlabel, ?arlabel, ?mznlabel, ?glklabel, ?lrclabel, ?pslabel, ?urlabel] IN horizontal 
+    MATCH [?regionCode, ?FIPSCode, ?IRNICCode, ?district, ?region, ?faaltlabel, ?faaltlabel1, ?azlabel, ?azaltlabel, ?kalabel, ?kulabel, ?ckblabel, ?tklabel, ?enlabel, ?capital, ?capitalCode, ?timezone, ?timezonesummer, ?trlabel, ?arlabel, ?mznlabel, ?glklabel, ?lrclabel, ?pslabel, ?urlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("IR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -40,6 +40,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   //The province type could be implemented as a scheme, concept type, subclass relation,...
   {
+  WHEN not matches (?IRNICCode,"") DO
+  LET ?IRNICCodeResource = resource(concat("IR_DIVISION_LEVEL_1_IRNIC_CODE_",replace(?IRNICCode,"-","_")),emergelModules)
+ ; 
   WHEN not matches(?kalabel,"") DO
   LET ?kaLangLabel = setLangTag(?kalabel, "ka")
  ;
@@ -114,6 +117,22 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS - یران ایالت‌لری"@az-Arab ;
                                    rdfs:label "FIPS - ایران کے صوبے"@ur ;
                                    skos:prefLabel "FIPS - ایران کے صوبے"@ur .
+
+  emergelModules:IRProvinceLevelDivisionIRNICCodeList a emergelModules:Country;
+                                   rdfs:label "IRNIC codes for the provinces of Iran"@en ;
+                                   skos:prefLabel "IRNIC codes for the provinces of Iran"@en ;
+                                   rdfs:label "IRNIC - محافظات إيران"@ar ;
+                                   skos:prefLabel "IRNIC - محافظات إيران"@ar ;
+                                   rdfs:label "IRNIC - mhafzat ayran"@ar-Latn ;
+                                   skos:prefLabel "IRNIC - mhafzat ayran"@ar-Latn ;
+                                   rdfs:label "IRNIC - astan‌hafa afaran"@fa-Latn ;
+                                   skos:prefLabel "IRNIC - astan‌hafa afaran"@fa-Latn ;
+                                   rdfs:label "IRNIC - İran ostanları"@az ;
+                                   skos:prefLabel "IRNIC - İran ostanları"@az ; 
+                                   rdfs:label "IRNIC - یران ایالت‌لری"@az-Arab ;
+                                   skos:prefLabel "IRNIC - یران ایالت‌لری"@az-Arab ;
+                                   rdfs:label "IRNIC - ایران کے صوبے"@ur ;
+                                   skos:prefLabel "IRNIC - ایران کے صوبے"@ur .
   
   emergelModules:IRPlacesList a emergelModules:Country;
                                    rdfs:label "Places in Iran"@en ;
@@ -142,6 +161,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:IRProvinceLevelDivisionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?IRNICCodeResource ;
                   skos:broader ?regionADMCodeResource ;
                   skos:broader ?ISOResource ;
                   emergel:capital ?capitalResource ;
@@ -175,6 +195,15 @@ CONSTRUCT {
                    emergel:codeOf ?capitalResource ;
                    skos:inScheme emergelModules:IRPlacesLOCODEList .
                      
+}
+
+
+CONSTRUCT {
+?IRNICCodeResource a skos:Concept;
+               rdfs:label ?IRNICCode ;
+               skos:prefLabel ?IRNICCode ; 
+               skos:inScheme emergelModules:IRProvinceLevelDivisionIRNICCodeList ;
+               emergel:codeOf ?regionResource .
 }
 
 CONSTRUCT {
