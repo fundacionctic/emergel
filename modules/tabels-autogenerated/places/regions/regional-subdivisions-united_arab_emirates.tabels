@@ -1,0 +1,90 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsAE/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsAE/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?enlabel,?arlabel,?ISOCode,?FIPSCode,?falabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("AE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("AE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("AE_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?region = setLangTag(?region, "ar-Latn")
+  LET ?arLanglabel1 = setLangTag(?arlabel, "ar")
+  LET ?enLanglabel = setLangTag(?enlabel, "en")
+  LET ?faLanglabel = setLangTag(?falabel, "fa")
+
+CONSTRUCT {
+  
+  emergelModules:AEGovernorateList a emergelModules:Country;
+                              rdfs:label "Emirates of the United Arab Emirates" ;
+                              skos:prefLabel "Emirates of the United Arab Emirates" ;
+                              rdfs:label "Emirates of the United Arab Emirates"@en ;
+                              skos:prefLabel "Emirates of the United Arab Emirates"@en ;
+                              rdfs:label "إمارات دولة الإمارات العربية المتحدة"@ar ;
+                              skos:prefLabel "إمارات دولة الإمارات العربية المتحدة"@ar ;
+                              rdfs:label "شیخ‌نشین‌های امارات متحده عربی"@fa ;
+                              skos:prefLabel "شیخ‌نشین‌های امارات متحده عربی"@fa ;
+                              rdfs:label "ạ̹mạrạt dwlẗ ạlạ̹mạrạt ạlʿrbyẗ ạlmtḥdẗ"@ar-Latn ;
+                              skos:prefLabel "ạ̹mạrạt dwlẗ ạlạ̹mạrạt ạlʿrbyẗ ạlmtḥdẗ"@ar-Latn .
+  
+  emergelModules:AEGovernorateISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the emirates of the United Arab Emirates" ;
+                                   skos:prefLabel "ISO codes for the emirates of the United Arab Emirates" ;
+                                   rdfs:label "ISO codes for the emirates of the United Arab Emirates"@en ;
+                                   skos:prefLabel "ISO codes for the emirates of the United Arab Emirates"@en ;
+                                   rdfs:label "ISO 3166-2:AE - إمارات دولة الإمارات العربية المتحدة"@ar ;
+                                   skos:prefLabel "ISO 3166-2:AE - إمارات دولة الإمارات العربية المتحدةن"@ar ;
+                                   rdfs:label "ISO 3166-2:AE - شیخ‌نشین‌های امارات متحده عربی"@fa ;
+                                   skos:prefLabel "ISO 3166-2:AE - شیخ‌نشین‌های امارات متحده عربی"@fa ;
+                                   rdfs:label "ISO 3166-2:AE - ạ̹mạrạt dwlẗ ạlạ̹mạrạt ạlʿrbyẗ ạlmtḥdẗ"@ar-Latn ;
+                                   skos:prefLabel "ISO 3166-2:AE - ạ̹mạrạt dwlẗ ạlạ̹mạrạt ạlʿrbyẗ ạlmtḥdẗ"@ar-Latn .
+
+  emergelModules:AEGovernorateFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the emirates of the United Arab Emirates" ;
+                                   skos:prefLabel "FIPS codes for emirates of the United Arab Emirates" ;
+                                   rdfs:label "FIPS codes for the emirates of the United Arab Emirates"@en ;
+                                   skos:prefLabel "FIPS codes for the emirates of the United Arab Emirates"@en ;
+                                   rdfs:label "FIPS - إمارات دولة الإمارات العربية المتحدة"@ar ;
+                                   skos:prefLabel "FIPS - إمارات دولة الإمارات العربية المتحدة"@ar ;
+                                   rdfs:label "FIPS - شیخ‌نشین‌های امارات متحده عربی"@fa ;
+                                   skos:prefLabel "FIPS - شیخ‌نشین‌های امارات متحده عربی"@fa ;
+                                   rdfs:label "FIPS - ạ̹mạrạt dwlẗ ạlạ̹mạrạt ạlʿrbyẗ ạlmtḥdẗ"@ar-Latn ;
+                                   skos:prefLabel "FIPS - ạ̹mạrạt dwlẗ ạlạ̹mạrạt ạlʿrbyẗ ạlmtḥdẗ"@ar-Latn .
+
+}
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:prefLabel ?enLanglabel ;
+                  skos:prefLabel ?arlabel ; 
+                  skos:prefLabel ?falabel ; 
+                  skos:inScheme emergelModules:AEGovernorateList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:AEGovernorateISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:AEGovernorateFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
