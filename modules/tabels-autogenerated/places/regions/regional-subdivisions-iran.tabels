@@ -161,7 +161,6 @@ CONSTRUCT {
                   skos:inScheme emergelModules:IRProvinceLevelDivisionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
-                  emergel:hasCode ?IRNICCodeResource ;
                   skos:broader ?regionADMCodeResource ;
                   skos:broader ?ISOResource ;
                   emergel:capital ?capitalResource ;
@@ -199,6 +198,9 @@ CONSTRUCT {
 
 
 CONSTRUCT {
+
+?regionResource emergel:hasCode ?regionIRNICCodeResource .
+
 ?IRNICCodeResource a skos:Concept;
                rdfs:label ?IRNICCode ;
                skos:prefLabel ?IRNICCode ; 
