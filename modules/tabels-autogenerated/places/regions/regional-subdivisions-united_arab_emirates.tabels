@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?enlabel,?arlabel,?ISOCode,?FIPSCode,?falabel] IN horizontal 
+    MATCH [?regionCode,?region,?enlabel,?enaltlabel,?arlabel,?ISOCode,?FIPSCode,?falabel] IN horizontal 
     
   LET ?regionResource = resource(concat("AE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -21,6 +21,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?region = setLangTag(?region, "ar-Latn")
   LET ?arLanglabel1 = setLangTag(?arlabel, "ar")
   LET ?enLanglabel = setLangTag(?enlabel, "en")
+  LET ?enaltLanglabel = setLangTag(?enaltlabel, "en")
   LET ?faLanglabel = setLangTag(?falabel, "fa")
 
 CONSTRUCT {
@@ -67,6 +68,7 @@ CONSTRUCT {
                   rdfs:label ?region ;
                   skos:prefLabel ?region ;
                   skos:prefLabel ?enLanglabel ;
+                  skos:altLabel ?enaltLanglabel ;
                   skos:prefLabel ?arlabel ; 
                   skos:prefLabel ?falabel ; 
                   skos:inScheme emergelModules:AEGovernorateList;
