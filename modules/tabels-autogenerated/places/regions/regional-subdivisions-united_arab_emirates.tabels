@@ -19,7 +19,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionFIPSCodeResource = resource(concat("AE_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?region = setLangTag(?region, "ar-Latn")
-  LET ?arLanglabel1 = setLangTag(?arlabel, "ar")
+  LET ?arlatLabel = setLangTag(?region, "ar-Latn")
+  LET ?arLanglabel = setLangTag(?arlabel, "ar")
   LET ?enLanglabel = setLangTag(?enlabel, "en")
   LET ?enaltLanglabel = setLangTag(?enaltlabel, "en")
   LET ?faLanglabel = setLangTag(?falabel, "fa")
@@ -69,8 +70,9 @@ CONSTRUCT {
                   skos:prefLabel ?region ;
                   skos:prefLabel ?enLanglabel ;
                   skos:altLabel ?enaltLanglabel ;
-                  skos:prefLabel ?arlabel ; 
-                  skos:prefLabel ?falabel ; 
+                  skos:prefLabel ?arLanglabel ; 
+                  skos:prefLabel ?arlatLabel ; 
+                  skos:prefLabel ?faLanglabel ; 
                   skos:inScheme emergelModules:AEGovernorateList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
