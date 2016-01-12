@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?nuts3,?ellabel,?hylabel,?kulabel,?FIPSCode,?enlabel,?rolabel,?rulabel,?bglabel,?kalabel,?arlabel,?azlabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?nuts3,?ellabel,?hylabel,?kulabel,?FIPSCode,?enlabel,?rolabel,?rulabel,?bglabel,?kalabel,?arlabel,?azlabel,?diqlabel,?ckblabel] IN horizontal 
     
   LET ?regionResource = resource(concat("TR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("TR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -36,10 +36,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?kaLabel = setLangTag(?kalabel, "ka")
   LET ?azLabel = setLangTag(?azlabel, "az")
   LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?diqLabel = setLangTag(?diqlabel, "diq")
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
   LET ?nuts3Res = resource(?nuts3, nuts)
-    
+
+  WHEN not matches(?ckblabel,"") DO
+  LET ?ckbLangLabel = setLangTag(?ckblabel, "ckb") 
 
 CONSTRUCT {
   
@@ -64,6 +67,8 @@ CONSTRUCT {
                               skos:prefLabel "ملحق:محافظات تركيا"@ar ;
                               rdfs:label "Provinciile Turciei"@ro ;
                               skos:prefLabel "Provinciile Turciei"@ro ;
+                              rdfs:label "Wılayetê Tırkiya"@diq ;
+                              skos:prefLabel "Wılayetê Tırkiya"@diq ;
                               rdfs:label "თურქეთის პროვინციები"@ka ;
                               skos:prefLabel "თურქეთის პროვინციები"@ka ;
                               rdfs:label "Административно деление на Турция: вилаета"@bg ;
@@ -86,6 +91,8 @@ CONSTRUCT {
                                    skos:prefLabel "ISO 3166-2:TR - თურქეთის პროვინციები"@ka ;
                                    rdfs:label "ISO 3166-2:TR - Provinciile Turciei"@ro ;
                                    skos:prefLabel "ISO 3166-2:TR - Provinciile Turciei"@ro ;
+                                   rdfs:label "ISO 3166-2:TR - Wılayetê Tırkiya"@diq ;
+                                   skos:prefLabel "ISO 3166-2:TR - Wılayetê Tırkiya"@diq ;
                                    rdfs:label "ISO 3166-2:TR - Вилаета на Турция"@bg ;
                                    skos:prefLabel "ISO 3166-2:TR - Вилаета на Турция"@bg .
 
@@ -106,6 +113,8 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS - თურქეთის პროვინციები"@ka ;
                                    rdfs:label "FIPS - Provinciile Turciei"@ro ;
                                    skos:prefLabel "FIPS - Provinciile Turciei"@ro ;
+                                   rdfs:label "FIPS - Wılayetê Tırkiya"@diq ;
+                                   skos:prefLabel "FIPS - Wılayetê Tırkiya"@diq ;
                                    rdfs:label "FIPS - Вилаета на Турция"@bg ;
                                    skos:prefLabel "FIPS - Вилаета на Турция"@bg .
 
@@ -136,6 +145,7 @@ CONSTRUCT {
                   skos:prefLabel ?bgLabel ;
                   skos:prefLabel ?arLabel ;
                   skos:prefLabel ?kaLabel ;
+                  skos:prefLabel ?diqLabel ;
                   skos:inScheme emergelModules:TRProvinceList ;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
@@ -175,4 +185,8 @@ CONSTRUCT {
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:TRProvinceFIPSCodeList ;
                   emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?ckbLangLabel  .
 }
