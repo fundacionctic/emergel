@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?HTSUSCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?fa,?ar,?ab,?el,?tr,?ka,?lt,?ga,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4,?enalt1,?enalt2] IN horizontal 
+    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?HTSUSCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?zh,?fa,?ar,?ab,?el,?tr,?ka,?lt,?ga,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?ga,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4,?enalt1,?enalt2] IN horizontal 
 when not matches(?rowId, "")do
 LET ?portResource = resource(concat("SEAPORT_",?portCode),emergelModules)
 LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
@@ -175,7 +175,9 @@ LET ?skLangLabel = setLangTag(?sk,"sk")
  ;
 WHEN not matches(?enalt1,"") DO
 LET ?enalt1LangLabel = setLangTag(?enalt1,"en")
-                                    
+ ;
+WHEN not matches(?zh,"") DO
+LET ?zhLangLabel = setLangTag(?zh,"zh")                                    
 }
 
 CONSTRUCT {
@@ -458,4 +460,8 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?portResource skos:altLabel ?enalt1LangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?zhLangLabel  .
 }
