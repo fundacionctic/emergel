@@ -1,0 +1,158 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsAF/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsAF/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+MATCH [?region,?regionCode,?ISOCode,?FIPSCode,?MINCode,?PCCode,?hasc,?enalt1label,?enalt2label,?falabel,?prslabel,?urlabel,?pslabel,?tglabel,?tgaltlabel,?zhlabel,?rulabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("AF_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("AF_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("AF_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionPCCodeResource = resource(concat("AF_DIVISION_LEVEL_1_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules)
+  LET ?regionMINCodeResource = resource(concat("AF_DIVISION_LEVEL_1_MINISTRY_CODE_",replace(?MINCode,"-","_")),emergelModules)
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        LET ?ISOResource = resource(?ISOCode,euCountry)
+      /*name of the country in local languages*/
+      LET ?lrcCountryLabel = setLangTag("أفغانئستان", "lrc")
+      LET ?mznCountryLabel = setLangTag("افغانستان", "mzn")
+      LET ?psCountryLabel = setLangTag("افغانستان", "ps")
+      LET ?sdCountryLabel = setLangTag("افغانستان", "sd")
+      LET ?kaaCountryLabel = setLangTag("Afg'anstan", "kaa")
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?faLabel = setLangTag(?falabel, "fa")
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?urLabel = setLangTag(?urlabel, "ur")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
+  LET ?zhLabel = setLangTag(?zhlabel, "zh")
+  LET ?psLabel = setLangTag(?pslabel, "ps")
+  LET ?tgLabel = setLangTag(?tglabel, "tg")
+  LET ?prsLabel = setLangTag(?prslabel, "prs")
+  LET ?enalt1Label = setLangTag(?enalt1label, "en")
+  LET ?enalt2Label = setLangTag(?enalt2label, "en")
+  LET ?tgaltLabel = setLangTag(?tgaltlabel, "tg")
+    
+
+CONSTRUCT {
+  
+  emergelModules:AFRegionList a emergelModules:Country;
+                              rdfs:label "Provinces of Afghanistan" ;
+                              skos:prefLabel "Provinces of Afghanistan" ;
+                              rdfs:label "Provinces of Afghanistan"@en ;
+                              skos:prefLabel "Provinces of Afghanistan"@en ;
+                              rdfs:label "ولایت‌های افغانستان"@fa ;
+                              skos:prefLabel "ولایت‌های افغانستان"@fa ;
+                              rdfs:label "د افغانستان ولايتونه"@ps ;
+                              skos:prefLabel "د افغانستان ولايتونه"@ps ;
+                              rdfs:label "阿富汗行政區劃"@zh ;
+                              skos:prefLabel "阿富汗行政區劃"@zh ;
+                              rdfs:label "افغانستان کے صوبے"@ur ;
+                              skos:prefLabel "افغانستان کے صوبے"@ur ;
+                              rdfs:label "Вилоятҳои Афғонистон"@tg ;
+                              skos:prefLabel "Вилоятҳои Афғонистон"@tg ;
+                              rdfs:label "Административное деление Афганистана - провинции"@ru ;
+                              skos:prefLabel "Административное деление Афганистана - провинции"@ru .
+  
+  emergelModules:AFRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of Afghanistan" ;
+                                   skos:prefLabel "ISO codes for the provinces of Afghanistan" ;
+                                   rdfs:label "ISO codes for the provinces of Afghanistan"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Afghanistan"@en ;
+                                   rdfs:label "Геокоды Афганистана ISO 3166-2:AF"@ru ;
+                                   skos:prefLabel "Геокоды Афганистана ISO 3166-2:AF"@ru ;
+                                   rdfs:label "ISO 3166-2:AF کدها"@fa ;
+                                   skos:prefLabel "ISO 3166-2:AF کدها"@fa ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:AFRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of Afghanistan" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Afghanistan" ;
+                                   rdfs:label "FIPS codes for the provinces of Afghanistan"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Afghanistan"@en ;
+                                   rdfs:label "Геокоды Афганистана FIPS"@ru ;
+                                   skos:prefLabel "Геокоды Афганистана FIPS"@ru ;
+                                   rdfs:label "FIPS کدها"@fa ;
+                                   skos:prefLabel "FIPS کدها"@fa ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:AFRegionPCCodeList a emergelModules:Country;
+                                   rdfs:label "Postal codes for the provinces of Afghanistan" ;
+                                   skos:prefLabel "Postal codes for the provinces of Afghanistan" ;
+                                   rdfs:label "Postal codes for the provinces of Afghanistan"@en ;
+                                   skos:prefLabel "Postal codes for the provinces of Afghanistan"@en ;
+                                   rdfs:label "Почтовые индексы Афганистана: провинции"@ru ;
+                                   skos:prefLabel "Почтовые индексы Афганистана: провинции"@ru .
+
+  emergelModules:AFRegionMINCodeList a emergelModules:Country;
+                                   rdfs:label "Ministry of the Interior Affairs' codes for the provinces of Afghanistan" ;
+                                   skos:prefLabel "Ministry of the Interior Affairs' codes for the provinces of Afghanistan" ;
+                                   rdfs:label "Ministry of the Interior Affairs' codes for the provinces of Afghanistan"@en ;
+                                   skos:prefLabel "Ministry of the Interior Affairs' codes for the provinces of Afghanistan"@en .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?faLabel ;
+                  skos:prefLabel ?psLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?psLabel ;
+                  skos:prefLabel ?urLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?zhLabel ;
+                  skos:prefLabel ?tgLabel ;
+                  skos:prefLabel ?prsLabel ;
+                  skos:altLabel ?enalt1Label ;
+                  skos:altLabel ?tgaltLabel ;
+                  skos:altLabel ?enalt2Label ;
+                  skos:inScheme emergelModules:AFRegionList ;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionPCCodeResource ;
+                  emergel:hasCode ?regionMINCodeResource ;
+                  skos:broader ?ISOResource .
+
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?lrcCountryLabel ;
+               skos:prefLabel ?mznCountryLabel ;
+               skos:prefLabel ?kaaCountryLabel ;
+               skos:prefLabel ?sdCountryLabel ;
+               skos:prefLabel ?psCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:AFRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:AFRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionPCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:AFRegionPCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionMINCodeResource a skos:Concept;
+                  rdfs:label ?MINCode ;
+                  skos:prefLabel ?MINCode ; 
+                  skos:inScheme emergelModules:AFRegionMINCodeList;
+                  emergel:codeOf ?regionResource .
+}
