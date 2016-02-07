@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-MATCH [?region,?regionCode,?ISOCode,?FIPSCode,?MINCode,?PCCode,?hasc,?enalt1label,?enalt2label,?falabel,?prslabel,?urlabel,?pslabel,?tglabel,?tgaltlabel,?zhlabel,?rulabel] IN horizontal 
+MATCH [?region,?regionCode,?ISOCode,?FIPSCode,?MINCode,?PCCode,?hasc,?enalt1label,?enalt2label,?falabel,?prslabel,?urlabel,?pslabel,?tglabel,?tgaltlabel,?zhlabel,?rulabel,?uzlatlabel,?uzlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("AF_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AF_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -35,6 +35,8 @@ MATCH [?region,?regionCode,?ISOCode,?FIPSCode,?MINCode,?PCCode,?hasc,?enalt1labe
   LET ?faLabel = setLangTag(?falabel, "fa")
   LET ?enLabel = setLangTag(?region, "en")
   LET ?urLabel = setLangTag(?urlabel, "ur")
+  LET ?uzLabel = setLangTag(?uzlabel, "uz")
+  LET ?uzlatLabel = setLangTag(?uzlatlabel, "uz-Latn")
   LET ?ruLabel = setLangTag(?rulabel, "ru")
   LET ?zhLabel = setLangTag(?zhlabel, "zh")
   LET ?psLabel = setLangTag(?pslabel, "ps")
@@ -62,6 +64,10 @@ CONSTRUCT {
                               skos:prefLabel "افغانستان کے صوبے"@ur ;
                               rdfs:label "Вилоятҳои Афғонистон"@tg ;
                               skos:prefLabel "Вилоятҳои Афғонистон"@tg ;
+                              rdfs:label "Afgʻonistonning maʼmuriy boʻlinishi"@uz-Latn ;
+                              skos:prefLabel "Afgʻonistonning maʼmuriy boʻlinishi"@uz-Latn ;
+                              rdfs:label "Афғонистоннинг маъмурий бўлиниши"@uz ;
+                              skos:prefLabel "Афғонистоннинг маъмурий бўлиниши"@uz ;
                               rdfs:label "Административное деление Афганистана - провинции"@ru ;
                               skos:prefLabel "Административное деление Афганистана - провинции"@ru .
   
@@ -111,6 +117,8 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?psLabel ;
                   skos:prefLabel ?urLabel ;
+                  skos:prefLabel ?uzLabel ;
+                  skos:prefLabel ?uzlatLabel ;
                   skos:prefLabel ?ruLabel ;
                   skos:prefLabel ?zhLabel ;
                   skos:prefLabel ?tgLabel ;
