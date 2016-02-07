@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-MATCH [?region,?regionCode,?ISOCode,?FIPSCode,?MINCode,?PCCode,?hasc,?enalt1label,?enalt2label,?falabel,?prslabel,?urlabel,?pslabel,?tglabel,?tgaltlabel,?zhlabel,?rulabel,?uzlatlabel,?uzlabel] IN horizontal 
+MATCH [?region,?regionCode,?ISOCode,?FIPSCode,?MINCode,?CSOCode,?PCCode,?hasc,?enalt1label,?enalt2label,?falabel,?prslabel,?urlabel,?pslabel,?tglabel,?tgaltlabel,?zhlabel,?rulabel,?uzlatlabel,?uzlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("AF_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AF_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("AF_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionCSOCodeResource = resource(concat("AF_DIVISION_LEVEL_1_CSO_CODE_",replace(?CSOCode,"-","_")),emergelModules)
   LET ?regionPCCodeResource = resource(concat("AF_DIVISION_LEVEL_1_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules)
   LET ?regionMINCodeResource = resource(concat("AF_DIVISION_LEVEL_1_MINISTRY_CODE_",replace(?MINCode,"-","_")),emergelModules)
 
@@ -106,6 +107,16 @@ CONSTRUCT {
                                    skos:prefLabel "Ministry of the Interior Affairs' codes for the provinces of Afghanistan" ;
                                    rdfs:label "Ministry of the Interior Affairs' codes for the provinces of Afghanistan"@en ;
                                    skos:prefLabel "Ministry of the Interior Affairs' codes for the provinces of Afghanistan"@en .
+
+  emergelModules:AFRegionCSOCodeList a emergelModules:Country;
+                                   rdfs:label "Central Statistics Office's codes for the provinces of Afghanistan" ;
+                                   skos:prefLabel "Central Statistics Office's codes for the provinces of Afghanistan" ;
+                                   rdfs:label "Central Statistics Office's codes for the provinces of Afghanistan"@en ;
+                                   skos:prefLabel "Central Statistics Office's codes for the provinces of Afghanistan"@en ;
+                                   rdfs:label "Геокоды Афганистана CSO"@ru ;
+                                   skos:prefLabel "Геокоды Афганистана CSO"@ru ;
+                                   rdfs:label "ادارہ مرکزی احصائیه کدها"@fa ;
+                                   skos:prefLabel "ادارہ مرکزی احصائیه کدها"@fa .
 }
 
 CONSTRUCT {
@@ -131,6 +142,7 @@ CONSTRUCT {
                   emergel:hasCode ?regionFIPSCodeResource ;
                   emergel:hasCode ?regionPCCodeResource ;
                   emergel:hasCode ?regionMINCodeResource ;
+                  emergel:hasCode ?regionCSOCodeResource ;
                   skos:broader ?ISOResource .
 
   ?ISOResource skos:narrower ?regionResource ;
@@ -162,5 +174,11 @@ CONSTRUCT {
                   rdfs:label ?MINCode ;
                   skos:prefLabel ?MINCode ; 
                   skos:inScheme emergelModules:AFRegionMINCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionCSOCodeResource a skos:Concept;
+                  rdfs:label ?CSOCode ;
+                  skos:prefLabel ?CSOCode ; 
+                  skos:inScheme emergelModules:AFRegionCSOCodeList;
                   emergel:codeOf ?regionResource .
 }
