@@ -1,0 +1,68 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/districtsAF/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/districtsAF/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?CSOCode,?provinceCode,?province,?falabel,?pslabel,?prslabel,?ISOCode] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("AF_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("AF_DIVISION_LEVEL_2_CSO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("AF_DIVISION_LEVEL_1_AF_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?enLabel = setLangTag(?province, "en")
+  LET ?faLabel = setLangTag(?falabel, "fa")
+  LET ?psLabel = setLangTag(?pslabel, "ps")
+  LET ?prsLabel = setLangTag(?prslabel, "prs")
+    
+
+CONSTRUCT {
+  
+  emergelModules:AFDistrictList a emergelModules:Country;
+                              rdfs:label "Districts of Afghanistan" ;
+                              skos:prefLabel "Districts of Afghanistan" ;
+                              rdfs:label "Districts of Afghanistan"@en ;
+                              skos:prefLabel "Districts of Afghanistan"@en ;
+                              rdfs:label "ولسوالی‌های افغانستان"@fa ;
+                              skos:prefLabel "ولسوالی‌های افغانستان"@fa ;
+                              rdfs:label "د افغانستان ولسوالۍ"@ps ;
+                              skos:prefLabel "د افغانستان ولسوالۍ"@ps ;
+                              rdfs:label "ولسوالی‌های افغانستان"@prs ;
+                              skos:prefLabel "ولسوالی‌های افغانستان"@prs .
+  
+  emergelModules:AFDistrictMINCodeList a emergelModules:Country;
+                                   rdfs:label "CSO codes for the districts of Afghanistan" ;
+                                   skos:prefLabel "CSO codes for the districts of Afghanistan" ;
+                                   rdfs:label "CSO codes for the districts of Afghanistan"@en ;
+                                   skos:prefLabel "CSO codes for the districts of Afghanistan"@en .
+}
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?faLabel ;
+                  skos:prefLabel ?psLabel ;
+                  skos:prefLabel ?prsLabel ;
+                  skos:inScheme emergelModules:AFDistrictList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  skos:broader ?regionResource .
+                 // skos:broader ?ISOResource .
+  
+  // ?ISOResource skos:narrower ?provinceResource .
+
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:AFDistrictCSOCodeList;
+                  emergel:codeOf ?provinceResource .
+}
