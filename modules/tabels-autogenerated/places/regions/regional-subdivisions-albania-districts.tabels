@@ -34,10 +34,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:ALDistrictList a emergelModules:Country;
-                              rdfs:label "Albanian districts" ;
-                              skos:prefLabel "Albanian districts" ;
-                              rdfs:label "Albanian districts"@en ;
-                              skos:prefLabel "Albanian districts"@en ;
+                              rdfs:label "Districts of Albania" ;
+                              skos:prefLabel "Districts of Albania" ;
+                              rdfs:label "Districts of Albania"@en ;
+                              skos:prefLabel "Districts of Albania"@en ;
                               rdfs:label "Rrethet e Shqipërisë"@sq ;
                               skos:prefLabel "Rrethet e Shqipërisë"@sq ;
                               rdfs:label "Окрузи во Албанија"@mk ;
@@ -61,6 +61,7 @@ CONSTRUCT {
                   rdfs:label ?province ;
                   skos:prefLabel ?province ; 
                   skos:prefLabel ?sqLabel ;
+                  skos:altLabel ?sqaltLabel ;
                   skos:prefLabel ?mkLabel ;
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?srLabel ;
