@@ -16,7 +16,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?provinceResource = resource(concat("AF_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("AF_DIVISION_LEVEL_2_CSO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
-  LET ?regionResource = resource(concat("AF_DIVISION_LEVEL_1_AF_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("AF_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?enLabel = setLangTag(?province, "en")
   LET ?faLabel = setLangTag(?falabel, "fa")
