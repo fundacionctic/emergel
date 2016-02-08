@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?CSOCode,?provinceCode,?province,?falabel,?pslabel,?prslabel,?ISOCode] IN horizontal 
+    MATCH [?regionCode,?CSOCode,?provinceCode,?province,?falabel,?pslabel,?prslabel,?ISOCode,?enaltlabel,?tglabel,?tgaltlabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("AF_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("AF_DIVISION_LEVEL_2_CSO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -22,7 +22,17 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?faLabel = setLangTag(?falabel, "fa")
   LET ?psLabel = setLangTag(?pslabel, "ps")
   LET ?prsLabel = setLangTag(?prslabel, "prs")
-    
+
+{
+    WHEN not matches(?tglabel,"") DO
+  LET ?tgLabel = setLangTag(?tglabel, "tg")
+  ;
+    WHEN not matches(?tgaltlabel,"") DO
+  LET ?tgaltLabel = setLangTag(?tgaltlabel, "tg")
+  ;
+    WHEN not matches(?enaltlabel,"") DO
+  LET ?enaltLabel = setLangTag(?enaltlabel, "en")
+}
 
 CONSTRUCT {
   
@@ -65,4 +75,19 @@ CONSTRUCT {
                   skos:prefLabel ?provinceCode ; 
                   skos:inScheme emergelModules:AFDistrictCSOCodeList;
                   emergel:codeOf ?provinceResource .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?tgLabel .
+ 
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?tgaltLabel .
+ 
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?enaltLabel .
+ 
 }
