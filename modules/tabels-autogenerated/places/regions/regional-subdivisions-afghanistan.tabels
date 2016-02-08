@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-MATCH [?region,?regionCode,?ISOCode,?FIPSCode,?MINCode,?CSOCode,?PCCode,?hasc,?enalt1label,?enalt2label,?falabel,?prslabel,?urlabel,?pslabel,?tglabel,?tgaltlabel,?zhlabel,?rulabel,?uzlatlabel,?uzlabel] IN horizontal 
+MATCH [?region,?regionCode,?ISOCode,?FIPSCode,?MINCode,?CSOCode,?PCCode,?hasc,?enalt1label,?enalt2label,?falabel,?prslabel,?urlabel,?pslabel,?tglabel,?tgaltlabel,?zhlabel,?rulabel,?uzlatlabel,?uzlabel,?arlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("AF_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AF_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -36,6 +36,7 @@ MATCH [?region,?regionCode,?ISOCode,?FIPSCode,?MINCode,?CSOCode,?PCCode,?hasc,?e
   LET ?faLabel = setLangTag(?falabel, "fa")
   LET ?enLabel = setLangTag(?region, "en")
   LET ?urLabel = setLangTag(?urlabel, "ur")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
   LET ?uzLabel = setLangTag(?uzlabel, "uz")
   LET ?uzlatLabel = setLangTag(?uzlatlabel, "uz-Latn")
   LET ?ruLabel = setLangTag(?rulabel, "ru")
@@ -65,6 +66,8 @@ CONSTRUCT {
                               skos:prefLabel "افغانستان کے صوبے"@ur ;
                               rdfs:label "Вилоятҳои Афғонистон"@tg ;
                               skos:prefLabel "Вилоятҳои Афғонистон"@tg ;
+                              rdfs:label "ولايات أفغانستان"@ar ;
+                              skos:prefLabel "ولايات أفغانستان"@ar ;
                               rdfs:label "Afgʻonistonning maʼmuriy boʻlinishi"@uz-Latn ;
                               skos:prefLabel "Afgʻonistonning maʼmuriy boʻlinishi"@uz-Latn ;
                               rdfs:label "Афғонистоннинг маъмурий бўлиниши"@uz ;
@@ -128,6 +131,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?psLabel ;
                   skos:prefLabel ?urLabel ;
+                  skos:prefLabel ?arLabel ;
                   skos:prefLabel ?uzLabel ;
                   skos:prefLabel ?uzlatLabel ;
                   skos:prefLabel ?ruLabel ;
