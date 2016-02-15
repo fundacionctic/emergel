@@ -34,7 +34,6 @@ MATCH [?region,?regionCode,?ISOCode,?FIPSCode,?MINCode,?CSOCode,?PCCode,?hasc,?e
 
   LET ?enLabel = setLangTag(?region, "en")
   LET ?faLabel = setLangTag(?falabel, "fa")
-  LET ?enLabel = setLangTag(?region, "en")
   LET ?urLabel = setLangTag(?urlabel, "ur")
   LET ?arLabel = setLangTag(?arlabel, "ar")
   LET ?uzLabel = setLangTag(?uzlabel, "uz")
@@ -129,7 +128,6 @@ CONSTRUCT {
                   skos:prefLabel ?faLabel ;
                   skos:prefLabel ?psLabel ;
                   skos:prefLabel ?enLabel ;
-                  skos:prefLabel ?psLabel ;
                   skos:prefLabel ?urLabel ;
                   skos:prefLabel ?arLabel ;
                   skos:prefLabel ?uzLabel ;
