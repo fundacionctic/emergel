@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esalt,?esalt1,?NOTATIONCode,?Note,?esnote,?denote,?en,?de] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?INECLCode,?ISOCode,?region,?esalt,?esalt1,?NOTATIONCode,?Note,?esnote,?denote,?en,?de] IN horizontal 
     
   LET ?regionResource = resource(concat("CL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("CL_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?INECLCodeResource = resource(concat("CL_DIVISION_LEVEL_1_INECL_CODE_",?INECLCode),emergelModules)
   LET ?NOTATIONCodeResource = resource(concat("CL_DIVISION_LEVEL_1_IFAM_CODE_",?NOTATIONCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
@@ -31,6 +32,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?INECLPublisher = resource("STANDARDIZATION_ORGANIZATION_INECL",emergelModules)
     
 
 CONSTRUCT {
@@ -61,7 +63,16 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the regions of Chile"@en ;
                                    rdfs:label "Códigos FIPS de las regiones de Chile"@es ;
                                    skos:prefLabel "Códigos FIPS de las regiones de Chile"@es ;
-                                   dct:publisher ?FIPSPublisher . 
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:CLRegionsINECLCodeList a emergelModules:Country;
+                                   rdfs:label "INE (National Institute for Statistics of Chile) codes for the regions of Chile" ;
+                                   skos:prefLabel "INE (National Institute for Statistics of Chile) codes for the regions of Chile" ;
+                                   rdfs:label "INE (National Institute for Statistics of Chile) codes for the regions of Chile"@en ;
+                                   skos:prefLabel "INE (National Institute for Statistics of Chile) codes for the regions of Chile"@en ;
+                                   rdfs:label "Códigos del INE (Instituto Nacional de Estadísticas de Chile) de las regiones de Chile"@es ;
+                                   skos:prefLabel "Códigos del INE (Instituto Nacional de Estadísticas de Chile) de las regiones de Chile"@es ;
+                                   dct:publisher ?INECLPublisher . 
 
   emergelModules:CLRegionsNOTATIONCodeList a emergelModules:Country;
                                    rdfs:label "Roman numeral codes for the regions of Chile" ;
@@ -88,6 +99,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:CLRegionsList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?INECLCodeResource ;
                   emergel:hasCode ?NOTATIONCodeResource ;
                   skos:broader ?ISOResource .
   
@@ -103,6 +115,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:CLRegionsFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?INECLCodeResource a skos:Concept;
+                  rdfs:label ?INECLCode ;
+                  skos:prefLabel ?INECLCode ; 
+                  skos:inScheme emergelModules:CLRegionsINECLCodeList;
                   emergel:codeOf ?regionResource .
 
   ?NOTATIONCodeResource a skos:Concept;
