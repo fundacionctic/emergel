@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?INECLCode,?ISOCode,?region,?esalt,?esalt1,?NOTATIONCode,?Note,?esnote,?denote,?en,?de] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?INECLCode,?ISOCode,?region,?esalt,?esalt1,?NOTATIONCode,?Note,?esnote,?denote,?en,?de,?qu,?qualt] IN horizontal 
     
   LET ?regionResource = resource(concat("CL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -25,6 +25,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?esaltLabel = setLangTag(?esalt, "es")
   LET ?esalt1Label = setLangTag(?esalt1, "es")
   LET ?deLabel = setLangTag(?de, "de")
+  LET ?quLabel = setLangTag(?qu, "qu")
+  LET ?qualtLabel = setLangTag(?qualt, "qu")
 
   LET ?NoteLabel = setLangTag(?Note,"en")
   LET ?esNoteLabel = setLangTag(?esnote,"es")
@@ -43,7 +45,9 @@ CONSTRUCT {
                               rdfs:label "Regions of Chile"@en ;
                               skos:prefLabel "Regions of Chile"@en ;                             
                               rdfs:label "Regiones de Chile"@es ;
-                              skos:prefLabel "Regiones de Chile"@es ;                            
+                              skos:prefLabel "Regiones de Chile"@es ;                             
+                              rdfs:label "Suyukuna - Chili"@qu ;
+                              skos:prefLabel "Suyukuna - Chili"@qu ;                            
                               rdfs:label "Verwaltungsgliederung Chiles"@de ;
                               skos:prefLabel "Verwaltungsgliederung Chiles"@de .
   
@@ -88,6 +92,8 @@ CONSTRUCT {
                   rdfs:label ?region ;
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?quLabel ;
+                  skos:altLabel ?qualtLabel ;
                   skos:altLabel ?esaltLabel ;
                   skos:altLabel ?esalt1Label ;
                   skos:prefLabel ?enLabel ;
