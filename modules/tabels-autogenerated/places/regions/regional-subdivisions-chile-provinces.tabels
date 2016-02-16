@@ -1,0 +1,69 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/CLprovinceses/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/CLprovinces/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?INECLCode,?province,?esalt,?en,?enalt,?HASCCode] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("CL_DIVISION_LEVEL_2_",replace(?INECLCode,"[^0-9]","_")),emergelModules)
+  LET ?INECLprovinceCodeResource = resource(concat("CL_DIVISION_LEVEL_2_INECL_CODE_",replace(?INECLCode,"[^0-9]","_")),emergelModules)
+  
+  LET ?regionResource = resource(concat("CL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+
+  LET ?esLabel = setLangTag(?province, "es")
+  LET ?esaltLabel = setLangTag(?esalt, "es")
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?enaltLabel = setLangTag(?enalt, "en")
+
+  LET ?INECLPublisher = resource("STANDARDIZATION_ORGANIZATION_INECL",emergelModules)
+    
+
+CONSTRUCT {
+  
+  emergelModules:CLProvincesList a emergelModules:Country;
+                              rdfs:label "Provinces of Chile" ;
+                              skos:prefLabel "Provinces of Chile" ;
+                              rdfs:label "Provinces of Chile"@en ;
+                              skos:prefLabel "Provinces of Chile"@en ;                          
+                              rdfs:label "Provincias de Chile"@es ;
+                              skos:prefLabel "Provincias de Chile"@es .
+
+
+  emergelModules:CLProvincesINECLCodeList a emergelModules:Country;
+                                   rdfs:label "INE (Instituto Nacional de Estadísticas de Chile) codes for the provinces of Chile" ;
+                                   skos:prefLabel "INE (Instituto Nacional de Estadísticas de Chile) codes for the provinces of Chile" ;
+                                   rdfs:label "INE (Instituto Nacional de Estadísticas de Chile) codes for the provinces of Chile"@en ;
+                                   skos:prefLabel "INE (Instituto Nacional de Estadísticas de Chile) codes for the provinces of Chile"@en ;
+                                   rdfs:label "Códigos INE (Instituto Nacional de Estadísticas de Chile) de las provincias de Chile"@es ;
+                                   skos:prefLabel "Códigos INE (Instituto Nacional de Estadísticas de Chile) de las provincias de Chile"@es ;
+                                   dct:publisher ?INECLPublisher .                                
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ;
+                  skos:prefLabel ?enLabel ;
+                  skos:altLabel ?esaltLabel ;
+                  skos:altLabel ?enaltLabel ;
+                  skos:inScheme emergelModules:CLProvincesList;
+                  emergel:hasCode ?INECLprovinceCodeResource ;
+                  skos:broader ?regionResource .
+  
+  ?regionResource skos:narrower ?provinceResource .
+
+  ?INECLprovinceCodeResource a skos:Concept;
+                  rdfs:label ?INECLCode ;
+                  skos:prefLabel ?INECLCode ; 
+                  skos:inScheme emergelModules:CLProvincesINECLCodeList;
+                  emergel:codeOf ?provinceResource .
+}
