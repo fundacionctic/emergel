@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?enlabel,?frlabel,?iulabel,?Note,?frNote,?FIPSCode,?rulabel,?kllabel,?SGCCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?enlabel,?enaltlabel,?frlabel,?fraltlabel,?iulabel,?Note,?frNote,?FIPSCode,?rulabel,?kllabel,?SGCCode] IN horizontal 
     
   LET ?regionResource = resource(concat("CA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CADIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -27,6 +27,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?frLangLabel = setLangTag(?frlabel, "fr")
+  LET ?enaltLangLabel = setLangTag(?enaltlabel, "en")
+  LET ?fraltLangLabel = setLangTag(?fraltlabel, "fr")
   LET ?ruLangLabel = setLangTag(?rulabel, "ru")
   LET ?klLangLabel = setLangTag(?kllabel, "kl")
   LET ?NoteLabel = setLangTag(?Note,"en")
@@ -78,6 +80,8 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?frLangLabel ;
+                  skos:altLabel ?enaltLangLabel ;
+                  skos:altLabel ?fraltLangLabel ;
                   skos:inScheme emergelModules:CAProvinceList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
