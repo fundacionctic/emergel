@@ -134,8 +134,8 @@ LET ?itLangLabel = setLangTag(?it,"it")
 WHEN not matches(?ast,"") DO
 LET ?astLangLabel = setLangTag(?ast,"ast")
  ;
-WHEN not matches(?ga,"") DO
-LET ?gaLangLabel = setLangTag(?ga,"ga")
+WHEN not matches(?gl,"") DO
+LET ?glLangLabel = setLangTag(?gl,"gl")
  ;
 WHEN not matches(?eu,"") DO
 LET ?euLangLabel = setLangTag(?eu,"eu")
@@ -338,7 +338,7 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?portResource skos:prefLabel ?gaLangLabel  .
+  ?portResource skos:prefLabel ?glLangLabel  .
 }
 
 CONSTRUCT {
