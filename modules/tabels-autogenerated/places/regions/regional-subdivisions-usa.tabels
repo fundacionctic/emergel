@@ -23,6 +23,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?nahCountryLabel = setLangTag("Tlacetilīlli Tlahtohcāyōtl Ixachitlān", "nah")
       LET ?hawCountryLabel = setLangTag("‘Amelika Hui Pū ‘ia", "haw")
       LET ?papCountryLabel = setLangTag("Estadonan Uni di Merka", "pap")
+      LET ?iuCountryLabel = setLangTag("ᐊᒥᐊᓕᑲ", "iu")
 
   LET ?enLangLabel = setLangTag(?state, "en")
   LET ?ruLangLabel = setLangTag(?ru, "ru")
@@ -57,6 +58,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 ;
   WHEN not matches(?haw,"") DO
   LET ?hawLangLabel = setLangTag(?haw, "haw")
+;
+  WHEN not matches(?iu,"") DO
+  LET ?iuLangLabel = setLangTag(?iu, "iu")
 }
 
 CONSTRUCT {
@@ -121,6 +125,7 @@ CONSTRUCT {
               skos:prefLabel ?nvCountryLabel ;
               skos:prefLabel ?nahCountryLabel ;
               skos:prefLabel ?papCountryLabel ;
+              skos:prefLabel ?iuCountryLabel ;
               skos:prefLabel ?hawCountryLabel .
   
   ?stateCodeResource a skos:Concept;
@@ -158,4 +163,8 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?stateResource skos:prefLabel ?hawLangLabel .
+}
+
+CONSTRUCT {
+  ?stateResource skos:prefLabel ?iuLangLabel .
 }
