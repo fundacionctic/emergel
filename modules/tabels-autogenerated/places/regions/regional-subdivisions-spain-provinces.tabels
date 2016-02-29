@@ -13,13 +13,14 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?nuts2,?nuts3,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?note_en,?INECode,?ptlabel,?enlabel,?arlabel] IN horizontal 
+    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?nuts2,?nuts3,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?note_en,?INECode,?TGNCode,?ptlabel,?enlabel,?arlabel] IN horizontal 
     
   WHEN not matches (?provinceCode,"") do
   LET ?provinceResource = resource(concat("ES_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("ES_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("ES_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionINECodeResource = resource(concat("ES_DIVISION_LEVEL_2_INE_CODE_",replace(?INECode,"-","_")),emergelModules)
+  LET ?provinceINECodeResource = resource(concat("ES_DIVISION_LEVEL_2_INE_CODE_",replace(?INECode,"-","_")),emergelModules)
+  LET ?provinceTGNCodeResource = resource(concat("ES_DIVISION_LEVEL_2_TGN_CODE_",replace(?TGNCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLangLabel = setLangTag(?eslabel, "es")
     LET ?astLangLabel = setLangTag(?astlabel, "ast")
@@ -68,6 +69,8 @@ CONSTRUCT {
                                    skos:prefLabel "Codis ISO de les províncies d'Espanya"@ca ;
                                    rdfs:label "Códigos ISO de las provincias de España"@es ;
                                    skos:prefLabel "Códigos ISO de las provincias de España"@es ;
+                                   rdfs:label "Códigos ISO das provincias de España"@gl ;
+                                   skos:prefLabel "Códigos ISO das provincias de España"@gl ;
                                    dct:publisher ?ISOPublisher .
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
@@ -80,14 +83,22 @@ CONSTRUCT {
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
                                    dct:publisher ?EurostatPublisher .
 
-  emergelModules:ESRegionINECodeList a emergelModules:Country;
-                                   rdfs:label "INE codes for the autonomous communities of Spain"@en ;
-                                   skos:prefLabel "INE codes for the autonomous communities of Spain"@en ;
-                                   rdfs:label "Códigos INE de las comunidades autónomas de España"@es ;
-                                   skos:prefLabel "Códigos INE de las comunidades autónomas de España"@es ;
-                                   rdfs:label "Codis INE de les comunitats autònomes d'Espanya"@ca ;
-                                   skos:prefLabel "Codis INE de les comunitats autònomes d'Espanya"@ca ;
+  emergelModules:ESProvinceINECodeList a emergelModules:Country;
+                                   rdfs:label "INE codes for the provinces of Spain"@en ;
+                                   skos:prefLabel "INE codes for the provinces of Spain"@en ;
+                                   rdfs:label "Códigos INE de las provincias de España"@es ;
+                                   skos:prefLabel "Códigos INE de las provincias de España"@es ;
+                                   rdfs:label "Codis INE de les províncies d'Espanya"@ca ;
+                                   skos:prefLabel "Codis INE de les províncies d'Espanya"@ca ;
                                    dct:publisher ?INEESPublisher .
+
+  emergelModules:ESProvinceTGNCodeList a emergelModules:Country;
+                                   rdfs:label "TGN (Getty Thesaurus of Geographic Names) codes for the provinces of Spain"@en ;
+                                   skos:prefLabel "TGN (Getty Thesaurus of Geographic Names) codes for the provinces of Spain"@en ;
+                                   rdfs:label "Códigos TGN (Getty Thesaurus of Geographic Names) de las provincias de España"@es ;
+                                   skos:prefLabel "Códigos TGN (Getty Thesaurus of Geographic Names) de las provincias de España"@es ;
+                                   rdfs:label "Codis TGN (Getty Thesaurus of Geographic Names) de les províncies d'Espanya"@ca ;
+                                   skos:prefLabel "Codis TGN (Getty Thesaurus of Geographic Names) de les províncies  d'Espanya"@ca .
 }
 CONSTRUCT {
   ?provinceResource a skos:Concept;
@@ -106,7 +117,8 @@ CONSTRUCT {
                   skos:note ?note_enLang ;
                   skos:inScheme emergelModules:ESProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
-                  emergel:hasCode ?regionINECodeResource ;
+                  emergel:hasCode ?provinceINECodeResource ;
+                  emergel:hasCode ?provinceTGNCodeResource ;
                   skos:broader ?regionResource ;
                   // skos:broader ?ISOResource ;
                   emergel:hasCode ?nuts3Res .
@@ -129,10 +141,16 @@ CONSTRUCT {
                   skos:inScheme emergelModules:ESProvinceISOCodeList;
                   emergel:codeOf ?provinceResource .
 
-  ?regionINECodeResource a skos:Concept;
+  ?provinceINECodeResource a skos:Concept;
                   rdfs:label ?INECode ;
                   skos:prefLabel ?INECode ; 
-                  skos:inScheme emergelModules:ESRegionINECodeList;
+                  skos:inScheme emergelModules:ESProvinceINECodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?provinceTGNCodeResource a skos:Concept;
+                  rdfs:label ?TGNCode ;
+                  skos:prefLabel ?TGNCode ; 
+                  skos:inScheme emergelModules:ESProvinceTGNCodeList;
                   emergel:codeOf ?regionResource .
 }
  
