@@ -1,0 +1,68 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/countiesIR/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/countiesIR/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?provinceCode,?province,?faalt1label,?faalt2label,?falatlabel,?falabel] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("IR_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("IR_DIVISION_LEVEL_2_SCI_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("IR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?enLabel = setLangTag(?province, "en")
+  LET ?faLabel = setLangTag(?falabel, "fa")
+  LET ?falatLabel = setLangTag(?falatlabel, "fa-Latn")
+  LET ?faalt1Label = setLangTag(?faalt1label, "fa")
+  LET ?faalt2Label = setLangTag(?faalt2label, "fa")
+
+
+CONSTRUCT {
+  
+  emergelModules:IRCountyList a emergelModules:Country;
+                              rdfs:label "Counties of Iran" ;
+                              skos:prefLabel "Counties of Iran" ;
+                              rdfs:label "شهرستان‌های ایران"@fa ;
+                              skos:prefLabel "شهرستان‌های ایران"@fa ;
+                              rdfs:label "sẖhrstạn‌hạy ạyrạn"@fa-Latn ;
+                              skos:prefLabel "sẖhrstạn‌hạy ạyrạn"@fa-Latn ;
+                              rdfs:label "Counties of Iran"@en ;
+                              skos:prefLabel "Counties of Iran"@en .
+  
+  emergelModules:IRCountySCICodeList a emergelModules:Country;
+                                   rdfs:label "SCI (Statistical Centre of Iran) codes for the counties of Iran" ;
+                                   skos:prefLabel "SCI (Statistical Centre of Iran) codes for the counties of Iran" ;
+                                   rdfs:label "SCI (Statistical Centre of Iran) codes for the counties of Iran"@en ;
+                                   skos:prefLabel "SCI (Statistical Centre of Iran) codes for the counties of Iran"@en .
+}
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?faLabel ;
+                  skos:prefLabel ?falatLabel ;
+                  skos:altLabel ?faalt1Label ;
+                  skos:altLabel ?faalt2Label ;
+                  skos:inScheme emergelModules:IRCountyList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  skos:broader ?regionResource .
+                 // skos:broader ?ISOResource .
+  
+  // ?ISOResource skos:narrower ?provinceResource .
+
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:IRCountySCICodeList;
+                  emergel:codeOf ?provinceResource .
+}
