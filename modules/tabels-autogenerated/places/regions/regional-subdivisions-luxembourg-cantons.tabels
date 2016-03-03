@@ -1,0 +1,72 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/cantonsLUX/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/cantonsLUX/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?LAUCode,?canton,?de,?fr,?lb,?enalt] IN horizontal 
+    
+  LET ?cantonResource = resource(concat("LU_DIVISION_LEVEL_2_",replace(?LAUCode,"-","_")),emergelModules)
+  LET ?LAUCodeResource = resource(concat("LU_DIVISION_LEVEL_2_LAU_CODE_",?LAUCode),emergelModules)
+
+  LET ?regionResource = resource(concat("LU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+
+  LET ?enLabel = setLangTag(?canton, "en")
+  LET ?enLabel = setLangTag(?canton, "en")
+  LET ?frLabel = setLangTag(?fr, "fr")
+  LET ?lbLabel = setLangTag(?lb, "lb")
+  LET ?deLabel = setLangTag(?de, "de")
+  LET ?enaltLabel = setLangTag(?enalt, "en")
+
+CONSTRUCT {
+  
+  emergelModules:LUCantonList a emergelModules:Country;
+                              rdfs:label "Cantons of Luxembourg"@en ;
+                              skos:prefLabel "Cantons of Luxembourg"@en ;
+                              rdfs:label "Cantons of Luxembourg" ;
+                              skos:prefLabel "Cantons of Luxembourg" ;
+                              rdfs:label "Kantone im Großherzogtum Luxemburg"@de ;
+                              skos:prefLabel "Kantone im Großherzogtum Luxemburg"@de ;  
+                              rdfs:label "Kantonen zu Lëtzebuerg"@lb ;
+                              skos:prefLabel "Kantonen zu Lëtzebuerg"@lb ;                              
+                              rdfs:label "Cantons du Luxembourg"@fr ;
+                              skos:prefLabel "Cantons du Luxembourg"@fr .
+
+  emergelModules:LUCantonLAUCodeList a emergelModules:Country;
+                                   rdfs:label "LAU codes for the cantons of Luxembourg"@en ;
+                                   skos:prefLabel "LAU codes for the cantons of Luxembourg"@en ;
+                                   rdfs:label "LAU codes for the cantons of Luxembourg" ;
+                                   skos:prefLabel "LAU codes for the cantons of Luxembourg" ;
+                                   rdfs:label "Codes LAU des cantons du Luxembourg"@fr ;
+                                   skos:prefLabel "Codes LAU des cantons du Luxembourg"@fr .
+}
+
+
+CONSTRUCT {
+  ?cantonResource a skos:Concept;
+                  rdfs:label ?canton ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?frLabel ;
+                  skos:prefLabel ?deLabel ;
+                  skos:prefLabel ?lbLabel ;
+                  skos:altLabel ?enaltLabel ;
+                  skos:inScheme emergelModules:LUCantonList;
+                  emergel:hasCode ?LAUCodeResource ;
+                  skos:broader ?regionResource .
+  
+  ?regionResource skos:narrower ?cantonResource .
+
+  ?LAUCodeResource a skos:Concept;
+                  rdfs:label ?LAUCode ;
+                  skos:prefLabel ?LAUCode ; 
+                  skos:inScheme emergelModules:LUCantonLAUCodeList;
+                  emergel:codeOf ?cantonResource .
+}
