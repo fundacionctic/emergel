@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?provinceCode,?province,?faalt1label,?faalt2label,?falatlabel,?falabel] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?provinceCode,?province,?faalt1label,?faalt2label,?falatlabel,?falabel,?urlabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("IR_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("IR_DIVISION_LEVEL_2_SCI_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -20,9 +20,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?enLabel = setLangTag(?province, "en")
   LET ?faLabel = setLangTag(?falabel, "fa")
+  LET ?urLabel = setLangTag(?urlabel, "ur")
   LET ?falatLabel = setLangTag(?falatlabel, "fa-Latn")
-  LET ?faalt1Label = setLangTag(?faalt1label, "fa")
-  LET ?faalt2Label = setLangTag(?faalt2label, "fa")
+  LET ?faalt1Label = setLangTag(?faalt1label, "fa-Latn")
+  LET ?faalt2Label = setLangTag(?faalt2label, "fa-Latn")
 
 
 CONSTRUCT {
@@ -35,7 +36,9 @@ CONSTRUCT {
                               rdfs:label "sẖhrstạn‌hạy ạyrạn"@fa-Latn ;
                               skos:prefLabel "sẖhrstạn‌hạy ạyrạn"@fa-Latn ;
                               rdfs:label "Counties of Iran"@en ;
-                              skos:prefLabel "Counties of Iran"@en .
+                              skos:prefLabel "Counties of Iran"@en ;
+                              rdfs:label "شہرستان ہائے ایران"@ur ;
+                              skos:prefLabel "شہرستان ہائے ایران"@ur .
   
   emergelModules:IRCountySCICodeList a emergelModules:Country;
                                    rdfs:label "SCI (Statistical Centre of Iran) codes for the counties of Iran" ;
@@ -48,6 +51,7 @@ CONSTRUCT {
                   rdfs:label ?province ;
                   skos:prefLabel ?province ; 
                   skos:prefLabel ?faLabel ;
+                  skos:prefLabel ?urLabel ;
                   skos:prefLabel ?falatLabel ;
                   skos:altLabel ?faalt1Label ;
                   skos:altLabel ?faalt2Label ;
