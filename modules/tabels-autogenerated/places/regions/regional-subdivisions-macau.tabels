@@ -1,0 +1,87 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsMO/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsMO/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?FIPSCode,?region,?enalt,?pt,?zh,?zhlat,?hasc,?area] IN horizontal 
+    
+  LET ?regionResource = resource(concat("MO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("MO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("MO_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?ptLabel = setLangTag(?pt, "pt")
+  LET ?enaltLabel = setLangTag(?enalt, "en")
+  LET ?zhLabel = setLangTag(?zh, "zh")
+  LET ?zhlatLabel = setLangTag(?zhlat, "zh-Latn")
+    
+
+CONSTRUCT {
+  
+  emergelModules:MODistrictList a emergelModules:Country;
+                              rdfs:label "Districts of Macau" ;
+                              skos:prefLabel "Districts of Macau" ;
+                              rdfs:label "Districts of Macau"@en ;
+                              skos:prefLabel "Districts of Macau"@en ;
+                              rdfs:label "Concelhos de Macau"@pt ;
+                              skos:prefLabel "Concelhos de Macau"@pt .
+  
+  emergelModules:MODistrictISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the districts of Macau" ;
+                                   skos:prefLabel "ISO codes for the districts of Macau" ;
+                                   rdfs:label "ISO codes for the districts of Macau"@en ;
+                                   skos:prefLabel "ISO codes for the districts of Macau"@en ;
+                                   rdfs:label "Códigos ISO dos concelhos de Macau"@pt ;
+                                   skos:prefLabel "Códigos ISO dos concelhos de Macau"@pt ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:MORegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the districts of Macau" ;
+                                   skos:prefLabel "FIPS codes for the districts of Macau" ;
+                                   rdfs:label "FIPS codes for the districts of Macau"@en ;
+                                   skos:prefLabel "FIPS codes for the districts of Macau"@en ;
+                                   rdfs:label "Códigos FIPS dos concelhos de Macau"@pt ;
+                                   skos:prefLabel "Códigos FIPS dos concelhos de Macau"@pt ;
+                                   dct:publisher ?FIPSPublisher .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?zhLabel ; 
+                  skos:prefLabel ?zhlatLabel ; 
+                  skos:altLabel ?enaltLabel ; 
+                  skos:inScheme emergelModules:MODistrictList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:broader ?ISOResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:MORegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:MODistrictISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
