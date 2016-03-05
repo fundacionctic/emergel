@@ -44,7 +44,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?notequLabel = setLangTag(?notequ,"qu")
 
 {
-WHEN not matches(?esalt1, "en") DO
+WHEN not matches(?esalt1, "es") DO
   LET ?esalt1Label = setLangTag(?esalt1, "es")
 ;
 WHEN not matches(?enalt, "en") DO
