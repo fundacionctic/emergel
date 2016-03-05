@@ -12,14 +12,16 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?sqaltlabel,?el_label,?elaltlabel,?mklabel,?FIPSCode,?enlabel,?itlabel,?srlabel,?shlabel,?hrlabel] IN horizontal 
+    MATCH [?regionCode,?INSTATCode,?region,?ISOCode,?sqaltlabel,?el_label,?elaltlabel,?mklabel,?FIPSCode,?enlabel,?itlabel,?srlabel,?shlabel,?hrlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("AL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("AL_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionINSTATCodeResource = resource(concat("AL_DIVISION_LEVEL_1_INSTAT_CODE_",replace(?INSTATCode,"-","_")),emergelModules)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?INSTATPublisher = resource("STANDARDIZATION_ORGANIZATION_INSTAT",emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
         LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
@@ -75,7 +77,17 @@ CONSTRUCT {
                                    rdfs:label "Kodet FIPS - Qarqet e Shqipërisë"@sq ;
                                    skos:prefLabel "Kodet FIPS - Qarqet e Shqipërisë"@sq ;
                                    dct:publisher ?FIPSPublisher .
+
+  emergelModules:ALRegionINSTATCodeList a emergelModules:Country;
+                                   rdfs:label "INSTAT (Institute of Statistics of Albania) codes for the counties of Albania" ;
+                                   skos:prefLabel "INSTAT (Institute of Statistics of Albania) codes for the counties of Albania" ;
+                                   rdfs:label "INSTAT (Institute of Statistics of Albania) codes for the counties of Albania"@en ;
+                                   skos:prefLabel "INSTAT (Institute of Statistics of Albania) codes for the counties of Albania"@en ;
+                                   rdfs:label "Kodet INSTAT (Instituti i Statistikave) - Qarqet e Shqipërisë"@sq ;
+                                   skos:prefLabel "Kodet INSTAT (Instituti i Statistikave) - Qarqet e Shqipërisë"@sq ;
+                                   dct:publisher ?INSTATPublisher .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -93,6 +105,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:ALRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionINSTATCodeResource ;
                   skos:broader ?ISOResource .
 
   ?ISOResource skos:narrower ?regionResource ;
@@ -109,5 +122,11 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:ALRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionINSTATCodeResource a skos:Concept;
+                  rdfs:label ?INSTATCode ;
+                  skos:prefLabel ?INSTATCode ; 
+                  skos:inScheme emergelModules:ALRegionINSTATCodeList;
                   emergel:codeOf ?regionResource .
 }
