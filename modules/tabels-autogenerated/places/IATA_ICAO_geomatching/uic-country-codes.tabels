@@ -12,9 +12,8 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?UICcode,?country] IN horizontal 
+    MATCH [?ISOCode,?UICcode] IN horizontal 
     LET ?ISOResource = resource(?ISOCode,euCountry)
-    WHEN not matches(?UICcode,"") DO
     LET ?UICCodeResource = resource(concat("UIC_COUNTRY_CODE_",?UICcode),emergelModules)
     LET ?UICPublisher = resource("STANDARDIZATION_ORGANIZATION_UIC",emergelModules)
    
