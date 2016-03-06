@@ -20,6 +20,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?bgLabel = setLangTag(?province, "bg")
   LET ?bglatLabel = setLangTag(?bglatlabel, "bg")
+  LET ?bglat1Label = setLangTag(?bglat1label, "bg")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?roLabel = setLangTag(?rolabel, "ro")
 
@@ -60,6 +61,7 @@ CONSTRUCT {
                   skos:prefLabel ?province ; 
                   skos:prefLabel ?bgLabel ;
                   skos:prefLabel ?bglatLabel ;
+                  skos:altLabel ?bglat1Label ;
                   skos:prefLabel ?roLabel ;
                   skos:prefLabel ?enLabel ;
                   skos:inScheme emergelModules:BGDistrictList;
