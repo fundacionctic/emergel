@@ -1,0 +1,79 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/municipalitiesBG/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/municipalitiesBG/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?regionNSICode,?provinceCode,?bglatlabel,?province,?enlabel,?rolabel,?area,?pop2001,?pop2011,?pop2012] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("BG_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("BG_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("BG_DIVISION_LEVEL_1_BG_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?bgLabel = setLangTag(?province, "bg")
+  LET ?bglatLabel = setLangTag(?bglatlabel, "bg")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?roLabel = setLangTag(?rolabel, "ro")
+
+  LET ?NSIBGPublisher = resource("STANDARDIZATION_ORGANIZATION_NSIBG",emergelModules)
+    
+
+CONSTRUCT {
+  
+  emergelModules:BGDistrictList a emergelModules:Country;
+                              rdfs:label "Municipalities of Bulgaria" ;
+                              skos:prefLabel "Municipalities of Bulgaria" ;
+                              rdfs:label "Municipalities of Bulgaria"@en ;
+                              skos:prefLabel "Municipalities of Bulgaria"@en ;
+                              rdfs:label "Comunele Bulgariei"@ro ;
+                              skos:prefLabel "Comunele Bulgariei"@ro ;
+                              rdfs:label "Общини в България"@bg ;
+                              skos:prefLabel "Общини в България"@bg ;
+                              rdfs:label "Obštini v Bălgarija"@bg-Latn ;
+                              skos:prefLabel "Obštini v Bălgarija"@bg-Latn ;
+                              rdfs:label "Општини на Бугарија"@mk ;
+                              skos:prefLabel "Општини на Бугарија"@mk ;
+                              rdfs:label "Општине Бугарске"@sr ;
+                              skos:prefLabel "Општине Бугарске"@sr ;
+                              rdfs:label "Opštine Bugarske"@sh ;
+                              skos:prefLabel "Opštine Bugarske"@sh .
+  
+  emergelModules:BGDistrictISOCodeList a emergelModules:Country;
+                                   rdfs:label "NSI (Bulgaria's National Statistics Institute) codes for the municipalities of Bulgaria" ;
+                                   skos:prefLabel "NSI (Bulgaria's National Statistics Institute) codes for the municipalities of Bulgaria" ;
+                                   rdfs:label "NSI (Bulgaria's National Statistics Institute) codes for the municipalities of Bulgaria"@en ;
+                                   skos:prefLabel "NSI (Bulgaria's National Statistics Institute) codes for the municipalities of Bulgaria"@en ;
+                                   dct:publisher ?NSIBGPublisher .
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?bgLabel ;
+                  skos:prefLabel ?bglatLabel ;
+                  skos:prefLabel ?roLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:inScheme emergelModules:BGDistrictList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  skos:broader ?regionResource .
+                 // skos:broader ?ISOResource .
+  
+  // ?ISOResource skos:narrower ?provinceResource .
+
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:BGDistrictISOCodeList;
+                  emergel:codeOf ?provinceResource .
+}
