@@ -1,0 +1,58 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/NZregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/NZregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?ISOCode,?region,?mi] IN horizontal 
+
+  LET ?regionResource = resource(concat("NZ_DIVISION_LEVEL_1_",replace(?regionCode,"[^a-zA-Z0-9]","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("NZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    LET ?enLangLabel = setLangTag(?region, "en")
+    LET ?miLangLabel = setLangTag(?mi, "mi")
+    
+
+CONSTRUCT {
+  
+  emergelModules:NZRegionList a emergelModules:Country;
+                              rdfs:label "Islands of New Zealand" ;
+                              skos:prefLabel "Islands of New Zealand" ;
+                              rdfs:label "Islands of New Zealand"@en ;
+                              skos:prefLabel "Islands of New Zealand"@en .
+  
+  emergelModules:NZRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the islands of New Zealand" ;
+                                   skos:prefLabel "ISO codes for the islands of New Zealand" ;
+                                   rdfs:label "ISO codes for the islands of New Zealand"@en ;
+                                   skos:prefLabel "ISO codes for the islands of New Zealand"@en .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?enLangLabel ; 
+                  skos:prefLabel ?miLangLabel ;
+                  skos:inScheme emergelModules:NZRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:NZRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
+ 
