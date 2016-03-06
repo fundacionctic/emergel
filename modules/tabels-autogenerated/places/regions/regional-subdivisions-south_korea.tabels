@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?region, ?kolabel1, ?kolabel2 , ?kolabel3, ?en, ?zh, ?ru, ?ja, ?ennote, ?runote, ?ISOCode, ?FIPSCode] IN horizontal 
+    MATCH [?regionCode, ?region, ?kolabel1, ?kolabel2 , ?kolabel3, ?en, ?zh, ?ru, ?ja, ?ennote, ?runote, ?ISOCode, ?FIPSCode, ?KOSTATCode] IN horizontal 
     
   LET ?regionResource = resource(concat("KR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("KR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("KR_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionKOSTATCodeResource = resource(concat("KR_DIVISION_LEVEL_1_KOSTAT_CODE_",replace(?KOSTATCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   /*name of the country in local languages*/
   LET ?koCountryLabel = setLangTag("대한민국", "ko")
@@ -67,6 +68,14 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the provinces of South Korea"@en ;
                                    rdfs:label "대한민국의 행정 구역: 식별 부호 FIPS"@ko ;
                                    skos:prefLabel "대한민국의 행정 구역: 식별 부호 FIPS"@ko .
+
+  emergelModules:KRProvinceKOSTATCodeList a emergelModules:Country;
+                                   rdfs:label "KOSTAT (National Statistical Office, Rep. of Korea) codes for the provinces of South Korea" ;
+                                   skos:prefLabel "KOSTAT (National Statistical Office, Rep. of Korea) codes for the provinces of South Korea" ;
+                                   rdfs:label "KOSTAT (National Statistical Office, Rep. of Korea) codes for the provinces of South Korea"@en ;
+                                   skos:prefLabel "KOSTAT (National Statistical Office, Rep. of Korea) codes for the provinces of South Korea"@en ;
+                                   rdfs:label "대한민국의 행정 구역: 식별 부호 KOSTAT"@ko ;
+                                   skos:prefLabel "대한민국의 행정 구역: 식별 부호 KOSTAT"@ko .
   
  
 }
@@ -86,6 +95,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:KRProvinceList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionKOSTATCodeResource ;
                   skos:broader ?ISOResource .
 
   
@@ -104,5 +114,11 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:KRProvinceFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionKOSTATCodeResource a skos:Concept;
+                  rdfs:label ?KOSTATCode ;
+                  skos:prefLabel ?KOSTATCode ; 
+                  skos:inScheme emergelModules:KRProvinceKOSTATCodeList;
                   emergel:codeOf ?regionResource .
 }
