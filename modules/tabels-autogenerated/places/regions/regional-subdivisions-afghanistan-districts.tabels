@@ -48,11 +48,11 @@ CONSTRUCT {
                               rdfs:label "ولسوالی‌های افغانستان"@prs ;
                               skos:prefLabel "ولسوالی‌های افغانستان"@prs .
   
-  emergelModules:AFDistrictMINCodeList a emergelModules:Country;
-                                   rdfs:label "CSO codes for the districts of Afghanistan" ;
-                                   skos:prefLabel "CSO codes for the districts of Afghanistan" ;
-                                   rdfs:label "CSO codes for the districts of Afghanistan"@en ;
-                                   skos:prefLabel "CSO codes for the districts of Afghanistan"@en .
+  emergelModules:AFDistrictCSOCodeList a emergelModules:Country;
+                                   rdfs:label "CSO (Islamic Republic of Afghanistan's Central Statistics Office) codes for the districts of Afghanistan" ;
+                                   skos:prefLabel "CSO (Islamic Republic of Afghanistan's Central Statistics Office)  codes for the districts of Afghanistan" ;
+                                   rdfs:label "CSO (Islamic Republic of Afghanistan's Central Statistics Office)  codes for the districts of Afghanistan"@en ;
+                                   skos:prefLabel "CSO (Islamic Republic of Afghanistan's Central Statistics Office)  codes for the districts of Afghanistan"@en .
 }
 CONSTRUCT {
   ?provinceResource a skos:Concept;
