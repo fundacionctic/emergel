@@ -20,7 +20,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?enLabel = setLangTag(?province, "en")
   LET ?miLabel = setLangTag(?milabel, "mi")
-  LET ?ennoteLabel = setLangTag(?ennotelabel, "en")
+  LET ?ennoteLabel = setLangTag(?ennote, "en")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
     
