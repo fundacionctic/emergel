@@ -1,0 +1,102 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/XKregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/XKregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/kazakhstan/provinces/symbols/>
+
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+  WHEN not matches(?rowId,"") DO
+    MATCH [?ISOCode, ?regionCode, ?region, ?sr, ?srlat, ?sh, ?bs, ?hr, ?en, ?rmy, ?tr, ?ennote, ?sqnote, ?srnote, ?srlatnote, ?bsnote, ?hrnote, ?rmynote, ?trnote] IN horizontal 
+      
+    LET ?regionResource = resource(concat("XK_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?regionCodeResource = resource(concat("XK_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    
+    LET ?sqLabel = setLangTag(?region, "sq")
+    LET ?srLangLabel = setLangTag(?sr, "sr")
+    LET ?enLangLabel = setLangTag(?en, "en")
+    LET ?srlatLangLabel = setLangTag(?srlat, "sr-Latn")
+    LET ?bsLangLabel = setLangTag(?bs, "bs")
+    LET ?hrLangLabel = setLangTag(?hr, "hr")
+    LET ?noteenLang = setLangTag(?ennote, "en")
+    LET ?notesqLang = setLangTag(?sqnote, "sq")
+    LET ?notesrLang = setLangTag(?srnote, "sr")
+    LET ?notebsLang = setLangTag(?bsnote, "bs")
+    LET ?notehrLang = setLangTag(?hrnote, "hr")
+    LET ?notetrLang = setLangTag(?trnote, "tr")
+    LET ?notermyLang = setLangTag(?rmynote, "rmy")
+    LET ?notesrlatLang = setLangTag(?srlatnote, "sr-Latn")
+    
+    {
+    WHEN not matches(?rmy,"") DO
+    LET ?rmyLabel = setLangTag(?rmy, "rmy")
+     ;
+    WHEN not matches(?tr,"") DO
+    LET ?trLabel = setLangTag(?tr, "tr")
+    }
+
+CONSTRUCT {
+  
+  emergelModules:XKProvinceLevelDivisionList a emergelModules:Country;
+                              rdfs:label "Municipalities of Kosovo" ;
+                              skos:prefLabel "Municipalities of Kosovo" ;
+                              rdfs:label "Municipalities of Kosovo"@en ;
+                              skos:prefLabel "Municipalities of Kosovo"@en .
+  
+  emergelModules:XKProvinceLevelDivisionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the municipalities of Kosovo"@en ;
+                                   skos:prefLabel "ISO codes for the municipalities of Kosovo"@en .
+  
+  emergelModules:XKProvinceLevelDivisionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the municipalities of Kosovo"@en ;
+                                   skos:prefLabel "FIPS codes for the municipalities of Kosovo"@en .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?sqLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?srLangLabel ;
+                  skos:prefLabel ?srlatLangLabel ;
+                  skos:prefLabel ?bsLangLabel ;
+                  skos:prefLabel ?hrLangLabel ;
+                  skos:note ?noteenLang;
+                  skos:note ?notesqLang;
+                  skos:note ?notesrLang;
+                  skos:note ?notebsLang;
+                  skos:note ?notehrLang;
+                  skos:note ?notetrLang;
+                  skos:note ?notermyLang;
+                  skos:note ?notesrlatLang;
+                  skos:inScheme emergelModules:XKProvinceLevelDivisionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?ISOResource .
+    
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:XKProvinceLevelDivisionISOCodeList ;
+                  emergel:codeOf ?regionResource .
+                     
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?rmyLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?trLabel  .
+}
