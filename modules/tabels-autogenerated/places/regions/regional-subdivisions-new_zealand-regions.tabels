@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?sqaltlabel,?ellabel,?mklabel,?enlabel,?srlabel,?shlabel] IN horizontal 
+    MATCH [?provinceCode,?province,?milabel,?ennote,?regionCode] IN horizontal 
     
   LET ?provinceResource = resource(concat("NZ_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("NZ_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -20,6 +20,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?enLabel = setLangTag(?province, "en")
   LET ?miLabel = setLangTag(?milabel, "mi")
+  LET ?ennoteLabel = setLangTag(?ennotelabel, "en")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
     
@@ -27,18 +28,18 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:NZDistrictList a emergelModules:Country;
-                              rdfs:label "Regional councils, unitary authorities and special island authorities of New Zealand" ;
-                              skos:prefLabel "Regional councils, unitary authorities and special island authorities of New Zealand" ;
-                              rdfs:label "Regional councils, unitary authorities and special island authorities of New Zealand"@en ;
-                              skos:prefLabel "Regional councils, unitary authorities and special island authorities of New Zealand"@en ;
+                              rdfs:label "Regional councils and unitary authorities of New Zealand" ;
+                              skos:prefLabel "Regional councils and unitary authorities of New Zealand" ;
+                              rdfs:label "Regional councils and unitary authorities of New Zealand"@en ;
+                              skos:prefLabel "Regional councils and unitary authorities of New Zealand"@en ;
                               rdfs:label "Ngā Takiwā o Aotearoa"@mi ;
                               skos:prefLabel "Ngā Takiwā o Aotearoa"@mi .
   
   emergelModules:NZDistrictISOCodeList a emergelModules:Country;
-                                   rdfs:label "ISO codes for the regional councils, unitary authorities and special island authorities of New Zealand" ;
-                                   skos:prefLabel "ISO codes for the regional councils, unitary authorities and special island authorities of New Zealand" ;
-                                   rdfs:label "ISO codes for the regional councils, unitary authorities and special island authorities of New Zealand"@en ;
-                                   skos:prefLabel "ISO codes for the regional councils, unitary authorities and special island authorities of New Zealand"@en ;
+                                   rdfs:label "ISO codes for the regional councils and the unitary authorities of New Zealand" ;
+                                   skos:prefLabel "ISO codes for the regional councils and the unitary authorities of New Zealand" ;
+                                   rdfs:label "ISO codes for the regional councils and the unitary authorities of New Zealand"@en ;
+                                   skos:prefLabel "ISO codes for the regional councils and the unitary authorities of New Zealand"@en ;
                                    dct:publisher ?ISOPublisher .
 }
 
@@ -48,6 +49,7 @@ CONSTRUCT {
                   skos:prefLabel ?province ; 
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?miLabel ;
+                  skos:note ?ennoteLabel ;
                   skos:inScheme emergelModules:NZDistrictList;
                   emergel:hasCode ?provinceCodeResource ;
                   skos:broader ?regionResource .
