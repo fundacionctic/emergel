@@ -43,6 +43,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?zuLangLabel = setLangTag(?zu, "zu")
   LET ?ptLangLabel = setLangTag(?pt, "pt")
 
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
 WHEN not matches(?ss, "ss") do
 LET ?ssLangLabel = setLangTag(?ss, "ss")
 
@@ -78,7 +81,8 @@ CONSTRUCT {
                                    rdfs:label "Uluhlu lweendawo eMzantsi Afrika - ISO 3166-2:ZA"@xh ;
                                    skos:prefLabel "Uluhlu lweendawo eMzantsi Afrika - ISO 3166-2:ZA"@xh ;
                                    rdfs:label "Provinsies van Suid-Afrika - ISO 3166-2:ZA"@af ;
-                                   skos:prefLabel "Provinsies van Suid-Afrika - ISO 3166-2:ZA"@af .
+                                   skos:prefLabel "Provinsies van Suid-Afrika - ISO 3166-2:ZA"@af ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:ZAProvinceFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the provinces of South Africa" ;
@@ -94,7 +98,8 @@ CONSTRUCT {
                                    rdfs:label "Uluhlu lweendawo eMzantsi Afrika - FIPS"@xh ;
                                    skos:prefLabel "Uluhlu lweendawo eMzantsi Afrika - FIPS"@xh ;
                                    rdfs:label "Provinsies van Suid-Afrika - FIPS"@af ;
-                                   skos:prefLabel "Provinsies van Suid-Afrika - FIPS"@af .
+                                   skos:prefLabel "Provinsies van Suid-Afrika - FIPS"@af ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:ZAProvinceCSSCodeList a emergelModules:Country;
                                    rdfs:label "Codes from the Central Statistical Service of South Africa (CSS) for the provinces of South Africa" ;

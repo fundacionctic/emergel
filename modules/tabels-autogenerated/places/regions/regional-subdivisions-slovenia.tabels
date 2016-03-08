@@ -44,6 +44,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nuts2Res = resource(?nuts2, nuts)
   LET ?nuts3Res = resource(?regionCode, nuts)
 
+LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
+
 CONSTRUCT {
   
   emergelModules:SIStatisticalRegionsList a emergelModules:Country;
@@ -73,15 +75,18 @@ CONSTRUCT {
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 
 }
 

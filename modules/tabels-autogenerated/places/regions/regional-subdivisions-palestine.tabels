@@ -26,6 +26,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?heLanglabel1 = setLangTag(?helabel1, "he")
   LET ?arLanglabel = setLangTag(?arlabel, "ar")
   LET ?arlatLanglabel = setLangTag(?arlatlabel, "ar-Latn")
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
 
 {
   WHEN matches(?westbank, "yes") DO
@@ -59,7 +60,8 @@ CONSTRUCT {
                                    rdfs:label "ISO 3166-2:PS - נפות הרשות הפלסטינית"@he ;
                                    skos:prefLabel "ISO 3166-2:PS - נפות הרשות הפלסטינית"@he ;
                                    rdfs:label "ISO 3166-2:PS - `mxhafz'at alslt'ah alut'niah alflst'iniah`"@ar-Latn ;
-                                   skos:prefLabel "ISO 3166-2:PS - `mxhafz'at alslt'ah alut'niah alflst'iniah`"@ar-Latn .
+                                   skos:prefLabel "ISO 3166-2:PS - `mxhafz'at alslt'ah alut'niah alflst'iniah`"@ar-Latn ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:PSWestBankRegionList a emergelModules:Country;
                               rdfs:label "Districts of Palestine within the West Bank territory" ;

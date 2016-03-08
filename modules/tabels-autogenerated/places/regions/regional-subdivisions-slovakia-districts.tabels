@@ -25,7 +25,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ukLabel = setLangTag(?uk, "uk")
   LET ?rueLabel = setLangTag(?rue, "rue")
   LET ?huLabel = setLangTag(?hu, "hu")
-
+LET ?INEESPublisher = resource("STANDARDIZATION_ORGANIZATION_INEES",emergelModules)
 
 CONSTRUCT {
   
@@ -55,7 +55,8 @@ CONSTRUCT {
                                    rdfs:label "Kódy LAU-1: Okresy na Slovensku"@sk ;
                                    skos:prefLabel "Kódy LAU-1: Okresy na Slovensku"@sk ;
                                    rdfs:label "Szlovák forgalmi rendszámok: járások kódjai"@hu ;
-                                   skos:prefLabel "Szlovák forgalmi rendszámok: járások kódjai"@hu .
+                                   skos:prefLabel "Szlovák forgalmi rendszámok: járások kódjai"@hu ;
+                                   dct:publisher ?INEESPublisher .
 
   emergelModules:SKDistrictCARPLATECodeList a emergelModules:Country;
                                    rdfs:label "Car plate district codes of Slovakia" ;

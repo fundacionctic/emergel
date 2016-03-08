@@ -34,6 +34,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?note_esLang = setLangTag(?note_es, "es")
   LET ?note_ptLang = setLangTag(?note_pt, "pt")
   LET ?note_mwlLang = setLangTag(?note_mwl, "mwl")
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?INEPTPublisher = resource("STANDARDIZATION_ORGANIZATION_INEPT",emergelModules)
     
 
 CONSTRUCT {
@@ -56,7 +59,8 @@ CONSTRUCT {
                                    rdfs:label "Códigos ISO de los distritos y regiones portuguesas"@es ;
                                    skos:prefLabel "Códigos ISO de los distritos y regiones portuguesas"@es ;
                                    rdfs:label "Códigos ISO de ls çtritos e regiones pertuesas"@mwl ;
-                                   skos:prefLabel "Códigos ISO de ls çtritos e regiones pertuesas"@mwl .
+                                   skos:prefLabel "Códigos ISO de ls çtritos e regiones pertuesas"@mwl ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:PTRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the districts and regions of Portugal"@en ;
@@ -66,7 +70,8 @@ CONSTRUCT {
                                    rdfs:label "Códigos FIPS de los distritos y regiones portuguesas"@es ;
                                    skos:prefLabel "Códigos FIPS de los distritos y regiones portuguesas"@es ;
                                    rdfs:label "Códigos FIPS de ls çtritos e regiones pertuesas"@mwl ;
-                                   skos:prefLabel "Códigos FIPS de ls çtritos e regiones pertuesas"@mwl .
+                                   skos:prefLabel "Códigos FIPS de ls çtritos e regiones pertuesas"@mwl ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:PTRegionINEptCodeList a emergelModules:Country;
                                    rdfs:label "INE (Instituto Nacional de Estatística de Portugal) codes for the districts and regions of Portugal"@en ;
@@ -76,7 +81,8 @@ CONSTRUCT {
                                    rdfs:label "Códigos INE (Instituto Nacional de Estatística de Portugal) de los distritos y regiones portuguesas"@es ;
                                    skos:prefLabel "Códigos INE (Instituto Nacional de Estatística de Portugal) de los distritos y regiones portuguesas"@es ;
                                    rdfs:label "Códigos INE (Instituto Nacional de Estatística de Portugal) de ls çtritos e regiones pertuesas"@mwl ;
-                                   skos:prefLabel "Códigos INE (Instituto Nacional de Estatística de Portugal) de ls çtritos e regiones pertuesas"@mwl .
+                                   skos:prefLabel "Códigos INE (Instituto Nacional de Estatística de Portugal) de ls çtritos e regiones pertuesas"@mwl ;
+                                   dct:publisher ?INEPTPublisher .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;

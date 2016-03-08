@@ -34,6 +34,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enNoteLabel = setLangTag(?ennote, "en")
   LET ?ruNoteLabel = setLangTag(?runote, "ru")
   LET ?jaNoteLabel = setLangTag(?janote, "ja")
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   
     
 
@@ -59,7 +61,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the provinces of North Korea"@en ;
                                    skos:prefLabel "ISO codes for the provinces of North Korea"@en ;
                                    rdfs:label "조선민주주의인민공화국의 행정 구역: 식별 부호 ISO 3166-2:KP"@ko ;
-                                   skos:prefLabel "조선민주주의인민공화국의 행정 구역: 식별 부호 ISO 3166-2:KP"@ko .
+                                   skos:prefLabel "조선민주주의인민공화국의 행정 구역: 식별 부호 ISO 3166-2:KP"@ko ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:KPProvinceFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the provinces of North Korea" ;
@@ -67,7 +70,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the provinces of North Korea"@en ;
                                    skos:prefLabel "FIPS codes for the provinces of North Korea"@en ;
                                    rdfs:label "조선민주주의인민공화국의 행정 구역: 식별 부호 FIPS"@ko ;
-                                   skos:prefLabel "조선민주주의인민공화국의 행정 구역: 식별 부호 FIPS"@ko .
+                                   skos:prefLabel "조선민주주의인민공화국의 행정 구역: 식별 부호 FIPS"@ko ;
+                                   dct:publisher ?FIPSPublisher .
   
  
 }

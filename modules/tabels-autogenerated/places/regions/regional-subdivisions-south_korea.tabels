@@ -34,6 +34,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?zhLangLabel = setLangTag(?zh, "zh")
   LET ?enNoteLabel = setLangTag(?ennote, "en")
   LET ?ruNoteLabel = setLangTag(?runote, "ru")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   
     
 
@@ -59,7 +62,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the provinces of South Korea"@en ;
                                    skos:prefLabel "ISO codes for the provinces of South Korea"@en ;
                                    rdfs:label "대한민국의 행정 구역: 식별 부호 ISO 3166-2:KP"@ko ;
-                                   skos:prefLabel "대한민국의 행정 구역: 식별 부호 ISO 3166-2:KP"@ko .
+                                   skos:prefLabel "대한민국의 행정 구역: 식별 부호 ISO 3166-2:KP"@ko ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:KRProvinceFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the provinces of South Korea" ;
@@ -67,7 +71,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the provinces of South Korea"@en ;
                                    skos:prefLabel "FIPS codes for the provinces of South Korea"@en ;
                                    rdfs:label "대한민국의 행정 구역: 식별 부호 FIPS"@ko ;
-                                   skos:prefLabel "대한민국의 행정 구역: 식별 부호 FIPS"@ko .
+                                   skos:prefLabel "대한민국의 행정 구역: 식별 부호 FIPS"@ko ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:KRProvinceKOSTATCodeList a emergelModules:Country;
                                    rdfs:label "KOSTAT (National Statistical Office, Rep. of Korea) codes for the provinces of South Korea" ;

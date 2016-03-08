@@ -44,6 +44,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?hrNoteLangLabel = setLangTag(?hrnote, "hr")
   LET ?huNoteLangLabel = setLangTag(?hunote, "hu")
   LET ?mkNoteLangLabel = setLangTag(?mknote, "mk")
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
 
   LET ?nuts1Res = resource(?nuts1, nuts)
 
@@ -111,7 +113,8 @@ CONSTRUCT {
                                    rdfs:label "Kódy ISO 3166-2:RS - Obvody Srbska"@sk ;
                                    skos:prefLabel "Kódy ISO 3166-2:RS - Obvody Srbska"@sk ;
                                    rdfs:label "ISO 3166-2:RS - Rrethet e Serbisë"@sq ;
-                                   skos:prefLabel "ISO 3166-2:RS - Rrethet e Serbisë"@sq .
+                                   skos:prefLabel "ISO 3166-2:RS - Rrethet e Serbisë"@sq ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;

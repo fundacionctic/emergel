@@ -23,6 +23,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ennoteLabel = setLangTag(?ennote, "en")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
 
   WHEN NOT MATCHES (?FIPSCode,"") DO
   LET ?provinceFIPSCodeResource = resource(concat("NZ_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
@@ -44,6 +46,13 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the regional councils and the unitary authorities of New Zealand"@en ;
                                    skos:prefLabel "ISO codes for the regional councils and the unitary authorities of New Zealand"@en ;
                                    dct:publisher ?ISOPublisher .
+
+  emergelModules:NZDistrictFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regional councils and the unitary authorities of New Zealand" ;
+                                   skos:prefLabel "FIPS codes for the regional councils and the unitary authorities of New Zealand" ;
+                                   rdfs:label "FIPS codes for the regional councils and the unitary authorities of New Zealand"@en ;
+                                   skos:prefLabel "FIPS codes for the regional councils and the unitary authorities of New Zealand"@en ;
+                                   dct:publisher ?FIPSPublisher .
 }
 
 CONSTRUCT {

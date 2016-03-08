@@ -22,6 +22,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?miCountryLabel = setLangTag("Aotearoa", "mi")
     LET ?enLangLabel = setLangTag(?region, "en")
     LET ?miLangLabel = setLangTag(?mi, "mi")
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
 
  WHEN NOT MATCHES (?FIPSCode,"") DO
   LET ?regionFIPSCodeResource = resource(concat("NZ_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
@@ -38,7 +40,15 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the islands of New Zealand" ;
                                    skos:prefLabel "ISO codes for the islands of New Zealand" ;
                                    rdfs:label "ISO codes for the islands of New Zealand"@en ;
-                                   skos:prefLabel "ISO codes for the islands of New Zealand"@en .
+                                   skos:prefLabel "ISO codes for the islands of New Zealand"@en ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:NZRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the islands of New Zealand" ;
+                                   skos:prefLabel "FIPS codes for the islands of New Zealand" ;
+                                   rdfs:label "FIPS codes for the islands of New Zealand"@en ;
+                                   skos:prefLabel "FIPS codes for the islands of New Zealand"@en ;
+                                   dct:publisher ?FIPSPublisher .
 }
 
 CONSTRUCT {

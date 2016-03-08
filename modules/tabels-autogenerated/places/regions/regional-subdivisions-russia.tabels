@@ -64,6 +64,10 @@ FOR ?rowId IN rows FILTER and(get-row(?rowId),not matches(?rowId,""))
   LET ?jaLangLabel = setLangTag(?ja, "ja")
   LET ?vepLangLabel = setLangTag(?vep, "vep")
   LET ?ennoteLangLabel = setLangTag(?ennote, "en")
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?OKATOPublisher = resource("STANDARDIZATION_ORGANIZATION_OKATO",emergelModules)
+  LET ?OKTMOPublisher = resource("STANDARDIZATION_ORGANIZATION_OKTMO",emergelModules)
   
   
   {
@@ -229,7 +233,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the Russian Federal subjects"@en ;
                                    skos:prefLabel "ISO codes for the Russian Federal subjects"@en ;
                                    rdfs:label "Геокоды России ISO 3166-2:RU - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
-                                   skos:prefLabel "Геокоды России ISO 3166-2:RU - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru .
+                                   skos:prefLabel "Геокоды России ISO 3166-2:RU - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:RUFederalSubjectsFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the Russian Federal subjects" ;
@@ -237,7 +242,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the Russian Federal subjects"@en ;
                                    skos:prefLabel "FIPS codes for the Russian Federal subjects"@en ;
                                    rdfs:label "Геокоды России ФИПС (FIPS) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
-                                   skos:prefLabel "Геокоды России ФИПС (FIPS) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru .
+                                   skos:prefLabel "Геокоды России ФИПС (FIPS) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:RUFederalSubjectsTGNCodeList a emergelModules:Country;
                                    rdfs:label "TGN (Getty Thesaurus of Geographic Names) codes for the Russian Federal subjects" ;
@@ -253,7 +259,8 @@ CONSTRUCT {
                                    rdfs:label "OKATO codes for the Russian Federal subjects"@en ;
                                    skos:prefLabel "OKATO codes for the Russian Federal subjects"@en ;
                                    rdfs:label "Общероссийский классификатор объектов административно-территориального деления (ОКАТО) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
-                                   skos:prefLabel "Общероссийский классификатор объектов административно-территориального деления (ОКАТО) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru .
+                                   skos:prefLabel "Общероссийский классификатор объектов административно-территориального деления (ОКАТО) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
+                                   dct:publisher ?OKATOPublisher .
 
   emergelModules:RUFederalSubjectsOKTMOCodeList a emergelModules:Country;
                                    rdfs:label "OKTMO codes for the Russian Federal subjects" ;
@@ -261,7 +268,8 @@ CONSTRUCT {
                                    rdfs:label "OKTMO codes for the Russian Federal subjects"@en ;
                                    skos:prefLabel "OKTMO codes for the Russian Federal subjects"@en ;
                                    rdfs:label "Общероссийский классификатор территорий муниципальных образований (ОКТМО) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
-                                   skos:prefLabel "Общероссийский классификатор территорий муниципальных образований (ОКТМО) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru .
+                                   skos:prefLabel "Общероссийский классификатор территорий муниципальных образований (ОКТМО) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
+                                   dct:publisher ?OKTMOPublisher .
 
   emergelModules:RUFederalSubjectsSUBIEKTACodeList a emergelModules:Country;
                                    rdfs:label "FEDERAL SUBJECT number of the Russian Federal subjects" ;

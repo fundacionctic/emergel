@@ -35,6 +35,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
   LET ?nuts3Res = resource(?nuts3, nuts)
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
 
 {
   WHEN not matches (?delabel, "") DO
@@ -70,7 +72,8 @@ CONSTRUCT {
                                    rdfs:label "Listă de coduri - ISO 3166-2:RO (Județele României)"@ro ;
                                    skos:prefLabel "Listă de coduri - ISO 3166-2:RO (Județele României)"@ro ;
                                    rdfs:label "Földrajzi kódokat ISO 3166-2:RO (Megyék)"@hu ;
-                                   skos:prefLabel "Földrajzi kódokat ISO 3166-2:RO (Megyék)"@hu .
+                                   skos:prefLabel "Földrajzi kódokat ISO 3166-2:RO (Megyék)"@hu ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:ROCountyFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the departments of Romania" ;
@@ -80,7 +83,8 @@ CONSTRUCT {
                                    rdfs:label "Listă de coduri - FIPS (Județele României)"@ro ;
                                    skos:prefLabel "Listă de coduri - FIPS (Județele României)"@ro ;
                                    rdfs:label "Földrajzi kódokat FIPS (Megyék)"@hu ;
-                                   skos:prefLabel "Földrajzi kódokat FIPS (Megyék)"@hu .
+                                   skos:prefLabel "Földrajzi kódokat FIPS (Megyék)"@hu ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;

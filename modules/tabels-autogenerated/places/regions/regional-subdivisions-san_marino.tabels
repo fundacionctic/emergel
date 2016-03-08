@@ -21,6 +21,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?itLabel = setLangTag(?region, "it")
   LET ?rgnLabel = setLangTag(?rgnlabel, "rgn")
   LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
     
 
 CONSTRUCT {
@@ -41,7 +43,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the municipalities of San Marino"@en ;
                                    skos:prefLabel "ISO codes for the municipalities of San Marino"@en ;
                                    rdfs:label "Codici ISO dei Castelli di San Marino"@it ;
-                                   skos:prefLabel "Codici ISO dei Castelli di San Marino"@it .
+                                   skos:prefLabel "Codici ISO dei Castelli di San Marino"@it ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:SMMunicipalityFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the municipalities of San Marino"@en ;
@@ -49,7 +52,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the municipalities of San Marino" ;
                                    skos:prefLabel "FIPS codes for the municipalities of San Marino" ;
                                    rdfs:label "Codici FIPS dei Castelli di San Marino"@it ;
-                                   skos:prefLabel "Codici FIPS dei Castelli di San Marino"@it .
+                                   skos:prefLabel "Codici FIPS dei Castelli di San Marino"@it ;
+                                   dct:publisher ?FIPSPublisher .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
