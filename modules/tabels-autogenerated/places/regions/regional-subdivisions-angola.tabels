@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?kglabel,?enlabel,?ptalt,?kgalt1,?kgalt2,?kgalt3,?INEAOCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?kglabel,?enlabel,?ptalt,?kgalt1,?kgalt2,?kgalt3,?INEAOCode,?ptalt1,?ptalt2] IN horizontal 
     
   LET ?regionResource = resource(concat("AO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -38,6 +38,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 ;
     WHEN not matches(?kgalt3,"") DO
   LET ?kgalt3LangLabel = setLangTag(?kgalt3, "kg")
+;
+    WHEN not matches(?ptalt1,"") DO
+  LET ?ptalt1LangLabel = setLangTag(?ptalt1, "pt")
+;
+    WHEN not matches(?ptalt2,"") DO
+  LET ?ptalt2LangLabel = setLangTag(?ptalt2, "pt")
  }  
     
 
@@ -124,4 +130,12 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:altLabel ?kgalt3LangLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:altLabel ?ptalt1LangLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:altLabel ?ptalt2LangLabel  .
 }
