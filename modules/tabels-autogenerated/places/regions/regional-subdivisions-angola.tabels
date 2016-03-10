@@ -93,6 +93,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:AORegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionINEAOCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;
