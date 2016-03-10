@@ -12,12 +12,13 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?IFAMCode,?region,?de,?esalt,?en,?pt,?arn,?gn,?gnalt,?fr,?fralt,?Note,?ptnote,?esnote,?denote,?gnnote,?frnote] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?IFAMCode,?region,?de,?esalt,?en,?pt,?arn,?gn,?gnalt,?fr,?fralt,?Note,?ptnote,?esnote,?denote,?gnnote,?frnote,?INDECCode,?capital,?area,?pop2001,?pop2010,?pop2014] IN horizontal 
     
   LET ?regionResource = resource(concat("AR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("AR_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
   LET ?IFAMCodeResource = resource(concat("AR_DIVISION_LEVEL_1_IFAM_CODE_",?IFAMCode),emergelModules)
+  LET ?INDECCodeResource = resource(concat("AR_DIVISION_LEVEL_1_INDEC_CODE_",?INDECCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?gnLabel = setLangTag(?gn, "gn")
@@ -38,6 +39,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?IFAMPublisher = resource("STANDARDIZATION_ORGANIZATION_IFAM",emergelModules)
+  LET ?INDECPublisher = resource("STANDARDIZATION_ORGANIZATION_INDEC",emergelModules)
     
 {
     WHEN not matches(?gnalt,"") DO
@@ -102,7 +104,20 @@ CONSTRUCT {
                                    skos:prefLabel "Códigos IFAM (Instituto Federal de Asuntos Municipales) de las provincias de la Argentina"@es ;
                                    rdfs:label "IFAM - Argentina Tetãmininguéra"@gn ;
                                    skos:prefLabel "IFAM - Argentina Tetãmininguéra"@gn ;
-                                   dct:publisher ?IFAMPublisher .                                
+                                   dct:publisher ?IFAMPublisher .     
+
+  emergelModules:ARProvincesINDECCodeList a emergelModules:Country;
+                                   rdfs:label "INDEC (Instituto Nacional de Estadística y Censos) codes for the provinces of Argentina" ;
+                                   skos:prefLabel "INDEC (Instituto Nacional de Estadística y Censos) codes for the provinces of Argentina" ;
+                                   rdfs:label "INDEC (Instituto Nacional de Estadística y Censos) codes for the provinces of Argentina"@en ;
+                                   skos:prefLabel "INDEC (Instituto Nacional de Estadística y Censos) codes for the provinces of Argentina"@en ;
+                                   rdfs:label "Códigos INDEC (Instituto Nacional de Estadística y Censos) das províncias do Argentina"@pt ;
+                                   skos:prefLabel "Códigos INDEC (Instituto Nacional de Estadística y Censos) das províncias do Argentina"@pt ;
+                                   rdfs:label "Códigos INDEC (Instituto Nacional de Estadística y Censos) de las provincias de la Argentina"@es ;
+                                   skos:prefLabel "Códigos INDEC (Instituto Nacional de Estadística y Censos) de las provincias de la Argentina"@es ;
+                                   rdfs:label "INDEC - Argentina Tetãmininguéra"@gn ;
+                                   skos:prefLabel "INDEC - Argentina Tetãmininguéra"@gn ;
+                                   dct:publisher ?INDECPublisher .                             
 }
 
 CONSTRUCT {
@@ -127,6 +142,7 @@ CONSTRUCT {
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
                   emergel:hasCode ?IFAMCodeResource ;
+                  emergel:hasCode ?INDECCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -147,6 +163,12 @@ CONSTRUCT {
                   rdfs:label ?IFAMCode ;
                   skos:prefLabel ?IFAMCode ; 
                   skos:inScheme emergelModules:ARProvincesIFAMCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?INDECCodeResource a skos:Concept;
+                  rdfs:label ?INDECCode ;
+                  skos:prefLabel ?INDECCode ; 
+                  skos:inScheme emergelModules:ARProvincesINDECCodeList;
                   emergel:codeOf ?regionResource .
 }
 
