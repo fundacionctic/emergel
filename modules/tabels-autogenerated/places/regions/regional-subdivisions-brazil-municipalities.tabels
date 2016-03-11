@@ -1,0 +1,68 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/municipalitiesBR/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/municipalitiesBR/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?IBGERCode,?provinceCode,?province,?enlabel,?eslabel,?area,?pop2000,?pop2010,?pop2014] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("BR_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("BR_DIVISION_LEVEL_2_IBGE_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("BR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?ptLabel = setLangTag(?province, "pt")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?esLabel = setLangTag(?eslabel, "es")
+
+
+CONSTRUCT {
+  
+  emergelModules:BRDistrictList a emergelModules:Country;
+                              rdfs:label "Municipalities of Brazil" ;
+                              skos:prefLabel "Municipalities of Brazil" ;
+                              rdfs:label "Municipalities of Brazil"@en ;
+                              skos:prefLabel "Municipalities of Brazil"@en ;
+                              rdfs:label "Municípios do Brazil"@pt ;
+                              skos:prefLabel "Municípios do Brazil"@pt ;
+                              rdfs:label "Municipios del Brazil"@es ;
+                              skos:prefLabel "Municipios del Brazil"@es .
+  
+  emergelModules:BRDistrictIBGECodeList a emergelModules:Country;
+                                   rdfs:label "IBGE (Instituto Brasileiro de Geografia e Estatística) codes for the municipalities of Brazil" ;
+                                   skos:prefLabel "IBGE (Instituto Brasileiro de Geografia e Estatística) codes for the municipalities of Brazil" ;
+                                   rdfs:label "IBGE (Instituto Brasileiro de Geografia e Estatísticae) codes for the municipalities of Brazil"@en ;
+                                   skos:prefLabel "IBGE (Instituto Brasileiro de Geografia e Estatística) codes for the municipalities of Brazil"@en ;
+                                   rdfs:label "Códigos IBGE (Instituto Brasileiro de Geografia e Estatísticae) de los municipios del Brasil"@es ;
+                                   skos:prefLabel "Códigos IBGE (Instituto Brasileiro de Geografia e Estatísticae) de los municipios del Brasil"@es ;
+                                   rdfs:label "Códigos IBGE (Instituto Brasileiro de Geografia e Estatísticae) dos municípios do Brasil"@pt ;
+                                   skos:prefLabel "Códigos IBGE (Instituto Brasileiro de Geografia e Estatísticae) dos municípios do Brasil"@pt .
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:inScheme emergelModules:BRDistrictList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  skos:broader ?regionResource .
+                 // skos:broader ?ISOResource .
+  
+  // ?ISOResource skos:narrower ?provinceResource .
+
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:BRDistrictIBGECodeList;
+                  emergel:codeOf ?provinceResource .
+}
