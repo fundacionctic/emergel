@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?gnlabel,?ISOCode,?Note,?esnote,?frnote,?gnnote,?FIPSCode,?en,?es,?fr,?de,?notation,?IBGECode] IN horizontal 
+    MATCH [?regionCode,?region,?gnlabel,?ISOCode,?Note,?esnote,?frnote,?gnnote,?FIPSCode,?en,?es,?fr,?de,?notation,?IBGECode,?northregion,?northeastregion,?centralwestregion,?southeastregion,?southregion] IN horizontal 
     
   LET ?regionResource = resource(concat("BR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -34,6 +34,23 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?IBGEPublisher = resource("STANDARDIZATION_ORGANIZATION_IBGE",emergelModules)
+
+  {
+  WHEN matches(?northregion, "yes") DO
+    LET ?northregionSchema = ?regionResource
+;
+  WHEN matches(?northeastregion, "yes") DO
+    LET ?northeastregionSchema = ?regionResource
+;
+  WHEN matches(?centralwestregion, "yes") DO
+    LET ?centralwestregionSchema = ?regionResource
+;
+  WHEN matches(?southeastregion, "yes") DO
+    LET ?southeastregionSchema = ?regionResource
+;
+  WHEN matches(?southregion, "yes") DO
+    LET ?southregionSchema = ?regionResource
+}
     
 
 CONSTRUCT {
@@ -91,7 +108,57 @@ CONSTRUCT {
                                    skos:prefLabel "IBGE - Tetãvorekuéra Vrasilgui"@gn ;
                                    rdfs:label "Códigos IBGE dos estados do Brasil"@pt ;
                                    skos:prefLabel "Códigos IBGE dos estados do Brasil"@pt ;
-                                   dct:publisher ?IBGEPublisher .                                
+                                   dct:publisher ?IBGEPublisher .     
+
+  emergelModules:BRNorthRegionList a emergelModules:Country;
+                              rdfs:label "States within the North Region of Brazil" ;
+                              skos:prefLabel "States within the North Region of Brazil" ;
+                              rdfs:label "States within the North Region of Brazil"@en ;
+                              skos:prefLabel "States within the North Region of Brazil"@en ;
+                              rdfs:label "Estados da Região Norte do Brasil"@pt ;
+                              skos:prefLabel "Estados da Região Norte do Brasil"@pt ;
+                              rdfs:label "Estados de la Región Norte del Brasil"@es ;
+                              skos:prefLabel "Estados de la Región Norte del Brasil"@es .
+
+  emergelModules:BRNorthEastRegionList a emergelModules:Country;
+                              rdfs:label "States within the Northeast Region of Brazil" ;
+                              skos:prefLabel "States within the Northeast Region of Brazil" ;
+                              rdfs:label "States within the Northeast Region of Brazil"@en ;
+                              skos:prefLabel "States within the Northeast Region of Brazil"@en ;
+                              rdfs:label "Estados da Região Nordeste do Brasil"@pt ;
+                              skos:prefLabel "Estados da Região Nordeste do Brasil"@pt ;
+                              rdfs:label "Estados de la Región Nordeste del Brasil"@es ;
+                              skos:prefLabel "Estados de la Región Nordeste del Brasil"@es .  
+
+  emergelModules:BRCentralWestRegionList a emergelModules:Country;
+                              rdfs:label "States within the Central-West Region of Brazil" ;
+                              skos:prefLabel "States within the Central-West Region of Brazil" ;
+                              rdfs:label "States within the Central-West Region of Brazil"@en ;
+                              skos:prefLabel "States within the Central-West Region of Brazil"@en ;
+                              rdfs:label "Estados da Região Centro-Oeste do Brasil"@pt ;
+                              skos:prefLabel "Estados da Região Centro-Oeste do Brasil"@pt ;
+                              rdfs:label "Estados de la Región Centro-Oeste del Brasil"@es ;
+                              skos:prefLabel "Estados de la Región Centro-Oeste del Brasil"@es .
+
+  emergelModules:BRSouthEastRegionList a emergelModules:Country;
+                              rdfs:label "States within the Southeast Region of Brazil" ;
+                              skos:prefLabel "States within the Southeast Region of Brazil" ;
+                              rdfs:label "States within the Southeast Region of Brazil"@en ;
+                              skos:prefLabel "States within the Southeast Region of Brazil"@en ;
+                              rdfs:label "Estados da Região Sudeste do Brasil"@pt ;
+                              skos:prefLabel "Estados da Região Sudeste do Brasil"@pt ;
+                              rdfs:label "Estados de la Región Sudeste del Brasil"@es ;
+                              skos:prefLabel "Estados de la Región Sudeste del Brasil"@es .     
+
+  emergelModules:BRSouthRegionList a emergelModules:Country;
+                              rdfs:label "States within the South Region of Brazil" ;
+                              skos:prefLabel "States within the South Region of Brazil" ;
+                              rdfs:label "States within the South Region of Brazil"@en ;
+                              skos:prefLabel "States within the South Region of Brazil"@en ;
+                              rdfs:label "Estados da Região Sul do Brasil"@pt ;
+                              skos:prefLabel "Estados da Região Sul do Brasil"@pt ;
+                              rdfs:label "Estados de la Región Sur del Brasil"@es ;
+                              skos:prefLabel "Estados de la Región Sur del Brasil"@es .                     
 }
 
 CONSTRUCT {
@@ -133,4 +200,29 @@ CONSTRUCT {
                   skos:prefLabel ?IBGECode ; 
                   skos:inScheme emergelModules:BRStatesIBGECodeList;
                   emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  
+  ?northregionSchema skos:inScheme emergelModules:BRNorthRegionList .
+}
+
+CONSTRUCT {
+  
+  ?northeastregionSchema skos:inScheme emergelModules:BRNorthEastRegionList .
+}
+
+CONSTRUCT {
+  
+  ?centralwestregionSchema skos:inScheme emergelModules:BRCentralWestRegionList .
+}
+
+CONSTRUCT {
+  
+  ?southeastregionSchema skos:inScheme emergelModules:BRSouthEastRegionList .
+}
+
+CONSTRUCT {
+  
+  ?southregionSchema skos:inScheme emergelModules:BRSouthRegionList .
 }
