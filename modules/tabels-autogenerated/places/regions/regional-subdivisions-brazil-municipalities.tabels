@@ -21,6 +21,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ptLabel = setLangTag(?province, "pt")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?esLabel = setLangTag(?eslabel, "es")
+  LET ?IBGEPublisher = resource("STANDARDIZATION_ORGANIZATION_IBGE",emergelModules)
 
 
 CONSTRUCT {
@@ -43,14 +44,17 @@ CONSTRUCT {
                                    rdfs:label "Códigos IBGE (Instituto Brasileiro de Geografia e Estatísticae) de los municipios del Brasil"@es ;
                                    skos:prefLabel "Códigos IBGE (Instituto Brasileiro de Geografia e Estatísticae) de los municipios del Brasil"@es ;
                                    rdfs:label "Códigos IBGE (Instituto Brasileiro de Geografia e Estatísticae) dos municípios do Brasil"@pt ;
-                                   skos:prefLabel "Códigos IBGE (Instituto Brasileiro de Geografia e Estatísticae) dos municípios do Brasil"@pt .
+                                   skos:prefLabel "Códigos IBGE (Instituto Brasileiro de Geografia e Estatísticae) dos municípios do Brasil"@pt ;
+                                   dct:publisher ?IBGEPublisher .
 }
 
 CONSTRUCT {
   ?provinceResource a skos:Concept;
                   rdfs:label ?province ;
-                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?province ;
+                  skos:prefLabel ?ptLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?esLabel ;
                   skos:inScheme emergelModules:BRDistrictList;
                   emergel:hasCode ?provinceCodeResource ;
                   skos:broader ?regionResource .
