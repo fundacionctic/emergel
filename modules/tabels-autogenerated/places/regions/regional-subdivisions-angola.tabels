@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?kglabel,?enlabel,?ptalt,?kgalt1,?kgalt2,?kgalt3,?INEAOCode,?ptalt1,?ptalt2] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?kglabel,?enlabel,?fralt,?ptalt,?kgalt1,?kgalt2,?kgalt3,?INEAOCode,?ptalt1,?ptalt2] IN horizontal 
     
   LET ?regionResource = resource(concat("AO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -30,6 +30,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?kgLabel = setLangTag(?kglabel, "kg")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?ptaltLabel = setLangTag(?ptalt, "pt")
+  LET ?fraltLabel = setLangTag(?fralt, "fr")
   LET ?kgalt1Label = setLangTag(?kgalt1, "kg")
 
 {
@@ -56,6 +57,8 @@ CONSTRUCT {
                               skos:prefLabel "Provinces of Angola"@en ;
                               rdfs:label "Províncias de Angola"@pt ;
                               skos:prefLabel "Províncias de Angola"@pt ;
+                              rdfs:label "Provinces d'Angola"@fr ;
+                              skos:prefLabel "Provinces d'Angola"@fr ;
                               rdfs:label "Bizunga ya Ngola"@kg ;
                               skos:prefLabel "Bizunga ya Ngola"@kg .
   
@@ -66,6 +69,8 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the provinces of Angola"@en ;
                                    rdfs:label "Códigos ISO das províncias de Angola"@pt ;
                                    skos:prefLabel "Códigos ISO das províncias de Angola"@pt ;
+                                   rdfs:label "Codes ISO des provinces d'Angola"@fr ;
+                                   skos:prefLabel "Codes ISO des provinces d'Angola"@fr ;
                                    dct:publisher ?ISOPublisher .
 
   emergelModules:AORegionFIPSCodeList a emergelModules:Country;
@@ -75,15 +80,19 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the provinces of Angola"@en ;
                                    rdfs:label "Códigos FIPS das províncias de Angola"@pt ;
                                    skos:prefLabel "Códigos FIPS das províncias de Angola"@pt ;
+                                   rdfs:label "Codes FIPS des provinces d'Angola"@fr ;
+                                   skos:prefLabel "Codes FIPS des provinces d'Angola"@fr ;
                                    dct:publisher ?FIPSPublisher .
 
   emergelModules:AORegionINEAOCodeList a emergelModules:Country;
                                    rdfs:label "INE (Instituto Nacional de Estatística de Angola) codes for the provinces of Angola" ;
-                                   skos:prefLabel "INE (Instituto Nacional de Estatística de Angola)  codes for the provinces of Angola" ;
-                                   rdfs:label "INE (Instituto Nacional de Estatística de Angola)  codes for the provinces of Angola"@en ;
-                                   skos:prefLabel "INE (Instituto Nacional de Estatística de Angola)  codes for the provinces of Angola"@en ;
-                                   rdfs:label "Códigos INE (Instituto Nacional de Estatística de Angola)  das províncias de Angola"@pt ;
-                                   skos:prefLabel "Códigos INE (Instituto Nacional de Estatística de Angola)  das províncias de Angola"@pt ;
+                                   skos:prefLabel "INE (Instituto Nacional de Estatística de Angola) codes for the provinces of Angola" ;
+                                   rdfs:label "INE (Instituto Nacional de Estatística de Angola) codes for the provinces of Angola"@en ;
+                                   skos:prefLabel "INE (Instituto Nacional de Estatística de Angola) codes for the provinces of Angola"@en ;
+                                   rdfs:label "Códigos INE (Instituto Nacional de Estatística de Angola) das províncias de Angola"@pt ;
+                                   skos:prefLabel "Códigos INE (Instituto Nacional de Estatística de Angola) das províncias de Angola"@pt ;
+                                   rdfs:label "Codes INE (Instituto Nacional de Estatística de Angola) des provinces d'Angola"@fr ;
+                                   skos:prefLabel "Codes INE (Instituto Nacional de Estatística de Angola) des provinces d'Angola"@fr ;
                                    dct:publisher ?INEAOPublisher .
 }
 
@@ -95,6 +104,7 @@ CONSTRUCT {
                   skos:prefLabel ?kgLabel ;
                   skos:prefLabel ?enLabel ;
                   skos:altLabel ?ptaltLabel ;
+                  skos:altLabel ?fraltLabel ;
                   skos:altLabel ?kgalt1Label ;
                   skos:inScheme emergelModules:AORegionList;
                   emergel:hasCode ?regionCodeResource ;
