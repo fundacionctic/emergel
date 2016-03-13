@@ -1,0 +1,71 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/municipalitiesAO/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/municipalitiesAO/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?INEAOPROVCode,?provinceCode,?province,?ptalt,?enlabel,?frlabel,?capital,?area,?pop2014] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("AO_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("AO_DIVISION_LEVEL_2_INE_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("AO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?ptLabel = setLangTag(?province, "pt")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?ptaltLabel = setLangTag(?ptalt, "pt")
+
+
+CONSTRUCT {
+  
+  emergelModules:AOMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities of Angola" ;
+                              skos:prefLabel "Municipalities of Angola" ;
+                              rdfs:label "Municipalities of Angola"@en ;
+                              skos:prefLabel "Municipalities of Angola"@en ;
+                              rdfs:label "Municípios de Angola"@pt ;
+                              skos:prefLabel "Municípios de Angola"@pt ;
+                              rdfs:label "Municipalités de Angola"@fr ;
+                              skos:prefLabel "Municipalités de Angola"@fr .
+  
+  emergelModules:AOMunicipalityINEAOCodeList a emergelModules:Country;
+                                   rdfs:label "INE (Instituto Nacional de Estatística da República de Angola) codes for the municipalities of Angola" ;
+                                   skos:prefLabel "INE (Instituto Nacional de Estatística da República de Angola) codes for the municipalities of Angola" ;
+                                   rdfs:label "INE (Instituto Nacional de Estatística da República de Angola) codes for the municipalities of Angola"@en ;
+                                   skos:prefLabel "INE (Instituto Nacional de Estatística da República de Angola) codes for the municipalities of Angola"@en ;
+                                   rdfs:label "Códigos do INE (Instituto Nacional de Estatística da República de Angola) dos municípios de Angola"@pt ;
+                                   skos:prefLabel "Códigos do INE (Instituto Nacional de Estatística da República de Angola) dos municípios de Angola"@pt ;
+                                   rdfs:label "Codes de l'INE (Instituto Nacional de Estatística da República de Angola) des municipalités d'Angola"@fr ;
+                                   skos:prefLabel "Codes de l'INE (Instituto Nacional de Estatística da República de Angola) des municipalités d'Angola"@fr .
+}
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?frLabel ;
+                  skos:altLabel ?ptaltLabel ;
+                  skos:inScheme emergelModules:AOMunicipalityList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  skos:broader ?regionResource .
+                 // skos:broader ?ISOResource .
+  
+  // ?ISOResource skos:narrower ?provinceResource .
+
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:AOMunicipalityINEAOCodeList;
+                  emergel:codeOf ?provinceResource .
+}
