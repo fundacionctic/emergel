@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?FIPSCode,?region,?status,?mk,?shcyrl,?sh,?shalt,?sl,?ISOCode,?sq] IN horizontal 
+    MATCH [?FIPSCode,?region,?status,?mk,?shcyrl,?sh,?shalt,?sl,?hu,?ISOCode,?sq] IN horizontal 
     
   LET ?regionResource = resource(concat("YU_DIVISION_LEVEL_1_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("YU_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
@@ -28,6 +28,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?slLabel = setLangTag(?sl, "sl")
   LET ?shLabel = setLangTag(?sh, "sh")
   LET ?sqLabel = setLangTag(?sq, "sq")
+  LET ?huLabel = setLangTag(?hu, "hu")
   LET ?shaltLabel = setLangTag(?shalt, "sh")
   LET ?shcyrlLabel = setLangTag(?shcyrl, "sh-Cyrl")
     
@@ -48,7 +49,9 @@ CONSTRUCT {
                               rdfs:label "Socialistična federativna republika Jugoslavija: republike"@sl ;
                               skos:prefLabel "Socialistična federativna republika Jugoslavija: republike"@sl ;
                               rdfs:label "Republika Socialiste Federative e Jugosllavisë: republikat"@sq ;
-                              skos:prefLabel "Republika Socialiste Federative e Jugosllavisë: republikat"@sq .
+                              skos:prefLabel "Republika Socialiste Federative e Jugosllavisë: republikat"@sq ;
+                              rdfs:label "Jugoszláv Szövetségi Népköztársaság"@hu ;
+                              skos:prefLabel "Jugoszláv Szövetségi Népköztársaság"@hu .
 
   emergelModules:YURepublicFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the republics of Yugoslavia" ;
@@ -67,6 +70,7 @@ CONSTRUCT {
                   skos:prefLabel ?slLabel ;
                   skos:prefLabel ?shLabel ;
                   skos:prefLabel ?sqLabel ;
+                  skos:prefLabel ?huLabel ;
                   skos:altLabel ?shaltLabel ;
                   skos:prefLabel ?shcyrlLabel ;
                   skos:inScheme emergelModules:YURepublicList;
