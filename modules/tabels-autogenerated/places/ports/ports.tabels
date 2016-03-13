@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?HTSUSCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?gd,?he,?ja,?ko,?zh,?fa,?ar,?ab,?el,?tr,?ka,?ga,?lt,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?gl,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4,?enalt1,?enalt2] IN horizontal 
+    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?HTSUSCode,?ESADUCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?gd,?he,?ja,?ko,?zh,?fa,?ar,?ab,?el,?tr,?ka,?ga,?lt,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?gl,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4,?enalt1,?enalt2] IN horizontal 
 when not matches(?rowId, "")do
 LET ?portResource = resource(concat("SEAPORT_",?portCode),emergelModules)
 LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
@@ -23,6 +23,9 @@ LET ?enLangLabel = setLangTag(?port, "en")
 LET ?enalt2LangLabel = setLangTag(?enalt2,"en")
 
 {
+WHEN not matches(?ESADUCode, "") DO
+LET ?ESADUportCodeResource = resource(concat("SEAPORT_ESCUSTOMS_CODE_",?ESADUCode),emergelModules)
+ ;
 WHEN not matches(?HTSUSCode, "") DO
 LET ?HTSUSportCodeResource = resource(concat("SEAPORT_HTSUS_CODE_",?HTSUSCode),emergelModules)
  ;
@@ -235,6 +238,20 @@ CONSTRUCT {
                                    skos:prefLabel "Codici AMS (Automated Manifest System) del HTSUS dei porti di mare e fluviali stranieri"@it ;
                                    rdfs:label "Códigos AMS (Automated Manifest System) del HTSUS para puertos de mar y fluviales extranjeros"@es ;
                                    skos:prefLabel "Códigos AMS (Automated Manifest System) del HTSUS para puertos de mar y fluviales extranjeros"@es .
+
+  emergelModules:WorldSeaportsESADUCodeList a emergelModules:Country ;
+                                   rdfs:label "Spanish Customs codes for ports of Spain"@en ;
+                                   skos:prefLabel "Spanish Customs codes for ports of Spain"@en ;
+                                   rdfs:label "Codis espanyols d'aduanes dels ports d'Espanya"@ca ;
+                                   skos:prefLabel "Codis espanyols d'aduanes dels ports d'Espanya"@ca ;
+                                   rdfs:label "Codes douaniers espagnols des ports d'Espagne"@fr ;
+                                   skos:prefLabel "Codes douaniers espagnols des ports d'Espagne"@fr ;
+                                   rdfs:label "Códigos espanhóis de alfândega dos portos de Espanha"@pt ;
+                                   skos:prefLabel "Códigos espanhóis de alfândega dos portos de Espanha"@pt ;
+                                   rdfs:label "Codici spagnoli di dogana dei porti di Spagna"@it ;
+                                   skos:prefLabel "Codici spagnoli di dogana dei porti di Spagna"@it ;
+                                   rdfs:label "Códigos de Aduanas de los puertos de España"@es ;
+                                   skos:prefLabel "Códigos de Aduanas de los puertos de España"@es .
 }
 
 CONSTRUCT {
@@ -261,6 +278,16 @@ CONSTRUCT {
                   rdfs:label ?HTSUSCode ;
                   skos:prefLabel ?HTSUSCode ; 
                   skos:inScheme emergelModules:WorldSeaportsHTSUSCodeList;
+                  emergel:codeOf ?portResource .
+
+  ?portResource emergel:hasCode ?HTSUSportCodeResource .
+}
+
+CONSTRUCT {
+  ?ESADUportCodeResource a skos:Concept;
+                  rdfs:label ?ESADUCode ;
+                  skos:prefLabel ?ESADUCode ; 
+                  skos:inScheme emergelModules:WorldSeaportsESADUCodeList;
                   emergel:codeOf ?portResource .
 
   ?portResource emergel:hasCode ?HTSUSportCodeResource .
