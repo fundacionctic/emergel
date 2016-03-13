@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?kglabel,?enlabel,?fralt,?ptalt,?kgalt1,?kgalt2,?kgalt3,?INEAOCode,?ptalt1,?ptalt2] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?kglabel,?enlabel,?fralt,?ptalt,?kgalt1,?kgalt2,?kgalt3,?INEAOCode,?ptalt1,?ptalt2,?capital,?capitalCode,?area,?pop2014] IN horizontal 
     
   LET ?regionResource = resource(concat("AO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -22,6 +22,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?INEAOPublisher = resource("STANDARDIZATION_ORGANIZATION_INEAO",emergelModules)
+  LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
       LET ?kgCountryLabel = setLangTag("Ngola", "kg")
@@ -34,6 +35,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?kgalt1Label = setLangTag(?kgalt1, "kg")
 
 {
+  WHEN not matches(?capitalCode,"") do
+   LET ?capitalResource = resource(concat("AO_PLACE_",replace(?capitalCode," ","_")),emergelModules)
+   LET ?capitalCodeResource = resource(concat("AO_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+;
     WHEN not matches(?kgalt2,"") DO
   LET ?kgalt2LangLabel = setLangTag(?kgalt2, "kg")
 ;
@@ -94,6 +99,24 @@ CONSTRUCT {
                                    rdfs:label "Codes INE (Instituto Nacional de Estatística de Angola) des provinces d'Angola"@fr ;
                                    skos:prefLabel "Codes INE (Instituto Nacional de Estatística de Angola) des provinces d'Angola"@fr ;
                                    dct:publisher ?INEAOPublisher .
+
+  emergelModules:AOPlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for places in Angola"@en ;
+                                   skos:prefLabel "UN/LOCODEs for places in Angola"@en ;
+                                   rdfs:label "Códigos UN/LOCODEs para lugares en Angola"@pt ;
+                                   skos:prefLabel "Códigos UN/LOCODEs para lugares en Angola"@pt ;
+                                   dct:publisher ?UNPublisher .
+
+  emergelModules:PlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODE Code List by Country"@en ;
+                                   skos:prefLabel "UN/LOCODE Code List by Country"@en ;
+                                   dct:publisher ?UNPublisher .
+
+  emergelModules:AOPlacesList a emergelModules:Country;
+                                   rdfs:label "Places in Angola"@en ;
+                                   skos:prefLabel "Places in Angola"@en ;
+                                   rdfs:label "Lugares en Angola"@es ;
+                                   skos:prefLabel "Lugares en Angola"@es .
 }
 
 CONSTRUCT {
@@ -132,6 +155,26 @@ CONSTRUCT {
                   skos:prefLabel ?INEAOCode ; 
                   skos:inScheme emergelModules:AORegionINEAOCodeList;
                   emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT{  
+   ?regionResource emergel:capital ?capitalResource ;
+                   skos:narrower ?capitalResource .
+  
+  ?capitalResource a skos:Concept ;
+                   rdfs:label ?capital ;
+                   skos:prefLabel ?capital ;
+                   emergel:hasCode ?capitalCodeResource ;
+                   skos:inScheme emergelModules:AOPlacesList ;
+                   skos:broader ?regionResource .
+  
+  ?capitalCodeResource a skos:Concept ;
+                   rdfs:label ?capitalCode ;
+                   skos:prefLabel ?capitalCode ;
+                   emergel:codeOf ?capitalResource ;
+                   skos:inScheme emergelModules:AOPlacesLOCODEList ;
+                   skos:inScheme emergelModules:PlacesLOCODEList .
+                     
 }
 
 CONSTRUCT {
