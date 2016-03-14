@@ -1,0 +1,129 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/municipalitiesRO/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/municipalitiesRO/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+PREFIX lau1: <http://dd.eionet.europa.eu/vocabulary/lau1/ro/>
+PREFIX lau2: <http://dd.eionet.europa.eu/vocabulary/lau2/ro/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+MATCH [?ISOCode,?ISOdistrictCode,?INSmunicipalityCode,?lau1,?municipality,?roalt,?en,?hu,?de,?tr,?yi,?area,?pop2009,?pop2011] IN horizontal 
+    
+  LET ?municipalityResource = resource(concat("RO_DIVISION_LEVEL_2_",replace(?INSmunicipalityCode,"-","_")),emergelModules)
+  LET ?INSmunicipalityCodeResource = resource(concat("RO_DIVISION_LEVEL_2_INS_CODE_",replace(?INSmunicipalityCode,"-","_")),emergelModules)
+  LET ?LAU1municipalityCodeResource = resource(concat("RO_DIVISION_LEVEL_2_LAU1_CODE_",replace(?lau1,"-","_")),emergelModules)
+  LET ?districtResource = resource(concat("RO_DIVISION_LEVEL_1_",replace(?ISOdistrictCode,"-","_")),emergelModules)
+
+  LET ?INSPublisher = resource("STANDARDIZATION_ORGANIZATION_INS",emergelModules)
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
+
+  LET ?roLangLabel = setLangTag(?municipality, "ro")
+  LET ?enLangLabel = setLangTag(?en, "en")
+  LET ?roaltLangLabel = setLangTag(?roalt, "ro")
+
+  LET ?lau1Res = resource(?lau1, lau1)
+
+{
+WHEN not matches(?hu,"") DO
+LET ?huLangLabel = setLangTag(?hu, "hu")
+;
+WHEN not matches(?de,"") DO
+LET ?deLangLabel = setLangTag(?de, "de")
+;
+WHEN not matches(?yi,"") DO
+LET ?yiLangLabel = setLangTag(?yi, "yi")
+}
+
+CONSTRUCT {
+  
+  emergelModules:ROMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities, towns and communes of Romania"@en ;
+                              skos:prefLabel "Municipalities, towns and communes of Romania"@en ;
+                              rdfs:label "Municipalities, towns and communes of Romania" ;
+                              skos:prefLabel "Municipalities, towns and communes of Romania" ;
+                              rdfs:label "Municipii, oraşe şi comune din România"@ro ;
+                              skos:prefLabel "Municipii, oraşe şi comune din România"@ro ;
+                              rdfs:label "Románia települései"@hu ;
+                              skos:prefLabel "Románia települései"@hu ;
+                              rdfs:label "Städte und Gemeinden in Rumänien"@de ;
+                              skos:prefLabel "Städte und Gemeinden in Rumänien"@de .
+  
+
+  emergelModules:ROMunicipalityINSCodeList a emergelModules:Country;
+                                   rdfs:label "INS (Romania's National Institute for Statistics) codes for the municipalities, towns and communes of Romania" ;
+                                   skos:prefLabel "INS (Romania's National Institute for Statistics) codes for the municipalities, towns and communes of Romania" ;
+                                   rdfs:label "INS (Romania's National Institute for Statistics) codes for the municipalities, towns and communes of Romania"@en ;
+                                   skos:prefLabel "INS (Romania's National Institute for Statistics) codes for the municipalities, towns and communes of Romania"@en ;
+                                   rdfs:label "Códigos INS (Instituto Nacional de Estadística de Romania) de los municipios de Romania"@es ;
+                                   skos:prefLabel "Códigos INS (Instituto Nacional de Estadística de Romania) de los municipios de Romania"@es ;
+                                   rdfs:label "Códigos INS (Instituto Nacional de Estatística de Romania) dos municípios de Romania"@pt ;
+                                   skos:prefLabel "Códigos INS (Instituto Nacional de Estatística de Romania) dos municípios de Romania"@pt ;
+                                   rdfs:label "Listă de coduri INS (Institutul Naţional de Statistică) - Municipii, oraşe şi comune din România"@ro ;
+                                   skos:prefLabel "Listă de coduri INS (Institutul Naţional de Statistică) - Municipii, oraşe şi comune din România"@ro ;
+                                   dct:publisher ?INSPublisher .
+
+  emergelModules:ROMunicipalityLAU1CodeList a emergelModules:Country;
+                                   rdfs:label "Local Administrative Units (LAU-1) level 1 codes for the muunicipalities, towns and communes of Romania" ;
+                                   skos:prefLabel "Local Administrative Units (LAU-1) level 1 codes for the municipalities, towns and communes of Romania" ;
+                                   rdfs:label "Local Administrative Units (LAU) level 1 codes for the municipalities, towns and communes of Romania"@en ;
+                                   skos:prefLabel "Local Administrative Units (LAU) level 1 codes for the municipalities, towns and communes of Romania"@en ;
+                                   rdfs:label "Códigos LAU (Local Administrative Units) de nivel 1 de los municipios de Romania"@es ;
+                                   skos:prefLabel "Códigos LAU (Local Administrative Units) de nivel 1 de los municipios de Romania"@es ;
+                                   rdfs:label "Códigos LAU (Local Administrative Units) de nível 1 dos municípios de Romania"@pt ;
+                                   skos:prefLabel "Códigos LAU-1 (Local Administrative Units) de nível 1 dos municípios de Romania"@pt ;
+                                   rdfs:label "Listă de coduri LAU-1 (Unitate administrativă locală) - Municipii, oraşe şi comune din România"@ro ;
+                                   skos:prefLabel "Listă de coduri LAU-1 (Unitate administrativă locală) - Municipii, oraşe şi comune din România"@ro ;
+                                   dct:publisher ?EurostatPublisher .
+  
+}
+
+CONSTRUCT {
+  ?municipalityResource a skos:Concept;
+                  rdfs:label ?municipality ;
+                  skos:prefLabel ?municipality ; 
+                  skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?roLangLabel ;
+                  skos:altLabel ?roaltLangLabel ;
+                  skos:inScheme emergelModules:ROMunicipalityList ;
+                  emergel:hasCode ?INSmunicipalityCodeResource ;
+                  emergel:hasCode ?LAU1municipalityCodeResource ;
+                  skos:broader ?districtResource .
+  
+
+  ?INSmunicipalityCodeResource a skos:Concept;
+                  rdfs:label ?INSmunicipalityCode ;
+                  skos:prefLabel ?INSmunicipalityCode ; 
+                  skos:inScheme emergelModules:ROMunicipalityINSCodeList;
+                  emergel:codeOf ?municipalityResource .
+
+  ?LAU1municipalityCodeResource a skos:Concept;
+                  rdfs:label ?lau1 ;
+                  skos:prefLabel ?lau1 ; 
+                  skos:inScheme emergelModules:ROMunicipalityLAU1CodeList;
+                  skos:exactMatch ?lau1Res ;
+                  emergel:codeOf ?municipalityResource .
+
+?districtResource skos:narrower ?municipalityResource .
+}
+
+
+ CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?huLangLabel .
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:altLabel ?deLangLabel .
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:altLabel ?yiLangLabel .
+}
