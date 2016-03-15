@@ -13,7 +13,7 @@ PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?IATACode, ?ICAOCode, ?ESADUCode, ?AirportName, ?Location, ?geodivision1, ?geodivision2, ?geodivision3] IN horizontal 
+    MATCH [?IATACode, ?ICAOCode, ?ESADUCode, ?EUCUSTCode, ?AirportName, ?Location, ?geodivision1, ?geodivision2, ?geodivision3] IN horizontal 
   LET ?AirportResource = resource(concat("AIRPORT_",replace(replace(?AirportName,"[^a-zA-Z0-9]",""),",","")), emergelModules)
 LET ?IATAPublisher = resource("STANDARDIZATION_ORGANIZATION_IATA",emergelModules)
 LET ?ICAOPublisher = resource("STANDARDIZATION_ORGANIZATION_ICAO",emergelModules)
@@ -32,6 +32,9 @@ LET ?ICAOPublisher = resource("STANDARDIZATION_ORGANIZATION_ICAO",emergelModules
   ;    
     WHEN not matches(?ESADUCode, "") DO
     LET ?ESADUCodeResource = resource(concat("ESCUSTOMS_AIRPORT_CODE_",?ESADUCode),emergelModules)
+  ;
+    WHEN not matches(?EUCUSTCode, "") DO
+    LET ?EUCUSTCodeResource = resource(concat("EUCUSTOMS_AIRPORT_CODE_",?EUCUSTCode),emergelModules)
   ;
     WHEN not matches(?geodivision1, "") DO
     LET ?geodivisionResource1 = resource(concat(substring(?geodivision1,0,2),"_DIVISION_LEVEL_1_",replace(?geodivision1,"-","_")),emergelModules)
@@ -70,6 +73,20 @@ CONSTRUCT {
                                    skos:prefLabel "Codici spagnoli di dogana dei aeroporti di Spagna"@it ;
                                    rdfs:label "Códigos de Aduanas de los aeropuertos de España"@es ;
                                    skos:prefLabel "Códigos de Aduanas de los aeropuertos de España"@es .
+
+      emergelModules:EUCUSTAirportClassification a emergelModules:Country ;
+                                   rdfs:label "European Customs codes for airports in the European Union"@en ;
+                                   skos:prefLabel "European Customs codes for airports in the European Union"@en ;
+                                   rdfs:label "Codis europeus d'aduanes dels aeroports de la Unió Europea"@ca ;
+                                   skos:prefLabel "Codis europeus d'aduanes dels aeroports de la Unió Europea"@ca ;
+                                   rdfs:label "Codes douaniers européens des aéroports de l'Union Européenne"@fr ;
+                                   skos:prefLabel "Codes douaniers européens des aéroports de l'Union Européenne"@fr ;
+                                   rdfs:label "Códigos europeus de alfândega dos aeroportos da União Europeia"@pt ;
+                                   skos:prefLabel "Códigos europeus de alfândega dos aeroportos da União Europeia"@pt ;
+                                   rdfs:label "Codici europei di dogana dei aeroporti dell'Unione Europea"@it ;
+                                   skos:prefLabel "Codici europei di dogana dei aeroporti dell'Unione Europea"@it ;
+                                   rdfs:label "Códigos europeos de aduanas de los aeropuertos de la Unión Europea"@es ;
+                                   skos:prefLabel "Códigos europeos de aduanas de los aeropuertos de la Unión Europea"@es .
   
 }
   
@@ -115,6 +132,16 @@ CONSTRUCT {
                   emergel:codeOf ?AirportResource .
 
   ?AirportResource emergel:hasCode ?ESADUCodeResource .
+}
+
+CONSTRUCT {
+  ?EUCUSTCodeResource a skos:Concept;
+                  rdfs:label ?EUCUSTCode ;
+                  skos:prefLabel ?EUCUSTCode ; 
+                  skos:inScheme emergelModules:EUCUSTAirportClassification;
+                  emergel:codeOf ?AirportResource .
+
+  ?AirportResource emergel:hasCode ?EUCUSTCodeResource .
 }
 
 CONSTRUCT {
