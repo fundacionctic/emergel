@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?HTSUSCode,?ESADUCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?gd,?he,?ja,?ko,?zh,?fa,?ar,?ab,?el,?tr,?ka,?ga,?lt,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?gl,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4,?enalt1,?enalt2] IN horizontal 
+    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?HTSUSCode,?ESADUCode,?FRADOUCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?gd,?he,?ja,?ko,?zh,?fa,?ar,?ab,?el,?tr,?ka,?ga,?lt,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?gl,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4,?enalt1,?enalt2] IN horizontal 
 when not matches(?rowId, "")do
 LET ?portResource = resource(concat("SEAPORT_",?portCode),emergelModules)
 LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
@@ -25,6 +25,9 @@ LET ?enalt2LangLabel = setLangTag(?enalt2,"en")
 {
 WHEN not matches(?ESADUCode, "") DO
 LET ?ESADUportCodeResource = resource(concat("SEAPORT_ESCUSTOMS_CODE_",?ESADUCode),emergelModules)
+ ;
+WHEN not matches(?FRADOUCode, "") DO
+LET ?FRADOUportCodeResource = resource(concat("SEAPORT_FRCUSTOMS_CODE_",?FRADOUCode),emergelModules)
  ;
 WHEN not matches(?HTSUSCode, "") DO
 LET ?HTSUSportCodeResource = resource(concat("SEAPORT_HTSUS_CODE_",?HTSUSCode),emergelModules)
@@ -226,18 +229,18 @@ CONSTRUCT {
                                    skos:prefLabel "Códigos UN/LOCODE de los puertos de mar y fluviales del mundo"@es .
 
   emergelModules:WorldSeaportsHTSUSCodeList a emergelModules:Country ;
-                                   rdfs:label "Harmonized Tariff Schedule of the United States (HTSUS) Automated Manifest System (AMS) codes for foreign seaports and inland ports"@en ;
-                                   skos:prefLabel "Harmonized Tariff Schedule of the United States (HTSUS) Automated Manifest System (AMS) codes for foreign seaports and inland ports"@en ;
-                                   rdfs:label "Codis AMS (Automated Manifest System) del HTSUS per ports de mar i fluvials estrangers"@ca ;
-                                   skos:prefLabel "Codis AMS (Automated Manifest System) del HTSUS per ports de mar i fluvials estrangers"@ca ;
-                                   rdfs:label "Codes AMS (Automated Manifest System) du HTSUS pour ports de mer et fluviaux étrangers"@fr ;
-                                   skos:prefLabel "Codes AMS (Automated Manifest System) du HTSUS pour ports de mer et fluviaux étrangers"@fr ;
-                                   rdfs:label "Códigos AMS (Automated Manifest System) do HTSUS para portos de mar e fluviais estrangeiros"@pt ;
-                                   skos:prefLabel "Códigos AMS (Automated Manifest System) do HTSUS para portos de mar e fluviais estrangeiros"@pt ;
-                                   rdfs:label "Codici AMS (Automated Manifest System) del HTSUS dei porti di mare e fluviali stranieri"@it ;
-                                   skos:prefLabel "Codici AMS (Automated Manifest System) del HTSUS dei porti di mare e fluviali stranieri"@it ;
-                                   rdfs:label "Códigos AMS (Automated Manifest System) del HTSUS para puertos de mar y fluviales extranjeros"@es ;
-                                   skos:prefLabel "Códigos AMS (Automated Manifest System) del HTSUS para puertos de mar y fluviales extranjeros"@es .
+                                   rdfs:label "Harmonized Tariff Schedule of the United States (HTSUS) Automated Manifest System (AMS) codes for American and foreign seaports and inland ports"@en ;
+                                   skos:prefLabel "Harmonized Tariff Schedule of the United States (HTSUS) Automated Manifest System (AMS) codes for American and foreign seaports and inland ports"@en ;
+                                   rdfs:label "Codis AMS (Automated Manifest System) del HTSUS per ports de mar i fluvials americans i estrangers"@ca ;
+                                   skos:prefLabel "Codis AMS (Automated Manifest System) del HTSUS per ports de mar i fluvials americans i estrangers"@ca ;
+                                   rdfs:label "Codes AMS (Automated Manifest System) du HTSUS pour ports de mer et fluviaux Américains et étrangers"@fr ;
+                                   skos:prefLabel "Codes AMS (Automated Manifest System) du HTSUS pour ports de mer et fluviaux Américains et étrangers"@fr ;
+                                   rdfs:label "Códigos AMS (Automated Manifest System) do HTSUS para portos de mar e fluviais americanos e estrangeiros"@pt ;
+                                   skos:prefLabel "Códigos AMS (Automated Manifest System) do HTSUS para portos de mar e fluviais americanos e estrangeiros"@pt ;
+                                   rdfs:label "Codici AMS (Automated Manifest System) del HTSUS dei porti di mare e fluviali americani e stranieri"@it ;
+                                   skos:prefLabel "Codici AMS (Automated Manifest System) del HTSUS dei porti di mare e fluviali americano e stranieri"@it ;
+                                   rdfs:label "Códigos AMS (Automated Manifest System) del HTSUS para puertos de mar y fluviales americanos y extranjeros"@es ;
+                                   skos:prefLabel "Códigos AMS (Automated Manifest System) del HTSUS para puertos de mar y fluviales americanos y extranjeros"@es .
 
   emergelModules:WorldSeaportsESADUCodeList a emergelModules:Country ;
                                    rdfs:label "Spanish Customs codes for ports of Spain"@en ;
@@ -250,8 +253,22 @@ CONSTRUCT {
                                    skos:prefLabel "Códigos espanhóis de alfândega dos portos de Espanha"@pt ;
                                    rdfs:label "Codici spagnoli di dogana dei porti di Spagna"@it ;
                                    skos:prefLabel "Codici spagnoli di dogana dei porti di Spagna"@it ;
-                                   rdfs:label "Códigos de Aduanas de los puertos de España"@es ;
-                                   skos:prefLabel "Códigos de Aduanas de los puertos de España"@es .
+                                   rdfs:label "Códigos españoles de aduanas de los puertos de España"@es ;
+                                   skos:prefLabel "Códigos españoles de aduanas de los puertos de España"@es .
+
+  emergelModules:WorldSeaportsFRADOUCodeList a emergelModules:Country ;
+                                   rdfs:label "French Customs codes for ports of France"@en ;
+                                   skos:prefLabel "French Customs codes for ports of France"@en ;
+                                   rdfs:label "Codis francesos d'aduanes dels ports de França"@ca ;
+                                   skos:prefLabel "Codis francesos d'aduanes dels ports de França"@ca ;
+                                   rdfs:label "Codes douaniers français des ports de France"@fr ;
+                                   skos:prefLabel "Codes douaniers français des ports de France"@fr ;
+                                   rdfs:label "Códigos franceses de alfândega dos portos de França"@pt ;
+                                   skos:prefLabel "Códigos franceses de alfândega dos portos de França"@pt ;
+                                   rdfs:label "Codici francesi di dogana dei porti di Francia"@it ;
+                                   skos:prefLabel "Codici francesi di dogana dei porti di Francia"@it ;
+                                   rdfs:label "Códigos franceses de aduanas de los puertos de Francia"@es ;
+                                   skos:prefLabel "Códigos franceses de aduanas de los puertos de Francia"@es .
 }
 
 CONSTRUCT {
@@ -281,6 +298,16 @@ CONSTRUCT {
                   emergel:codeOf ?portResource .
 
   ?portResource emergel:hasCode ?HTSUSportCodeResource .
+}
+
+CONSTRUCT {
+  ?FRADOUportCodeResource a skos:Concept;
+                  rdfs:label ?FRADOUCode ;
+                  skos:prefLabel ?FRADOUCode ; 
+                  skos:inScheme emergelModules:WorldSeaportsFRADOUCodeList;
+                  emergel:codeOf ?portResource .
+
+  ?portResource emergel:hasCode ?ESADUportCodeResource .
 }
 
 CONSTRUCT {
