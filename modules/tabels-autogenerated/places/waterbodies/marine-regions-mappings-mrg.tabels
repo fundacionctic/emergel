@@ -25,6 +25,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?TGNURLResource = is-resource(?TGNURL)
 }
 
+CONSTRUCT {
   emergelModules:MRGWaterBodiesCodeList a emergelModules:GeographicalArea ;
                                        skos:prefLabel "MRG (Marine Regions Gazetteer) codes for oceans, seas and other bodies of water" ;
                                        rdfs:label "MRG (Marine Regions Gazetteer) codes for oceans, seas and other bodies of water" ;
@@ -36,7 +37,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
                                        rdfs:label "Codis MRG (Marine Regions Gazetteer) per a oceans, mars i d'altres cossos d'aigua"@ca ;
                                        skos:prefLabel "Códigos MRG (Marine Regions Gazetteer) para corpos de água"@pt ;
                                        rdfs:label "Códigos MRG (Marine Regions Gazetteer) para corpos de água"@pt .  
-
+}
 CONSTRUCT {
   ?NATOWaterbodyCodeResource emergel:hasCode ?MRGIDResource .
   ?MRGIDResource emergel:codeOf ?NATOWaterbodyCodeResource ;
