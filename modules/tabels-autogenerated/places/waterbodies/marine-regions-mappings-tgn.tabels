@@ -17,10 +17,24 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?TGNIDResource = resource(concat("MARINE_REGIONS_TGN_ID_",?TGNID),emergelModules)
   LET ?TGNURLResource = is-resource(?TGNURL)
 
+CONSTRUCT{
+  emergelModules:TGNWaterBodiesCodeList a emergelModules:GeographicalArea ;
+                                       skos:prefLabel "TGN (Getty Thesaurus of Geographic Names) codes for oceans, seas and other bodies of water" ;
+                                       rdfs:label "TGN (Getty Thesaurus of Geographic Names) codes for oceans, seas and other bodies of water" ;
+                                       skos:prefLabel "TGN (Getty Thesaurus of Geographic Names) codes for oceans, seas and other bodies of water"@en ;
+                                       rdfs:label "TGN (Getty Thesaurus of Geographic Names) codes for oceans, seas and other bodies of water"@en ;
+                                       skos:prefLabel "Codes TGN (Getty Thesaurus of Geographic Names) pour étendues d'eau"@fr ;
+                                       rdfs:label "Codes TGN (Getty Thesaurus of Geographic Names) pour étendues d'eau"@fr ;
+                                       skos:prefLabel "Codis TGN (Getty Thesaurus of Geographic Names) per a oceans, mars i d'altres cossos d'aigua"@ca ;
+                                       rdfs:label "Codis TGN (Getty Thesaurus of Geographic Names) per a oceans, mars i d'altres cossos d'aigua"@ca ;
+                                       skos:prefLabel "Códigos TGN (Getty Thesaurus of Geographic Names) para corpos de água"@pt ;
+                                       rdfs:label "Códigos TGN (Getty Thesaurus of Geographic Names) para corpos de água"@pt .  
+}                                       
 
 CONSTRUCT {
   ?NATOWaterbodyCodeResource emergel:hasCode ?TGNIDResource .
   ?TGNIDResource emergel:codeOf ?NATOWaterbodyCodeResource ;
+                 skos:inScheme emergelModules:TGNWaterBodiesCodeList ;
                  rdfs:seeAlso ?TGNURLResource ;
                  skos:prefLabel ?TGNID .
 }
