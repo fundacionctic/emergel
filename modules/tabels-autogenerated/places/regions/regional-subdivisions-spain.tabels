@@ -13,12 +13,13 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?TGNCode,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?note_es,?note_ca,?FIPSCode,?INEESCode,?ISO2Code,?ptlabel,?mwllabel,?enlabel,?arlabel,?ber1label,?ber2label,?codenoteEn,?codenoteEs,?codenoteCa] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?TGNCode,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?note_es,?note_ca,?FIPSCode,?INEESCode,?PCCode,?ISO2Code,?ptlabel,?mwllabel,?enlabel,?arlabel,?ber1label,?ber2label,?codenoteEn,?codenoteEs,?codenoteCa] IN horizontal 
     
   LET ?regionResource = resource(concat("ES_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("ES_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionINEESCodeResource = resource(concat("ES_DIVISION_LEVEL_1_INEES_CODE_",replace(?INEESCode,"-","_")),emergelModules)
   LET ?regionTGNCodeResource = resource(concat("ES_DIVISION_LEVEL_1_TGN_CODE_",replace(?TGNCode,"-","_")),emergelModules)
+  LET ?regionPCCodeResource = resource(concat("ES_DIVISION_LEVEL_1_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   /*name of the country in local languages*/
   LET ?astCountryLabel = setLangTag("España", "ast")
@@ -134,6 +135,15 @@ CONSTRUCT {
                                    skos:prefLabel "Codis INE de les comunitats autònomes d'Espanya"@ca ;
                                    dct:publisher ?INEESPublisher .
 
+  emergelModules:ESRegionPCCodeList a emergelModules:Country;
+                                   rdfs:label "Postal code prefixes for the autonomous communities of Spain"@en ;
+                                   skos:prefLabel "Postal code prefixes for the autonomous communities of Spain"@en ;
+                                   rdfs:label "Postal code prefixes de las comunidades autónomas de España"@es ;
+                                   skos:prefLabel "Postal code prefixes de las comunidades autónomas de España"@es ;
+                                   rdfs:label "Postal code prefixes de les comunitats autònomes d'Espanya"@ca ;
+                                   skos:prefLabel "Postal code prefixes de les comunitats autònomes d'Espanya"@ca ;
+                                   dct:publisher ?INEESPublisher .
+
   emergelModules:ESRegionTGNCodeList a emergelModules:Country;
                                    rdfs:label "TGN (Getty Thesaurus of Geographic Names) codes for the autonomous communities of Spain"@en ;
                                    skos:prefLabel "TGN (Getty Thesaurus of Geographic Names) codes for the autonomous communities of Spain"@en ;
@@ -221,6 +231,12 @@ CONSTRUCT {
                   rdfs:label ?INEESCode ;
                   skos:prefLabel ?INEESCode ; 
                   skos:inScheme emergelModules:ESRegionINEESCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionPCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:ESRegionPCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionTGNCodeResource a skos:Concept;
