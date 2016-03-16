@@ -38,9 +38,11 @@ CONSTRUCT {
                                        skos:prefLabel "Códigos MRG (Marine Regions Gazetteer) para corpos de água"@pt ;
                                        rdfs:label "Códigos MRG (Marine Regions Gazetteer) para corpos de água"@pt .  
 }
+
 CONSTRUCT {
   ?NATOWaterbodyCodeResource emergel:hasCode ?MRGIDResource .
-  ?MRGIDResource emergel:codeOf ?NATOWaterbodyCodeResource ;
+  ?MRGIDResource a skos:Concept ;
+                 emergel:codeOf ?NATOWaterbodyCodeResource ;
                  skos:inScheme emergelModules:MRGWaterBodiesCodeList ;
                  rdfs:seeAlso ?MRGURLResource ;
                  skos:prefLabel ?MRGID .

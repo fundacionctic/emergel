@@ -33,7 +33,8 @@ CONSTRUCT{
 
 CONSTRUCT {
   ?NATOWaterbodyCodeResource emergel:hasCode ?TGNIDResource .
-  ?TGNIDResource emergel:codeOf ?NATOWaterbodyCodeResource ;
+  ?TGNIDResource a skos:Concept ;
+                 emergel:codeOf ?NATOWaterbodyCodeResource ;
                  skos:inScheme emergelModules:TGNWaterBodiesCodeList ;
                  rdfs:seeAlso ?TGNURLResource ;
                  skos:prefLabel ?TGNID .
