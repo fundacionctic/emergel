@@ -45,6 +45,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?CSSZAPublisher = resource("STANDARDIZATION_ORGANIZATION_CSSZA",emergelModules)
 
 WHEN not matches(?ss, "ss") do
 LET ?ssLangLabel = setLangTag(?ss, "ss")
@@ -137,6 +138,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:ZAProvinceList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionCSSCodeResource ;
                   skos:broader ?ISOResource .
 
   
