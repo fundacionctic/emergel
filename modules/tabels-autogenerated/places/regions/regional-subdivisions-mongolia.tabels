@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?note,?ISOCode,?altlabel,?altlabel1,?FIPSCode,?ru,?zh,?en] IN horizontal 
+    MATCH [?regionCode,?region,?note,?ISOCode,?altlabel,?altlabel1,?FIPSCode,?ru,?zh,?en,?enalt,?NSOCode] IN horizontal 
     
   LET ?regionResource = resource(concat("MN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("MN_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionNSOCodeResource = resource(concat("MN_DIVISION_LEVEL_1_NSO_CODE_",replace(?NSOCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
       LET ?mnCountryLabel = setLangTag("Монгол улс", "mn")
@@ -28,6 +29,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?mnLatLangLabel = setLangTag(?altlabel, "mn-Latn")
   LET ?mnMongLangLabel = setLangTag(?altlabel1, "mn-Mong")
 
+  WHEN not matches(?enalt,"") DO
+  LET ?enaltLangLabel = setLangTag(?enalt, "en")
 
 CONSTRUCT {
   
@@ -59,6 +62,12 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the provinces of Mongolia"@en ;
                                    skos:prefLabel "FIPS codes for the provinces of Mongolia"@en .
 
+  emergelModules:MNProvinceNSOCodeList a emergelModules:Country;
+                                   rdfs:label "NSO (Mongolia's National Statistic Office) codes for the provinces of Mongolia" ;
+                                   skos:prefLabel "NSO (Mongolia's National Statistic Office) codes for the provinces of Mongolia" ;
+                                   rdfs:label "NSO (Mongolia's National Statistic Office) codes for the provinces of Mongolia"@en ;
+                                   skos:prefLabel "NSO (Mongolia's National Statistic Office) codes for the provinces of Mongolia"@en .
+
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -72,6 +81,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:MNProvinceList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionNSOCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;
@@ -88,4 +98,15 @@ CONSTRUCT {
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:MNProvinceFIPSCodeList;
                   emergel:codeOf ?regionResource .
+
+  ?regionNSOCodeResource a skos:Concept;
+                  rdfs:label ?NSOCode ;
+                  skos:prefLabel ?NSOCode ; 
+                  skos:inScheme emergelModules:MNProvinceNSOCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:altLabel ?enaltLangLabel. 
+  
 }

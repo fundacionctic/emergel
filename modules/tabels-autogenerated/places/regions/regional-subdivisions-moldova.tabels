@@ -31,16 +31,17 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?roaltLangLabel = setLangTag(?ro_alt_label, "ro")
   LET ?note_enLang = setLangTag(?note_en, "en")
-
+  
+{
   WHEN not matches(?bglabel,"") DO
   LET ?bgLangLabel = setLangTag(?bglabel, "bg")
-  
+;
   WHEN not matches(?gaglabel,"") DO
   LET ?gagLangLabel = setLangTag(?gaglabel, "gag")
-
+;
   WHEN not matches(?ro_alt_label1,"") DO
   LET ?ro_lang_label1 = setLangTag(?ro_alt_label1, "ro")
-
+}
     
 
 CONSTRUCT {
