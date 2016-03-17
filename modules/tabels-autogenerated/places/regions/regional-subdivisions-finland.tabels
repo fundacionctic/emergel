@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?svlabel,?enlabel,?rulabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?svlabel,?enlabel,?rulabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?RCCode] IN horizontal 
     
   LET ?regionResource = resource(concat("FI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("FI_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("FI_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionRCCodeResource = resource(concat("FI_DIVISION_LEVEL_1_REGIONAL_COUNCIL_CODE_",replace(?RCCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?fiLabel = setLangTag(?region, "fi")
   LET ?svLangLabel = setLangTag(?svlabel, "sv")
@@ -52,7 +53,19 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the regions of Finland" ;
                                    skos:prefLabel "FIPS codes for the regions of Finland" ;
                                    rdfs:label "FIPS codes for the regions of Finland"@en ;
-                                   skos:prefLabel "FIPS codes for the regions of Finland"@en .
+                                   skos:prefLabel "FIPS codes for the regions of Finland"@en ;
+                                   rdfs:label "FIPS-koder - Landskapsförbund i Finland"@sv ;
+                                   skos:prefLabel "FIPS-koder - Landskapsförbund i Finland"@sv ;
+                                   rdfs:label "Koodit FIPS - Suomen maakunnat"@fi ;
+                                   skos:prefLabel "Koodit FIPS - Suomen maakunnat"@fi .
+
+  emergelModules:FIRegionRCCodeList a emergelModules:Country;
+                                   rdfs:label "Ministry of the Interior's (Suomen sisäministeri) codes for the regions of Finland" ;
+                                   skos:prefLabel "Ministry of the Interior's (Suomen sisäministeri) codes for the regions of Finland" ;
+                                   rdfs:label "Ministry of the Interior's (Suomen sisäministeri) codes for the regions of Finland"@en ;
+                                   skos:prefLabel "Ministry of the Interior's (Suomen sisäministeri) codes for the regions of Finland"@en ;
+                                   rdfs:label "Koodit Suomen sisäministeri - Suomen maakunnat"@fi ;
+                                   skos:prefLabel "Koodit Suomen sisäministeri - Suomen maakunnat"@fi .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -77,6 +90,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:FIRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionRCCodeResource ;
                   skos:broader ?ISOResource ;
                   emergel:hasCode ?nut3Res.
 
@@ -108,5 +122,11 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:FIRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionRCCodeResource a skos:Concept;
+                  rdfs:label ?RCCode ;
+                  skos:prefLabel ?RCCode ; 
+                  skos:inScheme emergelModules:FIRegionRCCodeList;
                   emergel:codeOf ?regionResource .
 }
