@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?nuts3,?FIPSCode,?tldCode,?en] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?nuts3,?FIPSCode,?tldCode,?en,?AFSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("LI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("LI_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("LI_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionAFSCodeResource = resource(concat("LI_DIVISION_LEVEL_1_AFS_CODE_",replace(?AFSCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?deLabel = setLangTag(?region, "de")
   LET ?enLabel = setLangTag(?en, "en")
@@ -53,6 +54,14 @@ CONSTRUCT {
                                    rdfs:label "Liste der FIPS-Codes für Gemeinden Liechtensteins"@de ;
                                    skos:prefLabel "Liste der FIPS-Codes für Gemeinden Liechtensteins"@de .
 
+  emergelModules:LIMunicipalityAFSCodeList a emergelModules:Country;
+                                   rdfs:label "AFS (Amt für Statistik) codes for the municipalities of Liechtestein" ;
+                                   skos:prefLabel "AFS (Amt für Statistik) codes for the municipalities of Liechtestein" ;
+                                   rdfs:label "AFS (Amt für Statistik) codes for the municipalities of Liechtestein"@en ;
+                                   skos:prefLabel "AFS (Amt für Statistik) codes for the municipalities of Liechtestein"@en ;
+                                   rdfs:label "Liste der AFS-Codes (Amt für Statistik) für Gemeinden Liechtensteins"@de ;
+                                   skos:prefLabel "Liste der AFS-Codes (Amt für Statistik) für Gemeinden Liechtensteins"@de .
+
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -75,6 +84,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:LIMunicipalityList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionAFSCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -89,6 +99,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:LIMunicipalityFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionAFSCodeResource a skos:Concept;
+                  rdfs:label ?AFSCode ;
+                  skos:prefLabel ?AFSCode ; 
+                  skos:inScheme emergelModules:LIMunicipalityAFSCodeList;
                   emergel:codeOf ?regionResource .
 }
 
