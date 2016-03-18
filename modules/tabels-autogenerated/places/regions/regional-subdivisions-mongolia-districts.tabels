@@ -1,0 +1,71 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/districtsMN/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/districtsMN/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?NSOREGIONCode,?provinceCode,?mnlatlabel,?province,?enlabel,?area,?pop2000,?pop2010] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("MN_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("MN_DIVISION_LEVEL_2_NSO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("MN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?mnLabel = setLangTag(?province, "mn")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?mnlatLabel = setLangTag(?mnlatlabel, "mn-Latn")
+
+
+CONSTRUCT {
+  
+  emergelModules:MNDistrictList a emergelModules:Country;
+                              rdfs:label "Districts of Mongolia" ;
+                              skos:prefLabel "Districts of Mongolia" ;
+                              rdfs:label "Districts of Mongolia"@en ;
+                              skos:prefLabel "Districts of Mongolia"@en ;
+                              rdfs:label "Монгол Улсын сумд"@mn ;
+                              skos:prefLabel "Монгол Улсын сумд"@mn ;
+                              rdfs:label "Mongol Ulsyn sumd"@mn-Latn ;
+                              skos:prefLabel "Mongol Ulsyn sumd"@mn-Latn ;
+                              rdfs:label "Districts de la Mongolie"@fr ;
+                              skos:prefLabel "Districts de la Mongolie"@fr ;
+                              rdfs:label "Сомоны Монголии"@ru ;
+                              skos:prefLabel "Сомоны Монголии"@ru .
+  
+  emergelModules:MNDistrictNSOMNCodeList a emergelModules:Country;
+                                   rdfs:label "NSO (National Statistics Office) codes for the districts of Mongolia" ;
+                                   skos:prefLabel "NSO (National Statistics Office) codes for the districts of Mongolia" ;
+                                   rdfs:label "NSO (National Statistics Office) codes for the districts of Mongolia"@en ;
+                                   skos:prefLabel "NSO (National Statistics Office) codes for the districts of Mongolia"@en ;
+                                   rdfs:label "Codes du NSO (National Statistics Office) des municipalités de la Mongolie"@fr ;
+                                   skos:prefLabel "Codes du NSO (National Statistics Office) des municipalités de la Mongolie"@fr .
+}
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?mnLabel ;
+                  skos:prefLabel ?mnlatLabel ;
+                  skos:inScheme emergelModules:MNDistrictList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  skos:broader ?regionResource .
+                 // skos:broader ?ISOResource .
+  
+  // ?ISOResource skos:narrower ?provinceResource .
+
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:MNDistrictNSOMNCodeList;
+                  emergel:codeOf ?provinceResource .
+}
