@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?note,?ISOCode,?altlabel,?altlabel1,?FIPSCode,?ru,?zh,?en,?enalt,?NSOCode] IN horizontal 
+    MATCH [?regionCode,?region,?note,?ISOCode,?altlabel,?altlabel1,?FIPSCode,?ru,?zh,?en,?enalt,?NSOCode,?kk,?ennote1] IN horizontal 
     
   LET ?regionResource = resource(concat("MN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -26,11 +26,17 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ruLangLabel = setLangTag(?ru, "ru")
   LET ?enLangLabel = setLangTag(?en, "en")
   LET ?zhLangLabel = setLangTag(?zh, "zh")
+  LET ?kkLangLabel = setLangTag(?kk, "kk")
   LET ?mnLatLangLabel = setLangTag(?altlabel, "mn-Latn")
   LET ?mnMongLangLabel = setLangTag(?altlabel1, "mn-Mong")
 
+{
   WHEN not matches(?enalt,"") DO
   LET ?enaltLangLabel = setLangTag(?enalt, "en")
+;
+  WHEN not matches(?ennote1,"") DO
+  LET ?ennote1LangLabel = setLangTag(?ennote1, "en")
+}
 
 CONSTRUCT {
   
@@ -76,6 +82,7 @@ CONSTRUCT {
                   skos:prefLabel ?ruLangLabel ;
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?zhLangLabel ;
+                  skos:prefLabel ?kkLangLabel ;
                   skos:prefLabel ?mnLatLangLabel ;
                   skos:prefLabel ?mnMongLangLabel ;
                   skos:inScheme emergelModules:MNProvinceList;
@@ -108,5 +115,10 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:altLabel ?enaltLangLabel. 
+  
+}
+
+CONSTRUCT {
+  ?regionResource skos:note ?ennote1LangLabel. 
   
 }
