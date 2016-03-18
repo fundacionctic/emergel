@@ -30,6 +30,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ukLangLabel = setLangTag(?uklabel, "uk")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?roaltLangLabel = setLangTag(?ro_alt_label, "ro")
+  LET ?ro_lang_label1 = setLangTag(?ro_alt_label1, "ro")
   LET ?note_enLang = setLangTag(?note_en, "en")
   
 {
@@ -38,9 +39,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 ;
   WHEN not matches(?gaglabel,"") DO
   LET ?gagLangLabel = setLangTag(?gaglabel, "gag")
-;
-  WHEN not matches(?ro_alt_label1,"") DO
-  LET ?ro_lang_label1 = setLangTag(?ro_alt_label1, "ro")
 }
     
 
@@ -95,6 +93,7 @@ CONSTRUCT {
                   skos:prefLabel ?ruLangLabel ;
                   skos:prefLabel ?ukLangLabel ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:altLabel ?ro_lang_label1 ;
                   skos:inScheme emergelModules:MDDistrictList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
@@ -128,10 +127,5 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:prefLabel ?gagLangLabel. 
-  
-}
-
-CONSTRUCT {
-  ?regionResource skos:altLabel ?ro_lang_label1. 
   
 }
