@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?region, ?sraltlabel, ?bslabel , ?hrlabel, ?hulabel, ?mklabel, ?shlabel, ?sqlabel, ?sklabel, ?skaltlabel, ?ruelabel, ?ennote, ?srnote, ?bsnote, ?hrnote, ?hunote, ?mknote, ?shnote, ?inregion1, ?inregion2, ?ISOCode, ?nuts1, ?nuts2, ?nuts3, ?rolabel, ?enlabel] IN horizontal 
+    MATCH [?regionCode, ?RZSCode, ?region, ?sraltlabel, ?bslabel , ?hrlabel, ?hulabel, ?mklabel, ?shlabel, ?sqlabel, ?sklabel, ?skaltlabel, ?ruelabel, ?ennote, ?srnote, ?bsnote, ?hrnote, ?hunote, ?mknote, ?shnote, ?inregion1, ?inregion2, ?ISOCode, ?nuts1, ?nuts2, ?nuts3, ?rolabel, ?enlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("RS_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("RS_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -54,6 +54,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   ;
   WHEN not matches(?ruelabel,"") DO
     LET ?rueLangLabel = setLangTag(?ruelabel, "rue")
+  ;
+ WHEN NOT MATCHES (?RZSCode,"") DO
+  LET ?regionRZSCodeResource = resource(concat("IS_DIVISION_LEVEL_1_RZS_CODE_",replace(?RZSCode,"-","_")),emergelModules)
   }
     
 
@@ -114,6 +117,35 @@ CONSTRUCT {
                                    skos:prefLabel "Kódy ISO 3166-2:RS - Obvody Srbska"@sk ;
                                    rdfs:label "ISO 3166-2:RS - Rrethet e Serbisë"@sq ;
                                    skos:prefLabel "ISO 3166-2:RS - Rrethet e Serbisë"@sq ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:RSDistrictRZSCodeList a emergelModules:Country;
+                                   rdfs:label "RZS (Republika Srbija Republički zavod za statistiku) codes for the districts of Serbia" ;
+                                   skos:prefLabel "RZS (Republika Srbija Republički zavod za statistiku) codes for the districts of Serbia" ;
+                                   rdfs:label "RZS (Republika Srbija Republički zavod za statistiku) codes for the districts of Serbia"@en ;
+                                   skos:prefLabel "RZS (Republika Srbija Republički zavod za statistiku) codes for the districts of Serbia"@en ;
+                                   rdfs:label "Kоди RZS (Република Србија Републички завод за статистику) - Окрузи Србије"@sr ;
+                                   skos:prefLabel "Kоди RZS (Република Србија Републички завод за статистику) - Окрузи Србије"@sr ;
+                                   rdfs:label "Kodi RZS (Republika Srbija Republički zavod za statistiku) - Okruzi Srbije"@sh ;
+                                   skos:prefLabel "Kodi RZS (Republika Srbija Republički zavod za statistiku) - Okruzi Srbije"@sh ;
+                                   rdfs:label "Kodi RZS (Republika Srbija Republički zavod za statistiku) - Okruzi u Srbiji"@bs ;
+                                   skos:prefLabel "Kodi RZS (Republika Srbija Republički zavod za statistiku) - Okruzi u Srbiji"@bs ;
+                                   rdfs:label "Kodi RZS (Republika Srbija Republički zavod za statistiku) - Upravni okruzi Srbije"@hr ;
+                                   skos:prefLabel "Kodi RZS (Republika Srbija Republički zavod za statistiku) - Upravni okruzi Srbije"@hr ;
+                                   rdfs:label "Codurile RZS (Republika Srbija Republički zavod za statistiku) - Districtele Serbiei"@ro ;
+                                   skos:prefLabel "Codurile RZS (Republika Srbija Republički zavod za statistiku) - Districtele Serbiei"@ro ;
+                                   rdfs:label "Földrajzi kódokat RZS (Republika Srbija Republički zavod za statistiku) - Szerbia körzetei"@hu ;
+                                   skos:prefLabel "Földrajzi kódokat RZS (Republika Srbija Republički zavod za statistiku) - Szerbia körzetei"@hu ;
+                                   rdfs:label "Kоди RZS (Република Србија Републички завод за статистику) - Окрузи во Србија"@mk ;
+                                   skos:prefLabel "Kоди RZS (Република Србија Републички завод за статистику) - Окрузи во Србија"@mk ;
+                                   rdfs:label "Kоди RZS (Република Србија Републички завод за статистику) - Окръзи в Сърбия"@bg ;
+                                   skos:prefLabel "Kоди RZS (Република Србија Републички завод за статистику) - Окръзи в Сърбия"@bg ;
+                                   rdfs:label "Kodi RZS (Republika Srbija Republički zavod za statistiku) - Okruzi Srbije"@sh-Latn ;
+                                   skos:prefLabel "Kodi RZS (Republika Srbija Republički zavod za statistiku) - Okruzi Srbije"@sh-Latn ;
+                                   rdfs:label "Kódy RZS (Republika Srbija Republički zavod za statistiku) - Obvody Srbska"@sk ;
+                                   skos:prefLabel "Kódy RZS (Republika Srbija Republički zavod za statistiku) - Obvody Srbska"@sk ;
+                                   rdfs:label "RZS (Republika Srbija Republički zavod za statistiku) - Rrethet e Serbisë"@sq ;
+                                   skos:prefLabel "RZS (Republika Srbija Republički zavod za statistiku) - Rrethet e Serbisë"@sq ;
                                    dct:publisher ?ISOPublisher .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
@@ -181,6 +213,18 @@ CONSTRUCT {
 CONSTRUCT{
   ?regionResource skos:altLabel ?skaltLangLabel .
 }
+
 CONSTRUCT{
   ?regionResource skos:prefLabel ?rueLangLabel .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionRZSCodeResource .
+
+  ?regionRZSCodeResource a skos:Concept;
+                  rdfs:label ?RZSCode ;
+                  skos:prefLabel ?RZSCode ; 
+                  skos:inScheme emergelModules:RSRegionRZSCodeList;
+                  emergel:codeOf ?regionResource .
 }
