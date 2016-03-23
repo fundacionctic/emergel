@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?RZSREGIONCode,?LATPLATCode,?CYRPLATCode,?provinceCode,?enlabel,?srlatlabel,?province,?hrlabel,?bslabel,?bscyrllabel,?area,?pop2000,?pop2010,?hulabel] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?RZSREGIONCode,?provinceCode,?LATPLATCode,?CYRPLATCode,?enlabel,?srlatlabel,?province,?hrlabel,?bslabel,?bscyrllabel,?area,?pop2000,?pop2010,?hulabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("RS_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("RS_DIVISION_LEVEL_2_RZS_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -52,8 +52,8 @@ CONSTRUCT {
                               skos:prefLabel "Municipalités de la Serbie"@fr ;
                               rdfs:label "Gradovi i općine u Srbiji"@hr ;
                               skos:prefLabel "Gradovi i općine u Srbiji"@hr ;
-                              rdfs:label "FIXME"@hu ;
-                              skos:prefLabel "FIXME"@hu ;
+                              rdfs:label "Az önkormányzatok és a városok Szerbia"@hu ;
+                              skos:prefLabel "Az önkormányzatok és a városok Szerbia"@hu ;
                               rdfs:label "FIXME"@ru ;
                               skos:prefLabel "FIXME"@ru .
   
