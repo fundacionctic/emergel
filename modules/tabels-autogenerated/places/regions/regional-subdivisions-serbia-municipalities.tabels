@@ -17,7 +17,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?provinceResource = resource(concat("RS_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("RS_DIVISION_LEVEL_2_RZS_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceLatPlatCodeResource = resource(concat("RS_DIVISION_LEVEL_2_LATCARPLATE_CODE_",replace(?LATPLATCode,"-","_")),emergelModules)
-  LET ?provinceCyrPlatCode1Resource = resource(concat("RS_DIVISION_LEVEL_2_CYRCARPLATE_CODE_",replace(?CYRPLATCode,"-","_")),emergelModules)
+  LET ?provinceCyrPlatCodeResource = resource(concat("RS_DIVISION_LEVEL_2_CYRCARPLATE_CODE_",replace(?CYRPLATCode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("RS_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?srLabel = setLangTag(?province, "sr")
@@ -52,8 +52,10 @@ CONSTRUCT {
                               skos:prefLabel "Municipalités de la Serbie"@fr ;
                               rdfs:label "Gradovi i općine u Srbiji"@hr ;
                               skos:prefLabel "Gradovi i općine u Srbiji"@hr ;
-                              rdfs:label "Сомоны Монголии"@ru ;
-                              skos:prefLabel "Сомоны Монголии"@ru .
+                              rdfs:label "FIXME"@hu ;
+                              skos:prefLabel "FIXME"@hu ;
+                              rdfs:label "FIXME"@ru ;
+                              skos:prefLabel "FIXME"@ru .
   
   emergelModules:RSDistrictRZSRSCodeList a emergelModules:Country;
                                    rdfs:label "RZS (Republika Srbija Republički zavod za statistiku) codes for the districts of Serbia" ;
@@ -64,18 +66,18 @@ CONSTRUCT {
                                    skos:prefLabel "Codes du RZS (Republika Srbija Republički zavod za statistiku) des municipalités de la Serbie"@fr .
 
   emergelModules:RSDistrictLATPLATCodeList a emergelModules:Country;
-                                   rdfs:label "Car plate municipality codes of Serbia" ;
-                                   skos:prefLabel "Car plate municipality codes of Serbia" ;
-                                   rdfs:label "Car plate municipality codes of Serbia"@en ;
-                                   skos:prefLabel "Car plate municipality codes of Serbia"@en ;
+                                   rdfs:label "Car plate municipality codes of Serbia (latin script)" ;
+                                   skos:prefLabel "Car plate municipality codes of Serbia (latin script)" ;
+                                   rdfs:label "Car plate municipality codes of Serbia (latin script)"@en ;
+                                   skos:prefLabel "Car plate municipality codes of Serbia (latin script)"@en ;
                                    rdfs:label "Evidenčné číslo vozidla: Okresy na Slovensku"@sk ;
                                    skos:prefLabel "Evidenčné číslo vozidla: Okresy na Slovensku"@sk .
 
   emergelModules:RSDistrictCYRPLATCodeList a emergelModules:Country;
-                                   rdfs:label "Car plate municipality codes of Serbia" ;
-                                   skos:prefLabel "Car plate municipality codes of Serbia" ;
-                                   rdfs:label "Car plate municipality codes of Serbia"@en ;
-                                   skos:prefLabel "Car plate municipality codes of Serbia"@en ;
+                                   rdfs:label "Car plate municipality codes of Serbia (cyrillic script)" ;
+                                   skos:prefLabel "Car plate municipality codes of Serbia (cyrillic script)" ;
+                                   rdfs:label "Car plate municipality codes of Serbia (cyrillic script)"@en ;
+                                   skos:prefLabel "Car plate municipality codes of Serbia (cyrillic script)"@en ;
                                    rdfs:label "Evidenčné číslo vozidla: Okresy na Slovensku"@sk ;
                                    skos:prefLabel "Evidenčné číslo vozidla: Okresy na Slovensku"@sk .
 }
