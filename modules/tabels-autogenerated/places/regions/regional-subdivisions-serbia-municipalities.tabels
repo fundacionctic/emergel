@@ -12,10 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?RZSREGIONCode,?provinceCode,?enlabel,?srlatlabel,?province,?hrlabel,?bslabel,?bscyrllabel,?area,?pop2000,?pop2010] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?RZSREGIONCode,?LATPLATCode,?CYRPLATCode,?provinceCode,?enlabel,?srlatlabel,?province,?hrlabel,?bslabel,?bscyrllabel,?area,?pop2000,?pop2010,?hulabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("RS_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("RS_DIVISION_LEVEL_2_RZS_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceLatPlatCodeResource = resource(concat("RS_DIVISION_LEVEL_2_LATCARPLATE_CODE_",replace(?LATPLATCode,"-","_")),emergelModules)
+  LET ?provinceCyrPlatCode1Resource = resource(concat("RS_DIVISION_LEVEL_2_CYRCARPLATE_CODE_",replace(?CYRPLATCode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("RS_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?srLabel = setLangTag(?province, "sr")
@@ -25,14 +27,17 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?bscyrlLabel = setLangTag(?bscyrllabel, "bs-Cyrl")
   LET ?srlatLabel = setLangTag(?srlatlabel, "sr-Latn")
 
+WHEN not matches(?hulabel, "hu") do
+LET ?huLangLabel = setLangTag(?hulabel, "hu")
+
 
 CONSTRUCT {
   
   emergelModules:RSDistrictList a emergelModules:Country;
-                              rdfs:label "Municipalities of Serbia" ;
-                              skos:prefLabel "Municipalities of Serbia" ;
-                              rdfs:label "Municipalities of Serbia"@en ;
-                              skos:prefLabel "Municipalities of Serbia"@en ;
+                              rdfs:label "Municipalities and cities of Serbia" ;
+                              skos:prefLabel "Municipalities and cities of Serbia" ;
+                              rdfs:label "Municipalities and cities of Serbia"@en ;
+                              skos:prefLabel "Municipalities and cities of Serbia"@en ;
                               rdfs:label "Градови и општине Републике Србије"@sr ;
                               skos:prefLabel "Градови и општине Републике Србије"@sr ;
                               rdfs:label "Gradovi i opštine Republike Srbije"@sr-Latn ;
@@ -55,8 +60,24 @@ CONSTRUCT {
                                    skos:prefLabel "RZS (Republika Srbija Republički zavod za statistiku) codes for the districts of Serbia" ;
                                    rdfs:label "RZS (Republika Srbija Republički zavod za statistiku) codes for the districts of Serbia"@en ;
                                    skos:prefLabel "RZS (Republika Srbija Republički zavod za statistiku) codes for the districts of Serbia"@en ;
-                                   rdfs:label "Codes du RZS (Republika Srbija Republički zavod za statistiku) des municipalités de la Mongolie"@fr ;
-                                   skos:prefLabel "Codes du RZS (Republika Srbija Republički zavod za statistiku) des municipalités de la Mongolie"@fr .
+                                   rdfs:label "Codes du RZS (Republika Srbija Republički zavod za statistiku) des municipalités de la Serbie"@fr ;
+                                   skos:prefLabel "Codes du RZS (Republika Srbija Republički zavod za statistiku) des municipalités de la Serbie"@fr .
+
+  emergelModules:RSDistrictLATPLATCodeList a emergelModules:Country;
+                                   rdfs:label "Car plate municipality codes of Serbia" ;
+                                   skos:prefLabel "Car plate municipality codes of Serbia" ;
+                                   rdfs:label "Car plate municipality codes of Serbia"@en ;
+                                   skos:prefLabel "Car plate municipality codes of Serbia"@en ;
+                                   rdfs:label "Evidenčné číslo vozidla: Okresy na Slovensku"@sk ;
+                                   skos:prefLabel "Evidenčné číslo vozidla: Okresy na Slovensku"@sk .
+
+  emergelModules:RSDistrictCYRPLATCodeList a emergelModules:Country;
+                                   rdfs:label "Car plate municipality codes of Serbia" ;
+                                   skos:prefLabel "Car plate municipality codes of Serbia" ;
+                                   rdfs:label "Car plate municipality codes of Serbia"@en ;
+                                   skos:prefLabel "Car plate municipality codes of Serbia"@en ;
+                                   rdfs:label "Evidenčné číslo vozidla: Okresy na Slovensku"@sk ;
+                                   skos:prefLabel "Evidenčné číslo vozidla: Okresy na Slovensku"@sk .
 }
 
 
@@ -72,6 +93,8 @@ CONSTRUCT {
                   skos:prefLabel ?bscyrlLabel ;
                   skos:inScheme emergelModules:RSDistrictList;
                   emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?provinceLatPlatCodeResource ;
+                  emergel:hasCode ?provinceCyrPlatCodeResource ;
                   skos:broader ?regionResource .
                  // skos:broader ?ISOResource .
   
@@ -84,4 +107,20 @@ CONSTRUCT {
                   skos:prefLabel ?provinceCode ; 
                   skos:inScheme emergelModules:RSDistrictRZSRSCodeList;
                   emergel:codeOf ?provinceResource .
+
+  ?provinceLatPlatCodeResource a skos:Concept;
+                  rdfs:label ?LATPLATCode ;
+                  skos:prefLabel ?LATPLATCode ; 
+                  skos:inScheme emergelModules:RSDistrictLATPLATCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceCyrPlatCodeResource a skos:Concept;
+                  rdfs:label ?CYRPLATCode ;
+                  skos:prefLabel ?CYRPLATCode ; 
+                  skos:inScheme emergelModules:RSDistrictCYRPLATCodeList;
+                  emergel:codeOf ?provinceResource .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?huLangLabel .
 }
