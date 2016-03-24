@@ -140,7 +140,7 @@ CONSTRUCT {
            skos:inScheme emergelModules:NUTS1CodeList .
  } 
 
-  CONSTRUCT {
+CONSTRUCT {
 
   ?provinceOSGRIDCodeResource a skos:Concept;
                   rdfs:label ?OSGRIDCode ;
@@ -151,6 +151,7 @@ CONSTRUCT {
   ?provinceResource emergel:hasCode ?provinceOSGRIDCodeResource .
 }
 
+CONSTRUCT {
   ?provincePOSTALCodeResource a skos:Concept;
                   rdfs:label ?PCCode ;
                   skos:prefLabel ?PCCode ; 
