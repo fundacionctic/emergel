@@ -61,7 +61,7 @@ CONSTRUCT {
                                    rdfs:label "GSS codes for the metropolitan districts of England"@en ;
                                    skos:prefLabel "GSS codes for the metropolitan districts of England"@en .
 
-  emergelModules:GB_ENGProvincePCCodeList a emergelModules:Country;
+  emergelModules:GB_ENGProvincePostalCodeList a emergelModules:Country;
                                    rdfs:label "Postal codes for the metropolitan districts of England"@en ;
                                    skos:prefLabel "Postal codes for the metropolitan districts of England"@en .
 
@@ -151,11 +151,11 @@ CONSTRUCT {
   ?provinceResource emergel:hasCode ?provinceOSGRIDCodeResource .
 }
 
-  ?provincePCCodeResource a skos:Concept;
+  ?provincePOSTALCodeResource a skos:Concept;
                   rdfs:label ?PCCode ;
                   skos:prefLabel ?PCCode ; 
-                  skos:inScheme emergelModules:GB_ENGProvincePCReferenceCodeList;
+                  skos:inScheme emergelModules:GB_ENGProvincePostalCodeList;
                   emergel:codeOf ?provinceResource .
    
-  ?provinceResource emergel:hasCode ?provincePCCodeResource .
+  ?provinceResource emergel:hasCode ?provincePOSTALCodeResource .
 }
