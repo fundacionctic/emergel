@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?ONSCode,?GSSCode,?OSGRIDCode,?nuts1,?nuts2,?nuts3,?province,?note_en,?regionCode,?ISOCode] IN horizontal 
+    MATCH [?provinceCode,?ONSCode,?GSSCode,?OSGRIDCode,?nuts1,?nuts2,?nuts3,?PCCode,?province,?note_en,?regionCode,?ISOCode] IN horizontal 
 
   LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -32,6 +32,9 @@ LET ?nuts3Res = resource(?nuts3, nuts)
   ;
 WHEN not matches (?OSGRIDCode,"") DO
 LET ?provinceOSGRIDCodeResource = resource(concat("GB_DIVISION_LEVEL_2_OSGRID_CODE_",replace(?OSGRIDCode,"-","_")),emergelModules)
+ ;
+WHEN not matches (?PCCode,"") DO
+LET ?provincePOSTALCodeResource = resource(concat("GB_DIVISION_LEVEL_2_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules)
 }
   
     
@@ -57,6 +60,10 @@ CONSTRUCT {
   emergelModules:GB_ENGProvinceGSSCodeList a emergelModules:Country;
                                    rdfs:label "GSS codes for the metropolitan districts of England"@en ;
                                    skos:prefLabel "GSS codes for the metropolitan districts of England"@en .
+
+  emergelModules:GB_ENGProvincePCCodeList a emergelModules:Country;
+                                   rdfs:label "Postal codes for the metropolitan districts of England"@en ;
+                                   skos:prefLabel "Postal codes for the metropolitan districts of England"@en .
 
   emergelModules:GB_ENGProvinceOSGRIDReferenceCodeList a emergelModules:Country;
                                    rdfs:label "Ordnance Survey National Grid reference codes for the metropolitan districts of England"@en ;
@@ -142,4 +149,13 @@ CONSTRUCT {
                   emergel:codeOf ?provinceResource .
    
   ?provinceResource emergel:hasCode ?provinceOSGRIDCodeResource .
+}
+
+  ?provincePCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:GB_ENGProvincePCReferenceCodeList;
+                  emergel:codeOf ?provinceResource .
+   
+  ?provinceResource emergel:hasCode ?provincePCCodeResource .
 }
