@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?ONSCode,?GSSCode,?OSGRIDCode,?nuts1,?nuts2,?nuts3,?PCCode,?province,?note_en,?regionCode,?ISOCode] IN horizontal 
+    MATCH [?provinceCode,?ONSCode,?GSSCode,?OSGRIDCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?province,?note_en,?regionCode,?ISOCode] IN horizontal 
 
   LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -33,8 +33,8 @@ LET ?nuts3Res = resource(?nuts3, nuts)
 WHEN not matches (?OSGRIDCode,"") DO
 LET ?provinceOSGRIDCodeResource = resource(concat("GB_DIVISION_LEVEL_2_OSGRID_CODE_",replace(?OSGRIDCode,"-","_")),emergelModules)
  ;
-WHEN not matches (?PCCode,"") DO
-LET ?provincePOSTALCodeResource = resource(concat("GB_DIVISION_LEVEL_2_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules)
+WHEN not matches (?PCAREACode,"") DO
+LET ?provincePCAREACodeResource = resource(concat("GB_POSTAL_AREA_CODE_",replace(?PCAREACode,"-","_")),emergelModules)
 }
   
     
@@ -152,11 +152,11 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?provincePOSTALCodeResource a skos:Concept;
-                  rdfs:label ?PCCode ;
-                  skos:prefLabel ?PCCode ; 
+  ?provincePCAREACodeResource a skos:Concept;
+                  rdfs:label ?PCAREACode ;
+                  skos:prefLabel ?PCAREACode ; 
                   skos:inScheme emergelModules:GB_ENGProvincePostalCodeList;
                   emergel:codeOf ?provinceResource .
    
-  ?provinceResource emergel:hasCode ?provincePOSTALCodeResource .
+  ?provinceResource emergel:hasCode ?provincePCAREACodeResource .
 }
