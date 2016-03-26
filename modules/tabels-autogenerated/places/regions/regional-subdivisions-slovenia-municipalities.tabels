@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?bslabel,?hrlabel,?mklabel,?shlabel,?srlabel,?enlabel,?itlabel,?delabel,?hulabel,?FIPSCode,?ISOCode,?regionSupCode,?slalt,?SURSCode] IN horizontal 
+    MATCH [?regionCode,?PlateCode,?region,?bslabel,?hrlabel,?mklabel,?shlabel,?srlabel,?enlabel,?itlabel,?delabel,?hulabel,?FIPSCode,?ISOCode,?regionSupCode,?slalt,?SURSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("SI_DIVISION_LEVEL_2_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("SI_DIVISION_LEVEL_2_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -36,7 +36,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?srLabel = setLangTag(?srlabel, "sr")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?slaltLabel = setLangTag(?slalt, "sl")
-    
+  
+
+WHEN not matches(?PlateCode,"") DO
+LET ?regionPlateCodeResource = resource(concat("SI_DIVISION_LEVEL_1_SURS_CODE_",replace(?PlateCode,"-","_")),emergelModules)
 
 CONSTRUCT {
   
@@ -102,6 +105,14 @@ CONSTRUCT {
                                    rdfs:label "Liste der SURS-Codes für Slowenien (Statistični urad Republike Slovenije)" @de ;
                                    skos:prefLabel "Liste der SURS-Codes für Slowenien (Statistični urad Republike Slovenije)"@de ;
                                    dct:publisher ?SURSPublisher .
+
+  emergelModules:SIMunicipalitiesPLATECodeList a emergelModules:Country;
+                                   rdfs:label "Vehicle registration plate codes for the municipalities of Slovenia" ;
+                                   skos:prefLabel "Vehicle registration plate codes for the municipalities of Slovenia" ;
+                                   rdfs:label "Vehicle registration plate codes for the municipalities of Slovenia"@en ;
+                                   skos:prefLabel "Vehicle registration plate codes for the municipalities of Slovenia"@en ;
+                                   rdfs:label "Codici di municipalità nelle targhe automobilistiche slovene"@it ;
+                                   skos:prefLabel "Codici di municipalità nelle targhe automobilistiche slovene"@it .
 }
 
 CONSTRUCT {
@@ -122,6 +133,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:SIMunicipalitiesList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionSURSCodeResource ;
                   skos:broader ?regionSupResource .
   
   ?regionSupResource skos:narrower ?regionResource .
@@ -143,4 +155,16 @@ CONSTRUCT {
                   skos:prefLabel ?SURSCode ; 
                   skos:inScheme emergelModules:SIMunicipalitiesSURSCodeList;
                   emergel:codeOf ?regionResource .
+}
+
+
+CONSTRUCT {
+  ?regionPlateCodeResource a skos:Concept;
+                  rdfs:label ?PlateCode ;
+                  skos:prefLabel ?PlateCode ; 
+                  skos:inScheme emergelModules:SIMunicipalitiesPLATECodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?regionResource emergel:hasCode ?regionPlateCodeResource .
+
 }
