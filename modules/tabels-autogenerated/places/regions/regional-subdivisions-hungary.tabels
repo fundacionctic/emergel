@@ -42,6 +42,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?KSHPublisher = resource("STANDARDIZATION_ORGANIZATION_KSH",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
 
 {
 WHEN not matches(?rmy,"") DO
@@ -92,7 +96,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the counties of Hungary"@en ;
                                    skos:prefLabel "ISO codes for the counties of Hungary"@en ;
                                    rdfs:label "Kódok ISO_3166-2:HU - Megyék és nagyobb városok"@hu ;
-                                   skos:prefLabel "Kódok ISO_3166-2:HU - Megyék és nagyobb városok"@hu .
+                                   skos:prefLabel "Kódok ISO_3166-2:HU - Megyék és nagyobb városok"@hu ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:HUCountyFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the counties of Hungary" ;
@@ -100,7 +105,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the counties of Hungary"@en ;
                                    skos:prefLabel "FIPS codes for the counties of Hungary"@en ;
                                    rdfs:label "Kódok FIPS - Megyék és nagyobb városok"@hu ;
-                                   skos:prefLabel "Kódok FIPS - Megyék és nagyobb városok"@hu .
+                                   skos:prefLabel "Kódok FIPS - Megyék és nagyobb városok"@hu ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:HUCountyKSHCodeList a emergelModules:Country;
                                    rdfs:label "KSH (Központi Statisztikai Hivatal) codes for the counties of Hungary" ;
@@ -108,19 +114,23 @@ CONSTRUCT {
                                    rdfs:label "KSH (Központi Statisztikai Hivatal) codes for the counties of Hungary"@en ;
                                    skos:prefLabel "KSH (Központi Statisztikai Hivatal) codes for the counties of Hungary"@en ;
                                    rdfs:label "Kódok KSH (Központi Statisztikai Hivatal) - Megyék és nagyobb városok"@hu ;
-                                   skos:prefLabel "Kódok KSH (Központi Statisztikai Hivatal) - Megyék és nagyobb városok"@hu .
+                                   skos:prefLabel "Kódok KSH (Központi Statisztikai Hivatal) - Megyék és nagyobb városok"@hu ;
+                                   dct:publisher ?KSHPublisher .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 }
 
 CONSTRUCT {
