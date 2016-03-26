@@ -19,9 +19,10 @@ WHEN not matches(?rowId,"") DO
   LET ?provinceResource = resource(concat("IT_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("IT_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceISTATCodeResource = resource(concat("IT_DIVISION_LEVEL_2_ISTAT_CODE_",replace(?provinceCode,"-","_")),emergelModules)
-  LET ?provincePLATECodeResource = resource(concat("IT_DIVISION_LEVEL_2_REGIONPLATE_CODE_",replace(?PlateCode,"-","_")),emergelModules)
+  LET ?provincePLATECodeResource = resource(concat("IT_DIVISION_LEVEL_2_PROVINCEPLATE_CODE_",replace(?PlateCode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("IT_DIVISION_LEVEL_1_IT_",?regionCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
+
   LET ?nuts2Res = resource(?nuts2, nuts)
   LET ?nuts3Res = resource(?nuts3, nuts)
   LET ?itLabel = setLangTag(?province, "it")
