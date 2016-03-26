@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?RZSREGIONCode,?LATPLATCode,?CYRPLATCode,?provinceCode,?enlabel,?srlatlabel,?province,?hrlabel,?bslabel,?bscyrllabel,?area,?pop2000,?pop2010,?hulabel] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?RZSREGIONCode,?provinceCode,?LATPLATCode,?CYRPLATCode,?enlabel,?srlatlabel,?province,?hrlabel,?bslabel,?bscyrllabel,?area,?pop2000,?pop2010,?hulabel,?rolabel,?ruplabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("RS_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("RS_DIVISION_LEVEL_2_RZS_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -27,9 +27,16 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?bscyrlLabel = setLangTag(?bscyrllabel, "bs-Cyrl")
   LET ?srlatLabel = setLangTag(?srlatlabel, "sr-Latn")
 
+{
 WHEN not matches(?hulabel, "hu") do
 LET ?huLangLabel = setLangTag(?hulabel, "hu")
-
+;
+WHEN not matches(?rolabel, "ro") do
+LET ?roLangLabel = setLangTag(?rolabel, "ro")
+;
+WHEN not matches(?ruplabel, "rup") do
+LET ?rupLangLabel = setLangTag(?ruplabel, "rup")
+}
 
 CONSTRUCT {
   
@@ -52,10 +59,12 @@ CONSTRUCT {
                               skos:prefLabel "Municipalités de la Serbie"@fr ;
                               rdfs:label "Gradovi i općine u Srbiji"@hr ;
                               skos:prefLabel "Gradovi i općine u Srbiji"@hr ;
-                              rdfs:label "FIXME"@hu ;
-                              skos:prefLabel "FIXME"@hu ;
-                              rdfs:label "FIXME"@ru ;
-                              skos:prefLabel "FIXME"@ru .
+                              rdfs:label "Önkormányzatok és a városok Szerbia"@hu ;
+                              skos:prefLabel "Önkormányzatok és a városok Szerbia"@hu ;
+                              rdfs:label "Municipii şi oraşe din Serbia"@ro ;
+                              skos:prefLabel "Municipii şi oraşe din Serbia"@ro ;
+                              rdfs:label "Municipii şi oraşe din Serbia"@rup ;
+                              skos:prefLabel "Municipii şi oraşe din Serbia"@rup .
   
   emergelModules:RSDistrictRZSRSCodeList a emergelModules:Country;
                                    rdfs:label "RZS (Republika Srbija Republički zavod za statistiku) codes for the districts of Serbia" ;
@@ -70,16 +79,40 @@ CONSTRUCT {
                                    skos:prefLabel "Car plate municipality codes of Serbia (latin script)" ;
                                    rdfs:label "Car plate municipality codes of Serbia (latin script)"@en ;
                                    skos:prefLabel "Car plate municipality codes of Serbia (latin script)"@en ;
-                                   rdfs:label "Evidenčné číslo vozidla: Okresy na Slovensku"@sk ;
-                                   skos:prefLabel "Evidenčné číslo vozidla: Okresy na Slovensku"@sk .
+                                   rdfs:label "Регистарске ознаке у Србији (на латиници)"@sr ;
+                                   skos:prefLabel "Регистарске ознаке у Србији (на латиници)"@sr ;
+                                   rdfs:label "Регистарске ознаке у Србији (на латиници)"@bs-Cyrl ;
+                                   skos:prefLabel "Регистарске ознаке у Србији (на латиници)"@bs-Cyrl ;
+                                   rdfs:label "Registarske oznake u Srbiji (na latinici)"@hr ;
+                                   skos:prefLabel "Registarske oznake u Srbiji (na latinici)"@hr ;
+                                   rdfs:label "Registarske oznake u Srbiji (na latinici)"@bs ;
+                                   skos:prefLabel "Registarske oznake u Srbiji (na latinici)"@bs ;
+                                   rdfs:label "Registarske oznake u Srbiji (na latinici)"@sh ;
+                                   skos:prefLabel "Registarske oznake u Srbiji (na latinici)"@sh ;
+                                   rdfs:label "Szerb forgalmi rendszámok (latin ábécé)"@hu ;
+                                   skos:prefLabel "Szerb forgalmi rendszámok (latin ábécé)"@hu ;
+                                   rdfs:label "Numerele de înmatriculare auto în Serbia (în alfabetul latin)"@ro ;
+                                   skos:prefLabel "Numerele de înmatriculare auto în Serbia (în alfabetul latin)"@ro .
 
   emergelModules:RSDistrictCYRPLATCodeList a emergelModules:Country;
                                    rdfs:label "Car plate municipality codes of Serbia (cyrillic script)" ;
                                    skos:prefLabel "Car plate municipality codes of Serbia (cyrillic script)" ;
                                    rdfs:label "Car plate municipality codes of Serbia (cyrillic script)"@en ;
                                    skos:prefLabel "Car plate municipality codes of Serbia (cyrillic script)"@en ;
-                                   rdfs:label "Evidenčné číslo vozidla: Okresy na Slovensku"@sk ;
-                                   skos:prefLabel "Evidenčné číslo vozidla: Okresy na Slovensku"@sk .
+                                   rdfs:label "Регистарске ознаке у Србији (ћирилицом)"@sr ;
+                                   skos:prefLabel "Регистарске ознаке у Србији (ћирилицом)"@sr ;
+                                   rdfs:label "Регистарске ознаке у Србији (ћирилицом)"@bs-Cyrl ;
+                                   skos:prefLabel "Регистарске ознаке у Србији (ћирилицом)"@bs-Cyrl ;
+                                   rdfs:label "Registarske oznake u Srbiji (ćirilicom)"@hr ;
+                                   skos:prefLabel "Registarske oznake u Srbiji (ćirilicom)"@hr ;
+                                   rdfs:label "Registarske oznake u Srbiji (ćirilicom)"@bs ;
+                                   skos:prefLabel "Registarske oznake u Srbiji (ćirilicom)"@bs ;
+                                   rdfs:label "Registarske oznake u Srbiji (ćirilicom)"@sh ;
+                                   skos:prefLabel "Registarske oznake u Srbiji (ćirilicom)"@sh ;
+                                   rdfs:label "Szerb forgalmi rendszámok (Szerb ábécé)"@hu ;
+                                   skos:prefLabel "Szerb forgalmi rendszámok (Szerb ábécé)"@hu ;
+                                   rdfs:label "Numerele de înmatriculare auto în Serbia (în chirilica)"@ro ;
+                                   skos:prefLabel "Numerele de înmatriculare auto în Serbia (în chirilica)"@ro .
 }
 
 
@@ -125,4 +158,12 @@ CONSTRUCT {
 
 CONSTRUCT{
   ?provinceResource skos:prefLabel ?huLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?roLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?rupLangLabel .
 }
