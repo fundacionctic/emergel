@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?RZSREGIONCode,?provinceCode,?LATPLATCode,?CYRPLATCode,?enlabel,?srlatlabel,?province,?hrlabel,?bslabel,?bscyrllabel,?area,?pop2000,?pop2010,?hulabel,?rolabel,?ruplabel] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?RZSREGIONCode,?provinceCode,?LATPLATCode,?CYRPLATCode,?enlabel,?srlatlabel,?province,?hrlabel,?bslabel,?bscyrllabel,?area,?pop2000,?pop2010,?hulabel,?rolabel,?ruplabel,?delabel,?sklabel,?trlabel,?ruelabel,?sqlabel,?yilabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("RS_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("RS_DIVISION_LEVEL_2_RZS_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -36,6 +36,24 @@ LET ?roLangLabel = setLangTag(?rolabel, "ro")
 ;
 WHEN not matches(?ruplabel, "rup") DO
 LET ?rupLangLabel = setLangTag(?ruplabel, "rup")
+;
+WHEN not matches(?ruplabel, "de") DO
+LET ?deLangLabel = setLangTag(?delabel, "de")
+;
+WHEN not matches(?sklabel, "sk") DO
+LET ?skLangLabel = setLangTag(?sklabel, "sk")
+;
+WHEN not matches(?trlabel, "tr") DO
+LET ?trLangLabel = setLangTag(?trlabel, "tr")
+;
+WHEN not matches(?yilabel, "yi") DO
+LET ?yiLangLabel = setLangTag(?yilabel, "yi")
+;
+WHEN not matches(?ruelabel, "rue") DO
+LET ?rueLangLabel = setLangTag(?ruelabel, "rue")
+;
+WHEN not matches(?sqlabel, "sq") DO
+LET ?sqLangLabel = setLangTag(?sqlabel, "sq")
 }
 
 CONSTRUCT {
@@ -166,4 +184,28 @@ CONSTRUCT{
 
 CONSTRUCT{
   ?provinceResource skos:prefLabel ?rupLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?deLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?skLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?trLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?yiLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?rueLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?sqLangLabel .
 }
