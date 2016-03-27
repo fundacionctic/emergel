@@ -28,13 +28,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?srlatLabel = setLangTag(?srlatlabel, "sr-Latn")
 
 {
-WHEN not matches(?hulabel, "hu") do
+WHEN not matches(?hulabel, "hu") DO
 LET ?huLangLabel = setLangTag(?hulabel, "hu")
 ;
-WHEN not matches(?rolabel, "ro") do
+WHEN not matches(?rolabel, "ro") DO
 LET ?roLangLabel = setLangTag(?rolabel, "ro")
 ;
-WHEN not matches(?ruplabel, "rup") do
+WHEN not matches(?ruplabel, "rup") DO
 LET ?rupLangLabel = setLangTag(?ruplabel, "rup")
 }
 
