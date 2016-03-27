@@ -20,6 +20,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_GB_",replace(?regionCode,"-","_")),emergelModules)
   LET ?provinceONSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ONS_CODE_",replace(?ONSCode,"-","_")),emergelModules)
   LET ?provinceGSSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_GSS_CODE_",replace(?GSSCode,"-","_")),emergelModules)
+  LET ?provincePCAREACodeResource = resource(concat("GB_POSTAL_AREA_CODE_",replace(?PCAREACode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     LET ?enLangLabel = setLangTag(?province, "en")
     LET ?note_enLang = setLangTag(?note_en, "en")
@@ -32,9 +33,6 @@ LET ?nuts3Res = resource(?nuts3, nuts)
   ;
 WHEN not matches (?OSGRIDCode,"") DO
 LET ?provinceOSGRIDCodeResource = resource(concat("GB_DIVISION_LEVEL_2_OSGRID_CODE_",replace(?OSGRIDCode,"-","_")),emergelModules)
- ;
-WHEN not matches (?PCAREACode,"") DO
-LET ?provincePCAREACodeResource = resource(concat("GB_POSTAL_AREA_CODE_",replace(?PCAREACode,"-","_")),emergelModules)
 }
   
     
@@ -94,6 +92,7 @@ CONSTRUCT {
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?provinceONSCodeResource ;
                   emergel:hasCode ?provinceGSSCodeResource ;
+                  emergel:hasCode ?provincePCAREACodeResource ;
                   skos:broader ?regionResource .
   
   
@@ -115,6 +114,12 @@ CONSTRUCT {
                   rdfs:label ?GSSCode ;
                   skos:prefLabel ?GSSCode ; 
                   skos:inScheme emergelModules:GB_ENGProvinceGSSCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provincePCAREACodeResource a skos:Concept;
+                  rdfs:label ?PCAREACode ;
+                  skos:prefLabel ?PCAREACode ; 
+                  skos:inScheme emergelModules:GB_ENGProvincePostalCodeList;
                   emergel:codeOf ?provinceResource .
 }
 
@@ -149,14 +154,4 @@ CONSTRUCT {
                   emergel:codeOf ?provinceResource .
    
   ?provinceResource emergel:hasCode ?provinceOSGRIDCodeResource .
-}
-
-CONSTRUCT {
-  ?provincePCAREACodeResource a skos:Concept;
-                  rdfs:label ?PCAREACode ;
-                  skos:prefLabel ?PCAREACode ; 
-                  skos:inScheme emergelModules:GB_ENGProvincePostalCodeList;
-                  emergel:codeOf ?provinceResource .
-   
-  ?provinceResource emergel:hasCode ?provincePCAREACodeResource .
 }
