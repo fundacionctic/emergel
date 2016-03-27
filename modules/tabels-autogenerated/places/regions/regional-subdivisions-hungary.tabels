@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?KSHCode,?region,?ISOCode,?ennote,?denote,?hunote,?sknote,?uknote,?hrnote,?shnote,?srnote,?ronote,?nuts1,?nuts2,?nuts3,?en,?de,?hr,?sh,?sk,?sl,?sr,?ro,?uk,?rmy,?hy] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?KSHCode,?LOCode,?region,?ISOCode,?ennote,?denote,?hunote,?sknote,?uknote,?hrnote,?shnote,?srnote,?ronote,?nuts1,?nuts2,?nuts3,?en,?de,?hr,?sh,?sk,?sl,?sr,?ro,?uk,?rmy,?hy] IN horizontal 
     
   LET ?regionResource = resource(concat("HU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("HU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -59,6 +59,9 @@ LET ?hyLabel = setLangTag(?hy, "hy")
 ;
 WHEN not matches(?KSHCode,"") DO
 LET ?regionKSHCodeResource = resource(concat("HU_DIVISION_LEVEL_1_KSH_CODE_",replace(?KSHCode,"-","_")),emergelModules)
+;
+WHEN not matches(?LOCode,"") DO
+LET ?capitalCodeResource = resource(concat("HU_PLACE_LOCODE_",replace(?LOCode," ","_")),emergelModules)
 }
     
 
@@ -116,6 +119,19 @@ CONSTRUCT {
                                    rdfs:label "Kódok KSH (Központi Statisztikai Hivatal) - Megyék és nagyobb városok"@hu ;
                                    skos:prefLabel "Kódok KSH (Központi Statisztikai Hivatal) - Megyék és nagyobb városok"@hu ;
                                    dct:publisher ?KSHPublisher .
+
+  emergelModules:HUCountyLOCodeList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODE codes for the towns with county rights of Hungary" ;
+                                   skos:prefLabel "UN/LOCODE codes for the towns with county rights of Hungary" ;
+                                   rdfs:label "UN/LOCODE codes for the towns with county rights of Hungary"@en ;
+                                   skos:prefLabel "UN/LOCODE codes for the towns with county rights of Hungary"@en ;
+                                   rdfs:label "Kódok UN/LOCODE - Nagyobb városok"@hu ;
+                                   skos:prefLabel "Kódok UN/LOCODE - Nagyobb városok"@hu ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:HUPlacesList a emergelModules:Country;
+                                   rdfs:label "Places in Hungary"@en ;
+                                   skos:prefLabel "Places in Hungary"@en .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -214,4 +230,15 @@ CONSTRUCT {
                   emergel:codeOf ?regionResource .
 
 ?regionResource emergel:hasCode ?regionKSHCodeResource .
+}
+
+CONSTRUCT {
+  ?regionLOCodeResource a skos:Concept;
+                  rdfs:label ?LOCode ;
+                  skos:prefLabel ?LOCode ; 
+                  skos:inScheme emergelModules:HUCountyLOCodeList;
+                  skos:inScheme emergelModules:HUPlacesList;
+                  emergel:codeOf ?regionResource .
+
+?regionResource emergel:hasCode ?regionLOCodeResource .
 }
