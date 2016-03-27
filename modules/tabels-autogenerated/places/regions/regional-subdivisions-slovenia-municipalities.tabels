@@ -39,7 +39,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   
 
 WHEN not matches(?PlateCode,"") DO
-LET ?regionPlateCodeResource = resource(concat("SI_DIVISION_LEVEL_1_SURS_CODE_",replace(?PlateCode,"-","_")),emergelModules)
+LET ?regionPlateCodeResource = resource(concat("SI_DIVISION_LEVEL_1_CAR_PLATE_CODE_",replace(?PlateCode,"-","_")),emergelModules)
 
 CONSTRUCT {
   
