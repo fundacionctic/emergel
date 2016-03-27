@@ -13,13 +13,14 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?nuts3,?province,?note_en,?regionCode,?ISOCode,?cor,?kw,?enalt] IN horizontal 
+    MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?province,?note_en,?regionCode,?ISOCode,?cor,?kw,?enalt] IN horizontal 
 
   LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_GB_",replace(?regionCode,"-","_")),emergelModules)
   LET ?provinceGSSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_GSS_CODE_",replace(?GSSCode,"-","_")),emergelModules)
   LET ?provinceONSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ONS_CODE_",replace(?ONSCode,"-","_")),emergelModules)
+  LET ?provincePCAREACodeResource = resource(concat("GB_POSTAL_AREA_CODE_",replace(?PCAREACode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     LET ?enLangLabel = setLangTag(?province, "en")
     LET ?note_enLang = setLangTag(?note_en, "en")
@@ -38,8 +39,10 @@ LET ?kwLangLabel = setLangTag(?kw, "kw")
   ;
 WHEN not matches(?enalt,"") DO
 LET ?enaltLangLabel = setLangTag(?enalt, "en")
+;
+WHEN not matches (?OSGRIDCode,"") DO
+LET ?provinceOSGRIDCodeResource = resource(concat("GB_DIVISION_LEVEL_2_OSGRID_CODE_",replace(?OSGRIDCode,"-","_")),emergelModules)
 }
-  
     
 
 CONSTRUCT {
@@ -57,12 +60,20 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the unitary authorities of England"@en .
 
   emergelModules:GB_ENGProvinceONSCodeList a emergelModules:Country;
-                                   rdfs:label "ONS codes for the unitary authorities of England"@en ;
-                                   skos:prefLabel "ONS codes for the unitary authorities of England"@en .
+                                   rdfs:label "ONS (United Kingdom's Office for National Statistics) codes for the unitary authorities of England"@en ;
+                                   skos:prefLabel "ONS (United Kingdom's Office for National Statistics) codes for the unitary authorities of England"@en .
 
   emergelModules:GB_ENGProvinceGSSCodeList a emergelModules:Country;
-                                   rdfs:label "GSS codes for the unitary authorities of England"@en ;
-                                   skos:prefLabel "GSS codes for the unitary authorities of England"@en .
+                                   rdfs:label "GSS (United Kingdom's Government Statistical Service) codes for the unitary authorities of England"@en ;
+                                   skos:prefLabel "GSS (United Kingdom's Government Statistical Service) codes for the unitary authorities of England"@en .
+
+  emergelModules:GBRegionPCAREACodeList a emergelModules:Country;
+                                   rdfs:label "United Kingdom postcode areas"@en ;
+                                   skos:prefLabel "United Kingdom postcode areas"@en .
+
+  emergelModules:GB_ENGProvinceOSGRIDReferenceCodeList a emergelModules:Country;
+                                   rdfs:label "Ordnance Survey National Grid reference codes for the metropolitan districts of England"@en ;
+                                   skos:prefLabel "Ordnance Survey National Grid reference codes for the metropolitan districts of England"@en .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -75,8 +86,6 @@ CONSTRUCT {
   emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
-
-
 }
 
 CONSTRUCT {
@@ -90,6 +99,7 @@ CONSTRUCT {
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?provinceGSSCodeResource ;
                   emergel:hasCode ?provinceONSCodeResource ;
+                  emergel:hasCode ?provincePCAREACodeResource ;
                   skos:broader ?regionResource .
   
   
@@ -111,6 +121,12 @@ CONSTRUCT {
                   rdfs:label ?ONSCode ;
                   skos:prefLabel ?ONSCode ; 
                   skos:inScheme emergelModules:GB_ENGProvinceONSCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provincePCAREACodeResource a skos:Concept;
+                  rdfs:label ?PCAREACode ;
+                  skos:prefLabel ?PCAREACode ;
+                  skos:inScheme emergelModules:GBRegionPCAREACodeList;
                   emergel:codeOf ?provinceResource .
 }
 
@@ -146,4 +162,15 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?provinceResource skos:altLabel ?enaltLangLabel .
+}
+
+CONSTRUCT {
+
+  ?provinceOSGRIDCodeResource a skos:Concept;
+                  rdfs:label ?OSGRIDCode ;
+                  skos:prefLabel ?OSGRIDCode ; 
+                  skos:inScheme emergelModules:GB_ENGProvinceOSGRIDReferenceCodeList;
+                  emergel:codeOf ?provinceResource .
+   
+  ?provinceResource emergel:hasCode ?provinceOSGRIDCodeResource .
 }
