@@ -21,6 +21,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?mnLabel = setLangTag(?province, "mn")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?mnlatLabel = setLangTag(?mnlatlabel, "mn-Latn")
+  LET ?NSOMNPublisher = resource("STANDARDIZATION_ORGANIZATION_NSOMN",emergelModules)
 
 
 CONSTRUCT {
@@ -48,7 +49,10 @@ CONSTRUCT {
                                    rdfs:label "NSO (National Statistics Office) codes for the districts of Mongolia"@en ;
                                    skos:prefLabel "NSO (National Statistics Office) codes for the districts of Mongolia"@en ;
                                    rdfs:label "Codes du NSO (National Statistics Office) des municipalités de la Mongolie"@fr ;
-                                   skos:prefLabel "Codes du NSO (National Statistics Office) des municipalités de la Mongolie"@fr .
+                                   skos:prefLabel "Codes du NSO (National Statistics Office) des municipalités de la Mongolie"@fr ;
+                                   rdfs:label "NSO (Улсын бүртгэл, статистикийн ерөнхий газар) код: Монгол Улсын сумд"@mn ;
+                                   skos:prefLabel "NSO (Улсын бүртгэл, статистикийн ерөнхий газар) код: Монгол Улсын сумд"@mn ;
+                                   dct:publisher ?NSOMNPublisher .
 }
 CONSTRUCT {
   ?provinceResource a skos:Concept;

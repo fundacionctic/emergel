@@ -22,6 +22,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       /*name of the country in local languages*/
       LET ?mnCountryLabel = setLangTag("Монгол улс", "mn")
 
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?NSOMNPublisher = resource("STANDARDIZATION_ORGANIZATION_NSOMN",emergelModules)
+
   LET ?mnLangLabel = setLangTag(?region, "mn")
   LET ?ruLangLabel = setLangTag(?ru, "ru")
   LET ?enLangLabel = setLangTag(?en, "en")
@@ -62,19 +66,28 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the provinces of Mongolia" ;
                                    skos:prefLabel "ISO codes for the provinces of Mongolia" ;
                                    rdfs:label "ISO codes for the provinces of Mongolia"@en ;
-                                   skos:prefLabel "ISO codes for the provinces of Mongolia"@en .
+                                   skos:prefLabel "ISO codes for the provinces of Mongolia"@en ;
+                                   rdfs:label "ISO код: Монгол Улсын аймгууд"@mn ;
+                                   skos:prefLabel "ISO код: Монгол Улсын аймгууд"@mn ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:MNProvinceFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the provinces of Mongolia" ;
                                    skos:prefLabel "FIPS codes for the provinces of Mongolia" ;
                                    rdfs:label "FIPS codes for the provinces of Mongolia"@en ;
-                                   skos:prefLabel "FIPS codes for the provinces of Mongolia"@en .
+                                   skos:prefLabel "FIPS codes for the provinces of Mongolia"@en ;
+                                   rdfs:label "FIPS код: Монгол Улсын аймгууд"@mn ;
+                                   skos:prefLabel "FIPS код: Монгол Улсын аймгууд"@mn ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:MNProvinceNSOCodeList a emergelModules:Country;
                                    rdfs:label "NSO (Mongolia's National Statistic Office) codes for the provinces of Mongolia" ;
                                    skos:prefLabel "NSO (Mongolia's National Statistic Office) codes for the provinces of Mongolia" ;
                                    rdfs:label "NSO (Mongolia's National Statistic Office) codes for the provinces of Mongolia"@en ;
-                                   skos:prefLabel "NSO (Mongolia's National Statistic Office) codes for the provinces of Mongolia"@en .
+                                   skos:prefLabel "NSO (Mongolia's National Statistic Office) codes for the provinces of Mongolia"@en ;
+                                   rdfs:label "NSO (Улсын бүртгэл, статистикийн ерөнхий газар) код: Монгол Улсын аймгууд"@mn ;
+                                   skos:prefLabel "NSO (Улсын бүртгэл, статистикийн ерөнхий газар) код: Монгол Улсын аймгууд"@mn ;
+                                   dct:publisher ?NSOMNPublisher .
 
 }
 CONSTRUCT {
