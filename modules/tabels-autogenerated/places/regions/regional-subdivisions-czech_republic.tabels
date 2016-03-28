@@ -25,6 +25,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?csLabel = setLangTag(?region, "cs")
   LET ?deLabel = setLangTag(?delabel, "de")
+  LET ?dealtLabel = setLangTag(?dealtlabel, "de")
   LET ?skLabel = setLangTag(?sklabel, "sk")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
@@ -228,6 +229,7 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?csLabel ;
                   skos:prefLabel ?deLabel ;
+                  skos:altLabel ?dealtLabel ;
                   skos:prefLabel ?skLabel ;
                   skos:prefLabel ?enLabel ;
                   skos:inScheme emergelModules:CZRegionList;
