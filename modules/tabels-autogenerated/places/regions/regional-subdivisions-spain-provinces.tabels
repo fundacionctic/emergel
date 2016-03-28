@@ -13,13 +13,14 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?nuts2,?nuts3,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?note_en,?INECode,?PCCode,?TGNCode,?ptlabel,?enlabel,?arlabel] IN horizontal 
+    MATCH [?provinceCode,?HASCCode,?province,?regionCode,?ISOCode,?nuts2,?nuts3,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?note_en,?INECode,?PCCode,?TGNCode,?ptlabel,?enlabel,?arlabel,?pop2011,?areakm2] IN horizontal 
     
   WHEN not matches (?provinceCode,"") do
   LET ?provinceResource = resource(concat("ES_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("ES_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("ES_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?provinceINECodeResource = resource(concat("ES_DIVISION_LEVEL_2_INE_CODE_",replace(?INECode,"-","_")),emergelModules)
+  LET ?provinceHASCCodeResource = resource(concat("ES_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?provincePCCodeResource = resource(concat("ES_DIVISION_LEVEL_2_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules) 
   LET ?provinceTGNCodeResource = resource(concat("ES_DIVISION_LEVEL_2_TGN_CODE_",replace(?TGNCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
@@ -93,6 +94,15 @@ CONSTRUCT {
                                    skos:prefLabel "Codis INE de les províncies d'Espanya"@ca ;
                                    dct:publisher ?INEESPublisher .
 
+  emergelModules:ESProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "HASC (Hierarchical administrative subdivision code) codes for the provinces of Spain"@en ;
+                                   skos:prefLabel "HASC (Hierarchical administrative subdivision code) codes for the provinces of Spain"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision code) de las provincias de España"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision code) de las provincias de España"@es ;
+                                   rdfs:label "Codis HASC (Hierarchical administrative subdivision code) de les províncies d'Espanya"@ca ;
+                                   skos:prefLabel "Codis HASC (Hierarchical administrative subdivision code) de les províncies d'Espanya"@ca ;
+                                   dct:publisher ?HASCPublisher .
+
   emergelModules:ESProvincePCCodeList a emergelModules:Country;
                                    rdfs:label "Postal code prefixes for the provinces of Spain"@en ;
                                    skos:prefLabel "Postal code prefixes for the provinces of Spain"@en ;
@@ -156,6 +166,12 @@ CONSTRUCT {
                   rdfs:label ?INECode ;
                   skos:prefLabel ?INECode ; 
                   skos:inScheme emergelModules:ESProvinceINECodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?provinceHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:ESProvinceHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?provincePCCodeResource a skos:Concept;
