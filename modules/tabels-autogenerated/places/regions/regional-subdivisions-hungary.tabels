@@ -43,6 +43,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?KSHPublisher = resource("STANDARDIZATION_ORGANIZATION_KSH",emergelModules)
   LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
@@ -121,13 +122,13 @@ CONSTRUCT {
                                    dct:publisher ?KSHPublisher .
 
   emergelModules:HUCountyLOCodeList a emergelModules:Country;
-                                   rdfs:label "UN/LOCODE codes for the towns with county rights of Hungary" ;
-                                   skos:prefLabel "UN/LOCODE codes for the towns with county rights of Hungary" ;
-                                   rdfs:label "UN/LOCODE codes for the towns with county rights of Hungary"@en ;
-                                   skos:prefLabel "UN/LOCODE codes for the towns with county rights of Hungary"@en ;
+                                   rdfs:label "UN/LOCODEs for the towns with county rights of Hungary" ;
+                                   skos:prefLabel "UN/LOCODEs for the towns with county rights of Hungary" ;
+                                   rdfs:label "UN/LOCODEs for the towns with county rights of Hungary"@en ;
+                                   skos:prefLabel "UN/LOCODEs for the towns with county rights of Hungary"@en ;
                                    rdfs:label "Kódok UN/LOCODE - Nagyobb városok"@hu ;
                                    skos:prefLabel "Kódok UN/LOCODE - Nagyobb városok"@hu ;
-                                   dct:publisher ?ISOPublisher .
+                                   dct:publisher ?UNPublisher .
 
   emergelModules:HUPlacesList a emergelModules:Country;
                                    rdfs:label "Places in Hungary"@en ;

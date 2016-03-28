@@ -25,6 +25,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?heLanglabel = setLangTag(?helabel, "he")
   LET ?ennoteLangLabel = setLangTag(?ennote, "en")
 
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
   {
 WHEN not matches(?frnote,"") DO
 LET ?frnoteLangLabel = setLangTag(?frnote, "fr")
@@ -71,7 +74,8 @@ CONSTRUCT {
                                    rdfs:label "ISO 3166-2:EG - מחוזות מצרים"@he ;
                                    skos:prefLabel "ISO 3166-2:EG - מחוזות מצרים"@he ;
                                    rdfs:label "ISO 3166-2:EG - mhafzat msr"@ar-Latn ;
-                                   skos:prefLabel "ISO 3166-2:EG - mhafzat msr"@ar-Latn .
+                                   skos:prefLabel "ISO 3166-2:EG - mhafzat msr"@ar-Latn ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:EGGovernorateFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the governorates of Egypt" ;
@@ -87,7 +91,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS - מחוזות מצרים"@he ;
                                    skos:prefLabel "FIPS - מחוזות מצרים"@he ;
                                    rdfs:label "FIPS - mhafzat msr"@ar-Latn ;
-                                   skos:prefLabel "FIPS - mhafzat msr"@ar-Latn . 
+                                   skos:prefLabel "FIPS - mhafzat msr"@ar-Latn ;
+                                   dct:publisher ?FIPSPublisher .
 
 }
 

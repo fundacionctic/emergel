@@ -32,6 +32,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nute2Res = resource(concat("NUTE2_CODE_LIST_",?nute2), emergelModules)
 
   LET ?CANPublisher = resource("STANDARDIZATION_ORGANIZATION_CAN",emergelModules)
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
     
 
 CONSTRUCT {
@@ -54,7 +56,8 @@ CONSTRUCT {
                                    rdfs:label "ISO 3166-2:EC - Tetãvore Ekuator"@gn ;
                                    skos:prefLabel "ISO 3166-2:EC - Tetãvore Ekuator"@gn ;
                                    rdfs:label "Códigos ISO de las provincias del Ecuador"@es ;
-                                   skos:prefLabel "Códigos ISO de las provincias del Ecuador"@es .
+                                   skos:prefLabel "Códigos ISO de las provincias del Ecuador"@es ;
+                                   dct:publisher ?ISOPublisher .
   
   emergelModules:ECProvincesFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the provinces of Ecuador" ;
@@ -64,7 +67,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS - Tetãvore Ekuator"@gn ;
                                    skos:prefLabel "FIPS - Tetãvore Ekuator"@gn ;
                                    rdfs:label "Códigos FIPS de las provincias del Ecuador"@es ;
-                                   skos:prefLabel "Códigos FIPS de las provincias del Ecuador"@es .
+                                   skos:prefLabel "Códigos FIPS de las provincias del Ecuador"@es ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:NUTE1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 1 codes"@en ;

@@ -68,6 +68,12 @@ WHEN not matches(?rowId,"") DO
   LET ?stqLangLabel = setLangTag(?stqlabel, "stq")
   LET ?yiLangLabel = setLangTag(?yilabel, "yi")
 
+LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
+LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
+LET ?DestatisPublisher = resource("STANDARDIZATION_ORGANIZATION_Destatis",emergelModules)
+
 {
 WHEN not matches (?nuts2,"") do 
 LET ?nuts2Res = resource(?nuts2, nuts)
@@ -120,7 +126,8 @@ CONSTRUCT {
                                    rdfs:label "ISO 3166-2-Codes fia Deitschland"@bar ;
                                    skos:prefLabel "ISO 3166-2-Codes fia Deitschland"@bar ;
                                    rdfs:label "Liste der ISO-3166-2-Codes für Deutschland"@de ;
-                                   skos:prefLabel "Liste der ISO-3166-2-Codes für Deutschland"@de .
+                                   skos:prefLabel "Liste der ISO-3166-2-Codes für Deutschland"@de ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:DEPlacesList a emergelModules:Country;
                                    rdfs:label "Places of Germany"@en ;
@@ -130,25 +137,29 @@ CONSTRUCT {
                                    rdfs:label "UN/LOCODEs for places in Germany"@en ;
                                    skos:prefLabel "UN/LOCODEs for places in Germany"@en ;
                                    rdfs:label "UN/LOCODEs for places in Germany" ;
-                                   skos:prefLabel "UN/LOCODEs for places in Germany" .
+                                   skos:prefLabel "UN/LOCODEs for places in Germany" ;
+                                   dct:publisher ?UNPublisher .
 
   emergelModules:DERegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the States of Germany" ;
                                    skos:prefLabel "FIPS codes for the States of Germany" ;
                                    rdfs:label "FIPS codes for the States of Germany"@en ;
-                                   skos:prefLabel "FIPS codes for the States of Germany"@en .
+                                   skos:prefLabel "FIPS codes for the States of Germany"@en ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:DERegionDestatisCodeList a emergelModules:Country;
                                    rdfs:label "Destatis codes for the States of Germany" ;
                                    skos:prefLabel "Destatis codes for the States of Germany" ;
                                    rdfs:label "Destatis codes for the States of Germany"@en ;
-                                   skos:prefLabel "Destatis codes for the States of Germany"@en .
+                                   skos:prefLabel "Destatis codes for the States of Germany"@en ;
+                                   dct:publisher ?DestatisPublisher .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
                                    rdfs:label "Liste der NUTS-Regionen 1"@de ;
-                                   skos:prefLabel "Liste der NUTS-Regionen 1"@de .
+                                   skos:prefLabel "Liste der NUTS-Regionen 1"@de ;
+                                   dct:publisher ?EurostatPublisher .
   
   emergelModules:DEStateFlagList a emergelModules:Country;
                                    rdfs:label "Flags of German states"@en ;

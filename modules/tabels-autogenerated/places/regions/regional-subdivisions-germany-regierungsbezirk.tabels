@@ -25,7 +25,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?deLabel = setLangTag(?regierungsbezirk, "de")
   LET ?enLabel = setLangTag(?en, "en")
   LET ?noteLangen = setLangTag(?noteen, "en")
-  
+  LET ?DestatisPublisher = resource("STANDARDIZATION_ORGANIZATION_Destatis",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
+  LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
 {
   WHEN not matches (?bar, "") DO
   LET ?barLangLabel = setLangTag(?bar, "bar")
@@ -70,7 +72,8 @@ CONSTRUCT {
                                    rdfs:label "Destatis-Codes fia Regiarungsbeziak in Deitschland"@bar ;
                                    skos:prefLabel "Destatis-Codes fia Regiarungsbeziak in Deitschland"@bar ;
                                    rdfs:label "Liste der Destatis-Codes für Regierungsbezirke in Deutschland"@de ;
-                                   skos:prefLabel "Liste der Destatis-Codes für Regierungsbezirke in Deutschland"@de .
+                                   skos:prefLabel "Liste der Destatis-Codes für Regierungsbezirke in Deutschland"@de ;
+                                   dct:publisher ?DestatisPublisher .
 
   emergelModules:DEPlacesList a emergelModules:Country;
                                    rdfs:label "Places of Germany"@en ;
@@ -80,14 +83,16 @@ CONSTRUCT {
                                    rdfs:label "UN/LOCODEs for places in Germany"@en ;
                                    skos:prefLabel "UN/LOCODEs for places in Germany"@en ;
                                    rdfs:label "UN/LOCODEs for places in Germany" ;
-                                   skos:prefLabel "UN/LOCODEs for places in Germany" .
+                                   skos:prefLabel "UN/LOCODEs for places in Germany" ;
+                                   dct:publisher ?UNPublisher .
 
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
                                    rdfs:label "Liste der NUTS-Regionen 2"@de ;
-                                   skos:prefLabel "Liste der NUTS-Regionen 2"@de .
+                                   skos:prefLabel "Liste der NUTS-Regionen 2"@de ;
+                                   dct:publisher ?EurostatPublisher .
 
 }
 CONSTRUCT {
