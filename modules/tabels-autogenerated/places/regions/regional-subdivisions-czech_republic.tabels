@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?HASCCode,?region,?ISOCode,?delabel,?sklabel,?szllabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?enlabel,?PLATECode,?pop2011,?pop2001,?areakm2,?areami2,?dealtlabel] IN horizontal 
+    MATCH [?regionCode,?HASCCode,?region,?ISOCode,?delabel,?sklabel,?szllabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?enlabel,?PLATECode,?pop2011,?pop2001,?areakm2,?areami2,?capital,?dealtlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("CZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
