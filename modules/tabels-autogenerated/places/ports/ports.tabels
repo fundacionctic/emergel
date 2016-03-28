@@ -21,6 +21,8 @@ LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelM
 LET ?ISOResource = resource(?ISOCode,euCountry)
 LET ?enLangLabel = setLangTag(?port, "en")
 LET ?enalt2LangLabel = setLangTag(?enalt2,"en")
+LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
+LET ?HTSUSPublisher = resource("STANDARDIZATION_ORGANIZATION_HTSUS",emergelModules)
 
 {
 WHEN not matches(?ESADUCode, "") DO
@@ -229,7 +231,8 @@ CONSTRUCT {
                                    rdfs:label "Codici UN/LOCODE dei porti di mare e fluviali del mondo"@it ;
                                    skos:prefLabel "Codici UN/LOCODE dei porti di mare e fluviali del mondo"@it ;
                                    rdfs:label "Códigos UN/LOCODE de los puertos de mar y fluviales del mundo"@es ;
-                                   skos:prefLabel "Códigos UN/LOCODE de los puertos de mar y fluviales del mundo"@es .
+                                   skos:prefLabel "Códigos UN/LOCODE de los puertos de mar y fluviales del mundo"@es ;
+                                   dct:publisher ?UNPublisher .
 
   emergelModules:WorldSeaportsHTSUSCodeList a emergelModules:Country ;
                                    rdfs:label "Harmonized Tariff Schedule of the United States (HTSUS) Automated Manifest System (AMS) codes for American and foreign seaports and inland ports"@en ;
@@ -243,7 +246,8 @@ CONSTRUCT {
                                    rdfs:label "Codici AMS (Automated Manifest System) del HTSUS dei porti di mare e fluviali americani e stranieri"@it ;
                                    skos:prefLabel "Codici AMS (Automated Manifest System) del HTSUS dei porti di mare e fluviali americano e stranieri"@it ;
                                    rdfs:label "Códigos AMS (Automated Manifest System) del HTSUS para puertos de mar y fluviales americanos y extranjeros"@es ;
-                                   skos:prefLabel "Códigos AMS (Automated Manifest System) del HTSUS para puertos de mar y fluviales americanos y extranjeros"@es .
+                                   skos:prefLabel "Códigos AMS (Automated Manifest System) del HTSUS para puertos de mar y fluviales americanos y extranjeros"@es ;
+                                   dct:publisher ?HTSUSPublisher .
 
   emergelModules:WorldSeaportsESADUCodeList a emergelModules:Country ;
                                    rdfs:label "Spanish Customs codes for ports of Spain"@en ;
