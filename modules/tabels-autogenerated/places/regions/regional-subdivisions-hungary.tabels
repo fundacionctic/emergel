@@ -61,7 +61,7 @@ WHEN not matches(?KSHCode,"") DO
 LET ?regionKSHCodeResource = resource(concat("HU_DIVISION_LEVEL_1_KSH_CODE_",replace(?KSHCode,"-","_")),emergelModules)
 ;
 WHEN not matches(?LOCode,"") DO
-LET ?capitalCodeResource = resource(concat("HU_PLACE_LOCODE_",replace(?LOCode," ","_")),emergelModules)
+LET ?regionLOCodeResource = resource(concat("HU_PLACE_LOCODE_",replace(?LOCode," ","_")),emergelModules)
 }
     
 
