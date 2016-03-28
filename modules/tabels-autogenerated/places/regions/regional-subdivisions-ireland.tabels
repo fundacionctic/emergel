@@ -22,7 +22,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?gaLangLabel = setLangTag(?ga, "ga")
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
-  LET ?CSOPublisher = resource("STANDARDIZATION_ORGANIZATION_CSO",emergelModules)
+  LET ?CSOIEPublisher = resource("STANDARDIZATION_ORGANIZATION_CSOIE",emergelModules)
 
   //LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
 
@@ -49,9 +49,9 @@ CONSTRUCT {
                                    skos:prefLabel "CSO (Ireland's Central Statistics Office) codes for the provinces of Ireland" ;
                                    rdfs:label "CSO (Ireland's Central Statistics Office) codes for the provinces of Ireland"@en ;
                                    skos:prefLabel "CSO (Ireland's Central Statistics Office) codes for the provinces of Ireland"@en ;
-                                   rdfs:label "Cóid CSO (An Phríomh-Oifig Staidrimh) do cúigí na hÉireann"@en ;
-                                   skos:prefLabel "Cóid CSO (An Phríomh-Oifig Staidrimh) do cúigí na hÉireann"@en ;
-                                   dct:publisher ?CSOPublisher .
+                                   rdfs:label "Cóid CSO (An Phríomh-Oifig Staidrimh) do cúigí na hÉireann"@ga ;
+                                   skos:prefLabel "Cóid CSO (An Phríomh-Oifig Staidrimh) do cúigí na hÉireann"@ga ;
+                                   dct:publisher ?CSOIEPublisher .
 
   //emergelModules:NUTS1CodeList a emergelModules:Country;
                                    //rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
