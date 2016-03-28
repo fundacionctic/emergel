@@ -37,6 +37,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?KOSTATPublisher = resource("STANDARDIZATION_ORGANIZATION_KOSTAT",emergelModules)
   
     
 
@@ -80,7 +81,8 @@ CONSTRUCT {
                                    rdfs:label "KOSTAT (National Statistical Office, Rep. of Korea) codes for the provinces of South Korea"@en ;
                                    skos:prefLabel "KOSTAT (National Statistical Office, Rep. of Korea) codes for the provinces of South Korea"@en ;
                                    rdfs:label "대한민국의 행정 구역: 식별 부호 KOSTAT"@ko ;
-                                   skos:prefLabel "대한민국의 행정 구역: 식별 부호 KOSTAT"@ko .
+                                   skos:prefLabel "대한민국의 행정 구역: 식별 부호 KOSTAT"@ko ;
+                                   dct:publisher ?KOSTATPublisher .
   
  
 }

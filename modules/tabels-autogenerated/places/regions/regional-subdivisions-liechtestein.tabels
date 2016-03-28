@@ -21,6 +21,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?deLabel = setLangTag(?region, "de")
   LET ?enLabel = setLangTag(?en, "en")
+LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+LET ?AFSPublisher = resource("STANDARDIZATION_ORGANIZATION_AFS",emergelModules)
+LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
 
 
   LET ?nuts1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
@@ -44,7 +48,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the municipalities of Liechtestein"@en ;
                                    skos:prefLabel "ISO codes for the municipalities of Liechtestein"@en ;
                                    rdfs:label "Liste der ISO-3166-2-Codes für Gemeinden Liechtensteins"@de ;
-                                   skos:prefLabel "Liste der ISO-3166-2-Codes für Gemeinden Liechtensteins"@de .
+                                   skos:prefLabel "Liste der ISO-3166-2-Codes für Gemeinden Liechtensteins"@de ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:LIMunicipalityFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the municipalities of Liechtestein" ;
@@ -52,7 +57,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the municipalities of Liechtestein"@en ;
                                    skos:prefLabel "FIPS codes for the municipalities of Liechtestein"@en ;
                                    rdfs:label "Liste der FIPS-Codes für Gemeinden Liechtensteins"@de ;
-                                   skos:prefLabel "Liste der FIPS-Codes für Gemeinden Liechtensteins"@de .
+                                   skos:prefLabel "Liste der FIPS-Codes für Gemeinden Liechtensteins"@de ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:LIMunicipalityAFSCodeList a emergelModules:Country;
                                    rdfs:label "AFS (Amt für Statistik) codes for the municipalities of Liechtestein" ;
@@ -60,20 +66,24 @@ CONSTRUCT {
                                    rdfs:label "AFS (Amt für Statistik) codes for the municipalities of Liechtestein"@en ;
                                    skos:prefLabel "AFS (Amt für Statistik) codes for the municipalities of Liechtestein"@en ;
                                    rdfs:label "Liste der AFS-Codes (Amt für Statistik) für Gemeinden Liechtensteins"@de ;
-                                   skos:prefLabel "Liste der AFS-Codes (Amt für Statistik) für Gemeinden Liechtensteins"@de .
+                                   skos:prefLabel "Liste der AFS-Codes (Amt für Statistik) für Gemeinden Liechtensteins"@de ;
+                                   dct:publisher ?AFSPublisher .
 
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
   
   emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
