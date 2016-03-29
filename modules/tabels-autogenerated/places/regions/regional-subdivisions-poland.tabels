@@ -13,12 +13,13 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?GUSCode,?region,?ISOCode,?polishVoivodeshipCode,?nuts1,?nuts2,?altLabel,?csb_label,?cs_label,?de_label,?en_label,?he_label,?lt_label,?sk_label,?ru_label,?rue_label,?uk_label,?yi_label,?FIPSCode,?szl,?sv_label,?da_label,?hy_label] IN horizontal 
+    MATCH [?regionCode,?GUSCode,?HASCCode,?region,?ISOCode,?polishVoivodeshipCode,?nuts1,?nuts2,?altLabel,?csb_label,?cs_label,?de_label,?en_label,?he_label,?lt_label,?sk_label,?ru_label,?rue_label,?uk_label,?yi_label,?FIPSCode,?szl,?sv_label,?da_label,?hy_label] IN horizontal 
     
   LET ?regionResource = resource(concat("PL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionGUSCodeResource = resource(concat("PL_DIVISION_LEVEL_1_GUS_CODE_",replace(?GUSCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("PL_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("PL_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?regionPolishVoivodeshipCodeResource = resource(concat("PL_DIVISION_LEVEL_1_WOJEWODZTWO_CODE_",replace(?polishVoivodeshipCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   /*name of the country in local languages*/
@@ -48,7 +49,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?GUSPublisher = resource("STANDARDIZATION_ORGANIZATION_GUS",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
   WHEN not matches(?szl,"") DO
   LET ?szlLangLabel = setLangTag(?szl, "szl") 
@@ -100,6 +103,15 @@ CONSTRUCT {
                                    skos:prefLabel "Kod ISO 3166-2:PL - Województwa w Polsce"@pl ;
                                    dct:publisher ?ISOPublisher .
 
+  emergelModules:PLRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "HASC codes for the Voivodeships of Poland" ;
+                                   skos:prefLabel "HASC codes for the Voivodeships of Poland" ;
+                                   rdfs:label "HASC codes for the Voivodeships of Poland"@en ;
+                                   skos:prefLabel "HASC codes for the Voivodeships of Poland"@en ;
+                                   rdfs:label "Kod HASC - Województwa w Polsce"@pl ;
+                                   skos:prefLabel "Kod HASC - Województwa w Polsce"@pl ;
+                                   dct:publisher ?HASCPublisher .
+
   emergelModules:PLRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the Voivodeships of Poland" ;
                                    skos:prefLabel "FIPS codes for the Voivodeships of Poland" ;
@@ -115,7 +127,8 @@ CONSTRUCT {
                                    rdfs:label "GUS codes for the Voivodeships of Poland"@en ;
                                    skos:prefLabel "GUS codes for the Voivodeships of Poland"@en ;
                                    rdfs:label "Kody GUS (Główny Urząd Statystyczny) wojewódzkie Polski"@pl ;
-                                   skos:prefLabel "Kody GUS (Główny Urząd Statystyczny) wojewódzkie Polski"@pl .
+                                   skos:prefLabel "Kody GUS (Główny Urząd Statystyczny) wojewódzkie Polski"@pl ;
+                                   dct:publisher ?GUSPublisher .
 
   emergelModules:PLRegionPolishVoivodeshipCodeList a emergelModules:Country;
                                    rdfs:label "Codes for the Voivodeships of Poland from the Polish Ministry of Infrastructures" ;
@@ -150,6 +163,7 @@ CONSTRUCT {
                   emergel:hasCode ?nuts2Res ;
                   emergel:hasCode ?regionFIPSCodeResource ;
                   emergel:hasCode ?regionGUSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   emergel:hasCode ?regionPolishVoivodeshipCodeResource ;
                   skos:broader ?ISOResource .
   
@@ -177,6 +191,12 @@ CONSTRUCT {
                   rdfs:label ?GUSCode ;
                   skos:prefLabel ?GUSCode ; 
                   skos:inScheme emergelModules:PLRegionGUSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:PLRegionHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionPolishVoivodeshipCodeResource a skos:Concept;
