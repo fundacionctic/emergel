@@ -9,13 +9,13 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX emergelModules: <http://purl.org/emergel/modules#> 
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
-
+PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?NUTS1Code,?ISOCode] IN horizontal 
+    MATCH [?NUTS2Code,?ISOCode] IN horizontal 
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
-  LET ?NUTS2CodeResource = resource(concat("NUTS2_COUNTRY_CODE_",?NUTS1Code),emergelModules)
+  LET ?NUTS2CodeResource = resource(concat("NUTS2_COUNTRY_CODE_",?NUTS2Code),emergelModules)
   LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
  
 CONSTRUCT {
