@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?sqaltlabel,?ellabel,?mklabel,?enlabel,?srlabel,?shlabel] IN horizontal 
+    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?PCCode,?sqaltlabel,?ellabel,?mklabel,?enlabel,?srlabel,?shlabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("AL_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("AL_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -27,9 +27,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
 
+{
   WHEN not matches(?ellabel,"") DO
   LET ?elLabel = setLangTag(?ellabel, "el")
-    
+;
+  WHEN not matches(?provinceCode,"-","_") DO
+  LET ?provincePCCodeResource = resource(concat("AL_DIVISION_LEVEL_2_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules)
+}  
 
 CONSTRUCT {
   
@@ -56,6 +60,7 @@ CONSTRUCT {
                                    skos:prefLabel "ISO 3166-2:AL kodet - Rrethet e Shqipërisë"@sq ;
                                    dct:publisher ?ISOPublisher .
 }
+
 CONSTRUCT {
   ?provinceResource a skos:Concept;
                   rdfs:label ?province ;
@@ -85,4 +90,15 @@ CONSTRUCT {
 CONSTRUCT {
   ?provinceResource skos:prefLabel ?elLabel .
  
+}
+
+CONSTRUCT {
+  
+    ?provincePCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:ALDistrictPCCodeList;
+                  emergel:codeOf ?provinceResource .
+
+    ?provinceResource emergel:hasCode ?provincePCCodeResource .
 }
