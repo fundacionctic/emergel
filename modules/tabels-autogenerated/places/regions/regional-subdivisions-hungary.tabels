@@ -19,6 +19,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionCodeResource = resource(concat("HU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("HU_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
+      /*name of the country in local languages*/
+  LET ?hurunrCountryLabel = setLangTag("𐳢𐳀𐳎𐳀𐲘", "hu-Runr")
+  LET ?hungCountryLabel = setLangTag("𐳢𐳀𐳎𐳀𐲘", "hung")
 
   LET ?huLabel = setLangTag(?region, "hu")
   LET ?enLabel = setLangTag(?en, "en")
@@ -130,10 +133,6 @@ CONSTRUCT {
                                    skos:prefLabel "Kódok UN/LOCODE - Nagyobb városok"@hu ;
                                    dct:publisher ?UNPublisher .
 
-  emergelModules:HUPlacesList a emergelModules:Country;
-                                   rdfs:label "Places in Hungary"@en ;
-                                   skos:prefLabel "Places in Hungary"@en .
-
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -177,7 +176,9 @@ CONSTRUCT {
                   emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
   
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?hurunrCountryLabel ;
+               skos:prefLabel ?hungCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
@@ -238,7 +239,6 @@ CONSTRUCT {
                   rdfs:label ?LOCode ;
                   skos:prefLabel ?LOCode ; 
                   skos:inScheme emergelModules:HUCountyLOCodeList;
-                  skos:inScheme emergelModules:HUPlacesList;
                   emergel:codeOf ?regionResource .
 
 ?regionResource emergel:hasCode ?regionLOCodeResource .
