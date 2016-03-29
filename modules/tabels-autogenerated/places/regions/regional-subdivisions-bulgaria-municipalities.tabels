@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?regionNSICode,?provinceCode,?bglatlabel,?bglat1label,?province,?enlabel,?rolabel,?area,?pop2001,?pop2011,?pop2012] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?regionNSICode,?provinceCode,?bglatlabel,?bglat1label,?province,?enlabel,?rolabel,?area,?pop2001,?pop2011,?pop2012,?srlabel,?srlatlabel,?shlabel,?hrlabel,?bslabel,?bscyrllabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("BG_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("BG_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -23,6 +23,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?bglat1Label = setLangTag(?bglat1label, "bg-Latn")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?roLabel = setLangTag(?rolabel, "ro")
+  LET ?srLabel = setLangTag(?srlabel, "sr")
+  LET ?srlatLabel = setLangTag(?srlatlabel, "sr-Latn")
+  LET ?bslatLabel = setLangTag(?bslatlabel, "bs-Latn")
+  LET ?bsLabel = setLangTag(?bslabel, "bs")
+  LET ?hrLabel = setLangTag(?hrlabel, "hr")
 
   LET ?NSIBGPublisher = resource("STANDARDIZATION_ORGANIZATION_NSIBG",emergelModules)
     
@@ -44,16 +49,25 @@ CONSTRUCT {
                               skos:prefLabel "Општини на Бугарија"@mk ;
                               rdfs:label "Општине Бугарске"@sr ;
                               skos:prefLabel "Општине Бугарске"@sr ;
-                              rdfs:label "Opštine Bugarske"@sh ;
-                              skos:prefLabel "Opštine Bugarske"@sh .
+                              rdfs:label "Općine Bugarske"@sh ;
+                              skos:prefLabel "Općine Bugarske"@sh ;
+                              rdfs:label "Općine u Bugarskoj"@hr ;
+                              skos:prefLabel "Općine u Bugarskoj"@hr ;
+                              rdfs:label "Općine u Bugarskoj"@bs ;
+                              skos:prefLabel "Općine u Bugarskoj"@bs ;
+                              rdfs:label "Opštine Bugarske"@sr-Latn ;
+                              skos:prefLabel "Opštine Bugarske"@sr-Latn .
   
   emergelModules:BGDistrictISOCodeList a emergelModules:Country;
                                    rdfs:label "NSI (Bulgaria's National Statistics Institute) codes for the municipalities of Bulgaria" ;
                                    skos:prefLabel "NSI (Bulgaria's National Statistics Institute) codes for the municipalities of Bulgaria" ;
                                    rdfs:label "NSI (Bulgaria's National Statistics Institute) codes for the municipalities of Bulgaria"@en ;
                                    skos:prefLabel "NSI (Bulgaria's National Statistics Institute) codes for the municipalities of Bulgaria"@en ;
+                                   rdfs:label "Кодове НСИ (Национален статистически институт): Общини в България"@bg ;
+                                   skos:prefLabel "Кодове НСИ (Национален статистически институт): Общини в България"@bg ;
                                    dct:publisher ?NSIBGPublisher .
 }
+
 
 CONSTRUCT {
   ?provinceResource a skos:Concept;
@@ -64,6 +78,11 @@ CONSTRUCT {
                   skos:altLabel ?bglat1Label ;
                   skos:prefLabel ?roLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?srLabel ;
+                  skos:prefLabel ?bsLabel ;
+                  skos:prefLabel ?hrLabel ;
+                  skos:prefLabel ?srlatLabel ;
+                  skos:prefLabel ?bslatLabel ;
                   skos:inScheme emergelModules:BGDistrictList;
                   emergel:hasCode ?provinceCodeResource ;
                   skos:broader ?regionResource .
