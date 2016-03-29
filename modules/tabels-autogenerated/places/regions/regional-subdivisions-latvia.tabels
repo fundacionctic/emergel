@@ -12,11 +12,13 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?en,?ISOCode,?noteen,?notelv,?noteru,?ru,?et,?FIPSCode,?nuts1,?nuts2,?nuts3] IN horizontal 
+    MATCH [?regionCode,?LAU1Code,?HASCCode,?region,?en,?ISOCode,?noteen,?notelv,?noteru,?ru,?et,?FIPSCode,?nuts1,?nuts2,?nuts3] IN horizontal 
     
   LET ?regionResource = resource(concat("LV_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("LV_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("LV_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionLAU1CodeResource = resource(concat("LV_DIVISION_LEVEL_1_LAU1_CODE_",replace(?LAU1Code,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("LV_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?lvLabel = setLangTag(?region, "lv")
   LET ?enLabel = setLangTag(?en, "en")
@@ -25,6 +27,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLabelNote = setLangTag(?noteen, "en")
   LET ?ruLabelNote = setLangTag(?noteru, "ru")
   LET ?lvLabelNote = setLangTag(?notelv, "lv")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
     
 
@@ -48,7 +55,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the municipalities of Latvia"@en ;
                                    skos:prefLabel "ISO codes for the municipalities of Latvia"@en ;
                                    rdfs:label "ISO codes for the municipalities of Latvia" ;
-                                   skos:prefLabel "ISO codes for the municipalities of Latvia" .
+                                   skos:prefLabel "ISO codes for the municipalities of Latvia" ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:LVMunicipalityFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS kodi - Latvijas administratīvais iedalījums"@lv ;
@@ -56,8 +64,28 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the municipalities of Latvia"@en ;
                                    skos:prefLabel "FIPS codes for the municipalities of Latvia"@en ;
                                    rdfs:label "FIPS codes for the municipalities of Latvia" ;
-                                   skos:prefLabel "FIPS codes for the municipalities of Latvia" .
+                                   skos:prefLabel "FIPS codes for the municipalities of Latvia" ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:LVMunicipalityLAU1CodeList a emergelModules:Country;
+                                   rdfs:label "LAU1 kodi - Latvijas administratīvais iedalījums"@lv ;
+                                   skos:prefLabel "LAU1 kodi - Latvijas administratīvais iedalījums"@lv ;
+                                   rdfs:label "LAU1 codes for the municipalities of Latvia"@en ;
+                                   skos:prefLabel "LAU1 codes for the municipalities of Latvia"@en ;
+                                   rdfs:label "LAU1 codes for the municipalities of Latvia" ;
+                                   skos:prefLabel "LAU1 codes for the municipalities of Latvia" ;
+                                   dct:publisher ?EurostatPublisher .
+
+  emergelModules:LVMunicipalityHASCCodeList a emergelModules:Country;
+                                   rdfs:label "HASC kodi - Latvijas administratīvais iedalījums"@lv ;
+                                   skos:prefLabel "HASC kodi - Latvijas administratīvais iedalījums"@lv ;
+                                   rdfs:label "HASC codes for the municipalities of Latvia"@en ;
+                                   skos:prefLabel "HASC codes for the municipalities of Latvia"@en ;
+                                   rdfs:label "HASC codes for the municipalities of Latvia" ;
+                                   skos:prefLabel "HASC codes for the municipalities of Latvia" ;
+                                   dct:publisher ?HASCPublisher .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -72,6 +100,8 @@ CONSTRUCT {
                   skos:inScheme emergelModules:LVMunicipalityList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  emergel:hasCode ?regionLAU1CodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
@@ -82,9 +112,21 @@ CONSTRUCT {
                   skos:inScheme emergelModules:LVMunicipalityISOCodeList;
                   emergel:codeOf ?regionResource .
 
-  ?regionCodeResource a skos:Concept;
+  ?regionFIPSCodeResource a skos:Concept;
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:LVMunicipalityFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionLAU1CodeResource a skos:Concept;
+                  rdfs:label ?LAU1Code ;
+                  skos:prefLabel ?LAU1Code ; 
+                  skos:inScheme emergelModules:LVMunicipalityLAU1CodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:LVMunicipalityHASCCodeList;
                   emergel:codeOf ?regionResource .
 }
