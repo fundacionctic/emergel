@@ -19,6 +19,25 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionCodeResource = resource(concat("IR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("IR_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource("IRN",euCountry)
+  /*name of the country in local languages*/
+  LET ?arcCountryLabel = setLangTag("ܐܝܪܐܢ", "arc")
+  LET ?kuCountryLabel = setLangTag("Îran", "ku")
+  LET ?ckblatCountryLabel = setLangTag("Êran", "ckb-Latn")
+  LET ?ckbCountryLabel = setLangTag("ئێران", "ckb")
+  LET ?mznCountryLabel = setLangTag("ایران", "mzn")
+  LET ?ksCountryLabel = setLangTag("ایٖران", "ks")
+  LET ?lrcCountryLabel = setLangTag("ئیران", "lrc")
+  LET ?azbCountryLabel = setLangTag("ایران", "azb")
+  LET ?arzCountryLabel = setLangTag("ايران", "arz")
+  LET ?glkCountryLabel = setLangTag("ايران", "glk")
+  LET ?pnbCountryLabel = setLangTag("ایران", "pnb")
+  LET ?psCountryLabel = setLangTag("ايران", "ps")
+  LET ?kaaCountryLabel = setLangTag("İran", "kaa")
+  LET ?sdCountryLabel = setLangTag("ايران", "sd")
+  LET ?tgCountryLabel = setLangTag("Эрон", "tg")
+  LET ?tkCountryLabel = setLangTag("Eýran", "tk")
+  LET ?urCountryLabel = setLangTag("ایران", "ur")
+
   LET ?regionADMCodeResource = resource(concat("IR_ADMINISTRATIVE_REGIONS_",?district),emergelModules)
   
   LET ?faLabel = setLangTag(?region, "fa")
@@ -167,7 +186,24 @@ CONSTRUCT {
                   skos:narrower ?capitalResource .
 
     
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?arcCountryLabel ;
+               skos:prefLabel ?kuCountryLabel ;
+               skos:prefLabel ?ckblatCountryLabel ;
+               skos:prefLabel ?ckbCountryLabel ;
+               skos:prefLabel ?mznCountryLabel ;
+               skos:prefLabel ?ksCountryLabel ;
+               skos:prefLabel ?lrcCountryLabel ;
+               skos:prefLabel ?azbCountryLabel ;
+               skos:prefLabel ?arzCountryLabel ;
+               skos:prefLabel ?glkCountryLabel ;
+               skos:prefLabel ?pnbCountryLabel ;
+               skos:prefLabel ?psCountryLabel ;
+               skos:prefLabel ?kaaCountryLabel ;
+               skos:prefLabel ?sdCountryLabel ;
+               skos:prefLabel ?tgCountryLabel ;
+               skos:prefLabel ?tkCountryLabel ;
+               skos:prefLabel ?urCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
