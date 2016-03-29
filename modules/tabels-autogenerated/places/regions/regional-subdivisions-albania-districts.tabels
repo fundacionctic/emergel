@@ -31,7 +31,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   WHEN not matches(?ellabel,"") DO
   LET ?elLabel = setLangTag(?ellabel, "el")
 ;
-  WHEN not matches(?provinceCode,"-","_") DO
+  WHEN not matches(?PCCode,"-","_") DO
   LET ?provincePCCodeResource = resource(concat("AL_DIVISION_LEVEL_2_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules)
 }  
 
