@@ -13,11 +13,12 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?hrgla,?ISOCode,?note_en,?bslabel,?cslabel,?enlabel,?hulabel,?itlabel,?mklabel,?shlabel,?sllabel,?srlabel,?veclabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?PCCode,?region,?hrgla,?ISOCode,?note_en,?bslabel,?cslabel,?enlabel,?hulabel,?itlabel,?mklabel,?shlabel,?sllabel,?srlabel,?veclabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("HR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("HR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("HR_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?regionPCCodeResource = resource(concat("HR_DIVISION_LEVEL_1_POSTAL_CODE_AREA_",replace(?PCCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
       LET ?shCountryLabel = setLangTag("Hrvatska", "sh")
@@ -77,16 +78,24 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the counties of Croatia" ;
                                    rdfs:label "ISO codes for the counties of Croatia"@en ;
                                    skos:prefLabel "ISO codes for the counties of Croatia"@en ;
-                                   rdfs:label "Kodovi ISO 3166-2:HR - Prvi nivo"@hr ;
-                                   skos:prefLabel "Kodovi ISO 3166-2:HR - Prvi nivo"@hr .
+                                   rdfs:label "Kodovi ISO 3166-2:HR - Hrvatske županije"@hr ;
+                                   skos:prefLabel "Kodovi ISO 3166-2:HR - Hrvatske županije"@hr .
 
   emergelModules:HRRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the counties of Croatia" ;
                                    skos:prefLabel "FIPS codes for the counties of Croatia" ;
                                    rdfs:label "FIPS codes for the counties of Croatia"@en ;
                                    skos:prefLabel "FIPS codes for the counties of Croatia"@en ;
-                                   rdfs:label "Kodovi FIPS - Prvi nivo"@hr ;
-                                   skos:prefLabel "Kodovi FIPS - Prvi nivo"@hr .                                  
+                                   rdfs:label "Kodovi FIPS - Hrvatske županije"@hr ;
+                                   skos:prefLabel "Kodovi FIPS - Hrvatske županije"@hr .
+
+  emergelModules:HRRegionPCCodeList a emergelModules:Country;
+                                   rdfs:label "Postal area codes for the counties of Croatia" ;
+                                   skos:prefLabel "Postal area codes for the counties of Croatia" ;
+                                   rdfs:label "Postal area codes for the counties of Croatia"@en ;
+                                   skos:prefLabel "Postal area codes for the counties of Croatia"@en ;
+                                   rdfs:label "Poštanski brojevi za hrvatskim županijama"@hr ;
+                                   skos:prefLabel "Poštanski brojevi za hrvatskim županijama"@hr .                              
   
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -120,6 +129,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:HRRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?PCCodeResource ;
                   skos:broader ?ISOResource ;
                   emergel:hasCode ?nut3Res .
 
@@ -157,5 +167,11 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:HRRegionFIPSCodeList;
-                  emergel:codeOf ?regionResource .                  
+                  emergel:codeOf ?regionResource .
+
+  ?PCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:HRRegionPCCodeList;
+                  emergel:codeOf ?regionResource .               
 }
