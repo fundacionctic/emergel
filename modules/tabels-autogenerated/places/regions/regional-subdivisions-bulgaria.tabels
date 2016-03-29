@@ -34,6 +34,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
 
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?NSIBGPublisher = resource("STANDARDIZATION_ORGANIZATION_NSIBG",emergelModules)
+
 CONSTRUCT {
   
   emergelModules:BGProvinceList a emergelModules:Country;
@@ -66,7 +70,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the provinces of Bulgaria"@en ;
                                    skos:prefLabel "ISO codes for the provinces of Bulgaria"@en ;
                                    rdfs:label "Кодове ИСО/ISO: Области в България"@bg ;
-                                   skos:prefLabel "Кодове ИСО/ISO: Области в България"@bg .
+                                   skos:prefLabel "Кодове ИСО/ISO: Области в България"@bg ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:BGProvinceFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the provinces of Bulgaria" ;
@@ -74,7 +79,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the provinces of Bulgaria"@en ;
                                    skos:prefLabel "FIPS codes for the provinces of Bulgaria"@en ;
                                    rdfs:label "Кодове ФИПС/FIPS: Области в България"@bg ;
-                                   skos:prefLabel "Кодове ФИПС/FIPS: Области в България"@bg .
+                                   skos:prefLabel "Кодове ФИПС/FIPS: Области в България"@bg ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:BGProvinceNSICodeList a emergelModules:Country;
                                    rdfs:label "NSI (Bulgaria's National Statistics Institute) codes for the provinces of Bulgaria" ;
@@ -82,7 +88,8 @@ CONSTRUCT {
                                    rdfs:label "NSI (Bulgaria's National Statistics Institute) codes for the provinces of Bulgaria"@en ;
                                    skos:prefLabel "NSI (Bulgaria's National Statistics Institute) codes for the provinces of Bulgaria"@en ;
                                    rdfs:label "Кодове НСИ (Национален статистически институт): Области в България"@bg ;
-                                   skos:prefLabel "Кодове НСИ (Национален статистически институт): Области в България"@bg .
+                                   skos:prefLabel "Кодове НСИ (Национален статистически институт): Области в България"@bg ;
+                                   dct:publisher ?NSIBGPublisher .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
