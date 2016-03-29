@@ -25,7 +25,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?roLabel = setLangTag(?rolabel, "ro")
   LET ?srLabel = setLangTag(?srlabel, "sr")
   LET ?srlatLabel = setLangTag(?srlatlabel, "sr-Latn")
-  LET ?bslatLabel = setLangTag(?bslatlabel, "bs-Latn")
+  LET ?bscyrlLabel = setLangTag(?bscyrllabel, "bs-Cyrl")
   LET ?bsLabel = setLangTag(?bslabel, "bs")
   LET ?hrLabel = setLangTag(?hrlabel, "hr")
 
@@ -82,7 +82,7 @@ CONSTRUCT {
                   skos:prefLabel ?bsLabel ;
                   skos:prefLabel ?hrLabel ;
                   skos:prefLabel ?srlatLabel ;
-                  skos:prefLabel ?bslatLabel ;
+                  skos:prefLabel ?bscyrlLabel ;
                   skos:inScheme emergelModules:BGDistrictList;
                   emergel:hasCode ?provinceCodeResource ;
                   skos:broader ?regionResource .
