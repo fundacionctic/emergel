@@ -12,16 +12,21 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?province,?notepl,?noteen,?provinceCode,?regionCode,?en,?de,?dealt,?dealt1,?cs,?csb,?szl,?yi,?enalt] IN horizontal 
+    MATCH [?province,?notepl,?noteen,?HASCCode,?provinceCode,?regionCode,?en,?de,?dealt,?dealt1,?cs,?csb,?szl,?yi,?enalt] IN horizontal 
     
   LET ?provinceResource = resource(concat("PL_DIVISION_LEVEL_2_PL_",replace(?provinceCode,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?provinceGUSCodeResource = resource(concat("PL_DIVISION_LEVEL_2_GUS_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceHASCCodeResource = resource(concat("PL_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
 
   LET ?regionResource = resource(concat("PL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?plLabel = setLangTag(?province, "pl")
   LET ?enLabel = setLangTag(?en, "en")
   LET ?noteenLabel = setLangTag(?noteen, "en")
   LET ?noteplLabel = setLangTag(?notepl, "pl")
+
+
+  LET ?GUSPublisher = resource("STANDARDIZATION_ORGANIZATION_GUS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
   {
 WHEN not matches(?de,"") DO
@@ -74,7 +79,17 @@ CONSTRUCT {
                                    rdfs:label "GUS (Główny Urząd Statystyczny) codes for the counties of Poland"@en ;
                                    skos:prefLabel "GUS (Główny Urząd Statystyczny) codes for the counties of Poland"@en ;
                                    rdfs:label "Kody GUS (Główny Urząd Statystyczny): Powiaty w Polsce"@pl ;
-                                   skos:prefLabel "Kody GUS (Główny Urząd Statystyczny): Powiaty w Polsce"@pl .
+                                   skos:prefLabel "Kody GUS (Główny Urząd Statystyczny): Powiaty w Polsce"@pl ;
+                                   dct:publisher ?GUSPublisher .
+
+  emergelModules:PLCountyHASCCodeList a emergelModules:Country;
+                                   rdfs:label "HASC (Hierarchical administrative subdivision codes) codes for the counties of Poland" ;
+                                   skos:prefLabel "HASC (Hierarchical administrative subdivision codes) codes for the counties of Poland" ;
+                                   rdfs:label "HASC (Hierarchical administrative subdivision codes) codes for the counties of Poland"@en ;
+                                   skos:prefLabel "HASC (Hierarchical administrative subdivision codes) codes for the counties of Poland"@en ;
+                                   rdfs:label "Kody HASC (Hierarchical administrative subdivision codes): Powiaty w Polsce"@pl ;
+                                   skos:prefLabel "Kody HASC (Hierarchical administrative subdivision codes): Powiaty w Polsce"@pl ;
+                                   dct:publisher ?HASCPublisher .
 }
 
 CONSTRUCT {
@@ -95,6 +110,12 @@ CONSTRUCT {
                   rdfs:label ?provinceCode ;
                   skos:prefLabel ?provinceCode ; 
                   skos:inScheme emergelModules:PLCountyGUSCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:PLCountyHASCCodeList;
                   emergel:codeOf ?provinceResource .
 
 }
