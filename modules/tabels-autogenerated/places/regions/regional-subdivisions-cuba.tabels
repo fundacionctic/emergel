@@ -12,12 +12,13 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?ONECode,?region,?esalt,?en,?Note,?esnote,?hasc] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?ONECode,?region,?esalt,?en,?Note,?esnote,?HASCCode] IN horizontal 
     
   LET ?regionResource = resource(concat("CU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("CU_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
   LET ?ONECodeResource = resource(concat("CU_DIVISION_LEVEL_1_ONE_CODE_",?ONECode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("CU_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?enLabel = setLangTag(?en, "en")
@@ -28,6 +29,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?ONEPublisher = resource("STANDARDIZATION_ORGANIZATION_ONE",emergelModules)
     
 
@@ -50,6 +52,15 @@ CONSTRUCT {
                                    skos:prefLabel "Códigos ISO de las provincias de Cuba"@es ;
                                    dct:publisher ?ISOPublisher .
   
+  emergelModules:CUProvincesHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Cuba" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Cuba" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Cuba"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Cuba"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de las provincias de Cuba"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de las provincias de Cuba"@es ;
+                                   dct:publisher ?HASCPublisher . 
+
   emergelModules:CUProvincesFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the provinces of Cuba" ;
                                    skos:prefLabel "FIPS codes for the provinces of Cuba" ;
@@ -95,6 +106,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:CUProvincesFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:CUProvincesHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?ONECodeResource a skos:Concept;
