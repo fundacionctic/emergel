@@ -20,6 +20,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionLAU1CodeResource = resource(concat("LV_DIVISION_LEVEL_1_LAU1_CODE_",replace(?LAU1Code,"-","_")),emergelModules)
   LET ?regionHASCCodeResource = resource(concat("LV_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
+          /*name of the country in local languages*/
+      LET ?ltgCountryLabel = setLangTag("Latveja", "ltg")
+      LET ?szlCountryLabel = setLangTag("Łotwa", "szl")
+      LET ?vroCountryLabel = setLangTag("Läti", "vro")
+      LET ?livCountryLabel = setLangTag("Lețmō", "liv")
+
   LET ?lvLabel = setLangTag(?region, "lv")
   LET ?enLabel = setLangTag(?en, "en")
   LET ?ruLabel = setLangTag(?ru, "ru")
@@ -104,7 +110,11 @@ CONSTRUCT {
                   emergel:hasCode ?regionLAU1CodeResource ;
                   skos:broader ?ISOResource .
   
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?ltgCountryLabel ;
+               skos:prefLabel ?vroCountryLabel ;
+               skos:prefLabel ?livCountryLabel ;
+               skos:prefLabel ?szlCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
