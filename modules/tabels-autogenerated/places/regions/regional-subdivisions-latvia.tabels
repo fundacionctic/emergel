@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?LAU1Code,?HASCCode,?region,?en,?ISOCode,?noteen,?notelv,?noteru,?ru,?et,?FIPSCode,?nuts1,?nuts2,?nuts3] IN horizontal 
+    MATCH [?regionCode,?LAU1Code,?HASCCode,?region,?en,?ISOCode,?noteen,?notelv,?noteru,?ru,?et,?FIPSCode,?LOCode,?nuts1,?nuts2,?nuts3] IN horizontal 
     
   LET ?regionResource = resource(concat("LV_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("LV_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -35,9 +35,14 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?lvLabelNote = setLangTag(?notelv, "lv")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
   LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
+
+WHEN not matches(?LOCode,"") DO
+LET ?regionLOCodeResource = resource(concat("LV_PLACE_LOCODE_",replace(?LOCode," ","_")),emergelModules)
 
     
 
@@ -90,6 +95,15 @@ CONSTRUCT {
                                    rdfs:label "HASC codes for the municipalities of Latvia" ;
                                    skos:prefLabel "HASC codes for the municipalities of Latvia" ;
                                    dct:publisher ?HASCPublisher .
+
+  emergelModules:LVMunicipalityLOCodeList a emergelModules:Country;
+                                   rdfs:label "HASC kodi - Latvijas administratīvais iedalījums"@lv ;
+                                   skos:prefLabel "HASC kodi - Latvijas administratīvais iedalījums"@lv ;
+                                   rdfs:label "UN/LOCODEs for the municipalities of Latvia"@en ;
+                                   skos:prefLabel "UN/LOCODEs for the municipalities of Latvia"@en ;
+                                   rdfs:label "UN/LOCODEs for the municipalities of Latvia" ;
+                                   skos:prefLabel "UN/LOCODEs for the municipalities of Latvia" ;
+                                   dct:publisher ?UNPublisher .
 }
 
 CONSTRUCT {
@@ -139,4 +153,14 @@ CONSTRUCT {
                   skos:prefLabel ?HASCCode ; 
                   skos:inScheme emergelModules:LVMunicipalityHASCCodeList;
                   emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionLOCodeResource a skos:Concept;
+                  rdfs:label ?LOCode ;
+                  skos:prefLabel ?LOCode ; 
+                  skos:inScheme emergelModules:LVMunicipalityLOCodeList;
+                  emergel:codeOf ?regionResource .
+
+?regionResource emergel:hasCode ?regionLOCodeResource .
 }
