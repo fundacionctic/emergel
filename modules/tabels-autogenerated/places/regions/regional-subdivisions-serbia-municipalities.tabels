@@ -37,7 +37,7 @@ LET ?roLangLabel = setLangTag(?rolabel, "ro")
 WHEN not matches(?ruplabel, "rup") DO
 LET ?rupLangLabel = setLangTag(?ruplabel, "rup")
 ;
-WHEN not matches(?ruplabel, "de") DO
+WHEN not matches(?delabel, "de") DO
 LET ?deLangLabel = setLangTag(?delabel, "de")
 ;
 WHEN not matches(?sklabel, "sk") DO
