@@ -21,8 +21,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionHASCCodeResource = resource(concat("HU_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
-  LET ?hurunrCountryLabel = setLangTag("𐳢𐳀𐳎𐳀𐲘", "hu-Runr")
-  LET ?huhungCountryLabel = setLangTag("𐳢𐳀𐳎𐳀𐲘", "hu-Hung")
+  LET ?hurunrCountryLabel = setLangTag("𐲘𐳀𐳎𐳀𐳢𐳛𐳢𐳥𐳁𐳍", "hu-Runr")
+  LET ?huhungCountryLabel = setLangTag("𐲘𐳀𐳎𐳀𐳢𐳛𐳢𐳥𐳁𐳍", "hu-Hung")
 
   LET ?huLabel = setLangTag(?region, "hu")
   LET ?enLabel = setLangTag(?en, "en")
