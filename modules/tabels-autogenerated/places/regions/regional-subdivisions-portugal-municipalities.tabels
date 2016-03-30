@@ -15,14 +15,16 @@ PREFIX lau2: <http://dd.eionet.europa.eu/vocabulary/lau2/pt/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-MATCH [?municipality,?ptaltlabel,?enlabel,?eslabel,?mwllabel,?mwlaltlabel,?nuts2,?nuts3,?lau1,?lau2,?INEPTmunicipalityCode,?hasc,?ISOdistrictCode,?noteen,?notept,?notemwl,?notees] IN horizontal 
+MATCH [?municipality,?ptaltlabel,?enlabel,?eslabel,?mwllabel,?mwlaltlabel,?nuts2,?nuts3,?lau1,?lau2,?INEPTmunicipalityCode,?HASCCode,?ISOdistrictCode,?noteen,?notept,?notemwl,?notees] IN horizontal 
     
   LET ?municipalityResource = resource(concat("PT_DIVISION_LEVEL_2_",replace(?INEPTmunicipalityCode,"-","_")),emergelModules)
   LET ?INEPTmunicipalityCodeResource = resource(concat("PT_DIVISION_LEVEL_2_INEPT_CODE_",replace(?INEPTmunicipalityCode,"-","_")),emergelModules)
   LET ?LAU2municipalityCodeResource = resource(concat("PT_DIVISION_LEVEL_2_LAU2_CODE_",replace(?lau2,"-","_")),emergelModules)
+  LET ?HASCmunicipalityCodeResource = resource(concat("PT_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?districtResource = resource(concat("PT_DIVISION_LEVEL_1_",replace(?ISOdistrictCode,"-","_")),emergelModules)
 
   LET ?INEPTPublisher = resource("STANDARDIZATION_ORGANIZATION_INEPT",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
 
   LET ?municipalityLangLabel = setLangTag(?municipality, "pt")
@@ -59,7 +61,9 @@ CONSTRUCT {
                               rdfs:label "Municípios de Portugal"@pt ;
                               skos:prefLabel "Municípios de Portugal"@pt ;
                               rdfs:label "Munecípios de Pertual"@mwl ;
-                              skos:prefLabel "Munecípios de Pertual"@mwl .
+                              skos:prefLabel "Munecípios de Pertual"@mwl ;
+                              rdfs:label "Municipis de Portugal"@ca ;
+                              skos:prefLabel "Municipis de Portugal"@ca .
   
 
   emergelModules:PTMunicipalityINEPTCodeList a emergelModules:Country;
@@ -73,6 +77,8 @@ CONSTRUCT {
                                    skos:prefLabel "Códigos INE (Instituto Nacional de Estatística de Portugal) dos municípios de Portugal"@pt ;
                                    rdfs:label "Códigos INE (Instituto Nacional de Estatística de Portugal) de ls munecípios de Pertual"@mwl ;
                                    skos:prefLabel "Códigos INE (Instituto Nacional de Estatística de Portugal) de ls munecípios de Pertual"@mwl ;
+                                   rdfs:label "Codis INE (Institut Nacional d'Estatística de Portugal) dels municipis portugueses"@ca ;
+                                   skos:prefLabel "Códigos INE (Institut Nacional d'Estatística de Portugal) dels municipis portugueses"@ca ;
                                    dct:publisher ?INEPTPublisher .
 
   emergelModules:PTMunicipalityLAU2CodeList a emergelModules:Country;
@@ -84,7 +90,22 @@ CONSTRUCT {
                                    skos:prefLabel "Códigos LAU (Local Administrative Units) de nivel 2 de los municipios de Portugal"@es ;
                                    rdfs:label "Códigos LAU (Local Administrative Units) de nível 2 dos municípios de Portugal"@pt ;
                                    skos:prefLabel "Códigos LAU (Local Administrative Units) de nível 2 dos municípios de Portugal"@pt ;
+                                   rdfs:label "Codis LAU (Local Administrative Units) dels municipis portuguesos"@ca ;
+                                   skos:prefLabel "Codis LAU (Local Administrative Units) dels municipis portuguesos"@ca ;
                                    dct:publisher ?EurostatPublisher .
+
+  emergelModules:PTMunicipalityHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities of Portugal"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the municipalities of Portugal"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) dos municípios portugueses"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) dos municípios portugueses"@pt ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de los distritos y regiones portugueses"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de los distritos y regiones portugueses"@es ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de ls munecípios pertueses"@mwl ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de ls munecípios pertueses"@mwl ;
+                                   rdfs:label "Codis HASC (Hierarchical administrative subdivision codes) dels municipis portuguesos"@ca ;
+                                   skos:prefLabel "Codis HASC (Hierarchical administrative subdivision codes) dels municipis portuguesos"@ca ;
+                                   dct:publisher ?HASCPublisher .
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
@@ -112,6 +133,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:PTMunicipalityList ;
                   emergel:hasCode ?INEPTmunicipalityCodeResource ;
                   emergel:hasCode ?LAU2municipalityCodeResource ;
+                  emergel:hasCode ?HASCmunicipalityCodeResource ;
                   skos:broader ?districtResource .
   
 
@@ -126,6 +148,12 @@ CONSTRUCT {
                   skos:prefLabel ?lau2 ; 
                   skos:inScheme emergelModules:PTMunicipalityLAU2CodeList;
                   skos:exactMatch ?lau2Res ;
+                  emergel:codeOf ?municipalityResource .
+
+  ?HASCmunicipalityCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:PTMunicipalityHASCCodeList;
                   emergel:codeOf ?municipalityResource .
 
 ?districtResource skos:narrower ?municipalityResource .
