@@ -260,7 +260,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:FRDepartmentHASCCodeList;
                   emergel:codeOf ?regionResource .
 
-  ?regionResource emergel:codeOf ?regionHASCCodeResource .
+  ?regionResource emergel:hasCode ?regionHASCCodeResource .
 }
 
 CONSTRUCT {
