@@ -14,7 +14,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?departmentCode,?codeINSEE,?INSEECode,?region,?regionCode,?ISOCode,?nuts1,?nuts2,?nuts3,?brlabel,?calabel,?colabel,?delabel,?eulabel,?frplabel,?gswlabel,?nllabel,?oclabel,?mglabel,?swblabel,?rcflabel,?enlabel,?pcdlabel] IN horizontal 
+    MATCH [?departmentCode,?HASCCode,?codeINSEE,?INSEECode,?region,?regionCode,?ISOCode,?nuts1,?nuts2,?nuts3,?brlabel,?calabel,?colabel,?delabel,?eulabel,?frplabel,?gswlabel,?nllabel,?oclabel,?mglabel,?swblabel,?rcflabel,?enlabel,?pcdlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("FR_DIVISION_LEVEL_2_",replace(?departmentCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("FR_DIVISION_LEVEL_2_ISO_CODE_",replace(?departmentCode,"-","_")),emergelModules)
@@ -40,11 +40,15 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?nut2Res = resource(?nuts2, nuts)
     LET ?nut3Res = resource(?nuts3, nuts)
     LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+    LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
     LET ?INSEEPublisher = resource("STANDARDIZATION_ORGANIZATION_INSEE",emergelModules)
     LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
 
 
 {
+    WHEN not matches(?HASCCode,"") DO
+LET ?regionHASCCodeResource = resource(concat("FR_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+;
     WHEN not matches(?gswlabel,"") DO
     LET ?gswLangLabel = setLangTag(?gswlabel, "gsw")
 ;
@@ -99,6 +103,19 @@ CONSTRUCT {
                                    skos:prefLabel "Codis ISO dels departaments francesos"@ca ;
                                    rdfs:label "Codici ISO di i dipartimenti francesi"@co ;
                                    skos:prefLabel "Codici ISO di i dipartimenti francesi"@co ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:FRDepartmentHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the departments of France" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the departments of France" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the departments of France"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the departments of France"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des départements français"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des départements français"@fr ;
+                                   rdfs:label "Codis HASC (Hierarchical administrative subdivision codes) dels departaments francesos"@ca ;
+                                   skos:prefLabel "Codis HASC (Hierarchical administrative subdivision codes) dels departaments francesos"@ca ;
+                                   rdfs:label "Codici HASC (Hierarchical administrative subdivision codes) di i dipartimenti francesi"@co ;
+                                   skos:prefLabel "Codici HASC (Hierarchical administrative subdivision codes) di i dipartimenti francesi"@co ;
                                    dct:publisher ?ISOPublisher .
 
   emergelModules:FRDepartmentINSEECodeList a emergelModules:Country;
@@ -234,6 +251,16 @@ CONSTRUCT {
                   skos:prefLabel ?INSEECode ; 
                   skos:inScheme emergelModules:FRDepartmentINSEECodeList;
                   emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:FRDepartmentHASCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionResource emergel:codeOf ?regionHASCCodeResource .
 }
 
 CONSTRUCT {
