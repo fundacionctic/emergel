@@ -13,11 +13,12 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?KSHCode,?LOCode,?region,?ISOCode,?ennote,?denote,?hunote,?sknote,?uknote,?hrnote,?shnote,?srnote,?ronote,?nuts1,?nuts2,?nuts3,?en,?de,?hr,?sh,?sk,?sl,?sr,?ro,?uk,?rmy,?huhung,?hy] IN horizontal 
+    MATCH [?regionCode,?HASCCode,?FIPSCode,?KSHCode,?LOCode,?region,?ISOCode,?ennote,?denote,?hunote,?sknote,?uknote,?hrnote,?shnote,?srnote,?ronote,?nuts1,?nuts2,?nuts3,?en,?de,?hr,?sh,?sk,?sl,?sr,?ro,?uk,?rmy,?huhung,?hy] IN horizontal 
     
   LET ?regionResource = resource(concat("HU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("HU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("HU_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("HU_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
   LET ?hurunrCountryLabel = setLangTag("𐳢𐳀𐳎𐳀𐲘", "hu-Runr")
@@ -48,6 +49,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?KSHPublisher = resource("STANDARDIZATION_ORGANIZATION_KSH",emergelModules)
   LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
 
@@ -118,6 +120,15 @@ CONSTRUCT {
                                    skos:prefLabel "Kódok FIPS - Megyék és nagyobb városok"@hu ;
                                    dct:publisher ?FIPSPublisher .
 
+  emergelModules:HUCountyHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the counties of Hungary" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the counties of Hungary" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the counties of Hungary"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the counties of Hungary"@en ;
+                                   rdfs:label "Kódok HASC - Megyék és nagyobb városok"@hu ;
+                                   skos:prefLabel "Kódok HASC - Megyék és nagyobb városok"@hu ;
+                                   dct:publisher ?HASCPublisher .
+
   emergelModules:HUCountyKSHCodeList a emergelModules:Country;
                                    rdfs:label "KSH (Központi Statisztikai Hivatal) codes for the counties of Hungary" ;
                                    skos:prefLabel "KSH (Központi Statisztikai Hivatal) codes for the counties of Hungary" ;
@@ -177,6 +188,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:HUCountyList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;
@@ -193,6 +205,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:HUCountyFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:HUCountyHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?nuts2Res a skos:Concept;
