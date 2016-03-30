@@ -1,0 +1,94 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/municipalitiesRSR/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/municipalitiesRSR/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?AZSCode,?region,?hr,?sralt,?sr,?sh,?mk,?sl,?regionSupCode,?ISOCode,?en] IN horizontal 
+    
+  LET ?regionResource = resource(concat("BA_DIVISION_LEVEL_2_",replace(?AZSCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("BA_DIVISION_LEVEL_2_ISO_CODE_",replace(?AZSCode,"-","_")),emergelModules)
+  LET ?regionSupResource = resource(concat("BA_DIVISION_LEVEL_1_",replace(?regionSupCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+
+  LET ?bsLangLabel = setLangTag(?region, "bs")
+  LET ?hrLangLabel = setLangTag(?hr, "hr")
+  LET ?mkLangLabel = setLangTag(?mk, "mk")
+  LET ?shLangLabel = setLangTag(?sh, "sh")
+  LET ?slLangLabel = setLangTag(?sl, "sl")
+  LET ?srLangLabel = setLangTag(?sr, "sr")
+  LET ?enLangLabel = setLangTag(?en, "en")
+  LET ?sraltLangLabel = setLangTag(?sralt, "sr-Latn")
+    
+
+CONSTRUCT {
+  
+  emergelModules:BAMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities and cities of Bosnia and Herzegovina" ;
+                              skos:prefLabel "Municipalities and cities of Bosnia and Herzegovina" ;
+                              rdfs:label "Municipalities and cities of Bosnia and Herzegovina"@en ;
+                              skos:prefLabel "Municipalities and cities of Bosnia and Herzegovina"@en ;
+                              rdfs:label "Općine/opštine i gradovi Bosne Hercegovine"@bs ;
+                              skos:prefLabel "Općine/opštine i gradovi Bosne Hercegovine"@bs ;
+                              rdfs:label "Općine/opštine i gradovi Bosne Hercegovine"@hr ;
+                              skos:prefLabel "Općine/opštine i gradovi Bosne Hercegovine"@hr ;
+                              rdfs:label "Općine/opštine i gradovi Bosne Hercegovine"@sh ;
+                              skos:prefLabel "Općine/opštine i gradovi Bosne Hercegovine"@sh ;
+                              rdfs:label "Опћине/општине и градови Босне Херцеговине"@sr ;
+                              skos:prefLabel "Опћине/општине и градови Босне Херцеговине"@sr ;
+                              rdfs:label "Općine/opštine i gradovi Bosne Hercegovine"@sr-Latn ;
+                              skos:prefLabel "Općine/opštine i gradovi Bosne Hercegovine"@sr-Latn ;
+                              rdfs:label "Општине и градови Босне Херцеговине"@mk ;
+                              skos:prefLabel "Општине и градови Босне Херцеговине"@mk ;
+                              rdfs:label "Obćine i gradovi Bosne in Hercegovine"@sl ;
+                              skos:prefLabel "Obćine i gradovi Bosne in Hercegovine"@sl .
+  
+  emergelModules:BAMunicipalityAZSCodeList a emergelModules:Country;
+                                   rdfs:label "AZS (Agencija za statistiku) codes for the municipalities of the Republika Srpska" ;
+                                   skos:prefLabel "AZS (Agencija za statistiku) codes for the municipalities of the Republika Srpska" ;
+                                   rdfs:label "AZS (Agencija za statistiku) codes for the municipalities of the Republika Srpska"@en ;
+                                   skos:prefLabel "AZS (Agencija za statistiku) codes for the municipalities of the Republika Srpska"@en ;
+                                   rdfs:label "Kodovi AZS: Općine/opštine i gradovi Bosne Hercegovine"@bs ;
+                                   skos:prefLabel "Kodovi AZS: Općine/opštine i gradovi Bosne Hercegovine"@bs ;
+                                   rdfs:label "Kodovi AZS: Općine/opštine i gradovi Bosne Hercegovine"@hr ;
+                                   skos:prefLabel "Kodovi AZS: Općine/opštine i gradovi Bosne Hercegovine"@hr ;
+                                   rdfs:label "Kodovi AZS: Općine/opštine i gradovi Bosne Hercegovine"@sh ;
+                                   skos:prefLabel "Kodovi AZS: Općine/opštine i gradovi Bosne Hercegovine"@sh ;
+                                   rdfs:label "Кодови АЗФ: Опћине/општине и градови Босне Херцеговине"@sr ;
+                                   skos:prefLabel "Кодови АЗФ: Опћине/општине и градови Босне Херцеговине"@sr .
+                               
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?bsLangLabel ;
+                  skos:prefLabel ?hrLangLabel ;
+                  skos:prefLabel ?shLangLabel ;
+                  skos:prefLabel ?mkLangLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?srLangLabel ;
+                  skos:prefLabel ?sraltLangLabel ;
+                  skos:inScheme emergelModules:BAMunicipalityList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:broader ?regionSupResource .
+  
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?AZSCode ;
+                  skos:prefLabel ?AZSCode ; 
+                  skos:inScheme emergelModules:BAMunicipalityAZSCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?regionSupResource skos:narrower ?regionResource .
+                
+}
