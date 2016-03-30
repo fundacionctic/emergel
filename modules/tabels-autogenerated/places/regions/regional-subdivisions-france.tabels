@@ -15,7 +15,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?prefstyle,?altstyle,?regionCode,?codeINSEE,?INSEECode,?region,?ISOCode,?nuts1,?nuts2,?note_br,?note_ca,?note_co,?note_fr,?note_en,?note_nl,?note_oc,?brlabel,?calabel,?colabel,?eulabel,?frlabel,?frplabel,?gswlabel,?nllabel,?nrmlabel,?oclabel,?tylabel,?FIPSCode,?lijlabel,?sclabel,?enlabel,?swblabel,?mglabel,?rcflabel,?pcdlabel] IN horizontal 
+    MATCH [?prefstyle,?altstyle,?regionCode,?HASCCode,?codeINSEE,?INSEECode,?region,?ISOCode,?nuts1,?nuts2,?note_br,?note_ca,?note_co,?note_fr,?note_en,?note_nl,?note_oc,?brlabel,?calabel,?colabel,?eulabel,?frlabel,?frplabel,?gswlabel,?nllabel,?nrmlabel,?oclabel,?tylabel,?FIPSCode,?lijlabel,?sclabel,?enlabel,?swblabel,?mglabel,?rcflabel,?pcdlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("FR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("FR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -26,6 +26,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?INSEEPublisher = resource("STANDARDIZATION_ORGANIZATION_INSEE",emergelModules)
   LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
 
@@ -48,6 +49,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?note_ocLang = setLangTag(?note_oc, "oc")
 
   {
+    WHEN not matches(?HASCCode,"") DO
+  LET ?regionHASCCodeResource = resource(concat("FR_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    ;  
     WHEN not matches(?altstyle,"") DO
       LET ?altStyle = resource(?altstyle,symbol)
     ;  
@@ -177,6 +181,19 @@ CONSTRUCT {
                                    rdfs:label "Codici FIPS di e regioni francesi"@co ;
                                    skos:prefLabel "Codici FIPS di e regioni francesi"@co ;
                                    dct:publisher ?FIPSPublisher .
+
+  emergelModules:FRRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of France" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of France" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of France"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of France"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des régions françaises"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des régions françaises"@fr ;
+                                   rdfs:label "Codis HASC (Hierarchical administrative subdivision codes) de les regions franceses"@ca ;
+                                   skos:prefLabel "Codis HASC (Hierarchical administrative subdivision codes) de les regions franceses"@ca ;
+                                   rdfs:label "Codici HASC (Hierarchical administrative subdivision codes) di e regioni francesi"@co ;
+                                   skos:prefLabel "Codici HASC (Hierarchical administrative subdivision codes) di e regioni francesi"@co ;
+                                   dct:publisher ?HASCPublisher .
 
   emergelModules:FRRegionINSEECodeList a emergelModules:Country;
                                    rdfs:label "INSEE codes for the regions of France" ;
@@ -409,6 +426,16 @@ CONSTRUCT {
   ?nuts1Res a skos:Concept;
            skos:inScheme emergelModules:NUTS1CodeList ;
            skos:narrower ?nuts2Res .
+}
+
+CONSTRUCT {
+   ?regionHASCCodeResource a skos:Concept;
+                           rdfs:label ?HASCCode ;
+                           skos:prefLabel ?HASCCode ; 
+                           skos:inScheme emergelModules:FRRegionHASCCodeList;
+                           emergel:codeOf ?regionResource .
+
+  ?regionResource emergel:hasCode ?regionHASCCodeResource .
 }
 
 CONSTRUCT {
