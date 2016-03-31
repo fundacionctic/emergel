@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?AZSCode,?region,?hr,?sralt,?sr,?sh,?mk,?sl,?regionSupCode,?ISOCode,?en] IN horizontal 
+    MATCH [?AZSCode,?region,?bscyrl,?hr,?sralt,?sr,?sh,?mk,?sl,?regionSupCode,?ISOCode,?en] IN horizontal 
     
   LET ?regionResource = resource(concat("BA_DIVISION_LEVEL_2_",replace(?AZSCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BA_DIVISION_LEVEL_2_ISO_CODE_",replace(?AZSCode,"-","_")),emergelModules)
@@ -27,6 +27,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?srLangLabel = setLangTag(?sr, "sr")
   LET ?enLangLabel = setLangTag(?en, "en")
   LET ?sraltLangLabel = setLangTag(?sralt, "sr-Latn")
+  LET ?bscyrlLangLabel = setLangTag(?bscyrl, "bs-Cyrl")
     
 
 CONSTRUCT {
@@ -44,6 +45,8 @@ CONSTRUCT {
                               skos:prefLabel "Općine/opštine i gradovi Bosne Hercegovine"@sh ;
                               rdfs:label "Опћине/општине и градови Босне Херцеговине"@sr ;
                               skos:prefLabel "Опћине/општине и градови Босне Херцеговине"@sr ;
+                              rdfs:label "Опћине/општине и градови Босне Херцеговине"@bs-Cyrl ;
+                              skos:prefLabel "Опћине/општине и градови Босне Херцеговине"@bs-Cyrl ;
                               rdfs:label "Općine/opštine i gradovi Bosne Hercegovine"@sr-Latn ;
                               skos:prefLabel "Općine/opštine i gradovi Bosne Hercegovine"@sr-Latn ;
                               rdfs:label "Општине и градови Босне Херцеговине"@mk ;
@@ -56,14 +59,14 @@ CONSTRUCT {
                                    skos:prefLabel "AZS (Agencija za statistiku) codes for the municipalities of the Republika Srpska" ;
                                    rdfs:label "AZS (Agencija za statistiku) codes for the municipalities of the Republika Srpska"@en ;
                                    skos:prefLabel "AZS (Agencija za statistiku) codes for the municipalities of the Republika Srpska"@en ;
-                                   rdfs:label "Kodovi AZS: Općine/opštine i gradovi Bosne Hercegovine"@bs ;
-                                   skos:prefLabel "Kodovi AZS: Općine/opštine i gradovi Bosne Hercegovine"@bs ;
-                                   rdfs:label "Kodovi AZS: Općine/opštine i gradovi Bosne Hercegovine"@hr ;
-                                   skos:prefLabel "Kodovi AZS: Općine/opštine i gradovi Bosne Hercegovine"@hr ;
-                                   rdfs:label "Kodovi AZS: Općine/opštine i gradovi Bosne Hercegovine"@sh ;
-                                   skos:prefLabel "Kodovi AZS: Općine/opštine i gradovi Bosne Hercegovine"@sh ;
-                                   rdfs:label "Кодови АЗФ: Опћине/општине и градови Босне Херцеговине"@sr ;
-                                   skos:prefLabel "Кодови АЗФ: Опћине/општине и градови Босне Херцеговине"@sr .
+                                   rdfs:label "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Bosne Hercegovine"@bs ;
+                                   skos:prefLabel "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Bosne Hercegovine"@bs ;
+                                   rdfs:label "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Bosne Hercegovine"@hr ;
+                                   skos:prefLabel "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Bosne Hercegovine"@hr ;
+                                   rdfs:label "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Bosne Hercegovine"@sh ;
+                                   skos:prefLabel "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Bosne Hercegovine"@sh ;
+                                   rdfs:label "Кодови АЗФ (Агенција за статистику): Опћине/општине и градови Босне Херцеговине"@sr ;
+                                   skos:prefLabel "Кодови АЗФ (Агенција за статистику): Опћине/општине и градови Босне Херцеговине"@sr .
                                
 }
 
@@ -72,6 +75,7 @@ CONSTRUCT {
                   rdfs:label ?region ;
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?bsLangLabel ;
+                  skos:prefLabel ?bscyrlLangLabel ;
                   skos:prefLabel ?hrLangLabel ;
                   skos:prefLabel ?shLangLabel ;
                   skos:prefLabel ?mkLangLabel ;
