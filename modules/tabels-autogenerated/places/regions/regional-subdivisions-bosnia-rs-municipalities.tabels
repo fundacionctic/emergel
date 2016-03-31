@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?AZSCode,?region,?bscyrl,?hr,?sralt,?sr,?sh,?mk,?sl,?regionSupCode,?ISOCode,?en] IN horizontal 
+    MATCH [?AZSCode,?region,?bscyrl,?hr,?sralt,?sr,?sh,?mk,?sl,?regionSupCode,?ISOCode,?en,?LOCode] IN horizontal 
     
   LET ?regionResource = resource(concat("BA_DIVISION_LEVEL_2_",replace(?AZSCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BA_DIVISION_LEVEL_2_ISO_CODE_",replace(?AZSCode,"-","_")),emergelModules)
@@ -28,7 +28,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLangLabel = setLangTag(?en, "en")
   LET ?sraltLangLabel = setLangTag(?sralt, "sr-Latn")
   LET ?bscyrlLangLabel = setLangTag(?bscyrl, "bs-Cyrl")
+
+  LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
     
+{
+WHEN not matches(?LOCode,"") DO
+LET ?regionLOCodeResource = resource(concat("BA_PLACE_LOCODE_",replace(?LOCode," ","_")),emergelModules)
+}
 
 CONSTRUCT {
   
@@ -53,12 +59,34 @@ CONSTRUCT {
                               skos:prefLabel "Општине и градови Босне Херцеговине"@mk ;
                               rdfs:label "Obćine i gradovi Bosne in Hercegovine"@sl ;
                               skos:prefLabel "Obćine i gradovi Bosne in Hercegovine"@sl .
+
+  emergelModules:BARSRMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities and cities of the Republika Srpska" ;
+                              skos:prefLabel "Municipalities and cities of the Republika Srpska" ;
+                              rdfs:label "Municipalities and cities of the Republika Srpska"@en ;
+                              skos:prefLabel "Municipalities and cities of the Republika Srpska"@en ;
+                              rdfs:label "Općine/opštine i gradovi Republike Srpske"@bs ;
+                              skos:prefLabel "Općine/opštine i gradovi Republike Srpske"@bs ;
+                              rdfs:label "Općine/opštine i gradovi Republike Srpske"@hr ;
+                              skos:prefLabel "Općine/opštine i gradovi Republike Srpske"@hr ;
+                              rdfs:label "Općine/opštine i gradovi Republike Srpskee"@sh ;
+                              skos:prefLabel "Općine/opštine i gradovi Republike Srpske"@sh ;
+                              rdfs:label "Опћине/општине и градови Републике Српске"@sr ;
+                              skos:prefLabel "Опћине/општине и градови Републике Српске"@sr ;
+                              rdfs:label "Опћине/општине и градови Републике Српске"@bs-Cyrl ;
+                              skos:prefLabel "Опћине/општине и градови Републике Српске"@bs-Cyrl ;
+                              rdfs:label "Općine/opštine i gradovi Republike Srpske"@sr-Latn ;
+                              skos:prefLabel "Općine/opštine i gradovi Republike Srpske"@sr-Latn ;
+                              rdfs:label "Општине и градови Републике Српске"@mk ;
+                              skos:prefLabel "Општине и градови Републике Српске"@mk ;
+                              rdfs:label "Obćine i gradovi Republike Srpske"@sl ;
+                              skos:prefLabel "Obćine i gradovi Republike Srpske"@sl .
   
   emergelModules:BAMunicipalityAZSCodeList a emergelModules:Country;
-                                   rdfs:label "AZS (Agencija za statistiku) codes for the municipalities of the Republika Srpska" ;
-                                   skos:prefLabel "AZS (Agencija za statistiku) codes for the municipalities of the Republika Srpska" ;
-                                   rdfs:label "AZS (Agencija za statistiku) codes for the municipalities of the Republika Srpska"@en ;
-                                   skos:prefLabel "AZS (Agencija za statistiku) codes for the municipalities of the Republika Srpska"@en ;
+                                   rdfs:label "AZS (Agencija za statistiku) codes for the municipalities of Bosnia and Herzegovina" ;
+                                   skos:prefLabel "AZS (Agencija za statistiku) codes for the municipalities of Bosnia and Herzegovina" ;
+                                   rdfs:label "AZS (Agencija za statistiku) codes for the municipalities of Bosnia and Herzegovina"@en ;
+                                   skos:prefLabel "AZS (Agencija za statistiku) codes for the municipalities of Bosnia and Herzegovina"@en ;
                                    rdfs:label "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Bosne Hercegovine"@bs ;
                                    skos:prefLabel "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Bosne Hercegovine"@bs ;
                                    rdfs:label "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Bosne Hercegovine"@hr ;
@@ -67,6 +95,54 @@ CONSTRUCT {
                                    skos:prefLabel "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Bosne Hercegovine"@sh ;
                                    rdfs:label "Кодови АЗФ (Агенција за статистику): Опћине/општине и градови Босне Херцеговине"@sr ;
                                    skos:prefLabel "Кодови АЗФ (Агенција за статистику): Опћине/општине и градови Босне Херцеговине"@sr .
+
+  emergelModules:BARSRMunicipalityAZSCodeList a emergelModules:Country;
+                                   rdfs:label "AZS (Agencija za statistiku) codes for the municipalities of the Republika Srpska" ;
+                                   skos:prefLabel "AZS (Agencija za statistiku) codes for the municipalities of the Republika Srpska" ;
+                                   rdfs:label "AZS (Agencija za statistiku) codes for the municipalities of the Republika Srpska"@en ;
+                                   skos:prefLabel "AZS (Agencija za statistiku) codes for the municipalities of the Republika Srpska"@en ;
+                                   rdfs:label "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Republike Srpske"@bs ;
+                                   skos:prefLabel "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Republike Srpske"@bs ;
+                                   rdfs:label "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Republike Srpske"@hr ;
+                                   skos:prefLabel "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Republike Srpske"@hr ;
+                                   rdfs:label "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Republike Srpske"@sh ;
+                                   skos:prefLabel "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Republike Srpske"@sh ;
+                                   rdfs:label "Кодови АЗФ (Агенција за статистику): Опћине/општине и градови Републике Српске"@sr ;
+                                   skos:prefLabel "Кодови АЗФ (Агенција за статистику): Опћине/општине и градови Републике Српске"@sr .
+
+  emergelModules:BAPlacesLOCodeList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for towns and municipalities of Bosnia and Hercegovina" ;
+                                   skos:prefLabel "UN/LOCODEs for towns and municipalities of Bosnia and Hercegovina" ;
+                                   rdfs:label "UN/LOCODEs for towns and municipalities of Bosnia and Hercegovina"@en ;
+                                   skos:prefLabel "UN/LOCODEs for towns and municipalities of Bosnia and Hercegovina"@en ;
+                                   rdfs:label "Kodovi UN/LOCODE - Općine/opštine i gradovi Bosne Hercegovine"@sh ;
+                                   skos:prefLabel "Kodovi UN/LOCODE - Općine/opštine i gradovi Bosne Hercegovine"@sh ;
+                                   rdfs:label "Kodovi UN/LOCODE - Općine/opštine i gradovi Bosne Hercegovine"@bs ;
+                                   skos:prefLabel "Kodovi UN/LOCODE - Općine/opštine i gradovi Bosne Hercegovine"@bs ;
+                                   rdfs:label "Kodovi UN/LOCODE - Općine/opštine i gradovi Bosne Hercegovine"@hr ;
+                                   skos:prefLabel "Kodovi UN/LOCODE - Općine/opštine i gradovi Bosne Hercegovine"@hr ;
+                                   rdfs:label "Кодови УН/ЛОЦОДЕ - Опћине/општине и градови Босне Херцеговине"@bs-Cyrl ;
+                                   skos:prefLabel "Кодови УН/ЛОЦОДЕ - Опћине/општине и градови Босне Херцеговине"@bs-Cyrl ;
+                                   rdfs:label "Кодови УН/ЛОЦОДЕ (UN/LOCODE) - Опћине/општине и градови Босне Херцеговине"@sr ;
+                                   skos:prefLabel "Кодови УН/ЛОЦОДЕ (UN/LOCODE) - Опћине/општине и градови Босне Херцеговине"@sr ;
+                                   dct:publisher ?UNPublisher .
+
+  emergelModules:BAPlacesRSRLOCodeList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for towns and municipalities of the Republika Srpska" ;
+                                   skos:prefLabel "UN/LOCODEs for towns and municipalities of the Republika Srpska" ;
+                                   rdfs:label "UN/LOCODEs for towns and municipalities of the Republika Srpska"@en ;
+                                   skos:prefLabel "UN/LOCODEs for towns and municipalities of the Republika Srpska"@en ;
+                                   rdfs:label "Kodovi UN/LOCODE - Općine/opštine i gradovi Republike Srpske"@sh ;
+                                   skos:prefLabel "Kodovi UN/LOCODE - Općine/opštine i gradovi Republike Srpske"@sh ;
+                                   rdfs:label "Kodovi UN/LOCODE - Općine/opštine i gradovi Republike Srpske"@bs ;
+                                   skos:prefLabel "Kodovi UN/LOCODE - Općine/opštine i gradovi Republike Srpske"@bs ;
+                                   rdfs:label "Kodovi UN/LOCODE - Općine/opštine i gradovi Republike Srpske"@hr ;
+                                   skos:prefLabel "Kodovi UN/LOCODE - Općine/opštine i gradovi Republike Srpske"@hr ;
+                                   rdfs:label "Кодови УН/ЛОЦОДЕ - Опћине/општине и градови Републике Српске"@bs-Cyrl ;
+                                   skos:prefLabel "Кодови УН/ЛОЦОДЕ - Опћине/општине и градови Републике Српске"@bs-Cyrl ;
+                                   rdfs:label "Кодови УН/ЛОЦОДЕ (UN/LOCODE) - Опћине/општине и градови Републике Српске"@sr ;
+                                   skos:prefLabel "Кодови УН/ЛОЦОДЕ (UN/LOCODE) - Опћине/општине и градови Републике Српске"@sr ;
+                                   dct:publisher ?UNPublisher .
                                
 }
 
@@ -83,6 +159,7 @@ CONSTRUCT {
                   skos:prefLabel ?srLangLabel ;
                   skos:prefLabel ?sraltLangLabel ;
                   skos:inScheme emergelModules:BAMunicipalityList;
+                  skos:inScheme emergelModules:BARSRMunicipalityList;
                   emergel:hasCode ?regionCodeResource ;
                   skos:broader ?regionSupResource .
   
@@ -91,8 +168,20 @@ CONSTRUCT {
                   rdfs:label ?AZSCode ;
                   skos:prefLabel ?AZSCode ; 
                   skos:inScheme emergelModules:BAMunicipalityAZSCodeList;
+                  skos:inScheme emergelModules:BARSRMunicipalityAZSCodeList;
                   emergel:codeOf ?regionResource .
   
   ?regionSupResource skos:narrower ?regionResource .
                 
+}
+
+CONSTRUCT {
+  ?regionLOCodeResource a skos:Concept;
+                  rdfs:label ?LOCode ;
+                  skos:prefLabel ?LOCode ; 
+                  skos:inScheme emergelModules:BAPlacesLOCodeList;
+                  skos:inScheme emergelModules:BAPlacesRSRLOCodeList;
+                  emergel:codeOf ?regionResource .
+
+?regionResource emergel:hasCode ?regionLOCodeResource .
 }
