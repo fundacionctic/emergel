@@ -57,8 +57,12 @@ CONSTRUCT {
                                    skos:prefLabel "GSS (United Kingdom's Government Statistical Service) codes for the London boroughs in England"@en .
 
   emergelModules:GBRegionPCAREACodeList a emergelModules:Country;
-                                   rdfs:label "United Kingdom postcode areas"@en ;
-                                   skos:prefLabel "United Kingdom postcode areas"@en .
+                                   rdfs:label "Postcode areas of the United Kingdom"@en ;
+                                   skos:prefLabel "Postcode areas of the United Kingdom"@en .
+
+emergelModules:GB_ENGProvinceLonBorPostalCodeList a emergelModules:Country;                                   
+                                   rdfs:label "Postcode areas for the London boroughs"@en ;
+                                   skos:prefLabel "Postcode areas for the London boroughs"@en .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -114,6 +118,7 @@ CONSTRUCT {
                   rdfs:label ?PCAREACode ;
                   skos:prefLabel ?PCAREACode ; 
                   skos:inScheme emergelModules:GBRegionPCAREACodeList;
+                  skos:inScheme emergelModules:GB_ENGProvinceLonBorPostalCodeList
                   emergel:codeOf ?provinceResource .
 }
 

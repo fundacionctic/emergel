@@ -52,8 +52,12 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the district council areas of Northern Ireland"@en .
 
   emergelModules:GBRegionPCAREACodeList a emergelModules:Country;
-                                   rdfs:label "United Kingdom postcode areas"@en ;
-                                   skos:prefLabel "United Kingdom postcode areas"@en .
+                                   rdfs:label "Postcode areas of the United Kingdom"@en ;
+                                   skos:prefLabel "Postcode areas of the United Kingdom"@en .
+
+  emergelModules:GBRegionCounArNIRPCAREACodeList a emergelModules:Country;
+                                   rdfs:label "Postcode area of Northern Ireland"@en ;
+                                   skos:prefLabel "Postcode area of Northern Ireland"@en .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -100,6 +104,7 @@ CONSTRUCT {
                   rdfs:label ?PCAREACode ;
                   skos:prefLabel ?PCAREACode ;
                   skos:inScheme emergelModules:GBRegionPCAREACodeList;
+                  skos:inScheme emergelModules:GBRegionCounArNIRPCAREACodeList;
                   emergel:codeOf ?provinceResource .
 
 }

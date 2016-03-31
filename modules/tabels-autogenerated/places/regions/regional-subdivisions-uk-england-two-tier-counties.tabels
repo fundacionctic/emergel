@@ -63,8 +63,12 @@ CONSTRUCT {
                                    skos:prefLabel "GSS (United Kingdom's Government Statistical Service) codes for the two-tier counties of England"@en .
 
   emergelModules:GBRegionPCAREACodeList a emergelModules:Country;
-                                   rdfs:label "United Kingdom postcode areas"@en ;
-                                   skos:prefLabel "United Kingdom postcode areas"@en .
+                                   rdfs:label "Postcode areas of the United Kingdom"@en ;
+                                   skos:prefLabel "Postcode areas of the United Kingdom"@en .
+
+  emergelModules:GBRegionTtCounPCAREACodeList a emergelModules:Country;
+                                   rdfs:label "Postcode areas of the two-tier counties of England"@en ;
+                                   skos:prefLabel "Postcode areas of the two-tier counties of England"@en .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -120,6 +124,7 @@ CONSTRUCT {
                   rdfs:label ?PCAREACode ;
                   skos:prefLabel ?PCAREACode ;
                   skos:inScheme emergelModules:GBRegionPCAREACodeList;
+                  skos:inScheme emergelModules:GBRegionTtCounPCAREACodeList;
                   emergel:codeOf ?provinceResource .
 }
 
