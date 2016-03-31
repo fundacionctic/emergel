@@ -9,14 +9,15 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX emergelModules: <http://purl.org/emergel/modules#> 
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
-
+PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?altLabel,?ltAltLabel,?ISOCode,?enlabel,?rolabel,?trlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?ellabel,?mklabel,?srlabel,?shlabel,?kalabel,?NSICode,?area,?pop2001,?pop2011,?pop2012] IN horizontal 
+    MATCH [?regionCode,?region,?altLabel,?ltAltLabel,?ISOCode,?enlabel,?enalt1label,?enalt1label,?rolabel,?trlabel,?HASCCode,?nuts1,?nuts2,?nuts3,?FIPSCode,?ellabel,?mklabel,?srlabel,?shlabel,?kalabel,?NSICode,?area,?pop2001,?pop2011,?pop2012] IN horizontal 
     
   LET ?regionResource = resource(concat("BG_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BG_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("BG_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("BG_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
   LET ?NSICodeResource = resource(concat("BG_DIVISION_LEVEL_1_NSI_CODE_",?NSICode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?bgLabel = setLangTag(?region, "bg")
@@ -30,13 +31,24 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?srLabel = setLangTag(?srlabel, "sr")
   LET ?shLabel = setLangTag(?shlabel, "sh")
   LET ?kaLabel = setLangTag(?kalabel, "ka")
-  LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
-  LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
-  LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
+
+  LET ?nut1Res = resource(?nuts1, nuts)
+  LET ?nut2Res = resource(?nuts2, nuts)
+  LET ?nut3Res = resource(?nuts3, nuts)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
   LET ?NSIBGPublisher = resource("STANDARDIZATION_ORGANIZATION_NSIBG",emergelModules)
+
+{
+ WHEN not matches(?enalt1label,"") DO
+  LET ?enalt1LangLabel = setLangTag(?enalt1label, "en")
+;
+ WHEN not matches(?enalt2label,"") DO
+  LET ?enalt2LangLabel = setLangTag(?enalt2label, "en")
+}
 
 CONSTRUCT {
   
@@ -82,6 +94,15 @@ CONSTRUCT {
                                    skos:prefLabel "Кодове ФИПС/FIPS: Области в България"@bg ;
                                    dct:publisher ?FIPSPublisher .
 
+  emergelModules:BGProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Bulgaria" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Bulgaria" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Bulgaria"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Bulgaria"@en ;
+                                   rdfs:label "Кодове ХАСК/HASC: Области в България"@bg ;
+                                   skos:prefLabel "Кодове ХАСК/HASC: Области в България"@bg ;
+                                   dct:publisher ?HASCPublisher .
+
   emergelModules:BGProvinceNSICodeList a emergelModules:Country;
                                    rdfs:label "NSI (Bulgaria's National Statistics Institute) codes for the provinces of Bulgaria" ;
                                    skos:prefLabel "NSI (Bulgaria's National Statistics Institute) codes for the provinces of Bulgaria" ;
@@ -95,20 +116,24 @@ CONSTRUCT {
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
                                    rdfs:label "Номенклатура за статистически териториални единици (NUTS) - ниво 1"@bg ;
-                                   skos:prefLabel "Номенклатура за статистически териториални единици (NUTS) - ниво 1"@bg .
+                                   skos:prefLabel "Номенклатура за статистически териториални единици (NUTS) - ниво 1"@bg ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
                                    rdfs:label "Номенклатура за статистически териториални единици (NUTS) - ниво 2"@bg ;
-                                   skos:prefLabel "Номенклатура за статистически териториални единици (NUTS) - ниво 2"@bg .
+                                   skos:prefLabel "Номенклатура за статистически териториални единици (NUTS) - ниво 2"@bg ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
                                    rdfs:label "Номенклатура за статистически териториални единици (NUTS) - ниво 3"@bg ;
-                                   skos:prefLabel "Номенклатура за статистически териториални единици (NUTS) - ниво 3"@bg .
+                                   skos:prefLabel "Номенклатура за статистически териториални единици (NUTS) - ниво 3"@bg ;
+                                   dct:publisher ?EurostatPublisher .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -127,6 +152,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:BGProvinceList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
                   emergel:hasCode ?NSICodeResource ;
                   skos:broader ?ISOResource ;
                   emergel:hasCode ?nut3Res .
@@ -161,9 +187,23 @@ CONSTRUCT {
                   skos:inScheme emergelModules:BGProvinceFIPSCodeList;
                   emergel:codeOf ?regionResource .
 
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:BGProvinceHASCCodeList;
+                  emergel:codeOf ?regionResource .
+
   ?NSICodeResource a skos:Concept;
                   rdfs:label ?NSICode ;
                   skos:prefLabel ?NSICode ; 
                   skos:inScheme emergelModules:BGProvinceNSICodeList;
                   emergel:codeOf ?regionResource .               
+}
+
+CONSTRUCT {
+  ?regionResource skos:altLabel ?enalt1LangLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:altLabel ?enalt2LangLabel  .
 }
