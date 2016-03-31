@@ -15,12 +15,13 @@ PREFIX lau2: <http://dd.eionet.europa.eu/vocabulary/lau2/pt/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-MATCH [?municipality,?ptaltlabel,?enlabel,?eslabel,?mwllabel,?mwlaltlabel,?nuts2,?nuts3,?lau1,?lau2,?INEPTmunicipalityCode,?HASCCode,?ISOdistrictCode,?noteen,?notept,?notemwl,?notees] IN horizontal 
+MATCH [?PCCode,?municipality,?ptaltlabel,?enlabel,?eslabel,?mwllabel,?mwlaltlabel,?nuts2,?nuts3,?lau1,?lau2,?INEPTmunicipalityCode,?HASCCode,?ISOdistrictCode,?noteen,?notept,?notemwl,?notees] IN horizontal 
     
   LET ?municipalityResource = resource(concat("PT_DIVISION_LEVEL_2_",replace(?INEPTmunicipalityCode,"-","_")),emergelModules)
   LET ?INEPTmunicipalityCodeResource = resource(concat("PT_DIVISION_LEVEL_2_INEPT_CODE_",replace(?INEPTmunicipalityCode,"-","_")),emergelModules)
   LET ?LAU2municipalityCodeResource = resource(concat("PT_DIVISION_LEVEL_2_LAU2_CODE_",replace(?lau2,"-","_")),emergelModules)
   LET ?HASCmunicipalityCodeResource = resource(concat("PT_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?PCmunicipalityCodeResource = resource(concat("PT_DIVISION_LEVEL_2_POSTAL_AREA_CODE_",replace(?PCCode,"-","_")),emergelModules)
   LET ?districtResource = resource(concat("PT_DIVISION_LEVEL_1_",replace(?ISOdistrictCode,"-","_")),emergelModules)
 
   LET ?INEPTPublisher = resource("STANDARDIZATION_ORGANIZATION_INEPT",emergelModules)
@@ -107,6 +108,20 @@ CONSTRUCT {
                                    skos:prefLabel "Codis HASC (Hierarchical administrative subdivision codes) dels municipis portuguesos"@ca ;
                                    dct:publisher ?HASCPublisher .
 
+  emergelModules:PTMunicipalityPCCodeList a emergelModules:Country;
+                                   rdfs:label "Postal area codes for the municipalities of Portugal" ;
+                                   skos:prefLabel "Postal area codes for the municipalities of Portugal" ;
+                                   rdfs:label "Postal area codes for the municipalities of Portugal"@en ;
+                                   skos:prefLabel "Postal area codes for the municipalities of Portugal"@en ;
+                                   rdfs:label "Códigos postais de área dos distritos de Portugal"@pt ;
+                                   skos:prefLabel "Códigos postais de área dos distritos de Portugal"@pt ;
+                                   rdfs:label "Códigos postales de área de los distritos de Portugal"@es ;
+                                   skos:prefLabel "Códigos postales de área de los distritos de Portugal"@es ;
+                                   rdfs:label "Códigos postais de ls munecípios pertueses"@mwl ;
+                                   skos:prefLabel "Códigos postais de ls munecípios pertueses"@mwl ;
+                                   rdfs:label "Codis postals d'área dels districtes de Portugal"@ca ;
+                                   skos:prefLabel "Codis postals d'área dels districtes de Portugal"@ca .
+
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
@@ -154,6 +169,12 @@ CONSTRUCT {
                   rdfs:label ?HASCCode ;
                   skos:prefLabel ?HASCCode ; 
                   skos:inScheme emergelModules:PTMunicipalityHASCCodeList;
+                  emergel:codeOf ?municipalityResource .
+
+  ?PCmunicipalityCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:PTMunicipalityPCCodeList;
                   emergel:codeOf ?municipalityResource .
 
 ?districtResource skos:narrower ?municipalityResource .
