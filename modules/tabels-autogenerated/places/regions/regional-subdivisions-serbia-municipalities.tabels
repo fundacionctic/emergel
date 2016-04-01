@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?RZSREGIONCode,?provinceCode,?PCCode,?LATPLATCode,?CYRPLATCode,?enlabel,?srlatlabel,?province,?hrlabel,?bslabel,?bscyrllabel,?area,?pop2000,?pop2010,?bglabel,?hulabel,?rolabel,?ruplabel,?delabel,?sklabel,?trlabel,?ruelabel,?sqlabel,?yilabel] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?RZSREGIONCode,?provinceCode,?PCCode,?LATPLATCode,?CYRPLATCode,?LOCode,?enlabel,?srlatlabel,?province,?hrlabel,?bslabel,?bscyrllabel,?area,?pop2000,?pop2010,?bglabel,?hulabel,?rolabel,?ruplabel,?delabel,?sklabel,?trlabel,?ruelabel,?sqlabel,?yilabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("RS_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("RS_DIVISION_LEVEL_2_RZS_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -27,6 +27,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?hrLabel = setLangTag(?hrlabel, "hr")
   LET ?bscyrlLabel = setLangTag(?bscyrllabel, "bs-Cyrl")
   LET ?srlatLabel = setLangTag(?srlatlabel, "sr-Latn")
+
+  LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
 
 {
 WHEN not matches(?bglabel, "") DO
@@ -58,6 +60,9 @@ LET ?rueLangLabel = setLangTag(?ruelabel, "rue")
 ;
 WHEN not matches(?sqlabel, "") DO
 LET ?sqLangLabel = setLangTag(?sqlabel, "sq")
+;
+WHEN not matches(?LOCode,"") DO
+LET ?provinceLOCodeResource = resource(concat("RS_PLACE_LOCODE_",replace(?LOCode," ","_")),emergelModules)
 }
 
 
@@ -156,6 +161,23 @@ CONSTRUCT {
                                    skos:prefLabel "Szerb forgalmi rendszámok (Szerb ábécé)"@hu ;
                                    rdfs:label "Numerele de înmatriculare auto în Serbia (în chirilica)"@ro ;
                                    skos:prefLabel "Numerele de înmatriculare auto în Serbia (în chirilica)"@ro .
+
+  emergelModules:RSPlacesLOCodeList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for towns and municipalities of Serbia" ;
+                                   skos:prefLabel "UN/LOCODEs for towns and municipalities of Serbia" ;
+                                   rdfs:label "UN/LOCODEs for towns and municipalities of Serbia"@en ;
+                                   skos:prefLabel "UN/LOCODEs for towns and municipalities of Serbia"@en ;
+                                   rdfs:label "Kodovi UN/LOCODE - Općine/opštine i gradovi Srbije"@sh ;
+                                   skos:prefLabel "Kodovi UN/LOCODE - Općine/opštine i gradovi Srbije"@sh ;
+                                   rdfs:label "Kodovi UN/LOCODE - Općine/opštine i gradovi Srbije"@bs ;
+                                   skos:prefLabel "Kodovi UN/LOCODE - Općine/opštine i gradovi Srbije"@bs ;
+                                   rdfs:label "Kodovi UN/LOCODE - Općine/opštine i gradovi Srbije"@hr ;
+                                   skos:prefLabel "Kodovi UN/LOCODE - Općine/opštine i gradovi Srbije"@hr ;
+                                   rdfs:label "Кодови УН/ЛОЦОДЕ - Опћине/општине и градови Србије"@bs-Cyrl ;
+                                   skos:prefLabel "Кодови УН/ЛОЦОДЕ - Опћине/општине и градови Србије"@bs-Cyrl ;
+                                   rdfs:label "Кодови УН/ЛОЦОДЕ (UN/LOCODE) - Опћине/општине и градови Србије"@sr ;
+                                   skos:prefLabel "Кодови УН/ЛОЦОДЕ (UN/LOCODE) - Опћине/општине и градови Србије"@sr ;
+                                   dct:publisher ?UNPublisher .
 }
 
 
@@ -204,6 +226,16 @@ CONSTRUCT {
                   skos:prefLabel ?CYRPLATCode ; 
                   skos:inScheme emergelModules:RSDistrictCYRPLATCodeList;
                   emergel:codeOf ?provinceResource .
+}
+
+CONSTRUCT {
+  ?provinceLOCodeResource a skos:Concept;
+                  rdfs:label ?LOCode ;
+                  skos:prefLabel ?LOCode ; 
+                  skos:inScheme emergelModules:RSPlacesLOCodeList;
+                  emergel:codeOf ?provinceResource .
+
+?provinceResource emergel:hasCode ?provinceLOCodeResource .
 }
 
 CONSTRUCT{
