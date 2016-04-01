@@ -28,33 +28,34 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?srlatLabel = setLangTag(?srlatlabel, "sr-Latn")
 
 {
-WHEN not matches(?hulabel, "hu") DO
+WHEN not matches(?hulabel, "") DO
 LET ?huLangLabel = setLangTag(?hulabel, "hu")
 ;
-WHEN not matches(?rolabel, "ro") DO
+WHEN not matches(?rolabel, "") DO
 LET ?roLangLabel = setLangTag(?rolabel, "ro")
 ;
-WHEN not matches(?ruplabel, "rup") DO
+WHEN not matches(?ruplabel, "") DO
 LET ?rupLangLabel = setLangTag(?ruplabel, "rup")
 ;
-WHEN not matches(?delabel, "de") DO
+WHEN not matches(?delabel, "") DO
 LET ?deLangLabel = setLangTag(?delabel, "de")
 ;
-WHEN not matches(?sklabel, "sk") DO
+WHEN not matches(?sklabel, "") DO
 LET ?skLangLabel = setLangTag(?sklabel, "sk")
 ;
-WHEN not matches(?trlabel, "tr") DO
+WHEN not matches(?trlabel, "") DO
 LET ?trLangLabel = setLangTag(?trlabel, "tr")
 ;
-WHEN not matches(?yilabel, "yi") DO
+WHEN not matches(?yilabel, "") DO
 LET ?yiLangLabel = setLangTag(?yilabel, "yi")
 ;
-WHEN not matches(?ruelabel, "rue") DO
+WHEN not matches(?ruelabel, "") DO
 LET ?rueLangLabel = setLangTag(?ruelabel, "rue")
 ;
-WHEN not matches(?sqlabel, "sq") DO
+WHEN not matches(?sqlabel, "") DO
 LET ?sqLangLabel = setLangTag(?sqlabel, "sq")
 }
+
 
 CONSTRUCT {
   
