@@ -68,7 +68,7 @@ LET ?provinceLOCodeResource = resource(concat("RS_PLACE_LOCODE_",replace(?LOCode
 
 CONSTRUCT {
   
-  emergelModules:RSDistrictList a emergelModules:Country;
+  emergelModules:RSMunicipalityList a emergelModules:Country;
                               rdfs:label "Municipalities and cities of Serbia" ;
                               skos:prefLabel "Municipalities and cities of Serbia" ;
                               rdfs:label "Municipalities and cities of Serbia"@en ;
@@ -94,7 +94,7 @@ CONSTRUCT {
                               rdfs:label "Municipii şi oraşe din Serbia"@rup ;
                               skos:prefLabel "Municipii şi oraşe din Serbia"@rup .
   
-  emergelModules:RSDistrictRZSRSCodeList a emergelModules:Country;
+  emergelModules:RSMunicipalityRZSRSCodeList a emergelModules:Country;
                                    rdfs:label "Postal codes of Serbia: district level" ;
                                    skos:prefLabel "Postal codes of Serbia: district level" ;
                                    rdfs:label "Postal codes of Serbia: district level"@en ;
@@ -114,7 +114,7 @@ CONSTRUCT {
                                    rdfs:label "Поштански адресни кодови (ПАК) Србије"@sr ;
                                    skos:prefLabel "Поштански адресни кодови (ПАК) Србије"@sr .
 
-  emergelModules:RSDistrictPCCodeList a emergelModules:Country;
+  emergelModules:RSMunicipalityPCCodeList a emergelModules:Country;
                                    rdfs:label "RZS (Republika Srbija Republički zavod za statistiku) codes for the districts of Serbia" ;
                                    skos:prefLabel "RZS (Republika Srbija Republički zavod za statistiku) codes for the districts of Serbia" ;
                                    rdfs:label "RZS (Republika Srbija Republički zavod za statistiku) codes for the districts of Serbia"@en ;
@@ -122,7 +122,7 @@ CONSTRUCT {
                                    rdfs:label "Codes du RZS (Republika Srbija Republički zavod za statistiku) des municipalités de la Serbie"@fr ;
                                    skos:prefLabel "Codes du RZS (Republika Srbija Republički zavod za statistiku) des municipalités de la Serbie"@fr .
 
-  emergelModules:RSDistrictLATPLATCodeList a emergelModules:Country;
+  emergelModules:RSMunicipalityLATPLATCodeList a emergelModules:Country;
                                    rdfs:label "Car plate municipality codes of Serbia (latin script)" ;
                                    skos:prefLabel "Car plate municipality codes of Serbia (latin script)" ;
                                    rdfs:label "Car plate municipality codes of Serbia (latin script)"@en ;
@@ -142,7 +142,7 @@ CONSTRUCT {
                                    rdfs:label "Numerele de înmatriculare auto în Serbia (în alfabetul latin)"@ro ;
                                    skos:prefLabel "Numerele de înmatriculare auto în Serbia (în alfabetul latin)"@ro .
 
-  emergelModules:RSDistrictCYRPLATCodeList a emergelModules:Country;
+  emergelModules:RSMunicipalityCYRPLATCodeList a emergelModules:Country;
                                    rdfs:label "Car plate municipality codes of Serbia (cyrillic script)" ;
                                    skos:prefLabel "Car plate municipality codes of Serbia (cyrillic script)" ;
                                    rdfs:label "Car plate municipality codes of Serbia (cyrillic script)"@en ;
@@ -191,7 +191,7 @@ CONSTRUCT {
                   skos:prefLabel ?hrLabel ;
                   skos:prefLabel ?bsLabel ;
                   skos:prefLabel ?bscyrlLabel ;
-                  skos:inScheme emergelModules:RSDistrictList;
+                  skos:inScheme emergelModules:RSMunicipalityList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?provinceLatPlatCodeResource ;
                   emergel:hasCode ?provinceCyrPlatCodeResource ;
@@ -206,25 +206,25 @@ CONSTRUCT {
   ?provinceCodeResource a skos:Concept;
                   rdfs:label ?provinceCode ;
                   skos:prefLabel ?provinceCode ; 
-                  skos:inScheme emergelModules:RSDistrictRZSRSCodeList;
+                  skos:inScheme emergelModules:RSMunicipalityRZSRSCodeList;
                   emergel:codeOf ?provinceResource .
 
   ?provincePCCodeResource a skos:Concept;
                   rdfs:label ?PCCode ;
                   skos:prefLabel ?PCCode ; 
-                  skos:inScheme emergelModules:RSDistrictPCCodeList;
+                  skos:inScheme emergelModules:RSMunicipalityPCCodeList;
                   emergel:codeOf ?provinceResource .
 
   ?provinceLatPlatCodeResource a skos:Concept;
                   rdfs:label ?LATPLATCode ;
                   skos:prefLabel ?LATPLATCode ; 
-                  skos:inScheme emergelModules:RSDistrictLATPLATCodeList;
+                  skos:inScheme emergelModules:RSMunicipalityLATPLATCodeList;
                   emergel:codeOf ?provinceResource .
 
   ?provinceCyrPlatCodeResource a skos:Concept;
                   rdfs:label ?CYRPLATCode ;
                   skos:prefLabel ?CYRPLATCode ; 
-                  skos:inScheme emergelModules:RSDistrictCYRPLATCodeList;
+                  skos:inScheme emergelModules:RSMunicipalityCYRPLATCodeList;
                   emergel:codeOf ?provinceResource .
 }
 
