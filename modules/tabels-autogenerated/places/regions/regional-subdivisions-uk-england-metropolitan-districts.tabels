@@ -59,7 +59,7 @@ CONSTRUCT {
                                    rdfs:label "GSS codes for the metropolitan districts of England"@en ;
                                    skos:prefLabel "GSS codes for the metropolitan districts of England"@en .
 
-  emergelModules:GB_ENGProvincePostalCodeList a emergelModules:Country;
+  emergelModules:GBRegionPCAREACodeList a emergelModules:Country;
                                    rdfs:label "Postcode areas of the United Kingdom"@en ;
                                    skos:prefLabel "Postcode areas of the United Kingdom"@en .
 
@@ -123,7 +123,7 @@ CONSTRUCT {
   ?provincePCAREACodeResource a skos:Concept;
                   rdfs:label ?PCAREACode ;
                   skos:prefLabel ?PCAREACode ; 
-                  skos:inScheme emergelModules:GB_ENGProvincePostalCodeList;
+                  skos:inScheme emergelModules:GBRegionPCAREACodeList;
                   skos:inScheme emergelModules:GB_ENGProvinceMetDistPostalCodeList;
                   emergel:codeOf ?provinceResource .
 }
