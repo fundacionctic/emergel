@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?kylabel] IN horizontal 
+    MATCH [?kylabel,?ISOCode] IN horizontal 
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?kyLangLabel = setLangTag(?kylabel, "ky")
