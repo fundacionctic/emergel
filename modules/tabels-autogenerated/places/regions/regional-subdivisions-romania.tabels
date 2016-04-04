@@ -13,16 +13,18 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?PCCode,?region,?note_en,?ISOCode,?bglabel,?delabel,?hulabel,?srlabel,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?uklabel,?rmylabel,?kalabel,?roaltlabel] IN horizontal 
+    MATCH [?regionCode,?PCCode,?HASCCode,?region,?note_en,?ISOCode,?bglabel,?delabel,?hulabel,?srlabel,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?uklabel,?rmylabel,?kalabel,?roaltlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("RO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("RO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("RO_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("RO_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?regionPCCodeResource = resource(concat("RO_DIVISION_LEVEL_1_POSTAL_AREA_CODE_",replace(?PCCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   /*name of the country in local languages*/
   LET ?rueCountryLabel = setLangTag("Румуньско", "rue")
   LET ?moCountryLabel = setLangTag("Ромыния", "mo")
+  LET ?gagCountryLabel = setLangTag("Romıniya", "gag")
 
   LET ?roLabel = setLangTag(?region, "ro")
   LET ?huLangLabel = setLangTag(?hulabel, "hu")
@@ -38,6 +40,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nuts3Res = resource(?nuts3, nuts)
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
 {
   WHEN not matches (?delabel, "") DO
@@ -75,6 +78,17 @@ CONSTRUCT {
                                    rdfs:label "Földrajzi kódokat ISO 3166-2:RO (Megyék)"@hu ;
                                    skos:prefLabel "Földrajzi kódokat ISO 3166-2:RO (Megyék)"@hu ;
                                    dct:publisher ?ISOPublisher .
+
+  emergelModules:ROCountyHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the departments of Romania" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the departments of Romania" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the departments of Romania"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the departments of Romania"@en ;
+                                   rdfs:label "Listă de coduri HASC (Hierarchical administrative subdivision codes) - Județele României"@ro ;
+                                   skos:prefLabel "Listă de coduri HASC (Hierarchical administrative subdivision codes) - Județele României"@ro ;
+                                   rdfs:label "Földrajzi kódokat HASC (Hierarchical administrative subdivision codes) - Megyék"@hu ;
+                                   skos:prefLabel "Földrajzi kódokat HASC (Hierarchical administrative subdivision codes) - Megyék"@hu ;
+                                   dct:publisher ?HASCPublisher .
 
   emergelModules:ROCountyFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the departments of Romania" ;
@@ -123,12 +137,14 @@ CONSTRUCT {
                   skos:inScheme emergelModules:ROCountyList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   emergel:hasCode ?regionPCCodeResource ;
                   emergel:hasCode ?nuts3Res ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?moCountryLabel ;
+               skos:prefLabel ?gagCountryLabel ;
                skos:prefLabel ?rueCountryLabel .
   
   ?regionCodeResource a skos:Concept;
@@ -141,6 +157,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:ROCountyFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:ROCountyHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionPCCodeResource a skos:Concept;
