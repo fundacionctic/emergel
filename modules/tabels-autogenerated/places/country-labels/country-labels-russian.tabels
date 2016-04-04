@@ -15,7 +15,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?rulabel,?ISOCode] IN horizontal 
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
-  LET ?rueLangLabel = setLangTag(?rulabel, "ru")
+  LET ?ruLangLabel = setLangTag(?rulabel, "ru")
   
 
     
