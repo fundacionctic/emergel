@@ -35,9 +35,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?lbLangLabel = setLangTag(?lblabel, "lb")
     LET ?liLangLabel = setLangTag(?lilabel, "li")
     LET ?vlsLangLabel = setLangTag(?vlslabel, "vls")
-
-  WHEN not matches(?walabel,"") DO
-  LET ?waLangLabel = setLangTag(?walabel, "wa")
+    LET ?waLangLabel = setLangTag(?walabel, "wa")
     
 
 CONSTRUCT {
@@ -175,8 +173,4 @@ CONSTRUCT {
   ?nuts1Res a skos:Concept;
            skos:inScheme emergelModules:NUTS1CodeList ;
            skos:narrower ?nuts2Res .
-}                  
-
-CONSTRUCT {
-  ?arrondissementResource skos:prefLabel ?waLangLabel  .
 }
