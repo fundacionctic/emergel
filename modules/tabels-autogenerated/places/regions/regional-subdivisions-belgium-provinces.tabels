@@ -1,5 +1,5 @@
-PREFIX project: <http://idi.fundacionctic.org/tabels/project/regionsDEU/>
-PREFIX my: <http://idi.fundacionctic.org/tabels/project/regionsDEU/resource/>
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/provincesBE/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/provincesBE/resource/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
@@ -9,17 +9,19 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX emergelModules: <http://purl.org/emergel/modules#> 
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
-
+PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?nuts1,?nuts2,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?FIPSCode,?enlabel] IN horizontal 
+    MATCH [?provinceCode,?HASCCode,?STATBELCode,?province,?regionCode,?ISOCode,?nuts1,?nuts2,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?FIPSCode,?enlabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("BE_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("BE_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("BE_DIVISION_LEVEL_2_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("BE_DIVISION_LEVEL_2_HASC_CODE_",?HASCCode),emergelModules)
+  LET ?STATBELCodeResource = resource(concat("BE_DIVISION_LEVEL_2_STATBEL_CODE_",?STATBELCode),emergelModules)
   LET ?regionResource = resource(concat("BE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?nuts1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
-  LET ?nuts2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules) 
+  LET ?nuts1Res = resource(?nuts1, nuts)
+  LET ?nuts2Res = resource(?nuts2, nuts)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     LET ?frLangLabel = setLangTag(?frlabel, "fr")
     LET ?nlLangLabel = setLangTag(?nllabel, "nl")
@@ -62,6 +64,18 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the provinces of Belgium"@en ;
                                    rdfs:label "Codes FIPS des provinces de la Belgique"@fr ;
                                    skos:prefLabel "Codes FIPS des provinces de la Belgique"@fr .
+
+  emergelModules:BEProvinceSTATBELCodeList a emergelModules:Country;
+                                   rdfs:label "STATBEL (Statistics Belgium) codes for the provinces of Belgium"@en ;
+                                   skos:prefLabel "STATBEL (Statistics Belgium) codes for the provinces of Belgium"@en ;
+                                   rdfs:label "Codes STATBEL (Statistics Belgium) des provinces de la Belgique"@fr ;
+                                   skos:prefLabel "Codes STATBEL (Statistics Belgium) des provinces de la Belgique"@fr .
+
+  emergelModules:BEProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Belgium"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Belgium"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des provinces de la Belgique"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des provinces de la Belgique"@fr .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes" ;
@@ -108,6 +122,9 @@ CONSTRUCT {
                   skos:inScheme emergelModules:BEProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
+                  emergel:hasCode ?STATBELCodeResource ;
+                  emergel:hasCode ?nuts2Res ;
                   skos:broader ?regionResource .
                   //skos:broader ?ISOResource .
   
@@ -124,6 +141,18 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:BEProvinceFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?STATBELCodeResource a skos:Concept;
+                  rdfs:label ?STATBELCode ;
+                  skos:prefLabel ?STATBELCode ; 
+                  skos:inScheme emergelModules:BEProvinceSTATBELCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:BEProvinceHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?nuts2Res a skos:Concept;

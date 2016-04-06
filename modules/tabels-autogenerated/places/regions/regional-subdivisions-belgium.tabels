@@ -17,7 +17,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   	
 	LET ?regionResource = resource(concat("BE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
 	LET ?regionCodeResource = resource(concat("BE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?nut1Res = resource(?nuts1, nuts)
+  LET ?nuts1Res = resource(?nuts1, nuts)
     LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
       LET ?waCountryLabel = setLangTag("Beldjike", "wa")
@@ -72,6 +72,7 @@ CONSTRUCT {
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
 
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -86,6 +87,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLangLabel ;
                   skos:inScheme emergelModules:BERegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?nuts1Res ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;
@@ -102,7 +104,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:BERegionISOCodeList;
                   emergel:codeOf ?regionResource .
 
-  ?nut1Res a skos:Concept;
+  ?nuts1Res a skos:Concept;
            skos:inScheme emergelModules:NUTS1CodeList .
 }
  
