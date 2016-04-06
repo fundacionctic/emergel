@@ -42,7 +42,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 CONSTRUCT {
   
-  emergelModules:BEProvinceList a emergelModules:Country;
+  emergelModules:BEArrondissementList a emergelModules:Country;
                               rdfs:label "Arrondissements of Belgium" ;
                               skos:prefLabel "Arrondissements of Belgium" ;
                               rdfs:label "Arrondissements of Belgium"@en ;
@@ -62,7 +62,7 @@ CONSTRUCT {
                               rdfs:label "Belzje arrondissemente"@li ;
                               skos:prefLabel "Belzje arrondissemente"@li .
   
-  emergelModules:BEProvinceSTATBELCodeList a emergelModules:Country;
+  emergelModules:BEArrondissementSTATBELCodeList a emergelModules:Country;
                                    rdfs:label "STATBEL (Statistics Belgium) codes for the arrondissements of Belgium" ;
                                    skos:prefLabel "STATBEL (Statistics Belgium) codes for the arrondissements of Belgium" ;
                                    rdfs:label "STATBEL (Statistics Belgium) codes for the arrondissements of Belgium"@en ;
@@ -71,7 +71,7 @@ CONSTRUCT {
                                    skos:prefLabel "Codes du STATBEL (Statistics Belgium) des arrondissements de la Belgique"@fr ;
                                    dct:publisher ?STATBELPublisher .
 
-  emergelModules:BEProvinceHASCCodeList a emergelModules:Country;
+  emergelModules:BEArrondissementHASCCodeList a emergelModules:Country;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the arrondissements of Belgium" ;
                                    skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the arrondissements of Belgium" ;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the arrondissements of Belgium"@en ;
@@ -141,7 +141,7 @@ CONSTRUCT {
                   skos:altLabel ?fraltLangLabel ;
                   skos:prefLabel ?liLangLabel ;
                   skos:prefLabel ?vlsLangLabel ;
-                  skos:inScheme emergelModules:BEProvinceList;
+                  skos:inScheme emergelModules:BEArrondissementList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?HASCCodeResource ;
                   emergel:hasCode ?nuts3Res ;
@@ -154,13 +154,13 @@ CONSTRUCT {
   ?provinceCodeResource a skos:Concept;
                   rdfs:label ?provinceCode ;
                   skos:prefLabel ?provinceCode ; 
-                  skos:inScheme emergelModules:BEProvinceSTATBELCodeList;
+                  skos:inScheme emergelModules:BEArrondissementSTATBELCodeList;
                   emergel:codeOf ?provinceResource .
 
   ?HASCCodeResource a skos:Concept;
                   rdfs:label ?HASCCode ;
                   skos:prefLabel ?HASCCode ; 
-                  skos:inScheme emergelModules:BEProvinceHASCCodeList;
+                  skos:inScheme emergelModules:BEArrondissementHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?nuts3Res a skos:Concept;
