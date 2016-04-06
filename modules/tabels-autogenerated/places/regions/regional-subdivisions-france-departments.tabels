@@ -205,6 +205,7 @@ CONSTRUCT {
                                    skos:prefLabel "Spoločná nomenklatúra územných jednotiek pre štatistické účely (NUTS) - úroveň 3"@sk ;
                                    dct:publisher ?EurostatPublisher .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -222,6 +223,7 @@ CONSTRUCT {
                   skos:prefLabel ?pcdLangLabel ;
                   skos:inScheme emergelModules:FRDepartmentList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   emergel:hasCode ?regionINSEE1CodeResource ;
                   skos:broader ?regionSupResource ;
                   skos:exactMatch ?inseeResource ;

@@ -153,23 +153,23 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:BEProvinceFIPSCodeList;
-                  emergel:codeOf ?regionResource .
+                  emergel:codeOf ?provinceResource .
 
   ?STATBELCodeResource a skos:Concept;
                   rdfs:label ?STATBELCode ;
                   skos:prefLabel ?STATBELCode ; 
                   skos:inScheme emergelModules:BEProvinceSTATBELCodeList;
-                  emergel:codeOf ?regionResource .
+                  emergel:codeOf ?provinceResource .
 
   ?HASCCodeResource a skos:Concept;
                   rdfs:label ?HASCCode ;
                   skos:prefLabel ?HASCCode ; 
                   skos:inScheme emergelModules:BEProvinceHASCCodeList;
-                  emergel:codeOf ?regionResource .
+                  emergel:codeOf ?provinceResource .
 
   ?nuts2Res a skos:Concept;
            skos:inScheme emergelModules:NUTS2CodeList ;
-           emergel:codeOf ?regionResource ;
+           emergel:codeOf ?provinceResource ;
            skos:broader ?nuts1Res .
 
   ?nuts1Res a skos:Concept;
