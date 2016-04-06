@@ -22,6 +22,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionResource = resource(concat("BE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
+  LET ?STATBELPublisher = resource("STANDARDIZATION_ORGANIZATION_STATBEL",emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     LET ?frLangLabel = setLangTag(?frlabel, "fr")
     LET ?nlLangLabel = setLangTag(?nllabel, "nl")
@@ -57,25 +63,29 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the provinces of Belgium"@en ;
                                    skos:prefLabel "ISO codes for the provinces of Belgium"@en ;
                                    rdfs:label "Codes ISO des provinces de la Belgique"@fr ;
-                                   skos:prefLabel "Codes ISO des provinces de la Belgique"@fr .
+                                   skos:prefLabel "Codes ISO des provinces de la Belgique"@fr ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:BEProvinceFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the provinces of Belgium"@en ;
                                    skos:prefLabel "FIPS codes for the provinces of Belgium"@en ;
                                    rdfs:label "Codes FIPS des provinces de la Belgique"@fr ;
-                                   skos:prefLabel "Codes FIPS des provinces de la Belgique"@fr .
+                                   skos:prefLabel "Codes FIPS des provinces de la Belgique"@fr ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:BEProvinceSTATBELCodeList a emergelModules:Country;
                                    rdfs:label "STATBEL (Statistics Belgium) codes for the provinces of Belgium"@en ;
                                    skos:prefLabel "STATBEL (Statistics Belgium) codes for the provinces of Belgium"@en ;
                                    rdfs:label "Codes STATBEL (Statistics Belgium) des provinces de la Belgique"@fr ;
-                                   skos:prefLabel "Codes STATBEL (Statistics Belgium) des provinces de la Belgique"@fr .
+                                   skos:prefLabel "Codes STATBEL (Statistics Belgium) des provinces de la Belgique"@fr ;
+                                   dct:publisher ?STATBELPublisher .
 
   emergelModules:BEProvinceHASCCodeList a emergelModules:Country;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Belgium"@en ;
                                    skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Belgium"@en ;
                                    rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des provinces de la Belgique"@fr ;
-                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des provinces de la Belgique"@fr .
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des provinces de la Belgique"@fr ;
+                                   dct:publisher ?HASCPublisher .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes" ;
@@ -89,7 +99,8 @@ CONSTRUCT {
                                    rdfs:label "Nomenclatura de les unitats territorials estadístiques (NUTS) - codis nivell 1"@ca ;
                                    skos:prefLabel "Nomenclatura de les unitats territorials estadístiques (NUTS) - codis nivell 1"@ca ;
                                    rdfs:label "Liste der NUTS-Regionen 1"@de ;
-                                   skos:prefLabel "Liste der NUTS-Regionen 1"@de .
+                                   skos:prefLabel "Liste der NUTS-Regionen 1"@de ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes" ;
@@ -103,7 +114,8 @@ CONSTRUCT {
                                    rdfs:label "Nomenclatura de les unitats territorials estadístiques (NUTS) - codis nivell 2"@ca ;
                                    skos:prefLabel "Nomenclatura de les unitats territorials estadístiques (NUTS) - codis nivell 2"@ca ;
                                    rdfs:label "Liste der NUTS-Regionen 2"@de ;
-                                   skos:prefLabel "Liste der NUTS-Regionen 2"@de .
+                                   skos:prefLabel "Liste der NUTS-Regionen 2"@de ;
+                                   dct:publisher ?EurostatPublisher .
 
 }
 

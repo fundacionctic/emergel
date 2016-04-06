@@ -26,7 +26,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?lbCountryLabel = setLangTag("Belsch", "lb")
       LET ?yiCountryLabel = setLangTag("בעלגיע", "yi")
       LET ?pcdCountryLabel = setLangTag("Bergike", "pcd")
-
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
+  
 	  LET ?frLangLabel = setLangTag(?frlabel, "fr")
     LET ?nlLangLabel = setLangTag(?nllabel, "nl")
     LET ?deLangLabel = setLangTag(?delabel, "de")
@@ -65,11 +67,13 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the regions of Belgium"@en ;
                                    skos:prefLabel "ISO codes for the regions of Belgium"@en ;
                                    rdfs:label "Codes ISO des régions de la Belgique"@fr ;
-                                   skos:prefLabel "Codes ISO des régions de la Belgique"@fr .
+                                   skos:prefLabel "Codes ISO des régions de la Belgique"@fr ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 
 }
 
