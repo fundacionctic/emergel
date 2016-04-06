@@ -29,6 +29,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enNoteLabel = setLangTag(?ennote, "en")
   LET ?keaalt1 = setLangTag(?keaalt1label, "kea")
   LET ?keaalt2 = setLangTag(?keaalt2label, "kea")
+
+LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
     
 
 CONSTRUCT {
@@ -49,7 +51,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the regions of Cabo Verde" ;
                                    skos:prefLabel "ISO codes for the regions of Cabo Verde" ;
                                    rdfs:label "Códigos ISO das regiões geográficas de Cabo Verde"@pt ;
-                                   skos:prefLabel "Códigos ISO das regiões geográficas de Cabo Verde"@pt .
+                                   skos:prefLabel "Códigos ISO das regiões geográficas de Cabo Verde"@pt ;
+                                   dct:publisher ?ISOPublisher .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;

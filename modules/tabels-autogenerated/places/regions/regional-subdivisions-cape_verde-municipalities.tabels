@@ -22,6 +22,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ptLabel = setLangTag(?province, "pt")
   LET ?keaLabel = setLangTag(?kealabel, "kea")
   LET ?enLabel = setLangTag(?en, "en")
+
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
     
 
 CONSTRUCT {
@@ -42,7 +45,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the municipalities of Cabo Verde"@en ;
                                    skos:prefLabel "ISO codes for the municipalities of Cabo Verde"@en ;
                                    rdfs:label "Códigos ISO dos concelhos de Cabo Verde"@pt ;
-                                   skos:prefLabel "Códigos ISO dos concelhos de Cabo Verde"@pt .
+                                   skos:prefLabel "Códigos ISO dos concelhos de Cabo Verde"@pt ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:CVMunicipalityFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the municipalities of Cabo Verde" ;
@@ -50,7 +54,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the municipalities of Cabo Verde"@en ;
                                    skos:prefLabel "FIPS codes for the municipalities of Cabo Verde"@en ;
                                    rdfs:label "Códigos FIPS dos concelhos de Cabo Verde"@pt ;
-                                   skos:prefLabel "Códigos FIPS dos concelhos de Cabo Verde"@pt .
+                                   skos:prefLabel "Códigos FIPS dos concelhos de Cabo Verde"@pt ;
+                                   dct:publisher ?FIPSPublisher .
 }
 CONSTRUCT {
   ?provinceResource a skos:Concept;

@@ -43,6 +43,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nut1Res = resource(?nuts1, nuts)
   LET ?nut2Res = resource(?nuts2, nuts)
   LET ?nut3Res = resource(?nuts3, nuts)
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
     
 
 CONSTRUCT {
@@ -79,7 +83,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the counties of Croatia"@en ;
                                    skos:prefLabel "ISO codes for the counties of Croatia"@en ;
                                    rdfs:label "Kodovi ISO 3166-2:HR - Hrvatske županije"@hr ;
-                                   skos:prefLabel "Kodovi ISO 3166-2:HR - Hrvatske županije"@hr .
+                                   skos:prefLabel "Kodovi ISO 3166-2:HR - Hrvatske županije"@hr ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:HRRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the counties of Croatia" ;
@@ -87,7 +92,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the counties of Croatia"@en ;
                                    skos:prefLabel "FIPS codes for the counties of Croatia"@en ;
                                    rdfs:label "Kodovi FIPS - Hrvatske županije"@hr ;
-                                   skos:prefLabel "Kodovi FIPS - Hrvatske županije"@hr .
+                                   skos:prefLabel "Kodovi FIPS - Hrvatske županije"@hr ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:HRRegionPCCodeList a emergelModules:Country;
                                    rdfs:label "Postal area codes for the counties of Croatia" ;
@@ -99,15 +105,18 @@ CONSTRUCT {
   
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 }
 
 CONSTRUCT {

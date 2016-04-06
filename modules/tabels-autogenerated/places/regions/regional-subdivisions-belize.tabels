@@ -22,6 +22,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?esLanglabel = setLangTag(?eslabel, "es")
   LET ?esaltLanglabel = setLangTag(?esalt, "es")
 
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+
 CONSTRUCT {
   
   emergelModules:BZDistrictList a emergelModules:Country;
@@ -38,7 +41,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the districts of Belize"@en ;
                                    skos:prefLabel "ISO codes for the districts of Belize"@en ;
                                    rdfs:label "Códigos ISO de los distritos de Belize"@es ;
-                                   skos:prefLabel "Códigos ISO de los distritos de Belize"@es .
+                                   skos:prefLabel "Códigos ISO de los distritos de Belize"@es ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:BZDistrictFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the districts of Belize" ;
@@ -46,7 +50,9 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the districts of Belize"@en ;
                                    skos:prefLabel "FIPS codes for the districts of Belize"@en ;
                                    rdfs:label "Códigos FIPS de los distritos de Belize"@es ;
-                                   skos:prefLabel "Códigos FIPS de los distritos de Belize"@es .
+                                   skos:prefLabel "Códigos FIPS de los distritos de Belize"@es ;
+                                   dct:publisher ?FIPSPublisher .
+
 
 }
 CONSTRUCT {

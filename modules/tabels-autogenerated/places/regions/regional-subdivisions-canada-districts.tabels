@@ -21,6 +21,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLabel = setLangTag(?province, "en")
   LET ?enNoteLabel = setLangTag(?ennote, "en")
 
+  LET ?STATCANPublisher = resource("STANDARDIZATION_ORGANIZATION_STATCAN",emergelModules)
+
 
 CONSTRUCT {
   
@@ -38,7 +40,8 @@ CONSTRUCT {
                                    rdfs:label "Canadian SGC (Standard Geographical Classification) codes for the districts of Canada"@en ;
                                    skos:prefLabel "Canadian SGC (Standard Geographical Classification) codes for the districts of Canada"@en ;
                                    rdfs:label "Codes SGC (Standard Geographical Classification du Canada) pour les districts du Canada"@fr ;
-                                   skos:prefLabel "Codes SGC (Standard Geographical Classification du Canada) pour les districts du Canada"@fr .
+                                   skos:prefLabel "Codes SGC (Standard Geographical Classification du Canada) pour les districts du Canada"@fr ;
+                                   dct:publisher ?STATCANPublisher .
 }
 CONSTRUCT {
   ?provinceResource a skos:Concept;
