@@ -12,12 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?regionCode,?ISOCode,?enlabel,?enaltlabel,?nllabel,?nlaltlabel,?frlabel,?fraltlabel,?HASCCode,?nuts1,?nuts2,?nuts3,?lblabel,?lilabel,?delabel,?vlslabel,?walabel,?pop2010,?aream2] IN horizontal 
+    MATCH [?arrondissementCode,?provinceCode,?ISOCode,?enlabel,?enaltlabel,?nllabel,?nlaltlabel,?frlabel,?fraltlabel,?HASCCode,?nuts1,?nuts2,?nuts3,?lblabel,?lilabel,?delabel,?vlslabel,?walabel,?pop2010,?aream2] IN horizontal 
     
-  LET ?provinceResource = resource(concat("BE_DIVISION_LEVEL_3_",replace(?provinceCode,"-","_")),emergelModules)
-  LET ?provinceCodeResource = resource(concat("BE_DIVISION_LEVEL_3_STATBEL_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?arrondissementResource = resource(concat("BE_DIVISION_LEVEL_3_",replace(?arrondissementCode,"-","_")),emergelModules)
+  LET ?arrondissementCodeResource = resource(concat("BE_DIVISION_LEVEL_3_STATBEL_CODE_",replace(?arrondissementCode,"-","_")),emergelModules)
   LET ?HASCCodeResource = resource(concat("BE_DIVISION_LEVEL_3_HASC_CODE_",?HASCCode),emergelModules)
-  LET ?regionResource = resource(concat("BE_DIVISION_LEVEL_2_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?provinceResource = resource(concat("BE_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
   LET ?nuts3Res = resource(?nuts3, nuts)
@@ -129,7 +129,7 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?provinceResource a skos:Concept;
+  ?arrondissementResource a skos:Concept;
                   rdfs:label ?enlabel ;
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?frLangLabel ;
@@ -142,35 +142,34 @@ CONSTRUCT {
                   skos:prefLabel ?liLangLabel ;
                   skos:prefLabel ?vlsLangLabel ;
                   skos:inScheme emergelModules:BEArrondissementList;
-                  emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?arrondissementCodeResource ;
                   emergel:hasCode ?HASCCodeResource ;
                   emergel:hasCode ?nuts3Res ;
-                  skos:broader ?regionResource .
+                  skos:broader ?provinceResource .
                   //skos:broader ?ISOResource .
   
   //?ISOResource skos:narrower ?provinceResource .
-  ?regionResource skos:narrower ?provinceResource .
+  ?provinceResource skos:narrower ?arrondissementResource .
   
-  ?provinceCodeResource a skos:Concept;
-                  rdfs:label ?provinceCode ;
-                  skos:prefLabel ?provinceCode ; 
+  ?arrondissementCodeResource a skos:Concept;
+                  rdfs:label ?arrondissementCode ;
+                  skos:prefLabel ?arrondissementCode ; 
                   skos:inScheme emergelModules:BEArrondissementSTATBELCodeList;
-                  emergel:codeOf ?provinceResource .
+                  emergel:codeOf ?arrondissementResource .
 
   ?HASCCodeResource a skos:Concept;
                   rdfs:label ?HASCCode ;
                   skos:prefLabel ?HASCCode ; 
                   skos:inScheme emergelModules:BEArrondissementHASCCodeList;
-                  emergel:codeOf ?regionResource .
+                  emergel:codeOf ?arrondissementResource .
 
   ?nuts3Res a skos:Concept;
            skos:inScheme emergelModules:NUTS3CodeList ;
-           emergel:codeOf ?regionResource ;
+           emergel:codeOf ?arrondissementResource ;
            skos:broader ?nuts2Res .
 
   ?nuts2Res a skos:Concept;
            skos:inScheme emergelModules:NUTS2CodeList ;
-           emergel:codeOf ?regionResource ;
            skos:broader ?nuts1Res .
 
   ?nuts1Res a skos:Concept;
@@ -179,5 +178,5 @@ CONSTRUCT {
 }                  
 
 CONSTRUCT {
-  ?provinceResource skos:prefLabel ?waLangLabel  .
+  ?arrondissementResource skos:prefLabel ?waLangLabel  .
 }
