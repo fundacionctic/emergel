@@ -19,7 +19,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?FIPSCodeResource = resource(concat("BE_DIVISION_LEVEL_2_FIPS_CODE_",?FIPSCode),emergelModules)
   LET ?HASCCodeResource = resource(concat("BE_DIVISION_LEVEL_2_HASC_CODE_",?HASCCode),emergelModules)
   LET ?STATBELCodeResource = resource(concat("BE_DIVISION_LEVEL_2_STATBEL_CODE_",?STATBELCode),emergelModules)
-  LET ?regionResource = resource(concat("BE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("BE_DIVISION_LEVEL_1_BE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
 
