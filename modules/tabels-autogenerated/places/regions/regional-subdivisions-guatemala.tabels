@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?PCCode,?region,?esaltlabel1,?esaltlabel,?enlabel,?hasc] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?PCCode,?region,?esaltlabel1,?esaltlabel,?enlabel,?HASCCode] IN horizontal 
     
   LET ?regionResource = resource(concat("GT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("GT_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("GT_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
   LET ?PCCodeResource = resource(concat("GT_DIVISION_LEVEL_1_DEPARTMENT_POSTAL_PREFIX_",?PCCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
@@ -38,6 +39,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:GTDepartmentsList a emergelModules:Country;
+                              rdfs:label "Departments of Guatemala" ;
+                              skos:prefLabel "Departments of Guatemala" ;
                               rdfs:label "Departments of Guatemala"@en ;
                               skos:prefLabel "Departments of Guatemala"@en ;
                               rdfs:label "Departamentos de Guatemala"@es ;
@@ -50,6 +53,8 @@ CONSTRUCT {
                               skos:prefLabel "Guatemala īxeliuhca"@nah .
   
   emergelModules:GTDepartmentsISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the departments of Guatemala" ;
+                                   skos:prefLabel "ISO codes for the departments of Guatemala" ;
                                    rdfs:label "ISO codes for the departments of Guatemala"@en ;
                                    skos:prefLabel "ISO codes for the departments of Guatemala"@en ;
                                    rdfs:label "Códigos ISO de los departamentos de Guatemala"@es ;
@@ -62,6 +67,8 @@ CONSTRUCT {
                                    skos:prefLabel "Guatemala īxeliuhca - ISO 3166-2:GT"@nah .
   
   emergelModules:GTDepartmentsFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the departments of Guatemala" ;
+                                   skos:prefLabel "FIPS codes for the departments of Guatemala" ;
                                    rdfs:label "FIPS codes for the departments of Guatemala"@en ;
                                    skos:prefLabel "FIPS codes for the departments of Guatemala"@en ;
                                    rdfs:label "Códigos FIPS de los departamentos de Guatemala"@es ;
@@ -71,7 +78,21 @@ CONSTRUCT {
                                    rdfs:label "Tetãvore Guatemala - FIPS"@gn ;
                                    skos:prefLabel "Tetãvore Guatemala - FIPS"@gn .
 
+  emergelModules:GTDepartmentsHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the departments of Guatemala" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the departments of Guatemala" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the departments of Guatemala"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the departments of Guatemala"@en ;
+                                   rdfs:label "Códigos FIPS de los departamentos de Guatemala"@es ;
+                                   skos:prefLabel "Códigos FIPS de los departamentos de Guatemala"@es ;
+                                   rdfs:label "Códigos FIPS dos departamentos de Guatemala"@pt ;
+                                   skos:prefLabel "Códigos FIPS dos departamentos de Guatemala"@pt ;
+                                   rdfs:label "Tetãvore Guatemala - FIPS"@gn ;
+                                   skos:prefLabel "Tetãvore Guatemala - FIPS"@gn .
+
   emergelModules:GTDepartmentsPCCodeList a emergelModules:Country;
+                                   rdfs:label "Postal code prefixes for the departments of Guatemala" ;
+                                   skos:prefLabel "Postal code prefixes for the departments of Guatemala" ;
                                    rdfs:label "Postal code prefixes for the departments of Guatemala"@en ;
                                    skos:prefLabel "Postal code prefixes for the departments of Guatemala"@en ;
                                    rdfs:label "Prefijos postales de los departamentos de Guatemala"@es ;
@@ -90,6 +111,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:GTDepartmentsList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
                   emergel:hasCode ?PCCodeResource ;
                   skos:broader ?ISOResource .
   
@@ -111,6 +133,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:GTDepartmentsFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:GTDepartmentsHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?PCCodeResource a skos:Concept;
