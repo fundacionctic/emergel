@@ -13,12 +13,13 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-  MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?BSIALTCode,?province,?cyalt,?en,?enalt,?note_en,?regionCode,?ISOCode,?cor,?kw] IN horizontal 
+  MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?HASCCode,?BSIALTCode,?province,?cyalt,?en,?enalt,?note_en,?regionCode,?ISOCode,?cor,?kw] IN horizontal 
 
   LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceONSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ONS_CODE_",replace(?ONSCode,"-","_")),emergelModules)
   LET ?provinceGSSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_GSS_CODE_",replace(?GSSCode,"-","_")),emergelModules)
+  LET ?provinceHASCCodeResource = resource(concat("GB_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?provincePCAREACodeResource = resource(concat("GB_POSTCODE_AREA_",replace(?PCAREACode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_GB_",replace(?regionCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
@@ -81,6 +82,12 @@ CONSTRUCT {
                                    rdfs:label "GSS (United Kingdom's Government Statistical Service) codes for the unitary authorities in Wales"@en ;
                                    skos:prefLabel "GSS (United Kingdom's Government Statistical Service) codes for the unitary authorities in Wales"@en .
 
+  emergelModules:GB_WLSProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the unitary authorities in Wales" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the unitary authorities in Wales" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the unitary authorities in Wales"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the unitary authorities in Wales"@en .
+
   emergelModules:GBRegionPCAREACodeList a emergelModules:Country;
                                    rdfs:label "Postcode areas of the United Kingdom"@en ;
                                    skos:prefLabel "Postcode areas of the United Kingdom"@en .
@@ -106,6 +113,7 @@ CONSTRUCT {
                   emergel:hasCode ?provinceONSCodeResource ;
                   emergel:hasCode ?provinceGSSCodeResource ;
                   emergel:hasCode ?provincePCAREACodeResource ;
+                  emergel:hasCode ?provinceHASCCodeResource ;
                   skos:broader ?regionResource .
 
   ?provinceCodeResource a skos:Concept;
@@ -118,6 +126,12 @@ CONSTRUCT {
                   rdfs:label ?GSSCode ;
                   skos:prefLabel ?GSSCode ; 
                   skos:inScheme emergelModules:GB_WLSProvinceGSSCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:GB_WLSProvinceHASCCodeList;
                   emergel:codeOf ?provinceResource .
 
   ?provincePCAREACodeResource a skos:Concept;
