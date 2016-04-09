@@ -15,7 +15,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?province,?HASCCode,?nute2,?nute3,?regionCode,?enlabel,?esalt,?aylabel,?qulabel] IN horizontal 
 
   LET ?provinceResource = resource(concat("BO_DIVISION_LEVEL_2_BO_",replace(?nute3,"[^a-zA-Z0-9]","")),emergelModules)
-  LET ?provinceHASCCodeResource = resource(concat("BO_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"[^a-zA-Z0-9]","")),emergelModules)
+  LET ?provinceHASCCodeResource = resource(concat("BO_DIVISION_LEVEL_2_HASC_CODE_",?HASCCode),emergelModules)
   LET ?regionResource = resource(concat("BO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
 
   LET ?esLabel = setLangTag(?province, "es")
