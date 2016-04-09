@@ -17,12 +17,14 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionResource = resource(concat("BB_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BB_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("BB_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("BB_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?regionCPCodeResource = resource(concat("BB_DIVISION_LEVEL_1_CAR_PLATE_CODE_",replace(?CPCode,"-","_")),emergelModules)
   LET ?regionPCCodeResource = resource(concat("BB_DIVISION_LEVEL_1_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
   LET ?enLabel = setLangTag(?region, "en")
   LET ?enaltLabel = setLangTag(?enalt, "en")
@@ -74,6 +76,19 @@ CONSTRUCT {
                                    skos:prefLabel "Codes FIPS des paroisses de Barbados"@fr ;
                                    dct:publisher ?FIPSPublisher .
 
+  emergelModules:BBRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the parishes of Barbados" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the parishes of Barbados" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the parishes of Barbados"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the parishes of Barbados"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de las parroquias de Barbados"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de las parroquias de Barbados"@es ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) das paróquias de Barbados"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) das paróquias de Barbados"@pt ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des paroisses de Barbados"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des paroisses de Barbados"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
   emergelModules:BBRegionPCCodeList a emergelModules:Country;
                                    rdfs:label "Postal codes for the parishes of Barbados" ;
                                    skos:prefLabel "Postal codes for the parishes of Barbados" ;
@@ -113,6 +128,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:BBParishList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   emergel:hasCode ?regionPCCodeResource ;
                   emergel:hasCode ?regionCPCodeResource ;
                   skos:broader ?ISOResource .
@@ -121,6 +137,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:BBRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:BBRegionHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionPCCodeResource a skos:Concept;
