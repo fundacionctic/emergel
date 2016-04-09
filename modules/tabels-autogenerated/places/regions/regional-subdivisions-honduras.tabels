@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?SENCode,?ISOCode,?region,?esaltlabel,?enlabel,?nahlabel,?hasc] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?SENCode,?ISOCode,?region,?esaltlabel,?enlabel,?nahlabel,?HASCCode] IN horizontal 
     
   LET ?regionResource = resource(concat("HN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("HN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("HN_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("HN_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
   LET ?SENCodeResource = resource(concat("HN_DIVISION_LEVEL_1_SEN_CODE_",?SENCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
@@ -25,6 +26,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?esaltLabel = setLangTag(?esaltlabel, "es")
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?INEHNPublisher = resource("STANDARDIZATION_ORGANIZATION_INEHN",emergelModules)
     
 
@@ -66,6 +68,19 @@ CONSTRUCT {
                                    skos:prefLabel "Honduras īxeliuhca - FIPS"@nah ;
                                    dct:publisher ?FIPSPublisher .
 
+  emergelModules:HNDepartmentsHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the departments of Honduras"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the departments of Honduras"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de los departamentos de Honduras"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de los departamentos de Honduras"@es ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) dos departamentos de Honduras"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) dos departamentos de Honduras"@pt ;
+                                   rdfs:label "Tetãvore Honduras - HASC (Hierarchical administrative subdivision codes)"@gn ;
+                                   skos:prefLabel "Tetãvore Honduras - HASC (Hierarchical administrative subdivision codes)"@gn ;
+                                   rdfs:label "Honduras īxeliuhca - HASC (Hierarchical administrative subdivision codes)"@nah ;
+                                   skos:prefLabel "Honduras īxeliuhca - HASC (Hierarchical administrative subdivision codes)"@nah ;
+                                   dct:publisher ?HASCPublisher .
+
   emergelModules:HNDepartmentsSENCodeList a emergelModules:Country;
                                    rdfs:label "SEN (National statistics system) codes for the departments of Honduras"@en ;
                                    skos:prefLabel "SEN (National statistics system) codes for the departments of Honduras"@en ;
@@ -91,6 +106,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:HNDepartmentsList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
                   emergel:hasCode ?SENCodeResource ;
                   skos:broader ?ISOResource .
   
@@ -106,6 +122,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:HNDepartmentsFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:HNDepartmentsHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?SENCodeResource a skos:Concept;
