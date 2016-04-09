@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?note_en,?note_bs,?note_hr,?note_mk,?note_sh,?note_sl,?note_sr,?note_sr_alt,?bs,?bsarab,?hr,?hrglag,?mk,?sh,?sl,?sr,?alt_sr,?FIPSCode,?enlabel,?sharab] IN horizontal 
+    MATCH [?regionCode,?HASCCode,?region,?ISOCode,?note_en,?note_bs,?note_hr,?note_mk,?note_sh,?note_sl,?note_sr,?note_sr_alt,?bs,?bsarab,?hr,?hrglag,?mk,?sh,?sl,?sr,?alt_sr,?FIPSCode,?enlabel,?sharab] IN horizontal 
     
   LET ?regionResource = resource(concat("BA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("BA_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("BA_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
       LET ?shCountryLabel = setLangTag("Bosna i Hercegovina", "sh")
@@ -45,6 +46,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?note_shLangLabel = setLangTag(?note_sh, "sh")
   LET ?note_srLangLabel = setLangTag(?note_sr, "sr")
   LET ?note_sr_altLangLabel = setLangTag(?note_sr_alt, "sr-Latn")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
     
 
 CONSTRUCT {
@@ -75,13 +80,56 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the territorial entities of Bosnia and Herzegovina" ;
                                    skos:prefLabel "ISO codes for the territorial entities of Bosnia and Herzegovina" ;
                                    rdfs:label "ISO codes for the territorial entities of Bosnia and Herzegovina"@en ;
-                                   skos:prefLabel "ISO codes for the territorial entities of Bosnia and Herzegovina"@en .
+                                   skos:prefLabel "ISO codes for the territorial entities of Bosnia and Herzegovina"@en ;
+                                   rdfs:label "Kodovi ISO 3166-2:BA - Upravna podjela Bosne i Hercegovine"@hr ;
+                                   skos:prefLabel "Kodovi ISO 3166-2:BA - Upravna podjela Bosne i Hercegovine"@hr ;
+                                   rdfs:label "Kodovi ISO 3166-2:BA - Upravna podjela Bosne i Hercegovine"@bs ;
+                                   skos:prefLabel "Kodovi ISO 3166-2:BA - Upravna podjela Bosne i Hercegovine"@bs ;
+                                   rdfs:label "Kodovi ISO 3166-2:BA - Upravna podjela Bosne i Hercegovine"@sh ;
+                                   skos:prefLabel "Kodovi ISO 3166-2:BA - Upravna podjela Bosne i Hercegovine"@sh ;
+                                   rdfs:label "Кодови ИСО/ISO 3166-2:BA - Управна подела Босне и Херцеговине"@sr ;
+                                   skos:prefLabel "Кодови ИСО/ISO 3166-2:BA - Управна подела Босне и Херцеговине"@sr ;
+                                   rdfs:label "Кодови ИСО/ISO 3166-2:BA - Управна подјела Босне и Херцеговине"@bs-Cyrl ;
+                                   skos:prefLabel "Кодови ИСО/ISO 3166-2:BA - Управна подјела Босне и Херцеговине"@bs-Cyrl ;
+                                   rdfs:label "Кодови ИСО/ISO 3166-2:BA - Управна подјела Босне и Херцеговине"@sh-Cyrl ;
+                                   skos:prefLabel "Кодови ИСО/ISO 3166-2:BA - Управна подјела Босне и Херцеговине"@sh-Cyrl ;
+                                   dct:publisher ?ISOPublisher .
 
-   emergelModules:BAEntityFIPSCodeList a emergelModules:Country;
+  emergelModules:BAEntityFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the territorial entities of Bosnia and Herzegovina"@en ;
                                    skos:prefLabel "FIPS codes for the territorial entities of Bosnia and Herzegovina"@en ;
                                    rdfs:label "Codes FIPS des entités de la Bosnie"@fr ;
-                                   skos:prefLabel "Codes FIPS des entités de la Bosnie"@fr .                                  
+                                   skos:prefLabel "Codes FIPS des entités de la Bosnie"@fr ;
+                                   rdfs:label "Kodovi FIPS - Upravna podjela Bosne i Hercegovine"@hr ;
+                                   skos:prefLabel "Kodovi FIPS - Upravna podjela Bosne i Hercegovine"@hr ;
+                                   rdfs:label "Kodovi FIPS - Upravna podjela Bosne i Hercegovine"@bs ;
+                                   skos:prefLabel "Kodovi FIPS - Upravna podjela Bosne i Hercegovine"@bs ;
+                                   rdfs:label "Kodovi FIPS - Upravna podjela Bosne i Hercegovine"@sh ;
+                                   skos:prefLabel "Kodovi FIPS - Upravna podjela Bosne i Hercegovine"@sh ;
+                                   rdfs:label "Кодови ФИПС/FIPS - Управна подела Босне и Херцеговине"@sr ;
+                                   skos:prefLabel "Кодови ФИПС/FIPS - Управна подела Босне и Херцеговине"@sr ;
+                                   rdfs:label "Кодови ФИПС/FIPS - Управна подјела Босне и Херцеговине"@bs-Cyrl ;
+                                   skos:prefLabel "Кодови ФИПС/FIPS - Управна подјела Босне и Херцеговине"@bs-Cyrl ;
+                                   rdfs:label "Кодови ФИПС/FIPS - Управна подјела Босне и Херцеговине"@sh-Cyrl ;
+                                   skos:prefLabel "Кодови ФИПС/FIPS - Управна подјела Босне и Херцеговине"@sh-Cyrl ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:BAEntityHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the territorial entities of Bosnia and Herzegovina" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the territorial entities of Bosnia and Herzegovina" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the territorial entities of Bosnia and Herzegovina"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the territorial entities of Bosnia and Herzegovina"@en ;
+                                   rdfs:label "Kodovi HASC (Hierarchical administrative subdivision codes) - Upravna podjela Bosne i Hercegovine"@hr ;
+                                   skos:prefLabel "Kodovi HASC (Hierarchical administrative subdivision codes) - Upravna podjela Bosne i Hercegovine"@hr ;
+                                   rdfs:label "Kodovi HASC (Hierarchical administrative subdivision codes) - Upravna podjela Bosne i Hercegovine"@bs ;
+                                   skos:prefLabel "Kodovi HASC (Hierarchical administrative subdivision codes) - Upravna podjela Bosne i Hercegovine"@bs ;
+                                   rdfs:label "Кодови ХАСЦ/HASC (Hierarchical administrative subdivision codes) - Upravna podjela Bosne i Hercegovine"@sr ;
+                                   skos:prefLabel "Кодови ХАСЦ/HASC (Hierarchical administrative subdivision codes) - Upravna podjela Bosne i Hercegovine"@sr ;
+                                   rdfs:label "Кодови ХАСЦ/HASC (Hierarchical administrative subdivision codes) - Upravna podjela Bosne i Hercegovine"@sh-Cyrl ;
+                                   skos:prefLabel "Кодови ХАСЦ/HASC (Hierarchical administrative subdivision codes) - Upravna podjela Bosne i Hercegovine"@sh-Cyrl ;
+                                   rdfs:label "Кодови ХАСЦ/HASC (Hierarchical administrative subdivision codes) - Upravna podjela Bosne i Hercegovine"@bs-Cyrl ;
+                                   skos:prefLabel "Кодови ХАСЦ/HASC (Hierarchical administrative subdivision codes) - Upravna podjela Bosne i Hercegovine"@bs-Cyrl ;
+                                   dct:publisher ?HASCPublisher .                              
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -108,6 +156,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:BAEntityList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;
@@ -128,5 +177,11 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:BAEntityFIPSCodeList;
-                  emergel:codeOf ?regionResource .                 
+                  emergel:codeOf ?regionResource .
+
+   ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:BAEntityHASCCodeList;
+                  emergel:codeOf ?regionResource .               
 }
