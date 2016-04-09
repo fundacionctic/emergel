@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?nute1,?nute2,?ISOCode,?region,?en,?esalt,?qu,?ay,?gn,?pt,?Note,?esnote,?gnnote,?aynote,?qunote,?ptnote] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?HASCCode,?nute1,?nute2,?ISOCode,?region,?en,?esalt,?qu,?ay,?gn,?pt,?Note,?esnote,?gnnote,?aynote,?qunote,?ptnote] IN horizontal 
     
   LET ?regionResource = resource(concat("BO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("BO_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("BO_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
           /*name of the country in local languages*/
     LET ?ayCountryLabel = setLangTag("Wuliwya", "ay")
@@ -42,6 +43,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?CANPublisher = resource("STANDARDIZATION_ORGANIZATION_CAN",emergelModules)
 
 CONSTRUCT {
@@ -96,6 +98,23 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS - Suyukuna (Buliwya)"@qu ;
                                    dct:publisher ?FIPSPublisher .
 
+  emergelModules:BODepartmentHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Bolivia" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Bolivia" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Bolivia"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Bolivia"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) dos departamentos da Bolívia"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) dos departamentos da Bolívia"@pt ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de los departamentos de Bolivia"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de los departamentos de Bolivia"@es ;
+                                   rdfs:label "HASC (Hierarchical administrative subdivision codes) - Jach'a suyunaka (Wuliwya)"@ay ;
+                                   skos:prefLabel "HASC (Hierarchical administrative subdivision codes) - Jach'a suyunaka (Wuliwya)"@ay ;
+                                   rdfs:label "HASC (Hierarchical administrative subdivision codes) - Volívia Tetãmininguéra"@gn ;
+                                   skos:prefLabel "HASC (Hierarchical administrative subdivision codes) - Volívia Tetãmininguéra"@gn ;
+                                   rdfs:label "HASC (Hierarchical administrative subdivision codes) - Suyukuna (Buliwya)"@qu ;
+                                   skos:prefLabel "HASC (Hierarchical administrative subdivision codes) - Suyukuna (Buliwya)"@qu ;
+                                   dct:publisher ?HASCPublisher .
+
   emergelModules:NUTE1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 1 codes"@en ;
                                    skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 1 codes"@en ;
@@ -131,6 +150,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:BODepartmentList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
                   emergel:hasCode ?nute2Res ;
                   skos:broader ?ISOResource .
   
@@ -160,5 +180,11 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:BODepartmentFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:BODepartmentHASCCodeList;
                   emergel:codeOf ?regionResource .
 }
