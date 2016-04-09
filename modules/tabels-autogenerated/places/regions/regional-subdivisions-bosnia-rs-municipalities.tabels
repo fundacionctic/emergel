@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?AZSCode,?region,?bscyrl,?hr,?sralt,?sr,?sh,?mk,?sl,?regionSupCode,?ISOCode,?en,?LOCode] IN horizontal 
+    MATCH [?AZSCode,?region,?bscyrl,?hr,?sralt,?sr,?sh,?mk,?sl,?regionSupCode,?ISOCode,?en,?LOCode,?HASCCode] IN horizontal 
     
   LET ?regionResource = resource(concat("BA_DIVISION_LEVEL_2_",replace(?AZSCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BA_DIVISION_LEVEL_2_ISO_CODE_",replace(?AZSCode,"-","_")),emergelModules)
@@ -34,6 +34,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 {
 WHEN not matches(?LOCode,"") DO
 LET ?regionLOCodeResource = resource(concat("BA_PLACE_LOCODE_",replace(?LOCode," ","_")),emergelModules)
+;
+WHEN not matches(?HASCCode,"") DO
+LET ?regionHASCCodeResource = resource(concat("BA_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode," ","_")),emergelModules)
 }
 
 CONSTRUCT {
@@ -184,4 +187,15 @@ CONSTRUCT {
                   emergel:codeOf ?regionResource .
 
 ?regionResource emergel:hasCode ?regionLOCodeResource .
+}
+
+CONSTRUCT {
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:BAPlacesHASCCodeList;
+                  skos:inScheme emergelModules:BAPlacesRSRHASCCodeList;
+                  emergel:codeOf ?regionResource .
+
+?regionResource emergel:hasCode ?regionHASCCodeResource .
 }
