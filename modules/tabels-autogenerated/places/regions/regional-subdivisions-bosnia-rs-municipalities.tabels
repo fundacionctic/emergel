@@ -30,6 +30,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?bscyrlLangLabel = setLangTag(?bscyrl, "bs-Cyrl")
 
   LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?AZSPublisher = resource("STANDARDIZATION_ORGANIZATION_AZS",emergelModules)
     
 {
 WHEN not matches(?LOCode,"") DO
@@ -97,7 +99,8 @@ CONSTRUCT {
                                    rdfs:label "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Bosne Hercegovine"@sh ;
                                    skos:prefLabel "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Bosne Hercegovine"@sh ;
                                    rdfs:label "Кодови АЗФ (Агенција за статистику): Опћине/општине и градови Босне Херцеговине"@sr ;
-                                   skos:prefLabel "Кодови АЗФ (Агенција за статистику): Опћине/општине и градови Босне Херцеговине"@sr .
+                                   skos:prefLabel "Кодови АЗФ (Агенција за статистику): Опћине/општине и градови Босне Херцеговине"@sr ;
+                                   dct:publisher ?AZSPublisher .
 
   emergelModules:BARSRMunicipalityAZSCodeList a emergelModules:Country;
                                    rdfs:label "AZS (Agencija za statistiku) codes for the municipalities of the Republika Srpska" ;
@@ -111,7 +114,8 @@ CONSTRUCT {
                                    rdfs:label "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Republike Srpske"@sh ;
                                    skos:prefLabel "Kodovi AZS (Agencija za statistiku): Općine/opštine i gradovi Republike Srpske"@sh ;
                                    rdfs:label "Кодови АЗФ (Агенција за статистику): Опћине/општине и градови Републике Српске"@sr ;
-                                   skos:prefLabel "Кодови АЗФ (Агенција за статистику): Опћине/општине и градови Републике Српске"@sr .
+                                   skos:prefLabel "Кодови АЗФ (Агенција за статистику): Опћине/општине и градови Републике Српске"@sr ;
+                                   dct:publisher ?AZSPublisher .
 
   emergelModules:BAPlacesLOCodeList a emergelModules:Country;
                                    rdfs:label "UN/LOCODEs for towns and municipalities of Bosnia and Hercegovina" ;
@@ -146,6 +150,40 @@ CONSTRUCT {
                                    rdfs:label "Кодови УН/ЛОЦОДЕ (UN/LOCODE) - Опћине/општине и градови Републике Српске"@sr ;
                                    skos:prefLabel "Кодови УН/ЛОЦОДЕ (UN/LOCODE) - Опћине/општине и градови Републике Српске"@sr ;
                                    dct:publisher ?UNPublisher .
+
+  emergelModules:BAMunicipalityHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for towns and municipalities of Bosnia and Hercegovina" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for towns and municipalities of Bosnia and Hercegovina" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for towns and municipalities of Bosnia and Hercegovina"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for towns and municipalities of Bosnia and Hercegovina"@en ;
+                                   rdfs:label "Kodovi HASC - Općine/opštine i gradovi Bosne Hercegovine"@sh ;
+                                   skos:prefLabel "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Bosne Hercegovine"@sh ;
+                                   rdfs:label "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Bosne Hercegovine"@bs ;
+                                   skos:prefLabel "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Bosne Hercegovine"@bs ;
+                                   rdfs:label "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Bosne Hercegovine"@hr ;
+                                   skos:prefLabel "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Bosne Hercegovine"@hr ;
+                                   rdfs:label "Кодови ХАСЦ/HASC (Hierarchical administrative subdivision codes) - Опћине/општине и градови Босне Херцеговине"@bs-Cyrl ;
+                                   skos:prefLabel "Кодови ХАСЦ/HASC (Hierarchical administrative subdivision codes) - Опћине/општине и градови Босне Херцеговине"@bs-Cyrl ;
+                                   rdfs:label "Кодови ХАСЦ/HASC (Hierarchical administrative subdivision codes) - Опћине/општине и градови Босне Херцеговине"@sr ;
+                                   skos:prefLabel "Кодови ХАСЦ/HASC (Hierarchical administrative subdivision codes) - Опћине/општине и градови Босне Херцеговине"@sr ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:BAMunicipalityRSRHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for towns and municipalities of the Republika Srpska" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for towns and municipalities of the Republika Srpska" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for towns and municipalities of the Republika Srpska"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for towns and municipalities of the Republika Srpska"@en ;
+                                   rdfs:label "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Republike Srpske"@sh ;
+                                   skos:prefLabel "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Republike Srpske"@sh ;
+                                   rdfs:label "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Republike Srpske"@bs ;
+                                   skos:prefLabel "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Republike Srpske"@bs ;
+                                   rdfs:label "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Republike Srpske"@hr ;
+                                   skos:prefLabel "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Republike Srpske"@hr ;
+                                   rdfs:label "Кодови ХАСЦ/HASC (Hierarchical administrative subdivision codes) - Опћине/општине и градови Републике Српске"@bs-Cyrl ;
+                                   skos:prefLabel "Кодови ХАСЦ/HASC (Hierarchical administrative subdivision codes) - Опћине/општине и градови Републике Српске"@bs-Cyrl ;
+                                   rdfs:label "Кодови ХАСЦ/HASC (Hierarchical administrative subdivision codes) - Опћине/општине и градови Републике Српске"@sr ;
+                                   skos:prefLabel "Кодови ХАСЦ/HASC (Hierarchical administrative subdivision codes) - Опћине/општине и градови Републике Српске"@sr ;
+                                   dct:publisher ?HASCPublisher .
                                
 }
 
@@ -193,8 +231,8 @@ CONSTRUCT {
   ?regionHASCCodeResource a skos:Concept;
                   rdfs:label ?HASCCode ;
                   skos:prefLabel ?HASCCode ; 
-                  skos:inScheme emergelModules:BAPlacesHASCCodeList;
-                  skos:inScheme emergelModules:BAPlacesRSRHASCCodeList;
+                  skos:inScheme emergelModules:BAMunicipalityHASCCodeList;
+                  skos:inScheme emergelModules:BAMunicipalityRSRHASCCodeList;
                   emergel:codeOf ?regionResource .
 
 ?regionResource emergel:hasCode ?regionHASCCodeResource .
