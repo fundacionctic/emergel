@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?FIPSCode, ?regionCode, ?hasc, ?ISOCode, ?region, ?ar, ?fa, ?en, ?enalt, ?ku, ?kualt, ?ckb, ?arc, ?syc, ?enalt1, ?enalt2] IN horizontal 
+    MATCH [?FIPSCode, ?regionCode, ?HASCCode, ?ISOCode, ?region, ?ar, ?fa, ?en, ?enalt, ?ku, ?kualt, ?ckb, ?arc, ?syc, ?enalt1, ?enalt2] IN horizontal 
     
   LET ?regionResource = resource(concat("IQ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IQ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("IQ_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("IQ_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   /*name of the country in local languages*/
   LET ?arcCountryLabel = setLangTag("ܥܝܪܐܩ", "arc")
@@ -33,6 +34,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ckbLangLabel = setLangTag(?ckb, "ckb")
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
 {
 WHEN not matches(?arc,"") do
@@ -93,6 +95,16 @@ CONSTRUCT {
                                    skos:prefLabel "کد FIPS - محافظات العراق"@ar ;
                                    dct:publisher ?FIPSPublisher .
 
+   emergelModules:IQProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Iraq" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Iraq" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Iraq"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Iraq"@en ;
+                                   rdfs:label "کد HASC - استان‌های عراق"@fa ;
+                                   skos:prefLabel "کد HASC - استان‌های عراق"@fa ;
+                                   rdfs:label "کد HASC - محافظات العراق"@ar ;
+                                   skos:prefLabel "کد HASC - محافظات العراق"@ar ;
+                                   dct:publisher ?HASCPublisher .
 }
 
 CONSTRUCT {
@@ -109,6 +121,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:IQProvinceList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   skos:broader ?ISOResource .
 
   
@@ -127,6 +140,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:IQProvinceFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:IQProvinceHASCCodeList;
                   emergel:codeOf ?regionResource .
 }
 
