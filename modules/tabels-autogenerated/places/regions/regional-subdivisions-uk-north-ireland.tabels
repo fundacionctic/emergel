@@ -13,11 +13,12 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-  MATCH [?provinceCode,?ONSCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?province,?enalt,?ga,?sco,?note_en,?regionCode,?ISOCode] IN horizontal 
+  MATCH [?provinceCode,?ONSCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?HASCCode,?province,?enalt,?ga,?sco,?note_en,?regionCode,?ISOCode] IN horizontal 
 
   LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceONSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ONS_CODE_",replace(?ONSCode,"-","_")),emergelModules)
+  LET ?provinceHASCCodeResource = resource(concat("GB_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_GB_",replace(?regionCode,"-","_")),emergelModules)
   LET ?provincePCAREACodeResource = resource(concat("GB_POSTCODE_AREA_",replace(?PCAREACode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
@@ -74,6 +75,12 @@ CONSTRUCT {
   emergelModules:GB_NIRProvinceONSCodeList a emergelModules:Country;
                                    rdfs:label "ONS (United Kingdom's Office for National Statistics) codes for the district council areas of Northern Ireland"@en ;
                                    skos:prefLabel "ONS (United Kingdom's Office for National Statistics) codes for the district council areas of Northern Ireland"@en .
+
+  emergelModules:GB_NIRProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the district council areas of Northern Ireland" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the district council areas of Northern Ireland" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the district council areas of Northern Ireland"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the district council areas of Northern Ireland"@en .
 }
 
 CONSTRUCT {
@@ -86,6 +93,7 @@ CONSTRUCT {
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?provinceONSCodeResource ;
                   emergel:hasCode ?provincePCAREACodeResource ;
+                  emergel:hasCode ?provinceHASCCodeResource ;
                   skos:broader ?regionResource .
 
   ?provinceCodeResource a skos:Concept;
@@ -98,6 +106,12 @@ CONSTRUCT {
                   rdfs:label ?ONSCode ;
                   skos:prefLabel ?ONSCode ; 
                   skos:inScheme emergelModules:GB_NIRProvinceONSCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:GB_NIRProvinceHASCCodeList;
                   emergel:codeOf ?provinceResource .
 
   ?provincePCAREACodeResource a skos:Concept;
