@@ -12,10 +12,10 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?province,?hasc,?nute2,?nute3,?regionCode,?enlabel,?esalt,?aylabel,?qulabel] IN horizontal 
+    MATCH [?province,?HASCCode,?nute2,?nute3,?regionCode,?enlabel,?esalt,?aylabel,?qulabel] IN horizontal 
 
   LET ?provinceResource = resource(concat("BO_DIVISION_LEVEL_2_BO_",replace(?nute3,"[^a-zA-Z0-9]","")),emergelModules)
-  
+  LET ?provinceResource = resource(concat("BO_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?regionResource = resource(concat("BO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
 
   LET ?esLabel = setLangTag(?province, "es")
@@ -27,6 +27,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nute2Res = resource(concat("NUTE2_CODE_LIST_",?nute2), emergelModules)
   LET ?nute3Res = resource(concat("NUTE3_CODE_LIST_",?nute3), emergelModules)
   LET ?CANPublisher = resource("STANDARDIZATION_ORGANIZATION_CAN",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
 
 CONSTRUCT {
@@ -53,7 +54,18 @@ CONSTRUCT {
                                    skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 3 codes"@en ;
                                    rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 3"@es ;
                                    skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 3"@es ;
-                                   dct:publisher ?CANPublisher .      
+                                   dct:publisher ?CANPublisher .
+
+  emergelModules:BOProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "HASC (Hierarchical administrative subdivision codes) codes for the provinces of Bolivia"@en ;
+                                   skos:prefLabel "HASC (Hierarchical administrative subdivision codes) codes for the provinces of Bolivia"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de las provincias de Bolivia"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de las provincias de Bolivia"@es ;
+                                   rdfs:label "Codis HASC (Hierarchical administrative subdivision codes) de les províncies de Bolívia"@ca ;
+                                   skos:prefLabel "Codis HASC (Hierarchical administrative subdivision codes) de les províncies de Bolívia"@ca ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) das províncias da Bolívia"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) das províncias da Bolívia"@pt ;
+                                   dct:publisher ?HASCPublisher .      
 }
 
 CONSTRUCT {
@@ -67,6 +79,7 @@ CONSTRUCT {
                   skos:prefLabel ?quLangLabel ;
                   skos:inScheme emergelModules:BOProvincesList;
                   emergel:hasCode ?nute3Res ;
+                  emergel:hasCode ?provinceHASCCodeResource ;
                   skos:broader ?regionResource .
 
   ?regionResource skos:narrower ?provinceResource .
@@ -82,4 +95,10 @@ CONSTRUCT {
            skos:prefLabel ?nute2 ; 
            skos:inScheme emergelModules:NUTE2CodeList ;
            skos:narrower ?nute3Res .
+
+  ?provinceHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:BOProvinceHASCCodeList;
+                  emergel:codeOf ?provinceResource .
 }
