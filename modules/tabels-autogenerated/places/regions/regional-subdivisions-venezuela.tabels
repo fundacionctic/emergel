@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?INEVECode,?region,?en,?esalt,?esalt1,?esalt2,?pt,?nl,?Note,?esnote,?ptnote,?nlnote,?hasc,?nute1,?nute2] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?INEVECode,?region,?en,?esalt,?esalt1,?esalt2,?pt,?nl,?Note,?esnote,?ptnote,?nlnote,?HASCCode,?nute1,?nute2] IN horizontal 
     
   LET ?regionResource = resource(concat("VE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("VE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("VE_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("VE_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
   LET ?INEVECodeResource = resource(concat("VE_DIVISION_LEVEL_1_INEVE_CODE_",?INEVECode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
@@ -37,6 +38,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?INEVEPublisher = resource("STANDARDIZATION_ORGANIZATION_INEVE",emergelModules)
   LET ?CANPublisher = resource("STANDARDIZATION_ORGANIZATION_CAN",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
 {
   WHEN not matches(?esalt1,"") DO
@@ -84,7 +86,21 @@ CONSTRUCT {
                                    skos:prefLabel "Códigos FIPS de los estados de Venezuela"@es ;
                                    rdfs:label "FIPS - Staten van Venezuela"@nl ;
                                    skos:prefLabel "FIPS - Staten van Venezuela"@nl ;
-                                   dct:publisher ?FIPSPublisher . 
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:VEStatesHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the states of Venezuela" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the states of Venezuela" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the states of Venezuela"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the states of Venezuela"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) dos estados de Venezuela"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) dos estados de Venezuela"@pt ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de los estados de Venezuela"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de los estados de Venezuela"@es ;
+                                   rdfs:label "HASC (Hierarchical administrative subdivision codes) - Staten van Venezuela"@nl ;
+                                   skos:prefLabel "HASC (Hierarchical administrative subdivision codes) - Staten van Venezuela"@nl ;
+                                   dct:publisher ?HASCPublisher . 
+
 
   emergelModules:VEStatesINEVECodeList a emergelModules:Country;
                                    rdfs:label "INE codes for the states of Venezuela" ;
@@ -127,6 +143,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:VEStatesList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
                   emergel:hasCode ?INEVECodeResource ;
                   emergel:hasCode ?nute2Res ;
                   skos:broader ?ISOResource .
@@ -155,6 +172,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:VEStatesFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:VEStatesHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?INEVECodeResource a skos:Concept;
