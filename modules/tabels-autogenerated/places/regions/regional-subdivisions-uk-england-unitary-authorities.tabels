@@ -13,13 +13,14 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?ONSCode,?GSSCode,?OSGRIDCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?province,?note_en,?regionCode,?ISOCode,?cor,?kw,?enalt] IN horizontal 
+    MATCH [?provinceCode,?ONSCode,?GSSCode,?OSGRIDCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?HASCCode,?province,?note_en,?regionCode,?ISOCode,?cor,?kw,?enalt] IN horizontal 
 
   LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_GB_",replace(?regionCode,"-","_")),emergelModules)
   LET ?provinceGSSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_GSS_CODE_",replace(?GSSCode,"-","_")),emergelModules)
   LET ?provinceONSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ONS_CODE_",replace(?ONSCode,"-","_")),emergelModules)
+  LET ?provinceHASCCodeResource = resource(concat("GB_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?provincePCAREACodeResource = resource(concat("GB_POSTCODE_AREA_",replace(?PCAREACode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     LET ?enLangLabel = setLangTag(?province, "en")
@@ -79,6 +80,12 @@ CONSTRUCT {
                                    rdfs:label "Ordnance Survey National Grid reference codes for the metropolitan districts of England"@en ;
                                    skos:prefLabel "Ordnance Survey National Grid reference codes for the metropolitan districts of England"@en .
 
+  emergelModules:GB_ENGProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the metropolitan districts of England" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the metropolitan districts of England" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the metropolitan districts of England"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the metropolitan districts of England"@en .
+
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
@@ -104,8 +111,8 @@ CONSTRUCT {
                   emergel:hasCode ?provinceGSSCodeResource ;
                   emergel:hasCode ?provinceONSCodeResource ;
                   emergel:hasCode ?provincePCAREACodeResource ;
+                  emergel:hasCode ?provinceHASCCodeResource ;
                   skos:broader ?regionResource .
-  
   
   ?regionResource skos:narrower ?provinceResource .
   
@@ -132,6 +139,12 @@ CONSTRUCT {
                   skos:prefLabel ?PCAREACode ;
                   skos:inScheme emergelModules:GBRegionPCAREACodeList;
                   skos:inScheme emergelModules:GBRegionUnitAutPCAREACodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:GB_ENGProvinceHASCCodeList;
                   emergel:codeOf ?provinceResource .
 }
 
