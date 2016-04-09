@@ -67,10 +67,6 @@ CONSTRUCT {
                                    rdfs:label "Postcode areas of the United Kingdom"@en ;
                                    skos:prefLabel "Postcode areas of the United Kingdom"@en .
 
-emergelModules:GB_ENGProvinceLonBorPostalCodeList a emergelModules:Country;                                   
-                                   rdfs:label "Postcode areas for the London boroughs"@en ;
-                                   skos:prefLabel "Postcode areas for the London boroughs"@en .
-
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
@@ -132,7 +128,6 @@ CONSTRUCT {
                   rdfs:label ?PCAREACode ;
                   skos:prefLabel ?PCAREACode ; 
                   skos:inScheme emergelModules:GBRegionPCAREACodeList;
-                  skos:inScheme emergelModules:GB_ENGProvinceLonBorPostalCodeList;
                   emergel:codeOf ?provinceResource .
 }
 

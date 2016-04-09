@@ -72,10 +72,6 @@ CONSTRUCT {
                                    rdfs:label "Postcode areas of the United Kingdom"@en ;
                                    skos:prefLabel "Postcode areas of the United Kingdom"@en .
 
-  emergelModules:GBRegionUnitAutPCAREACodeList a emergelModules:Country;
-                                   rdfs:label "Postcode areas of the unitary authorities of England"@en ;
-                                   skos:prefLabel "Postcode areas of the unitary authorities of England"@en .
-
   emergelModules:GB_ENGProvinceOSGRIDReferenceCodeList a emergelModules:Country;
                                    rdfs:label "Ordnance Survey National Grid reference codes for the metropolitan districts of England"@en ;
                                    skos:prefLabel "Ordnance Survey National Grid reference codes for the metropolitan districts of England"@en .
@@ -138,7 +134,6 @@ CONSTRUCT {
                   rdfs:label ?PCAREACode ;
                   skos:prefLabel ?PCAREACode ;
                   skos:inScheme emergelModules:GBRegionPCAREACodeList;
-                  skos:inScheme emergelModules:GBRegionUnitAutPCAREACodeList;
                   emergel:codeOf ?provinceResource .
 
   ?provinceHASCCodeResource a skos:Concept;
