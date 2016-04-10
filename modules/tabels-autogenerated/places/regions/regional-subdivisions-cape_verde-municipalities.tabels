@@ -12,11 +12,13 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?province,?regionCode,?ISOCode,?kealabel,?FIPSCode,?en] IN horizontal 
+    MATCH [?provinceCode,?CGNCVCode,?HASCCode,?province,?regionCode,?ISOCode,?kealabel,?FIPSCode,?en] IN horizontal 
     
   LET ?provinceResource = resource(concat("CV_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("CV_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("CV_DIVISION_LEVEL_2_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?CGNCVCodeResource = resource(concat("CV_DIVISION_LEVEL_2_CGNCV_CODE_",?CGNCVCode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("CV_DIVISION_LEVEL_2_HASC_CODE_",?HASCCode),emergelModules)
   LET ?regionResource = resource(concat("CV_DIVISION_LEVEL_1_CV_",replace(?regionCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?ptLabel = setLangTag(?province, "pt")
@@ -24,6 +26,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLabel = setLangTag(?en, "en")
 
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?CGNCVPublisher = resource("STANDARDIZATION_ORGANIZATION_INECV",emergelModules)
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
     
 
@@ -46,6 +50,8 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the municipalities of Cabo Verde"@en ;
                                    rdfs:label "Códigos ISO dos concelhos de Cabo Verde"@pt ;
                                    skos:prefLabel "Códigos ISO dos concelhos de Cabo Verde"@pt ;
+                                   rdfs:label "Kódigos ISO di Koncelhos di Kau Verdi"@kea ;
+                                   skos:prefLabel "Kódigos ISO di Koncelhos di Kau Verdi"@kea ;
                                    dct:publisher ?ISOPublisher .
 
   emergelModules:CVMunicipalityFIPSCodeList a emergelModules:Country;
@@ -55,8 +61,33 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the municipalities of Cabo Verde"@en ;
                                    rdfs:label "Códigos FIPS dos concelhos de Cabo Verde"@pt ;
                                    skos:prefLabel "Códigos FIPS dos concelhos de Cabo Verde"@pt ;
+                                   rdfs:label "Kódigos FIPS di Koncelhos di Kau Verdi"@kea ;
+                                   skos:prefLabel "Kódigos FIPS di Koncelhos di Kau Verdi"@kea ;
                                    dct:publisher ?FIPSPublisher .
+
+  emergelModules:CVMunicipalityHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities of Cabo Verde" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the municipalities of Cabo Verde" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities of Cabo Verde"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the municipalities of Cabo Verde"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) dos concelhos de Cabo Verde"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) dos concelhos de Cabo Verde"@pt ;
+                                   rdfs:label "Kódigos HASC (Hierarchical administrative subdivision codes) di Koncelhos di Kau Verdi"@kea ;
+                                   skos:prefLabel "Kódigos HASC (Hierarchical administrative subdivision codes) di Koncelhos di Kau Verdi"@kea ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:CVMunicipalityCGNCVCodeList a emergelModules:Country;
+                                   rdfs:label "CGN-CV (Código Geográfico Nacional de Cabo Verde) codes for the municipalities of Cabo Verde" ;
+                                   skos:prefLabel "CGN-CV (Código Geográfico Nacional de Cabo Verde) codes for the municipalities of Cabo Verde" ;
+                                   rdfs:label "CGN-CV (Código Geográfico Nacional de Cabo Verde) codes for the municipalities of Cabo Verde"@en ;
+                                   skos:prefLabel "CGN-CV (Código Geográfico Nacional de Cabo Verde) codes for the municipalities of Cabo Verde"@en ;
+                                   rdfs:label "Código Geográfico Nacional de Cabo Verde (CGN-CV) dos concelhos de Cabo Verde"@pt ;
+                                   skos:prefLabel "Código Geográfico Nacional de Cabo Verde (CGN-CV) dos concelhos de Cabo Verde"@pt ;
+                                   rdfs:label "Kódigo Geográfico Nacional di Kau Verdi (CGN-CV) di Koncelhos"@kea ;
+                                   skos:prefLabel "Kódigo Geográfico Nacional di Kau Verdi (CGN-CV) di Koncelhos"@kea ;
+                                   dct:publisher ?CGNCVPublisher .
 }
+
 CONSTRUCT {
   ?provinceResource a skos:Concept;
                   rdfs:label ?province ;
@@ -67,6 +98,8 @@ CONSTRUCT {
                   skos:inScheme emergelModules:CVMunicipalityList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
+                  emergel:hasCode ?CGNCVCodeResource ;
                   skos:broader ?regionResource .
                   //skos:broader ?ISOResource .
   
@@ -83,5 +116,17 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:CVMunicipalityFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:CVMunicipalityHASCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?CGNCVCodeResource a skos:Concept;
+                  rdfs:label ?CGNCVCode ;
+                  skos:prefLabel ?CGNCVCode ; 
+                  skos:inScheme emergelModules:CVMunicipalityCGNCVCodeList;
                   emergel:codeOf ?regionResource .
 }
