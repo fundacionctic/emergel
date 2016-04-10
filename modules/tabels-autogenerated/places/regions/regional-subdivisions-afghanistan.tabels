@@ -12,17 +12,19 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-MATCH [?region,?regionCode,?ISOCode,?FIPSCode,?MINCode,?CSOCode,?PCCode,?hasc,?enalt1label,?enalt2label,?falabel,?prslabel,?urlabel,?pslabel,?tglabel,?tgaltlabel,?zhlabel,?rulabel,?uzlatlabel,?uzlabel,?arlabel] IN horizontal 
+MATCH [?region,?regionCode,?ISOCode,?FIPSCode,?MINCode,?CSOCode,?PCCode,?HASCCode,?enalt1label,?enalt2label,?falabel,?prslabel,?urlabel,?pslabel,?tglabel,?tgaltlabel,?zhlabel,?rulabel,?uzlatlabel,?uzlabel,?arlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("AF_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AF_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("AF_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("AF_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?regionCSOCodeResource = resource(concat("AF_DIVISION_LEVEL_1_CSO_CODE_",replace(?CSOCode,"-","_")),emergelModules)
   LET ?regionPCCodeResource = resource(concat("AF_DIVISION_LEVEL_1_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules)
   LET ?regionMINCodeResource = resource(concat("AF_DIVISION_LEVEL_1_MINISTRY_CODE_",replace(?MINCode,"-","_")),emergelModules)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
         LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
@@ -96,6 +98,17 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS کدها"@fa ;
                                    dct:publisher ?FIPSPublisher .
 
+  emergelModules:AFRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Afghanistan" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Afghanistan" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Afghanistan"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Afghanistan"@en ;
+                                   rdfs:label "Геокоды Афганистана HASC (Hierarchical administrative subdivision codes)"@ru ;
+                                   skos:prefLabel "Геокоды Афганистана HASC (Hierarchical administrative subdivision codes)"@ru ;
+                                   rdfs:label "HASC کدها"@fa ;
+                                   skos:prefLabel "HASC کدها"@fa ;
+                                   dct:publisher ?HASCPublisher .
+
   emergelModules:AFRegionPCCodeList a emergelModules:Country;
                                    rdfs:label "Postal codes for the provinces of Afghanistan" ;
                                    skos:prefLabel "Postal codes for the provinces of Afghanistan" ;
@@ -142,6 +155,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:AFRegionList ;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   emergel:hasCode ?regionPCCodeResource ;
                   emergel:hasCode ?regionMINCodeResource ;
                   emergel:hasCode ?regionCSOCodeResource ;
@@ -164,6 +178,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:AFRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:AFRegionHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionPCCodeResource a skos:Concept;
