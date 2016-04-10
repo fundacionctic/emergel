@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?INEGICode,?region,?altLabel,?mmcLabel,?nahlabel,?nahAltLabel,?otoLabel,?puaLabel,?tzhLabel,?tzoLabel,?yuaLabel,?zapLabel,?note,?noteEn,?noteNah,?FIPSCountry,?FIPS,?ABBRECode,?en,?enalt] IN horizontal 
+    MATCH [?regionCode,?INEGICode,?HASCCode,?region,?altLabel,?mmcLabel,?nahlabel,?nahAltLabel,?otoLabel,?puaLabel,?tzhLabel,?tzoLabel,?yuaLabel,?zapLabel,?note,?noteEn,?noteNah,?FIPSCountry,?FIPS,?ABBRECode,?en,?enalt] IN horizontal 
     
   LET ?regionResource = resource(concat("MX_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MX_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("MX_DIVISION_LEVEL_1_FIPS_CODE_",?FIPS),emergelModules)
+  LET ?HASCCodeResource = resource(concat("MX_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
   LET ?INEGICodeResource = resource(concat("MX_DIVISION_LEVEL_1_INEGI_CODE_",?INEGICode),emergelModules)
   LET ?ABBRECodeResource = resource(concat("MX_DIVISION_LEVEL_1_ABBREVIATION_CODE_",?ABBRECode),emergelModules)
   //LET ?FIPSCountryResource = resource(concat("FIPS_COUNTRY_CODE_",?FIPSCountry),emergelModules)
@@ -37,6 +38,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?NoteLabel = setLangTag(?note,"es")
   LET ?NoteEnLabel = setLangTag(?noteEn,"en")
   LET ?NoteNahLabel = setLangTag(?noteNah,"nah")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?INEGIPublisher = resource("STANDARDIZATION_ORGANIZATION_INEGI",emergelModules)
 
 { WHEN not matches(?mmcLabel,"") DO
     LET ?mmcLangLabel = setLangTag(?mmcLabel, "mmc")
@@ -79,7 +85,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the states of Mexico" ;
                                    skos:prefLabel "ISO codes for the states of Mexico" ;
                                    rdfs:label "Códigos ISO de los estados de México"@es ;
-                                   skos:prefLabel "Códigos ISO de los estados de México"@es .
+                                   skos:prefLabel "Códigos ISO de los estados de México"@es ;
+                                   dct:publisher ?ISOPublisher .
   
   emergelModules:MXStatesFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the states of Mexico"@en ;
@@ -87,7 +94,17 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the states of Mexico" ;
                                    skos:prefLabel "FIPS codes for the states of Mexico" ;
                                    rdfs:label "Códigos FIPS de los estados de México"@es ;
-                                   skos:prefLabel "Códigos FIPS de los estados de México"@es .
+                                   skos:prefLabel "Códigos FIPS de los estados de México"@es ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:MXStatesHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the states of Mexico"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the states of Mexico"@en ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the states of Mexico" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the states of Mexico" ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de los estados de México"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de los estados de México"@es ;
+                                   dct:publisher ?HASCPublisher .
 
   emergelModules:MXStatesINEGICodeList a emergelModules:Country;
                                    rdfs:label "INEGI codes for the states of Mexico"@en ;
@@ -95,7 +112,8 @@ CONSTRUCT {
                                    rdfs:label "INEGI codes for the states of Mexico" ;
                                    skos:prefLabel "INEGI codes for the states of Mexico" ;
                                    rdfs:label "Códigos INEGI de los estados de México"@es ;
-                                   skos:prefLabel "Códigos INEGI de los estados de México"@es .
+                                   skos:prefLabel "Códigos INEGI de los estados de México"@es ;
+                                   dct:publisher ?INEGIPublisher .
 
   emergelModules:MXStatesABBRECodeList a emergelModules:Country;
                                    rdfs:label "Abbreviations for the states of Mexico"@en ;
@@ -146,6 +164,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:MXStatesList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
                   emergel:hasCode ?INEGICodeResource ;
                   emergel:hasCode ?ABBRECodeResource ;
                   skos:broader ?ISOResource .
@@ -166,6 +185,12 @@ CONSTRUCT {
                   rdfs:label ?FIPS ;
                   skos:prefLabel ?FIPS ; 
                   skos:inScheme emergelModules:MXStatesFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:MXStatesHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?INEGICodeResource a skos:Concept;

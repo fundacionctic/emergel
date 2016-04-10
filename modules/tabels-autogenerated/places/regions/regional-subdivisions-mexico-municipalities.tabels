@@ -12,15 +12,19 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?municipality,?regionCode,?INEGIregionCode,?INEGICode,?hasc1,?hasc2,?en] IN horizontal 
+    MATCH [?municipality,?regionCode,?INEGIregionCode,?INEGICode,?hasc1,?HASCCode,?en] IN horizontal 
     
   LET ?municipalityResource = resource(concat("MX_DIVISION_LEVEL_2_",replace(?INEGICode,"-","_")),emergelModules)
   LET ?INEGICodeResource = resource(concat("MX_DIVISION_LEVEL_2_INEGI_CODE_",?INEGICode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("MX_DIVISION_LEVEL_2_HASC_CODE_",?HASCCode),emergelModules)
 
   LET ?regionResource = resource(concat("MX_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
 
   LET ?esLabel = setLangTag(?municipality, "es")
   LET ?enLabel = setLangTag(?en, "en")
+
+  LET ?INEGIPublisher = resource("STANDARDIZATION_ORGANIZATION_INEGI",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
 CONSTRUCT {
   
@@ -40,7 +44,18 @@ CONSTRUCT {
                                    rdfs:label "INEGI codes for the municipalities of Mexico" ;
                                    skos:prefLabel "INEGI codes for the municipalities of Mexico" ;
                                    rdfs:label "Códigos INEGI de los municipios de México"@es ;
-                                   skos:prefLabel "Códigos INEGI de los municipios de México"@es .
+                                   skos:prefLabel "Códigos INEGI de los municipios de México"@es ;
+                                   dct:publisher ?INEGIPublisher .
+
+  emergelModules:MXMunicipalityHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities of Mexico"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the municipalities of Mexico"@en ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities of Mexico" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the municipalities of Mexico" ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de los municipios de México"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de los municipios de México"@es ;
+                                   dct:publisher ?HASCPublisher .
+
 }
 
 
@@ -51,6 +66,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:inScheme emergelModules:MXMunicipalityList;
                   emergel:hasCode ?INEGICodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
                   skos:broader ?regionResource .
   
   ?regionResource skos:narrower ?municipalityResource .
@@ -59,5 +75,11 @@ CONSTRUCT {
                   rdfs:label ?INEGICode ;
                   skos:prefLabel ?INEGICode ; 
                   skos:inScheme emergelModules:MXMunicipalityINEGICodeList;
+                  emergel:codeOf ?municipalityResource .
+
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:MXMunicipalityHASCCodeList;
                   emergel:codeOf ?municipalityResource .
 }
