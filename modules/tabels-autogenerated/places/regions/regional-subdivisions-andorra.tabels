@@ -96,6 +96,7 @@ CONSTRUCT {
                                    dct:publisher ?HASCPublisher .
 
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -111,9 +112,9 @@ CONSTRUCT {
                   emergel:hasCode ?regionFIPSCodeResource ;
                   emergel:hasCode ?regionCPCodeResource ;
                   skos:notation ?regionCode ;
-                  skos:notation ?regionFIPSCode ;
-                  skos:notation ?regionHASCCode ;
-                  skos:notation ?regionCPCode ;
+                  skos:notation ?FIPSCode ;
+                  skos:notation ?HASCCode ;
+                  skos:notation ?CPCode ;
                   skos:broader ?ISOResource .
 
   ?regionFIPSCodeResource a skos:Concept;
