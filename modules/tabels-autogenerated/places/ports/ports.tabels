@@ -302,7 +302,8 @@ CONSTRUCT {
                   skos:note ?timeZone ;
                   emergel:country ?ISOResource ;
                   skos:inScheme emergelModules:WorldSeaportsList ;
-                  emergel:hasCode ?portCodeResource .
+                  emergel:hasCode ?portCodeResource ;
+                  skos:notation ?portCode .
   
   ?portCodeResource a skos:Concept;
                   rdfs:label ?portCode ;
