@@ -85,6 +85,7 @@ CONSTRUCT {
                   skos:prefLabel ?bscyrlLabel ;
                   skos:inScheme emergelModules:BGDistrictList;
                   emergel:hasCode ?provinceCodeResource ;
+                  skos:notation ?provinceCode ;
                   skos:broader ?regionResource .
                  // skos:broader ?ISOResource .
   

@@ -79,6 +79,7 @@ CONSTRUCT {
                   skos:altLabel ?elAltLangLabel ;
                   skos:inScheme emergelModules:CYRegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   emergel:hasCode ?FIPSCodeResource ;
                   skos:broader ?ISOResource .
   

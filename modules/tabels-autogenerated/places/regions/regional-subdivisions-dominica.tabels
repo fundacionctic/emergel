@@ -83,6 +83,7 @@ CONSTRUCT {
                   skos:altLabel ?fraltLabel ;
                   skos:inScheme emergelModules:DMParishList;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
 

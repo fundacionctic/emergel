@@ -106,6 +106,7 @@ CONSTRUCT {
                   emergel:capital ?capitalResource ;
                   skos:narrower ?capitalResource ;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   emergel:hasCode ?nut1Res ;
                   emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .

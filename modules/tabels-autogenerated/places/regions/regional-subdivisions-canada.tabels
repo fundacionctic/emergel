@@ -84,6 +84,7 @@ CONSTRUCT {
                   skos:altLabel ?fraltLangLabel ;
                   skos:inScheme emergelModules:CAProvinceList;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   emergel:hasCode ?FIPSCodeResource ;
                   emergel:hasCode ?SGCCodeResource ;
                   skos:broader ?ISOResource ;

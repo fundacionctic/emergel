@@ -112,6 +112,7 @@ CONSTRUCT {
                   skos:prefLabel ?frLanglabel ;
                   skos:inScheme emergelModules:TDRegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   emergel:hasCode ?regionFIPSCodeResource ;
                   emergel:hasCode ?regionINSEEDCodeResource ;
                   emergel:hasCode ?regionHASCCodeResource ;

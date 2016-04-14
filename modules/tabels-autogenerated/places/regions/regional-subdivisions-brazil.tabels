@@ -177,6 +177,7 @@ CONSTRUCT {
                   skos:note ?frNoteLabel ;
                   skos:inScheme emergelModules:BRStatesList;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   emergel:hasCode ?FIPSCodeResource ;
                   emergel:hasCode ?IBGECodeResource ;
                   skos:broader ?ISOResource .

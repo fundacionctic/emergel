@@ -97,6 +97,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:inScheme emergelModules:CVMunicipalityList;
                   emergel:hasCode ?provinceCodeResource ;
+                  skos:notation ?provinceCode ;
                   emergel:hasCode ?FIPSCodeResource ;
                   emergel:hasCode ?HASCCodeResource ;
                   emergel:hasCode ?CGNCVCodeResource ;

@@ -155,6 +155,7 @@ CONSTRUCT {
                   skos:altLabel ?alt_srLangLabel ;
                   skos:inScheme emergelModules:BAEntityList;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   emergel:hasCode ?FIPSCodeResource ;
                   emergel:hasCode ?HASCCodeResource ;
                   skos:broader ?ISOResource .

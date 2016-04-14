@@ -50,6 +50,7 @@ CONSTRUCT {
                   skos:note ?enNoteLabel ; 
                   skos:inScheme emergelModules:CADistrictList;
                   emergel:hasCode ?provinceCodeResource ;
+                  skos:notation ?provinceCode ;
                   skos:broader ?regionResource .
                  // skos:broader ?ISOResource .
   

@@ -57,6 +57,7 @@ CONSTRUCT {
                   skos:altLabel ?enaltLabel ;
                   skos:inScheme emergelModules:CLProvincesList;
                   emergel:hasCode ?INECLprovinceCodeResource ;
+                  skos:notation ?INECLCode ;
                   skos:broader ?regionResource .
   
   ?regionResource skos:narrower ?provinceResource .

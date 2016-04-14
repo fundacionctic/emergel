@@ -137,6 +137,7 @@ CONSTRUCT {
                   skos:prefLabel ?vecLabel ;
                   skos:inScheme emergelModules:HRRegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   emergel:hasCode ?FIPSCodeResource ;
                   emergel:hasCode ?PCCodeResource ;
                   skos:broader ?ISOResource ;

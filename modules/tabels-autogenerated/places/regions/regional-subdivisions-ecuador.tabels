@@ -95,6 +95,7 @@ CONSTRUCT {
                   skos:altLabel ?esaltLabel ;
                   skos:inScheme emergelModules:ECProvincesList;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   emergel:hasCode ?FIPSCodeResource ;
                   emergel:hasCode ?nute2Res ;
                   skos:broader ?ISOResource .

@@ -151,6 +151,7 @@ CONSTRUCT {
                   skos:altLabel ?ltAltLangLabel ;
                   skos:inScheme emergelModules:BGProvinceList;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   emergel:hasCode ?FIPSCodeResource ;
                   emergel:hasCode ?HASCCodeResource ;
                   emergel:hasCode ?NSICodeResource ;

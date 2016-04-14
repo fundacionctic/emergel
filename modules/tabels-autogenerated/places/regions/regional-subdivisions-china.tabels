@@ -130,6 +130,7 @@ CONSTRUCT {
                   skos:prefLabel ?zh_pyLangLabel ;
                   skos:inScheme emergelModules:CNProvinceLevelDivisionList;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   emergel:hasCode ?GBCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
                   skos:broader ?ISOResource ;

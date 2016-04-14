@@ -55,6 +55,7 @@ CONSTRUCT {
                   skos:altLabel ?esaltLabel ;
                   skos:inScheme emergelModules:CUMunicipalitiesList;
                   emergel:hasCode ?ONEmunicipalityCodeResource ;
+                  skos:notation ?ONEMUNCode ;
                   skos:broader ?regionResource .
   
   ?regionResource skos:narrower ?municipalityResource .

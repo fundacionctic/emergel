@@ -60,6 +60,7 @@ CONSTRUCT {
                   skos:prefLabel ?plLabel ;
                   skos:inScheme emergelModules:CZDistrictList;
                   emergel:hasCode ?provinceCodeResource ;
+                  skos:notation ?provinceCode ;
                   skos:broader ?regionResource .
                   //skos:broader ?ISOResource .
   
