@@ -383,6 +383,7 @@ CONSTRUCT {
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
                   emergel:hasCode ?regionINSEE1CodeResource ;
+                  skos:notation ?regionCode ;
                   skos:broader ?ISOResource ;
                   skos:exactMatch ?inseeResource.
                       

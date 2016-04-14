@@ -223,6 +223,7 @@ CONSTRUCT {
                   emergel:hasCode ?regionHASCCodeResource ;
                   emergel:hasCode ?regionDestatisCodeResource ;
                   emergel:hasCode ?nut1Res ;
+                  skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;

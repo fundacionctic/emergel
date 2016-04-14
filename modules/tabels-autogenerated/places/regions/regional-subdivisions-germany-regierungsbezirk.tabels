@@ -107,6 +107,7 @@ CONSTRUCT {
                   skos:narrower ?capitalResource ;
                   emergel:hasCode ?regionDestatisCodeResource ;
                   emergel:hasCode ?nut2Res ;
+                  skos:notation ?destatisCode ;
                   skos:broader ?regionSupResource .
   
   ?regionSupResource skos:narrower ?regionResource .

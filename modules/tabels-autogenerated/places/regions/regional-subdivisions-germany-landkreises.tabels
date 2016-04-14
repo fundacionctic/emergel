@@ -88,6 +88,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:DE_MPLandkreiseList;
                   emergel:hasCode ?regionDestatisCodeResource ;
                   emergel:hasCode ?nut3Res ;
+                  skos:notation ?destatisCode ;
                   skos:broader ?regionSupResource .
   
   ?regionSupResource skos:narrower ?regionResource .

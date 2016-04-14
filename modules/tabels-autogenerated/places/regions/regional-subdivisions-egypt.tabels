@@ -108,6 +108,7 @@ CONSTRUCT {
                   skos:note ?ennoteLangLabel ;
                   skos:inScheme emergelModules:EGGovernorateList;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   emergel:hasCode ?regionFIPSCodeResource ;
                   skos:broader ?ISOResource .
   

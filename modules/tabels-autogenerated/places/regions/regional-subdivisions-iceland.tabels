@@ -70,6 +70,7 @@ CONSTRUCT {
                   skos:prefLabel ?foLabel ;
                   skos:inScheme emergelModules:ISRegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .

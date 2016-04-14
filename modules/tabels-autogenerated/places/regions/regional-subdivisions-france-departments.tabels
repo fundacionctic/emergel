@@ -223,6 +223,7 @@ CONSTRUCT {
                   skos:prefLabel ?pcdLangLabel ;
                   skos:inScheme emergelModules:FRDepartmentList;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   emergel:hasCode ?regionHASCCodeResource ;
                   emergel:hasCode ?regionINSEE1CodeResource ;
                   skos:broader ?regionSupResource ;
