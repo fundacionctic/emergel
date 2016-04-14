@@ -133,6 +133,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLangLabel ;
                   skos:inScheme emergelModules:BEProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
+                  skos:notation ?provinceCode ;
                   emergel:hasCode ?FIPSCodeResource ;
                   emergel:hasCode ?HASCCodeResource ;
                   emergel:hasCode ?STATBELCodeResource ;

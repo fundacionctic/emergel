@@ -131,6 +131,7 @@ CONSTRUCT {
                   emergel:hasCode ?regionHASCCodeResource ;
                   emergel:hasCode ?regionPCCodeResource ;
                   emergel:hasCode ?regionCPCodeResource ;
+                  skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
 
   ?regionFIPSCodeResource a skos:Concept;

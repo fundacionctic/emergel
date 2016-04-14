@@ -112,6 +112,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:AZ_NXDistrictList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:notation ?regionCode ;
                   skos:broader ?regionSupResource .
   
   ?regionSupResource skos:narrower ?regionResource .

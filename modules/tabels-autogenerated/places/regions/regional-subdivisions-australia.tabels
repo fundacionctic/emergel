@@ -82,6 +82,8 @@ CONSTRUCT {
                   emergel:hasCode ?regionFIPSCodeResource ;
                   emergel:hasCode ?regionHASCCodeResource ;
                   emergel:hasCode ?regionMARCCodeResource ;
+                  emergel:hasCode ?regionCode ;
+                  skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
 
   ?ISOResource skos:narrower ?regionResource .

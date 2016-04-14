@@ -72,6 +72,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:AGParishList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
 
   ?regionFIPSCodeResource a skos:Concept;

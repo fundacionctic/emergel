@@ -107,6 +107,7 @@ CONSTRUCT {
                   skos:note ?noteptLabel ;
                   skos:inScheme emergelModules:BMParishList;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   emergel:hasCode ?regionFIPSCodeResource ;
                   emergel:hasCode ?regionHASCCodeResource ;
                   skos:broader ?ISOResource .

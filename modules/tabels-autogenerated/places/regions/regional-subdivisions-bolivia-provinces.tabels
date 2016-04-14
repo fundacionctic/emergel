@@ -78,7 +78,8 @@ CONSTRUCT {
                   skos:prefLabel ?ayLangLabel ;
                   skos:prefLabel ?quLangLabel ;
                   skos:inScheme emergelModules:BOProvincesList;
-                  emergel:hasCode ?nute3Res ;
+                  emergel:hasCode ?nute3 ;
+                  skos:notation ?nute3Res ;
                   emergel:hasCode ?provinceHASCCodeResource ;
                   skos:broader ?regionResource .
 

@@ -56,6 +56,7 @@ CONSTRUCT {
                   skos:altLabel ?ptaltLabel ;
                   skos:inScheme emergelModules:AOMunicipalityList;
                   emergel:hasCode ?provinceCodeResource ;
+                  skos:notation ?provinceCode ;
                   skos:broader ?regionResource .
                  // skos:broader ?ISOResource .
   
