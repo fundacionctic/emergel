@@ -94,6 +94,7 @@ CONSTRUCT {
                   skos:altLabel ?mtalt1LangLabel ;
                   skos:inScheme emergelModules:MTLocalCouncilList;
                   emergel:hasCode ?provinceCodeResource ;
+                  skos:notation ?provinceCode ;
                   skos:broader ?regionResource .
 
   ?nuts3Res a skos:Concept;

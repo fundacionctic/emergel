@@ -80,6 +80,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:PEProvincesList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?nute3Res ;
+                  skos:notation ?provinceCode ;
                   skos:broader ?regionResource .
 
   ?regionResource skos:narrower ?provinceResource .

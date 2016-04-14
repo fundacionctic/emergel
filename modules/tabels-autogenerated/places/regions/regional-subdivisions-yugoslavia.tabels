@@ -75,6 +75,7 @@ CONSTRUCT {
                   skos:prefLabel ?shcyrlLabel ;
                   skos:inScheme emergelModules:YURepublicList;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:notation ?FIPSCode ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;

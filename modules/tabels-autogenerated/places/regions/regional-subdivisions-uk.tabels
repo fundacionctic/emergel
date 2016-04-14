@@ -115,6 +115,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:GBRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionChapmanCodeResource ;
+                  skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
   ?regionCodeResource a skos:Concept;

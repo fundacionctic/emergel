@@ -165,6 +165,7 @@ CONSTRUCT {
                   emergel:hasCode ?regionGUSCodeResource ;
                   emergel:hasCode ?regionHASCCodeResource ;
                   emergel:hasCode ?regionPolishVoivodeshipCodeResource ;
+                  skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;

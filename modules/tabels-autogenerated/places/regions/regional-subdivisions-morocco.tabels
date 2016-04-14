@@ -98,6 +98,7 @@ CONSTRUCT {
                   skos:prefLabel ?frLabel ;
                   skos:inScheme emergelModules:MARegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   skos:broader ?ISOResource .  
   
   ?ISOResource skos:narrower ?regionResource .

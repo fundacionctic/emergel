@@ -67,6 +67,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:MXMunicipalityList;
                   emergel:hasCode ?INEGICodeResource ;
                   emergel:hasCode ?HASCCodeResource ;
+                  skos:notation ?INEGICode ;
                   skos:broader ?regionResource .
   
   ?regionResource skos:narrower ?municipalityResource .

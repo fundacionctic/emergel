@@ -103,6 +103,7 @@ CONSTRUCT {
                   skos:note ?noteplLabel ;
                   skos:inScheme emergelModules:PLCountyList;
                   emergel:hasCode ?provinceGUSCodeResource ;
+                  skos:notation ?provinceCode ;
                   skos:broader ?regionResource .
   
   ?regionResource skos:narrower ?provinceResource .

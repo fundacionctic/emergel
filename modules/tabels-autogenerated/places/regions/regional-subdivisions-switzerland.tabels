@@ -100,6 +100,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:CHCantonList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:notation ?regionCode ;
                   skos:broader ?ISOResource ;
                   emergel:hasCode ?nuts3Res .
 

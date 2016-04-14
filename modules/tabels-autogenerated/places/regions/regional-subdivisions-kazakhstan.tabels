@@ -98,6 +98,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:KZProvinceLevelDivisionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  skos:notation ?regionCode ;
                   skos:broader ?ISOResource ;
                   emergel:capital ?capitalResource ;
                   skos:narrower ?capitalResource .

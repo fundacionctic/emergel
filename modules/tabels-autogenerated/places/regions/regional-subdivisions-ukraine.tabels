@@ -166,6 +166,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:UARegionList;
                   skos:broader ?ISOResource ;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   emergel:hasCode ?regionKOATUUCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource .
   

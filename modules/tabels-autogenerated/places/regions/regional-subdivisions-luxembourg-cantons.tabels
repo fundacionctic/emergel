@@ -60,6 +60,7 @@ CONSTRUCT {
                   skos:altLabel ?enaltLabel ;
                   skos:inScheme emergelModules:LUCantonList;
                   emergel:hasCode ?LAUCodeResource ;
+                  skos:notation ?LAUCode ;
                   skos:broader ?regionResource .
   
   ?regionResource skos:narrower ?cantonResource .

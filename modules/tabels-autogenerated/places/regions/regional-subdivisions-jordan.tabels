@@ -89,6 +89,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:JOGovernorateList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .

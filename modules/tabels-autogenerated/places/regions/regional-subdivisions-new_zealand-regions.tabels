@@ -64,6 +64,7 @@ CONSTRUCT {
                   skos:note ?ennoteLabel ;
                   skos:inScheme emergelModules:NZDistrictList;
                   emergel:hasCode ?provinceCodeResource ;
+                  skos:notation ?provinceCode ;
                   skos:broader ?regionResource .
                  // skos:broader ?ISOResource .
   

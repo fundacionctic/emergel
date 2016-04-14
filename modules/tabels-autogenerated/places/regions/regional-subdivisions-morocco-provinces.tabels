@@ -61,6 +61,7 @@ CONSTRUCT {
                   skos:note ?note_arLang ;
                   skos:inScheme emergelModules:MAProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
+                  skos:notation ?provinceCode ;
                   skos:broader ?regionResource .
 
   ?provinceCodeResource a skos:Concept;

@@ -65,6 +65,7 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the administrative divisions of the United States of America"@en .
 
 }
+
 CONSTRUCT {
   ?countyResource a skos:Concept;
                   rdfs:label ?region ;
@@ -73,6 +74,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:USCountyList;
                   emergel:hasCode ?countyFIPSCodeResource ;
                   emergel:hasCode ?countyCodeResource ;
+                  skos:notation ?countyFIPSCode ;
                   skos:broader ?stateResource .
   
   

@@ -64,6 +64,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:MCQuarterList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionPCCodeResource ;
+                  skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;

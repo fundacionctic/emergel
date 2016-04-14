@@ -180,6 +180,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:IRProvinceLevelDivisionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  skos:notation ?regionCode ;
                   skos:broader ?regionADMCodeResource ;
                   skos:broader ?ISOResource ;
                   emergel:capital ?capitalResource ;

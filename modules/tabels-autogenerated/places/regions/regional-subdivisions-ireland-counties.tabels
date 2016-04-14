@@ -80,6 +80,7 @@ CONSTRUCT {
                   skos:prefLabel ?gaLangLabel ;
                   skos:inScheme emergelModules:IECountyList;
                   emergel:hasCode ?countyCodeResource ;
+                  skos:notation ?countyCode ;
                   skos:broader ?regionResource .
   
   ?regionResource skos:narrower ?countyResource .

@@ -109,6 +109,7 @@ CONSTRUCT {
                   skos:prefLabel ?furLabel ;
                   skos:inScheme emergelModules:SIStatisticalRegionsList;
                   emergel:hasCode ?nuts3Res ;
+                  skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;

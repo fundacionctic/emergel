@@ -51,6 +51,7 @@ CONSTRUCT {
                   skos:prefLabel ?gnLabel ;
                   skos:inScheme emergelModules:PYDistrictsList;
                   emergel:hasCode ?districtCodeResource ;
+                  skos:notation ?districtCode ;
                   skos:broader ?regionResource .
 
   ?regionResource skos:narrower ?districtResource .

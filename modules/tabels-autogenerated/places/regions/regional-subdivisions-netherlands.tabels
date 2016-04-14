@@ -126,6 +126,7 @@ CONSTRUCT {
                   skos:note ?enLangNote ;
                   skos:inScheme emergelModules:NLRegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
