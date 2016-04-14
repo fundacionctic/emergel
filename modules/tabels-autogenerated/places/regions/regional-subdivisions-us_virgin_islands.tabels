@@ -62,7 +62,7 @@ CONSTRUCT {
                   skos:altLabel ?ptaltLangLabel ;
                   skos:inScheme emergelModules:VIRegionList;
                   emergel:hasCode ?regionFIPSCodeResource ;
-                  skos:notation ?regionCode ;
+                  skos:notation ?FIPSCode ;
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource .
