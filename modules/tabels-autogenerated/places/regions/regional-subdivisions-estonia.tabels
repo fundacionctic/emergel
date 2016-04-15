@@ -9,14 +9,17 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX emergelModules: <http://purl.org/emergel/modules#> 
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX lau1: <http://dd.eionet.europa.eu/vocabulary/lau1/ee/>
+PREFIX lau2: <http://dd.eionet.europa.eu/vocabulary/lau2/ee/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?vrolabel,?rulabel,?ltlabel,?lvlabel,?filabel,?svlabel,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?vrolabel,?rulabel,?ltlabel,?lvlabel,?filabel,?svlabel,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?HASCCode,?lau1,?pop2011,?pop2002,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("EE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("EE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("EE_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("EE_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     /*name of the country in local languages*/
     LET ?vroCountryLabel = setLangTag("Eesti", "vro")
@@ -32,6 +35,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
+
+  LET ?lau1Res = resource(?lau1, lau1)
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
     
 
 CONSTRUCT {
@@ -63,8 +73,9 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the counties of Estonia"@en ;
                                    rdfs:label "ISO codes for the counties of Estonia" ;
                                    skos:prefLabel "ISO codes for the counties of Estonia" ;
-                                   rdfs:label "Административное деление Эстонии: ISO 3166-2:EE"@ru ;
-                                   skos:prefLabel "Административное деление Эстонии: ISO 3166-2:EE"@ru .
+                                   rdfs:label "Административное деление Эстонии: Уезды - геокоды ISO 3166-2:EE"@ru ;
+                                   skos:prefLabel "Административное деление Эстонии: Уезды - геокоды ISO 3166-2:EE"@ru ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:EECountyFIPSCodeList a emergelModules:Country;
                                    rdfs:label "Eesti maakondade - FIPS koodid"@et ;
@@ -73,21 +84,50 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the counties of Estonia"@en ;
                                    rdfs:label "FIPS codes for the counties of Estonia" ;
                                    skos:prefLabel "FIPS codes for the counties of Estonia" ;
-                                   rdfs:label "Административное деление Эстонии: FIPS"@ru ;
-                                   skos:prefLabel "Административное деление Эстонии: FIPS"@ru .
+                                   rdfs:label "Административное деление Эстонии: Уезды - геокоды ФИПС/FIPS"@ru ;
+                                   skos:prefLabel "Административное деление Эстонии: Уезды - геокоды ФИПС/FIPS"@ru ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:EECountyHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Eesti maakondade - HASC (Hierarchical administrative subdivision codes) koodid"@et ;
+                                   skos:prefLabel "Eesti maakondade - HASC (Hierarchical administrative subdivision codes) koodid"@et ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the counties of Estonia" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the counties of Estonia" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the counties of Estonia"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the counties of Estonia"@en ;
+                                   rdfs:label "Административное деление Эстонии: Уезды - геокоды ХАСЦ/HASC (Hierarchical administrative subdivision codes)"@ru ;
+                                   skos:prefLabel "Административное деление Эстонии: Уезды - геокоды ХАСЦ/HASC (Hierarchical administrative subdivision codes)"@ru ;
+                                   dct:publisher ?HASCPublisher .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
+
+  emergelModules:EECountyLAU1CodeList a emergelModules:Country;
+                                   rdfs:label "Local Administrative Units (LAU) level 2 codes for the municipalities of Portugal" ;
+                                   skos:prefLabel "Local Administrative Units (LAU) level 2 codes for the municipalities of Portugal" ;
+                                   rdfs:label "Local Administrative Units (LAU) level 2 codes for the municipalities of Portugal"@en ;
+                                   skos:prefLabel "Local Administrative Units (LAU) level 2 codes for the municipalities of Portugal"@en ;
+                                   rdfs:label "Códigos LAU (Local Administrative Units) de nivel 2 de los municipios de Portugal"@es ;
+                                   skos:prefLabel "Códigos LAU (Local Administrative Units) de nivel 2 de los municipios de Portugal"@es ;
+                                   rdfs:label "Códigos LAU (Local Administrative Units) de nível 2 dos municípios de Portugal"@pt ;
+                                   skos:prefLabel "Códigos LAU (Local Administrative Units) de nível 2 dos municípios de Portugal"@pt ;
+                                   rdfs:label "Codis LAU (Local Administrative Units) dels municipis portuguesos"@ca ;
+                                   skos:prefLabel "Codis LAU (Local Administrative Units) dels municipis portuguesos"@ca ;
+                                   dct:publisher ?EurostatPublisher .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -103,6 +143,8 @@ CONSTRUCT {
                   skos:inScheme emergelModules:EECountyList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource ;
                   emergel:hasCode ?nut3Res.
@@ -136,5 +178,18 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:EECountyFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:EECountyHASCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?lau1Res a skos:Concept;
+                  rdfs:label ?lau1 ;
+                  skos:prefLabel ?lau1 ;
+                  skos:exactMatch ?lau1Res ;
+                  skos:inScheme emergelModules:EECountyLAU1CodeList;
                   emergel:codeOf ?regionResource .
 }
