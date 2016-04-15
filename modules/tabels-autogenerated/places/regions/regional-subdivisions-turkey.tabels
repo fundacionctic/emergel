@@ -13,11 +13,12 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?nuts3,?ellabel,?hylabel,?kulabel,?FIPSCode,?enlabel,?rolabel,?rulabel,?bglabel,?kalabel,?arlabel,?azlabel,?diqlabel,?ckblabel] IN horizontal 
+    MATCH [?regionCode,?HASCCode,?region,?ISOCode,?nuts1,?nuts2,?nuts3,?ellabel,?hylabel,?kulabel,?FIPSCode,?enlabel,?rolabel,?rulabel,?bglabel,?kalabel,?arlabel,?azlabel,?diqlabel,?ckblabel,?censRegCode,?pop2007,?areakm2,?areami2] IN horizontal 
     
   LET ?regionResource = resource(concat("TR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("TR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("TR_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("TR_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
         /*name of the country in local languages*/
       LET ?kuCountryLabel = setLangTag("Tirkiye", "ku")
@@ -40,6 +41,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
   LET ?nuts3Res = resource(?nuts3, nuts)
+
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
 
   WHEN not matches(?ckblabel,"") DO
   LET ?ckbLangLabel = setLangTag(?ckblabel, "ckb") 
@@ -79,8 +86,8 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the provinces of Turkey" ;
                                    rdfs:label "ISO codes for the provinces of Turkey"@en ;
                                    skos:prefLabel "ISO codes for the provinces of Turkey"@en ;
-                                   rdfs:label "ISO 3166-2:TR - Türkiye'nin illeri"@tr ;
-                                   skos:prefLabel "ISO 3166-2:TR - Türkiye'nin illeri"@tr ;
+                                   rdfs:label "Kodları ISO 3166-2:TR - Türkiye'nin illeri"@tr ;
+                                   skos:prefLabel "Kodları ISO 3166-2:TR - Türkiye'nin illeri"@tr ;
                                    rdfs:label "ISO 3166-2:TR - Bajarên Komara Tirkiyeyê"@ku ;
                                    skos:prefLabel "ISO 3166-2:TR - Bajarên Komara Tirkiyeyê"@ku ;
                                    rdfs:label "ISO 3166-2:TR - Επαρχίες της Τουρκίας"@el ;
@@ -94,15 +101,16 @@ CONSTRUCT {
                                    rdfs:label "ISO 3166-2:TR - Wılayetê Tırkiya"@diq ;
                                    skos:prefLabel "ISO 3166-2:TR - Wılayetê Tırkiya"@diq ;
                                    rdfs:label "ISO 3166-2:TR - Вилаета на Турция"@bg ;
-                                   skos:prefLabel "ISO 3166-2:TR - Вилаета на Турция"@bg .
+                                   skos:prefLabel "ISO 3166-2:TR - Вилаета на Турция"@bg ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:TRProvinceFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the provinces of Turkey" ;
                                    skos:prefLabel "FIPS codes for the provinces of Turkey" ;
                                    rdfs:label "FIPS codes for the provinces of Turkey"@en ;
                                    skos:prefLabel "FIPS codes for the provinces of Turkey"@en ;
-                                   rdfs:label "FIPS - Türkiye'nin illeri"@tr ;
-                                   skos:prefLabel "FIPS - Türkiye'nin illeri"@tr ;
+                                   rdfs:label "Kodları FIPS - Türkiye'nin illeri"@tr ;
+                                   skos:prefLabel "Kodları FIPS - Türkiye'nin illeri"@tr ;
                                    rdfs:label "FIPS - Bajarên Komara Tirkiyeyê"@ku ;
                                    skos:prefLabel "FIPS - Bajarên Komara Tirkiyeyê"@ku ;
                                    rdfs:label "FIPS - Επαρχίες της Τουρκίας"@el ;
@@ -116,20 +124,60 @@ CONSTRUCT {
                                    rdfs:label "FIPS - Wılayetê Tırkiya"@diq ;
                                    skos:prefLabel "FIPS - Wılayetê Tırkiya"@diq ;
                                    rdfs:label "FIPS - Вилаета на Турция"@bg ;
-                                   skos:prefLabel "FIPS - Вилаета на Турция"@bg .
+                                   skos:prefLabel "FIPS - Вилаета на Турция"@bg ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:TRProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Turkey" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Turkey" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Turkey"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Turkey"@en ;
+                                   rdfs:label "Kodları HASC - Türkiye'nin illeri"@tr ;
+                                   skos:prefLabel "Kodları HASC - Türkiye'nin illeri"@tr ;
+                                   rdfs:label "HASC - Bajarên Komara Tirkiyeyê"@ku ;
+                                   skos:prefLabel "HASC - Bajarên Komara Tirkiyeyê"@ku ;
+                                   rdfs:label "HASC - Επαρχίες της Τουρκίας"@el ;
+                                   skos:prefLabel "HASC - Επαρχίες της Τουρκίας"@el ;
+                                   rdfs:label "HASC - Թուրքիայի վարչական բաժանում"@hy ;
+                                   skos:prefLabel "HASC - Թուրքիայի վարչական բաժանում"@hy ;
+                                   rdfs:label "HASC - თურქეთის პროვინციები"@ka ;
+                                   skos:prefLabel "HASC - თურქეთის პროვინციები"@ka ;
+                                   rdfs:label "HASC - Provinciile Turciei"@ro ;
+                                   skos:prefLabel "HASC - Provinciile Turciei"@ro ;
+                                   rdfs:label "HASC - Wılayetê Tırkiya"@diq ;
+                                   skos:prefLabel "HASC - Wılayetê Tırkiya"@diq ;
+                                   rdfs:label "HASC - Вилаета на Турция"@bg ;
+                                   skos:prefLabel "HASC - Вилаета на Турция"@bg ;
+                                   dct:publisher ?HASCPublisher .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes" ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes" ;
+                                   rdfs:label "İstatistiki Bölge Birimleri Sınıflandırması (İBBS/NUTS) seviye 1 codes"@tr ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) seviye 1 codes"@tr ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes" ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes" ;
+                                   rdfs:label "İstatistiki Bölge Birimleri Sınıflandırması (İBBS/NUTS) seviye 2 codes"@tr ;
+                                   skos:prefLabel "İstatistiki Bölge Birimleri Sınıflandırması (İBBS/NUTS) seviye 2 codes"@tr ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes" ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes" ;
+                                   rdfs:label "İstatistiki Bölge Birimleri Sınıflandırması (İBBS/NUTS) seviye 3 codes"@tr ;
+                                   skos:prefLabel "İstatistiki Bölge Birimleri Sınıflandırması (İBBS/NUTS) seviye 3 codes"@tr ;
+                                   dct:publisher ?EurostatPublisher .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -149,6 +197,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:TRProvinceList ;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource ;
                   emergel:hasCode ?nuts3Res .
@@ -185,6 +234,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:TRProvinceFIPSCodeList ;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:TRProvinceHASCCodeList ;
                   emergel:codeOf ?regionResource .
 }
 
