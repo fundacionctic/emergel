@@ -14,17 +14,19 @@ PREFIX lau2: <http://dd.eionet.europa.eu/vocabulary/lau2/ee/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?vrolabel,?rulabel,?ltlabel,?lvlabel,?filabel,?svlabel,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?HASCCode,?lau1,?pop2011,?pop2002,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?regionCode,?region,?etalt,?ISOCode,?vrolabel,?rulabel,?ltlabel,?lvlabel,?filabel,?svlabel,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?HASCCode,?lau1,?pop2011,?pop2002,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("EE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("EE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("EE_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?regionHASCCodeResource = resource(concat("EE_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?regionLAU1CodeResource = resource(concat("EE_DIVISION_LEVEL_1_LAU1_CODE_",replace(?lau1,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     /*name of the country in local languages*/
     LET ?vroCountryLabel = setLangTag("Eesti", "vro")
 
   LET ?etLabel = setLangTag(?region, "et")
+  LET ?etaltLabel = setLangTag(?etalt, "et")
   LET ?vroLabel = setLangTag(?vrolabel, "vro")
   LET ?ruLabel = setLangTag(?rulabel, "ru")
   LET ?ltLabel = setLangTag(?ltlabel, "lt")
@@ -115,16 +117,16 @@ CONSTRUCT {
                                    dct:publisher ?EurostatPublisher .
 
   emergelModules:EECountyLAU1CodeList a emergelModules:Country;
-                                   rdfs:label "Local Administrative Units (LAU) level 2 codes for the municipalities of Portugal" ;
-                                   skos:prefLabel "Local Administrative Units (LAU) level 2 codes for the municipalities of Portugal" ;
-                                   rdfs:label "Local Administrative Units (LAU) level 2 codes for the municipalities of Portugal"@en ;
-                                   skos:prefLabel "Local Administrative Units (LAU) level 2 codes for the municipalities of Portugal"@en ;
-                                   rdfs:label "Códigos LAU (Local Administrative Units) de nivel 2 de los municipios de Portugal"@es ;
-                                   skos:prefLabel "Códigos LAU (Local Administrative Units) de nivel 2 de los municipios de Portugal"@es ;
-                                   rdfs:label "Códigos LAU (Local Administrative Units) de nível 2 dos municípios de Portugal"@pt ;
-                                   skos:prefLabel "Códigos LAU (Local Administrative Units) de nível 2 dos municípios de Portugal"@pt ;
-                                   rdfs:label "Codis LAU (Local Administrative Units) dels municipis portuguesos"@ca ;
-                                   skos:prefLabel "Codis LAU (Local Administrative Units) dels municipis portuguesos"@ca ;
+                                   rdfs:label "Local Administrative Units (LAU) level 2 codes for the counties of Portugal" ;
+                                   skos:prefLabel "Local Administrative Units (LAU) level 2 codes for the counties of Estonia" ;
+                                   rdfs:label "Local Administrative Units (LAU) level 2 codes for the counties of Estonia"@en ;
+                                   skos:prefLabel "Local Administrative Units (LAU) level 2 codes for the counties of Estonia"@en ;
+                                   rdfs:label "Códigos LAU (Local Administrative Units) de nível 2 dos condados de Estónia"@pt ;
+                                   skos:prefLabel "Códigos LAU (Local Administrative Units) de nível 2 dos condados de Estónia"@pt ;
+                                   rdfs:label "Codis LAU (Local Administrative Units) dels comtats d'Estònia"@ca ;
+                                   skos:prefLabel "Codis LAU (Local Administrative Units) dels comtats d'Estònia"@ca ;
+                                   rdfs:label "Местные административные единицы (ЛАУ): Уезды"@ru ;
+                                   skos:prefLabel "Местные административные единицы (ЛАУ): Уезды"@ru ;
                                    dct:publisher ?EurostatPublisher .
 }
 
@@ -133,6 +135,7 @@ CONSTRUCT {
                   rdfs:label ?region ;
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?etLabel ;
+                  skos:altLabel ?etaltLabel ;
                   skos:prefLabel ?vroLabel ;
                   skos:prefLabel ?ruLabel ;
                   skos:prefLabel ?ltLabel ;
@@ -186,7 +189,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:EECountyHASCCodeList;
                   emergel:codeOf ?regionResource .
 
-  ?lau1Res a skos:Concept;
+  ?regionLAU1CodeResource a skos:Concept;
                   rdfs:label ?lau1 ;
                   skos:prefLabel ?lau1 ;
                   skos:exactMatch ?lau1Res ;
