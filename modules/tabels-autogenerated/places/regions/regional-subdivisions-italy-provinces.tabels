@@ -39,6 +39,12 @@ WHEN not matches(?rowId,"") DO
   LET ?italtLabel = setLangTag(?italt, "it")
   LET ?enaltLabel = setLangTag(?enalt, "en")
 
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?ISTATPublisher = resource("STANDARDIZATION_ORGANIZATION_ISTAT",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
 
     {
     WHEN not matches(?scn,"") DO
@@ -111,7 +117,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the provinces of Italy"@en ;
                                    skos:prefLabel "ISO codes for the provinces of Italy"@en ;
                                    rdfs:label "Codici ISO per le province dell'Italia"@it ;
-                                   skos:prefLabel "Codici ISO per le province dell'Italia"@it .
+                                   skos:prefLabel "Codici ISO per le province dell'Italia"@it ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:ITProvinceISTATCodeList a emergelModules:Country;
                                    rdfs:label "ISTAT codes for the provinces of Italy" ;
@@ -119,7 +126,8 @@ CONSTRUCT {
                                    rdfs:label "ISTAT codes for the provinces of Italy"@en ;
                                    skos:prefLabel "ISTAT codes for the provinces of Italy"@en ;
                                    rdfs:label "Codici ISTAT per le province dell'Italia"@it ;
-                                   skos:prefLabel "Codici ISTAT per le province dell'Italia"@it .
+                                   skos:prefLabel "Codici ISTAT per le province dell'Italia"@it ;
+                                   dct:publisher ?ISTATPublisher .
 
   emergelModules:ITProvinceHASCCodeList a emergelModules:Country;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Italy" ;
@@ -127,7 +135,8 @@ CONSTRUCT {
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Italy"@en ;
                                    skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Italy"@en ;
                                    rdfs:label "Codici HASC (Hierarchical administrative subdivision codes) per le province dell'Italia"@it ;
-                                   skos:prefLabel "Codici HASC (Hierarchical administrative subdivision codes) per le province dell'Italia"@it .
+                                   skos:prefLabel "Codici HASC (Hierarchical administrative subdivision codes) per le province dell'Italia"@it ;
+                                   dct:publisher ?HASCPublisher .
 
   emergelModules:ITProvincePLATECodeList a emergelModules:Country;
                                    rdfs:label "Vehicle registration plate codes for the provinces of Italy" ;
@@ -171,7 +180,8 @@ CONSTRUCT {
                                    rdfs:label "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 3"@sh ;
                                    skos:prefLabel "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 3"@sh ;
                                    rdfs:label "Spoločná nomenklatúra územných jednotiek pre štatistické účely (NUTS) - úroveň 3"@sk ;
-                                   skos:prefLabel "Spoločná nomenklatúra územných jednotiek pre štatistické účely (NUTS) - úroveň 3"@sk .
+                                   skos:prefLabel "Spoločná nomenklatúra územných jednotiek pre štatistické účely (NUTS) - úroveň 3"@sk ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes" ;
@@ -207,7 +217,8 @@ CONSTRUCT {
                                    rdfs:label "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 2"@sh ;
                                    skos:prefLabel "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 2"@sh ;
                                    rdfs:label "Spoločná nomenklatúra územných jednotiek pre štatistické účely (NUTS) - úroveň 2"@sk ;
-                                   skos:prefLabel "Spoločná nomenklatúra územných jednotiek pre štatistické účely (NUTS) - úroveň 2"@sk .
+                                   skos:prefLabel "Spoločná nomenklatúra územných jednotiek pre štatistické účely (NUTS) - úroveň 2"@sk ;
+                                   dct:publisher ?EurostatPublisher .
 }
 
 CONSTRUCT {

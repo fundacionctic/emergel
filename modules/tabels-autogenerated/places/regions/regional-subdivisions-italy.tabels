@@ -64,6 +64,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?sqLangLabel = setLangTag(?sq, "sq")
   LET ?vecLangLabel = setLangTag(?vec, "vec")
 
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?ISTATPublisher = resource("STANDARDIZATION_ORGANIZATION_ISTAT",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
+
 CONSTRUCT {
   
   emergelModules:ITRegionList a emergelModules:Country;
@@ -120,7 +126,8 @@ CONSTRUCT {
                                    rdfs:label "Codici ISO delle regioni d'Italia"@it ;
                                    skos:prefLabel "Codici ISO delle regioni d'Italia"@it ;
                                    rdfs:label "Codis ISO de les regions d'Itàlia"@ca ;
-                                   skos:prefLabel "Codis ISO de les regions d'Itàlia"@ca .
+                                   skos:prefLabel "Codis ISO de les regions d'Itàlia"@ca ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:ITRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the regions of Italy" ;
@@ -130,7 +137,8 @@ CONSTRUCT {
                                    rdfs:label "Codici FIPS delle regioni d'Italia"@it ;
                                    skos:prefLabel "Codici FIPS delle regioni d'Italia"@it ;
                                    rdfs:label "Codis FIPS de les regions d'Itàlia"@ca ;
-                                   skos:prefLabel "Codis FIPS de les regions d'Itàlia"@ca .
+                                   skos:prefLabel "Codis FIPS de les regions d'Itàlia"@ca ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:ITRegionHASCCodeList a emergelModules:Country;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Italy" ;
@@ -140,7 +148,8 @@ CONSTRUCT {
                                    rdfs:label "Codici HASC (Hierarchical administrative subdivision codes) delle regioni d'Italia"@it ;
                                    skos:prefLabel "Codici HASC (Hierarchical administrative subdivision codes) delle regioni d'Italia"@it ;
                                    rdfs:label "Codis HASC (Hierarchical administrative subdivision codes) de les regions d'Itàlia"@ca ;
-                                   skos:prefLabel "Codis HASC (Hierarchical administrative subdivision codes) de les regions d'Itàlia"@ca .
+                                   skos:prefLabel "Codis HASC (Hierarchical administrative subdivision codes) de les regions d'Itàlia"@ca ;
+                                   dct:publisher ?HASCPublisher .
 
   emergelModules:ITRegionISTATCodeList a emergelModules:Country;
                                    rdfs:label "ISTAT codes for the regions of Italy" ;
@@ -150,8 +159,84 @@ CONSTRUCT {
                                    rdfs:label "Codici ISTAT delle regioni d'Italia"@it ;
                                    skos:prefLabel "Codici ISTAT delle regioni d'Italia"@it ;
                                    rdfs:label "Codis ISTAT de les regions d'Itàlia"@ca ;
-                                   skos:prefLabel "Codis ISTAT de les regions d'Itàlia"@ca .
+                                   skos:prefLabel "Codis ISTAT de les regions d'Itàlia"@ca ;
+                                   dct:publisher ?ISTATPublisher .
+
+  emergelModules:NUTS2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes" ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes" ;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   rdfs:label "Nomenclature des unités territoriales statistiques (NUTS) - codes niveau 2"@fr ;
+                                   skos:prefLabel "Nomenclature des unités territoriales statistiques (NUTS) - codes niveau 2"@fr ;
+                                   rdfs:label "Nomenclatuur van territoriale eenheden voor de statistiek (NUTS) niveau 2"@nl ;
+                                   skos:prefLabel "Nomenclatuur van territoriale eenheden voor de statistiek (NUTS) niveau 2"@nl ;
+                                   rdfs:label "Nomenclatura de les unitats territorials estadístiques (NUTS) - codis nivell 2"@ca ;
+                                   skos:prefLabel "Nomenclatura de les unitats territorials estadístiques (NUTS) - codis nivell 2"@ca ;
+                                   rdfs:label "Nomenclatura delle unità territoriali statistiche (NUTS) - codici livello 2"@it ;
+                                   skos:prefLabel "Nomenclatura delle unità territoriali statistiche (NUTS) - codici livello 2"@it ;
+                                   rdfs:label "Nomenklaturo de Unuiĝoj Teritoriaj Statistikaj (NUTS) - 2"@eo ;
+                                   skos:prefLabel "Nomenklaturo de Unuiĝoj Teritoriaj Statistikaj (NUTS) - 2"@eo ;
+                                   rdfs:label "Statistiknomenklatur for geografiske enheder (NUTS) - standardkoder niveau 2"@da ;
+                                   skos:prefLabel "Statistiknomenklatur for geografiske enheder (NUTS) - standardkoder niveau 2"@da ;
+                                   rdfs:label "Nomenklatura územních statistických jednotek (NUTS) - 2"@cs ;
+                                   skos:prefLabel "Nomenklatura územních statistických jednotek (NUTS) - 2"@cs ;
+                                   rdfs:label "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 2"@bs ;
+                                   skos:prefLabel "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 2"@bs ;
+                                   rdfs:label "Nomenclatura Comum das Unidades Territoriais Estatísticas (NUTS) - nível 2"@pt ;
+                                   skos:prefLabel "Nomenclatura Comum das Unidades Territoriais Estatísticas (NUTS) - nível 2"@pt ;
+                                   rdfs:label "Systematik vau de Gebietseinheitn fiad Statistik (NUTS) - 2"@bar ;
+                                   skos:prefLabel "Systematik vau de Gebietseinheitn fiad Statistik (NUTS) - 2"@bar ;
+                                   rdfs:label "Номенклатура за статистически териториални единици (NUTS) - ниво 2"@bg ;
+                                   skos:prefLabel "Номенклатура за статистически териториални единици (NUTS) - ниво 2"@bg ;
+                                   rdfs:label "Κοινή ονοματολογία των εδαφικών στατιστικών μονάδων (NUTS) - 2"@el ;
+                                   skos:prefLabel "Κοινή ονοματολογία των εδαφικών στατιστικών μονάδων (NUTS) - 2"@el ;
+                                   rdfs:label "Номенклатура статистичких територијалних јединица (НСТЈ) - ниво 2"@sr ;
+                                   skos:prefLabel "Номенклатура статистичких територијалних јединица (НСТЈ) - ниво 2"@sr ;
+                                   rdfs:label "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 2"@sh ;
+                                   skos:prefLabel "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 2"@sh ;
+                                   rdfs:label "Spoločná nomenklatúra územných jednotiek pre štatistické účely (NUTS) - úroveň 2"@sk ;
+                                   skos:prefLabel "Spoločná nomenklatúra územných jednotiek pre štatistické účely (NUTS) - úroveň 2"@sk ;
+                                   dct:publisher ?EurostatPublisher .
+
+  emergelModules:NUTS1CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes" ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes" ;
+                                   rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   rdfs:label "Nomenclature des unités territoriales statistiques (NUTS) - codes niveau 1"@fr ;
+                                   skos:prefLabel "Nomenclature des unités territoriales statistiques (NUTS) - codes niveau 1"@fr ;
+                                   rdfs:label "Nomenclatuur van territoriale eenheden voor de statistiek (NUTS) niveau 1"@nl ;
+                                   skos:prefLabel "Nomenclatuur van territoriale eenheden voor de statistiek (NUTS) niveau 1"@nl ;
+                                   rdfs:label "Nomenclatura de les unitats territorials estadístiques (NUTS) - codis nivell 1"@ca ;
+                                   skos:prefLabel "Nomenclatura de les unitats territorials estadístiques (NUTS) - codis nivell 1"@ca ;
+                                   rdfs:label "Nomenclatura delle unità territoriali statistiche (NUTS) - codici livello 1"@it ;
+                                   skos:prefLabel "Nomenclatura delle unità territoriali statistiche (NUTS) - codici livello 1"@it ;
+                                   rdfs:label "Nomenklaturo de Unuiĝoj Teritoriaj Statistikaj (NUTS) - 1"@eo ;
+                                   skos:prefLabel "Nomenklaturo de Unuiĝoj Teritoriaj Statistikaj (NUTS) - 1"@eo ;
+                                   rdfs:label "Statistiknomenklatur for geografiske enheder (NUTS) - standardkoder niveau 1"@da ;
+                                   skos:prefLabel "Statistiknomenklatur for geografiske enheder (NUTS) - standardkoder niveau 1"@da ;
+                                   rdfs:label "Nomenklatura územních statistických jednotek (NUTS) - 1"@cs ;
+                                   skos:prefLabel "Nomenklatura územních statistických jednotek (NUTS) - 1"@cs ;
+                                   rdfs:label "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 1"@bs ;
+                                   skos:prefLabel "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 1"@bs ;
+                                   rdfs:label "Nomenclatura Comum das Unidades Territoriais Estatísticas (NUTS) - nível 1"@pt ;
+                                   skos:prefLabel "Nomenclatura Comum das Unidades Territoriais Estatísticas (NUTS) - nível 1"@pt ;
+                                   rdfs:label "Systematik vau de Gebietseinheitn fiad Statistik (NUTS) - 1"@bar ;
+                                   skos:prefLabel "Systematik vau de Gebietseinheitn fiad Statistik (NUTS) - 1"@bar ;
+                                   rdfs:label "Номенклатура за статистически териториални единици (NUTS) - ниво 1"@bg ;
+                                   skos:prefLabel "Номенклатура за статистически териториални единици (NUTS) - ниво 1"@bg ;
+                                   rdfs:label "Κοινή ονοματολογία των εδαφικών στατιστικών μονάδων (NUTS) - 1"@el ;
+                                   skos:prefLabel "Κοινή ονοματολογία των εδαφικών στατιστικών μονάδων (NUTS) - 1"@el ;
+                                   rdfs:label "Номенклатура статистичких територијалних јединица (НСТЈ) - ниво 1"@sr ;
+                                   skos:prefLabel "Номенклатура статистичких територијалних јединица (НСТЈ) - ниво 1"@sr ;
+                                   rdfs:label "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 1"@sh ;
+                                   skos:prefLabel "Nomenklatura prostornih jedinica za statistiku (NUTS) - nivo 1"@sh ;
+                                   rdfs:label "Spoločná nomenklatúra územných jednotiek pre štatistické účely (NUTS) - úroveň 1"@sk ;
+                                   skos:prefLabel "Spoločná nomenklatúra územných jednotiek pre štatistické účely (NUTS) - úroveň 1"@sk ;
+                                   dct:publisher ?EurostatPublisher .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
