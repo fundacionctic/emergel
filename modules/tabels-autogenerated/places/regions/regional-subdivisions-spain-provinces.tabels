@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?HASCCode,?province,?regionCode,?ISOCode,?nuts2,?nuts3,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?note_en,?INECode,?PCCode,?TGNCode,?ptlabel,?enlabel,?arlabel,?pop2011,?areakm2] IN horizontal 
+    MATCH [?provinceCode,?HASCCode,?province,?regionCode,?ISOCode,?nuts2,?nuts3,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?note_en,?INECode,?PCCode,?TGNCode,?ptlabel,?enlabel,?arlabel,?pop2011,?areakm2,?extlabel] IN horizontal 
     
   WHEN not matches (?provinceCode,"") do
   LET ?provinceResource = resource(concat("ES_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
@@ -26,6 +26,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLangLabel = setLangTag(?eslabel, "es")
     LET ?astLangLabel = setLangTag(?astlabel, "ast")
+    LET ?extLangLabel = setLangTag(?extlabel, "ext")
     LET ?caLangLabel = setLangTag(?calabel, "ca")
     LET ?euLangLabel = setLangTag(?eulabel, "eu")
     LET ?glLangLabel = setLangTag(?gllabel, "gl")
@@ -63,7 +64,9 @@ CONSTRUCT {
                               rdfs:label "Provincias de España"@gl ;
                               skos:prefLabel "Provincias de España"@gl ;
                               rdfs:label "Províncias da Espanha"@pt ;
-                              skos:prefLabel "Províncias da Espanha"@pt .
+                              skos:prefLabel "Províncias da Espanha"@pt ;
+                              rdfs:label "Províncias d'España"@ext ;
+                              skos:prefLabel "Províncias d'España"@ext .
   
   emergelModules:ESProvinceISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Spain"@en ;
@@ -127,6 +130,7 @@ CONSTRUCT {
                   skos:prefLabel ?province ; 
                   skos:prefLabel ?esLangLabel ;
                   skos:prefLabel ?astLangLabel ;
+                  skos:prefLabel ?extLangLabel ;
                   skos:prefLabel ?caLangLabel ;
                   skos:prefLabel ?euLangLabel ;
                   skos:prefLabel ?glLangLabel ;
