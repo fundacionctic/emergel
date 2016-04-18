@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?INEProvinceCode,?lau2,?INEMunicipalityCode,?HASCCode,?LOCode,?esLabel,?enLabel,?astLabel,?caLabel,?glLabel,?ocLabel,?areakm2,?pop2001,?pop2011] IN horizontal 
+    MATCH [?provinceCode,?INEProvinceCode,?lau2,?INEMunicipalityCode,?HASCCode,?LOCode,?esLabel,?enLabel,?astLabel,?caLabel,?glLabel,?ocLabel,?areakm2,?pop2001,?pop2011,?euLabel,?anLabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("ES_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?municipalityResource = resource(concat("ES_DIVISION_LEVEL_3_",replace(?INEMunicipalityCode,"-","_")),emergelModules)
@@ -43,6 +43,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   ;
   WHEN not matches(?ocLabel,"") DO
   LET ?ocLangLabel = setLangTag(?ocLabel,"oc")
+  ;
+  WHEN not matches(?euLabel,"") DO
+  LET ?euLangLabel = setLangTag(?euLabel,"eu")
+  ;
+  WHEN not matches(?anLabel,"") DO
+  LET ?anLangLabel = setLangTag(?anLabel,"an")
 }
 
   /*  LET ?caLangLabel = setLangTag(?calabel, "ca")
@@ -133,6 +139,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLangLabel ;
                   skos:inScheme emergelModules:ESMunicipalityList;
                   emergel:hasCode ?municipalityINECodeResource ;
+                  skos:notation ?municipalityLAU2CodeResource ;
                   emergel:hasCode ?municipalityLAU2CodeResource ;
                   skos:broader ?provinceResource .
 
@@ -198,5 +205,15 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?municipalityResource skos:prefLabel ?ocLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?euLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?anLangLabel .
  
 }
