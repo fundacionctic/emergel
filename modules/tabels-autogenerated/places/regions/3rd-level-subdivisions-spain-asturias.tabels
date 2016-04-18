@@ -12,14 +12,16 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?provinceCode,?INERegionCode,?INEMunicipalityCode,?ISOcode,?astLabel,?esLabel,?enLabel,?nuts2,?nuts3,?lau2,?astaltLabel,?capital,?capitalast,?capitales,?capitalCode] IN horizontal 
+    MATCH [?regionCode,?provinceCode,?INERegionCode,?INEMunicipalityCode,?ISOcode,?astLabel,?esLabel,?enLabel,?nuts2,?nuts3,?lau2,?HASCCode,?astaltLabel,?capital,?capitalast,?capitales,?capitalCode] IN horizontal 
     
   LET ?provinceResource = resource(concat("ES_DIVISION_LEVEL_2_ES_",replace(?provinceCode,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?municipalityResource = resource(concat("ES_DIVISION_LEVEL_3_",replace(?INEMunicipalityCode,"-","_")),emergelModules)
   LET ?municipalityINECodeResource = resource(concat("ES_DIVISION_LEVEL_3_INE_CODE_",replace(?INEMunicipalityCode,"-","_")),emergelModules)
   LET ?municipalityLauCodeResource = resource(concat("ES_DIVISION_LEVEL_3_LAU_2_CODE_",replace(?lau2,"-","_")),emergelModules)
+  LET ?municipalityHASCCodeResource = resource(concat("ES_DIVISION_LEVEL_3_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?INEPublisher = resource("STANDARDIZATION_ORGANIZATION_INE",emergelModules)
   LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   
   LET ?esLangLabel = setLangTag(?esLabel, "es")
   LET ?astLangLabel = setLangTag(?astLabel, "ast")
@@ -77,6 +79,19 @@ CONSTRUCT {
                                    skos:prefLabel "Códigos INE de los concejos de Asturias"@es ;
                                    dct:publisher ?INEPublisher .
 
+  emergelModules:ESASOMunicipalityHASCCodeList a emergelModules:Country;
+                                   rdfs:label "HASC (Hierarchical administrative subdivision codes) codes for the municipalities of Spain" ;
+                                   skos:prefLabel "HASC (Hierarchical administrative subdivision codes) codes for the municipalities of Spain" ;
+                                   rdfs:label "HASC (Hierarchical administrative subdivision codes) codes for the municipalities of Spain"@en ;
+                                   skos:prefLabel "HASC (Hierarchical administrative subdivision codes) codes for the municipalities of Spain"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de los municipios de España"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de los municipios de España"@es ;
+                                   rdfs:label "Codis HASC (Hierarchical administrative subdivision codes) dels municipis d'Espanya"@ca ;
+                                   skos:prefLabel "Codis HASC (Hierarchical administrative subdivision codes) dels municipis d'Espanya"@ca ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de los municipios d'España"@ast ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de los municipios d'España"@ast ;
+                                   dct:publisher ?HASCPublisher .
+
   emergelModules:ESASOMunicipalityLAU2CodeList a emergelModules:Country;
                                    rdfs:label "LAU-2 codes for the municipalities of Asturias"@en ;
                                    skos:prefLabel "LAU-2 codes for the municipalities of Asturias"@en ;
@@ -112,6 +127,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:ESASOMunicipalityList;
                   emergel:hasCode ?municipalityLauCodeResource ;
                   emergel:hasCode ?municipalityINECodeResource ;
+                  emergel:hasCode ?municipalityHASCCodeResource ;
                   skos:broader ?provinceResource .
 
   
@@ -127,6 +143,12 @@ CONSTRUCT {
                   rdfs:label ?lau2 ;
                   skos:prefLabel ?lau2 ; 
                   skos:inScheme emergelModules:ESASOMunicipalityLAU2CodeList;
+                  emergel:codeOf ?municipalityResource .
+
+  ?municipalityHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:ESASOMunicipalityHASCCodeList;
                   emergel:codeOf ?municipalityResource .
 }
 
