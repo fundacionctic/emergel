@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?INEProvinceCode,?lau2,?INEMunicipalityCode,?HASCCode,?LOCode,?esLabel,?enLabel,?astLabel,?caLabel,?glLabel,?ocLabel,?areakm2,?pop2001,?pop2011,?euLabel,?anLabel] IN horizontal 
+    MATCH [?provinceCode,?INEProvinceCode,?lau2,?INEMunicipalityCode,?HASCCode,?LOCode,?esLabel,?enLabel,?astLabel,?caLabel,?glLabel,?euLabel,?ocLabel,?areakm2,?pop2001,?pop2011,?anLabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("ES_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?municipalityResource = resource(concat("ES_DIVISION_LEVEL_3_",replace(?INEMunicipalityCode,"-","_")),emergelModules)
@@ -71,9 +71,13 @@ CONSTRUCT {
                               rdfs:label "Municipios d'España"@ast ;
                               skos:prefLabel "Municipios d'España"@ast ;
                               rdfs:label "Concellos de España"@gl ;
-                              skos:prefLabel "Concellos de España"@gl .
+                              skos:prefLabel "Concellos de España"@gl ;
+                              rdfs:label "Municipis d'Espanya"@ca ;
+                              skos:prefLabel "Municipis d'Espanya"@ca .
   
   emergelModules:ESMunicipalityINECodeList a emergelModules:Country;
+                                   rdfs:label "INE codes for the municipalities of Spain" ;
+                                   skos:prefLabel "INE codes for the municipalities of Spain" ;
                                    rdfs:label "INE codes for the municipalities of Spain"@en ;
                                    skos:prefLabel "INE codes for the municipalities of Spain"@en ;
                                    rdfs:label "Códigos INE de los municipios d'España"@ast ;
@@ -185,11 +189,6 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?municipalityResource skos:prefLabel ?astLangLabel .
- 
-}
-
-CONSTRUCT {
-  ?municipalityResource skos:prefLabel ?caLangLabel .
  
 }
 
