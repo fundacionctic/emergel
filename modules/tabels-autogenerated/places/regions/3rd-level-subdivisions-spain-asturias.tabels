@@ -125,6 +125,7 @@ CONSTRUCT {
                   skos:prefLabel ?astLangLabel ;
                   skos:prefLabel ?enLangLabel ;
                   skos:inScheme emergelModules:ESASOMunicipalityList;
+                  skos:inScheme emergelModules:ESMunicipalityList;
                   emergel:hasCode ?municipalityLauCodeResource ;
                   emergel:hasCode ?municipalityINECodeResource ;
                   emergel:hasCode ?municipalityHASCCodeResource ;
@@ -137,18 +138,21 @@ CONSTRUCT {
                   rdfs:label ?INEMunicipalityCode ;
                   skos:prefLabel ?INEMunicipalityCode ; 
                   skos:inScheme emergelModules:ESASOMunicipalityINECodeList;
+                  skos:inScheme emergelModules:ESMunicipalityINECodeList;
                   emergel:codeOf ?municipalityResource .
 
   ?municipalityLauCodeResource a skos:Concept;
                   rdfs:label ?lau2 ;
                   skos:prefLabel ?lau2 ; 
                   skos:inScheme emergelModules:ESASOMunicipalityLAU2CodeList;
+                  skos:inScheme emergelModules:ESMunicipalityLAU2CodeList;
                   emergel:codeOf ?municipalityResource .
 
   ?municipalityHASCCodeResource a skos:Concept;
                   rdfs:label ?HASCCode ;
                   skos:prefLabel ?HASCCode ; 
                   skos:inScheme emergelModules:ESASOMunicipalityHASCCodeList;
+                  skos:inScheme emergelModules:ESMunicipalityHASCCodeList;
                   emergel:codeOf ?municipalityResource .
 }
 
