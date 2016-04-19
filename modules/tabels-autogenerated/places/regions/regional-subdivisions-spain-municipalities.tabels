@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?INEProvinceCode,?lau2,?INEMunicipalityCode,?HASCCode,?LOCode,?esLabel,?enLabel,?astLabel,?caLabel,?glLabel,?euLabel,?ocLabel,?areakm2,?pop2001,?pop2011,?anLabel] IN horizontal 
+    MATCH [?provinceCode,?INEProvinceCode,?lau2,?INEMunicipalityCode,?HASCCode,?LOCode,?esLabel,?enLabel,?astLabel,?caLabel,?glLabel,?euLabel,?ocLabel,?areakm2,?pop2001,?pop2011,?anLabel,?extLabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("ES_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?municipalityResource = resource(concat("ES_DIVISION_LEVEL_3_",replace(?INEMunicipalityCode,"-","_")),emergelModules)
@@ -49,6 +49,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   ;
   WHEN not matches(?anLabel,"") DO
   LET ?anLangLabel = setLangTag(?anLabel,"an")
+  ;
+  WHEN not matches(?extLabel,"") DO
+  LET ?extLangLabel = setLangTag(?extLabel,"ext")
 }
 
   /*  LET ?caLangLabel = setLangTag(?calabel, "ca")
@@ -73,7 +76,10 @@ CONSTRUCT {
                               rdfs:label "Concellos de España"@gl ;
                               skos:prefLabel "Concellos de España"@gl ;
                               rdfs:label "Municipis d'Espanya"@ca ;
-                              skos:prefLabel "Municipis d'Espanya"@ca .
+                              skos:prefLabel "Municipis d'Espanya"@ca ;
+                              rdfs:label "Monicípius d'España"@ext ;
+                              skos:prefLabel "Monicípius d'España"@ext .
+
   
   emergelModules:ESMunicipalityINECodeList a emergelModules:Country;
                                    rdfs:label "INE codes for the municipalities of Spain" ;
@@ -214,5 +220,10 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?municipalityResource skos:prefLabel ?anLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?extLangLabel .
  
 }
