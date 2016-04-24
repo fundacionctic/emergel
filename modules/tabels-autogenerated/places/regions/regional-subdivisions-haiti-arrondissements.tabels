@@ -39,19 +39,21 @@ CONSTRUCT {
                               rdfs:label "Distritos de Haiti"@pt ;
                               skos:prefLabel "Distritos de Haiti"@pt .
   
-  emergelModules:HTDepartmentsISOCodeList a emergelModules:Country;
-                                   rdfs:label "ISO codes for the arrondissements of Haiti"@en ;
-                                   skos:prefLabel "ISO codes for the arrondissements of Haiti"@en ;
-                                   rdfs:label "Códigos ISO de los distritos de Haiti"@es ;
-                                   skos:prefLabel "Códigos ISO de los distritos de Haiti"@es ;
-                                   rdfs:label "Códigos ISO dos distritos de Haiti"@pt ;
-                                   skos:prefLabel "Códigos ISO dos distritos de Haiti"@pt ;
-                                   rdfs:label "Codes ISO des arrondissements d'Haïti"@fr ;
-                                   skos:prefLabel "Codes ISO des arrondissements d'Haïti"@fr ;
-                                   rdfs:label "Kód ISO 3166-2:HT - Awondisman nan Ayiti"@ht ;
-                                   skos:prefLabel "Kód ISO 3166-2:HT - Awondisman nan Ayiti"@ht .
+  emergelModules:HTArrondissementsHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the arrondissements of Haiti" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the arrondissements of Haiti" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the arrondissements of Haiti"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the arrondissements of Haiti"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de los distritos de Haiti"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de los distritos de Haiti"@es ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) dos distritos de Haiti"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) dos distritos de Haiti"@pt ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des arrondissements d'Haïti"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des arrondissements d'Haïti"@fr ;
+                                   rdfs:label "Kód HASC (Hierarchical administrative subdivision codes) - Awondisman nan Ayiti"@ht ;
+                                   skos:prefLabel "Kód HASC (Hierarchical administrative subdivision codes) - Awondisman nan Ayiti"@ht .
   
-  emergelModules:HTDepartmentsPCCodeList a emergelModules:Country;
+  emergelModules:HTArrondissementsPCCodeList a emergelModules:Country;
                                    rdfs:label "Postal codes for the arrondissements of Haiti"@en ;
                                    skos:prefLabel "Postal codes for the arrondissements of Haiti"@en ;
                                    rdfs:label "Códigos postales de los distritos de Haiti"@es ;
