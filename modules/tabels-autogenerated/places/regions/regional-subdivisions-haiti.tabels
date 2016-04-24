@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?htlabel,?fraltlabel,?htaltlabel,?eslabel,?esaltlabel,?esalt1label,?enlabel] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?htlabel,?fraltlabel,?htaltlabel,?eslabel,?esaltlabel,?esalt1label,?enlabel,?HASCCode,?PCCode,?pop2003,?areakm2,?areami2] IN horizontal 
     
   LET ?regionResource = resource(concat("HT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("HT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("HT_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("HT_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
           /*name of the country in local languages*/
     LET ?htCountryLabel = setLangTag("Ayiti", "ht")
@@ -29,6 +30,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?esalt1Label = setLangTag(?esalt1label, "es")
   LET ?fraltLabel = setLangTag(?fraltlabel, "fr")
   LET ?htaltLabel = setLangTag(?htaltlabel, "ht")
+
+  WHEN not matches(?PCCode,"") DO
+  LET ?PCCodeResource = resource(concat("HT_DEPARTMENT_POSTCODE_",replace(?PCCode," ","_")),emergelModules)
     
 
 CONSTRUCT {
@@ -79,6 +83,20 @@ CONSTRUCT {
                                    rdfs:label "Haiti īxeliuhca - FIPS"@nah ;
                                    skos:prefLabel "Haiti īxeliuhca - FIPS"@nah .
 
+  emergelModules:HTDepartmentsHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the departments of Haiti" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the departments of Haiti" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the departments of Haiti"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the departments of Haiti"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de los departamentos de Haiti"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de los departamentos de Haiti"@es ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) dos departamentos de Haiti"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) dos departamentos de Haiti"@pt ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des départements d'Haïti"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des départements d'Haïti"@fr ;
+                                   rdfs:label "Kód HASC (Hierarchical administrative subdivision codes) - Depatman nan Ayiti"@ht ;
+                                   skos:prefLabel "Kód HASC (Hierarchical administrative subdivision codes) - Depatman nan Ayiti"@ht .
+
 }
 
 CONSTRUCT {
@@ -95,6 +113,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:HTDepartmentsList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
@@ -112,4 +131,22 @@ CONSTRUCT {
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:HTDepartmentsFIPSCodeList;
                   emergel:codeOf ?regionResource .
+
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:HTDepartmentsHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+
+  ?PCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:HTDepartmentsPCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionResource emergel:hasCode ?PCCodeResource . 
+
 }
