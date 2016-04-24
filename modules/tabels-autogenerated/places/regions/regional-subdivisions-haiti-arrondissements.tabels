@@ -45,7 +45,7 @@ CONSTRUCT {
                               rdfs:label "Distritos de Haiti"@pt ;
                               skos:prefLabel "Distritos de Haiti"@pt .
   
-  emergelModules:HTArrondissementsHASCCodeList a emergelModules:Country;
+  emergelModules:HTArrondissementHASCCodeList a emergelModules:Country;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the arrondissements of Haiti" ;
                                    skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the arrondissements of Haiti" ;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the arrondissements of Haiti"@en ;
@@ -60,7 +60,7 @@ CONSTRUCT {
                                    skos:prefLabel "Kód HASC (Hierarchical administrative subdivision codes) - Awondisman nan Ayiti"@ht ;
                                    dct:publisher ?HASCPublisher .
   
-  emergelModules:HTArrondissementsPCCodeList a emergelModules:Country;
+  emergelModules:HTArrondissementPCCodeList a emergelModules:Country;
                                    rdfs:label "Postal codes for the arrondissements of Haiti"@en ;
                                    skos:prefLabel "Postal codes for the arrondissements of Haiti"@en ;
                                    rdfs:label "Códigos postales de los distritos de Haiti"@es ;
@@ -104,15 +104,15 @@ CONSTRUCT {
   ?regionResource skos:narrower ?provinceResource .
   
   ?provinceCodeResource a skos:Concept;
-                  rdfs:label ?regionCode ;
-                  skos:prefLabel ?regionCode ; 
-                  skos:inScheme emergelModules:HTArrondissementsHASCCodeList;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:HTArrondissementHASCCodeList;
                   emergel:codeOf ?provinceResource .
   
   ?PCCodeResource a skos:Concept;
                   rdfs:label ?PCCode ;
                   skos:prefLabel ?PCCode ; 
-                  skos:inScheme emergelModules:HTArrondissementsPCCodeList;
+                  skos:inScheme emergelModules:HTArrondissementPCCodeList;
                   emergel:codeOf ?provinceResource .
 }
 
