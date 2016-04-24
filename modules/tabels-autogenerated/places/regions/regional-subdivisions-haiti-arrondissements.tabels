@@ -24,13 +24,16 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?htLabel = setLangTag(?htlabel, "ht")
 
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
+
   WHEN not matches(?LOCode,"") DO
   LET ?provinceLOCodeResource = resource(concat("HT_PLACE_LOCODE_",replace(?LOCode," ","_")),emergelModules)
     
 
 CONSTRUCT {
   
-  emergelModules:HTDepartmentsList a emergelModules:Country;
+  emergelModules:HTArrondissementList a emergelModules:Country;
                               rdfs:label "Arrondissements of Haiti"@en ;
                               skos:prefLabel "Arrondissements of Haiti"@en ;
                               rdfs:label "Distritos de Haiti"@es ;
@@ -54,7 +57,8 @@ CONSTRUCT {
                                    rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des arrondissements d'Haïti"@fr ;
                                    skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des arrondissements d'Haïti"@fr ;
                                    rdfs:label "Kód HASC (Hierarchical administrative subdivision codes) - Awondisman nan Ayiti"@ht ;
-                                   skos:prefLabel "Kód HASC (Hierarchical administrative subdivision codes) - Awondisman nan Ayiti"@ht .
+                                   skos:prefLabel "Kód HASC (Hierarchical administrative subdivision codes) - Awondisman nan Ayiti"@ht ;
+                                   dct:publisher ?HASCPublisher .
   
   emergelModules:HTArrondissementsPCCodeList a emergelModules:Country;
                                    rdfs:label "Postal codes for the arrondissements of Haiti"@en ;
@@ -68,6 +72,20 @@ CONSTRUCT {
                                    rdfs:label "Kòd Sèvis - Awondisman nan Ayiti"@ht ;
                                    skos:prefLabel "Kòd Sèvis - Awondisman nan Ayiti"@ht .
 
+    emergelModules:HTPlacesLOCodeList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for arrondissements in Haiti" ;
+                                   skos:prefLabel "UN/LOCODEs for arrondissements in Haiti" ;
+                                   rdfs:label "UN/LOCODEs for arrondissements in Haiti"@en ;
+                                   skos:prefLabel "UN/LOCODEs for arrondissements in Haiti"@en ;
+                                   rdfs:label "Codis UN/LOCODEs per districtes a Haiti"@ca ;
+                                   skos:prefLabel "Codis UN/LOCODEs per districtes a Haiti"@ca ;
+                                   rdfs:label "Códigos UN/LOCODEs para distritos de Haiti"@es ;
+                                   skos:prefLabel "Códigos UN/LOCODEs para distritos de Haiti"@es ;
+                                   rdfs:label "Kód UN/LOCODE: Awondisman nan Ayiti"@ht ;
+                                   skos:prefLabel "Kód UN/LOCODE: Awondisman nan Ayiti"@ht ;
+                                   rdfs:label "UN/LOCODEs des arrondissements d'Haiti"@fr ;
+                                   skos:prefLabel "UN/LOCODEs des arrondissements d'Haiti"@fr ;
+                                   dct:publisher ?UNPublisher .
 }
 
 CONSTRUCT {
@@ -77,7 +95,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?frLabel ;
                   skos:prefLabel ?htLabel ;
-                  skos:inScheme emergelModules:HTArrondissementsList;
+                  skos:inScheme emergelModules:HTArrondissementList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?PCCodeResource ;
                   skos:notation ?provinceCode ;

@@ -31,6 +31,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?fraltLabel = setLangTag(?fraltlabel, "fr")
   LET ?htaltLabel = setLangTag(?htaltlabel, "ht")
 
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
   WHEN not matches(?PCCode,"") DO
   LET ?PCCodeResource = resource(concat("HT_DEPARTMENT_POSTCODE_",replace(?PCCode," ","_")),emergelModules)
     
@@ -65,7 +69,8 @@ CONSTRUCT {
                                    rdfs:label "ISO 3166-2:HT - Depatman nan Ayiti"@ht ;
                                    skos:prefLabel "ISO 3166-2:HT - Depatman nan Ayiti"@ht ;
                                    rdfs:label "Haiti īxeliuhca - ISO 3166-2:HT"@nah ;
-                                   skos:prefLabel "Haiti īxeliuhca - ISO 3166-2:HT"@nah .
+                                   skos:prefLabel "Haiti īxeliuhca - ISO 3166-2:HT"@nah ;
+                                   dct:publisher ?ISOPublisher .
   
   emergelModules:HTDepartmentsFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the departments of Haiti"@en ;
@@ -81,7 +86,8 @@ CONSTRUCT {
                                    rdfs:label "Tetãvore Haiti - FIPS"@gn ;
                                    skos:prefLabel "Tetãvore Haiti - FIPS"@gn ;
                                    rdfs:label "Haiti īxeliuhca - FIPS"@nah ;
-                                   skos:prefLabel "Haiti īxeliuhca - FIPS"@nah .
+                                   skos:prefLabel "Haiti īxeliuhca - FIPS"@nah ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:HTDepartmentsHASCCodeList a emergelModules:Country;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the departments of Haiti" ;
@@ -95,7 +101,8 @@ CONSTRUCT {
                                    rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des départements d'Haïti"@fr ;
                                    skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des départements d'Haïti"@fr ;
                                    rdfs:label "Kód HASC (Hierarchical administrative subdivision codes) - Depatman nan Ayiti"@ht ;
-                                   skos:prefLabel "Kód HASC (Hierarchical administrative subdivision codes) - Depatman nan Ayiti"@ht .
+                                   skos:prefLabel "Kód HASC (Hierarchical administrative subdivision codes) - Depatman nan Ayiti"@ht ;
+                                   dct:publisher ?HASCPublisher .
 
 }
 
