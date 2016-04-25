@@ -13,7 +13,7 @@ PREFIX dbpedia: <http://dbpedia.org/resource/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?code,?en,?enalt,?fr,?de,?ca,?es,?it,?pt,?ru,?ar,?el,?rmy,?ay,?gn,?gnalt,?nah,?qu] IN horizontal 
+    MATCH [?code,?en,?enalt,?fr,?de,?ca,?es,?it,?pt,?ru,?ar,?el,?rmy,?ay,?gn,?gnalt,?nah,?qu,?ht] IN horizontal 
     
   LET ?continentResource = resource(replace(?en," ","_"),dbpedia)
   LET ?enLangLabel = setLangTag(?en, "en")
@@ -67,6 +67,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     ;
     WHEN not matches(?qu,"") DO
       LET ?quLangLabel = setLangTag(?qu, "qu")
+    ;
+    WHEN not matches(?ht,"") DO
+      LET ?htLangLabel = setLangTag(?ht, "ht")
 
     }
 
@@ -148,4 +151,9 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?continentResource skos:prefLabel ?quLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?continentResource skos:prefLabel ?htLangLabel .
 }
