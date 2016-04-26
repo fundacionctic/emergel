@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?qulabel,?ISOCode,?FIPSCode,?enlabel,?esalt,?gnlabel,?nute1,?nute2] IN horizontal 
+    MATCH [?regionCode,?HASCCode,?region,?qulabel,?ISOCode,?FIPSCode,?enlabel,?esalt,?gnlabel,?nute1,?nute2] IN horizontal 
     
   LET ?regionResource = resource(concat("EC_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("EC_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("EC_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("EC_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
             /*name of the country in local languages*/
     LET ?ayCountryLabel = setLangTag("Ikwadur", "ay")
@@ -34,6 +35,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?CANPublisher = resource("STANDARDIZATION_ORGANIZATION_CAN",emergelModules)
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
     
 
 CONSTRUCT {
@@ -70,6 +72,17 @@ CONSTRUCT {
                                    skos:prefLabel "Códigos FIPS de las provincias del Ecuador"@es ;
                                    dct:publisher ?FIPSPublisher .
 
+  emergelModules:ECProvincesHASCCodeList a emergelModules:Country;
+                                   rdfs:label "HASC (Hierarchical administrative subdivision codes) - Tetãvore Ekuator"@gn ;
+                                   skos:prefLabel "HASC (Hierarchical administrative subdivision codes) - Tetãvore Ekuator"@gn ;
+                                   rdfs:label "HASC (Hierarchical administrative subdivision codes) codes for the provinces of Ecuador"@en ;
+                                   skos:prefLabel "HASC (Hierarchical administrative subdivision codes) codes for the provinces of Ecuador"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de las provincias de Ecuador"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de las provincias de Ecuador"@es ;
+                                   rdfs:label "Codis HASC (Hierarchical administrative subdivision codes) de les províncies d'Ecuador"@ca ;
+                                   skos:prefLabel "Codis HASC (Hierarchical administrative subdivision codes) de les províncies d'Ecuador"@ca ;
+                                   dct:publisher ?HASCPublisher .
+
   emergelModules:NUTE1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 1 codes"@en ;
                                    skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 1 codes"@en ;
@@ -97,6 +110,7 @@ CONSTRUCT {
                   emergel:hasCode ?regionCodeResource ;
                   skos:notation ?regionCode ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
                   emergel:hasCode ?nute2Res ;
                   skos:broader ?ISOResource .
   
@@ -126,5 +140,11 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:ECProvincesFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:ECProvincesHASCCodeList;
                   emergel:codeOf ?regionResource .
 }

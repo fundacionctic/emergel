@@ -234,16 +234,32 @@ CONSTRUCT {
     emergelModules:ICAOFirClassification a emergelModules:FIR ;
                               skos:prefLabel "ICAO FIR designators";
                                rdfs:label "ICAO FIR designators" ;
+                              skos:prefLabel "ICAO FIR designators"@en;
+                               rdfs:label "ICAO FIR designators"@en ;
                                dct:publisher ?ICAOPublisher .
   
     emergelModules:FirClassification a emergelModules:FIR ;
                                skos:prefLabel "ICAO flight information regions (FIR)";
                                rdfs:label "ICAO flight information regions (FIR)" ;
+                               skos:prefLabel "ICAO flight information regions (FIR)"@en;
+                               rdfs:label "ICAO flight information regions (FIR)"@en ;
                                dct:publisher ?ICAOPublisher .
 
     emergelModules:FIPSCountryCodeList a emergelModules:Country;
-                                   rdfs:label "FIPS country codes"@en ;
-                                   skos:prefLabel "FIPS country codes"@en ;
+                                   rdfs:label "FIPS (Federal Information Processing Standards) country codes" ;
+                                   skos:prefLabel "FIPS (Federal Information Processing Standards) country codes" ;
+                                   rdfs:label "FIPS (Federal Information Processing Standards) country codes"@en ;
+                                   skos:prefLabel "FIPS (Federal Information Processing Standards) country codes"@en ;
+                                   rdfs:label "Codes FIPS (Federal Information Processing Standards) de pays"@fr ;
+                                   skos:prefLabel "Codes FIPS (Federal Information Processing Standards) de pays"@fr ;
+                                   rdfs:label "Codis FIPS (Federal Information Processing Standards) de país"@ca ;
+                                   skos:prefLabel "Codis FIPS (Federal Information Processing Standards) de país"@ca ;
+                                   rdfs:label "Códigos FIPS (Federal Information Processing Standards) de país"@pt ;
+                                   skos:prefLabel "Códigos FIPS (Federal Information Processing Standards) de país"@pt ;
+                                   rdfs:label "Códigos FIPS (Federal Information Processing Standards) de país"@es ;
+                                   skos:prefLabel "Códigos FIPS (Federal Information Processing Standards) de país"@es ;
+                                   rdfs:label "Codici FIPS (Federal Information Processing Standards) di paese"@it ;
+                                   skos:prefLabel "Codici FIPS (Federal Information Processing Standards) di paese"@it ;
                                    dct:publisher ?FIPSPublisher .
 }
   
