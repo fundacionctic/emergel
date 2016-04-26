@@ -18,7 +18,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionCodeResource = resource(concat("EC_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("EC_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
   LET ?HASCCodeResource = resource(concat("EC_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
-  LET ?INECCCodeResource = resource(concat("EC_DIVISION_LEVEL_1_INEC_CODE_",?INECCode),emergelModules)
+  LET ?INECCodeResource = resource(concat("EC_DIVISION_LEVEL_1_INEC_CODE_",?INECCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
             /*name of the country in local languages*/
     LET ?ayCountryLabel = setLangTag("Ikwadur", "ay")
