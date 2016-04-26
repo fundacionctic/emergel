@@ -12,12 +12,13 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?HASCCode,?region,?qulabel,?ISOCode,?FIPSCode,?enlabel,?esalt,?gnlabel,?nute1,?nute2] IN horizontal 
+    MATCH [?regionCode,?HASCCode,?INECCode,?region,?qulabel,?ISOCode,?FIPSCode,?enlabel,?esalt,?gnlabel,?nute1,?nute2] IN horizontal 
     
   LET ?regionResource = resource(concat("EC_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("EC_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("EC_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
   LET ?HASCCodeResource = resource(concat("EC_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
+  LET ?INECCCodeResource = resource(concat("EC_DIVISION_LEVEL_1_INEC_CODE_",?INECCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
             /*name of the country in local languages*/
     LET ?ayCountryLabel = setLangTag("Ikwadur", "ay")
@@ -36,6 +37,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?INECPublisher = resource("STANDARDIZATION_ORGANIZATION_INEC",emergelModules)
     
 
 CONSTRUCT {
@@ -71,6 +73,17 @@ CONSTRUCT {
                                    rdfs:label "Códigos FIPS de las provincias del Ecuador"@es ;
                                    skos:prefLabel "Códigos FIPS de las provincias del Ecuador"@es ;
                                    dct:publisher ?FIPSPublisher .
+
+  emergelModules:ECProvincesINECCodeList a emergelModules:Country;
+                                   rdfs:label "INEC (Instituto Nacional de Estadística y Censos) codes for the provinces of Ecuador" ;
+                                   skos:prefLabel "INEC (Instituto Nacional de Estadística y Censos) codes for the provinces of Ecuador" ;
+                                   rdfs:label "INEC (Instituto Nacional de Estadística y Censos) codes for the provinces of Ecuador"@en ;
+                                   skos:prefLabel "INEC (Instituto Nacional de Estadística y Censos) codes for the provinces of Ecuador"@en ;
+                                   rdfs:label "INEC (Instituto Nacional de Estadística y Censos) - Tetãvore Ekuator"@gn ;
+                                   skos:prefLabel "INEC (Instituto Nacional de Estadística y Censos) - Tetãvore Ekuator"@gn ;
+                                   rdfs:label "Códigos INEC (Instituto Nacional de Estadística y Censos) de las provincias del Ecuador"@es ;
+                                   skos:prefLabel "Códigos INEC (Instituto Nacional de Estadística y Censos) de las provincias del Ecuador"@es ;
+                                   dct:publisher ?INECPublisher .
 
   emergelModules:ECProvincesHASCCodeList a emergelModules:Country;
                                    rdfs:label "HASC (Hierarchical administrative subdivision codes) - Tetãvore Ekuator"@gn ;
@@ -111,6 +124,7 @@ CONSTRUCT {
                   skos:notation ?regionCode ;
                   emergel:hasCode ?FIPSCodeResource ;
                   emergel:hasCode ?HASCCodeResource ;
+                  emergel:hasCode ?INECCodeResource ;
                   emergel:hasCode ?nute2Res ;
                   skos:broader ?ISOResource .
   
@@ -146,5 +160,11 @@ CONSTRUCT {
                   rdfs:label ?HASCCode ;
                   skos:prefLabel ?HASCCode ; 
                   skos:inScheme emergelModules:ECProvincesHASCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?INECCodeResource a skos:Concept;
+                  rdfs:label ?INECCode ;
+                  skos:prefLabel ?INECCode ; 
+                  skos:inScheme emergelModules:ECProvincesINECCCodeList;
                   emergel:codeOf ?regionResource .
 }
