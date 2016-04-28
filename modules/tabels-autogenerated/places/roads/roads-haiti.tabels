@@ -67,8 +67,8 @@ CONSTRUCT {
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?frLangLabel ;
                   skos:prefLabel ?htLangLabel ;
-                  skos:prefLabel ?enaltLangLabel ;
-                  skos:prefLabel ?fraltLangLabel ;
+                  skos:altLabel ?enaltLangLabel ;
+                  skos:altLabel ?fraltLangLabel ;
                   emergel:country ?ISOResource ;
                   skos:inScheme emergelModules:HaitiRoadsList ;
                   emergel:hasCode ?roadCodeResource ;
@@ -96,5 +96,5 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?roadResource skos:prefLabel ?fralt2LangLabel  .
+  ?roadResource skos:altLabel ?fralt2LangLabel  .
 }
