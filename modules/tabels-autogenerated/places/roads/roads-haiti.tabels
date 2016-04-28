@@ -1,0 +1,100 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/roadsHTI/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/roadsHTI/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?roadCode,?enlabel,?enaltlabel,?frlabel,?fraltlabel,?road,?fraltlabel1,?fraltlabel2,?ISOCode,?geodivision1,?geodivision2] IN horizontal 
+when not matches(?rowId, "")do
+LET ?roadResource = resource(concat("ROAD_",?roadCode),emergelModules)
+LET ?roadCodeResource = resource(concat("ROAD_CODE_",?roadCode),emergelModules)
+
+LET ?ISOResource = resource(?ISOCode,euCountry)
+LET ?enLangLabel = setLangTag(?enlabel, "en")
+LET ?enaltLangLabel = setLangTag(?enaltlabel, "en")
+LET ?frLangLabel = setLangTag(?frlabel, "fr")
+LET ?fraltLangLabel = setLangTag(?fraltlabel, "fr")
+LET ?htLangLabel = setLangTag(?road, "ht")
+
+{
+WHEN not matches(?geodivision1, "") DO
+LET ?geodivisionResource1 = resource(concat(substring(?geodivision1,0,2),"_DIVISION_LEVEL_1_",replace(?geodivision1,"-","_")),emergelModules)
+ ;
+WHEN not matches(?geodivision2, "") DO
+LET ?geodivisionResource2 = resource(concat(substring(?geodivision2,0,2),"_DIVISION_LEVEL_2_",replace(?geodivision2,"-","_")),emergelModules)
+WHEN not matches(?fraltlabel1,"") DO
+LET ?fralt1LangLabel = setLangTag(?fraltlabel1,"fr")
+ ;
+WHEN not matches(?fraltlabel2,"") DO
+LET ?fralt2LangLabel = setLangTag(?fraltlabel2,"fr")                       
+}
+
+CONSTRUCT {
+  
+  emergelModules:HaitiRoadsList a emergelModules:Country;
+                              rdfs:label "National Highways of Haiti" ;
+                              skos:prefLabel "National Highways of Haiti" ;
+                              rdfs:label "National Highways of Haiti"@en ;
+                              skos:prefLabel "National Highways of Haiti"@en ;
+                              rdfs:label "Routes nationales d'Haïti"@fr ;
+                              skos:prefLabel "Routes nationales d'Haïti"@fr ;
+                              rdfs:label "Gran wout nan Ayiti"@ht ;
+                              skos:prefLabel "Gran wout nan Ayiti"@ht .
+  
+  emergelModules:HaitiRoadsCodeList a emergelModules:Country ;
+                              rdfs:label "Codes for the National Highways of Haiti" ;
+                              skos:prefLabel "Codes for the National Highways of Haiti" ;
+                              rdfs:label "Codes for the National Highways of Haiti"@en ;
+                              skos:prefLabel "Codes for the National Highways of Haiti"@en ;
+                              rdfs:label "Codes des routes nationales d'Haïti"@fr ;
+                              skos:prefLabel "Codes des routes nationales d'Haïti"@fr ;
+                              rdfs:label "Kód nan gran wout nan Ayiti"@ht ;
+                              skos:prefLabel "Kód nan gran wout nan Ayiti"@ht .
+}
+
+CONSTRUCT {
+  ?roadResource a skos:Concept;
+                  rdfs:label ?road ;
+                  skos:prefLabel ?road ; 
+                  skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?frLangLabel ;
+                  skos:prefLabel ?htLangLabel ;
+                  skos:prefLabel ?enaltLangLabel ;
+                  skos:prefLabel ?fraltLangLabel ;
+                  emergel:country ?ISOResource ;
+                  skos:inScheme emergelModules:HaitiRoadsList ;
+                  emergel:hasCode ?roadCodeResource ;
+                  skos:notation ?roadCode .
+  
+  ?roadCodeResource a skos:Concept;
+                  rdfs:label ?roadCode ;
+                  skos:prefLabel ?roadCode ; 
+                  skos:inScheme emergelModules:HaitiRoadsCodeList;
+                  emergel:codeOf ?roadResource .
+}
+
+CONSTRUCT {
+  ?roadResource emergel:geoDivision ?geodivisionResource1 .
+  ?geodivisionResource1 emergel:transportationInfrastructure ?roadResource .
+}
+
+CONSTRUCT {
+  ?roadResource emergel:geoDivision ?geodivisionResource2 .
+  ?geodivisionResource2 emergel:transportationInfrastructure ?roadResource .
+}
+
+CONSTRUCT {
+  ?roadResource skos:altLabel ?fralt1LangLabel  .
+}
+
+CONSTRUCT {
+  ?roadResource skos:prefLabel ?fralt2LangLabel  .
+}
