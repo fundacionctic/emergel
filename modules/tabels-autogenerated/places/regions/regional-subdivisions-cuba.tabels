@@ -30,7 +30,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
-  LET ?ONEPublisher = resource("STANDARDIZATION_ORGANIZATION_ONE",emergelModules)
+  LET ?ONECUPublisher = resource("STANDARDIZATION_ORGANIZATION_ONECU",emergelModules)
     
 
 CONSTRUCT {
@@ -77,7 +77,7 @@ CONSTRUCT {
                                    skos:prefLabel "ONE (Oficina Nacional de Estadísticas) codes for the provinces of Cuba"@en ;
                                    rdfs:label "Códigos ONE (Oficina Nacional de Estadísticas) de las provincias de Cuba"@es ;
                                    skos:prefLabel "Códigos ONE (Oficina Nacional de Estadísticas) de las provincias de Cuba"@es ;
-                                   dct:publisher ?ONEPublisher .                                
+                                   dct:publisher ?ONECUPublisher .                                
 }
 
 CONSTRUCT {
