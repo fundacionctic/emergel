@@ -29,7 +29,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?enLabel = setLangTag(?region, "en")
   LET ?esLabel = setLangTag(?eslabel, "es")
-  LET ?esaltLabel = setLangTag(?esalt, "es")
+  LET ?esaltLabel = setLangTag(?esaltlabel, "es")
   LET ?frLabel = setLangTag(?frlabel, "fr")
   LET ?htLabel = setLangTag(?htlabel, "ht")
     
