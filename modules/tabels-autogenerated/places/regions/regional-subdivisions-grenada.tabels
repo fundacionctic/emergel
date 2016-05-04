@@ -125,8 +125,8 @@ CONSTRUCT {
                   emergel:codeOf ?regionResource .
 
   ?regionHASCCodeResource a skos:Concept;
-                  rdfs:label ?regionCode ;
-                  skos:prefLabel ?regionCode ; 
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
                   skos:inScheme emergelModules:GDParishHASCCodeList;
                   emergel:codeOf ?regionResource .
 }
