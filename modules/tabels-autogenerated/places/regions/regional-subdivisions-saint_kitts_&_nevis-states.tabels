@@ -20,6 +20,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?region = setLangTag(?region, "en")
   LET ?enaltLanglabel = setLangTag(?enaltlabel, "en")
   LET ?esLanglabel = setLangTag(?eslabel, "es")
+  LET ?carLanglabel = setLangTag(?carlabel, "car")
   LET ?frLanglabel = setLangTag(?frlabel, "fr")
   LET ?ptLanglabel = setLangTag(?ptlabel, "pt")
 
@@ -59,6 +60,7 @@ CONSTRUCT {
                   rdfs:label ?region ;
                   skos:prefLabel ?region ;
                   skos:prefLabel ?esLanglabel ;
+                  skos:prefLabel ?carLanglabel ;
                   skos:prefLabel ?frLanglabel ;
                   skos:prefLabel ?ptLanglabel ;
                   skos:altLabel ?enaltLanglabel ;
