@@ -1,0 +1,110 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/districtsAI/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/districtsAI/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?region,?HASCCode,?pop2011,?eslabel,?ptlabel,?noteen,?notees,?notefr,?notept] IN horizontal 
+    
+  LET ?regionResource = resource(concat("AI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("AI_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?region = setLangTag(?region, "en")
+  LET ?esLanglabel = setLangTag(?eslabel, "es")
+  LET ?frLanglabel = setLangTag(?frlabel, "fr")
+  LET ?ptLanglabel = setLangTag(?ptlabel, "pt")
+
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
+  {
+    WHEN not matches(?noteen,"") DO
+    LET ?noteenLangLabel = setLangTag(?noteen, "en")
+;
+    WHEN not matches(?notees,"") DO
+    LET ?noteesLangLabel = setLangTag(?notees, "es")
+;
+    WHEN not matches(?notefr,"") DO
+    LET ?notefrLangLabel = setLangTag(?notefr, "fr")
+;
+    WHEN not matches(?notept,"") DO
+    LET ?noteptLangLabel = setLangTag(?notept, "pt") 
+
+  }
+
+CONSTRUCT {
+  
+  emergelModules:AIDistrictList a emergelModules:Country;
+                              rdfs:label "Districts of Anguilla" ;
+                              skos:prefLabel "Districts of Anguilla" ;
+                              rdfs:label "Districts of Anguilla"@en ;
+                              skos:prefLabel "Districts of Anguilla"@en ;
+                              rdfs:label "Distritos de Anguila"@es ;
+                              skos:prefLabel "Distritos de Anguila"@es ;
+                              rdfs:label "Distritos de Anguila"@pt ;
+                              skos:prefLabel "Distritos de Anguila"@pt ;
+                              rdfs:label "Districts d'Anguilla"@fr ;
+                              skos:prefLabel "Districts d'Anguilla"@fr .
+
+  emergelModules:AIDistrictHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Anguilla" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Anguilla" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Anguilla"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Anguilla"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de los distritos de Anguila"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de los distritos de Anguila"@es ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des distritcs d'Anguilla"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des distritcs d'Anguilla"@fr ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) dos distritos de Anguila"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) dos distritos de Anguila"@pt ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:prefLabel ?esLanglabel ;
+                  skos:prefLabel ?frLanglabel ;
+                  skos:prefLabel ?ptLanglabel ;
+                  skos:inScheme emergelModules:AIDistrictList;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?HASCCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:AIDistrictHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:note ?noteenLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?regionResource skos:note ?noteesLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?regionResource skos:note ?notefrLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?regionResource skos:note ?noteptLangLabel .
+ 
+}
