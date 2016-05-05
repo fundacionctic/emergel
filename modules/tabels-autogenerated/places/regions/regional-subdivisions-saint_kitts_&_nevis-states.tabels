@@ -18,6 +18,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionCodeResource = resource(concat("KN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?region = setLangTag(?region, "en")
+  LET ?enaltLanglabel = setLangTag(?enaltlabel, "en")
   LET ?esLanglabel = setLangTag(?eslabel, "es")
   LET ?frLanglabel = setLangTag(?frlabel, "fr")
   LET ?ptLanglabel = setLangTag(?ptlabel, "pt")
@@ -60,6 +61,7 @@ CONSTRUCT {
                   skos:prefLabel ?esLanglabel ;
                   skos:prefLabel ?frLanglabel ;
                   skos:prefLabel ?ptLanglabel ;
+                  skos:altLabel ?enaltLanglabel ;
                   skos:inScheme emergelModules:KNDistrictList;
                   emergel:hasCode ?regionCodeResource ;
                   skos:notation ?regionCode ;
