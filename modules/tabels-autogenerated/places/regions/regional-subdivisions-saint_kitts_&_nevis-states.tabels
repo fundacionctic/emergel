@@ -1,0 +1,75 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/statesKN/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/statesKN/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?region,?ISOCode,?enaltlabel,?carlabel,?eslabel,?frlabel,?ptlabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("KN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("KN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?region = setLangTag(?region, "en")
+  LET ?esLanglabel = setLangTag(?eslabel, "es")
+  LET ?frLanglabel = setLangTag(?frlabel, "fr")
+  LET ?ptLanglabel = setLangTag(?ptlabel, "pt")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:KNDistrictList a emergelModules:Country;
+                              rdfs:label "States of Saint Kitts and Nevis" ;
+                              skos:prefLabel "States of Saint Kitts and Nevis" ;
+                              rdfs:label "States of Saint Kitts and Nevis"@en ;
+                              skos:prefLabel "States of Saint Kitts and Nevis"@en ;
+                              rdfs:label "Estados de San Cristóbal y Nieves"@es ;
+                              skos:prefLabel "Estados de San Cristóbal y Nieves"@es ;
+                              rdfs:label "Estados de São Cristóvão e Nevis"@pt ;
+                              skos:prefLabel "Estados de São Cristóvão e Nevis"@pt ;
+                              rdfs:label "États de Saint-Christophe-et-Niévès"@fr ;
+                              skos:prefLabel "États de Saint-Christophe-et-Niévès"@fr .
+  
+  emergelModules:KNDistrictISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the states of Saint Kitts and Nevis" ;
+                                   skos:prefLabel "ISO codes for the states of Saint Kitts and Nevis" ;
+                                   rdfs:label "ISO codes for the states of Saint Kitts and Nevis"@en ;
+                                   skos:prefLabel "ISO codes for the states of Saint Kitts and Nevis"@en ;
+                                   rdfs:label "Códigos ISO de los estados de San Cristóbal y Nievesa"@es ;
+                                   skos:prefLabel "Códigos ISO de los estados de San Cristóbal y Nieves"@es ;
+                                   rdfs:label "Códigos ISO dos estados de São Cristóvão e Nevis"@pt ;
+                                   skos:prefLabel "Códigos ISO dos estados de São Cristóvão e Nevis"@pt ;
+                                   rdfs:label "Codes ISO des états de Saint-Christophe-et-Niévès"@fr ;
+                                   skos:prefLabel "Codes ISO des états de Saint-Christophe-et-Niévès"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:prefLabel ?esLanglabel ;
+                  skos:prefLabel ?frLanglabel ;
+                  skos:prefLabel ?ptLanglabel ;
+                  skos:inScheme emergelModules:KNDistrictList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:KNDistrictISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
