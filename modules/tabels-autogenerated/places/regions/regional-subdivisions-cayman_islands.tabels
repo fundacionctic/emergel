@@ -71,4 +71,5 @@ CONSTRUCT {
                   rdfs:label ?HASCCode ;
                   skos:prefLabel ?HASCCode ; 
                   skos:inScheme emergelModules:KYDistrictHASCCodeList;
-      
+                  emergel:codeOf ?regionResource .
+}
