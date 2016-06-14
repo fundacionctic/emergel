@@ -1,0 +1,144 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/ETregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/ETregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?enlabel,?noteen,?pop2007,?areakm2,?areami2,?amlabel,?amaltlabel,?arlabel,?omlabel,?solabel,?enaltlabel,?aalabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("ET_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("ET_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("ET_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("ET_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+    LET ?amCountryLabel = setLangTag("ኢትዮጵያ", "am")
+    LET ?soCountryLabel = setLangTag("Itoobiya", "so")
+    LET ?omCountryLabel = setLangTag("Itoophiyaa", "om")
+    LET ?amlatCountryLabel = setLangTag("yeʾĪtiyoṗṗya Fēdēralawī Dēmokirasīyawī Rīpebilīk", "am-Latn")
+    LET ?amaltCountryLabel = setLangTag("የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ", "am")
+    LET ?enaltCountryLabel = setLangTag("Abyssinia", "en")
+
+  LET ?amlatLabel = setLangTag(?region, "am-Latn")
+  LET ?amLabel = setLangTag(?amlabel, "am")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+{
+WHEN not matches(?enaltlabel,"") DO
+LET ?enaltLabel = setLangTag(?enaltlabel, "en")
+;
+WHEN not matches(?amaltlabel,"") DO
+LET ?amaltLabel = setLangTag(?amaltlabel, "am")
+;
+WHEN not matches(?arlabel,"") DO
+LET ?arLabel = setLangTag(?arlabel, "ar")
+;
+WHEN not matches(?omlabel,"") DO
+LET ?omLabel = setLangTag(?omlabel, "om")
+;
+WHEN not matches(?solabel,"") DO
+LET ?soLabel = setLangTag(?solabel, "so")
+;
+WHEN not matches(?aalabel,"") DO
+LET ?aaLabel = setLangTag(?aalabel, "aa")
+}
+
+CONSTRUCT {
+  
+  emergelModules:ETCountyList a emergelModules:Country;
+                              rdfs:label "Regions and city administrations of Ethiopia" ;
+                              skos:prefLabel "Regions and city administrations of Ethiopia" ;
+                              rdfs:label "Regions and city administrations of Ethiopia"@en ;
+                              skos:prefLabel "Regions and city administrations of Ethiopia"@en ;
+                              rdfs:label "ولايات إثيوبيا"@ar ;
+                              skos:prefLabel "ولايات إثيوبيا"@ar ;
+                              rdfs:label "የኢትዮጵያ አስተዳደራዊ ክልሎች"@am ;
+                              skos:prefLabel "የኢትዮጵያ አስተዳደራዊ ክልሎች"@am .
+  
+  emergelModules:ETCountyISOCodeList a emergelModules:Country;
+                                   rdfs:label "የኢትዮጵያ አስተዳደራዊ ክልሎች - ISO 3166-2 ኮዶች"@am ;
+                                   skos:prefLabel "የኢትዮጵያ አስተዳደራዊ ክልሎች - ISO 3166-2 ኮዶች"@am ;
+                                   rdfs:label "ISO codes for the counties of Estonia"@en ;
+                                   skos:prefLabel "ISO codes for the counties of Estonia"@en ;
+                                   rdfs:label "ISO codes for the counties of Estonia" ;
+                                   skos:prefLabel "ISO codes for the counties of Estonia" ;
+                                   rdfs:label "ولايات إثيوبيا - ISO 3166-2:ET"@ar ;
+                                   skos:prefLabel "ولايات إثيوبيا - ISO 3166-2:ET"@ar ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:ETCountyFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "የኢትዮጵያ አስተዳደራዊ ክልሎች - FIPS ኮዶች"@am ;
+                                   skos:prefLabel "የኢትዮጵያ አስተዳደራዊ ክልሎች - FIPS ኮዶች"@am ;
+                                   rdfs:label "FIPS codes for the counties of Estonia"@en ;
+                                   skos:prefLabel "FIPS codes for the counties of Estonia"@en ;
+                                   rdfs:label "FIPS codes for the counties of Estonia" ;
+                                   skos:prefLabel "FIPS codes for the counties of Estonia" ;
+                                   rdfs:label "ولايات إثيوبيا - FIPS"@ar ;
+                                   skos:prefLabel "ولايات إثيوبيا - FIPS"@ar ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:ETCountyHASCCodeList a emergelModules:Country;
+                                   rdfs:label "የኢትዮጵያ አስተዳደራዊ ክልሎች - HASC (Hierarchical administrative subdivision codes) ኮዶች"@am ;
+                                   skos:prefLabel "የኢትዮጵያ አስተዳደራዊ ክልሎች - HASC (Hierarchical administrative subdivision codes) ኮዶች"@am ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the counties of Estonia" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the counties of Estonia" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the counties of Estonia"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the counties of Estonia"@en ;
+                                   rdfs:label "ولايات إثيوبيا - HASC (Hierarchical administrative subdivision codes)"@ru ;
+                                   skos:prefLabel "ولايات إثيوبيا - HASC (Hierarchical administrative subdivision codes)"@ru ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?amLabel ;
+                  skos:prefLabel ?amlatLabel ;
+                  skos:inScheme emergelModules:ETCountyList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?soCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:altLabel ?amaltCountryLabel ;
+               skos:altLabel ?enaltCountryLabel ;
+               skos:prefLabel ?amlatCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:ETCountyISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:ETCountyFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:ETCountyHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
