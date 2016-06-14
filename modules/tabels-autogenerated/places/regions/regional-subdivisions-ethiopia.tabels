@@ -70,10 +70,10 @@ CONSTRUCT {
   emergelModules:ETCountyISOCodeList a emergelModules:Country;
                                    rdfs:label "የኢትዮጵያ አስተዳደራዊ ክልሎች - ISO 3166-2 ኮዶች"@am ;
                                    skos:prefLabel "የኢትዮጵያ አስተዳደራዊ ክልሎች - ISO 3166-2 ኮዶች"@am ;
-                                   rdfs:label "ISO codes for the counties of Estonia"@en ;
-                                   skos:prefLabel "ISO codes for the counties of Estonia"@en ;
-                                   rdfs:label "ISO codes for the counties of Estonia" ;
-                                   skos:prefLabel "ISO codes for the counties of Estonia" ;
+                                   rdfs:label "ISO codes for the regions and city administrations of Ethiopia"@en ;
+                                   skos:prefLabel "ISO codes for the regions and city administrations of Ethiopia"@en ;
+                                   rdfs:label "ISO codes for the regions and city administrations of Ethiopia" ;
+                                   skos:prefLabel "ISO codes for the regions and city administrations of Ethiopia" ;
                                    rdfs:label "ولايات إثيوبيا - ISO 3166-2:ET"@ar ;
                                    skos:prefLabel "ولايات إثيوبيا - ISO 3166-2:ET"@ar ;
                                    dct:publisher ?ISOPublisher .
@@ -81,10 +81,10 @@ CONSTRUCT {
   emergelModules:ETCountyFIPSCodeList a emergelModules:Country;
                                    rdfs:label "የኢትዮጵያ አስተዳደራዊ ክልሎች - FIPS ኮዶች"@am ;
                                    skos:prefLabel "የኢትዮጵያ አስተዳደራዊ ክልሎች - FIPS ኮዶች"@am ;
-                                   rdfs:label "FIPS codes for the counties of Estonia"@en ;
-                                   skos:prefLabel "FIPS codes for the counties of Estonia"@en ;
-                                   rdfs:label "FIPS codes for the counties of Estonia" ;
-                                   skos:prefLabel "FIPS codes for the counties of Estonia" ;
+                                   rdfs:label "FIPS codes for the regions and city administrations of Ethiopia"@en ;
+                                   skos:prefLabel "FIPS codes for the regions and city administrations of Ethiopia"@en ;
+                                   rdfs:label "FIPS codes for the regions and city administrations of Ethiopia" ;
+                                   skos:prefLabel "FIPS codes for the regions and city administrations of Ethiopia" ;
                                    rdfs:label "ولايات إثيوبيا - FIPS"@ar ;
                                    skos:prefLabel "ولايات إثيوبيا - FIPS"@ar ;
                                    dct:publisher ?FIPSPublisher .
@@ -92,10 +92,10 @@ CONSTRUCT {
   emergelModules:ETCountyHASCCodeList a emergelModules:Country;
                                    rdfs:label "የኢትዮጵያ አስተዳደራዊ ክልሎች - HASC (Hierarchical administrative subdivision codes) ኮዶች"@am ;
                                    skos:prefLabel "የኢትዮጵያ አስተዳደራዊ ክልሎች - HASC (Hierarchical administrative subdivision codes) ኮዶች"@am ;
-                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the counties of Estonia" ;
-                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the counties of Estonia" ;
-                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the counties of Estonia"@en ;
-                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the counties of Estonia"@en ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions and city administrations of Ethiopia" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions and city administrations of Ethiopia" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions and city administrations of Ethiopia"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions and city administrations of Ethiopia"@en ;
                                    rdfs:label "ولايات إثيوبيا - HASC (Hierarchical administrative subdivision codes)"@ru ;
                                    skos:prefLabel "ولايات إثيوبيا - HASC (Hierarchical administrative subdivision codes)"@ru ;
                                    dct:publisher ?HASCPublisher .
@@ -141,4 +141,28 @@ CONSTRUCT {
                   skos:prefLabel ?HASCCode ; 
                   skos:inScheme emergelModules:ETCountyHASCCodeList;
                   emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?enaltLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?amaltLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?arLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?omLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?soLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?aaLabel .
 }
