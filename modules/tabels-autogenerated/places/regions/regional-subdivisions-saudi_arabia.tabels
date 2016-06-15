@@ -1,0 +1,154 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/SAregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/SAregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?PCCode,?region,?arlat1label,?arlat2label,?arlat3label,?arlabel,?araltlabel,?enlabel,?enaltlabel,?pop2010,?pop2004,?pop1992,?areakm2,?areami2,?capital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("SA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("SA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("SA_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("SA_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?regionPCCodeResource = resource(concat("SA_DIVISION_LEVEL_1_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+    LET ?amCountryLabel = setLangTag("ሳዑዲ አረቢያ", "am")
+    LET ?soCountryLabel = setLangTag("Sacuudi Carabiya", "so")
+    LET ?omCountryLabel = setLangTag("Sa'ud Arabiyaa", "om")
+    LET ?kuCountryLabel = setLangTag("Erebistana Siyûdî", "ku")
+    LET ?urCountryLabel = setLangTag("سعودی عرب", "ur")
+    LET ?tlCountryLabel = setLangTag("Kaharian ng Saudi Arabia", "tl")
+    LET ?enaltCountryLabel = setLangTag("Kingdom of Saudi Arabia (KSA)", "en")
+
+  LET ?arlatLabel = setLangTag(?region, "ar-Latn")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?arlat1Label = setLangTag(?arlat1label, "ar-Latn")
+  LET ?arlat2Label = setLangTag(?arlat2label, "ar-Latn")
+  LET ?arlat3Label = setLangTag(?arlat3label, "ar-Latn")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+{
+WHEN not matches(?enaltlabel,"") DO
+LET ?enaltLabel = setLangTag(?enaltlabel, "en")
+;
+WHEN not matches(?amaltlabel,"") DO
+LET ?araltLabel = setLangTag(?araltlabel, "ar")
+}
+
+CONSTRUCT {
+  
+  emergelModules:SARegionList a emergelModules:Country;
+                              rdfs:label "Regions of Saudi Arabia" ;
+                              skos:prefLabel "Regions of Saudi Arabia" ;
+                              rdfs:label "Regions of Saudi Arabia"@en ;
+                              skos:prefLabel "Regions of Saudi Arabia"@en ;
+                              rdfs:label "قائمة المناطق الإدارية السعودية"@ar ;
+                              skos:prefLabel "قائمة المناطق الإدارية السعودية"@ar ;
+                              rdfs:label "سعودی عرب کے علاقہ جات"@ur ;
+                              skos:prefLabel "سعودی عرب کے علاقہ جات"@ur .
+  
+  emergelModules:SARegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the regions of Saudi Arabia"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Saudi Arabia"@en ;
+                                   rdfs:label "ISO codes for the regions of Saudi Arabia" ;
+                                   skos:prefLabel "ISO codes for the regions of Saudi Arabia" ;
+                                   rdfs:label "قائمة المناطق الإدارية السعودية - ISO 3166-2:SA"@ar ;
+                                   skos:prefLabel "قائمة المناطق الإدارية السعودية - ISO 3166-2:SA"@ar ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:SARegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Saudi Arabia"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Saudi Arabia"@en ;
+                                   rdfs:label "FIPS codes for the regions of Saudi Arabia" ;
+                                   skos:prefLabel "FIPS codes for the regions of Saudi Arabia" ;
+                                   rdfs:label "قائمة المناطق الإدارية السعودية - FIPS"@ar ;
+                                   skos:prefLabel "قائمة المناطق الإدارية السعودية - FIPS"@ar ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:SARegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Saudi Arabia" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Saudi Arabia" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Saudi Arabia"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Saudi Arabia"@en ;
+                                   rdfs:label "قائمة المناطق الإدارية السعودية - HASC (Hierarchical administrative subdivision codes)"@ar ;
+                                   skos:prefLabel "قائمة المناطق الإدارية السعودية - HASC (Hierarchical administrative subdivision codes)"@ar ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:SARegionPCCodeList a emergelModules:Country;
+                                   rdfs:label "Postal code prefixes for the regions of Saudi Arabia"@en ;
+                                   skos:prefLabel "Postal code prefixes for the regions of Saudi Arabia"@en ;
+                                   rdfs:label "Postal code prefixes for the regions of Saudi Arabia" ;
+                                   skos:prefLabel "Postal code prefixes for the regions of Saudi Arabia" .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?arlatLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?arlat1Label ;
+                  skos:prefLabel ?arlat2Label ;
+                  skos:prefLabel ?arlat3Label ;
+                  skos:inScheme emergelModules:SARegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  emergel:hasCode ?regionPCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?soCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:prefLabel ?kuCountryLabel ;
+               skos:prefLabel ?urCountryLabel ;
+               skos:prefLabel ?tlCountryLabel ;
+               skos:altLabel ?enaltCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:SARegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:SARegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:SARegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionPCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:SARegionPCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?enaltLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?araltLabel .
+}
