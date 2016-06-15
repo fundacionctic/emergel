@@ -31,6 +31,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?arlatLabel = setLangTag(?region, "ar-Latn")
   LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
   LET ?arlat1Label = setLangTag(?arlat1label, "ar-Latn")
   LET ?arlat2Label = setLangTag(?arlat2label, "ar-Latn")
   LET ?arlat3Label = setLangTag(?arlat3label, "ar-Latn")
@@ -100,6 +101,7 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?arlatLabel ; 
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?arLabel ;
                   skos:prefLabel ?arlat1Label ;
                   skos:prefLabel ?arlat2Label ;
                   skos:prefLabel ?arlat3Label ;
