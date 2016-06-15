@@ -43,7 +43,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 WHEN not matches(?enaltlabel,"") DO
 LET ?enaltLabel = setLangTag(?enaltlabel, "en")
 ;
-WHEN not matches(?amaltlabel,"") DO
+WHEN not matches(?araltlabel,"") DO
 LET ?araltLabel = setLangTag(?araltlabel, "ar")
 }
 
