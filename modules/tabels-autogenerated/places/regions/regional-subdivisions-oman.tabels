@@ -1,0 +1,132 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/OMregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/OMregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?enlabel,?arlabel,?enaltlabel,?region,?pop2010,?areakm2,?areami2,?capital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("OM_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("OM_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("OM_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("OM_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+    LET ?amCountryLabel = setLangTag("ኦማን", "am")
+    LET ?soCountryLabel = setLangTag("Cumaan", "so")
+    LET ?omCountryLabel = setLangTag("Omaan", "om")
+    LET ?kuCountryLabel = setLangTag("Oman", "ku")
+    LET ?urCountryLabel = setLangTag("سلطنت عمان", "ur")
+    LET ?faCountryLabel = setLangTag("عمان", "fa")
+
+  LET ?arlatLabel = setLangTag(?region, "ar-Latn")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+{
+WHEN not matches(?enaltlabel,"") DO
+LET ?enaltLabel = setLangTag(?enaltlabel, "en")
+;
+WHEN not matches(?arlabel,"") DO
+LET ?arLabel = setLangTag(?arlabel, "ar")
+}
+
+CONSTRUCT {
+  
+  emergelModules:OMRegionList a emergelModules:Country;
+                              rdfs:label "Regions of Saudi Arabia" ;
+                              skos:prefLabel "Regions of Saudi Arabia" ;
+                              rdfs:label "Regions of Saudi Arabia"@en ;
+                              skos:prefLabel "Regions of Saudi Arabia"@en ;
+                              rdfs:label "قائمة المناطق الإدارية السعودية"@ar ;
+                              skos:prefLabel "قائمة المناطق الإدارية السعودية"@ar ;
+                              rdfs:label "سعودی عرب کے علاقہ جات"@ur ;
+                              skos:prefLabel "سعودی عرب کے علاقہ جات"@ur .
+  
+  emergelModules:OMRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the regions of Saudi Arabia"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Saudi Arabia"@en ;
+                                   rdfs:label "ISO codes for the regions of Saudi Arabia" ;
+                                   skos:prefLabel "ISO codes for the regions of Saudi Arabia" ;
+                                   rdfs:label "قائمة المناطق الإدارية السعودية - ISO 3166-2:OM"@ar ;
+                                   skos:prefLabel "قائمة المناطق الإدارية السعودية - ISO 3166-2:SA"@ar ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:OMRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Saudi Arabia"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Saudi Arabia"@en ;
+                                   rdfs:label "FIPS codes for the regions of Saudi Arabia" ;
+                                   skos:prefLabel "FIPS codes for the regions of Saudi Arabia" ;
+                                   rdfs:label "قائمة المناطق الإدارية السعودية - FIPS"@ar ;
+                                   skos:prefLabel "قائمة المناطق الإدارية السعودية - FIPS"@ar ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:OMRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Saudi Arabia" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Saudi Arabia" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Saudi Arabia"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Saudi Arabia"@en ;
+                                   rdfs:label "قائمة المناطق الإدارية السعودية - HASC (Hierarchical administrative subdivision codes)"@ar ;
+                                   skos:prefLabel "قائمة المناطق الإدارية السعودية - HASC (Hierarchical administrative subdivision codes)"@ar ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?arlatLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:inScheme emergelModules:OMRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?soCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:prefLabel ?kuCountryLabel ;
+               skos:prefLabel ?urCountryLabel ;
+               skos:prefLabel ?faCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:OMRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:OMRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:OMRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?enaltLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?arLabel .
+}
