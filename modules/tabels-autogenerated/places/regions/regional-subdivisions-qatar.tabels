@@ -1,0 +1,138 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/QAmunicipalities/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/QAmunicipalities/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?arlabel,?arlat1label,?arlat2label,?arlat3label,?enlabel,?pop2010,?areakm2,?areami2] IN horizontal 
+    
+  LET ?regionResource = resource(concat("QA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("QA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("QA_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("QA_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+    LET ?amCountryLabel = setLangTag("ቃጣር", "am")
+    LET ?soCountryLabel = setLangTag("Qatar", "so")
+    LET ?omCountryLabel = setLangTag("Kaataar", "om")
+    LET ?kuCountryLabel = setLangTag("Qeter", "ku")
+    LET ?urCountryLabel = setLangTag("قطر", "ur")
+    LET ?faCountryLabel = setLangTag("قطر", "fa")
+
+  LET ?arlatLabel = setLangTag(?region, "ar-Latn")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?arlat1Label = setLangTag(?arlat1label, "ar-Latn")
+  LET ?arlat2Label = setLangTag(?arlat2label, "ar-Latn")
+  LET ?arlat3Label = setLangTag(?arlat3label, "ar-Latn")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:QARegionList a emergelModules:Country;
+                              rdfs:label "Municipalities of Qatar" ;
+                              skos:prefLabel "Municipalities of Qatar" ;
+                              rdfs:label "Municipalities of Qatar"@en ;
+                              skos:prefLabel "Municipalities of Qatar"@en ;
+                              rdfs:label "قائمة بلديات قطر"@ar ;
+                              skos:prefLabel "قائمة بلديات قطر"@ar ;
+                              rdfs:label "شهرداری‌های قطر"@fa ;
+                              skos:prefLabel "شهرداری‌های قطر"@fa ;
+                              rdfs:label "قطر کی بلدیات"@ur ;
+                              skos:prefLabel "قطر کی بلدیات"@ur .
+  
+  emergelModules:QARegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the municipalities of Qatar"@en ;
+                                   skos:prefLabel "ISO codes for the municipalities of Qatar"@en ;
+                                   rdfs:label "ISO codes for the municipalities of Qatar" ;
+                                   skos:prefLabel "ISO codes for the municipalities of Qatar" ;
+                                   rdfs:label "قائمة بلديات قطر - ISO 3166-2:QA"@ar ;
+                                   skos:prefLabel "قائمة بلديات قطر - ISO 3166-2:QA"@ar ;
+                                   rdfs:label "شهرداری‌های قطر - ISO 3166-2:QA"@fa ;
+                                   skos:prefLabel "شهرداری‌های قطر - ISO 3166-2:QA"@fa ;
+                                   rdfs:label "قطر کی بلدیات - ISO 3166-2:QA"@ur ;
+                                   skos:prefLabel "قطر کی بلدیات - ISO 3166-2:QA"@ur ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:QARegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the municipalities of Qatar"@en ;
+                                   skos:prefLabel "FIPS codes for the municipalities of Qatar"@en ;
+                                   rdfs:label "FIPS codes for the municipalities of Qatar" ;
+                                   skos:prefLabel "FIPS codes for the municipalities of Qatar" ;
+                                   rdfs:label "قائمة بلديات قطر - FIPS"@ar ;
+                                   skos:prefLabel "قائمة بلديات قطر - FIPS"@ar ;
+                                   rdfs:label "شهرداری‌های قطر - FIPS"@fa ;
+                                   skos:prefLabel "شهرداری‌های قطر - FIPS"@fa ;
+                                   rdfs:label "قطر کی بلدیات - FIPS"@ur ;
+                                   skos:prefLabel "قطر کی بلدیات - FIPS"@ur ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:QARegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities of Qatar" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the municipalities of Qatar" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities of Qatar"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the municipalities of Qatar"@en ;
+                                   rdfs:label "قائمة بلديات قطر - HASC (Hierarchical administrative subdivision codes)"@ar ;
+                                   skos:prefLabel "قائمة بلديات قطر - HASC (Hierarchical administrative subdivision codes)"@ar ;
+                                   rdfs:label "شهرداری‌های قطر - HASC (Hierarchical administrative subdivision codes)"@fa ;
+                                   skos:prefLabel "شهرداری‌های قطر - HASC (Hierarchical administrative subdivision codes)"@fa ;
+                                   rdfs:label "قطر کی بلدیات - HASC (Hierarchical administrative subdivision codes)"@ur ;
+                                   skos:prefLabel "قطر کی بلدیات - HASC (Hierarchical administrative subdivision codes)"@ur ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?arlatLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?arlat1Label ;
+                  skos:prefLabel ?arlat2Label ;
+                  skos:prefLabel ?arlat3Label ;
+                  skos:inScheme emergelModules:QARegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?soCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:prefLabel ?kuCountryLabel ;
+               skos:prefLabel ?urCountryLabel ;
+               skos:prefLabel ?faCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:QARegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:QARegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:QARegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
