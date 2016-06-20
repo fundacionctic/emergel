@@ -1,0 +1,157 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/VNprovinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/VNprovinces/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?FIPSCode,?HASCCode,?regionCode,?PCCode,?region,?enlabel,?enaltlabel,?rulabel,?frlabel,?jalabel,?vihanilabel,?zhlabel,?noteja,?noteen,?notefr,?noteru,?notevi,?pop2009,?pop1999,?areakm2,?areami2,?capital,?part,?oldprovince] IN horizontal  
+    
+  LET ?regionResource = resource(concat("VN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("VN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("VN_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("VN_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?regionPCCodeResource = resource(concat("VN_DIVISION_LEVEL_1_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+    LET ?thCountryLabel = setLangTag("ประเทศเวียดนาม", "th")
+    LET ?kmCountryLabel = setLangTag("វៀតណាម", "km")
+    LET ?zhCountryLabel = setLangTag("越南", "zh")
+    LET ?tlCountryLabel = setLangTag("Byetnam", "tl")
+    LET ?tlaltCountryLabel = setLangTag("Republikang Sosyalista ng Byetnam", "tl")
+    LET ?vialtCountryLabel = setLangTag("Cộng hòa Xã hội chủ nghĩa Việt Nam", "vi")
+
+  LET ?viLabel = setLangTag(?region, "vi")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?enaltLabel = setLangTag(?enaltlabel, "en")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?vihaniLabel = setLangTag(?vihanilabel, "vi-Hani")
+  LET ?jaLabel = setLangTag(?jalabel, "ja")
+  LET ?zhLabel = setLangTag(?zhlabel, "zh")
+
+  LET ?notejaLabel = setLangTag(?noteja, "ja")
+  LET ?noteenLabel = setLangTag(?noteen, "en")
+  LET ?notefrLabel = setLangTag(?notefr, "fr")
+  LET ?noteruLabel = setLangTag(?noteru, "ru")
+  LET ?noteviLabel = setLangTag(?notevi, "vi")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:VNRegionList a emergelModules:Country;
+                              rdfs:label "Provinces of Vietnam" ;
+                              skos:prefLabel "Provinces of Vietnam" ;
+                              rdfs:label "Provinces of Vietnam"@en ;
+                              skos:prefLabel "Provinces of Vietnam"@en ;
+                              rdfs:label "Tỉnh thành Việt Nam"@vi ;
+                              skos:prefLabel "Tỉnh thành Việt Nam"@vi ;
+                              rdfs:label "Provinces du Viêt Nam"@fr ;
+                              skos:prefLabel "Provinces du Viêt Nam"@fr ;
+                              rdfs:label "Провинции Вьетнама"@ru ;
+                              skos:prefLabel "Провинции Вьетнама"@ru ;
+                              rdfs:label "Mga lalawigan ng Biyetnam"@tl ;
+                              skos:prefLabel "Mga lalawigan ng Biyetnam"@tl ;
+                              rdfs:label "越南的省"@zh ;
+                              skos:prefLabel "越南的省"@zh ;
+                              rdfs:label "จังหวัดของประเทศเวียดนาม"@th ;
+                              skos:prefLabel "จังหวัดของประเทศเวียดนาม"@th .
+  
+  emergelModules:VNRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of Vietnam"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Vietnam"@en ;
+                                   rdfs:label "ISO codes for the provinces of Vietnam" ;
+                                   skos:prefLabel "ISO codes for the provinces of Vietnam" ;
+                                   rdfs:label "Mã ISO cho các tỉnh của Việt Nam"@vi ;
+                                   skos:prefLabel "Mã ISO cho các tỉnh của Việt Nam"@vi ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:VNRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of Vietnam"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Vietnam"@en ;
+                                   rdfs:label "FIPS codes for the provinces of Vietnam" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Vietnam" ;
+                                   rdfs:label "Mã FIPS cho các tỉnh của Việt Nam"@vi ;
+                                   skos:prefLabel "Mã FIPS cho các tỉnh của Việt Nam"@vi ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:VNRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Vietnam" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Vietnam" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Vietnam"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Vietnam"@en ;
+                                   rdfs:label "Mã HASC (Hierarchical administrative subdivision codes) cho các tỉnh của Việt Nam"@vi ;
+                                   skos:prefLabel "Mã HASC (Hierarchical administrative subdivision codes) cho các tỉnh của Việt Nam"@vi ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:VNRegionPCCodeList a emergelModules:Country;
+                                   rdfs:label "Postal code prefixes for the provinces of Vietnam"@en ;
+                                   skos:prefLabel "Postal code prefixes for the provinces of Vietnam"@en ;
+                                   rdfs:label "Postal code prefixes for the provinces of Vietnam" ;
+                                   skos:prefLabel "Postal code prefixes for the provinces of Vietnam" .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:altLabel ?enaltLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?frLabel ;
+                  skos:prefLabel ?jaLabel ;
+                  skos:prefLabel ?vihaniLabel ;
+                  skos:prefLabel ?zhLabel ;
+                  skos:note ?notejaLabel ;
+                  skos:note ?noteenLabel ;
+                  skos:note ?noteruLabel ;
+                  skos:note ?notefrLabel ;
+                  skos:note ?noteviLabel ;
+                  skos:inScheme emergelModules:VNRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  emergel:hasCode ?regionPCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?thCountryLabel ;
+               skos:prefLabel ?kmCountryLabel ;
+               skos:prefLabel ?zhCountryLabel ;
+               skos:altLabel ?vialtCountryLabel ;
+               skos:prefLabel ?tlCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:VNRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:VNRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:VNRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionPCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:VNRegionPCCodeList;
+                  emergel:codeOf ?regionResource .
+}
