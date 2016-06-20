@@ -30,6 +30,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?amlatLabel = setLangTag(?region, "am-Latn")
   LET ?amLabel = setLangTag(?amlabel, "am")
   LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
@@ -41,9 +42,6 @@ LET ?enaltLabel = setLangTag(?enaltlabel, "en")
 ;
 WHEN not matches(?amaltlabel,"") DO
 LET ?amaltLabel = setLangTag(?amaltlabel, "am")
-;
-WHEN not matches(?arlabel,"") DO
-LET ?arLabel = setLangTag(?arlabel, "ar")
 ;
 WHEN not matches(?omlabel,"") DO
 LET ?omLabel = setLangTag(?omlabel, "om")
@@ -108,6 +106,7 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?amLabel ;
+                  skos:prefLabel ?arLabel ;
                   skos:prefLabel ?amlatLabel ;
                   skos:inScheme emergelModules:ETCountyList;
                   emergel:hasCode ?regionCodeResource ;
@@ -149,10 +148,6 @@ CONSTRUCT{
 
 CONSTRUCT{
   ?regionResource skos:altLabel ?amaltLabel .
-}
-
-CONSTRUCT{
-  ?regionResource skos:prefLabel ?arLabel .
 }
 
 CONSTRUCT{
