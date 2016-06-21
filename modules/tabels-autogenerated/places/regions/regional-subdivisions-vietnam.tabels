@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?FIPSCode,?HASCCode,?regionCode,?PCCode,?region,?enlabel,?enaltlabel,?rulabel,?frlabel,?jalabel,?vihanilabel,?zhlabel,?noteja,?noteen,?notefr,?noteru,?notevi,?pop2009,?pop1999,?areakm2,?areami2,?capital,?part,?oldprovince] IN horizontal  
+    MATCH [?ISOCode,?FIPSCode,?HASCCode,?regionCode,?PCCode,?region,?enlabel,?enaltlabel,?rulabel,?frlabel,?jalabel,?thlabel,?vihanilabel,?zhlabel,?noteja,?noteen,?notefr,?noteru,?notevi,?pop2009,?pop1999,?areakm2,?areami2,?capital,?part,?oldprovince] IN horizontal  
     
   LET ?regionResource = resource(concat("VN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("VN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -24,6 +24,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?thCountryLabel = setLangTag("ประเทศเวียดนาม", "th")
     LET ?kmCountryLabel = setLangTag("វៀតណាម", "km")
     LET ?zhCountryLabel = setLangTag("越南", "zh")
+    LET ?loCountryLabel = setLangTag("ປະເທດຫວຽດນາມ", "lo")
+    LET ?loaltCountryLabel = setLangTag("ສາທາລະນະລັດ ສັງຄົມນິຍົມ ຫວຽດນາມ", "lo")
     LET ?tlCountryLabel = setLangTag("Byetnam", "tl")
     LET ?tlaltCountryLabel = setLangTag("Republikang Sosyalista ng Byetnam", "tl")
     LET ?vialtCountryLabel = setLangTag("Cộng hòa Xã hội chủ nghĩa Việt Nam", "vi")
@@ -34,6 +36,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?frLabel = setLangTag(?frlabel, "fr")
   LET ?vihaniLabel = setLangTag(?vihanilabel, "vi-Hani")
   LET ?jaLabel = setLangTag(?jalabel, "ja")
+  LET ?thLabel = setLangTag(?thlabel, "th")
   LET ?zhLabel = setLangTag(?zhlabel, "zh")
 
   LET ?notejaLabel = setLangTag(?noteja, "ja")
@@ -109,6 +112,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?frLabel ;
                   skos:prefLabel ?jaLabel ;
+                  skos:prefLabel ?thLabel ;
                   skos:prefLabel ?vihaniLabel ;
                   skos:prefLabel ?zhLabel ;
                   skos:note ?notejaLabel ;
@@ -128,6 +132,8 @@ CONSTRUCT {
                skos:prefLabel ?thCountryLabel ;
                skos:prefLabel ?kmCountryLabel ;
                skos:prefLabel ?zhCountryLabel ;
+               skos:prefLabel ?loCountryLabel ;
+               skos:altLabel ?loaltCountryLabel ;
                skos:altLabel ?vialtCountryLabel ;
                skos:prefLabel ?tlCountryLabel .
   
