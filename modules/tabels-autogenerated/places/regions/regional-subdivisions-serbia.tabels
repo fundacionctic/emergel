@@ -205,6 +205,7 @@ CONSTRUCT {
                   skos:note ?enNoteLangLabel ;
                   skos:inScheme emergelModules:RSDistrictList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
@@ -231,6 +232,12 @@ CONSTRUCT {
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:RSDistrictISOCodeList;
                   emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:RSDistrictHASCCodeList;
+                  emergel:codeOf ?regionResource .
 }
 
 CONSTRUCT{
@@ -249,16 +256,5 @@ CONSTRUCT {
                   rdfs:label ?RZSCode ;
                   skos:prefLabel ?RZSCode ; 
                   skos:inScheme emergelModules:RSDistrictRZSCodeList;
-                  emergel:codeOf ?regionResource .
-}
-
-CONSTRUCT {
-
-  ?regionResource emergel:hasCode ?regionHASCCodeResource .
-
-  ?regionHASCCodeResource a skos:Concept;
-                  rdfs:label ?HASCCode ;
-                  skos:prefLabel ?HASCCode ; 
-                  skos:inScheme emergelModules:RSDistrictHASCCodeList;
                   emergel:codeOf ?regionResource .
 }
