@@ -1,0 +1,121 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/ECDepartments/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/ECDepartments/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?INECCode,?province,?qulabel,?enlabel,?capital,?areakm2,?pop1990,?pop2001,?pop2010,?HASCCode,?nute2,?nute3] IN horizontal 
+
+    
+  LET ?provinceResource = resource(concat("EC_DIVISION_LEVEL_2_INEC_CODE_",replace(?INECCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("EC_DIVISION_LEVEL_2_INEC_CODE_",replace(?INECCode,"-","_")),emergelModules)
+  LET ?HASCCodeResource = resource(concat("EC_DIVISION_LEVEL_2_HASC_CODE_",?HASCCode),emergelModules)
+  LET ?INECCodeResource = resource(concat("EC_DIVISION_LEVEL_2_INEC_CODE_",?INECCode),emergelModules)
+  LET ?regionResource = resource(concat("EC_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+    
+  LET ?esLabel = setLangTag(?province, "es")
+  LET ?quLabel = setLangTag(?qulabel, "qu")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+
+  LET ?nute2Res = resource(concat("NUTE2_CODE_LIST_",?nute2), emergelModules)
+  LET ?nute3Res = resource(concat("NUTE3_CODE_LIST_",?nute3), emergelModules)
+
+  LET ?CANPublisher = resource("STANDARDIZATION_ORGANIZATION_CAN",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?INECPublisher = resource("STANDARDIZATION_ORGANIZATION_INEC",emergelModules)
+    
+
+CONSTRUCT {
+  
+  emergelModules:ECCantonsList a emergelModules:Country;
+                              rdfs:label "Cantons of Ecuador"@en ;
+                              skos:prefLabel "Cantons of Ecuador"@en ;
+                              rdfs:label "Cantones del Ecuador"@es ;
+                              skos:prefLabel "Cantones del Ecuador"@es ;                              
+                              rdfs:label "Ikwadurpa kitinkuna"@qu ;
+                              skos:prefLabel "Ikwadurpa kitinkuna"@qu .
+
+  emergelModules:ECCantonsINECCodeList a emergelModules:Country;
+                                   rdfs:label "INEC (Instituto Nacional de Estadística y Censos) codes for the cantons of Ecuador" ;
+                                   skos:prefLabel "INEC (Instituto Nacional de Estadística y Censos) codes for the cantons of Ecuador" ;
+                                   rdfs:label "INEC (Instituto Nacional de Estadística y Censos) codes for the cantons of Ecuador"@en ;
+                                   skos:prefLabel "INEC (Instituto Nacional de Estadística y Censos) codes for the cantons of Ecuador"@en ;
+                                   rdfs:label "INEC (Instituto Nacional de Estadística y Censos) - Tetãvore Ekuator"@gn ;
+                                   skos:prefLabel "INEC (Instituto Nacional de Estadística y Censos) - Tetãvore Ekuator"@gn ;
+                                   rdfs:label "Códigos INEC (Instituto Nacional de Estadística y Censos) de los cantones del Ecuador"@es ;
+                                   skos:prefLabel "Códigos INEC (Instituto Nacional de Estadística y Censos) de los cantones del Ecuador"@es ;
+                                   dct:publisher ?INECPublisher .
+
+  emergelModules:ECCantonsHASCCodeList a emergelModules:Country;
+                                   rdfs:label "HASC (Hierarchical administrative subdivision codes) - Tetãvore Ekuator"@gn ;
+                                   skos:prefLabel "HASC (Hierarchical administrative subdivision codes) - Tetãvore Ekuator"@gn ;
+                                   rdfs:label "HASC (Hierarchical administrative subdivision codes) codes for the cantons of Ecuador"@en ;
+                                   skos:prefLabel "HASC (Hierarchical administrative subdivision codes) codes for the cantons of Ecuador"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de los cantones de Ecuador"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de los cantones de Ecuador"@es ;
+                                   rdfs:label "Codis HASC (Hierarchical administrative subdivision codes) dels cantons d'Ecuador"@ca ;
+                                   skos:prefLabel "Codis HASC (Hierarchical administrative subdivision codes) dels cantons d'Ecuador"@ca ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:NUTE2CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 2 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 2 codes"@en ;
+                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 2"@es ;
+                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 2"@es ;
+                                   dct:publisher ?CANPublisher .  
+
+  emergelModules:NUTE3CodeList a emergelModules:Country;
+                                   rdfs:label "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 3 codes"@en ;
+                                   skos:prefLabel "Nomenclature of Statistical Territorial Units (NUTE ANDINA) level 3 codes"@en ;
+                                   rdfs:label "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 3"@es ;
+                                   skos:prefLabel "Nomenclatura de las Unidades Territoriales Estadísticas de la Comunidad Andina (NUTE ANDINA) nivel 3"@es ;
+                                   dct:publisher ?CANPublisher . 
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?quLabel ;
+                  skos:inScheme emergelModules:ECCantonsList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  skos:notation ?INECCode ;
+                  emergel:hasCode ?HASCCodeResource ;
+                  emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?nute3Res ;
+                  skos:broader ?regionResource .
+
+  ?nute3Res a skos:Concept;
+           rdfs:label ?nute3 ;
+           skos:prefLabel ?nute3 ; 
+           skos:inScheme emergelModules:NUTE3CodeList ;
+           skos:broader ?nute2Res .  
+
+  ?nute2Res a skos:Concept;
+           rdfs:label ?nute2 ;
+           skos:prefLabel ?nute2 ; 
+           skos:inScheme emergelModules:NUTE2CodeList ;
+           skos:narrower ?nute3Res .
+
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:ECCantonsHASCCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?INECCode ;
+                  skos:prefLabel ?INECCode ; 
+                  skos:inScheme emergelModules:ECCantonsINECCodeList;
+                  emergel:codeOf ?provinceResource .
+}
