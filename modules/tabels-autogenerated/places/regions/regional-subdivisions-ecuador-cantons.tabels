@@ -15,10 +15,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?regionCode,?INECCode,?province,?qulabel,?enlabel,?capital,?areakm2,?pop1990,?pop2001,?pop2010,?HASCCode,?nute2,?nute3] IN horizontal 
 
     
-  LET ?provinceResource = resource(concat("EC_DIVISION_LEVEL_2_INEC_CODE_",replace(?INECCode,"-","_")),emergelModules)
+  LET ?provinceResource = resource(concat("EC_DIVISION_LEVEL_2_EC_",replace(?INECCode,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?provinceCodeResource = resource(concat("EC_DIVISION_LEVEL_2_INEC_CODE_",replace(?INECCode,"-","_")),emergelModules)
   LET ?HASCCodeResource = resource(concat("EC_DIVISION_LEVEL_2_HASC_CODE_",?HASCCode),emergelModules)
-  LET ?INECCodeResource = resource(concat("EC_DIVISION_LEVEL_2_INEC_CODE_",?INECCode),emergelModules)
   LET ?regionResource = resource(concat("EC_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
     
   LET ?esLabel = setLangTag(?province, "es")
@@ -94,6 +93,8 @@ CONSTRUCT {
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?nute3Res ;
                   skos:broader ?regionResource .
+
+  ?regionResource skos:narrower ?provinceResource .
 
   ?nute3Res a skos:Concept;
            rdfs:label ?nute3 ;
