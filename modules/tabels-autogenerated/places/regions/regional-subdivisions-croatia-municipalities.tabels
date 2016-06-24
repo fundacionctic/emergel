@@ -1,0 +1,190 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/municipalitiesHR/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/municipalitiesHR/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?province,?enlabel,?srlabel,?bslabel,?srlatlabel,?bscyrllabel,?shlabel,?HASCCode,?LAU2Code,?nuts3,?LOCode,?cslabel,?delabel,?hulabel,?sklabel,?uklabel,?noteen,?notehr,?tp,?pop2011,?pop2001,?areakm2,?capital] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("HR_DIVISION_LEVEL_2_",replace(?LAU2Code,"-","_")),emergelModules)
+  LET ?provinceHASCCodeResource = resource(concat("HR_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?provinceLAU2CodeResource = resource(concat("HR_DIVISION_LEVEL_2_LAU2_CODE_",replace(?LAU2Code,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("HR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?hrLabel = setLangTag(?province, "hr")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?bsLabel = setLangTag(?bslabel, "bs")
+  LET ?srLabel = setLangTag(?srlabel, "sr")
+  LET ?bscyrlLabel = setLangTag(?bscyrllabel, "bs-Cyrl")
+  LET ?srlatLabel = setLangTag(?srlatlabel, "sr-Latn")
+
+  LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
+
+{
+WHEN not matches(?cslabel, "") DO
+LET ?csLangLabel = setLangTag(?cslabel, "cs")
+;
+WHEN not matches(?hulabel, "") DO
+LET ?huLangLabel = setLangTag(?hulabel, "hu")
+;
+WHEN not matches(?sklabel, "") DO
+LET ?skLangLabel = setLangTag(?sklabel, "sk")
+;
+WHEN not matches(?uklabel, "") DO
+LET ?ukLangLabel = setLangTag(?uklabel, "uk")
+;
+WHEN not matches(?delabel, "") DO
+LET ?deLangLabel = setLangTag(?delabel, "de")
+;
+WHEN not matches(?LOCode,"") DO
+LET ?provinceLOCodeResource = resource(concat("HR_PLACE_LOCODE_",replace(?LOCode," ","_")),emergelModules)
+}
+
+
+CONSTRUCT {
+  
+  emergelModules:HRMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities and cities of Croatia" ;
+                              skos:prefLabel "Municipalities and cities of Croatia" ;
+                              rdfs:label "Municipalities and cities of Croatia"@en ;
+                              skos:prefLabel "Municipalities and cities of Croatia"@en ;
+                              rdfs:label "Градови и општине Републике Хрватске"@sr ;
+                              skos:prefLabel "Градови и општине Републике Хрватске"@sr ;
+                              rdfs:label "Gradovi i opštine Republike Hrvatske"@sr-Latn ;
+                              skos:prefLabel "Gradovi i opštine Republike Hrvatske"@sr-Latn ;
+                              rdfs:label "Gradovi i opštine Republike Hrvatske"@sh ;
+                              skos:prefLabel "Gradovi i opštine Republike Hrvatske"@sh ;
+                              rdfs:label "Gradovi i općine u Hrvatskoj"@bs ;
+                              skos:prefLabel "Gradovi i općine u Hrvatskoj"@bs ;
+                              rdfs:label "Градови и опћине у Хрватској"@bs-Cyrl ;
+                              skos:prefLabel "Градови и опћине у Хрватској"@bs-Cyrl ;
+                              rdfs:label "Municipalités de la Croatie"@fr ;
+                              skos:prefLabel "Municipalités de la Croatie"@fr ;
+                              rdfs:label "Gradovi i općine u Hrvatskoj"@hr ;
+                              skos:prefLabel "Gradovi i općine u Hrvatskoj"@hr ;
+                              rdfs:label "Önkormányzatok és a városok Horvátország"@hu ;
+                              skos:prefLabel "Önkormányzatok és a városok Horvátország"@hu ;
+                              rdfs:label "Municipii şi oraşe din Croatia"@ro ;
+                              skos:prefLabel "Municipii şi oraşe din Croatia"@ro ;
+                              rdfs:label "Municipii şi oraşe din Croatia"@rup ;
+                              skos:prefLabel "Municipii şi oraşe din Croatia"@rup .
+  
+  emergelModules:HRMunicipalityLAU2CodeList a emergelModules:Country;
+                                   rdfs:label "Local Administrative Units (LAU) level 2 codes for the municipalities of Portugal" ;
+                                   skos:prefLabel "Local Administrative Units (LAU) level 2 codes for the municipalities of Portugal" ;
+                                   rdfs:label "Local Administrative Units (LAU) level 2 codes for the municipalities of Portugal"@en ;
+                                   skos:prefLabel "Local Administrative Units (LAU) level 2 codes for the municipalities of Portugal"@en ;
+                                   rdfs:label "Lokalne upravne jedinice - Kodovi LAU 2"@hr ;
+                                   skos:prefLabel "Lokalne upravne jedinice - Kodovi LAU 2"@hr ;
+                                   rdfs:label "Локалне административне јединице - Кодови ЛАУ/LAU 2"@sr ;
+                                   skos:prefLabel "Локалне административне јединице - Кодови ЛАУ/LAU 2"@sr .
+
+  emergelModules:HRMunicipalityHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities and cities of Croatia" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the municipalities and cities of Croatia" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities and cities of Croatia"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the municipalities and cities of Croatia"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des provinces de la Croatie"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des provinces de la Croatie"@fr ;
+                                   rdfs:label "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Republike Hrvatske"@sh ;
+                                   skos:prefLabel "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Republike Hrvatske"@sh ;
+                                   rdfs:label "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Republike Hrvatske"@bs ;
+                                   skos:prefLabel "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Republike Hrvatske"@bs ;
+                                   rdfs:label "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Republike Hrvatske"@hr ;
+                                   skos:prefLabel "Kodovi HASC (Hierarchical administrative subdivision codes) - Općine/opštine i gradovi Republike Hrvatske"@hr ;
+                                   rdfs:label "Кодови ХАСК/HASC (Hierarchical administrative subdivision codes) - Опћине/општине и градови Републике Хрватске"@bs-Cyrl ;
+                                   skos:prefLabel "Кодови ХАСК/HASC (Hierarchical administrative subdivision codes) - Опћине/општине и градови Републике Хрватске"@bs-Cyrl ;
+                                   rdfs:label "Кодови ХАСК/HASC (Hierarchical administrative subdivision codes) - Опћине/општине и градови Републике Хрватске"@sr ;
+                                   skos:prefLabel "Кодови ХАСК/HASC (Hierarchical administrative subdivision codes) - Опћине/општине и градови Републике Хрватске"@sr .
+
+
+  emergelModules:HRPlacesLOCodeList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for towns and municipalities of Croatia" ;
+                                   skos:prefLabel "UN/LOCODEs for towns and municipalities of Croatia" ;
+                                   rdfs:label "UN/LOCODEs for towns and municipalities of Croatia"@en ;
+                                   skos:prefLabel "UN/LOCODEs for towns and municipalities of Croatia"@en ;
+                                   rdfs:label "Kodovi UN/LOCODE - Općine/opštine i gradovi Republike Hrvatske"@sh ;
+                                   skos:prefLabel "Kodovi UN/LOCODE - Općine/opštine i gradovi Republike Hrvatske"@sh ;
+                                   rdfs:label "Kodovi UN/LOCODE - Općine/opštine i gradovi Republike Hrvatske"@bs ;
+                                   skos:prefLabel "Kodovi UN/LOCODE - Općine/opštine i gradovi Republike Hrvatske"@bs ;
+                                   rdfs:label "Kodovi UN/LOCODE - Općine/opštine i gradovi Republike Hrvatske"@hr ;
+                                   skos:prefLabel "Kodovi UN/LOCODE - Općine/opštine i gradovi Republike Hrvatske"@hr ;
+                                   rdfs:label "Кодови УН/ЛОКОДЕ - Опћине/општине и градови Републике Хрватске"@bs-Cyrl ;
+                                   skos:prefLabel "Кодови УН/ЛОКОДЕ - Опћине/општине и градови Републике Хрватске"@bs-Cyrl ;
+                                   rdfs:label "Кодови УН/ЛОКОДЕ (UN/LOCODE) - Опћине/општине и градови Републике Хрватске"@sr ;
+                                   skos:prefLabel "Кодови УН/ЛОКОДЕ (UN/LOCODE) - Опћине/општине и градови Републике Хрватске"@sr ;
+                                   dct:publisher ?UNPublisher .
+}
+
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?srLabel ;
+                  skos:prefLabel ?srlatLabel ;
+                  skos:prefLabel ?hrLabel ;
+                  skos:prefLabel ?bsLabel ;
+                  skos:prefLabel ?bscyrlLabel ;
+                  skos:inScheme emergelModules:HRMunicipalityList;
+                  emergel:hasCode ?provinceHASCCodeResource ;
+                  emergel:hasCode ?provinceLAU2CodeResource ;
+                  skos:notation ?LAU2Code ;
+                  skos:broader ?regionResource .
+                 // skos:broader ?ISOResource .
+  
+  // ?ISOResource skos:narrower ?provinceResource .
+
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:HRMunicipalityHASCCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceLAU2CodeResource a skos:Concept;
+                  rdfs:label ?LAU2Code ;
+                  skos:prefLabel ?LAU2Code ; 
+                  skos:inScheme emergelModules:HRMunicipalityLAU2CodeList;
+                  emergel:codeOf ?provinceResource .
+}
+
+CONSTRUCT {
+  ?provinceLOCodeResource a skos:Concept;
+                  rdfs:label ?LOCode ;
+                  skos:prefLabel ?LOCode ; 
+                  skos:inScheme emergelModules:HRPlacesLOCodeList;
+                  emergel:codeOf ?provinceResource .
+
+?provinceResource emergel:hasCode ?provinceLOCodeResource .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?csLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?deLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?huLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?skLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?ukLangLabel .
+}
