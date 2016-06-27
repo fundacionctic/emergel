@@ -1,0 +1,149 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/DJdistricts/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/DJdistricts/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?arlatlabel,?noteen,?notefr,?pop2009,?areakm2,?areami2,?solabel,?aalabel,?arlabel,?enlabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("DJ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("DJ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("DJ_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("DJ_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+    LET ?amCountryLabel = setLangTag("ጅቡቲ", "am")
+    LET ?amaltCountryLabel = setLangTag("የጅቡቲ ሪፐብሊክ", "am")
+    LET ?aaCountryLabel = setLangTag("Gabuuti", "aa")
+    LET ?aaaltCountryLabel = setLangTag("Gabuutih Ummuuno", "aa")
+    LET ?soCountryLabel = setLangTag("Jabuuti", "so")
+    LET ?soaltCountryLabel = setLangTag("Jamhuuriyadda Jabuuti", "so")
+    LET ?omCountryLabel = setLangTag("Jibuutii", "om")
+    LET ?omaltCountryLabel = setLangTag("Riippabiliika Jibuutii", "om")
+    LET ?kuCountryLabel = setLangTag("Cîbûtî", "ku")
+    LET ?urCountryLabel = setLangTag("جبوتی", "ur")
+    LET ?arCountryLabel = setLangTag("جيبوتي", "ar")
+    LET ?araltCountryLabel = setLangTag("جمهورية جيبوتي ", "ar")
+
+  LET ?frLabel = setLangTag(?region, "fr")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?aaLabel = setLangTag(?aalabel, "aa")
+  LET ?soLabel = setLangTag(?solabel, "so")
+  LET ?arlatLabel = setLangTag(?arlatlabel, "ar-Latn")
+
+  LET ?noteenLabel = setLangTag(?noteen, "en")
+  LET ?notefrLabel = setLangTag(?notefr, "fr")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+
+CONSTRUCT {
+  
+  emergelModules:DJRegionList a emergelModules:Country;
+                              rdfs:label "Districts of Djibouti" ;
+                              skos:prefLabel "Districts of Djibouti" ;
+                              rdfs:label "Districts of Djibouti"@en ;
+                              skos:prefLabel "Districts of Djibouti"@en ;
+                              rdfs:label "Régions de Djibouti"@fr ;
+                              skos:prefLabel "Régions de Djibouti"@fr ;
+                              rdfs:label "التقسيم الإداري في جيبوتي"@ar ;
+                              skos:prefLabel "التقسيم الإداري في جيبوتي"@ar .
+  
+  emergelModules:DJRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the districts of Djibouti"@en ;
+                                   skos:prefLabel "ISO codes for the districts of Djibouti"@en ;
+                                   rdfs:label "ISO codes for the districts of Djibouti" ;
+                                   skos:prefLabel "ISO codes for the districts of Djibouti" ;
+                                   rdfs:label "Codes ISO des régions de Djibouti"@fr ;
+                                   skos:prefLabel "Codes ISO des régions de Djibouti"@fr ;
+                                   rdfs:label "التقسيم الإداري في جيبوتي - ISO 3166-2:DJ"@ar ;
+                                   skos:prefLabel "التقسيم الإداري في جيبوتي - ISO 3166-2:DJ"@ar ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:DJRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the districts of Djibouti"@en ;
+                                   skos:prefLabel "FIPS codes for the districts of Djibouti"@en ;
+                                   rdfs:label "FIPS codes for the districts of Djibouti" ;
+                                   skos:prefLabel "FIPS codes for the districts of Djibouti" ;
+                                   rdfs:label "Codes FIPS des régions de Djibouti"@fr ;
+                                   skos:prefLabel "Codes FIPS des régions de Djibouti"@fr ;
+                                   rdfs:label "التقسيم الإداري في جيبوتي - FIPS"@ar ;
+                                   skos:prefLabel "التقسيم الإداري في جيبوتي - FIPS"@ar ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:DJRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Djibouti" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Djibouti" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Djibouti"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Djibouti"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des régions de Djibouti"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des régions de Djibouti"@fr ;
+                                   rdfs:label "التقسيم الإداري في جيبوتي - HASC (Hierarchical administrative subdivision codes)"@ar ;
+                                   skos:prefLabel "التقسيم الإداري في جيبوتي - HASC (Hierarchical administrative subdivision codes)"@ar ;
+                                   dct:publisher ?HASCPublisher .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?arlatLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?frLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?aaLabel ;
+                  skos:prefLabel ?soLabel ;
+                  skos:prefLabel ?arlatLabel ;
+                  skos:note ?noteenLabel ;
+                  skos:note ?notefrLabel ;
+                  skos:inScheme emergelModules:DJRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:altLabel ?amaltCountryLabel ;
+               skos:prefLabel ?aaCountryLabel ;
+               skos:altLabel ?aaaltCountryLabel ;
+               skos:prefLabel ?soCountryLabel ;
+               skos:altLabel ?soaltCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:altLabel ?omaltCountryLabel ;
+               skos:prefLabel ?kuCountryLabel ;
+               skos:prefLabel ?urCountryLabel ;
+               skos:prefLabel ?kuCountryLabel ;
+               skos:prefLabel ?arCountryLabel ;
+               skos:altLabel ?araltCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:DJRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:DJRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:DJRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
