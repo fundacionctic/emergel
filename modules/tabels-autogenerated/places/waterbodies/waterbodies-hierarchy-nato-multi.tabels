@@ -412,13 +412,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?tlLangLabel = setLangTag(?tl, "tl")  
     ;
     WHEN not matches(?so,"") DO
-      LET ?soLangLabel = setLangTag(?tl, "so")  
+      LET ?soLangLabel = setLangTag(?so, "so")  
     ;
     WHEN not matches(?am,"") DO
-      LET ?amLangLabel = setLangTag(?tl, "am")  
+      LET ?amLangLabel = setLangTag(?am, "am")  
     ;
     WHEN not matches(?ti,"") DO
-      LET ?tiLangLabel = setLangTag(?tl, "ti")
+      LET ?tiLangLabel = setLangTag(?ti, "ti")
      } 
 
 
