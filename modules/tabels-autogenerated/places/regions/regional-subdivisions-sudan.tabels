@@ -1,0 +1,123 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/SDregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/SDregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?enlabel,?arlabel,?pop2008,?areakm2,?areami2,?capital,?regionbefore] IN horizontal 
+    
+  LET ?regionResource = resource(concat("SD_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("SD_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("SD_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("SD_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+    LET ?amCountryLabel = setLangTag("ሳዑዲ አረቢያ", "am")
+    LET ?soCountryLabel = setLangTag("Sacuudi Carabiya", "so")
+    LET ?omCountryLabel = setLangTag("Sa'ud Arabiyaa", "om")
+    LET ?kuCountryLabel = setLangTag("Erebistana Siyûdî", "ku")
+    LET ?urCountryLabel = setLangTag("سعودی عرب", "ur")
+    LET ?tlCountryLabel = setLangTag("Kaharian ng Sudan", "tl")
+    LET ?enaltCountryLabel = setLangTag("Kingdom of Sudan (KSD)", "en")
+
+  LET ?arlatLabel = setLangTag(?region, "ar-Latn")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+
+CONSTRUCT {
+  
+  emergelModules:SDStateList a emergelModules:Country;
+                              rdfs:label "States of Sudan" ;
+                              skos:prefLabel "States of Sudan" ;
+                              rdfs:label "ایالت‌های سودان"@fa ;
+                              skos:prefLabel "ایالت‌های سودان"@fa ;
+                              rdfs:label "States of Sudan"@en ;
+                              skos:prefLabel "States of Sudan"@en ;
+                              rdfs:label "ولايات السودان"@ar ;
+                              skos:prefLabel "ولايات السودان"@ar ;
+                              rdfs:label "سوڈان کی ریاستیں"@ur ;
+                              skos:prefLabel "سوڈان کی ریاستیں"@ur .
+  
+  emergelModules:SDStateISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the states of Sudan"@en ;
+                                   skos:prefLabel "ISO codes for the states of Sudan"@en ;
+                                   rdfs:label "ISO codes for the states of Sudan" ;
+                                   skos:prefLabel "ISO codes for the states of Sudan" ;
+                                   rdfs:label "ولايات السودان - ISO 3166-2:SD"@ar ;
+                                   skos:prefLabel "ولايات السودان - ISO 3166-2:SD"@ar ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:SDStateFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the states of Sudan"@en ;
+                                   skos:prefLabel "FIPS codes for the states of Sudan"@en ;
+                                   rdfs:label "FIPS codes for the states of Sudan" ;
+                                   skos:prefLabel "FIPS codes for the states of Sudan" ;
+                                   rdfs:label "ولايات السودان - FIPS"@ar ;
+                                   skos:prefLabel "ولايات السودان - FIPS"@ar ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:SDStateHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the states of Sudan" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Sudan" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the states of Sudan"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the states of Sudan"@en ;
+                                   rdfs:label "ولايات السودان - HASC (Hierarchical administrative subdivision codes)"@ar ;
+                                   skos:prefLabel "ولايات السودان - HASC (Hierarchical administrative subdivision codes)"@ar ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?arlatLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:inScheme emergelModules:SDStateList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?soCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:prefLabel ?kuCountryLabel ;
+               skos:prefLabel ?urCountryLabel ;
+               skos:prefLabel ?tlCountryLabel ;
+               skos:altLabel ?enaltCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:SDStateISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:SDStateFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:SDStateHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
