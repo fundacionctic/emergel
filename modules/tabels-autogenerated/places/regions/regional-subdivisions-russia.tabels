@@ -14,12 +14,13 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/russia
 
 SET Sheets "subdivisions"
 FOR ?rowId IN rows FILTER and(get-row(?rowId),not matches(?rowId,""))
-  MATCH [?regionCode, ?FIPSCode, ?OKATOCode, ?OKTMOCode, ?SUBIEKTACode, ?district, ?TGNCode, ?region, ?altLabel1, ?altLabel2, ?altLabel3, ?capital, ?capitalCode, ?ady, ?adyalt, ?alt, ?altalt, ?ba, ?baalt, ?be, ?bxr, ?bxralt, ?ce, ?cu, ?cv, ?en, ?eo, ?et, ?fi, ?he, ?inh, ?inhalt, ?ja, ?ka, ?kbd, ?kjh, ?kk, ?ko, ?krc, ?krl, ?kv, ?lt, ?lv, ?mdf, ?mhr, ?mn, ?mrj, ?myv, ?no, ?os, ?pl, ?sah, ?sahalt, ?sv, ?tt, ?ttalt, ?tyv, ?udm, ?uk, ?uz, ?uzlat, ?vep, ?xal, ?xalalt, ?yi, ?yialt, ?yialt1, ?yialt2, ?zh, ?ennote, ?countrycode, ?timezone, ?prefstyle, ?centralregion, ?centralblackregion, ?eastsiberian, ?fareastern, ?northern, ?northcaucasus, ?northwestern, ?volga, ?urals, ?volgavyatka, ?westsiberian, ?kaliningrad] IN horizontal 
+  MATCH [?regionCode, ?FIPSCode, ?HASCCode, ?OKATOCode, ?OKTMOCode, ?SUBIEKTACode, ?district, ?TGNCode, ?region, ?altLabel1, ?altLabel2, ?altLabel3, ?capital, ?capitalCode, ?ady, ?adyalt, ?alt, ?altalt, ?ba, ?baalt, ?be, ?bxr, ?bxralt, ?ce, ?cu, ?cv, ?en, ?eo, ?et, ?fi, ?he, ?inh, ?inhalt, ?ja, ?ka, ?kbd, ?kjh, ?kk, ?ko, ?krc, ?krl, ?kv, ?lt, ?lv, ?mdf, ?mhr, ?mn, ?mrj, ?myv, ?no, ?os, ?pl, ?sah, ?sahalt, ?sv, ?tt, ?ttalt, ?tyv, ?udm, ?uk, ?uz, ?uzlat, ?vep, ?xal, ?xalalt, ?yi, ?yialt, ?yialt1, ?yialt2, ?zh, ?ennote, ?countrycode, ?timezone, ?prefstyle, ?ro, ?centralregion, ?centralblackregion, ?eastsiberian, ?fareastern, ?northern, ?northcaucasus, ?northwestern, ?volga, ?urals, ?volgavyatka, ?westsiberian, ?kaliningrad] IN horizontal 
     
   LET ?regionResource = resource(concat("RU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("RU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("RU_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?regionTGNCodeResource = resource(concat("RU_DIVISION_LEVEL_1_TGN_CODE_",replace(?TGNCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("RU_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?regionOKATOCodeResource = resource(concat("RU_DIVISION_LEVEL_1_OKATO_CODE_",replace(?OKATOCode,"-","_")),emergelModules)
   LET ?regionOKTMOCodeResource = resource(concat("RU_DIVISION_LEVEL_1_OKTMO_CODE_",replace(?OKTMOCode,"-","_")),emergelModules)
   LET ?regionSUBIEKTACodeResource = resource(concat("RU_DIVISION_LEVEL_1_SUBIEKTA_CODE_",replace(?SUBIEKTACode,"-","_")),emergelModules)
@@ -58,6 +59,7 @@ FOR ?rowId IN rows FILTER and(get-row(?rowId),not matches(?rowId,""))
   LET ?svLangLabel = setLangTag(?sv, "sv")
   LET ?plLangLabel = setLangTag(?pl, "pl")
   LET ?koLangLabel = setLangTag(?ko, "ko")
+  LET ?roLangLabel = setLangTag(?ro, "ro")
   LET ?kkLangLabel = setLangTag(?kk, "kk")
   LET ?mnLangLabel = setLangTag(?mn, "mn")
   LET ?zhLangLabel = setLangTag(?zh, "zh")
@@ -224,7 +226,9 @@ CONSTRUCT {
                               rdfs:label "Rossiyaning federativ tuzulilishi"@uz-Latn ;
                               skos:prefLabel "Rossiyaning federativ tuzulilishi"@uz-Latn ;
                               rdfs:label "რუსეთის ფედერალური მოწყობა"@ka;
-                              skos:prefLabel "რუსეთის ფედერალური მოწყობა"@ka .
+                              skos:prefLabel "რუსეთის ფედერალური მოწყობა"@ka ;
+                              rdfs:label "Subiectele federale ale Rusiei"@ro ;
+                              skos:prefLabel "Subiectele federale ale Rusiei"@ro ;
 
 
   emergelModules:RUFederalSubjectsISOCodeList a emergelModules:Country;
@@ -244,6 +248,18 @@ CONSTRUCT {
                                    rdfs:label "Геокоды России ФИПС (FIPS) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
                                    skos:prefLabel "Геокоды России ФИПС (FIPS) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
                                    dct:publisher ?FIPSPublisher .
+
+
+  emergelModules:RUFederalSubjectsHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the Russian Federal subjects" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the Russian Federal subjects" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the Russian Federal subjects"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the Russian Federal subjects"@en ;
+                                   rdfs:label "Listă de coduri HASC (Hierarchical administrative subdivision codes) - Subiectele federale ale Rusiei"@ro ;
+                                   skos:prefLabel "Listă de coduri HASC (Hierarchical administrative subdivision codes) - Subiectele federale ale Rusiei"@ro ;
+                                   rdfs:label "Геокоды России ХАСК (HASC, Hierarchical administrative subdivision codes) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
+                                   skos:prefLabel "Геокоды России ХАСК (HASC, Hierarchical administrative subdivision codes) - республики, края, области, орода федерального значения, автономная область и автономные округа"@ru ;
+                                   dct:publisher ?HASCPublisher .
 
   emergelModules:RUFederalSubjectsTGNCodeList a emergelModules:Country;
                                    rdfs:label "TGN (Getty Thesaurus of Geographic Names) codes for the Russian Federal subjects" ;
@@ -352,6 +368,7 @@ CONSTRUCT {
                   skos:prefLabel ?uzlatLangLabel ;
                   skos:prefLabel ?plLangLabel ;
                   skos:prefLabel ?koLangLabel ;
+                  skos:prefLabel ?roLangLabel ;
                   skos:prefLabel ?kkLangLabel ;
                   skos:prefLabel ?mnLangLabel ;
                   skos:prefLabel ?zhLangLabel ;
@@ -389,6 +406,12 @@ CONSTRUCT {
                   rdfs:label ?TGNCode ;
                   skos:prefLabel ?TGNCode ; 
                   skos:inScheme emergelModules:RUFederalSubjectsTGNCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:RUFederalSubjectsHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionOKATOCodeResource a skos:Concept;
