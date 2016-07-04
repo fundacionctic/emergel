@@ -13,7 +13,7 @@ PREFIX dbpedia: <http://dbpedia.org/resource/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?code,?en,?enalt,?fr,?de,?ca,?es,?it,?pt,?ru,?ar,?el,?rmy,?ay,?gn,?gnalt,?nah,?qu,?ht] IN horizontal 
+    MATCH [?code,?en,?enalt,?fr,?de,?dealt,?ca,?es,?it,?pt,?ru,?rualt,?ar,?el,?rmy,?ay,?gn,?gnalt,?nah,?qu,?ht,?zh] IN horizontal 
     
   LET ?continentResource = resource(replace(?en," ","_"),dbpedia)
   LET ?enLangLabel = setLangTag(?en, "en")
@@ -29,6 +29,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     WHEN not matches(?de,"") DO
       LET ?deLangLabel = setLangTag(?de, "de")  
     ;
+    WHEN not matches(?dealt,"") DO
+      LET ?dealtLangLabel = setLangTag(?dealt, "de")  
+    ;
     WHEN not matches(?ca,"") DO
       LET ?caLangLabel = setLangTag(?ca, "ca")
     ;
@@ -42,7 +45,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?ptLangLabel = setLangTag(?pt, "pt")    
     ;
     WHEN not matches(?ru,"") DO
-      LET ?ruLangLabel = setLangTag(?ru, "ru")
+      LET ?ruLangLabel = setLangTag(?ru, "ru")    
+    ;
+    WHEN not matches(?rualt,"") DO
+      LET ?rualtLangLabel = setLangTag(?rualt, "ru")
     ;
     WHEN not matches(?ar,"") DO
       LET ?arLangLabel = setLangTag(?ar, "ar")
@@ -70,6 +76,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     ;
     WHEN not matches(?ht,"") DO
       LET ?htLangLabel = setLangTag(?ht, "ht")
+    ;
+    WHEN not matches(?zh,"") DO
+      LET ?zhLangLabel = setLangTag(?zh, "zh")
 
     }
 
@@ -86,6 +95,11 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?continentResource skos:prefLabel ?deLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?continentResource skos:altLabel ?dealtLangLabel .
 }
 
 CONSTRUCT {
@@ -111,6 +125,11 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?continentResource skos:prefLabel ?ruLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?continentResource skos:altLabel ?rualtLangLabel .
 }
 
 CONSTRUCT {
@@ -156,4 +175,9 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?continentResource skos:prefLabel ?htLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?continentResource skos:prefLabel ?zhLangLabel .
 }
