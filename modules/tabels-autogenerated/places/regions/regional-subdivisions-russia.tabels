@@ -68,6 +68,7 @@ FOR ?rowId IN rows FILTER and(get-row(?rowId),not matches(?rowId,""))
   LET ?ennoteLangLabel = setLangTag(?ennote, "en")
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?OKATOPublisher = resource("STANDARDIZATION_ORGANIZATION_OKATO",emergelModules)
   LET ?OKTMOPublisher = resource("STANDARDIZATION_ORGANIZATION_OKTMO",emergelModules)
   
@@ -228,7 +229,7 @@ CONSTRUCT {
                               rdfs:label "რუსეთის ფედერალური მოწყობა"@ka;
                               skos:prefLabel "რუსეთის ფედერალური მოწყობა"@ka ;
                               rdfs:label "Subiectele federale ale Rusiei"@ro ;
-                              skos:prefLabel "Subiectele federale ale Rusiei"@ro ;
+                              skos:prefLabel "Subiectele federale ale Rusiei"@ro .
 
 
   emergelModules:RUFederalSubjectsISOCodeList a emergelModules:Country;
