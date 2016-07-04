@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?province,?ru,?notepl,?noteen,?HASCCode,?provinceCode,?regionCode,?en,?de,?dealt,?dealt1,?cs,?csb,?szl,?yi,?enalt] IN horizontal 
+    MATCH [?province,?be,?ru,?notebe,?noteru,?notepl,?noteen,?HASCCode,?provinceCode,?regionCode,?en,?de,?dealt,?dealt1,?cs,?csb,?szl,?yi,?enalt] IN horizontal 
     
   LET ?provinceResource = resource(concat("PL_DIVISION_LEVEL_2_PL_",replace(?provinceCode,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?provinceGUSCodeResource = resource(concat("PL_DIVISION_LEVEL_2_GUS_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -22,8 +22,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?plLabel = setLangTag(?province, "pl")
   LET ?enLabel = setLangTag(?en, "en")
   LET ?ruLabel = setLangTag(?ru, "ru")
+  LET ?beLabel = setLangTag(?be, "be")
   LET ?noteenLabel = setLangTag(?noteen, "en")
   LET ?noteplLabel = setLangTag(?notepl, "pl")
+  LET ?notebeLabel = setLangTag(?notebe, "be")
+  LET ?noteruLabel = setLangTag(?noteru, "ru")
 
 
   LET ?GUSPublisher = resource("STANDARDIZATION_ORGANIZATION_GUS",emergelModules)
@@ -101,8 +104,11 @@ CONSTRUCT {
                   skos:prefLabel ?plLabel ; 
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?beLabel ;
                   skos:note ?noteenLabel ;
                   skos:note ?noteplLabel ;
+                  skos:note ?noteruLabel ;
+                  skos:note ?notebeLabel ;
                   skos:inScheme emergelModules:PLCountyList;
                   emergel:hasCode ?provinceGUSCodeResource ;
                   skos:notation ?provinceCode ;
