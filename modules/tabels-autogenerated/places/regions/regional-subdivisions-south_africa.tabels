@@ -48,9 +48,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?CSSZAPublisher = resource("STANDARDIZATION_ORGANIZATION_CSSZA",emergelModules)
-
+  
+{
 WHEN not matches(?ss, "ss") do
 LET ?ssLangLabel = setLangTag(?ss, "ss")
+}
 
 CONSTRUCT {
   
