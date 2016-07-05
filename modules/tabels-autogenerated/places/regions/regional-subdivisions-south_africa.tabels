@@ -12,12 +12,13 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?region, ?hasc, ?regionCode, ?FIPSCode, ?CSSCode, ?ABBRCode, ?ISOCode, ?af, ?nr, ?nso, ?st, ?ss, ?ts, ?tn, ?ve, ?xh, ?zu, ?pt] IN horizontal 
+    MATCH [?region, ?HASCCode, ?regionCode, ?FIPSCode, ?CSSCode, ?ABBRCode, ?ISOCode, ?af, ?nr, ?nso, ?st, ?ss, ?ts, ?tn, ?ve, ?xh, ?zu, ?pt] IN horizontal 
     
   LET ?regionResource = resource(concat("ZA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("ZA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("ZA_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?regionCSSCodeResource = resource(concat("ZA_DIVISION_LEVEL_1_CSS_CODE_",replace(?CSSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("ZA_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   /*name of the country in local languages*/
   LET ?afCountryLabel = setLangTag("Republiek van Suid-Afrika", "af")
@@ -45,6 +46,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?CSSZAPublisher = resource("STANDARDIZATION_ORGANIZATION_CSSZA",emergelModules)
 
 WHEN not matches(?ss, "ss") do
@@ -102,6 +104,23 @@ CONSTRUCT {
                                    skos:prefLabel "Provinsies van Suid-Afrika - FIPS"@af ;
                                    dct:publisher ?FIPSPublisher .
 
+  emergelModules:ZAProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of South Africa" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of South Africa" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of South Africa"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of South Africa"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) das províncias de África do Sul"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) das províncias de África do Sul"@pt ;
+                                   rdfs:label "Izifundazwe zaseNingizimu Afrika - HASC (Hierarchical administrative subdivision codes)"@zu ;
+                                   skos:prefLabel "Izifundazwe zaseNingizimu Afrika - HASC (Hierarchical administrative subdivision codes)"@zu ;
+                                   rdfs:label "Diporofensi tsa Afrika Borwa - HASC (Hierarchical administrative subdivision codes)"@st ;
+                                   skos:prefLabel "Diporofensi tsa Afrika Borwa - HASC (Hierarchical administrative subdivision codes)"@st ;
+                                   rdfs:label "Uluhlu lweendawo eMzantsi Afrika - HASC (Hierarchical administrative subdivision codes)"@xh ;
+                                   skos:prefLabel "Uluhlu lweendawo eMzantsi Afrika - HASC (Hierarchical administrative subdivision codes)"@xh ;
+                                   rdfs:label "Provinsies van Suid-Afrika - HASC (Hierarchical administrative subdivision codes)"@af ;
+                                   skos:prefLabel "Provinsies van Suid-Afrika - HASC (Hierarchical administrative subdivision codes)"@af ;
+                                   dct:publisher ?HASCPublisher .
+
   emergelModules:ZAProvinceCSSCodeList a emergelModules:Country;
                                    rdfs:label "Codes from the Central Statistical Service of South Africa (CSS) for the provinces of South Africa" ;
                                    skos:prefLabel "Codes from the Central Statistical Service of South Africa (CSS) for the provinces of South Africa" ;
@@ -139,6 +158,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:ZAProvinceList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   emergel:hasCode ?regionCSSCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
@@ -166,6 +186,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:ZAProvinceFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:ZAProvinceHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionCSSCodeResource a skos:Concept;
