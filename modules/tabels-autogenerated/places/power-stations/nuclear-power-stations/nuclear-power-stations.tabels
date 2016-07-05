@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?station,?country,?ISOCode,?geodivision1,?geodivision2,?status,?reactorUnits,?capacity,?location,?bg,?be,?ca,?cs,?de,?es,?eu,?fi,?fr,?gu,?hi,?hu,?ja,?ko,?lt,?nl,?pt,?ro,?ru,?sk,?sv,?ta,?uk,?zh,?rualt] IN horizontal 
+    MATCH [?station,?country,?ISOCode,?geodivision1,?geodivision2,?status,?reactorUnits,?capacity,?location,?ar,?bg,?be,?ca,?cs,?de,?es,?eu,?fi,?fr,?gu,?hi,?hu,?ja,?ko,?lt,?nl,?pt,?ro,?ru,?sk,?sv,?ta,?uk,?zh,?rualt] IN horizontal 
   
 	LET	?stationResource = resource (concat("POWER_STATION_",replace(?station,"[^a-zA-Z0-9]","")),emergelModules)
  	LET ?ISOResource = resource(?ISOCode,euCountry)
@@ -26,6 +26,9 @@ LET ?geodivisionResource1 = resource(concat(substring(?geodivision1,0,2),"_DIVIS
  ;
 WHEN not matches(?geodivision2, "") DO
 LET ?geodivisionResource2 = resource(concat(substring(?geodivision2,0,2),"_DIVISION_LEVEL_2_",replace(?geodivision2,"-","_")),emergelModules)
+ ;
+WHEN not matches (?ar, "") DO
+  LET ?arLangLabel = setLangTag(?ar, "ar")
  ;
 WHEN not matches (?bg, "") DO
   LET ?bgLangLabel = setLangTag(?bg, "bg")
@@ -166,6 +169,10 @@ CONSTRUCT {
 CONSTRUCT {
   ?stationResource emergel:geoDivision ?geodivisionResource2 .
   ?geodivisionResource2 emergel:energyInfrastructure ?stationResource .
+}
+
+CONSTRUCT {
+  ?stationResource skos:prefLabel ?arLangLabel .
 }
 
 CONSTRUCT {
