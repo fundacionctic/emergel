@@ -18,7 +18,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionCodeResource = resource(concat("TW_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("TW_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?regionHASCCodeResource = resource(concat("TW_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
-  LET ?regionPCCodeResource = resource(concat("TW_DIVISION_LEVEL_1_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules)
   
     LET ?ISOResource = resource(?ISOCode,euCountry)
     /*name of the country in local languages*/
@@ -86,7 +85,6 @@ CONSTRUCT {
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
                   emergel:hasCode ?regionHASCCodeResource ;
-                  emergel:hasCode ?regionPCCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
@@ -110,11 +108,5 @@ CONSTRUCT {
                   rdfs:label ?HASCCode ;
                   skos:prefLabel ?HASCCode ; 
                   skos:inScheme emergelModules:TWRegionHASCCodeList;
-                  emergel:codeOf ?regionResource .
-
-  ?regionPCCodeResource a skos:Concept;
-                  rdfs:label ?PCCode ;
-                  skos:prefLabel ?PCCode ; 
-                  skos:inScheme emergelModules:TWRegionPCCodeList;
                   emergel:codeOf ?regionResource .
 }
