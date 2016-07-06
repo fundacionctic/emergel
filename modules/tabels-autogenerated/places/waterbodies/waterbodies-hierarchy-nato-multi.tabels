@@ -250,7 +250,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     WHEN not matches(?vi,"") DO
       LET ?viLangLabel = setLangTag(?vi, "vi")   
     ;
-    WHEN not matches(?tr,"") DO
+    WHEN not matches(?vialt,"") DO
       LET ?vialtLangLabel = setLangTag(?vialt, "vi")   
     ;
     WHEN not matches(?th,"") DO
