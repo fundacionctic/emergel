@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?NSOPHCode,?region,?tlaltlabel,?enlabel,?enaltlabel,?ilolabel,?iloaltlabel,?bcllabel,?bclaltlabel,?ceblabel,?cebaltlabel,?pamlabel,?pamlaltlabel,?warlabel,?waraltlabel,?ibglabel,?vilabel,?vialtlabel,?arlabel,?zhlabel,?jalabel,?rulabel,?rualtlabel] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?NSOPHCode,?region,?tlaltlabel,?enlabel,?enaltlabel,?ilolabel,?iloaltlabel,?bcllabel,?bclaltlabel,?ceblabel,?cebaltlabel,?pamlabel,?pamlaltlabel,?warlabel,?waraltlabel,?ibglabel,?vilabel,?vialtlabel,?arlabel,?araltlabel,?zhlabel,?jalabel,?rulabel,?rualtlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("PH_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PH_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -60,6 +60,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 WHEN not matches(?arlabel,"") DO
 LET ?arLabel = setLangTag(?arlabel, "ar")
 ;
+WHEN not matches(?araltlabel,"") DO
+LET ?araltLabel = setLangTag(?araltlabel, "ar")
+;
 WHEN not matches(?ibglabel,"") DO
 LET ?ibgLabel = setLangTag(?ibglabel, "ibg")
 }
@@ -71,27 +74,39 @@ CONSTRUCT {
                               skos:prefLabel "Regions of the Philippines" ;
                               rdfs:label "Regions of the Philippines"@en ;
                               skos:prefLabel "Regions of the Philippines"@en ;
-                              rdfs:label "قائمة المناطق الإدارية السعودية"@ar ;
-                              skos:prefLabel "قائمة المناطق الإدارية السعودية"@ar ;
-                              rdfs:label "سعودی عرب کے علاقہ جات"@ur ;
-                              skos:prefLabel "سعودی عرب کے علاقہ جات"@ur .
+                              rdfs:label "Mga rehiyon ng Pilipinas"@tl ;
+                              skos:prefLabel "Mga rehiyon ng Pilipinas"@tl ;
+                              rdfs:label "Ding Labuad ning Filipinas"@pam ;
+                              skos:prefLabel "Ding Labuad ning Filipinas"@pam ;
+                              rdfs:label "Mga rehiyon han Pilipinas"@war ;
+                              skos:prefLabel "Mga rehiyon han Pilipinas"@war ;
+                              rdfs:label "Dagiti rehion ti Filipinas"@ilo ;
+                              skos:prefLabel "Dagiti rehion ti Filipinas"@ilo ;
+                              rdfs:label "菲律賓行政區劃"@zh ;
+                              skos:prefLabel "菲律賓行政區劃"@zh ;
+                              rdfs:label "مناطق الفلبين"@ar ;
+                              skos:prefLabel "مناطق الفلبين"@ar ;
+                              rdfs:label "フィリピンの地方"@ja ;
+                              skos:prefLabel "フィリピンの地方"@ja ;
+                              rdfs:label "Vùng của Philippines"@vi ;
+                              skos:prefLabel "Vùng của Philippines"@vi ;
+                              rdfs:label "Административное деление Филиппин: Регионы Филиппин"@ru ;
+                              skos:prefLabel "Административное деление Филиппин: Регионы Филиппин"@ru ;
+                              rdfs:label "Mga rehiyon ug lalawigan sa Pilipinas"@ceb ;
+                              skos:prefLabel "Mga rehiyon ug lalawigan sa Pilipinas"@ceb .
   
   emergelModules:PHRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the regions of the Philippines"@en ;
                                    skos:prefLabel "ISO codes for the regions of the Philippines"@en ;
                                    rdfs:label "ISO codes for the regions of the Philippines" ;
                                    skos:prefLabel "ISO codes for the regions of the Philippines" ;
-                                   rdfs:label "قائمة المناطق الإدارية السعودية - ISO 3166-2:PH"@ar ;
-                                   skos:prefLabel "قائمة المناطق الإدارية السعودية - ISO 3166-2:PH"@ar ;
                                    dct:publisher ?ISOPublisher .
 
-  emergelModules:PHRegionFIPSCodeList a emergelModules:Country;
-                                   rdfs:label "FIPS codes for the regions of the Philippines"@en ;
-                                   skos:prefLabel "FIPS codes for the regions of the Philippines"@en ;
-                                   rdfs:label "FIPS codes for the regions of the Philippines" ;
-                                   skos:prefLabel "FIPS codes for the regions of the Philippines" ;
-                                   rdfs:label "قائمة المناطق الإدارية السعودية - FIPS"@ar ;
-                                   skos:prefLabel "قائمة المناطق الإدارية السعودية - FIPS"@ar ;
+  emergelModules:PHRegionNSOPHCodeList a emergelModules:Country;
+                                   rdfs:label "NSOPh (National Statistical Office of Philippines) codes for the regions of the Philippines"@en ;
+                                   skos:prefLabel "NSOPh (National Statistical Office of Philippines) codes for the regions of the Philippines"@en ;
+                                   rdfs:label "NSOPh (National Statistical Office of Philippines) codes for the regions of the Philippines" ;
+                                   skos:prefLabel "NSOPh (National Statistical Office of Philippines) codes for the regions of the Philippines" ;
                                    dct:publisher ?NSOPHPublisher .
 
 }
@@ -146,7 +161,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:PHRegionISOCodeList;
                   emergel:codeOf ?regionResource .
 
-  ?regionFIPSCodeResource a skos:Concept;
+  ?regionNSOPHCodeResource a skos:Concept;
                   rdfs:label ?NSOPHCode ;
                   skos:prefLabel ?NSOPHCode ; 
                   skos:inScheme emergelModules:PHRegionNSOPHCodeList;
@@ -155,6 +170,10 @@ CONSTRUCT {
 
 CONSTRUCT{
   ?regionResource skos:prefLabel ?arLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?araltLabel .
 }
 
 CONSTRUCT{
