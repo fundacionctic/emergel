@@ -1,0 +1,162 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/PHregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/PHregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?NSOPHCode,?region,?tlaltlabel,?enlabel,?enaltlabel,?ilolabel,?iloaltlabel,?bcllabel,?bclaltlabel,?ceblabel,?cebaltlabel,?pamlabel,?pamlaltlabel,?warlabel,?waraltlabel,?ibglabel,?vilabel,?vialtlabel,?arlabel,?zhlabel,?jalabel,?rulabel,?rualtlabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("PH_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("PH_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionNSOPHCodeResource = resource(concat("PH_DIVISION_LEVEL_1_NSOPH_CODE_",replace(?NSOPHCode,"-","_")),emergelModules)
+
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+    LET ?tlCountryLabel = setLangTag("Pilipinas", "tl")
+    LET ?iloCountryLabel = setLangTag("Filipinas", "ilo")
+    LET ?bclCountryLabel = setLangTag("Filipinas", "bcl")
+    LET ?cebCountryLabel = setLangTag("Pilipinas", "ceb")
+    LET ?pamCountryLabel = setLangTag("Filipinas", "pam")
+    LET ?warCountryLabel = setLangTag("Pilipinas", "war")
+    LET ?viCountryLabel = setLangTag("Philippines", "vi")
+    LET ?arCountryLabel = setLangTag("الفلبين", "ar")
+    LET ?zhCountryLabel = setLangTag("菲律宾", "zh")
+    LET ?jaCountryLabel = setLangTag("フィリピン", "ja")
+    LET ?ruCountryLabel = setLangTag("Филиппины", "ru")
+
+  LET ?tlLabel = setLangTag(?region, "tl")
+  LET ?tlaltLabel = setLangTag(?tlaltlabel, "tl")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?enaltLabel = setLangTag(?enaltlabel, "en")
+  LET ?iloLabel = setLangTag(?ilolabel, "ilo")
+  LET ?iloaltLabel = setLangTag(?iloaltlabel, "ilo")
+  LET ?bclLabel = setLangTag(?bcllabel, "bcl")
+  LET ?bclaltLabel = setLangTag(?bclaltlabel, "bcl")
+  LET ?cebLabel = setLangTag(?ceblabel, "ceb")
+  LET ?cebaltLabel = setLangTag(?cebaltlabel, "ceb")
+  LET ?pamLabel = setLangTag(?pamlabel, "pam")
+  LET ?pamaltLabel = setLangTag(?pamaltlabel, "pam")
+  LET ?warLabel = setLangTag(?warlabel, "war")
+  LET ?waraltLabel = setLangTag(?waraltlabel, "war")
+  LET ?viLabel = setLangTag(?vilabel, "vi")
+  LET ?vialtLabel = setLangTag(?vialtlabel, "vi")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
+  LET ?rualtLabel = setLangTag(?rualtlabel, "ru")
+  LET ?zhLabel = setLangTag(?zhlabel, "zh")
+  LET ?jaLabel = setLangTag(?jalabel, "ja")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?NSOPHPublisher = resource("STANDARDIZATION_ORGANIZATION_NSOPH",emergelModules)
+
+{
+WHEN not matches(?arlabel,"") DO
+LET ?arLabel = setLangTag(?arlabel, "ar")
+;
+WHEN not matches(?ibglabel,"") DO
+LET ?ibgLabel = setLangTag(?ibglabel, "ibg")
+}
+
+CONSTRUCT {
+  
+  emergelModules:PHRegionList a emergelModules:Country;
+                              rdfs:label "Regions of the Philippines" ;
+                              skos:prefLabel "Regions of the Philippines" ;
+                              rdfs:label "Regions of the Philippines"@en ;
+                              skos:prefLabel "Regions of the Philippines"@en ;
+                              rdfs:label "قائمة المناطق الإدارية السعودية"@ar ;
+                              skos:prefLabel "قائمة المناطق الإدارية السعودية"@ar ;
+                              rdfs:label "سعودی عرب کے علاقہ جات"@ur ;
+                              skos:prefLabel "سعودی عرب کے علاقہ جات"@ur .
+  
+  emergelModules:PHRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the regions of the Philippines"@en ;
+                                   skos:prefLabel "ISO codes for the regions of the Philippines"@en ;
+                                   rdfs:label "ISO codes for the regions of the Philippines" ;
+                                   skos:prefLabel "ISO codes for the regions of the Philippines" ;
+                                   rdfs:label "قائمة المناطق الإدارية السعودية - ISO 3166-2:PH"@ar ;
+                                   skos:prefLabel "قائمة المناطق الإدارية السعودية - ISO 3166-2:PH"@ar ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:PHRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of the Philippines"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of the Philippines"@en ;
+                                   rdfs:label "FIPS codes for the regions of the Philippines" ;
+                                   skos:prefLabel "FIPS codes for the regions of the Philippines" ;
+                                   rdfs:label "قائمة المناطق الإدارية السعودية - FIPS"@ar ;
+                                   skos:prefLabel "قائمة المناطق الإدارية السعودية - FIPS"@ar ;
+                                   dct:publisher ?NSOPHPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:prefLabel ?tlLabel ;
+                  skos:altLabel ?tlaltLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:altLabel ?enaltLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:altLabel ?rualtLabel ;
+                  skos:prefLabel ?viLabel ;
+                  skos:altLabel ?vialtLabel ;
+                  skos:prefLabel ?cebLabel ;
+                  skos:altLabel ?cebaltLabel ;
+                  skos:prefLabel ?pamLabel ;
+                  skos:altLabel ?pamaltLabel ;
+                  skos:prefLabel ?warLabel ;
+                  skos:altLabel ?waraltLabel ;
+                  skos:prefLabel ?bclLabel ;
+                  skos:altLabel ?bclaltLabel ;
+                  skos:prefLabel ?iloLabel ;
+                  skos:altLabel ?iloaltLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?zhLabel ;
+                  skos:prefLabel ?jaLabel ;
+                  skos:inScheme emergelModules:PHRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionNSOPHCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?tlCountryLabel ;
+               skos:prefLabel ?iloCountryLabel ;
+               skos:prefLabel ?bclCountryLabel ;
+               skos:prefLabel ?cebCountryLabel ;
+               skos:prefLabel ?pamCountryLabel ;
+               skos:prefLabel ?warCountryLabel ;
+               skos:prefLabel ?viCountryLabel ;
+               skos:prefLabel ?zhCountryLabel ;
+               skos:prefLabel ?arCountryLabel ;
+               skos:prefLabel ?jaCountryLabel ;
+               skos:prefLabel ?ruCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:PHRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?NSOPHCode ;
+                  skos:prefLabel ?NSOPHCode ; 
+                  skos:inScheme emergelModules:PHRegionNSOPHCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?arLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?ibgLabel .
+}
