@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?HTSUSCode,?ESADUCode,?FRADOUCode,?EUCUSTCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?ceb,?ur,?tl,?vi,?ht,?gd,?he,?ja,?ko,?zh,?fa,?ar,?ab,?el,?tr,?ka,?ga,?lt,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?gl,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4,?enalt1,?enalt2] IN horizontal 
+    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?HTSUSCode,?MSINGAWPICode,?ESADUCode,?FRADOUCode,?EUCUSTCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?ceb,?ur,?tl,?vi,?ht,?gd,?he,?ja,?ko,?zh,?fa,?ar,?ab,?el,?tr,?ka,?ga,?lt,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?gl,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4,?enalt1,?enalt2] IN horizontal 
 when not matches(?rowId, "")do
 LET ?portResource = resource(concat("SEAPORT_",?portCode),emergelModules)
 LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
@@ -23,6 +23,7 @@ LET ?enLangLabel = setLangTag(?port, "en")
 LET ?enalt2LangLabel = setLangTag(?enalt2,"en")
 LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
 LET ?HTSUSPublisher = resource("STANDARDIZATION_ORGANIZATION_HTSUS",emergelModules)
+LET ?MSINGAWPIPublisher = resource("STANDARDIZATION_ORGANIZATION_MSINGAWPI",emergelModules)
 
 {
 WHEN not matches(?ESADUCode, "") DO
@@ -33,6 +34,9 @@ LET ?FRADOUportCodeResource = resource(concat("SEAPORT_FRCUSTOMS_CODE_",?FRADOUC
  ;
 WHEN not matches(?EUCUSTCode, "") DO
 LET ?EUCUSTportCodeResource = resource(concat("SEAPORT_EUCUSTOMS_CODE_",?EUCUSTCode),emergelModules)
+  ;
+WHEN not matches(?MSINGAWPICode, "") DO
+LET ?MSINGAWPIportCodeResource = resource(concat("SEAPORT_MSINGAWPI_CODE_",?MSINGAWPICode),emergelModules)
   ;
 WHEN not matches(?HTSUSCode, "") DO
 LET ?HTSUSportCodeResource = resource(concat("SEAPORT_HTSUS_CODE_",?HTSUSCode),emergelModules)
@@ -249,6 +253,21 @@ CONSTRUCT {
                                    skos:prefLabel "Códigos UN/LOCODE de los puertos de mar y fluviales del mundo"@es ;
                                    dct:publisher ?UNPublisher .
 
+  emergelModules:WorldSeaportsMSINGAWPICodeList a emergelModules:Country ;
+                                   rdfs:label "World Port Index codes from the MSI-NGA (Marine Safety Information - National Geospatial-Iintelligence Agency) for seaports and inland ports of the world"@en ;
+                                   skos:prefLabel "World Port Index codes from the MSI-NGA (Marine Safety Information - National Geospatial-Iintelligence Agency) for seaports and inland ports of the world"@en ;
+                                   rdfs:label "Codis del WPI (World Port Index) de la MSI-NGA (Marine Safety Information - National Geospatial-Iintelligence Agency) per a ports de mar i fluvials del món"@ca ;
+                                   skos:prefLabel "Codis del WPI (World Port Index) de la MSI-NGA (Marine Safety Information - National Geospatial-Iintelligence Agency) per a ports de mar i fluvials del món"@ca ;
+                                   rdfs:label "Codes du WPI (World Port Index) de la MSI-NGA (Marine Safety Information - National Geospatial-Iintelligence Agency) des ports de mer et fluviaux du monde"@fr ;
+                                   skos:prefLabel "Codes du WPI (World Port Index) de la MSI-NGA (Marine Safety Information - National Geospatial-Iintelligence Agency) des ports de mer et fluviaux du monde"@fr ;
+                                   rdfs:label "Códigos do WPI (World Port Index) da MSI-NGA (Marine Safety Information - National Geospatial-Iintelligence Agency) para portos de mar e fluviais do mundo"@pt ;
+                                   skos:prefLabel "Códigos do WPI (World Port Index) da MSI-NGA (Marine Safety Information - National Geospatial-Iintelligence Agency) para portos de mar e fluviais do mundo"@pt ;
+                                   rdfs:label "Codici del WPI (World Port Index) della MSI-NGA (Marine Safety Information - National Geospatial-Iintelligence Agency) per porti di mare e fluviali del mondo"@it ;
+                                   skos:prefLabel "Codici del WPI (World Port Index) della MSI-NGA (Marine Safety Information - National Geospatial-Iintelligence Agency) per porti di mare e fluviali del mondo"@it ;
+                                   rdfs:label "Códigos del WPI (World Port Index) de la MSI-NGA (Marine Safety Information - National Geospatial-Iintelligence Agency) para puertos de mar y fluviales del mundo"@es ;
+                                   skos:prefLabel "Códigos del WPI (World Port Index) de la MSI-NGA (Marine Safety Information - National Geospatial-Iintelligence Agency) para puertos de mar y fluviales del mundo"@es ;
+                                   dct:publisher ?MSINGAWPIPublisher .
+
   emergelModules:WorldSeaportsHTSUSCodeList a emergelModules:Country ;
                                    rdfs:label "Harmonized Tariff Schedule of the United States (HTSUS) Automated Manifest System (AMS) codes for American and foreign seaports and inland ports"@en ;
                                    skos:prefLabel "Harmonized Tariff Schedule of the United States (HTSUS) Automated Manifest System (AMS) codes for American and foreign seaports and inland ports"@en ;
@@ -335,6 +354,16 @@ CONSTRUCT {
                   emergel:codeOf ?portResource .
 
   ?portResource emergel:hasCode ?HTSUSportCodeResource .
+}
+
+CONSTRUCT {
+  ?MSINGAWPIportCodeResource a skos:Concept;
+                  rdfs:label ?MSINGAWPICode ;
+                  skos:prefLabel ?MSINGAWPICode ; 
+                  skos:inScheme emergelModules:WorldSeaportsMSINGAWPICodeList;
+                  emergel:codeOf ?portResource .
+
+  ?portResource emergel:hasCode ?MSINGAWPIportCodeResource .
 }
 
 CONSTRUCT {
