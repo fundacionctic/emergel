@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?HTSUSCode,?MSINGAWPICode,?ESADUCode,?FRADOUCode,?EUCUSTCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?am,?wa,?ceb,?ur,?tl,?vi,?ht,?gd,?he,?ja,?ko,?zh,?fa,?ar,?ab,?el,?tr,?ka,?ga,?lt,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?gl,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4,?enalt1,?enalt2] IN horizontal 
+    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?HTSUSCode,?MSINGAWPICode,?ESADUCode,?FRADOUCode,?EUCUSTCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?lb,?vls,?li,?am,?wa,?ceb,?ur,?tl,?vi,?ht,?gd,?he,?ja,?ko,?zh,?fa,?ar,?ab,?el,?tr,?ka,?ga,?lt,?lv,?ru,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?gl,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4,?enalt1,?enalt2] IN horizontal 
 when not matches(?rowId, "")do
 LET ?portResource = resource(concat("SEAPORT_",?portCode),emergelModules)
 LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
@@ -226,6 +226,15 @@ LET ?waLangLabel = setLangTag(?wa,"wa")
  ;
 WHEN not matches(?am,"") DO
 LET ?amLangLabel = setLangTag(?am,"am")
+ ;
+WHEN not matches(?li,"") DO
+LET ?liLangLabel = setLangTag(?li,"li")
+ ;
+WHEN not matches(?vls,"") DO
+LET ?vlsLangLabel = setLangTag(?vls,"vls")
+ ;
+WHEN not matches(?lb,"") DO
+LET ?lbLangLabel = setLangTag(?lb,"lb")
 }
 
 CONSTRUCT {
@@ -656,4 +665,16 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?portResource skos:prefLabel ?amLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?liLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?vlsLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?lbLangLabel  .
 }
