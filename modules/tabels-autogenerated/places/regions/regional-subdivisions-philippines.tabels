@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?NSOPHCode,?region,?tlaltlabel,?enlabel,?enaltlabel,?ilolabel,?iloaltlabel,?bcllabel,?bclaltlabel,?ceblabel,?cebaltlabel,?pamlabel,?pamaltlabel,?warlabel,?waraltlabel,?ibglabel,?vilabel,?vialtlabel,?arlabel,?araltlabel,?zhlabel,?jalabel,?rulabel,?rualtlabel] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?NSOPHCode,?NSOPHfullCode,?region,?tlaltlabel,?enlabel,?enaltlabel,?enalt1label,?noteen,?ilolabel,?iloaltlabel,?bcllabel,?bclaltlabel,?ceblabel,?cebaltlabel,?pamlabel,?pamaltlabel,?warlabel,?waraltlabel,?ibglabel,?vilabel,?vialtlabel,?arlabel,?araltlabel,?zhlabel,?jalabel,?rulabel,?rualtlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("PH_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PH_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionNSOPHCodeResource = resource(concat("PH_DIVISION_LEVEL_1_NSOPH_CODE_",replace(?NSOPHCode,"-","_")),emergelModules)
+  LET ?regionNSOPHfullCodeResource = resource(concat("PH_DIVISION_LEVEL_1_NSOPHfull_CODE_",replace(?NSOPHfullCode,"-","_")),emergelModules)
 
     LET ?ISOResource = resource(?ISOCode,euCountry)
     /*name of the country in local languages*/
@@ -65,6 +66,12 @@ LET ?araltLabel = setLangTag(?araltlabel, "ar")
 ;
 WHEN not matches(?ibglabel,"") DO
 LET ?ibgLabel = setLangTag(?ibglabel, "ibg")
+;
+WHEN not matches(?enalt1label,"") DO
+LET ?enalt1Label = setLangTag(?enalt1label, "en")
+;
+WHEN not matches(?noteen,"") DO
+LET ?noteenLabel = setLangTag(?noteen, "en")
 }
 
 CONSTRUCT {
@@ -109,6 +116,13 @@ CONSTRUCT {
                                    skos:prefLabel "NSOPh (National Statistical Office of Philippines) codes for the regions of the Philippines" ;
                                    dct:publisher ?NSOPHPublisher .
 
+  emergelModules:PHRegionNSOPHfullCodeList a emergelModules:Country;
+                                   rdfs:label "NSOPh (National Statistical Office of Philippines) full geographical codes for the regions of the Philippines"@en ;
+                                   skos:prefLabel "NSOPh (National Statistical Office of Philippines) full geographical codes for the regions of the Philippines"@en ;
+                                   rdfs:label "NSOPh (National Statistical Office of Philippines) full geographical codes for the regions of the Philippines" ;
+                                   skos:prefLabel "NSOPh (National Statistical Office of Philippines) full geographical codes for the regions of the Philippines" ;
+                                   dct:publisher ?NSOPHPublisher .
+
 }
 
 CONSTRUCT {
@@ -139,6 +153,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:PHRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionNSOPHCodeResource ;
+                  emergel:hasCode ?regionNSOPHfullCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
@@ -166,6 +181,12 @@ CONSTRUCT {
                   skos:prefLabel ?NSOPHCode ; 
                   skos:inScheme emergelModules:PHRegionNSOPHCodeList;
                   emergel:codeOf ?regionResource .
+
+  ?regionNSOPHfullCodeResource a skos:Concept;
+                  rdfs:label ?NSOPHfullCode ;
+                  skos:prefLabel ?NSOPHfullCode ; 
+                  skos:inScheme emergelModules:PHRegionNSOPHfullCodeList;
+                  emergel:codeOf ?regionResource .
 }
 
 CONSTRUCT{
@@ -178,4 +199,12 @@ CONSTRUCT{
 
 CONSTRUCT{
   ?regionResource skos:prefLabel ?ibgLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?enalt1Label .
+}
+
+CONSTRUCT{
+  ?regionResource skos:note ?noteenLabel .
 }
