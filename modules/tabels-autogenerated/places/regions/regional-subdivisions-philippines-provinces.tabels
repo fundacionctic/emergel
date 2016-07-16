@@ -108,17 +108,17 @@ CONSTRUCT {
                                    skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of the Philippines"@en ;
                                    rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de los distritos de the Philippines"@es ;
                                    skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de los distritos de the Philippines"@es ;
-                                   rdfs:label "Dagiti kodigo HASC ti probinsia ti Filipinas"@ilo ;
-                                   skos:prefLabel "Dagiti kodigo HASC ti probinsia ti Filipinas"@ilo ;
+                                   rdfs:label "Dagiti kodigo HASC Hierarchical administrative subdivision codes) ti probinsia ti Filipinas"@ilo ;
+                                   skos:prefLabel "Dagiti kodigo HASC Hierarchical administrative subdivision codes) ti probinsia ti Filipinas"@ilo ;
                                    dct:publisher ?HASCPublisher .
 
   emergelModules:PHProvincesPSGCCodeList a emergelModules:Country ;
-                                   rdfs:label "PSGC codes for the provinces of the Philippines"@en ;
-                                   skos:prefLabel "PSGC codes for the provinces of the Philippines"@en ;
-                                   rdfs:label "Códigos PSGC de las provincias de Filipinas"@es ;
-                                   skos:prefLabel "Códigos PSGC de las provincias de Filipinas"@es ;
-                                   rdfs:label "Dagiti kodigo PSGC ti probinsia ti Filipinas"@ilo ;
-                                   skos:prefLabel "Dagiti kodigo PSGC ti probinsia ti Filipinas"@ilo ;
+                                   rdfs:label "Philippine Standard Geographic Code for the provinces of the Philippines"@en ;
+                                   skos:prefLabel "Philippine Standard Geographic Code for the provinces of the Philippines"@en ;
+                                   rdfs:label "Códigos PSGC (Philippine Standard Geographic Code) de las provincias de Filipinas"@es ;
+                                   skos:prefLabel "Códigos PSGC (Philippine Standard Geographic Code) de las provincias de Filipinas"@es ;
+                                   rdfs:label "Dagiti kodigo PSGC (Philippine Standard Geographic Code) ti probinsia ti Filipinas"@ilo ;
+                                   skos:prefLabel "Dagiti kodigo PSGC (Philippine Standard Geographic Code) ti probinsia ti Filipinas"@ilo ;
                                    dct:publisher ?NSOPhPublisher .
 
 }
@@ -156,6 +156,18 @@ CONSTRUCT {
                   rdfs:label ?provinceCode ;
                   skos:prefLabel ?provinceCode ; 
                   skos:inScheme emergelModules:PHProvincesISOCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:PHProvincesHASCCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provincePSGCCodeResource a skos:Concept;
+                  rdfs:label ?PSGCCode ;
+                  skos:prefLabel ?PSGCCode ; 
+                  skos:inScheme emergelModules:PHProvincesPSGCCodeList;
                   emergel:codeOf ?provinceResource .
 }
 
