@@ -1,0 +1,167 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/PHprovincess/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/PHprovincess/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?province,?enlabel,?bcllabel,?ceblabel,?ilolabel,?tllabel,?paglabel,?pamlabel,?war,?filabel,?idlabel,?vilabel,?eslabel,?calabel,,?HASCCode,?provinceCode,?FIPSCode,?PSGCCode,?regionCode,?pop2010,?pop2000,?areakm,?areami,?capital] IN horizontal 
+
+  LET ?provinceResource = resource(concat("PH_DIVISION_LEVEL_2_PH_",replace(?provinceCode,"[^a-zA-Z0-9]","")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("PH_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceHASCCodeResource = resource(concat("PH_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?provincePSGCCodeResource = resource(concat("PH_DIVISION_LEVEL_2_PSGC_CODE_",replace(?PSGCCode,"-","_")),emergelModules)
+  
+  LET ?regionResource = resource(concat("PH_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?NSOPhPublisher = resource("STANDARDIZATION_ORGANIZATION_NSOPh",emergelModules)
+
+  LET ?tlaltLabel = setLangTag(?province, "tl")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?bclLabel = setLangTag(?bcllabel, "bcl")
+  LET ?cebLabel = setLangTag(?ceblabel, "ceb")
+  LET ?iloLabel = setLangTag(?ilolabel, "ilo")
+  LET ?tlLabel = setLangTag(?tllabel, "tl")
+  LET ?pagLabel = setLangTag(?paglabel, "pag")
+  LET ?pamLabel = setLangTag(?pamlabel, "pam")
+  LET ?warLabel = setLangTag(?warlabel, "war")
+  LET ?fiLabel = setLangTag(?filabel, "fi")
+  LET ?idLabel = setLangTag(?idlabel, "id")
+  LET ?viLabel = setLangTag(?vilabel, "vi")
+  LET ?esLabel = setLangTag(?eslabel, "es")
+  LET ?caLabel = setLangTag(?calabel, "ca")
+
+  {
+  WHEN NOT MATCHES (?FIPSCode,"") DO
+  LET ?provinceFIPSCodeResource = resource(concat("PH_DIVISION_LEVEL_2_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  }
+    
+
+CONSTRUCT {
+  
+  emergelModules:PHProvincesList a emergelModules:Country ;
+                              rdfs:label "Provinces of the Philippines" ;
+                              skos:prefLabel "Provinces of the Philippines" ;
+                              rdfs:label "Provinces of the Philippines"@en ;
+                              skos:prefLabel "Provinces of the Philippines"@en ;
+                              rdfs:label "Provincias de Filipinas"@es ;
+                              skos:prefLabel "Provincias de Filipinas"@es ;
+                              rdfs:label "Províncies de les Filipines"@ca ;
+                              skos:prefLabel "Províncies de les Filipines"@ca ;
+                              rdfs:label "Mga Lalawigan ng Pilipinas"@fi ;
+                              skos:prefLabel "Mga Lalawigan ng Pilipinas"@fi ;
+                              rdfs:label "Ding Lalawigan ning Filipinas"@pam ;
+                              skos:prefLabel "Ding Lalawigan ning Filipinas"@pam ;
+                              rdfs:label "Probinsya kan Filipinas"@bcl ;
+                              skos:prefLabel "Probinsya kan Filipinas"@bcl ;
+                              rdfs:label "菲律宾省份列表"@zh ;
+                              skos:prefLabel "菲律宾省份列表"@zh ;
+                              rdfs:label "Pilipinhon nga lalawigan"@war ;
+                              skos:prefLabel "Pilipinhon nga lalawigan"@war ;
+                              rdfs:label "フィリピンの州"@ja ;
+                              skos:prefLabel "フィリピンの州"@ja ;
+                              rdfs:label "Các tỉnh của Philippines"@vi ;
+                              skos:prefLabel "Các tỉnh của Philippines"@vi ;
+                              rdfs:label "Mga Lalawigan sa Pilipinas"@ceb ;
+                              skos:prefLabel "Mga Lalawigan sa Pilipinas"@ceb ;
+                              rdfs:label "Mga Lalawigan ng Pilipinas"@tl ;
+                              skos:prefLabel "Mga Lalawigan ng Pilipinas"@tl ;
+                              rdfs:label "Daftar provinsi di Filipina"@id ;
+                              skos:prefLabel "Daftar provinsi di Filipina"@id ;
+                              rdfs:label "Dagiti probinsia ti Filipinas"@ilo ;
+                              skos:prefLabel "Dagiti probinsia ti Filipinas"@ilo .
+
+  emergelModules:PHProvincesISOCodeList a emergelModules:Country ;
+                                   rdfs:label "ISO codes for the provinces of the Philippines"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of the Philippines"@en ;
+                                   rdfs:label "Códigos ISO de las provincias de Filipinas"@es ;
+                                   skos:prefLabel "Códigos ISO de las provincias de Filipinas"@es ;
+                                   rdfs:label "Dagiti kodigo ISO ti probinsia ti Filipinas"@ilo ;
+                                   skos:prefLabel "Dagiti kodigo ISO ti probinsia ti Filipinas"@ilo ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:PHProvincesFIPSCodeList a emergelModules:Country ;
+                                   rdfs:label "FIPS codes for the provinces of the Philippines"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of the Philippines"@en ;
+                                   rdfs:label "Códigos FIPS de las provincias de Filipinas"@es ;
+                                   skos:prefLabel "Códigos FIPS de las provincias de Filipinas"@es ;
+                                   rdfs:label "Dagiti kodigo FIPS ti probinsia ti Filipinas"@ilo ;
+                                   skos:prefLabel "Dagiti kodigo FIPS ti probinsia ti Filipinas"@ilo ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:PHProvincesHASCCodeList a emergelModules:Country ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of the Philippines" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of the Philippines" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of the Philippines"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of the Philippines"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de los distritos de the Philippines"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de los distritos de the Philippines"@es ;
+                                   rdfs:label "Dagiti kodigo HASC ti probinsia ti Filipinas"@ilo ;
+                                   skos:prefLabel "Dagiti kodigo HASC ti probinsia ti Filipinas"@ilo ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:PHProvincesPSGCCodeList a emergelModules:Country ;
+                                   rdfs:label "PSGC codes for the provinces of the Philippines"@en ;
+                                   skos:prefLabel "PSGC codes for the provinces of the Philippines"@en ;
+                                   rdfs:label "Códigos PSGC de las provincias de Filipinas"@es ;
+                                   skos:prefLabel "Códigos PSGC de las provincias de Filipinas"@es ;
+                                   rdfs:label "Dagiti kodigo PSGC ti probinsia ti Filipinas"@ilo ;
+                                   skos:prefLabel "Dagiti kodigo PSGC ti probinsia ti Filipinas"@ilo ;
+                                   dct:publisher ?NSOPhPublisher .
+
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?tlLabel ;
+                  skos:altLabel ?tlaltLabel ;
+                  skos:prefLabel ?bclLabel ;
+                  skos:prefLabel ?cebLabel ;
+                  skos:prefLabel ?iloLabel ;
+                  skos:prefLabel ?pagLabel ;
+                  skos:prefLabel ?pamLabel ;
+                  skos:prefLabel ?warLabel ;
+                  skos:prefLabel ?fiLabel ;
+                  skos:prefLabel ?idLabel ;
+                  skos:prefLabel ?viLabel ;
+                  skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?caLabel ;
+                  skos:inScheme emergelModules:PHProvincesList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?provinceHASCCodeResource ;
+                  emergel:hasCode ?provincePSGCCodeResource ;
+                  skos:notation ?provinceCode ;
+                  skos:broader ?regionResource .
+
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:PHProvincesISOCodeList;
+                  emergel:codeOf ?provinceResource .
+}
+
+CONSTRUCT {
+
+  ?provinceResource emergel:hasCode ?provinceFIPSCodeResource .
+
+  ?provinceFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:PHProvincesFIPSCodeList;
+                  emergel:codeOf ?provinceResource .
+}
