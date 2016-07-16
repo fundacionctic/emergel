@@ -29,7 +29,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?warCountryLabel = setLangTag("Pilipinas", "war")
     LET ?viCountryLabel = setLangTag("Philippines", "vi")
     LET ?arCountryLabel = setLangTag("الفلبين", "ar")
-    LET ?zhCountryLabel = setLangTag("菲律宾", "zh")
+    LET ?idCountryLabel = setLangTag("Filipina", "id")
     LET ?jaCountryLabel = setLangTag("フィリピン", "ja")
     LET ?ruCountryLabel = setLangTag("Филиппины", "ru")
 
@@ -165,7 +165,7 @@ CONSTRUCT {
                skos:prefLabel ?pamCountryLabel ;
                skos:prefLabel ?warCountryLabel ;
                skos:prefLabel ?viCountryLabel ;
-               skos:prefLabel ?zhCountryLabel ;
+               skos:prefLabel ?idCountryLabel ;
                skos:prefLabel ?arCountryLabel ;
                skos:prefLabel ?jaCountryLabel ;
                skos:prefLabel ?ruCountryLabel .
