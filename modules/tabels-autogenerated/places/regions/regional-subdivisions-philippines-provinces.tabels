@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?province,?enlabel,?bcllabel,?ceblabel,?ilolabel,?tllabel,?paglabel,?pamlabel,?war,?filabel,?idlabel,?vilabel,?eslabel,?calabel,,?HASCCode,?provinceCode,?FIPSCode,?PSGCCode,?regionCode,?pop2010,?pop2000,?areakm,?areami,?capital] IN horizontal 
+    MATCH [?province,?enlabel,?bcllabel,?ceblabel,?ilolabel,?tllabel,?paglabel,?pamlabel,?warlabel,?filabel,?idlabel,?vilabel,?eslabel,?calabel,?zhlabel,?HASCCode,?provinceCode,?FIPSCode,?PSGCCode,?regionCode,?pop2010,?pop2000,?areakm,?areami,?capital] IN horizontal 
 
   LET ?provinceResource = resource(concat("PH_DIVISION_LEVEL_2_PH_",replace(?provinceCode,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?provinceCodeResource = resource(concat("PH_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -40,6 +40,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?viLabel = setLangTag(?vilabel, "vi")
   LET ?esLabel = setLangTag(?eslabel, "es")
   LET ?caLabel = setLangTag(?calabel, "ca")
+  LET ?zhLabel = setLangTag(?zhlabel, "zh")
 
   {
   WHEN NOT MATCHES (?FIPSCode,"") DO
@@ -139,6 +140,7 @@ CONSTRUCT {
                   skos:prefLabel ?viLabel ;
                   skos:prefLabel ?esLabel ;
                   skos:prefLabel ?caLabel ;
+                  skos:prefLabel ?zhLabel ;
                   skos:inScheme emergelModules:PHProvincesList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?provinceHASCCodeResource ;
