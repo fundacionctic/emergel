@@ -12,12 +12,13 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?province,?enlabel,?bcllabel,?ceblabel,?ilolabel,?tllabel,?paglabel,?pamlabel,?warlabel,?filabel,?idlabel,?vilabel,?eslabel,?calabel,?zhlabel,?jalabel,?HASCCode,?provinceCode,?FIPSCode,?PSGCCode,?regionCode,?pop2010,?pop2000,?areakm,?areami,?capital] IN horizontal 
+    MATCH [?province,?enlabel,?bcllabel,?ceblabel,?ilolabel,?tllabel,?paglabel,?pamlabel,?warlabel,?filabel,?idlabel,?vilabel,?eslabel,?calabel,?zhlabel,?jalabel,?HASCCode,?provinceCode,?FIPSCode,?PSGCCode,?regionCode,?pop2010,?pop2000,?areakm,?areami,?capital,?PSGCfullCode] IN horizontal 
 
   LET ?provinceResource = resource(concat("PH_DIVISION_LEVEL_2_PH_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("PH_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceHASCCodeResource = resource(concat("PH_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?provincePSGCCodeResource = resource(concat("PH_DIVISION_LEVEL_2_PSGC_CODE_",replace(?PSGCCode,"-","_")),emergelModules)
+  LET ?provincePSGCfullCodeResource = resource(concat("PH_DIVISION_LEVEL_2_PSGC_CODE_",replace(?PSGCfullCode,"-","_")),emergelModules)
   
   LET ?regionResource = resource(concat("PH_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
 
@@ -121,6 +122,13 @@ CONSTRUCT {
                                    skos:prefLabel "Dagiti kodigo PSGC (Philippine Standard Geographic Code) ti probinsia ti Filipinas"@ilo ;
                                    dct:publisher ?NSOPhPublisher .
 
+  emergelModules:PHProvincesPSGCfullCodeList a emergelModules:Country ;
+                                   rdfs:label "Full Philippine Standard Geographic Code (PSGC) for the provinces of the Philippines"@en ;
+                                   skos:prefLabel "Full Philippine Standard Geographic Code (PSGC) for the provinces of the Philippines"@en ;
+                                   rdfs:label "Códigos completos PSGC (Philippine Standard Geographic Code) de las provincias de Filipinas"@es ;
+                                   skos:prefLabel "Códigos PSGC completos (Philippine Standard Geographic Code) de las provincias de Filipinas"@es ;
+                                   dct:publisher ?NSOPhPublisher .
+
 }
 
 CONSTRUCT {
@@ -147,6 +155,7 @@ CONSTRUCT {
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?provinceHASCCodeResource ;
                   emergel:hasCode ?provincePSGCCodeResource ;
+                  emergel:hasCode ?provincePSGCfullCodeResource ;
                   skos:notation ?provinceCode ;
                   skos:broader ?regionResource .
 
@@ -168,6 +177,12 @@ CONSTRUCT {
                   rdfs:label ?PSGCCode ;
                   skos:prefLabel ?PSGCCode ; 
                   skos:inScheme emergelModules:PHProvincesPSGCCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provincePSGCfullCodeResource a skos:Concept;
+                  rdfs:label ?PSGCfullCode ;
+                  skos:prefLabel ?PSGCfullCode ; 
+                  skos:inScheme emergelModules:PHProvincesPSGCfullCodeList;
                   emergel:codeOf ?provinceResource .
 }
 
