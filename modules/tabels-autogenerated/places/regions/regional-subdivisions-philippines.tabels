@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?NSOPHCode,?NSOPHfullCode,?region,?tlaltlabel,?enlabel,?enaltlabel,?enalt1label,?noteen,?ilolabel,?iloaltlabel,?bcllabel,?bclaltlabel,?ceblabel,?cebaltlabel,?pamlabel,?pamaltlabel,?warlabel,?waraltlabel,?ibglabel,?vilabel,?vialtlabel,?arlabel,?araltlabel,?zhlabel,?jalabel,?rulabel,?rualtlabel] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?NSOPHCode,?NSOPHfullCode,?region,?tlaltlabel,?mslabel,?enlabel,?enaltlabel,?enalt1label,?noteen,?ilolabel,?iloaltlabel,?bcllabel,?bclaltlabel,?ceblabel,?cebaltlabel,?pamlabel,?pamaltlabel,?warlabel,?waraltlabel,?ibglabel,?vilabel,?vialtlabel,?arlabel,?araltlabel,?zhlabel,?jalabel,?rulabel,?rualtlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("PH_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PH_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -35,6 +35,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?tlLabel = setLangTag(?region, "tl")
   LET ?tlaltLabel = setLangTag(?tlaltlabel, "tl")
+  LET ?msLabel = setLangTag(?mslabel, "ms")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?enaltLabel = setLangTag(?enaltlabel, "en")
   LET ?iloLabel = setLangTag(?ilolabel, "ilo")
@@ -97,8 +98,12 @@ CONSTRUCT {
                               skos:prefLabel "フィリピンの地方"@ja ;
                               rdfs:label "Vùng của Philippines"@vi ;
                               skos:prefLabel "Vùng của Philippines"@vi ;
+                              rdfs:label "Region di Filipina"@id ;
+                              skos:prefLabel "Region di Filipina"@id ;
                               rdfs:label "Административное деление Филиппин: Регионы Филиппин"@ru ;
                               skos:prefLabel "Административное деление Филиппин: Регионы Филиппин"@ru ;
+                              rdfs:label "Daerah di Filipina"@ms ;
+                              skos:prefLabel "Daerah di Filipina"@ms ;
                               rdfs:label "Mga rehiyon ug lalawigan sa Pilipinas"@ceb ;
                               skos:prefLabel "Mga rehiyon ug lalawigan sa Pilipinas"@ceb .
   
@@ -131,6 +136,7 @@ CONSTRUCT {
                   skos:prefLabel ?region ;
                   skos:prefLabel ?tlLabel ;
                   skos:altLabel ?tlaltLabel ;
+                  skos:prefLabel ?msLabel ;
                   skos:prefLabel ?enLabel ;
                   skos:altLabel ?enaltLabel ;
                   skos:prefLabel ?ruLabel ;
