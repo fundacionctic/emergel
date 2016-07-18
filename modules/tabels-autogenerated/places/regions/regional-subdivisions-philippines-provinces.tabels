@@ -14,7 +14,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?province,?enlabel,?bcllabel,?ceblabel,?ilolabel,?tllabel,?paglabel,?pamlabel,?warlabel,?filabel,?idlabel,?vilabel,?eslabel,?calabel,?zhlabel,?jalabel,?HASCCode,?provinceCode,?FIPSCode,?PSGCCode,?regionCode,?pop2010,?pop2000,?areakm,?areami,?capital,?PSGCfullCode] IN horizontal 
 
-  LET ?provinceResource = resource(concat("PH_DIVISION_LEVEL_2_PH_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
+  LET ?provinceResource = resource(concat("PH_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("PH_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceHASCCodeResource = resource(concat("PH_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?provincePSGCCodeResource = resource(concat("PH_DIVISION_LEVEL_2_PSGC_CODE_",replace(?PSGCCode,"-","_")),emergelModules)
