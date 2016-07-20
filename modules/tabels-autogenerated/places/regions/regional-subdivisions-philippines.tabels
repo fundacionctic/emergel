@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?NSOPHCode,?NSOPHfullCode,?region,?tlaltlabel,?mslabel,?enlabel,?enaltlabel,?enalt1label,?noteen,?ilolabel,?iloaltlabel,?bcllabel,?bclaltlabel,?ceblabel,?cebaltlabel,?pamlabel,?pamaltlabel,?warlabel,?waraltlabel,?ibglabel,?vilabel,?vialtlabel,?arlabel,?araltlabel,?zhlabel,?jalabel,?rulabel,?rualtlabel] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?NSOPHCode,?NSOPHfullCode,?region,?tlaltlabel,?mslabel,?enlabel,?enaltlabel,?enalt1label,?noteen,?ilolabel,?iloaltlabel,?bcllabel,?bclaltlabel,?ceblabel,?cebaltlabel,?pamlabel,?pamaltlabel,?paglabel,?warlabel,?waraltlabel,?ibglabel,?vilabel,?vialtlabel,?arlabel,?araltlabel,?zhlabel,?jalabel,?rulabel,?rualtlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("PH_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PH_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -67,6 +67,9 @@ LET ?araltLabel = setLangTag(?araltlabel, "ar")
 ;
 WHEN not matches(?ibglabel,"") DO
 LET ?ibgLabel = setLangTag(?ibglabel, "ibg")
+;
+WHEN not matches(?paglabel,"") DO
+LET ?pagLabel = setLangTag(?pagglabel, "pag")
 ;
 WHEN not matches(?enalt1label,"") DO
 LET ?enalt1Label = setLangTag(?enalt1label, "en")
@@ -205,6 +208,10 @@ CONSTRUCT{
 
 CONSTRUCT{
   ?regionResource skos:prefLabel ?ibgLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?pagLabel .
 }
 
 CONSTRUCT{
