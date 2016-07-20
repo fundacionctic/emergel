@@ -69,7 +69,7 @@ WHEN not matches(?ibglabel,"") DO
 LET ?ibgLabel = setLangTag(?ibglabel, "ibg")
 ;
 WHEN not matches(?paglabel,"") DO
-LET ?pagLabel = setLangTag(?pagglabel, "pag")
+LET ?pagLabel = setLangTag(?paglabel, "pag")
 ;
 WHEN not matches(?enalt1label,"") DO
 LET ?enalt1Label = setLangTag(?enalt1label, "en")
