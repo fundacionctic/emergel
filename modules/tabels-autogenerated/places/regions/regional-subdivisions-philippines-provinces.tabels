@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?province,?enlabel,?bcllabel,?ceblabel,?ilolabel,?tllabel,?paglabel,?pamlabel,?warlabel,?filabel,?idlabel,?vilabel,?eslabel,?calabel,?zhlabel,?jalabel,?HASCCode,?provinceCode,?FIPSCode,?PSGCCode,?regionCode,?pop2010,?pop2000,?areakm,?areami,?capital,?PSGCfullCode] IN horizontal 
+    MATCH [?province,?enlabel,?bcllabel,?ceblabel,?ilolabel,?tllabel,?paglabel,?pamlabel,?warlabel,?filabel,?idlabel,?vilabel,?eslabel,?calabel,?zhlabel,?jalabel,?mslabel,?HASCCode,?provinceCode,?FIPSCode,?PSGCCode,?regionCode,?pop2010,?pop2000,?areakm,?areami,?capital,?PSGCfullCode] IN horizontal 
 
   LET ?provinceResource = resource(concat("PH_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("PH_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -43,6 +43,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?caLabel = setLangTag(?calabel, "ca")
   LET ?zhLabel = setLangTag(?zhlabel, "zh")
   LET ?jaLabel = setLangTag(?jalabel, "ja")
+  LET ?msLabel = setLangTag(?mslabel, "ms")
 
   {
   WHEN NOT MATCHES (?FIPSCode,"") DO
@@ -75,6 +76,8 @@ CONSTRUCT {
                               skos:prefLabel "フィリピンの州"@ja ;
                               rdfs:label "Các tỉnh của Philippines"@vi ;
                               skos:prefLabel "Các tỉnh của Philippines"@vi ;
+                              rdfs:label "Wilayah Filipina"@ms ;
+                              skos:prefLabel "Wilayah Filipina"@ms ;
                               rdfs:label "Mga Lalawigan sa Pilipinas"@ceb ;
                               skos:prefLabel "Mga Lalawigan sa Pilipinas"@ceb ;
                               rdfs:label "Mga Lalawigan ng Pilipinas"@tl ;
@@ -151,6 +154,7 @@ CONSTRUCT {
                   skos:prefLabel ?caLabel ;
                   skos:prefLabel ?zhLabel ;
                   skos:prefLabel ?jaLabel ;
+                  skos:prefLabel ?msLabel ;
                   skos:inScheme emergelModules:PHProvincesList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?provinceHASCCodeResource ;
