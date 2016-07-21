@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?province,?enlabel,?srlabel,?bslabel,?srlatlabel,?bscyrllabel,?shlabel,?HASCCode,?LAU2Code,?nuts3,?LOCode,?cslabel,?delabel,?hulabel,?sklabel,?uklabel,?noteen,?notehr,?tp,?pop2011,?pop2001,?areakm2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?province,?enlabel,?srlabel,?bslabel,?srlatlabel,?bscyrllabel,?shlabel,?HASCCode,?LAU2Code,?nuts3,?LOCode,?cslabel,?delabel,?dlmlabel,?hulabel,?veclabel,?sklabel,?uklabel,?noteen,?notehr,?tp,?pop2011,?pop2001,?areakm2,?capital] IN horizontal 
     
   LET ?provinceResource = resource(concat("HR_DIVISION_LEVEL_2_",replace(?LAU2Code,"-","_")),emergelModules)
   LET ?provinceHASCCodeResource = resource(concat("HR_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
@@ -35,6 +35,9 @@ LET ?csLangLabel = setLangTag(?cslabel, "cs")
 WHEN not matches(?hulabel, "") DO
 LET ?huLangLabel = setLangTag(?hulabel, "hu")
 ;
+WHEN not matches(?veclabel, "") DO
+LET ?vecLangLabel = setLangTag(?veclabel, "vec")
+;
 WHEN not matches(?sklabel, "") DO
 LET ?skLangLabel = setLangTag(?sklabel, "sk")
 ;
@@ -43,6 +46,9 @@ LET ?ukLangLabel = setLangTag(?uklabel, "uk")
 ;
 WHEN not matches(?delabel, "") DO
 LET ?deLangLabel = setLangTag(?delabel, "de")
+;
+WHEN not matches(?dlmlabel, "") DO
+LET ?dlmLangLabel = setLangTag(?dlmlabel, "dlm")
 ;
 WHEN not matches(?LOCode,"") DO
 LET ?provinceLOCodeResource = resource(concat("HR_PLACE_LOCODE_",replace(?LOCode," ","_")),emergelModules)
@@ -182,9 +188,17 @@ CONSTRUCT{
 }
 
 CONSTRUCT{
+  ?provinceResource skos:prefLabel ?vecLangLabel .
+}
+
+CONSTRUCT{
   ?provinceResource skos:prefLabel ?skLangLabel .
 }
 
 CONSTRUCT{
   ?provinceResource skos:prefLabel ?ukLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?dlmLangLabel .
 }
