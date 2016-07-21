@@ -84,13 +84,13 @@ WHEN not matches(?noteen,"") DO
 LET ?noteenLabel = setLangTag(?noteen, "en")
 ;
   WHEN matches(?Luzon, "yes") DO
-    LET ?luzonSchema = ?islandResource
+    LET ?luzonSchema = ?regionResource
 ;
   WHEN matches(?Visayas, "yes") DO
-    LET ?visayasSchema = ?islandResource
+    LET ?visayasSchema = ?regionResource
 ;
   WHEN matches(?Mindanao, "yes") DO
-    LET ?mindanaoSchema = ?islandResource
+    LET ?mindanaoSchema = ?regionResource
 }
 
 CONSTRUCT {
