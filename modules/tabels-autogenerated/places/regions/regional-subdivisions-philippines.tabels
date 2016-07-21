@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?NSOPHCode,?NSOPHfullCode,?region,?tlaltlabel,?mslabel,?enlabel,?enaltlabel,?enalt1label,?noteen,?ilolabel,?iloaltlabel,?bcllabel,?bclaltlabel,?btolabel,?ceblabel,?cebaltlabel,?pamlabel,?pamaltlabel,?paglabel,?warlabel,?waraltlabel,?hillabel,?ibglabel,?vilabel,?vialtlabel,?arlabel,?araltlabel,?zhlabel,?jalabel,?rulabel,?rualtlabel] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?NSOPHCode,?NSOPHfullCode,?region,?tlaltlabel,?mslabel,?enlabel,?enaltlabel,?enalt1label,?noteen,?ilolabel,?iloaltlabel,?bcllabel,?bclaltlabel,?btolabel,?ceblabel,?cebaltlabel,?pamlabel,?pamaltlabel,?paglabel,?warlabel,?waraltlabel,?hillabel,?ibglabel,?vilabel,?vialtlabel,?arlabel,?araltlabel,?zhlabel,?jalabel,?rulabel,?rualtlabel,?Luzon,?Visayas,?Mindanao] IN horizontal 
     
   LET ?regionResource = resource(concat("PH_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PH_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -82,6 +82,15 @@ LET ?enalt1Label = setLangTag(?enalt1label, "en")
 ;
 WHEN not matches(?noteen,"") DO
 LET ?noteenLabel = setLangTag(?noteen, "en")
+;
+  WHEN matches(?Luzon, "yes") DO
+    LET ?luzonSchema = ?islandResource
+;
+  WHEN matches(?Visayas, "yes") DO
+    LET ?visayasSchema = ?islandResource
+;
+  WHEN matches(?Mindanao, "yes") DO
+    LET ?mindanaoSchema = ?islandResource
 }
 
 CONSTRUCT {
@@ -136,6 +145,36 @@ CONSTRUCT {
                                    rdfs:label "NSOPh (National Statistical Office of Philippines) full geographical codes for the regions of the Philippines" ;
                                    skos:prefLabel "NSOPh (National Statistical Office of Philippines) full geographical codes for the regions of the Philippines" ;
                                    dct:publisher ?NSOPHPublisher .
+
+  emergelModules:PHLuzonIslandList a emergelModules:Country;
+                              rdfs:label "Island groups of the Philippines: Regions in the island group of Luzon" ;
+                              skos:prefLabel "Island groups of the Philippines: Regions in the island group of Luzon" ;
+                              rdfs:label "Island groups of the Philippines: Regions in the island group of Luzon"@en ;
+                              skos:prefLabel "Island groups of the Philippines: Regions in the island group of Luzon"@en ;
+                              rdfs:label "Dagiti grupo ti isla ti Filipinas: Rehionda ti grupo ti isla Luzon"@ilo ;
+                              skos:prefLabel "Dagiti grupo ti isla ti Filipinas: Rehionda ti grupo ti isla Luzon"@ilo ;
+                              rdfs:label "Pulo grupo ng Pilipinas: Mga rehiyon ng Luzon"@tl ;
+                              skos:prefLabel "Pulo grupo ng Pilipinas: Mga rehiyon ng Luzon"@tl .
+  
+  emergelModules:PHVisayasIslandList a emergelModules:Country;
+                              rdfs:label "Island groups of the Philippines: Regions in the island group of Visayas" ;
+                              skos:prefLabel "Island groups of the Philippines: Regions in the island group of Visayas" ;
+                              rdfs:label "Island groups of the Philippines: Regions in the island group of Visayas"@en ;
+                              skos:prefLabel "Island groups of the Philippines: Regions in the island group of Visayas"@en ;
+                              rdfs:label "Dagiti grupo ti isla ti Filipinas: Rehionda ti grupo ti isla Visayas"@ilo ;
+                              skos:prefLabel "Dagiti grupo ti isla ti Filipinas: Rehionda ti grupo ti isla Visayas"@ilo ;
+                              rdfs:label "Pulo grupo ng Pilipinas: Mga rehiyon ng Visayas"@tl ;
+                              skos:prefLabel "Pulo grupo ng Pilipinas: Mga rehiyon ng Visayas"@tl .
+  
+  emergelModules:PHMindanaoIslandList a emergelModules:Country;
+                              rdfs:label "Island groups of the Philippines: Regions in the island group of Mindanao" ;
+                              skos:prefLabel "Island groups of the Philippines: Regions in the island group of Mindanao" ;
+                              rdfs:label "Island groups of the Philippines: Regions in the island group of Mindanao"@en ;
+                              skos:prefLabel "Island groups of the Philippines: Regions in the island group of Mindanao"@en ;
+                              rdfs:label "Dagiti grupo ti isla ti Filipinas: Rehionda ti grupo ti isla Mindanao"@ilo ;
+                              skos:prefLabel "Dagiti grupo ti isla ti Filipinas: Rehionda ti grupo ti isla Mindanao"@ilo ;
+                              rdfs:label "Pulo grupo ng Pilipinas: Mga rehiyon ng Mindanao"@tl ;
+                              skos:prefLabel "Pulo grupo ng Pilipinas: Mga rehiyon ng Mindanao"@tl .
 
 }
 
@@ -234,4 +273,19 @@ CONSTRUCT{
 
 CONSTRUCT{
   ?regionResource skos:note ?noteenLabel .
+}
+
+CONSTRUCT {
+  
+  ?luzonSchema skos:inScheme emergelModules:PHLuzonIslandList .
+}
+
+CONSTRUCT {
+  
+  ?visayasSchema skos:inScheme emergelModules:PHVisayasIslandList .
+}
+
+CONSTRUCT {
+  
+  ?mindanaoSchema skos:inScheme emergelModules:PHMindanaoIslandList .
 }
