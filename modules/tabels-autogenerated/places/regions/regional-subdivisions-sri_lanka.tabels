@@ -1,0 +1,77 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/LKregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/LKregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX nuts: <http://nuts.geovocab.org/id/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?region,?silabel,?silatlabel,?talabel,?taaltlabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("LK_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("LK_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+    LET ?siCountryLabel = setLangTag("ශ්‍රී ලංකා", "si")
+    LET ?taCountryLabel = setLangTag("இலங்கை", "ta")
+    LET ?hiCountryLabel = setLangTag("श्रीलंका", "hi")
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?siLabel = setLangTag(?silabel, "si")
+  LET ?taLabel = setLangTag(?talabel, "ta")
+  LET ?sialtLabel = setLangTag(?sialtlabel, "si")
+  LET ?taaltLabel = setLangTag(?taaltlabel, "ta")
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+    
+
+CONSTRUCT {
+  
+  emergelModules:LKRegionList a emergelModules:Country;
+                              rdfs:label "Provinces of Sri Lanka" ;
+                              skos:prefLabel "Provinces of Sri Lanka" ;
+                              rdfs:label "Provinces of Sri Lanka"@en ;
+                              skos:prefLabel "Provinces of Sri Lanka"@en ;
+                              rdfs:label "ශ්‍රී ලංකාවේ පළාත්"@si ;
+                              skos:prefLabel "ශ්‍රී ලංකාවේ පළාත්"@si ;
+                              rdfs:label "இலங்கையின் மாகாணங்கள்"@ta ;
+                              skos:prefLabel "இலங்கையின் மாகாணங்கள்"@ta .
+  
+  emergelModules:LKRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of Sri Lanka" ;
+                                   skos:prefLabel "ISO codes for the provinces of Sri Lanka" ;
+                                   rdfs:label "ISO codes for the provinces of Sri Lanka"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Sri Lanka"@en ;
+                                   dct:publisher ?ISOPublisher .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?siLabel ;
+                  skos:prefLabel ?taLabel ; 
+                  skos:altLabel ?sialtLabel ;
+                  skos:altLabel ?taatlLabel ;
+                  skos:inScheme emergelModules:LKRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+              skos:prefLabel ?siCountryLabel ;
+              skos:prefLabel ?taCountryLabel ;
+              skos:prefLabel ?hiCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:LKRegionISOCodeList;
+                  emergel:codeOf ?regionResource .               
+}
