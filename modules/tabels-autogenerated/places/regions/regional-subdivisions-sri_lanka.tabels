@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?region,?silabel,?silatlabel,?talabel,?taaltlabel,?idlabel,?hilabel,?zhlabel] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?region,?silabel,?silatlabel,?talabel,?talatlabel,?idlabel,?hilabel,?zhlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("LK_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("LK_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -26,8 +26,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLabel = setLangTag(?region, "en")
   LET ?siLabel = setLangTag(?silabel, "si")
   LET ?taLabel = setLangTag(?talabel, "ta")
-  LET ?sialtLabel = setLangTag(?sialtlabel, "si")
-  LET ?taaltLabel = setLangTag(?taaltlabel, "ta")
+  LET ?silatLabel = setLangTag(?silatlabel, "si-Latn")
+  LET ?talatLabel = setLangTag(?talatlabel, "ta-Latn")
   LET ?idLabel = setLangTag(?idlabel, "id")
   LET ?hiLabel = setLangTag(?hilabel, "hi")
   LET ?zhLabel = setLangTag(?zhlabel, "zh")
@@ -68,8 +68,8 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?siLabel ;
                   skos:prefLabel ?taLabel ; 
-                  skos:altLabel ?sialtLabel ;
-                  skos:altLabel ?taaltLabel ;
+                  skos:prefLabel ?silatLabel ;
+                  skos:prefLabel ?talatLabel ;
                   skos:prefLabel ?idLabel ;
                   skos:prefLabel ?hiLabel ;
                   skos:prefLabel ?zhLabel ;
