@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?region,?silabel,?silatlabel,?talabel,?taaltlabel,?idlabel,?hilabel,zhlabel] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?region,?silabel,?silatlabel,?talabel,?taaltlabel,?idlabel,?hilabel,?zhlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("LK_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("LK_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
