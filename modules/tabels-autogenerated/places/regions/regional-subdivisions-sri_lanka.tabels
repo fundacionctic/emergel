@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?region,?silabel,?silatlabel,?talabel,?taaltlabel] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?region,?silabel,?silatlabel,?talabel,?taaltlabel,?idlabel,?hilabel,zhlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("LK_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("LK_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -28,6 +28,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?taLabel = setLangTag(?talabel, "ta")
   LET ?sialtLabel = setLangTag(?sialtlabel, "si")
   LET ?taaltLabel = setLangTag(?taaltlabel, "ta")
+  LET ?idLabel = setLangTag(?idlabel, "id")
+  LET ?hiLabel = setLangTag(?hilabel, "hi")
+  LET ?zhLabel = setLangTag(?zhlabel, "zh")
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
     
 
@@ -36,10 +39,18 @@ CONSTRUCT {
   emergelModules:LKRegionList a emergelModules:Country;
                               rdfs:label "Provinces of Sri Lanka" ;
                               skos:prefLabel "Provinces of Sri Lanka" ;
+                              rdfs:label "श्रीलंका के प्रान्त"@hi ;
+                              skos:prefLabel "श्रीलंका के प्रान्त"@hi ;
                               rdfs:label "Provinces of Sri Lanka"@en ;
                               skos:prefLabel "Provinces of Sri Lanka"@en ;
+                              rdfs:label "斯里兰卡行政区划"@zh ;
+                              skos:prefLabel "斯里兰卡行政区划"@zh ;
+                              rdfs:label "ശ്രീലങ്കയിലെ പ്രവിശ്യകൾ"@ml ;
+                              skos:prefLabel "ശ്രീലങ്കയിലെ പ്രവിശ്യകൾ"@ml ;
                               rdfs:label "ශ්‍රී ලංකාවේ පළාත්"@si ;
                               skos:prefLabel "ශ්‍රී ලංකාවේ පළාත්"@si ;
+                              rdfs:label "Provinsi di Sri Lanka"@id ;
+                              skos:prefLabel "Provinsi di Sri Lanka"@id ;
                               rdfs:label "இலங்கையின் மாகாணங்கள்"@ta ;
                               skos:prefLabel "இலங்கையின் மாகாணங்கள்"@ta .
   
@@ -59,6 +70,9 @@ CONSTRUCT {
                   skos:prefLabel ?taLabel ; 
                   skos:altLabel ?sialtLabel ;
                   skos:altLabel ?taatlLabel ;
+                  skos:prefLabel ?idLabel ;
+                  skos:prefLabel ?hiLabel ;
+                  skos:prefLabel ?zhLabel ;
                   skos:inScheme emergelModules:LKRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   skos:notation ?regionCode ;
