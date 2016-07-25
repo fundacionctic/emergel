@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?region,?silabel,?silatlabel,?talabel,?talatlabel,?idlabel,?hilabel,?zhlabel] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?region,?silabel,?silatlabel,?talabel,?talatlabel,?idlabel,?hilabel,?zhlabel,?ptlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("LK_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("LK_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -22,6 +22,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?siCountryLabel = setLangTag("ශ්‍රී ලංකා", "si")
     LET ?taCountryLabel = setLangTag("இலங்கை", "ta")
     LET ?hiCountryLabel = setLangTag("श्रीलंका", "hi")
+    LET ?dvCountryLabel = setLangTag("އޮޅުދޫކަރަ", "dv")
 
   LET ?enLabel = setLangTag(?region, "en")
   LET ?siLabel = setLangTag(?silabel, "si")
@@ -31,6 +32,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?idLabel = setLangTag(?idlabel, "id")
   LET ?hiLabel = setLangTag(?hilabel, "hi")
   LET ?zhLabel = setLangTag(?zhlabel, "zh")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
     
 
@@ -47,6 +49,8 @@ CONSTRUCT {
                               skos:prefLabel "斯里兰卡行政区划"@zh ;
                               rdfs:label "ശ്രീലങ്കയിലെ പ്രവിശ്യകൾ"@ml ;
                               skos:prefLabel "ശ്രീലങ്കയിലെ പ്രവിശ്യകൾ"@ml ;
+                              rdfs:label "Províncias do Sri Lanka"@pt ;
+                              skos:prefLabel "Províncias do Sri Lanka"@pt ;
                               rdfs:label "ශ්‍රී ලංකාවේ පළාත්"@si ;
                               skos:prefLabel "ශ්‍රී ලංකාවේ පළාත්"@si ;
                               rdfs:label "Provinsi di Sri Lanka"@id ;
@@ -73,6 +77,7 @@ CONSTRUCT {
                   skos:prefLabel ?idLabel ;
                   skos:prefLabel ?hiLabel ;
                   skos:prefLabel ?zhLabel ;
+                  skos:prefLabel ?ptLabel ;
                   skos:inScheme emergelModules:LKRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   skos:notation ?regionCode ;
@@ -81,7 +86,8 @@ CONSTRUCT {
   ?ISOResource skos:narrower ?regionResource ;
               skos:prefLabel ?siCountryLabel ;
               skos:prefLabel ?taCountryLabel ;
-              skos:prefLabel ?hiCountryLabel .
+              skos:prefLabel ?hiCountryLabel ;
+              skos:prefLabel ?dvCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
