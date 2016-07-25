@@ -27,6 +27,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?talatLangLabel = setLangTag(?talatlabel, "ta-Latn")
     LET ?siLangLabel = setLangTag(?silabel, "si")
     LET ?taLangLabel = setLangTag(?talabel, "ta")
+    LET ?hiLangLabel = setLangTag(?hilabel, "hi")
     LET ?zhLangLabel = setLangTag(?zhlabel, "zh")
     
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
@@ -42,9 +43,6 @@ LET ?provincePABCodeResource = resource(concat("LK_DIVISION_LEVEL_1_PAB_CODE_",r
 ;
 WHEN NOT MATCHES (?PCCode,"") DO
 LET ?provincePCCodeResource = resource(concat("LK_DIVISION_LEVEL_1_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules)
-;
-WHEN not matches(?hilabel,"") DO
-LET ?hiLangLabel = setLangTag(?hilabel,"hi")
 }
 
 CONSTRUCT {
@@ -111,6 +109,7 @@ CONSTRUCT {
                   skos:prefLabel ?siLangLabel ;
                   skos:prefLabel ?taLangLabel ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?hiLangLabel ;
                   skos:prefLabel ?zhLangLabel ;
                   skos:prefLabel ?silatLangLabel ;
                   skos:prefLabel ?talatLangLabel ;
@@ -174,9 +173,3 @@ CONSTRUCT {
                   skos:inScheme emergelModules:LKDistrictPABCodeList;
                   emergel:codeOf ?provinceResource .
 }
-
-CONSTRUCT {
-  ?provinceResource skos:prefLabel ?hiLangLabel .
- 
-}
- 
