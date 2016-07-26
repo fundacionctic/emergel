@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?HASCCode,?STATBELCode,?province,?regionCode,?ISOCode,?nuts1,?nuts2,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?FIPSCode,?enlabel] IN horizontal 
+    MATCH [?provinceCode,?HASCCode,?STATBELCode,?province,?regionCode,?ISOCode,?nuts1,?nuts2,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?FIPSCode,?enlabel,?zealabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("BE_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("BE_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -56,6 +56,8 @@ CONSTRUCT {
                               skos:prefLabel "Provinzen Belgiens"@de ;
                               rdfs:label "Provincies van België"@nl ;
                               skos:prefLabel "Provincies van België"@nl ;
+                              rdfs:label "Provincies von Belhië"@zea ;
+                              skos:prefLabel "Provincies von Belhië"@zea ;
                               rdfs:label "Provincies in Belsj"@li ;
                               skos:prefLabel "Provincies in Belsj"@li .
   
@@ -131,6 +133,7 @@ CONSTRUCT {
                   skos:prefLabel ?lbLangLabel ;
                   skos:prefLabel ?liLangLabel ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?zeaLangLabel ;
                   skos:inScheme emergelModules:BEProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
                   skos:notation ?provinceCode ;

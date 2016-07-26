@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?enlabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?enlabel,?zealabel] IN horizontal 
   	
 	LET ?regionResource = resource(concat("BE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
 	LET ?regionCodeResource = resource(concat("BE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -26,6 +26,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?lbCountryLabel = setLangTag("Belsch", "lb")
       LET ?yiCountryLabel = setLangTag("בעלגיע", "yi")
       LET ?pcdCountryLabel = setLangTag("Bergike", "pcd")
+      LET ?zeaCountryLabel = setLangTag("Belhië", "zea")
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
   
@@ -56,6 +57,8 @@ CONSTRUCT {
                               skos:prefLabel "Gewesten van België"@nl ;
                               rdfs:label "Gewestn in België"@vls ;
                               skos:prefLabel "Gewestn in België"@vls ;
+                              rdfs:label "Gewesten in Belhië"@zea ;
+                              skos:prefLabel "Gewesten in Belhië"@zea ;
                               rdfs:label "Belsch Regiounen"@lb ;
                               skos:prefLabel "Belsch Regiounen"@lb ;
                               rdfs:label "Geweste in Belsj"@lb ;
@@ -89,6 +92,7 @@ CONSTRUCT {
                   skos:prefLabel ?lbLangLabel ;
                   skos:prefLabel ?liLangLabel ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?zeaLangLabel ;
                   skos:inScheme emergelModules:BERegionList;
                   emergel:hasCode ?regionCodeResource ;
                   skos:notation ?regionCode ;
@@ -101,6 +105,7 @@ CONSTRUCT {
                skos:prefLabel ?liCountryLabel ;
                skos:prefLabel ?lbCountryLabel ;
                skos:prefLabel ?yiCountryLabel ;
+               skos:prefLabel ?zeaCountryLabel ;
                skos:prefLabel ?pcdCountryLabel .
 
   ?regionCodeResource a skos:Concept;
