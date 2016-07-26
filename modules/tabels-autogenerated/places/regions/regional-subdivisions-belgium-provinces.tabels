@@ -37,6 +37,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?lbLangLabel = setLangTag(?lblabel, "lb")
     LET ?liLangLabel = setLangTag(?lilabel, "li")
     LET ?enLangLabel = setLangTag(?enlabel, "en")
+    LET ?zeaLangLabel = setLangTag(?zealabel, "zea")
     
 
 CONSTRUCT {
