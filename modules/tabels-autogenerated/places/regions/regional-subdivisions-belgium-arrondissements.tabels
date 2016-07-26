@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?arrondissementCode,?provinceCode,?ISOCode,?enlabel,?enaltlabel,?nllabel,?nlaltlabel,?frlabel,?fraltlabel,?HASCCode,?nuts1,?nuts2,?nuts3,?lblabel,?lilabel,?delabel,?vlslabel,?walabel,?pop2010,?aream2] IN horizontal 
+    MATCH [?arrondissementCode,?provinceCode,?ISOCode,?enlabel,?enaltlabel,?nllabel,?nlaltlabel,?frlabel,?fraltlabel,?HASCCode,?nuts1,?nuts2,?nuts3,?lblabel,?lilabel,?delabel,?vlslabel,?walabel,?pop2010,?aream2,?zealabel] IN horizontal 
     
   LET ?arrondissementResource = resource(concat("BE_DIVISION_LEVEL_3_",replace(?arrondissementCode,"-","_")),emergelModules)
   LET ?arrondissementCodeResource = resource(concat("BE_DIVISION_LEVEL_3_STATBEL_CODE_",replace(?arrondissementCode,"-","_")),emergelModules)
@@ -37,6 +37,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?vlsLangLabel = setLangTag(?vlslabel, "vls")
     LET ?waLangLabel = setLangTag(?walabel, "wa")
     
+{
+WHEN not matches(?zealabel, "") DO
+LET ?zeaLangLabel = setLangTag(?zealabel, "zea")
+}
 
 CONSTRUCT {
   
@@ -175,4 +179,8 @@ CONSTRUCT {
   ?nuts1Res a skos:Concept;
            skos:inScheme emergelModules:NUTS1CodeList ;
            skos:narrower ?nuts2Res .
+}
+
+CONSTRUCT{
+  ?arrondissementResource skos:prefLabel ?zeaLangLabel .
 }
