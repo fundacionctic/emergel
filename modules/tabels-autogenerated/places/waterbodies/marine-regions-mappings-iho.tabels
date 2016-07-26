@@ -1,0 +1,39 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/IHOMappings/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/IHOMappings/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+  MATCH [?label,?NATOWaterbodyCode,?IHOID] IN horizontal 
+  LET ?NATOWaterbodyCodeResource = resource(concat("NATO_STANAG_WATER_BODIES_",?NATOWaterbodyCode),emergelModules)
+  LET ?IHOIDResource = resource(concat("INTERNATIONAL_HYDROGRAPHIC_ORGANIZATION_ID_",?IHOID),emergelModules)
+
+CONSTRUCT {
+  emergelModules:IHOWaterBodiesCodeList a emergelModules:GeographicalArea ;
+                                       skos:prefLabel "IHO (International Hydrographic Organization) codes for oceans, seas and other bodies of water" ;
+                                       rdfs:label "IHO (International Hydrographic Organization) codes for oceans, seas and other bodies of water" ;
+                                       skos:prefLabel "IHO (International Hydrographic Organization) codes for oceans, seas and other bodies of water"@en ;
+                                       rdfs:label "IHO (International Hydrographic Organization) codes for oceans, seas and other bodies of water"@en ;
+                                       skos:prefLabel "Codes MRG (Marine Regions Gazetteer) pour étendues d'eau"@fr ;
+                                       rdfs:label "Codes IHO (International Hydrographic Organization) pour étendues d'eau"@fr ;
+                                       skos:prefLabel "Codis IHO (International Hydrographic Organization) per a oceans, mars i d'altres cossos d'aigua"@ca ;
+                                       rdfs:label "Codis IHO (International Hydrographic Organization) per a oceans, mars i d'altres cossos d'aigua"@ca ;
+                                       skos:prefLabel "Códigos IHO (International Hydrographic Organization) para corpos de água"@pt ;
+                                       rdfs:label "Códigos IHO (International Hydrographic Organization) para corpos de água"@pt .  
+}
+
+CONSTRUCT {
+  ?NATOWaterbodyCodeResource emergel:hasCode ?IHOIDResource .
+  ?IHOIDResource a skos:Concept ;
+                 emergel:codeOf ?NATOWaterbodyCodeResource ;
+                 skos:inScheme emergelModules:IHOWaterBodiesCodeList ;
+                 skos:prefLabel ?IHOID .
+}
