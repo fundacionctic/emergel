@@ -23,12 +23,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLabel = setLangTag(?region, "en")
   LET ?ptLabel = setLangTag(?ptlabel, "pt")
 
-  LET ?ISOPublisher = resource("GAANDARDIZATION_ORGANIZATION_ISO",emergelModules)
-  LET ?HASCPublisher = resource("GAANDARDIZATION_ORGANIZATION_HASC",emergelModules)
-  LET ?FIPSPublisher = resource("GAANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
 
 
-CONGARUCT {
+CONSTRUCT {
   
   emergelModules:GAProvinceList a emergelModules:Country;
                               rdfs:label "Provinces of Gabon" ;
@@ -67,7 +67,7 @@ CONGARUCT {
 
 }
 
-CONGARUCT {
+CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
                   skos:prefLabel ?region ; 
