@@ -36,6 +36,8 @@ CONSTRUCT {
                               skos:prefLabel "Regions of Cameroon" ;
                               rdfs:label "Regions of Cameroon"@en ;
                               skos:prefLabel "Regions of Cameroon"@en ;
+                              rdfs:label "Regionen Kameruns"@de ;
+                              skos:prefLabel "Regionen Kameruns"@de ;
                               rdfs:label "Régions du Cameroun"@fr ;
                               skos:prefLabel "Régions du Cameroun"@fr .
   
@@ -46,6 +48,8 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the regions of Cameroon" ;
                                    rdfs:label "Codes ISO des régions du Cameroun"@fr ;
                                    skos:prefLabel "Codes ISO des régions du Cameroun"@fr ;
+                                   rdfs:label "Liste der ISO-3166-2-Codes für Kameruns"@de ;
+                                   skos:prefLabel "Liste der ISO-3166-2-Codes für Kameruns"@de ;
                                    dct:publisher ?ISOPublisher .
 
   emergelModules:CMRegionFIPSCodeList a emergelModules:Country;
@@ -53,8 +57,10 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the regions of Cameroon"@en ;
                                    rdfs:label "FIPS codes for the regions of Cameroon" ;
                                    skos:prefLabel "FIPS codes for the regions of Cameroon" ;
-                                   rdfs:label "Codes ISO des régions du Cameroun"@fr ;
-                                   skos:prefLabel "Codes ISO des régions du Cameroun"@fr ;
+                                   rdfs:label "Codes FIPS des régions du Cameroun"@fr ;
+                                   skos:prefLabel "Codes FIPS des régions du Cameroun"@fr ;
+                                   rdfs:label "Liste der FIPS-Codes für Kameruns"@de ;
+                                   skos:prefLabel "Liste der FIPS-Codes für Kameruns"@de ;
                                    dct:publisher ?FIPSPublisher .
 
   emergelModules:CMRegionHASCCodeList a emergelModules:Country;
@@ -64,6 +70,8 @@ CONSTRUCT {
                                    skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Cameroon"@en ;
                                    rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des régions du Cameroun"@fr ;
                                    skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des régions du Cameroun"@fr ;
+                                   rdfs:label "Liste der HASC-Codes (Hierarchical administrative subdivision codes) für Kameruns"@de ;
+                                   skos:prefLabel "Liste der HASC-Codes (Hierarchical administrative subdivision codes) für Kameruns"@de ;
                                    dct:publisher ?HASCPublisher .
 
 }
