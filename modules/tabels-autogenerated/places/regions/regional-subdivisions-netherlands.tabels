@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?dalabel,?nlLabel,?fylabel,?lilabel,?enlabel,?delabel,?frlabel,?ennote,?FIPSCode,?lblabel,?zealabel,?paplabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?dalabel,?nlLabel,?fylabel,?lilabel,?enlabel,?delabel,?frlabel,?ennote,?FIPSCode,?lblabel,?zealabel,?paplabel,?HASCCode,?ABBRCode,?pop2012,?areakm,?areami,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("NL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("NL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -30,6 +30,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLangNote = setLangTag(?ennote, "en")
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   
 {
   WHEN not matches(?nuts1,"") DO
@@ -38,6 +39,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 ;
   WHEN NOT MATCHES (?FIPSCode,"") DO
   LET ?regionFIPSCodeResource = resource(concat("NL_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+;
+  WHEN NOT MATCHES (?HASCCode,"") DO
+  LET ?regionHASCCodeResource = resource(concat("NL_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
 ;
     WHEN matches(?ISOCode,"NLD") DO
     /*name of the country in local languages*/
@@ -108,6 +112,17 @@ CONSTRUCT {
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+
+  emergelModules:NLRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of the Netherlands"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of the Netherlands"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des provinces des Pays Bas"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des provinces des Pays Bas"@fr ;
+                                   rdfs:label "HASC-Codes (Statistics Belgium) voor Nederland: Provincies"@nl ;
+                                   skos:prefLabel "HASC-Codes (Statistics Belgium) voor Nederland: Provincies"@nl ;
+                                   rdfs:label "Liste der HASC-Codes (Hierarchical administrative subdivision codes) für Niederlande: Provinzen"@de ;
+                                   skos:prefLabel "Liste der HASC-Codes (Hierarchical administrative subdivision codes) für Niederlande: Provinzen"@de ;
+                                   dct:publisher ?HASCPublisher .
 }
 
 CONSTRUCT {
@@ -159,6 +174,17 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:NLRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionHASCCodeResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:NLRegionHASCCodeList;
                   emergel:codeOf ?regionResource .
 }
 
