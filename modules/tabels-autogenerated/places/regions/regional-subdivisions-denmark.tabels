@@ -14,11 +14,12 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/denmar
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?prefstyle,?regionCode,?region,?ISOCode,?nuts1,?nuts2,?delabel,?folabel,?enlabel,?FIPSCode,?capital,?capitalCode,?foaltlabel] IN horizontal 
+    MATCH [?prefstyle,?regionCode,?region,?ISOCode,?nuts1,?nuts2,?delabel,?folabel,?enlabel,?FIPSCode,?capital,?capitalCode,?foaltlabel,?HASCCode] IN horizontal 
     
   LET ?regionResource = resource(concat("DK_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("DK_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("DK_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("DK_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?capitalResource = resource(concat("DK_PLACE_",replace(?capitalCode," ","_")),emergelModules)
   LET ?capitalCodeResource = resource(concat("DK_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
   LET ?prefStyle = resource(?prefstyle,symbol)
@@ -40,6 +41,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
 LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
 LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
 
 CONSTRUCT {
@@ -90,6 +92,14 @@ CONSTRUCT {
                                    rdfs:label "UN/LOCODEr i Danmark"@da ;
                                    skos:prefLabel "UN/LOCODEr i Danmark"@da ;
                                    dct:publisher ?UNPublisher .
+
+
+  emergelModules:DKRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of the Dominican Republic" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of the Dominican Republic" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of the Dominican Republic"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of the Dominican Republic"@en ;
+                                   dct:publisher ?HASCPublisher .
 }
 
 CONSTRUCT {
@@ -134,6 +144,12 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:DKRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:DKRegionHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?nut2Res a skos:Concept;
