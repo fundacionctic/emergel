@@ -20,8 +20,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionHASCCodeResource = resource(concat("GA_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
 
-  LET ?enLabel = setLangTag(?region, "en")
-  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?frLabel = setLangTag(?region, "fr")
+  LET ?enLabel = setLangTag(?enlabel, "en")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
