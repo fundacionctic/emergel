@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?aklabel,?frlabel,?noteen,?notefr,?pop2003,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?aklabel,?frlabel,?yolabel,?noteen,?notefr,?pop2003,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("GH_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GH_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -22,6 +22,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?enLabel = setLangTag(?region, "en")
   LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?yoLabel = setLangTag(?yolabel, "yo")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
@@ -39,6 +40,8 @@ CONSTRUCT {
                               skos:prefLabel "Regions of Ghana" ;
                               rdfs:label "Regions of Ghana"@en ;
                               skos:prefLabel "Regions of Ghana"@en ;
+                              rdfs:label "Àwọn Agbègbè ilẹ̀ Ghánà"@yo ;
+                              skos:prefLabel "Àwọn Agbègbè ilẹ̀ Ghánà"@yo ;
                               rdfs:label "Régions du Ghana"@fr ;
                               skos:prefLabel "Régions du Ghana"@fr .
   
@@ -77,6 +80,7 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?frLabel ; 
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?yoLabel ;
                   skos:inScheme emergelModules:GHProvinceList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
