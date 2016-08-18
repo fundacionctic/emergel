@@ -1,0 +1,110 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/TGregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/TGregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?frlabel,?fraltlabel,?pop2010,?pop1981,?pop1970,?areakm2,?areami2,?capital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("TG_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("TG_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("TG_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("TG_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+{
+WHEN not matches(?fraltlabel,"") do
+LET ?fraltLangLabel = setLangTag(?fraltlabel, "fr")
+}
+
+CONSTRUCT {
+  
+  emergelModules:TGProvinceList a emergelModules:Country;
+                              rdfs:label "Regions of Togo" ;
+                              skos:prefLabel "Regions of Togo" ;
+                              rdfs:label "Regions of Togo"@en ;
+                              skos:prefLabel "Regions of Togo"@en ;
+                              rdfs:label "Régions du Togo"@fr ;
+                              skos:prefLabel "Régions du Togo"@fr .
+  
+  emergelModules:TGProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the regions of Togo"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Togo"@en ;
+                                   rdfs:label "ISO codes for the regions of Togo" ;
+                                   skos:prefLabel "ISO codes for the regions of Togo" ;
+                                   rdfs:label "Codes ISO des régions du Togo"@fr ;
+                                   skos:prefLabel "Codes ISO des régions du Togo"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:TGProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Togo"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Togo"@en ;
+                                   rdfs:label "FIPS codes for the regions of Togo" ;
+                                   skos:prefLabel "FIPS codes for the regions of Togo" ;
+                                   rdfs:label "Codes FIPS des régions du Togo"@fr ;
+                                   skos:prefLabel "Codes FIPS des régions du Togo"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:TGProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Togo" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Togo" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Togo"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Togo"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des régions du Togo"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des régions du Togo"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:inScheme emergelModules:TGProvinceList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:TGProvinceISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:TGProvinceFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:TGProvinceHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?fraltLangLabel .
+}
