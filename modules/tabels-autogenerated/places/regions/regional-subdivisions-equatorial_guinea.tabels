@@ -12,10 +12,11 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?region,?frlabel,?ptlabel,?enlabel,?fanlabel,?areakm2,?pop1994,?pop2001,?pop2015] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?region,?FIPSCode,?frlabel,?ptlabel,?enlabel,?fanlabel,?areakm2,?pop1994,?pop2001,?pop2015] IN horizontal 
     
   LET ?regionResource = resource(concat("GQ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GQ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("GQ_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
 
   LET ?esLabel = setLangTag(?region, "es")
@@ -24,6 +25,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ptLabel = setLangTag(?ptlabel, "pt")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
 
 {
 WHEN not matches(?fanlabel,"") do
@@ -56,6 +58,19 @@ CONSTRUCT {
                                    rdfs:label "Códigos ISO de las regiones de Guinea Ecuatorial"@es ;
                                    skos:prefLabel "Códigos ISO de las regiones de Guinea Ecuatorial"@es ;
                                    dct:publisher ?ISOPublisher .
+
+  emergelModules:GQRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Equatorial Guinea"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Equatorial Guinea"@en ;
+                                   rdfs:label "FIPS codes for the regions of Equatorial Guinea" ;
+                                   skos:prefLabel "FIPS codes for the regions of Equatorial Guinea" ;
+                                   rdfs:label "Codes FIPS des régions de la Guinée équatoriale"@fr ;
+                                   skos:prefLabel "Codes FIPS des régions de la Guinée équatoriale"@fr ;
+                                   rdfs:label "Códigos FIPS das regiões da Guiné Equatorial"@pt ;
+                                   skos:prefLabel "Códigos FIPS das regiões da Guiné Equatorial"@pt ;
+                                   rdfs:label "Códigos FIPS de las regiones de Guinea Ecuatorial"@es ;
+                                   skos:prefLabel "Códigos FIPS de las regiones de Guinea Ecuatorial"@es ;
+                                   dct:publisher ?FIPSPublisher .
 }
 
 CONSTRUCT {
@@ -68,6 +83,7 @@ CONSTRUCT {
                   skos:prefLabel ?ptLabel ;
                   skos:inScheme emergelModules:GQRegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
@@ -77,6 +93,12 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:GQRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:GQRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
 }
 
