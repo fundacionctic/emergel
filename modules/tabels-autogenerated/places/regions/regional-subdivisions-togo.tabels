@@ -12,6 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
+WHEN not matches(?rowId,"") DO
     MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?frlabel,?fraltlabel,?pop2010,?pop1981,?pop1970,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("TG_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
