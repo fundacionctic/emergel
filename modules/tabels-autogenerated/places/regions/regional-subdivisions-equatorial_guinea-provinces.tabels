@@ -1,0 +1,121 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/GQprovinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/GQprovinces/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?provinceCode,?HASCCode,?FIPSCode,?province,?frlabel,?ptlabel,?enlabel,?pop2015,?areakm2,?areami2,?capital] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("GQ_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("GQ_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceFIPSCodeResource = resource(concat("GQ_DIVISION_LEVEL_2_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?provinceHASCCodeResource = resource(concat("GQ_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("GQ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+
+  LET ?esLabel = setLangTag(?province, "es")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
+
+CONSTRUCT {
+  
+  emergelModules:GQProvinceList a emergelModules:Country;
+                              rdfs:label "Provinces of Equatorial Guinea" ;
+                              skos:prefLabel "Provinces of Equatorial Guinea" ;
+                              rdfs:label "Provinces of Equatorial Guinea"@en ;
+                              skos:prefLabel "Provinces of Equatorial Guinea"@en ;
+                              rdfs:label "Provincias de Guinea Ecuatorial"@es ;
+                              skos:prefLabel "Provincias de Guinea Ecuatorial"@es ;
+                              rdfs:label "Províncias da Guiné Equatorial"@pt ;
+                              skos:prefLabel "Províncias da Guiné Equatorial"@pt ;
+                              rdfs:label "Provinces de la Guinée équatoriale"@fr ;
+                              skos:prefLabel "Provinces de la Guinée équatoriale"@fr .
+  
+  emergelModules:GQProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of Equatorial Guinea"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Equatorial Guinea"@en ;
+                                   rdfs:label "ISO codes for the provinces of Equatorial Guinea" ;
+                                   skos:prefLabel "ISO codes for the provinces of Equatorial Guinea" ;
+                                   rdfs:label "Codes ISO des provinces de la Guinée équatoriale"@fr ;
+                                   skos:prefLabel "Codes ISO des provinces de la Guinée équatoriale"@fr ;
+                                   rdfs:label "Códigos ISO das províncias da Guiné Equatorial"@pt ;
+                                   skos:prefLabel "Códigos ISO das províncias da Guiné Equatorial"@pt ;
+                                   rdfs:label "Códigos ISO de las provincias de Guinea Ecuatorial"@es ;
+                                   skos:prefLabel "Códigos ISO de las provincias de Guinea Ecuatorial"@es ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:GQProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of Equatorial Guinea"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Equatorial Guinea"@en ;
+                                   rdfs:label "FIPS codes for the provinces of Equatorial Guinea" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Equatorial Guinea" ;
+                                   rdfs:label "Codes FIPS des provinces de la Guinée équatoriale"@fr ;
+                                   skos:prefLabel "Codes FIPS des provinces de la Guinée équatoriale"@fr ;
+                                   rdfs:label "Códigos FIPS das províncias da Guiné Equatorial"@pt ;
+                                   skos:prefLabel "Códigos FIPS das províncias da Guiné Equatorial"@pt ;
+                                   rdfs:label "Códigos FIPS de las provincias de Guinea Ecuatorial"@es ;
+                                   skos:prefLabel "Códigos FIPS de las provincias de Guinea Ecuatorial"@es ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:GQProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "HASC codes for the provinces of Equatorial Guinea"@en ;
+                                   skos:prefLabel "HASC codes for the provinces of Equatorial Guinea"@en ;
+                                   rdfs:label "HASC codes for the provinces of Equatorial Guinea" ;
+                                   skos:prefLabel "HASC codes for the provinces of Equatorial Guinea" ;
+                                   rdfs:label "Codes HASC des provinces de la Guinée équatoriale"@fr ;
+                                   skos:prefLabel "Codes HASC des provinces de la Guinée équatoriale"@fr ;
+                                   rdfs:label "Códigos HASC das províncias da Guiné Equatorial"@pt ;
+                                   skos:prefLabel "Códigos HASC das províncias da Guiné Equatorial"@pt ;
+                                   rdfs:label "Códigos HASC de las provincias de Guinea Ecuatorial"@es ;
+                                   skos:prefLabel "Códigos HASC de las provincias de Guinea Ecuatorial"@es ;
+                                   dct:publisher ?HASCPublisher .
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:inScheme emergelModules:GQProvinceList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?provinceFIPSCodeResource ;
+                  emergel:hasCode ?provinceHASCCodeResource ;
+                  skos:notation ?provinceCode ;
+                  skos:broader ?regionResource .
+  
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:GQProvinceISOCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:GQProvinceFIPSCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:GQProvinceHASCCodeList;
+                  emergel:codeOf ?provinceResource .
+}
