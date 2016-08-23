@@ -31,7 +31,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?kuCountryLabel = setLangTag("Cîbûtî", "ku")
     LET ?urCountryLabel = setLangTag("جبوتی", "ur")
     LET ?arCountryLabel = setLangTag("جيبوتي", "ar")
-    LET ?araltCountryLabel = setLangTag("جمهورية جيبوتي ", "ar")
+    LET ?araltCountryLabel = setLangTag("جمهورية جيبوتي", "ar")
 
   LET ?frLabel = setLangTag(?region, "fr")
   LET ?enLabel = setLangTag(?enlabel, "en")
