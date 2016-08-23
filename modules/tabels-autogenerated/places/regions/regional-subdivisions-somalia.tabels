@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?enlabel,?itlabel,?pop2014,?pop1997,?pop1980,?areakm2,?areami2,?capital,?formerRegion] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?enlabel,?itlabel,?arlabel,?frlabel,?pop2014,?pop1997,?pop1980,?areakm2,?areami2,?capital,?formerRegion] IN horizontal 
     
   LET ?regionResource = resource(concat("SO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("SO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -23,6 +23,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?soLabel = setLangTag(?region, "so")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?itLabel = setLangTag(?itlabel, "it")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
@@ -34,18 +36,26 @@ CONSTRUCT {
   emergelModules:SORegionList a emergelModules:Country;
                               rdfs:label "Regions of Somalia" ;
                               skos:prefLabel "Regions of Somalia" ;
+                              rdfs:label "مناطق الصومال"@ar ;
+                              skos:prefLabel "مناطق الصومال"@ar ;
+                              rdfs:label "Gobolada Soomaaliya"@so ;
+                              skos:prefLabel "Gobolada Soomaaliya"@so ;
                               rdfs:label "Regions of Somalia"@en ;
                               skos:prefLabel "Regions of Somalia"@en ;
-                              rdfs:label "Regions du Somalia"@fr ;
-                              skos:prefLabel "Regions du Somalia"@fr .
+                              rdfs:label "Regions de Somalie"@fr ;
+                              skos:prefLabel "Regions de Somalie"@fr ;
+                              rdfs:label "Regioni della Somalia"@it ;
+                              skos:prefLabel "Regioni della Somalia"@it .
   
   emergelModules:SORegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the regions of Somalia"@en ;
                                    skos:prefLabel "ISO codes for the regions of Somalia"@en ;
                                    rdfs:label "ISO codes for the regions of Somalia" ;
                                    skos:prefLabel "ISO codes for the regions of Somalia" ;
-                                   rdfs:label "Codes ISO des regions du Somalia"@fr ;
-                                   skos:prefLabel "Codes ISO des regions du Somalia"@fr ;
+                                   rdfs:label "Codes ISO des régions de Somalie"@fr ;
+                                   skos:prefLabel "Codes ISO des régions de Somalie"@fr ;
+                                   rdfs:label "Codici ISO delle regioni della Somalia"@fr ;
+                                   skos:prefLabel "Codici ISO delle regioni della Somalia"@fr ;
                                    dct:publisher ?ISOPublisher .
 
   emergelModules:SORegionFIPSCodeList a emergelModules:Country;
@@ -53,8 +63,10 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the regions of Somalia"@en ;
                                    rdfs:label "FIPS codes for the regions of Somalia" ;
                                    skos:prefLabel "FIPS codes for the regions of Somalia" ;
-                                   rdfs:label "Codes FIPS des regions du Somalia"@fr ;
-                                   skos:prefLabel "Codes FIPS des regions du Somalia"@fr ;
+                                   rdfs:label "Codes FIPS des régions de Somalie"@fr ;
+                                   skos:prefLabel "Codes FIPS des régions de Somalie"@fr ;
+                                   rdfs:label "Codici FIPS delle regioni della Somalia"@it ;
+                                   skos:prefLabel "Codici FIPS delle regioni della Somalia"@it ;
                                    dct:publisher ?FIPSPublisher .
 
   emergelModules:SORegionHASCCodeList a emergelModules:Country;
@@ -62,8 +74,8 @@ CONSTRUCT {
                                    skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Somalia" ;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Somalia"@en ;
                                    skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Somalia"@en ;
-                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des regions du Somalia"@fr ;
-                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des regions du Somalia"@fr ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des régions de Somalie"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des régions de Somalie"@fr ;
                                    dct:publisher ?HASCPublisher .
 
 }
@@ -75,6 +87,8 @@ CONSTRUCT {
                   skos:prefLabel ?soLabel ; 
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?itLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?frLabel ;
                   skos:inScheme emergelModules:SORegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
