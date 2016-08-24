@@ -1,0 +1,106 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/TZregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/TZregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?swaltlabel,?enlabel,?ptlabel,?pop2007,?areakm2,?areami2,?capital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("TZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("TZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("TZ_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("TZ_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?swCountryLabel = setLangTag("Jamhuri ya Muungano wa Tanzania", "sw")
+    LET ?kgCountryLabel = setLangTag("Repubiliki ya Tanzania", "kg")
+
+  LET ?swLabel = setLangTag(?region, "sw")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?swaltLabel = setLangTag(?swaltlabel, "sw")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:TZRegionList a emergelModules:Country;
+                              rdfs:label "Regions of Tanzania" ;
+                              skos:prefLabel "Regions of Tanzania" ;
+                              rdfs:label "Regions of Tanzania"@en ;
+                              skos:prefLabel "Regions of Tanzania"@en ;
+                              rdfs:label "Regiões da Tanzânia"@pt ;
+                              skos:prefLabel "Regiões da Tanzânia"@pt ;
+                              rdfs:label "Mikoa ya Tanzania"@sw ;
+                              skos:prefLabel "Mikoa ya Tanzania"@sw .
+  
+  emergelModules:TZRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the regions of Tanzania"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Tanzania"@en ;
+                                   rdfs:label "ISO codes for the regions of Tanzania" ;
+                                   skos:prefLabel "ISO codes for the regions of Tanzania" ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:TZRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Tanzania"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Tanzania"@en ;
+                                   rdfs:label "FIPS codes for the regions of Tanzania" ;
+                                   skos:prefLabel "FIPS codes for the regions of Tanzania" ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:TZRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Tanzania" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Tanzania" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Tanzania"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Tanzania"@en ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?swLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:altLabel ?swaltLabel ;
+                  skos:inScheme emergelModules:TZRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?kgCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:TZRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:TZRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:TZRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
