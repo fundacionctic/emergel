@@ -20,6 +20,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionHASCCodeResource = resource(concat("CI_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?regionGENCCodeResource = resource(concat("CI_DIVISION_LEVEL_1_GENC_CODE_",replace(?GENCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+  LET ?enaltCountryLabel = setLangTag("Ivory Coast", "en")
 
   LET ?frLabel = setLangTag(?region, "fr")
   LET ?enLabel = setLangTag(?enlabel, "en")
@@ -95,7 +97,8 @@ CONSTRUCT {
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:altLabel ?enaltCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
