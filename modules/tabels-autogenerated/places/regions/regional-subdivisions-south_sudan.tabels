@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?OLDISOCode,?region,?frlabel,?arlabel,?pop2004,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?OLDISOCode,?region,?enaltlabel,?frlabel,?arlabel,?pop2004,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("SS_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("SS_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -33,6 +33,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+{
+  WHEN not matches(?enaltlabel,"") DO
+  LET ?enaltLabel = setLangTag(?enaltlabel, "en")
+}
 
 CONSTRUCT {
   
@@ -119,4 +124,8 @@ CONSTRUCT {
                   skos:prefLabel ?OLDISOCode ; 
                   skos:inScheme emergelModules:SSRegionOLDISOCodeList;
                   emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:altLabel ?enaltLabel  .
 }
