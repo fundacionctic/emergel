@@ -1,0 +1,108 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/SLcounties/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/SLcounties/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?frlabel,?arlabel,?pop2004,?areakm2,?areami2,?capital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("SL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("SL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("SL_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("SL_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?swCountryLabel = setLangTag("Sierra Leone", "sw")
+    LET ?kgCountryLabel = setLangTag("Sierra Leone", "kg")
+    LET ?lnCountryLabel = setLangTag("Sierra Leone", "ln")
+    LET ?yoCountryLabel = setLangTag("Siẹrra Léònè", "yo")
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:SLRegionList a emergelModules:Country;
+                              rdfs:label "Provinces of Sierra Leone" ;
+                              skos:prefLabel "Provinces of Sierra Leone" ;
+                              rdfs:label "Provinces of Sierra Leone"@en ;
+                              skos:prefLabel "Provinces of Sierra Leone"@en ;
+                              rdfs:label "محافظات سيراليون"@ar ;
+                              skos:prefLabel "محافظات سيراليون"@ar ;
+                              rdfs:label "Provinces du Sierra Leone"@fr ;
+                              skos:prefLabel "Provinces du Sierra Leone"@fr .
+  
+  emergelModules:SLRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the counties of Sierra Leone"@en ;
+                                   skos:prefLabel "ISO codes for the counties of Sierra Leone"@en ;
+                                   rdfs:label "ISO codes for the counties of Sierra Leone" ;
+                                   skos:prefLabel "ISO codes for the counties of Sierra Leone" ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:SLRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the counties of Sierra Leone"@en ;
+                                   skos:prefLabel "FIPS codes for the counties of Sierra Leone"@en ;
+                                   rdfs:label "FIPS codes for the counties of Sierra Leone" ;
+                                   skos:prefLabel "FIPS codes for the counties of Sierra Leone" ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:SLRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the counties of Sierra Leone" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the counties of Sierra Leone" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the counties of Sierra Leone"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the counties of Sierra Leone"@en ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:inScheme emergelModules:SLRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?lnCountryLabel ;
+               skos:prefLabel ?yoCountryLabel ;
+               skos:prefLabel ?kgCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:SLRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:SLRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:SLRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
