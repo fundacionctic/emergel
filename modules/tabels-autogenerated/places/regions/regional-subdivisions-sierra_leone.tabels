@@ -1,5 +1,5 @@
-PREFIX project: <http://idi.fundacionctic.org/tabels/project/SLcounties/>
-PREFIX my: <http://idi.fundacionctic.org/tabels/project/SLcounties/resource/>
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/SLprovinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/SLprovinces/resource/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
@@ -42,28 +42,34 @@ CONSTRUCT {
                               skos:prefLabel "Provinces of Sierra Leone"@en ;
                               rdfs:label "محافظات سيراليون"@ar ;
                               skos:prefLabel "محافظات سيراليون"@ar ;
-                              rdfs:label "Provinces du Sierra Leone"@fr ;
-                              skos:prefLabel "Provinces du Sierra Leone"@fr .
+                              rdfs:label "Provinces de la Sierra Leone"@fr ;
+                              skos:prefLabel "Provinces de la Sierra Leone"@fr .
   
   emergelModules:SLRegionISOCodeList a emergelModules:Country;
-                                   rdfs:label "ISO codes for the counties of Sierra Leone"@en ;
-                                   skos:prefLabel "ISO codes for the counties of Sierra Leone"@en ;
-                                   rdfs:label "ISO codes for the counties of Sierra Leone" ;
-                                   skos:prefLabel "ISO codes for the counties of Sierra Leone" ;
+                                   rdfs:label "ISO codes for the provinces of Sierra Leone"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Sierra Leone"@en ;
+                                   rdfs:label "ISO codes for the provinces of Sierra Leone" ;
+                                   skos:prefLabel "ISO codes for the provinces of Sierra Leone" ;
+                                   rdfs:label "Codes ISO des provinces de la Sierra Leone"@fr ;
+                                   skos:prefLabel "Codes ISO des provinces de la Sierra Leone"@fr ;
                                    dct:publisher ?ISOPublisher .
 
   emergelModules:SLRegionFIPSCodeList a emergelModules:Country;
-                                   rdfs:label "FIPS codes for the counties of Sierra Leone"@en ;
-                                   skos:prefLabel "FIPS codes for the counties of Sierra Leone"@en ;
-                                   rdfs:label "FIPS codes for the counties of Sierra Leone" ;
-                                   skos:prefLabel "FIPS codes for the counties of Sierra Leone" ;
+                                   rdfs:label "FIPS codes for the provinces of Sierra Leone"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Sierra Leone"@en ;
+                                   rdfs:label "FIPS codes for the provinces of Sierra Leone" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Sierra Leone" ;
+                                   rdfs:label "Codes FIPS des provinces de la Sierra Leone"@fr ;
+                                   skos:prefLabel "Codes FIPS des provinces de la Sierra Leone"@fr ;
                                    dct:publisher ?FIPSPublisher .
 
   emergelModules:SLRegionHASCCodeList a emergelModules:Country;
-                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the counties of Sierra Leone" ;
-                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the counties of Sierra Leone" ;
-                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the counties of Sierra Leone"@en ;
-                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the counties of Sierra Leone"@en ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Sierra Leone" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Sierra Leone" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Sierra Leone"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Sierra Leone"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des provinces de la Sierra Leone"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des provinces de la Sierra Leone"@fr ;
                                    dct:publisher ?HASCPublisher .
 
 }
