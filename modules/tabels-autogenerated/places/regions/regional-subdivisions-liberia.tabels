@@ -23,6 +23,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?swCountryLabel = setLangTag("Liberia", "sw")
     LET ?kgCountryLabel = setLangTag("Liberia", "kg")
     LET ?lnCountryLabel = setLangTag("Liberia", "ln")
+    LET ?yoCountryLabel = setLangTag("Làìbéríà", "yo")
 
   LET ?enLabel = setLangTag(?region, "en")
   LET ?frLabel = setLangTag(?frlabel, "fr")
@@ -80,6 +81,7 @@ CONSTRUCT {
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?swCountryLabel ;
                skos:prefLabel ?lnCountryLabel ;
+               skos:prefLabel ?yoCountryLabel ;
                skos:prefLabel ?kgCountryLabel .
   
   ?regionCodeResource a skos:Concept;
