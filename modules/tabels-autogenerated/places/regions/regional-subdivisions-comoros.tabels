@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?fraltlabel,?enlabel,?enaltlabel,?arlabel,?swlabel,?swaltlabel,?zdjlabel,?wnilabel,?wlclabel,?pop2003,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?fraltlabel,?enlabel,?enaltlabel,?arlabel,?arlatlabel,?swlabel,?swaltlabel,?zdjlabel,?wnilabel,?wlclabel,?pop2003,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("KM_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("KM_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -32,6 +32,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?swLabel = setLangTag(?swlabel, "sw")
   LET ?swaltLabel = setLangTag(?swaltlabel, "sw")
   LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?arlatLabel = setLangTag(?arlatlabel, "ar-Latn")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
@@ -59,6 +60,8 @@ CONSTRUCT {
                               skos:prefLabel "Îles Autonomes des Comoros"@fr ;
                               rdfs:label "Visiwa vya Comoro"@sw ;
                               skos:prefLabel "Visiwa vya Comoro"@sw ;
+                              rdfs:label "jzr ạlmstqlẗ fy jzr ạlqmr"@ar-Latn ;
+                              skos:prefLabel "jzr ạlmstqlẗ fy jzr ạlqmr"@ar-Latn ; 
                               rdfs:label "جزر المستقلة في جزر القمر"@ar ;
                               skos:prefLabel "جزر المستقلة في جزر القمر"@ar .
   
@@ -101,6 +104,7 @@ CONSTRUCT {
                   skos:altLabel ?fraltLabel ;
                   skos:altLabel ?swaltLabel ;
                   skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?arlatLabel ;
                   skos:prefLabel ?swLabel ;
                   skos:inScheme emergelModules:KMRegionList;
                   emergel:hasCode ?regionCodeResource ;

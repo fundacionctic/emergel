@@ -27,6 +27,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?frLabel = setLangTag(?region, "fr")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?arlatLabel = setLangTag(?arlatlabel, "ar-Latn")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
@@ -41,9 +42,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
  ; 
   WHEN not matches(?fraltlabel,"") DO
   LET ?fraltLangLabel = setLangTag(?fraltlabel, "fr")
-   ; 
-  WHEN not matches(?arlatlabel,"") DO
-  LET ?arlatLangLabel = setLangTag(?arlatlabel, "ar-Latn")
 }
 
 CONSTRUCT {
@@ -55,6 +53,8 @@ CONSTRUCT {
                               skos:prefLabel "Regions of Mauritania"@en ;
                               rdfs:label "ولايات موريتانيا"@ar ;
                               skos:prefLabel "ولايات موريتانيا"@ar ;
+                              rdfs:label "wlạyạt mwrytạnyạ"@ar-Latn ;
+                              skos:prefLabel "wlạyạt mwrytạnyạ"@ar-Latn ;
                               rdfs:label "Wilayas de Mauritanie"@fr ;
                               skos:prefLabel "Wilayas de Mauritanie"@fr .
   
@@ -102,6 +102,7 @@ CONSTRUCT {
                   skos:prefLabel ?frLabel ; 
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?arlatLabel
                   skos:inScheme emergelModules:MRRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionHASCCodeResource ;
@@ -149,8 +150,4 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:altLabel ?fraltLangLabel  .
-}
-
-CONSTRUCT {
-  ?regionResource skos:prefLabel ?arlatLangLabel  .
 }
