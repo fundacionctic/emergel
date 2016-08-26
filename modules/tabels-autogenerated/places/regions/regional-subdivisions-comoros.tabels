@@ -1,0 +1,147 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/KMautonomousislands/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/KMautonomousislands/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?fraltlabel,?enlabel,?enaltlabel,?arlabel,?swlabel,?swaltlabel,?zdjlabel,?wnilabel,?wlclabel,?pop2003,?areakm2,?areami2,?capital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("KM_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("KM_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("KM_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("KM_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?swCountryLabel = setLangTag("Komori", "sw")
+    LET ?kgCountryLabel = setLangTag("Komoro", "kg")
+    LET ?amCountryLabel = setLangTag("ኮሞሮስ", "am")
+    LET ?yoCountryLabel = setLangTag("Kòmórò", "yo")
+
+  LET ?frLabel = setLangTag(?region, "fr")
+  LET ?fraltLabel = setLangTag(?fraltlabel, "fr")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?enaltLabel = setLangTag(?enaltlabel, "en")
+  LET ?swLabel = setLangTag(?swlabel, "sw")
+  LET ?swaltLabel = setLangTag(?swaltlabel, "sw")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+{
+  WHEN not matches(?zdjlabel,"") DO
+  LET ?zdjLangLabel = setLangTag(?zdjlabel, "zdj")
+   ; 
+  WHEN not matches(?wnilabel,"") DO
+  LET ?wniLangLabel = setLangTag(?wnilabel, "wni")
+   ; 
+  WHEN not matches(?wlclabel,"") DO
+  LET ?wlcLangLabel = setLangTag(?wlclabel, "wlc")
+}
+
+CONSTRUCT {
+  
+  emergelModules:KMRegionList a emergelModules:Country;
+                              rdfs:label "Autonomous Islands of Comoros" ;
+                              skos:prefLabel "Autonomous Islands of Comoros" ;
+                              rdfs:label "Autonomous Islands of Comoros"@en ;
+                              skos:prefLabel "Autonomous Islands of Comoros"@en ;
+                              rdfs:label "Îles Autonomes des Comoros"@fr ;
+                              skos:prefLabel "Îles Autonomes des Comoros"@fr ;
+                              rdfs:label "Visiwa vya Comoro"@sw ;
+                              skos:prefLabel "Visiwa vya Comoro"@sw ;
+                              rdfs:label "جزر المستقلة في جزر القمر"@ar ;
+                              skos:prefLabel "جزر المستقلة في جزر القمر"@ar .
+  
+  emergelModules:KMRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the autonomous Islands of Comoros"@en ;
+                                   skos:prefLabel "ISO codes for the autonomous Islands of Comoros"@en ;
+                                   rdfs:label "ISO codes for the autonomous Islands of Comoros" ;
+                                   skos:prefLabel "ISO codes for the autonomous Islands of Comoros" ;
+                                   rdfs:label "Codes ISO des îles autonomes des Comoros"@fr ;
+                                   skos:prefLabel "Codes ISO des îles autonomes des Comoros"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:KMRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the autonomous Islands of Comoros"@en ;
+                                   skos:prefLabel "FIPS codes for the autonomous Islands of Comoros"@en ;
+                                   rdfs:label "FIPS codes for the autonomous Islands of Comoros" ;
+                                   skos:prefLabel "FIPS codes for the autonomous Islands of Comoros" ;
+                                   rdfs:label "Codes FIPS des îles autonomes des Comoros"@fr ;
+                                   skos:prefLabel "Codes FIPS des îles autonomes des Comoros"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:KMRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the autonomous Islands of Comoros" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the autonomous Islands of Comoros" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the autonomous Islands of Comoros"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the autonomous Islands of Comoros"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des îles autonomes des Comoros"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des îles autonomes des Comoros"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:altLabel ?enaltLabel ;
+                  skos:altLabel ?fraltLabel ;
+                  skos:altLabel ?swaltLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?swLabel ;
+                  skos:inScheme emergelModules:KMRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?yoCountryLabel ;
+               skos:prefLabel ?kgCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:KMRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:KMRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:KMRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?wlcLangLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?wniLangLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?zdjLangLabel  .
+}

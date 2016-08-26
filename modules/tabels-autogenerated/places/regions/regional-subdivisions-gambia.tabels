@@ -1,0 +1,138 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/GMregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/GMregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?ABBRCode,?region,?frlabel,?ptlabel,?pop2003,?areakm2,?areami2,?capital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("GM_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("GM_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("GM_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("GM_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?swCountryLabel = setLangTag("Gambia", "sw")
+    LET ?kgCountryLabel = setLangTag("Gambia", "kg")
+    LET ?amCountryLabel = setLangTag("ጋምቢያ", "am")
+    LET ?yoCountryLabel = setLangTag("Gámbíà", "yo")
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+{
+  WHEN NOT MATCHES (?ABBRCode,"") DO
+  LET ?regionABBRCodeResource = resource(concat("GM_DIVISION_LEVEL_1_ABBR_CODE_",replace(?ABBRCode,"-","_")),emergelModules)
+}
+
+CONSTRUCT {
+  
+  emergelModules:GMRegionList a emergelModules:Country;
+                              rdfs:label "Local government areas of the Gambia" ;
+                              skos:prefLabel "Local government areas of the Gambia" ;
+                              rdfs:label "Local government areas of the Gambia"@en ;
+                              skos:prefLabel "Local government areas of the Gambia"@en ;
+                              rdfs:label "Divisões da Gâmbia"@pt ;
+                              skos:prefLabel "Divisões da Gâmbia"@pt ;
+                              rdfs:label "Régions de la Gambia"@fr ;
+                              skos:prefLabel "Régions de la Gambia"@fr .
+  
+  emergelModules:GMRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the local government areas of the Gambia"@en ;
+                                   skos:prefLabel "ISO codes for the local government areas of the Gambia"@en ;
+                                   rdfs:label "ISO codes for the local government areas of the Gambia" ;
+                                   skos:prefLabel "ISO codes for the local government areas of the Gambia" ;
+                                   rdfs:label "Codes ISO des régions de la Gambia"@fr ;
+                                   skos:prefLabel "Codes ISO des régions de la Gambia"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:GMRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the local government areas of the Gambia"@en ;
+                                   skos:prefLabel "FIPS codes for the local government areas of the Gambia"@en ;
+                                   rdfs:label "FIPS codes for the local government areas of the Gambia" ;
+                                   skos:prefLabel "FIPS codes for the local government areas of the Gambia" ;
+                                   rdfs:label "Codes FIPS des régions de la Gambia"@fr ;
+                                   skos:prefLabel "Codes FIPS des régions de la Gambia"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:GMRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the local government areas of the Gambia" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the local government areas of the Gambia" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the local government areas of the Gambia"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the local government areas of the Gambia"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des régions de la Gambia"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des régions de la Gambia"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:GMRegionABBRCodeList a emergelModules:Country;
+                                   rdfs:label "Abbreviation codes for the local government areas of the Gambia"@en ;
+                                   skos:prefLabel "Abbreviation codes for the local government areas of the Gambia"@en ;
+                                   rdfs:label "Abbreviation codes for the local government areas of the Gambia" ;
+                                   skos:prefLabel "Abbreviation codes for the local government areas of the Gambia" ;
+                                   rdfs:label "Abbreviatures des régions de la Gambia"@fr ;
+                                   skos:prefLabel "Abbreviatures des régions de la Gambia"@fr .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:inScheme emergelModules:GMRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?yoCountryLabel ;
+               skos:prefLabel ?kgCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:GMRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:GMRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:GMRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionOLDISOCodeResource .
+
+  ?regionABBRCodeResource a skos:Concept;
+                  rdfs:label ?ABBRCode ;
+                  skos:prefLabel ?ABBRCode ; 
+                  skos:inScheme emergelModules:GMRegionABBRCodeList;
+                  emergel:codeOf ?regionResource .
+}
