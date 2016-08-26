@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?OLDISOCode,?region,?enaltlabel,?frlabel,?arlabel,?pop2004,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?OLDISOCode,?region,?enaltlabel,?arlabel,?arlatlabel,?frlabel,?pop2004,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("SS_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("SS_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -29,6 +29,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLabel = setLangTag(?region, "en")
   LET ?frLabel = setLangTag(?frlabel, "fr")
   LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?arlatLabel = setLangTag(?arlatlabel, "ar-Latn")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
@@ -44,6 +45,8 @@ CONSTRUCT {
   emergelModules:SSRegionList a emergelModules:Country;
                               rdfs:label "States of South Sudan" ;
                               skos:prefLabel "States of South Sudan" ;
+                              rdfs:label "wlạyạt jnwb ạlswdạn"@ar-Latn ;
+                              skos:prefLabel "wlạyạt jnwb ạlswdạn"@ar-Latn ;
                               rdfs:label "States of South Sudan"@en ;
                               skos:prefLabel "States of South Sudan"@en ;
                               rdfs:label "ولايات جنوب السودان"@ar ;
@@ -87,6 +90,7 @@ CONSTRUCT {
                   skos:prefLabel ?frLabel ; 
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?arlatLabel ;
                   skos:inScheme emergelModules:SSRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
