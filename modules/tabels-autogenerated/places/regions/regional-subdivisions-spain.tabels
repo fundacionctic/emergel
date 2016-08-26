@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?TGNCode,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?note_es,?note_ca,?FIPSCode,?INEESCode,?ISO2Code,?ptlabel,?mwllabel,?enlabel,?arlabel,?ber1label,?ber2label,?codenoteEn,?codenoteEs,?codenoteCa,?HASCCode,?pop2011,?areakm,?areami] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?TGNCode,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?note_es,?note_ca,?FIPSCode,?INEESCode,?ISO2Code,?ptlabel,?mwllabel,?enlabel,?arlabel,?arlatlabel,?ber1label,?ber2label,?codenoteEn,?codenoteEs,?codenoteCa,?HASCCode,?pop2011,?areakm,?areami] IN horizontal 
     
   LET ?regionResource = resource(concat("ES_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("ES_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -43,6 +43,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?ladLangLabel = setLangTag(?ladlabel, "lad")
     LET ?mwlLangLabel = setLangTag(?mwllabel, "mwl")
     LET ?arLangLabel = setLangTag(?arlabel, "ar")
+    LET ?arlatLangLabel = setLangTag(?arlatlabel, "ar-Latn")
     LET ?note_enLang = setLangTag(?note_en, "en")
     LET ?note_esLang = setLangTag(?note_es, "es")
     LET ?note_caLang = setLangTag(?note_ca, "ca")
@@ -106,6 +107,8 @@ CONSTRUCT {
                               skos:prefLabel "Comunidades autónomas da Espanha"@pt ;
                               rdfs:label "Quemunidades outónomas de la Spanha"@mwl ;
                               skos:prefLabel "Quemunidades outónomas de la Spanha"@mwl ;
+                              rdfs:label "mnṭqẗ ḥkm dẖạty ạ̹sbạnyẗ"@ar-Latn ;
+                              skos:prefLabel "mnṭqẗ ḥkm dẖạty ạ̹sbạnyẗ"@ar-Latn ;
                               rdfs:label "منطقة حكم ذاتي إسبانية"@ar ;
                               skos:prefLabel "منطقة حكم ذاتي إسبانية"@ar .
   
@@ -194,6 +197,7 @@ CONSTRUCT {
                   skos:prefLabel ?ladLangLabel ;
                   skos:prefLabel ?mwlLangLabel ;
                   skos:prefLabel ?arLangLabel ;
+                  skos:prefLabel ?arlatLangLabel ;
                   skos:note ?note_enLang ;
                   skos:note ?note_esLang ;
                   skos:note ?note_caLang ;
