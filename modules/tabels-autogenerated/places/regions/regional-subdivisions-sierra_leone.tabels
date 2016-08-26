@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?frlabel,?arlabel,?pop2004,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?frlabel,?arlabel,?arlatlabel,?pop2004,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("SL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("SL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -28,6 +28,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLabel = setLangTag(?region, "en")
   LET ?frLabel = setLangTag(?frlabel, "fr")
   LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?arlatLabel = setLangTag(?arlatlabel, "ar-Latn")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
@@ -38,6 +39,8 @@ CONSTRUCT {
   emergelModules:SLRegionList a emergelModules:Country;
                               rdfs:label "Provinces of Sierra Leone" ;
                               skos:prefLabel "Provinces of Sierra Leone" ;
+                              rdfs:label "mḥạfẓạt syrạlywn"@ar-Latn ;
+                              skos:prefLabel "mḥạfẓạt syrạlywn"@ar-Latn ;
                               rdfs:label "Provinces of Sierra Leone"@en ;
                               skos:prefLabel "Provinces of Sierra Leone"@en ;
                               rdfs:label "محافظات سيراليون"@ar ;
@@ -81,6 +84,7 @@ CONSTRUCT {
                   skos:prefLabel ?frLabel ; 
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?arlatLabel ;
                   skos:inScheme emergelModules:SLRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
