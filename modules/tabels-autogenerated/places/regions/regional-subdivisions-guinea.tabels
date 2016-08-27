@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?FIPSCode,?region,?enlabel,?ptlabel,?suslabel,?manlabel,?mkalabel,?ennote,?frnote,?ptnote,?pop2014,?areakm2] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?FIPSCode,?region,?enlabel,?ptlabel,?suslabel,?manlabel,?mkulabel,?ennote,?frnote,?ptnote,?pop2014,?areakm2] IN horizontal 
     
   LET ?regionResource = resource(concat("GN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -42,7 +42,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   WHEN not matches(?manlabel,"") DO
   LET ?manLangLabel = setLangTag(?manlabel, "man")
   ;
-  WHEN not matches(?suslabel,"") DO
+  WHEN not matches(?mkulabel,"") DO
   LET ?mkuLangLabel = setLangTag(?mkulabel, "mku")
 }
 
