@@ -1,0 +1,127 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/MLregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/MLregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+WHEN not matches(?rowId,"") DO
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?fraltlabel,?enlabel,?bmlabel,?ptnote,?pop2014,?areakm2] IN horizontal 
+    
+  LET ?regionResource = resource(concat("ML_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("ML_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("ML_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("ML_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?swCountryLabel = setLangTag("Mali", "sw")
+    LET ?kgCountryLabel = setLangTag("Ginea", "kg")
+    LET ?amCountryLabel = setLangTag("ጊኔ", "am")
+    LET ?woCountryLabel = setLangTag("Gine", "wo")
+    LET ?yoCountryLabel = setLangTag("Mali", "yo")
+    LET ?ffCountryLabel = setLangTag("Gine", "ff")
+
+  LET ?frLabel = setLangTag(?region, "fr")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?bmLabel = setLangTag(?bmlabel, "bm")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  
+{ WHEN not matches(?fraltlabel,"") DO
+  LET ?fraltLangLabel = setLangTag(?fraltlabel, "fr")
+}
+
+CONSTRUCT {
+  
+  emergelModules:MLRegionList a emergelModules:Country;
+                              rdfs:label "Regions of Mali" ;
+                              skos:prefLabel "Regions of Mali" ;
+                              rdfs:label "Regions of Mali"@en ;
+                              skos:prefLabel "Regions of Mali"@en ;
+                              rdfs:label "Mali ka dugu"@bm ;
+                              skos:prefLabel "Mali ka dugu"@bm ;
+                              rdfs:label "Régions du Mali"@fr ;
+                              skos:prefLabel "Régions du Mali"@fr .
+  
+  emergelModules:MLRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the regions of Mali"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Mali"@en ;
+                                   rdfs:label "ISO codes for the regions of Mali" ;
+                                   skos:prefLabel "ISO codes for the regions of Mali" ;
+                                   rdfs:label "Codes ISO des régions du Mali"@fr ;
+                                   skos:prefLabel "Codes ISO des régions du Mali"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:MLRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Mali"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Mali"@en ;
+                                   rdfs:label "FIPS codes for the regions of Mali" ;
+                                   skos:prefLabel "FIPS codes for the regions of Mali" ;
+                                   rdfs:label "Codes FIPS des régions du Mali"@fr ;
+                                   skos:prefLabel "Codes FIPS des régions du Mali"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:MLRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Mali" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Mali" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Mali"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Mali"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des régions du Mali"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des régions du Mali"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?bmLabel ;
+                  skos:inScheme emergelModules:MLRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?yoCountryLabel ;
+               skos:prefLabel ?woCountryLabel ;
+               skos:prefLabel ?ffCountryLabel ;
+               skos:prefLabel ?kgCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:MLRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:MLRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:MLRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?fraltLangLabel .
+}
