@@ -1,0 +1,115 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/EHprovinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/EHprovinces/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+WHEN not matches(?rowId,"") DO
+    MATCH [?ISOCode,?regionCode,?HASCCode,?region,?enlabel,?eslabel,?arlabel,?arlatlabel,?berlabel,?pop1994,?areakm2,?areami2] IN horizontal 
+    
+  LET ?regionResource = resource(concat("EH_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("EH_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("EH_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?swCountryLabel = setLangTag("Sahara ya Magharibi", "sw")
+    LET ?lnCountryLabel = setLangTag("Sahara ya Limbɛ", "ln")
+    LET ?amCountryLabel = setLangTag("ምዕራባዊ ሣህራ", "am")
+    LET ?woCountryLabel = setLangTag("Sahara gu Sowwu", "wo")
+    LET ?yoCountryLabel = setLangTag("Apáìwọ̀orùn Sàhárà", "yo")
+    LET ?berlatCountryLabel = setLangTag("Taneẓroft Tutrimt", "ber-Latn")
+    LET ?bertfngCountryLabel = setLangTag("FIXME", "ber-Tfng")
+
+  LET ?frLabel = setLangTag(?region, "fr")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?esLabel = setLangTag(?eslabel, "es")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?arlatLabel = setLangTag(?arlatlabel, "ar-Latn")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  
+{ WHEN not matches(?berlabel,"") DO
+  LET ?bertfngLangLabel = setLangTag(?berlabel, "ber-Tfng")
+}
+
+CONSTRUCT {
+  
+  emergelModules:EHRegionList a emergelModules:Country;
+                              rdfs:label "Provinces of Western Sahara" ;
+                              skos:prefLabel "Provinces of Western Sahara" ;
+                              rdfs:label "Provinces of Western Sahara"@en ;
+                              skos:prefLabel "Provinces of Western Sahara"@en ;
+                              rdfs:label "Regiones del Sahara Occidental"@es ;
+                              skos:prefLabel "Regiones del Sahara Occidental"@es ;
+                              rdfs:label "Regions du Sahara occidental"@fr ;
+                              skos:prefLabel "Regions du Sahara occidental"@fr .
+  
+  emergelModules:EHRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of Western Sahara"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Western Sahara"@en ;
+                                   rdfs:label "ISO codes for the provinces of Western Sahara" ;
+                                   skos:prefLabel "ISO codes for the provinces of Western Sahara" ;
+                                   rdfs:label "Codes ISO des provinces du Sahara occidental"@fr ;
+                                   skos:prefLabel "Codes ISO des provinces du Sahara occidental"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:EHRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Western Sahara" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Western Sahara" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Western Sahara"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Western Sahara"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des provinces du Sahara occidental"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des provinces du Sahara occidental"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?esLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?arlatLabel ;
+                  skos:inScheme emergelModules:EHRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?yoCountryLabel ;
+               skos:prefLabel ?woCountryLabel ;
+               skos:prefLabel ?bertfngCountryLabel ;
+               skos:prefLabel ?berlatCountryLabel ;
+               skos:prefLabel ?lnCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:EHRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:EHRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?bertfngLangLabel .
+}
