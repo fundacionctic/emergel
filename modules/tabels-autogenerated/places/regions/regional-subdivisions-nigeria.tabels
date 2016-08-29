@@ -25,8 +25,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?amCountryLabel = setLangTag("ናይጄሪያ", "am")
     LET ?lnCountryLabel = setLangTag("Nizeria", "ln")
     LET ?yoCountryLabel = setLangTag("Nàìjíríà", "yo")
+    LET ?yoaltCountryLabel = setLangTag("Orílẹ̀-èdè Olómìniira Aláàpapọ̀ Nàìjíríà", "yo")
     LET ?omCountryLabel = setLangTag("Naayijeeriyaa", "om")
     LET ?woCountryLabel = setLangTag("Niseeria", "wo")
+    LET ?haCountryLabel = setLangTag("Nijeriya", "ha")
+    LET ?haaltCountryLabel = setLangTag("Jamhuriyar Taraiyar Nijeriya", "ha")
+    LET ?igCountryLabel = setLangTag("Naìjíríyà", "ig")
+    LET ?igaltCountryLabel = setLangTag("Ọ̀hàńjíkọ̀ Ọ̀hànézè Naìjíríyà", "ig")
 
   LET ?enLabel = setLangTag(?region, "en")
   LET ?frLabel = setLangTag(?frlabel, "fr")
@@ -99,6 +104,11 @@ CONSTRUCT {
                skos:prefLabel ?swCountryLabel ;
                skos:prefLabel ?amCountryLabel ;
                skos:prefLabel ?yoCountryLabel ;
+               skos:prefLabel ?yoaltCountryLabel ;
+               skos:prefLabel ?haCountryLabel ;
+               skos:prefLabel ?haaltCountryLabel ;
+               skos:prefLabel ?igCountryLabel ;
+               skos:prefLabel ?igaltCountryLabel ;
                skos:prefLabel ?woCountryLabel ;
                skos:prefLabel ?omCountryLabel ;
                skos:prefLabel ?lnCountryLabel ;
