@@ -20,6 +20,20 @@ WHEN not matches(?rowId,"") DO
   LET ?regionFIPSCodeResource = resource(concat("NA_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?regionHASCCodeResource = resource(concat("NA_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?swCountryLabel = setLangTag("Namibia", "sw")
+    LET ?kgCountryLabel = setLangTag("Namibia", "kg")
+    LET ?amCountryLabel = setLangTag("ናሚቢያ", "am")
+    LET ?lnCountryLabel = setLangTag("Namibia", "ln")
+    LET ?yoCountryLabel = setLangTag("Nàmíbíà", "yo")
+    LET ?omCountryLabel = setLangTag("Namiibiyaa", "om")
+    LET ?woCountryLabel = setLangTag("Namibi", "wo")
+    LET ?naqCountryLabel = setLangTag("Namibiab Republiki dib", "naq")
+    LET ?hzCountryLabel = setLangTag("Republika yaNamibia", "hz")
+    LET ?kjCountryLabel = setLangTag("Orepublika yaNamibia", "kj")
+    LET ?kwnCountryLabel = setLangTag("Republika zaNamibia", "kwn")
+    LET ?tnCountryLabel = setLangTag("Repaboleki ya Namibia", "tn")
+    LET ?lozCountryLabel = setLangTag("Namibia ye Lukuluhile", "loz")
 
   LET ?enLabel = setLangTag(?region, "en")
   LET ?deLabel = setLangTag(?delabel, "de")
@@ -85,7 +99,20 @@ CONSTRUCT {
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?yoCountryLabel ;
+               skos:prefLabel ?woCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:prefLabel ?lnCountryLabel ;
+               skos:prefLabel ?naqCountryLabel ;
+               skos:prefLabel ?kwnCountryLabel ;
+               skos:prefLabel ?lozCountryLabel ;
+               skos:prefLabel ?kgCountryLabel ;
+               skos:prefLabel ?hzCountryLabel ;
+               skos:prefLabel ?tnCountryLabel ;
+               skos:prefLabel ?kjCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
