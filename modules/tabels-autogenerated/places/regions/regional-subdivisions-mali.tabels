@@ -26,6 +26,11 @@ WHEN not matches(?rowId,"") DO
     LET ?amCountryLabel = setLangTag("ማሊ", "am")
     LET ?woCountryLabel = setLangTag("Mali", "wo")
     LET ?yoCountryLabel = setLangTag("Málì", "yo")
+    LET ?lnCountryLabel = setLangTag("Mali", "ln")
+    LET ?haCountryLabel = setLangTag("Mali", "ha")
+    LET ?ffCountryLabel = setLangTag("Maali", "ff")
+    LET ?zuCountryLabel = setLangTag("IMali", "zu")
+    LET ?omCountryLabel = setLangTag("Maalii", "om")
     LET ?bmCountryLabel = setLangTag("Mali", "bm")
     LET ?bmaltCountryLabel = setLangTag("Mali ka Fasojamana", "bm")
 
@@ -102,7 +107,12 @@ CONSTRUCT {
                skos:prefLabel ?yoCountryLabel ;
                skos:prefLabel ?woCountryLabel ;
                skos:prefLabel ?bmCountryLabel ;
-               skos:prefLabel ?bmaltCountryLabel ;
+               skos:prefLabel ?lnCountryLabel ;
+               skos:prefLabel ?haCountryLabel ;
+               skos:prefLabel ?zuCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:prefLabel ?ffCountryLabel ;
+               skos:altLabel ?bmaltCountryLabel ;
                skos:prefLabel ?kgCountryLabel .
   
   ?regionCodeResource a skos:Concept;
