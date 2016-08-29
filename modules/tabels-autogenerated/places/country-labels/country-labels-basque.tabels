@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?eulabel,?eualtlabel] IN horizontal 
+    MATCH [?eulabel,?eualtlabel,?ISOnum,?ISOCode,?ISOtwo,?ISOreg] IN horizontal 
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?euLangLabel = setLangTag(?eulabel, "eu")
