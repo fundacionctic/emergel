@@ -1,5 +1,5 @@
-PREFIX project: <http://idi.fundacionctic.org/tabels/project/GNregions/>
-PREFIX my: <http://idi.fundacionctic.org/tabels/project/GNregions/resource/>
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/GNprefectures/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/GNprefectures/resource/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?provinceCode,?HASCCode,?FIPSCode,?region,?enlabel,?ptlabel,?pop2014,?areakm2,?areami2] IN horizontal 
+    MATCH [?regionCode,?provinceCode,?HASCCode,?FIPSCode,?province,?enlabel,?ptlabel,?pop2014,?areakm2,?areami2] IN horizontal 
     
   LET ?regionResource = resource(concat("GN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?provinceResource = resource(concat("GN_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
@@ -20,7 +20,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?provinceFIPSCodeResource = resource(concat("GN_DIVISION_LEVEL_2_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?provinceHASCCodeResource = resource(concat("GN_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
 
-  LET ?frLabel = setLangTag(?region, "fr")
+  LET ?frLabel = setLangTag(?province, "fr")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?ptLabel = setLangTag(?ptlabel, "pt")
 
@@ -31,54 +31,54 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:GNProvinceList a emergelModules:Country;
-                              rdfs:label "Regions of Guinea" ;
-                              skos:prefLabel "Regions of Guinea" ;
-                              rdfs:label "Regions of Guinea"@en ;
-                              skos:prefLabel "Regions of Guinea"@en ;
-                              rdfs:label "Regiões da Guiné"@pt ;
-                              skos:prefLabel "Regiões da Guiné"@pt ;
-                              rdfs:label "Régions du Guinée"@fr ;
-                              skos:prefLabel "Régions du Guinée"@fr .
+                              rdfs:label "Prefectures of Guinea" ;
+                              skos:prefLabel "Prefectures of Guinea" ;
+                              rdfs:label "Prefectures of Guinea"@en ;
+                              skos:prefLabel "Prefectures of Guinea"@en ;
+                              rdfs:label "Prefeituras da Guiné"@pt ;
+                              skos:prefLabel "Prefeituras da Guiné"@pt ;
+                              rdfs:label "Prefectures du Guinée"@fr ;
+                              skos:prefLabel "Prefectures du Guinée"@fr .
   
   emergelModules:GNProvinceISOCodeList a emergelModules:Country;
-                                   rdfs:label "ISO codes for the regions of Guinea"@en ;
-                                   skos:prefLabel "ISO codes for the regions of Guinea"@en ;
-                                   rdfs:label "ISO codes for the regions of Guinea" ;
-                                   skos:prefLabel "ISO codes for the regions of Guinea" ;
-                                   rdfs:label "Codes ISO des régions du Guinée"@fr ;
-                                   skos:prefLabel "Codes ISO des régions du Guinée"@fr ;
-                                   rdfs:label "Códigos ISO das províncias da Guiné"@pt ;
-                                   skos:prefLabel "Códigos ISO das províncias da Guiné"@pt ;
+                                   rdfs:label "ISO codes for the prefectures of Guinea"@en ;
+                                   skos:prefLabel "ISO codes for the prefectures of Guinea"@en ;
+                                   rdfs:label "ISO codes for the prefectures of Guinea" ;
+                                   skos:prefLabel "ISO codes for the prefectures of Guinea" ;
+                                   rdfs:label "Codes ISO des prefectures du Guinée"@fr ;
+                                   skos:prefLabel "Codes ISO des prefectures du Guinée"@fr ;
+                                   rdfs:label "Códigos ISO das prefeituras da Guiné"@pt ;
+                                   skos:prefLabel "Códigos ISO das prefeituras da Guiné"@pt ;
                                    dct:publisher ?ISOPublisher .
 
   emergelModules:GNProvinceFIPSCodeList a emergelModules:Country;
-                                   rdfs:label "FIPS codes for the regions of Guinea"@en ;
-                                   skos:prefLabel "FIPS codes for the regions of Guinea"@en ;
-                                   rdfs:label "FIPS codes for the regions of Guinea" ;
-                                   skos:prefLabel "FIPS codes for the regions of Guinea" ;
-                                   rdfs:label "Codes FIPS des régions du Guinée"@fr ;
-                                   skos:prefLabel "Codes FIPS des régions du Guinée"@fr ;
-                                   rdfs:label "Códigos FIPS das províncias da Guiné"@pt ;
-                                   skos:prefLabel "Códigos FIPS das províncias da Guiné"@pt ;
+                                   rdfs:label "FIPS codes for the prefectures of Guinea"@en ;
+                                   skos:prefLabel "FIPS codes for the prefectures of Guinea"@en ;
+                                   rdfs:label "FIPS codes for the prefectures of Guinea" ;
+                                   skos:prefLabel "FIPS codes for the prefectures of Guinea" ;
+                                   rdfs:label "Codes FIPS des prefectures du Guinée"@fr ;
+                                   skos:prefLabel "Codes FIPS des prefectures du Guinée"@fr ;
+                                   rdfs:label "Códigos FIPS das prefeituras da Guiné"@pt ;
+                                   skos:prefLabel "Códigos FIPS das prefeituras da Guiné"@pt ;
                                    dct:publisher ?FIPSPublisher .
 
   emergelModules:GNProvinceHASCCodeList a emergelModules:Country;
-                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Guinea" ;
-                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Guinea" ;
-                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Guinea"@en ;
-                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Guinea"@en ;
-                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des provinces de la Guinée"@fr ;
-                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des provinces de la Guinée"@fr ;
-                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) das províncias da Guiné"@pt ;
-                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) das províncias da Guiné"@pt ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the prefectures of Guinea" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the prefectures of Guinea" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the prefectures of Guinea"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the prefectures of Guinea"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des prefectures de la Guinée"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des prefectures de la Guinée"@fr ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) das prefeituras da Guiné"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) das prefeituras da Guiné"@pt ;
                                    dct:publisher ?HASCPublisher .
 
 }
 
 CONSTRUCT {
   ?provinceResource a skos:Concept;
-                  rdfs:label ?region ;
-                  skos:prefLabel ?region ; 
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
                   skos:prefLabel ?frLabel ; 
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?ptLabel ;
@@ -92,8 +92,8 @@ CONSTRUCT {
   ?regionResource skos:narrower ?provinceResource .
   
   ?provinceCodeResource a skos:Concept;
-                  rdfs:label ?regionCode ;
-                  skos:prefLabel ?regionCode ; 
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
                   skos:inScheme emergelModules:GNProvinceISOCodeList;
                   emergel:codeOf ?provinceResource .
 
