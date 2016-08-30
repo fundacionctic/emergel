@@ -1,0 +1,105 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/GWprovinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/GWprovinces/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+WHEN not matches(?rowId,"") DO
+    MATCH [?ISOCode,?regionCode,?region,?enlabel,?frlabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("GW_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("GW_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?swCountryLabel = setLangTag("Guinea Bisau", "sw")
+    LET ?swaltCountryLabel = setLangTag("Jamhuri ya Guinea-Bissau", "sw")
+    LET ?kgCountryLabel = setLangTag("Ginea-Bisau", "kg")
+    LET ?amCountryLabel = setLangTag("ጊኔ-ቢሳው", "am")
+    LET ?lnCountryLabel = setLangTag("Gine-Bisau", "ln")
+    LET ?yoCountryLabel = setLangTag("Guinea-Bissau", "yo")
+    LET ?yoaltCountryLabel = setLangTag("Orílẹ̀-èdè Olómìnira ilẹ̀ Guinea-Bissau", "yo")
+    LET ?omCountryLabel = setLangTag("Giinii-Bisaa’uu", "om")
+    LET ?omaltCountryLabel = setLangTag("Riippabiliika Giinii-Bisaa’uu", "om")
+    LET ?woCountryLabel = setLangTag("Gine Bisaawóo", "wo")
+    LET ?woaltCountryLabel = setLangTag("Republi bu Ginne Bisaawóo", "wo")
+    LET ?bmCountryLabel = setLangTag("Gine Bisau", "bm")
+    LET ?bmaltCountryLabel = setLangTag("Gine-Bisau ka Fasojamana", "bm")
+    LET ?igCountryLabel = setLangTag("Guinea-Bissau", "ig")
+    LET ?zuCountryLabel = setLangTag("IGini Bisawu", "zu")
+    LET ?ffCountryLabel = setLangTag("Gine-Bisaawo", "ff")
+
+  LET ?ptLabel = setLangTag(?region, "pt")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:GWRegionList a emergelModules:Country;
+                              rdfs:label "Provinces of Guinea-Bissau" ;
+                              skos:prefLabel "Provinces of Guinea-Bissau" ;
+                              rdfs:label "Provinces of Guinea-Bissau"@en ;
+                              skos:prefLabel "Provinces of Guinea-Bissau"@en ;
+                              rdfs:label "Províncias da Guiné-Bissau"@pt ;
+                              skos:prefLabel "Províncias da Guiné-Bissau"@pt ;
+                              rdfs:label "Provinces du Guinée-Bissau"@fr ;
+                              skos:prefLabel "Provinces du Guinée-Bissau"@fr .
+  
+  emergelModules:GWRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of Guinea-Bissau"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Guinea-Bissau"@en ;
+                                   rdfs:label "ISO codes for the provinces of Guinea-Bissau" ;
+                                   skos:prefLabel "ISO codes for the provinces of Guinea-Bissau" ;
+                                   rdfs:label "Codes ISO des régions du Guinée-Bissau"@fr ;
+                                   skos:prefLabel "Codes ISO des régions du Guinée-Bissau"@fr ;
+                                   rdfs:label "Códigos ISO das províncias da Guiné-Bissau"@pt ;
+                                   skos:prefLabel "Códigos ISO das províncias da Guiné-Bissau"@pt ;
+                                   dct:publisher ?ISOPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:inScheme emergelModules:GWRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource  ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:altLabel ?swaltCountryLabel ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?yoCountryLabel ;
+               skos:altLabel ?yoaltCountryLabel ;
+               skos:prefLabel ?igCountryLabel ;
+               skos:prefLabel ?woCountryLabel ;
+               skos:altLabel ?woaltCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:altLabel ?omaltCountryLabel ;
+               skos:prefLabel ?lnCountryLabel ;
+               skos:prefLabel ?bmCountryLabel ;
+               skos:altLabel ?bmaltCountryLabel ;
+               skos:prefLabel ?zuCountryLabel ;
+               skos:prefLabel ?ffCountryLabel ;
+               skos:prefLabel ?kgCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:GWRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
