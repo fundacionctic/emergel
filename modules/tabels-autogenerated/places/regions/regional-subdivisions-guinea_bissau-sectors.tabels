@@ -1,0 +1,91 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/GWsectors/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/GWsectors/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?provinceCode,?sectorCode,?HASCCode,?sector,?enlabel,?frlabel,?areakm2,?pop1979,?pop1991,?pop2014] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("GW_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?sectorResource = resource(concat("GW_DIVISION_LEVEL_3_",replace(?sectorCode,"-","_")),emergelModules)
+  LET ?sectorCodeResource = resource(concat("GW_DIVISION_LEVEL_3_INEGB_CODE_",replace(?sectorCode,"-","_")),emergelModules)
+  LET ?sectorHASCCodeResource = resource(concat("GW_DIVISION_LEVEL_3_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+
+  LET ?ptLabel = setLangTag(?sector, "pt")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+
+  LET ?INEGBPublisher = resource("STANDARDIZATION_ORGANIZATION_INEGB",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:GWSectorList a emergelModules:Country;
+                              rdfs:label "Sectors of Guinea-Bissau" ;
+                              skos:prefLabel "Sectors of Guinea-Bissau" ;
+                              rdfs:label "Sectors of Guinea-Bissau"@en ;
+                              skos:prefLabel "Sectors of Guinea-Bissau"@en ;
+                              rdfs:label "Setores da Guiné"@pt ;
+                              skos:prefLabel "Setores da Guiné"@pt ;
+                              rdfs:label "Secteurs de Guinée-Bissau"@fr ;
+                              skos:prefLabel "Secteurs de Guinée-Bissau"@fr .
+
+  emergelModules:GWSectorINEGBCodeList a emergelModules:Country;
+                                   rdfs:label "INE (Instituto Nacional de Estatística Guiné-Bissau) codes for the sectors of Guinea-Bissau"@en ;
+                                   skos:prefLabel "INE codes for the sectors of Guinea-Bissau"@en ;
+                                   rdfs:label "INE (Instituto Nacional de Estatística Guiné-Bissau) codes for the sectors of Guinea-Bissau" ;
+                                   skos:prefLabel "INE (Instituto Nacional de Estatística Guiné-Bissau) codes for the sectors of Guinea-Bissau" ;
+                                   rdfs:label "Codes INE (Instituto Nacional de Estatística Guiné-Bissau) des secteurs de Guinée-Bissau"@fr ;
+                                   skos:prefLabel "Codes INE (Instituto Nacional de Estatística Guiné-Bissau) des secteurs de Guinée-Bissau"@fr ;
+                                   rdfs:label "Códigos INE (Instituto Nacional de Estatística Guiné-Bissau) dos setores da Guiné"@pt ;
+                                   skos:prefLabel "Códigos INE (Instituto Nacional de Estatística Guiné-Bissau) dos setores da Guiné"@pt ;
+                                   dct:publisher ?INEGBPublisher .
+
+  emergelModules:GWSectorHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the sectors of Guinea-Bissau" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the sectors of Guinea-Bissau" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the sectors of Guinea-Bissau"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the sectors of Guinea-Bissau"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des secteurs de Guinée-Bissau"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des secteurs de Guinée-Bissau"@fr ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) dos setores da Guiné-Bissau"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) dos setores da Guiné-Bissau"@pt ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?sectorResource a skos:Concept;
+                  rdfs:label ?sector ;
+                  skos:prefLabel ?sector ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:inScheme emergelModules:GWSectorList;
+                  emergel:hasCode ?sectorCodeResource ;
+                  emergel:hasCode ?sectorHASCCodeResource ;
+                  skos:notation ?sectorCode ;
+                  skos:broader ?provinceResource .
+
+  ?provinceResource skos:narrower ?sectorResource .
+  
+  ?sectorCodeResource a skos:Concept;
+                  rdfs:label ?sectorCode ;
+                  skos:prefLabel ?sectorCode ; 
+                  skos:inScheme emergelModules:GWSectorINEGBCodeList;
+                  emergel:codeOf ?sectorResource .
+
+  ?sectorHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:GWSectorHASCCodeList;
+                  emergel:codeOf ?sectorResource .
+}
