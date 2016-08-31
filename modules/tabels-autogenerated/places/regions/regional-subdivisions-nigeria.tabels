@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?noteen,?yolabel,?frlabel,?pop2006,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?noteen,?yolabel,?frlabel,?ptlabel,?rulabel,?pop2006,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("NG_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("NG_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -36,6 +36,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLabel = setLangTag(?region, "en")
   LET ?frLabel = setLangTag(?frlabel, "fr")
   LET ?yoLabel = setLangTag(?yolabel, "yo")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
 
   LET ?noteenLabel = setLangTag(?noteen, "en")
 
@@ -53,6 +55,10 @@ CONSTRUCT {
                               skos:prefLabel "States of Nigeria"@en ;
                               rdfs:label "Àwọn Ìpínlẹ̀ Nàìjíríà"@yo ;
                               skos:prefLabel "Àwọn Ìpínlẹ̀ Nàìjíríà"@yo ;
+                              rdfs:label "Штаты Нигерии"@ru ;
+                              skos:prefLabel "Штаты Нигерии"@ru ;
+                              rdfs:label "Estados de Nigéria"@pt ;
+                              skos:prefLabel "Estados de Nigéria"@pt ;
                               rdfs:label "États du Nigeria"@fr ;
                               skos:prefLabel "États du Nigeria"@fr .
   
@@ -92,6 +98,8 @@ CONSTRUCT {
                   skos:prefLabel ?frLabel ; 
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?yoLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?ruLabel ;
                   skos:note ?noteenLabel ;
                   skos:inScheme emergelModules:NGStateList;
                   emergel:hasCode ?regionCodeResource ;

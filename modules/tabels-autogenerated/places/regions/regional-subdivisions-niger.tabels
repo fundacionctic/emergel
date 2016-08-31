@@ -21,19 +21,24 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?ISOResource = resource(?ISOCode,euCountry)
         /*name of the country in local languages*/
     LET ?swCountryLabel = setLangTag("Niger", "sw")
-    LET ?kgCountryLabel = setLangTag("Nizeria", "kg")
-    LET ?amCountryLabel = setLangTag("ናይጄሪያ", "am")
-    LET ?lnCountryLabel = setLangTag("Nizeria", "ln")
-    LET ?omCountryLabel = setLangTag("Naayijeeriyaa", "om")
-    LET ?woCountryLabel = setLangTag("Niseeria", "wo")
-    LET ?haCountryLabel = setLangTag("Nijeriya", "ha")
-    LET ?haaltCountryLabel = setLangTag("Jamhuriyar Taraiyar Nijeriya", "ha")
-    LET ?igCountryLabel = setLangTag("Naìjíríyà", "ig")
-    LET ?igaltCountryLabel = setLangTag("Ọ̀hàńjíkọ̀ Ọ̀hànézè Naìjíríyà", "ig")
+    LET ?swaltCountryLabel = setLangTag("Jamhuri ya Niger", "sw")
+    LET ?kgCountryLabel = setLangTag("Nijer", "kg")
+    LET ?amCountryLabel = setLangTag("ኒጄር", "am")
+    LET ?lnCountryLabel = setLangTag("Nizer", "ln")
+    LET ?omCountryLabel = setLangTag("Niijer", "om")
+    LET ?woCountryLabel = setLangTag("Niseer", "wo")
+    LET ?haCountryLabel = setLangTag("Nijar", "ha")
+    LET ?haaltCountryLabel = setLangTag("Jamhuriyar Nijar(ha)", "ha")
+    LET ?igCountryLabel = setLangTag("Niger", "ig")
+    LET ?bmCountryLabel = setLangTag("Nizɛri", "bm")
+    LET ?ffCountryLabel = setLangTag("Niiser", "ff")
+    LET ?zuCountryLabel = setLangTag("INayighe", "zu")
+
 
   LET ?frLabel = setLangTag(?region, "fr")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
   LET ?arlatLabel = setLangTag(?arlatlabel, "ar-Latn")
   LET ?ptLabel = setLangTag(?ptlabel, "pt")
 
@@ -52,6 +57,8 @@ CONSTRUCT {
                               skos:prefLabel "Regions of Niger"@en ;
                               rdfs:label "Regiões de Níger"@pt ;
                               skos:prefLabel "Regiões de Níger"@pt ;
+                              rdfs:label "Регионы Нигера"@ru ;
+                              skos:prefLabel "Регионы Нигера"@ru ;
                               rdfs:label "مناطق النيجر"@ar ;
                               skos:prefLabel "مناطق النيجر"@ar ;
                               rdfs:label "mnạṭq ạlnyjr"@ar-Latn ;
@@ -96,6 +103,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?ptLabel ;
                   skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?ruLabel ;
                   skos:prefLabel ?arlatLabel ;
                   skos:inScheme emergelModules:NERegionList;
                   emergel:hasCode ?regionCodeResource ;
@@ -109,11 +117,14 @@ CONSTRUCT {
                skos:prefLabel ?amCountryLabel ;
                skos:prefLabel ?haCountryLabel ;
                skos:altLabel ?haaltCountryLabel ;
+               skos:altLabel ?swaltCountryLabel ;
                skos:prefLabel ?igCountryLabel ;
-               skos:altLabel ?igaltCountryLabel ;
                skos:prefLabel ?woCountryLabel ;
                skos:prefLabel ?omCountryLabel ;
+               skos:prefLabel ?bmCountryLabel ;
                skos:prefLabel ?lnCountryLabel ;
+               skos:prefLabel ?ffCountryLabel ;
+               skos:prefLabel ?zuCountryLabel ;
                skos:prefLabel ?kgCountryLabel .
   
   ?regionCodeResource a skos:Concept;
