@@ -1,0 +1,136 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/NEregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/NEregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?arlabel,?arlatlabel,?enlabel,?ptlabel,?pop2012,?areakm2,?areami2] IN horizontal 
+    
+  LET ?regionResource = resource(concat("NE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("NE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("NE_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("NE_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?swCountryLabel = setLangTag("Niger", "sw")
+    LET ?kgCountryLabel = setLangTag("Nizeria", "kg")
+    LET ?amCountryLabel = setLangTag("ናይጄሪያ", "am")
+    LET ?lnCountryLabel = setLangTag("Nizeria", "ln")
+    LET ?omCountryLabel = setLangTag("Naayijeeriyaa", "om")
+    LET ?woCountryLabel = setLangTag("Niseeria", "wo")
+    LET ?haCountryLabel = setLangTag("Nijeriya", "ha")
+    LET ?haaltCountryLabel = setLangTag("Jamhuriyar Taraiyar Nijeriya", "ha")
+    LET ?igCountryLabel = setLangTag("Naìjíríyà", "ig")
+    LET ?igaltCountryLabel = setLangTag("Ọ̀hàńjíkọ̀ Ọ̀hànézè Naìjíríyà", "ig")
+
+  LET ?frLabel = setLangTag(?region, "fr")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?arlatLabel = setLangTag(?arlatlabel, "ar-Latn")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+
+CONSTRUCT {
+  
+  emergelModules:NERegionList a emergelModules:Country;
+                              rdfs:label "Regions of Niger" ;
+                              skos:prefLabel "Regions of Niger" ;
+                              rdfs:label "Regions of Niger"@en ;
+                              skos:prefLabel "Regions of Niger"@en ;
+                              rdfs:label "Regiões de Níger"@pt ;
+                              skos:prefLabel "Regiões de Níger"@pt ;
+                              rdfs:label "مناطق النيجر"@ar ;
+                              skos:prefLabel "مناطق النيجر"@ar ;
+                              rdfs:label "mnạṭq ạlnyjr"@ar-Latn ;
+                              skos:prefLabel "mnạṭq ạlnyjr"@ar-Latn ;
+                              rdfs:label "Régions du Niger"@fr ;
+                              skos:prefLabel "Régions du Niger"@fr .
+  
+  emergelModules:NERegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the regions of Niger"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Niger"@en ;
+                                   rdfs:label "ISO codes for the regions of Niger" ;
+                                   skos:prefLabel "ISO codes for the regions of Niger" ;
+                                   rdfs:label "Codes ISO des régions du Niger"@fr ;
+                                   skos:prefLabel "Codes ISO des régions du Niger"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:NERegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Niger"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Niger"@en ;
+                                   rdfs:label "FIPS codes for the regions of Niger" ;
+                                   skos:prefLabel "FIPS codes for the regions of Niger" ;
+                                   rdfs:label "Codes FIPS des régions du Niger"@fr ;
+                                   skos:prefLabel "Codes FIPS des régions du Niger"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:NERegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Niger" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Niger" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Niger"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Niger"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des régions du Niger"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des régions du Niger"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?arlatLabel ;
+                  skos:inScheme emergelModules:NERegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?haCountryLabel ;
+               skos:altLabel ?haaltCountryLabel ;
+               skos:prefLabel ?igCountryLabel ;
+               skos:altLabel ?igaltCountryLabel ;
+               skos:prefLabel ?woCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:prefLabel ?lnCountryLabel ;
+               skos:prefLabel ?kgCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:NERegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:NERegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:NERegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
