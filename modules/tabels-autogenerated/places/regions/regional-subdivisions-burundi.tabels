@@ -1,0 +1,163 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/BIprovinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/BIprovinces/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?frlabel,?rnlabel,?swlabel,?swaltlabel,?ptlabel,?rulabel,?pop2008,?areakm2,?areami2] IN horizontal 
+    
+  LET ?regionResource = resource(concat("BI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("BI_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("BI_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?swCountryLabel = setLangTag("Burundi", "sw")
+    LET ?kgCountryLabel = setLangTag("Burundi", "kg")
+    LET ?amCountryLabel = setLangTag("ቡሩንዲ", "am")
+    LET ?lnCountryLabel = setLangTag("Burundi", "ln")
+    LET ?omCountryLabel = setLangTag("Buruundii", "om")
+    LET ?woCountryLabel = setLangTag("Buruundi", "wo")
+    LET ?haCountryLabel = setLangTag("Burundi", "ha")
+    LET ?igCountryLabel = setLangTag("Burundi", "ig")
+    LET ?bmCountryLabel = setLangTag("Burundi", "bm")
+    LET ?bmaltCountryLabel = setLangTag("Burundi ka Fasojamana", "bm")
+    LET ?ffCountryLabel = setLangTag("Burunndi", "ff")
+    LET ?zuCountryLabel = setLangTag("IBurundi", "zu")
+    LET ?rnCountryLabel = setLangTag("Uburundi", "rn")
+    LET ?rnaltCountryLabel = setLangTag("Irepuburika y’Uburundi", "rn")
+
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
+  LET ?rnLabel = setLangTag(?rnlabel, "rn")
+  LET ?swLabel = setLangTag(?swlabel, "sw")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?swaltLabel = setLangTag(?swaltlabel, "sw")
+
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+
+WHEN NOT MATCHES (?FIPSCode,"") DO
+LET ?regionFIPSCodeResource = resource(concat("BI_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:BIRegionList a emergelModules:Country;
+                              rdfs:label "Provinces of Burundi" ;
+                              skos:prefLabel "Provinces of Burundi" ;
+                              rdfs:label "Provinces of Burundi"@en ;
+                              skos:prefLabel "Provinces of Burundi"@en ;
+                              rdfs:label "Províncias de Burundi"@pt ;
+                              skos:prefLabel "Províncias de Burundi"@pt ;
+                              rdfs:label "Провинции Бурунди"@ru ;
+                              skos:prefLabel "Провинции Бурунди"@ru ;
+                              rdfs:label "IProvense ya Uburundi"@rn ;
+                              skos:prefLabel "IProvense ya Uburundi"@rn ;
+                              rdfs:label "Mikoa ya Burundi"@sw ;
+                              skos:prefLabel "Mikoa ya Burundi"@sw ;
+                              rdfs:label "Provinces du Burundi"@fr ;
+                              skos:prefLabel "Provinces du Burundi"@fr .
+  
+  emergelModules:BIRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of Burundi"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Burundi"@en ;
+                                   rdfs:label "ISO codes for the provinces of Burundi" ;
+                                   skos:prefLabel "ISO codes for the provinces of Burundi" ;
+                                   rdfs:label "Codes ISO des provinces du Burundi"@fr ;
+                                   skos:prefLabel "Codes ISO des provinces du Burundi"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:BIRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of Burundi"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Burundi"@en ;
+                                   rdfs:label "FIPS codes for the provinces of Burundi" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Burundi" ;
+                                   rdfs:label "Codes FIPS des provinces du Burundi"@fr ;
+                                   skos:prefLabel "Codes FIPS des provinces du Burundi"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:BIRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Burundi" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Burundi" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Burundi"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Burundi"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des provinces du Burundi"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des provinces du Burundi"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?swLabel ;
+                  skos:prefLabel ?rnLabel ;
+                  skos:altLabel ?swaltLabel ;
+                  skos:inScheme emergelModules:BIRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?haCountryLabel ;
+               skos:prefLabel ?igCountryLabel ;
+               skos:prefLabel ?woCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:prefLabel ?bmCountryLabel ;
+               skos:altLabel ?bmaltCountryLabel ;
+               skos:prefLabel ?lnCountryLabel ;
+               skos:prefLabel ?ffCountryLabel ;
+               skos:prefLabel ?zuCountryLabel ;
+               skos:prefLabel ?rnCountryLabel ;
+               skos:altLabel ?rnaltCountryLabel ;
+               skos:prefLabel ?kgCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:BIRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:BIRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:BIRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionFIPSCodeResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:BIRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
