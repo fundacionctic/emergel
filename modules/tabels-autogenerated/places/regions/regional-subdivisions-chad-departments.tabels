@@ -1,0 +1,119 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/departmentsTCH/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/departmentsTCH/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?province,?enlabel,?arlabel,?arlatlabel,?arlat1label,?HASCCode,?provinceCode,?pop,?capital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("TD_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?provinceResource = resource(concat("TD_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceResource = resource(concat("TD_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("TD_DIVISION_LEVEL_2_INSEEDTD_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceHASCCodeResource = resource(concat("TD_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+
+  LET ?frLanglabel = setLangTag(?province, "fr")
+  LET ?enLanglabel = setLangTag(?enlabel, "en")
+  LET ?arLanglabel = setLangTag(?arlabel, "ar")
+  LET ?arlatLanglabel = setLangTag(?arlatlabel, "ar-Latn")
+
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?INSEEDTDPublisher = resource("STANDARDIZATION_ORGANIZATION_INSEEDTD",emergelModules)
+
+{
+  WHEN not matches(?arlabel,"") DO
+  LET ?arLangLabel = setLangTag(?arlabel, "ar")
+  ;
+  WHEN not matches(?arlatlabel,"") DO
+  LET ?arlatLangLabel = setLangTag(?arlatlabel, "ar-Latn")
+  ;
+  WHEN not matches(?arlat1label,"") DO
+  LET ?arlat1LangLabel = setLangTag(?arlat1label, "ar-Latn")
+}
+
+CONSTRUCT {
+  
+  emergelModules:TDRegionList a emergelModules:Country;
+                              rdfs:label "Departments of Chad" ;
+                              skos:prefLabel "Departments of Chad" ;
+                              rdfs:label "Departments of Chad"@en ;
+                              skos:prefLabel "Departments of Chad"@en ;
+                              rdfs:label "Départements du Tchad"@fr ;
+                              skos:prefLabel "Départements du Tchad"@fr ;
+                              rdfs:label "إدارات تشاد"@ar ;
+                              skos:prefLabel "إدارات تشاد"@ar ;
+                              rdfs:label "ạ̹dạrạt tsẖạd"@ar-Latn ;
+                              skos:prefLabel "ạ̹dạrạt tsẖạd"@ar-Latn .
+
+  emergelModules:TDDepartmenINSEEDCodeList a emergelModules:Country;
+                                   rdfs:label "INSEED codes for the departments of Chad" ;
+                                   skos:prefLabel "INSEED codes for the departments of Chad" ;
+                                   rdfs:label "INSEED codes for the departments of Chad"@en ;
+                                   skos:prefLabel "INSEED codes for the departments of Chad"@en ;
+                                   rdfs:label "Codes INSEED des départements du Tchad"@fr ;
+                                   skos:prefLabel "Codes INSEED des départements du Tchad"@fr ;
+                                   rdfs:label "INSEED - إدارات تشاد"@ar ;
+                                   skos:prefLabel "INSEED - إدارات تشاد"@ar ;
+                                   rdfs:label "INSEED - ạ̹dạrạt tsẖạd"@ar-Latn ;
+                                   skos:prefLabel "INSEED - ạ̹dạrạt tsẖạd"@ar-Latn ;
+                                   dct:publisher ?INSEEDTDPublisher .
+
+  emergelModules:TDDepartmenHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the departments of Chad" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the departments of Chad" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the departments of Chad"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the departments of Chad"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des départements du Tchad"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des départements du Tchad"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ;
+                  skos:prefLabel ?enLanglabel ;
+                  skos:prefLabel ?frLanglabel ;
+                  skos:prefLabel ?arLanglabel ;
+                  skos:prefLabel ?arlatLanglabel ;
+                  skos:inScheme emergelModules:TDRegionList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  skos:notation ?provinceCode ;
+                  emergel:hasCode ?provinceHASCCodeResource ;
+                  skos:broader ?regionResource .
+  
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:TDDepartmenINSEEDCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:TDDepartmenHASCCodeList;
+                  emergel:codeOf ?provinceResource .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?arLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?arlatLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:altLabel ?arlat1LangLabel .
+}
