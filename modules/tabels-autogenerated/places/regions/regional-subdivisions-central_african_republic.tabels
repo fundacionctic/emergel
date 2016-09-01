@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?PLATECode,?region,?enlabel,?sglabel,?ptlabel,?pop2003,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?PLATECode,?region,?enlabel,?sglabel,?ptlabel,?rulabel,?pop2003,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("CF_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CF_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -20,12 +20,21 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionHASCCodeResource = resource(concat("CF_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
         /*name of the country in local languages*/
-    LET ?swCountryLabel = setLangTag("Jamhuri ya Muungano wa Central African Republic", "sw")
-    LET ?kgCountryLabel = setLangTag("Repubiliki ya Central African Republic", "kg")
+    LET ?amCountryLabel = setLangTag("የመካከለኛው አፍሪካ ሪፐብሊክ", "am")
+    LET ?swCountryLabel = setLangTag("Jamhuri ya Afrika ya Kati", "sw")
+    LET ?kgCountryLabel = setLangTag("Repubilika ya Afelika ya Kati", "kg")
+    LET ?sgCountryLabel = setLangTag("Repubiliki ya Central African Republic", "sg")
+    LET ?bmCountryLabel = setLangTag("Cema Afrika Fasojamana", "bm")
+    LET ?lnCountryLabel = setLangTag("Santrafríka", "ln")
+    LET ?omCountryLabel = setLangTag("Afrikaa Giddu Galeessaa", "om")
+    LET ?rwCountryLabel = setLangTag("Repubulika ya Santara Afurika", "rw")
+    LET ?soCountryLabel = setLangTag("Jamhuuriyadda Bartamaha Afrika", "so")
+    LET ?woCountryLabel = setLangTag("Réewum Diggu Afrig", "wo")
 
   LET ?frLabel = setLangTag(?region, "fr")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
   LET ?sgLabel = setLangTag(?sglabel, "sg")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
@@ -48,6 +57,8 @@ CONSTRUCT {
                               skos:prefLabel "Prefeituras da República Centro-Africana"@pt ;
                               rdfs:label "Sêse tî kömändâ-kötä tî Bêafrîka"@sg ;
                               skos:prefLabel "Sêse tî kömändâ-kötä tî Bêafrîka"@sg ;
+                              rdfs:label "Префектуры Центральноафриканской Республики"@ru ;
+                              skos:prefLabel "Префектуры Центральноафриканской Республики"@ru ;
                               rdfs:label "Préfectures de la République centrafricaine"@fr ;
                               skos:prefLabel "Préfectures de la République centrafricaine"@fr .
   
@@ -100,6 +111,7 @@ CONSTRUCT {
                   skos:prefLabel ?frLabel ;
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?ruLabel ;
                   skos:inScheme emergelModules:CFRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
@@ -108,7 +120,15 @@ CONSTRUCT {
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?amCountryLabel ;
                skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?sgCountryLabel ;
+               skos:prefLabel ?bmCountryLabel ;
+               skos:prefLabel ?lnCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:prefLabel ?rwCountryLabel ;
+               skos:prefLabel ?soCountryLabel ;
+               skos:prefLabel ?woCountryLabel ;
                skos:prefLabel ?kgCountryLabel .
   
   ?regionCodeResource a skos:Concept;
