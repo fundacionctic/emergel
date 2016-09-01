@@ -1,0 +1,143 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/CFprefectures/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/CFprefectures/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?PLATECode,?region,?enlabel,?sglabel,?ptlabel,?pop2003,?areakm2,?areami2,?capital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("CF_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("CF_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("CF_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("CF_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?swCountryLabel = setLangTag("Jamhuri ya Muungano wa Central African Republic", "sw")
+    LET ?kgCountryLabel = setLangTag("Repubiliki ya Central African Republic", "kg")
+
+  LET ?frLabel = setLangTag(?region, "fr")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?sgLabel = setLangTag(?sglabel, "sg")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+ {
+  WHEN NOT MATCHES (?PLATECode,"") DO
+  LET ?regionPLATECodeResource = resource(concat("CF_DIVISION_LEVEL_1_CARPLATE_CODE_",replace(?PLATECode,"-","_")),emergelModules)
+  }
+
+CONSTRUCT {
+  
+  emergelModules:CFRegionList a emergelModules:Country;
+                              rdfs:label "Prefectures of Central African Republic" ;
+                              skos:prefLabel "Prefectures of Central African Republic" ;
+                              rdfs:label "Prefectures of Central African Republic"@en ;
+                              skos:prefLabel "Prefectures of Central African Republic"@en ;
+                              rdfs:label "Prefeituras da República Centro-Africana"@pt ;
+                              skos:prefLabel "Prefeituras da República Centro-Africana"@pt ;
+                              rdfs:label "Sêse tî kömändâ-kötä tî Bêafrîka"@sg ;
+                              skos:prefLabel "Sêse tî kömändâ-kötä tî Bêafrîka"@sg ;
+                              rdfs:label "Préfectures de la République centrafricaine"@fr ;
+                              skos:prefLabel "Préfectures de la République centrafricaine"@fr .
+  
+  emergelModules:CFRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the prefectures of Central African Republic"@en ;
+                                   skos:prefLabel "ISO codes for the prefectures of Central African Republic"@en ;
+                                   rdfs:label "ISO codes for the prefectures of Central African Republic" ;
+                                   skos:prefLabel "ISO codes for the prefectures of Central African Republic" ;
+                                   rdfs:label "Codes ISO des préfectures de la République centrafricaine"@fr ;
+                                   skos:prefLabel "Codes ISO des préfectures de la République centrafricaine"@fr ;
+                                   rdfs:label "Códigos ISO das prefeituras da República Centro-Africana"@pt ;
+                                   skos:prefLabel "Códigos ISO das prefeituras da República Centro-Africana"@pt ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:CFRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the prefectures of Central African Republic"@en ;
+                                   skos:prefLabel "FIPS codes for the prefectures of Central African Republic"@en ;
+                                   rdfs:label "FIPS codes for the prefectures of Central African Republic" ;
+                                   skos:prefLabel "FIPS codes for the prefectures of Central African Republic" ;
+                                   rdfs:label "Codes FIPS des préfectures de la République centrafricaine"@fr ;
+                                   skos:prefLabel "Codes FIPS des préfectures de la République centrafricaine"@fr ;
+                                   rdfs:label "Códigos FIPS das prefeituras da República Centro-Africana"@pt ;
+                                   skos:prefLabel "Códigos FIPS das prefeituras da República Centro-Africana"@pt ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:CFRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the prefectures of Central African Republic" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the prefectures of Central African Republic" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the prefectures of Central African Republic"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the prefectures of Central African Republic"@en ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:CFRegionPLATECodeList a emergelModules:Country;
+                                   rdfs:label "Car plate codes for the prefectures of Central African Republic"@en ;
+                                   skos:prefLabel "Car plate codes for the prefectures of Central African Republic"@en ;
+                                   rdfs:label "Car plate codes for the prefectures of Central African Republic" ;
+                                   skos:prefLabel "Car plate codes for the prefectures of Central African Republic" ;
+                                   rdfs:label "Códigos das chapas de matrícula para prefeituras da República Centro-Africana"@pt ;
+                                   skos:prefLabel "Códigos das chapas de matrícula para prefeituras da República Centro-Africana"@pt ;
+                                   rdfs:label "Codes des plaques d'immatriculation pour voitures des préfectures de la République centrafricaine"@fr ;
+                                   skos:prefLabel "Codes des plaques d'immatriculation pour voitures des préfectures de la République centrafricaine"@fr .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?sgLabel ;
+                  skos:prefLabel ?frLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:inScheme emergelModules:CFRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?kgCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:CFRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:CFRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:CFRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionPLATECodeResource .
+
+  ?regionPLATECodeResource a skos:Concept;
+                  rdfs:label ?PLATECode ;
+                  skos:prefLabel ?PLATECode ; 
+                  skos:inScheme emergelModules:CFRegionPLATECodeList;
+                  emergel:codeOf ?regionResource .
+}
