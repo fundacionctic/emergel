@@ -1,0 +1,95 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/UGregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/UGregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+WHEN not matches(?rowId,"") DO
+    MATCH [?ISOCode,?regionCode,?region,?frlabel,?ptlabel,?rulabel,?swlabel,?zhlabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("UG_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("UG_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?swCountryLabel = setLangTag("Uganda", "sw")
+    LET ?swaltCountryLabel = setLangTag("Jamhuri ya Uganda", "sw")
+    LET ?kgCountryLabel = setLangTag("Uganda", "kg")
+    LET ?amCountryLabel = setLangTag("ዩጋንዳ", "am")
+    LET ?woCountryLabel = setLangTag("Ugandaa", "wo")
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
+  LET ?swLabel = setLangTag(?swlabel, "sw")
+  LET ?zhLabel = setLangTag(?zhlabel, "zh")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:UGRegionList a emergelModules:Country;
+                              rdfs:label "Regions of Uganda" ;
+                              skos:prefLabel "Regions of Uganda" ;
+                              rdfs:label "Regions of Uganda"@en ;
+                              skos:prefLabel "Regions of Uganda"@en ;
+                              rdfs:label "Regiões da Uganda"@pt ;
+                              skos:prefLabel "Regiões da Uganda"@pt ;
+                              rdfs:label "Области Уганды"@ru ;
+                              skos:prefLabel "Области Уганды"@ru ;
+                              rdfs:label "Mikoa ya Uganda"@sw ;
+                              skos:prefLabel "Mikoa ya Uganda"@sw ;
+                              rdfs:label "烏干達行政區劃"@zh ;
+                              skos:prefLabel "烏干達行政區劃"@zh ;
+                              rdfs:label "Régions du Ouganda"@fr ;
+                              skos:prefLabel "Régions du Ouganda"@fr .
+  
+  emergelModules:UGRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the regions of Uganda"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Uganda"@en ;
+                                   rdfs:label "ISO codes for the regions of Uganda" ;
+                                   skos:prefLabel "ISO codes for the regions of Uganda" ;
+                                   rdfs:label "Codes ISO des régions du Ouganda"@fr ;
+                                   skos:prefLabel "Codes ISO des régions du Ouganda"@fr ;
+                                   rdfs:label "Códigos ISO das regiões de Uganda"@pt ;
+                                   skos:prefLabel "Códigos ISO das regiões de Uganda"@pt ;
+                                   dct:publisher ?ISOPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?swLabel ;
+                  skos:prefLabel ?zhLabel ;
+                  skos:inScheme emergelModules:UGRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:altLabel ?swaltCountryLabel ;
+               skos:prefLabel ?woCountryLabel ;
+               skos:prefLabel ?kgCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:UGRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
