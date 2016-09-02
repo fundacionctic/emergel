@@ -16,7 +16,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?regionResource = resource(concat("GN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?provinceResource = resource(concat("GN_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
-  LET ?provinceCodeResource = resource(concat("GN_DIVISION_LEVEL_2_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("GN_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceFIPSCodeResource = resource(concat("GN_DIVISION_LEVEL_2_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?provinceHASCCodeResource = resource(concat("GN_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
 
