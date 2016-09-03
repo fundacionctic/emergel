@@ -1,0 +1,95 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/MWregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/MWregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+WHEN not matches(?rowId,"") DO
+    MATCH [?ISOCode,?regionCode,?region,?frlabel,?ptlabel,?rulabel,?nylabel,?zhlabel,?pop1945,?pop1966,?pop1977,?pop1987,?pop1998,?pop2008,?areakm2,?capital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("MW_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("MW_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?swCountryLabel = setLangTag("Malawi", "sw")
+    LET ?swaltCountryLabel = setLangTag("Jamhuri ya Malawi", "sw")
+    LET ?kgCountryLabel = setLangTag("Malawi", "kg")
+    LET ?amCountryLabel = setLangTag("ማላዊ", "am")
+    LET ?woCountryLabel = setLangTag("Malawi", "wo")
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
+  LET ?nyLabel = setLangTag(?nylabel, "ny")
+  LET ?zhLabel = setLangTag(?zhlabel, "zh")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:MWRegionList a emergelModules:Country;
+                              rdfs:label "Regions of Malawi" ;
+                              skos:prefLabel "Regions of Malawi" ;
+                              rdfs:label "Regions of Malawi"@en ;
+                              skos:prefLabel "Regions of Malawi"@en ;
+                              rdfs:label "Regiões da Malawi"@pt ;
+                              skos:prefLabel "Regiões da Malawi"@pt ;
+                              rdfs:label "Регионы Малави"@ru ;
+                              skos:prefLabel "Регионы Малави"@ru ;
+                              rdfs:label "Maboma a Malawi"@ny ;
+                              skos:prefLabel "Maboma a Malawi"@ny ;
+                              rdfs:label "马拉维地区"@zh ;
+                              skos:prefLabel "马拉维地区"@zh ;
+                              rdfs:label "Régions du Malawi"@fr ;
+                              skos:prefLabel "Régions du Malawi"@fr .
+  
+  emergelModules:MWRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the regions of Malawi"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Malawi"@en ;
+                                   rdfs:label "ISO codes for the regions of Malawi" ;
+                                   skos:prefLabel "ISO codes for the regions of Malawi" ;
+                                   rdfs:label "Codes ISO des régions du Malawi"@fr ;
+                                   skos:prefLabel "Codes ISO des régions du Malawi"@fr ;
+                                   rdfs:label "Códigos ISO das regiões de Malawi"@pt ;
+                                   skos:prefLabel "Códigos ISO das regiões de Malawi"@pt ;
+                                   dct:publisher ?ISOPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?nyLabel ;
+                  skos:prefLabel ?zhLabel ;
+                  skos:inScheme emergelModules:MWRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:altLabel ?swaltCountryLabel ;
+               skos:prefLabel ?woCountryLabel ;
+               skos:prefLabel ?kgCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:MWRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+}
