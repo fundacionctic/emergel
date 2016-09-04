@@ -1,0 +1,117 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/MWdistricts/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/MWdistricts/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?provinceCode,?HASCCode,?FIPSCode,?province,?frlabel,?ptlabel,?nylabel,?pop2008,?areakm2,?areami2,?capital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("MW_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?provinceResource = resource(concat("MW_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("MW_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceFIPSCodeResource = resource(concat("MW_DIVISION_LEVEL_2_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?provinceHASCCodeResource = resource(concat("MW_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+
+  LET ?enLabel = setLangTag(?province, "en")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?nyLabel = setLangTag(?nylabel, "ny")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:MWProvinceList a emergelModules:Country;
+                              rdfs:label "Districts of Malawi" ;
+                              skos:prefLabel "Districts of Malawi" ;
+                              rdfs:label "Districts of Malawi"@en ;
+                              skos:prefLabel "Districts of Malawi"@en ;
+                              rdfs:label "Distritos da Malawi"@pt ;
+                              skos:prefLabel "Distritos da Malawi"@pt ;
+                              rdfs:label "Mzinda a Malaŵi"@ny ;
+                              skos:prefLabel "Mzinda a Malaŵi"@ny ;
+                              rdfs:label "Wilaya za Malawi"@sw ;
+                              skos:prefLabel "Wilaya za Malawi"@sw ;
+                              rdfs:label "Districts du Malawi"@fr ;
+                              skos:prefLabel "Districts du Malawi"@fr .
+  
+  emergelModules:MWProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the districts of Malawi"@en ;
+                                   skos:prefLabel "ISO codes for the districts of Malawi"@en ;
+                                   rdfs:label "ISO codes for the districts of Malawi" ;
+                                   skos:prefLabel "ISO codes for the districts of Malawi" ;
+                                   rdfs:label "Codes ISO des districts du Malawi"@fr ;
+                                   skos:prefLabel "Codes ISO des districts du Malawi"@fr ;
+                                   rdfs:label "Códigos ISO dos distritos da Malawi"@pt ;
+                                   skos:prefLabel "Códigos ISO dos distritos da Malawi"@pt ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:MWProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the districts of Malawi"@en ;
+                                   skos:prefLabel "FIPS codes for the districts of Malawi"@en ;
+                                   rdfs:label "FIPS codes for the districts of Malawi" ;
+                                   skos:prefLabel "FIPS codes for the districts of Malawi" ;
+                                   rdfs:label "Codes FIPS des districts du Malawi"@fr ;
+                                   skos:prefLabel "Codes FIPS des districts du Malawi"@fr ;
+                                   rdfs:label "Códigos FIPS dos distritos da Malawi"@pt ;
+                                   skos:prefLabel "Códigos FIPS dos distritos da Malawi"@pt ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:MWProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Malawi" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Malawi" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Malawi"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Malawi"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des districts de la Malawi"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des districts de la Malawi"@fr ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) dos distritos da Malawi"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) dos distritos da Malawi"@pt ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?nyLabel ;
+                  skos:inScheme emergelModules:MWProvinceList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?provinceFIPSCodeResource ;
+                  emergel:hasCode ?provinceHASCCodeResource ;
+                  skos:notation ?provinceCode ;
+                  skos:broader ?regionResource .
+
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:MWProvinceISOCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:MWProvinceFIPSCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:MWProvinceHASCCodeList;
+                  emergel:codeOf ?provinceResource .
+}
