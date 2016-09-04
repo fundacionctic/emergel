@@ -25,6 +25,8 @@ WHEN not matches(?rowId,"") DO
     LET ?amCountryLabel = setLangTag("ማላዊ", "am")
     LET ?woCountryLabel = setLangTag("Malawi", "wo")
     LET ?nyCountryLabel = setLangTag("Malaŵi", "ny")
+    LET ?enaltCountryLabel = setLangTag("Nyasaland", "en")
+    LET ?ptaltCountryLabel = setLangTag("Niassalândia", "pt")
     LET ?nyaltCountryLabel = setLangTag("Dziko la Malaŵi", "ny")
 
   LET ?enLabel = setLangTag(?region, "en")
@@ -88,7 +90,9 @@ CONSTRUCT {
                skos:altLabel ?swaltCountryLabel ;
                skos:prefLabel ?woCountryLabel ;
                skos:prefLabel ?nyCountryLabel ;
-               skos:prefLabel ?nyaltCountryLabel ;
+               skos:altLabel ?nyaltCountryLabel ;
+               skos:altLabel ?enaltCountryLabel ;
+               skos:altLabel ?ptaltCountryLabel ;
                skos:prefLabel ?kgCountryLabel .
   
   ?regionCodeResource a skos:Concept;
