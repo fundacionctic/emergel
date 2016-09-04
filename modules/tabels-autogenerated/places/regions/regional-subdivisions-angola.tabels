@@ -12,15 +12,17 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?kglabel,?enlabel,?fralt,?ptalt,?kgalt1,?kgalt2,?kgalt3,?ru,?zh,?INEAOCode,?ptalt1,?ptalt2,?capital,?capitalCode,?area,?pop2014] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?HASCCode,?FIPSCode,?kglabel,?enlabel,?fralt,?ptalt,?kgalt1,?kgalt2,?kgalt3,?ru,?zh,?INEAOCode,?ptalt1,?ptalt2,?capital,?capitalCode,?area,?pop2014] IN horizontal 
     
   LET ?regionResource = resource(concat("AO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("AO_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("AO_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?regionINEAOCodeResource = resource(concat("AO_DIVISION_LEVEL_1_INE_CODE_",replace(?INEAOCode,"-","_")),emergelModules)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?INEAOPublisher = resource("STANDARDIZATION_ORGANIZATION_INEAO",emergelModules)
   LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
@@ -106,6 +108,17 @@ CONSTRUCT {
                                    skos:prefLabel "Codes INE (Instituto Nacional de Estatística de Angola) des provinces d'Angola"@fr ;
                                    dct:publisher ?INEAOPublisher .
 
+  emergelModules:AOSectorHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Angola" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Angola" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Angola"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Angola"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des provinces d'Angola"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des provinces d'Angola"@fr ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) das províncias de Angola"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) das províncias de Angola"@pt ;
+                                   dct:publisher ?HASCPublisher .
+
   emergelModules:AOPlacesLOCODEList a emergelModules:Country;
                                    rdfs:label "UN/LOCODEs for places in Angola"@en ;
                                    skos:prefLabel "UN/LOCODEs for places in Angola"@en ;
@@ -140,6 +153,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:AORegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   emergel:hasCode ?regionINEAOCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
@@ -157,6 +171,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:AORegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:AORegionHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionINEAOCodeResource a skos:Concept;

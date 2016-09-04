@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?hasc,?region,?esaltlabel,?esaltlabel1,?esaltlabel2,?esaltlabel3,?enlabel,?enaltlabel,?enaltlabel1,?esnote,?ennote] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?HASCCode,?region,?esaltlabel,?esaltlabel1,?esaltlabel2,?esaltlabel3,?enlabel,?enaltlabel,?enaltlabel1,?esnote,?ennote] IN horizontal 
     
   LET ?regionResource = resource(concat("NI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("NI_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("NI_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("NI_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
   LET ?enLabel = setLangTag(?enlabel, "en")
@@ -26,6 +27,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?esnoteLabel = setLangTag(?esnote,"es")
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
 {
   WHEN not matches(?esaltlabel1, "es") do
@@ -78,6 +80,17 @@ CONSTRUCT {
                                    rdfs:label "Nicaragua īxeliuhca - FIPS"@nah ;
                                    skos:prefLabel "Nicaragua īxeliuhca - FIPS"@nah ;
                                    dct:publisher ?FIPSPublisher .
+
+  emergelModules:NIDepartmentsHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the departments of Nicaragua" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the departments of Nicaragua" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the departments of Nicaragua"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the departments of Nicaragua"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des départements de Nicaragua"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des départements de Nicaragua"@fr ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) dos departamentos de Nicaragua"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) dos departamentos de Nicaragua"@pt ;
+                                   dct:publisher ?HASCPublisher .
 }
 
 CONSTRUCT {
@@ -92,6 +105,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:NIDepartmentsList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
@@ -107,6 +121,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:NIDepartmentsFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:NIDepartmentsHASCCodeList;
                   emergel:codeOf ?regionResource .
 }
 
