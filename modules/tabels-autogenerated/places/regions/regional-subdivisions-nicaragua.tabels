@@ -30,16 +30,16 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
 {
-  WHEN not matches(?esaltlabel1, "es") do
+  WHEN not matches(?esaltlabel1, "") do
   LET ?esalt1Label = setLangTag(?esaltlabel1, "es")
   ;
-  WHEN not matches(?esaltlabel2, "es") do
+  WHEN not matches(?esaltlabel2, "") do
   LET ?esalt2Label = setLangTag(?esaltlabel2, "es")
   ;
-  WHEN not matches(?esaltlabel3, "es") do
+  WHEN not matches(?esaltlabel3, "") do
   LET ?esalt3Label = setLangTag(?esaltlabel3, "es")
   ;
-  WHEN not matches(?enaltlabel1, "en") do
+  WHEN not matches(?enaltlabel1, "") do
   LET ?enalt1Label = setLangTag(?enaltlabel1, "en")
 }
 
