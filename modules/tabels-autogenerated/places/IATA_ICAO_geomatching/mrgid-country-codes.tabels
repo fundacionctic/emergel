@@ -1,0 +1,43 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/MRGcountries/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/MRGcountries/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+  MATCH [?MRGID,?enlabel,?ISOCode,?MRGURL] IN horizontal 
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?MRGIDResource = resource(concat("MARINE_REGIONS_GAZETTEER_ID_",?MRGID),emergelModules)
+  LET ?MRGURLResource = is-resource(?MRGURL)
+
+
+CONSTRUCT {
+  emergelModules:MRGCountryCodeList a emergelModules:Country ;
+                                       skos:prefLabel "MRG (Marine Regions Gazetteer) codes for countries" ;
+                                       rdfs:label "MRG (Marine Regions Gazetteer) codes for countries" ;
+                                       skos:prefLabel "MRG (Marine Regions Gazetteer) codes for countries"@en ;
+                                       rdfs:label "MRG (Marine Regions Gazetteer) codes for countries"@en ;
+                                       skos:prefLabel "Codes MRG (Marine Regions Gazetteer) pour pays"@fr ;
+                                       rdfs:label "Codes MRG (Marine Regions Gazetteer) pour pays"@fr ;
+                                       skos:prefLabel "Codis MRG (Marine Regions Gazetteer) per a països"@ca ;
+                                       rdfs:label "Codis MRG (Marine Regions Gazetteer) per a països"@ca ;
+                                       skos:prefLabel "Códigos MRG (Marine Regions Gazetteer) para países"@pt ;
+                                       rdfs:label "Códigos MRG (Marine Regions Gazetteer) para países"@pt .  
+}
+
+CONSTRUCT {
+  ?ISOResource emergel:hasCode ?MRGIDResource .
+  ?MRGIDResource a skos:Concept ;
+                 emergel:codeOf ?ISOResource ;
+                 skos:inScheme emergelModules:MRGCountryCodeList ;
+                 rdfs:seeAlso ?MRGURLResource ;
+                 rdfs:label ?MRGID ;
+                 skos:prefLabel ?MRGID .
+}
