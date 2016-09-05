@@ -1,0 +1,133 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/ZMprovinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/ZMprovinces/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?frlabel,?swlabel,?ptlabel,?arlabel,?rulabel,?pop2010,?areakm2,?areami2,?capital,?formername] IN horizontal 
+    
+  LET ?regionResource = resource(concat("ZM_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("ZM_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("ZM_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("ZM_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?swCountryLabel = setLangTag("Zambia", "sw")
+    LET ?kgCountryLabel = setLangTag("Nizeria", "kg")
+    LET ?amCountryLabel = setLangTag("ዛምቢያ", "am")
+    LET ?lnCountryLabel = setLangTag("Zambia", "ln")
+    LET ?omCountryLabel = setLangTag("Zaambiyaa", "om")
+    LET ?woCountryLabel = setLangTag("Saambi", "wo")
+    LET ?igCountryLabel = setLangTag("Zambia", "ig")
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?swLabel = setLangTag(?swlabel, "sw")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+
+CONSTRUCT {
+  
+  emergelModules:ZMRegionList a emergelModules:Country;
+                              rdfs:label "Provinces of Zambia" ;
+                              skos:prefLabel "Provinces of Zambia" ;
+                              rdfs:label "Provinces of Zambia"@en ;
+                              skos:prefLabel "Provinces of Zambia"@en ;
+                              rdfs:label "التقسيم الإداري في زامبيا"@ar ;
+                              skos:prefLabel "التقسيم الإداري في زامبيا"@ar ;
+                              rdfs:label "Mikoa ya Zambia"@sw ;
+                              skos:prefLabel "Mikoa ya Zambia"@sw ;
+                              rdfs:label "Провинций Замбии"@ru ;
+                              skos:prefLabel "Провинций Замбии"@ru ;
+                              rdfs:label "Províncias de Zâmbia"@pt ;
+                              skos:prefLabel "Províncias de Zâmbia"@pt ;
+                              rdfs:label "Provinces de la Zambie"@fr ;
+                              skos:prefLabel "Provinces de la Zambie"@fr .
+  
+  emergelModules:ZMRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of Zambia"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Zambia"@en ;
+                                   rdfs:label "ISO codes for the provinces of Zambia" ;
+                                   skos:prefLabel "ISO codes for the provinces of Zambia" ;
+                                   rdfs:label "Codes ISO des provinces de la Zambie"@fr ;
+                                   skos:prefLabel "Codes ISO des provinces de la Zambie"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:ZMRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of Zambia"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Zambia"@en ;
+                                   rdfs:label "FIPS codes for the provinces of Zambia" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Zambia" ;
+                                   rdfs:label "Codes FIPS des provinces de la Zambie"@fr ;
+                                   skos:prefLabel "Codes FIPS des provinces de la Zambie"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:ZMRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Zambia" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Zambia" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Zambia"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Zambia"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des provinces du Zambie"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des provinces du Zambie"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?swLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:inScheme emergelModules:ZMRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?igCountryLabel ;
+               skos:prefLabel ?woCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:prefLabel ?lnCountryLabel ;
+               skos:prefLabel ?kgCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:ZMRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:ZMRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:ZMRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
