@@ -1,0 +1,145 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/SCprovinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/SCprovinces/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?frlabel,?arlabel,?arlatlabel,?pop2010,?pop2002,?areakm2,?areami2] IN horizontal 
+    
+  LET ?regionResource = resource(concat("SC_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("SC_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("SC_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("SC_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?amCountryLabel = setLangTag("ሲሸልስ", "am")
+    LET ?swCountryLabel = setLangTag("Shelisheli", "sw")
+    LET ?swaltCountryLabel = setLangTag("Jamhuri ya Shelisheli", "sw")
+    LET ?kgCountryLabel = setLangTag("Seychell", "kg")
+    LET ?lnCountryLabel = setLangTag("Seyshel", "ln")
+    LET ?mgCountryLabel = setLangTag("Seychelles", "mg")
+    LET ?woCountryLabel = setLangTag("Seysel", "wo")
+    LET ?crsCountryLabel = setLangTag("Repiblik Sesel", "crs")
+
+    LET ?zuCountryLabel = setLangTag("IsiSeyisheli", "zu")
+    LET ?igCountryLabel = setLangTag("Seychelles", "ig")
+    LET ?snCountryLabel = setLangTag("Seychelles", "sn")
+    LET ?bmCountryLabel = setLangTag("Seshel", "bm")
+    LET ?bmaltCountryLabel = setLangTag("Seshel ka Fasojamana", "bm")
+    LET ?omCountryLabel = setLangTag("Siishelsi", "om")
+    LET ?soCountryLabel = setLangTag("Siishilis", "so")
+    LET ?stCountryLabel = setLangTag("Seychelles", "st")
+    LET ?nsoCountryLabel = setLangTag("Seychelles", "nso")
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?arlatLabel = setLangTag(?arlatlabel, "ar-Latn")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:SCRegionList a emergelModules:Country;
+                              rdfs:label "Districts of Seychelles" ;
+                              skos:prefLabel "Districts of Seychelles" ;
+                              rdfs:label "ḍwạḥy sysẖl"@ar-Latn ;
+                              skos:prefLabel "ḍwạḥy sysẖl"@ar-Latn ;
+                              rdfs:label "Districts of Seychelles"@en ;
+                              skos:prefLabel "Districts of Seychelles"@en ;
+                              rdfs:label "ضواحي سيشل"@ar ;
+                              skos:prefLabel "ضواحي سيشل"@ar ;
+                              rdfs:label "Districts des Seychelles"@fr ;
+                              skos:prefLabel "Districts des Seychelles"@fr .
+  
+  emergelModules:SCRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the districts of Seychelles"@en ;
+                                   skos:prefLabel "ISO codes for the districts of Seychelles"@en ;
+                                   rdfs:label "ISO codes for the districts of Seychelles" ;
+                                   skos:prefLabel "ISO codes for the districts of Seychelles" ;
+                                   rdfs:label "Codes ISO des districts des Seychelles"@fr ;
+                                   skos:prefLabel "Codes ISO des districts des Seychelles"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:SCRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the districts of Seychelles"@en ;
+                                   skos:prefLabel "FIPS codes for the districts of Seychelles"@en ;
+                                   rdfs:label "FIPS codes for the districts of Seychelles" ;
+                                   skos:prefLabel "FIPS codes for the districts of Seychelles" ;
+                                   rdfs:label "Codes FIPS des districts des Seychelles"@fr ;
+                                   skos:prefLabel "Codes FIPS des districts des Seychelles"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:SCRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Seychelles" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Seychelles" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Seychelles"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Seychelles"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des districts des Seychelles"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des districts des Seychelles"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?arlatLabel ;
+                  skos:inScheme emergelModules:SCRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:altLabel ?swaltCountryLabel ;
+               skos:prefLabel ?lnCountryLabel ;
+               skos:prefLabel ?mgCountryLabel ;
+               skos:prefLabel ?crsCountryLabel ;
+               skos:prefLabel ?woCountryLabel ;
+               skos:prefLabel ?zuCountryLabel ;
+               skos:prefLabel ?igCountryLabel ;
+               skos:prefLabel ?snCountryLabel ;
+               skos:prefLabel ?bmCountryLabel ;
+               skos:altLabel ?bmaltCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:prefLabel ?soCountryLabel ;
+               skos:prefLabel ?stCountryLabel ;
+               skos:prefLabel ?nsoCountryLabel ;
+               skos:prefLabel ?kgCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:SCRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:SCRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:SCRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
