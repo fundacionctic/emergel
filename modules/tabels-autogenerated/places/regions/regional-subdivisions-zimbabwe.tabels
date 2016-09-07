@@ -1,5 +1,5 @@
-PREFIX project: <http://idi.fundacionctic.org/tabels/project/ZMprovinces/>
-PREFIX my: <http://idi.fundacionctic.org/tabels/project/ZMprovinces/resource/>
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/ZWprovinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/ZWprovinces/resource/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
@@ -14,10 +14,10 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?frlabel,?ptlabel,?snlabel,?arlabel,?arlatlabel,?rulabel,?zhlabel,?pop2012,?areakm2,?areami2,?capital,?enaltlabel,?fraltlabel,?ptaltlabel] IN horizontal 
     
-  LET ?regionResource = resource(concat("ZM_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("ZM_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionFIPSCodeResource = resource(concat("ZM_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
-  LET ?regionHASCCodeResource = resource(concat("ZM_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("ZW_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("ZW_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("ZW_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("ZW_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
         /*name of the country in local languages*/
     LET ?swCountryLabel = setLangTag("Zimbabwe", "sw")
@@ -58,7 +58,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 CONSTRUCT {
   
-  emergelModules:ZMRegionList a emergelModules:Country;
+  emergelModules:ZWRegionList a emergelModules:Country;
                               rdfs:label "Provinces of Zimbabwe" ;
                               skos:prefLabel "Provinces of Zimbabwe" ;
                               rdfs:label "Provinces of Zimbabwe"@en ;
@@ -83,7 +83,7 @@ CONSTRUCT {
                               skos:prefLabel "Provinces de Zimbabwe"@fr ;
                               skos:altLabel "Provinces de Zimbabwé"@fr .
   
-  emergelModules:ZMRegionISOCodeList a emergelModules:Country;
+  emergelModules:ZWRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Zimbabwe"@en ;
                                    skos:prefLabel "ISO codes for the provinces of Zimbabwe"@en ;
                                    rdfs:label "ISO codes for the provinces of Zimbabwe" ;
@@ -92,7 +92,7 @@ CONSTRUCT {
                                    skos:prefLabel "Codes ISO des provinces de Zimbabwe"@fr ;
                                    dct:publisher ?ISOPublisher .
 
-  emergelModules:ZMRegionFIPSCodeList a emergelModules:Country;
+  emergelModules:ZWRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the provinces of Zimbabwe"@en ;
                                    skos:prefLabel "FIPS codes for the provinces of Zimbabwe"@en ;
                                    rdfs:label "FIPS codes for the provinces of Zimbabwe" ;
@@ -101,7 +101,7 @@ CONSTRUCT {
                                    skos:prefLabel "Codes FIPS des provinces de Zimbabwe"@fr ;
                                    dct:publisher ?FIPSPublisher .
 
-  emergelModules:ZMRegionHASCCodeList a emergelModules:Country;
+  emergelModules:ZWRegionHASCCodeList a emergelModules:Country;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Zimbabwe" ;
                                    skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Zimbabwe" ;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Zimbabwe"@en ;
@@ -124,7 +124,7 @@ CONSTRUCT {
                   skos:prefLabel ?zhLabel ;
                   skos:prefLabel ?arLabel ;
                   skos:prefLabel ?arlatLabel ;
-                  skos:inScheme emergelModules:ZMRegionList;
+                  skos:inScheme emergelModules:ZWRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
                   emergel:hasCode ?regionHASCCodeResource ;
@@ -147,19 +147,19 @@ CONSTRUCT {
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
-                  skos:inScheme emergelModules:ZMRegionISOCodeList;
+                  skos:inScheme emergelModules:ZWRegionISOCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionFIPSCodeResource a skos:Concept;
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
-                  skos:inScheme emergelModules:ZMRegionFIPSCodeList;
+                  skos:inScheme emergelModules:ZWRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionHASCCodeResource a skos:Concept;
                   rdfs:label ?HASCCode ;
                   skos:prefLabel ?HASCCode ; 
-                  skos:inScheme emergelModules:ZMRegionHASCCodeList;
+                  skos:inScheme emergelModules:ZWRegionHASCCodeList;
                   emergel:codeOf ?regionResource .
 }
 
