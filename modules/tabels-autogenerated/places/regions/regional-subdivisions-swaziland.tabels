@@ -24,6 +24,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
         /*name of the country in local languages*/
     LET ?swCountryLabel = setLangTag("Uswazi", "sw")
     LET ?kgCountryLabel = setLangTag("Swati", "kg")
+    LET ?sgCountryLabel = setLangTag("Swäzïlânde", "sg")
     LET ?rwCountryLabel = setLangTag("Swazilande", "rw")
     LET ?amCountryLabel = setLangTag("ስዋዚላንድ", "am")
     LET ?lnCountryLabel = setLangTag("Swaziland", "ln")
@@ -31,7 +32,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?igCountryLabel = setLangTag("Swaziland", "ig")
     LET ?lgCountryLabel = setLangTag("Swaziland", "lg")
     LET ?zuCountryLabel = setLangTag("ISwazilandi", "zu")
-
     LET ?soCountryLabel = setLangTag("Swasiland", "so")
     LET ?ssCountryLabel = setLangTag("Umbuso weSwatini", "ss")
     LET ?stCountryLabel = setLangTag("Swatsing", "st")
@@ -84,8 +84,8 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the regions of Swaziland"@en ;
                                    rdfs:label "ISO codes for the regions of Swaziland" ;
                                    skos:prefLabel "ISO codes for the regions of Swaziland" ;
-                                   rdfs:label "Codes ISO des régions du Swaziland"@fr ;
-                                   skos:prefLabel "Codes ISO des régions du Swaziland"@fr ;
+                                   rdfs:label "Codes ISO des districts du Swaziland"@fr ;
+                                   skos:prefLabel "Codes ISO des districts du Swaziland"@fr ;
                                    dct:publisher ?ISOPublisher .
 
   emergelModules:SZRegionFIPSCodeList a emergelModules:Country;
@@ -93,8 +93,8 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the regions of Swaziland"@en ;
                                    rdfs:label "FIPS codes for the regions of Swaziland" ;
                                    skos:prefLabel "FIPS codes for the regions of Swaziland" ;
-                                   rdfs:label "Codes FIPS des régions du Swaziland"@fr ;
-                                   skos:prefLabel "Codes FIPS des régions du Swaziland"@fr ;
+                                   rdfs:label "Codes FIPS des districts du Swaziland"@fr ;
+                                   skos:prefLabel "Codes FIPS des districts du Swaziland"@fr ;
                                    dct:publisher ?FIPSPublisher .
 
   emergelModules:SZRegionPCCodeList a emergelModules:Country;
@@ -102,16 +102,16 @@ CONSTRUCT {
                                    skos:prefLabel "Postal codes prefixes for the regions of Swaziland"@en ;
                                    rdfs:label "Postal codes prefixes for the regions of Swaziland" ;
                                    skos:prefLabel "Postal codes prefixes for the regions of Swaziland" ;
-                                   rdfs:label "Codes postaux des régions du Swaziland"@fr ;
-                                   skos:prefLabel "Codes postaux des régions du Swaziland"@fr .
+                                   rdfs:label "Codes postaux des districts du Swaziland"@fr ;
+                                   skos:prefLabel "Codes postaux des districts du Swaziland"@fr .
 
   emergelModules:SZRegionPHPRCodeList a emergelModules:Country;
                                    rdfs:label "Telephone codes prefixes for the regions of Swaziland"@en ;
                                    skos:prefLabel "Telephone codes prefixes for the regions of Swaziland"@en ;
                                    rdfs:label "Telephone codes prefixes for the regions of Swaziland" ;
                                    skos:prefLabel "Telephone codes prefixes for the regions of Swaziland" ;
-                                   rdfs:label "Indicatifs téléphoniques des régions du Swaziland"@fr ;
-                                   skos:prefLabel "Indicatifs téléphoniques des régions du Swaziland"@fr .
+                                   rdfs:label "Indicatifs téléphoniques des districts du Swaziland"@fr ;
+                                   skos:prefLabel "Indicatifs téléphoniques des districts du Swaziland"@fr .
 
   emergelModules:SZRegionHASCCodeList a emergelModules:Country;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Swaziland" ;
@@ -148,6 +148,7 @@ CONSTRUCT {
   
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?sgCountryLabel ;
                skos:prefLabel ?amCountryLabel ;
                skos:prefLabel ?igCountryLabel ;
                skos:prefLabel ?rwCountryLabel ;
