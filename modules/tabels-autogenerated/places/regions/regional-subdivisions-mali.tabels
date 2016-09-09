@@ -13,7 +13,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
 WHEN not matches(?rowId,"") DO
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?fraltlabel,?enlabel,?bmlabel,?ptnote,?pop2014,?areakm2] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?fraltlabel,?enlabel,?bmlabel,?arlabel,?arlatlabel,?pop2009,?areakm2,?areami2] IN horizontal 
     
   LET ?regionResource = resource(concat("ML_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("ML_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -37,6 +37,8 @@ WHEN not matches(?rowId,"") DO
   LET ?frLabel = setLangTag(?region, "fr")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?bmLabel = setLangTag(?bmlabel, "bm")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?arlatLabel = setLangTag(?arlatlabel, "ar-Latn")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
@@ -55,6 +57,10 @@ CONSTRUCT {
                               skos:prefLabel "Regions of Mali"@en ;
                               rdfs:label "Mali ka dugu"@bm ;
                               skos:prefLabel "Mali ka dugu"@bm ;
+                              rdfs:label "مناطق مالي"@ar ;
+                              skos:prefLabel "مناطق مالي"@ar ;
+                              rdfs:label "mnạṭq mạly"@ar-Latn ;
+                              skos:prefLabel "mnạṭq mạly"@ar-Latn ;
                               rdfs:label "Régions du Mali"@fr ;
                               skos:prefLabel "Régions du Mali"@fr .
   
@@ -94,6 +100,8 @@ CONSTRUCT {
                   skos:prefLabel ?frLabel ; 
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?bmLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?arlatLabel ;
                   skos:inScheme emergelModules:MLRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
