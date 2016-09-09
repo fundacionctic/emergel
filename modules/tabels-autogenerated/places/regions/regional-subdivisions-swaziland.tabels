@@ -1,0 +1,194 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/SZregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/SZregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?PCCode,?PHPRCode,?region,?enaltlabel,?frlabel,?ptlabel,?arlabel,?arlatlabel,?rulabel,?zhlabel,?sslabel,?pop2007,?areakm2,?areami2,?capital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("SZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("SZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("SZ_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("SZ_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?regionPCCodeResource = resource(concat("SZ_DIVISION_LEVEL_1_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules)
+  LET ?regionPHPRCodeResource = resource(concat("SZ_DIVISION_LEVEL_1_PHPREFIX_CODE_",replace(?PHPRCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?swCountryLabel = setLangTag("Uswazi", "sw")
+    LET ?kgCountryLabel = setLangTag("Swati", "kg")
+    LET ?rwCountryLabel = setLangTag("Swazilande", "rw")
+    LET ?amCountryLabel = setLangTag("ስዋዚላንድ", "am")
+    LET ?lnCountryLabel = setLangTag("Swaziland", "ln")
+    LET ?omCountryLabel = setLangTag("Siwaziilaandi", "om")
+    LET ?igCountryLabel = setLangTag("Swaziland", "ig")
+    LET ?lgCountryLabel = setLangTag("Swaziland", "lg")
+    LET ?zuCountryLabel = setLangTag("ISwazilandi", "zu")
+
+    LET ?soCountryLabel = setLangTag("Swasiland", "so")
+    LET ?ssCountryLabel = setLangTag("Umbuso weSwatini", "ss")
+    LET ?stCountryLabel = setLangTag("Swatsing", "st")
+    LET ?woCountryLabel = setLangTag("Suwaasilaand", "wo")
+    LET ?nsoCountryLabel = setLangTag("ISwazilandi", "nso")
+
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?enaltLabel = setLangTag(?enaltlabel, "en")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?arlatLabel = setLangTag(?arlatlabel, "ar-Latn")
+  LET ?zhLabel = setLangTag(?zhlabel, "zh")
+  LET ?ssLabel = setLangTag(?sslabel, "ss")
+
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+
+CONSTRUCT {
+  
+  emergelModules:SZRegionList a emergelModules:Country;
+                              rdfs:label "Regions of Swaziland" ;
+                              skos:prefLabel "Regions of Swaziland" ;
+                              rdfs:label "Regions of Swaziland"@en ;
+                              skos:prefLabel "Regions of Swaziland"@en ;
+                              skos:altLabel "Districts of Swaziland"@en ;
+                              rdfs:label "Regiões de Suazilândia"@pt ;
+                              skos:prefLabel "Regiões de Suazilândia"@pt ;
+                              rdfs:label "مقاطعات سوازيلاند"@ar ;
+                              skos:prefLabel "مقاطعات سوازيلاند"@ar ;
+                              rdfs:label "mqạṭʿạt swạzylạnd"@ar-Latn ;
+                              skos:prefLabel "mqạṭʿạt swạzylạnd"@ar-Latn ;
+                              rdfs:label "Tifundza teSwatini"@ss ;
+                              skos:prefLabel "Tifundza teSwatini"@ss ;
+                              rdfs:label "Административное деление Свазиленда: округа"@ru ;
+                              skos:prefLabel "Административное деление Свазиленда: округа"@ru ;
+                              rdfs:label "史瓦濟蘭行政區劃"@zh ;
+                              skos:prefLabel "史瓦濟蘭行政區劃"@zh ;
+                              rdfs:label "Régions du Swaziland"@fr ;
+                              skos:prefLabel "Régions du Swaziland"@fr ;
+                              skos:altLabel "Districts du Swaziland"@fr .
+  
+  emergelModules:SZRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the regions of Swaziland"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Swaziland"@en ;
+                                   rdfs:label "ISO codes for the regions of Swaziland" ;
+                                   skos:prefLabel "ISO codes for the regions of Swaziland" ;
+                                   rdfs:label "Codes ISO des régions du Swaziland"@fr ;
+                                   skos:prefLabel "Codes ISO des régions du Swaziland"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:SZRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Swaziland"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Swaziland"@en ;
+                                   rdfs:label "FIPS codes for the regions of Swaziland" ;
+                                   skos:prefLabel "FIPS codes for the regions of Swaziland" ;
+                                   rdfs:label "Codes FIPS des régions du Swaziland"@fr ;
+                                   skos:prefLabel "Codes FIPS des régions du Swaziland"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:SZRegionPCCodeList a emergelModules:Country;
+                                   rdfs:label "Postal codes prefixes for the regions of Swaziland"@en ;
+                                   skos:prefLabel "Postal codes prefixes for the regions of Swaziland"@en ;
+                                   rdfs:label "Postal codes prefixes for the regions of Swaziland" ;
+                                   skos:prefLabel "Postal codes prefixes for the regions of Swaziland" ;
+                                   rdfs:label "Codes postaux des régions du Swaziland"@fr ;
+                                   skos:prefLabel "Codes postaux des régions du Swaziland"@fr .
+
+  emergelModules:SZRegionPHPRCodeList a emergelModules:Country;
+                                   rdfs:label "Telephone codes prefixes for the regions of Swaziland"@en ;
+                                   skos:prefLabel "Telephone codes prefixes for the regions of Swaziland"@en ;
+                                   rdfs:label "Telephone codes prefixes for the regions of Swaziland" ;
+                                   skos:prefLabel "Telephone codes prefixes for the regions of Swaziland" ;
+                                   rdfs:label "Indicatifs téléphoniques des régions du Swaziland"@fr ;
+                                   skos:prefLabel "Indicatifs téléphoniques des régions du Swaziland"@fr .
+
+  emergelModules:SZRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Swaziland" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Swaziland" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Swaziland"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Swaziland"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des districts du Swaziland"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des districts du Swaziland"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:altLabel ?enaltLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?ssLabel ;
+                  skos:prefLabel ?arlatLabel ;
+                  skos:prefLabel ?zhLabel ;
+                  skos:inScheme emergelModules:SZRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  emergel:hasCode ?regionPCCodeResource ;
+                  emergel:hasCode ?regionPHPRCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?igCountryLabel ;
+               skos:prefLabel ?rwCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:prefLabel ?lnCountryLabel ;
+               skos:prefLabel ?lgCountryLabel ;
+               skos:prefLabel ?zuCountryLabel ;
+               skos:prefLabel ?soCountryLabel ;
+               skos:prefLabel ?ssCountryLabel ;
+               skos:prefLabel ?stCountryLabel ;
+               skos:prefLabel ?woCountryLabel ;
+               skos:prefLabel ?nsoCountryLabel ;
+               skos:prefLabel ?kgCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:SZRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:SZRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:SZRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionPCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:SZRegionPCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionPHPRCodeResource a skos:Concept;
+                  rdfs:label ?PHPRCode ;
+                  skos:prefLabel ?PHPRCode ; 
+                  skos:inScheme emergelModules:SZRegionPHPRCodeList;
+                  emergel:codeOf ?regionResource .
+}
