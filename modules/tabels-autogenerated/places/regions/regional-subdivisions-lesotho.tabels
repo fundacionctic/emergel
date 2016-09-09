@@ -1,0 +1,168 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/LSdistricts/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/LSdistricts/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?frlabel,?ptlabel,?stlabel,?arlabel,?arlatlabel,?rulabel,?zhlabel,?pop2007,?areakm2,?areami2,?capital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("LS_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("LS_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("LS_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("LS_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?swCountryLabel = setLangTag("Lesotho", "sw")
+    LET ?kgCountryLabel = setLangTag("Lesotho", "kg")
+    LET ?sgCountryLabel = setLangTag("Lesôtho", "sg")
+    LET ?rwCountryLabel = setLangTag("Lesoto", "rw")
+    LET ?kwCountryLabel = setLangTag("Lesotho", "kw")
+    LET ?amCountryLabel = setLangTag("ሌሶቶ", "am")
+    LET ?lnCountryLabel = setLangTag("Lesoto", "ln")
+    LET ?omCountryLabel = setLangTag("Leesoottoo", "om")
+    LET ?mgCountryLabel = setLangTag("Lesoto", "mg")
+    LET ?igCountryLabel = setLangTag("Lesotho", "ig")
+    LET ?lgCountryLabel = setLangTag("Lesotho", "lg")
+    LET ?zuCountryLabel = setLangTag("OSotho", "zu")
+    LET ?soCountryLabel = setLangTag("Lesotho", "so")
+    LET ?ssCountryLabel = setLangTag("ÉLusûtfu", "ss")
+    LET ?stCountryLabel = setLangTag("Lesotho", "st")
+    LET ?woCountryLabel = setLangTag("Lesoto", "wo")
+    LET ?nsoCountryLabel = setLangTag("Lesotho", "nso")
+    LET ?bmCountryLabel = setLangTag("Lesoto", "bm")
+    LET ?tnCountryLabel = setLangTag("Lesotho", "tn")
+    LET ?bmaltCountryLabel = setLangTag("Lesoto ka Faamamara", "bm")
+
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?arlatLabel = setLangTag(?arlatlabel, "ar-Latn")
+  LET ?zhLabel = setLangTag(?zhlabel, "zh")
+  LET ?stLabel = setLangTag(?stlabel, "st")
+
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+
+CONSTRUCT {
+  
+  emergelModules:LSRegionList a emergelModules:Country;
+                              rdfs:label "Districts of Lesotho" ;
+                              skos:prefLabel "Districts of Lesotho" ;
+                              rdfs:label "Districts of Lesotho"@en ;
+                              skos:prefLabel "Districts of Lesotho"@en ;
+                              rdfs:label "Distritos de Lesoto"@pt ;
+                              skos:prefLabel "Distritos de Lesoto"@pt ;
+                              rdfs:label "مقاطعات ليسوتو"@ar ;
+                              skos:prefLabel "مقاطعات ليسوتو"@ar ;
+                              rdfs:label "mqạṭʿạt lyswtw"@ar-Latn ;
+                              skos:prefLabel "mqạṭʿạt lyswtw"@ar-Latn ;
+                              rdfs:label "Litereke tsa Lesotho"@st ;
+                              skos:prefLabel "Litereke tsa Lesotho"@st ;
+                              rdfs:label "Административное деление Лесото: районы"@ru ;
+                              skos:prefLabel "Административное деление Лесото: районы"@ru ;
+                              rdfs:label "莱索托行政区划"@zh ;
+                              skos:prefLabel "莱索托行政区划"@zh ;
+                              rdfs:label "Districts du Lesotho"@fr ;
+                              skos:prefLabel "Districts du Lesotho"@fr .
+  
+  emergelModules:LSRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the districts of Lesotho"@en ;
+                                   skos:prefLabel "ISO codes for the districts of Lesotho"@en ;
+                                   rdfs:label "ISO codes for the districts of Lesotho" ;
+                                   skos:prefLabel "ISO codes for the districts of Lesotho" ;
+                                   rdfs:label "Codes ISO des districts du Lesotho"@fr ;
+                                   skos:prefLabel "Codes ISO des districts du Lesotho"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:LSRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the districts of Lesotho"@en ;
+                                   skos:prefLabel "FIPS codes for the districts of Lesotho"@en ;
+                                   rdfs:label "FIPS codes for the districts of Lesotho" ;
+                                   skos:prefLabel "FIPS codes for the districts of Lesotho" ;
+                                   rdfs:label "Codes FIPS des districts du Lesotho"@fr ;
+                                   skos:prefLabel "Codes FIPS des districts du Lesotho"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:LSRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Lesotho" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Lesotho" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Lesotho"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Lesotho"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des districts du Lesotho"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des districts du Lesotho"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?stLabel ;
+                  skos:prefLabel ?arlatLabel ;
+                  skos:prefLabel ?zhLabel ;
+                  skos:inScheme emergelModules:LSRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?sgCountryLabel ;
+               skos:prefLabel ?amCountryLabel ;
+               skos:prefLabel ?igCountryLabel ;
+               skos:prefLabel ?rwCountryLabel ;
+               skos:prefLabel ?kwCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:prefLabel ?lnCountryLabel ;
+               skos:prefLabel ?lgCountryLabel ;
+               skos:prefLabel ?zuCountryLabel ;
+               skos:prefLabel ?soCountryLabel ;
+               skos:prefLabel ?tnCountryLabel ;
+               skos:prefLabel ?ssCountryLabel ;
+               skos:prefLabel ?stCountryLabel ;
+               skos:prefLabel ?woCountryLabel ;
+               skos:prefLabel ?nsoCountryLabel ;
+               skos:prefLabel ?bmCountryLabel ;
+               skos:altLabel ?bmaltCountryLabel ;
+               skos:prefLabel ?kgCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:LSRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:LSRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:LSRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
