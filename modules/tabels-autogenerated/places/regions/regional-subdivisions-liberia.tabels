@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?frlabel,?pop2008,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?frlabel,?arlabel,?arlatlabel,?ptlabel,?pop2008,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("LR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("LR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -27,6 +27,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?enLabel = setLangTag(?region, "en")
   LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?arlatLabel = setLangTag(?arlatlabel, "ar-Latn")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
@@ -39,6 +42,12 @@ CONSTRUCT {
                               skos:prefLabel "Counties of Liberia" ;
                               rdfs:label "Counties of Liberia"@en ;
                               skos:prefLabel "Counties of Liberia"@en ;
+                              rdfs:label "المقاطعات في ليبيريا"@ar ;
+                              skos:prefLabel "المقاطعات في ليبيريا"@ar ;
+                              rdfs:label "ạlmqạṭʿạt fy lybyryạ"@ar-Latn ;
+                              skos:prefLabel "ạlmqạṭʿạt fy lybyryạ"@ar-Latn ;
+                              rdfs:label "Condados de Libéria"@pt ;
+                              skos:prefLabel "Condados de Libéria"@pt ;
                               rdfs:label "Comtés du Libéria"@fr ;
                               skos:prefLabel "Comtés du Libéria"@fr .
   
@@ -71,6 +80,9 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?frLabel ; 
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?arlatLabel ;
                   skos:inScheme emergelModules:LRRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
