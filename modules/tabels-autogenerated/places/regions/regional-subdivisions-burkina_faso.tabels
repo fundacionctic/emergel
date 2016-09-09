@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?enlabel,?ptlabel,?rulabel,?pop2006,?pop1996,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?enlabel,?ptlabel,?rulabel,?arlabel,?arlatlabel,?pop2006,?pop1996,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("BF_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BF_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -37,6 +37,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?ruLabel = setLangTag(?rulabel, "ru")
   LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?arlatLabel = setLangTag(?arlatlabel, "ar-Latn")
 
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
@@ -53,6 +55,10 @@ CONSTRUCT {
                               skos:prefLabel "Regions of Burkina Faso"@en ;
                               rdfs:label "Regiões de Burkina Faso"@pt ;
                               skos:prefLabel "Regiões de Burkina Faso"@pt ;
+                              rdfs:label "أقاليم بوركينا فاسو"@ar ;
+                              skos:prefLabel "أقاليم بوركينا فاسو"@ar ;
+                              rdfs:label "ạ̉qạlym bwrkynạ fạsw"@ar-Latn ;
+                              skos:prefLabel "ạ̉qạlym bwrkynạ fạsw"@ar-Latn ;
                               rdfs:label "Области Буркина-Фасо"@ru ;
                               skos:prefLabel "Области Буркина-Фасо"@ru ;
                               rdfs:label "Régions du Burkina Faso"@fr ;
@@ -95,6 +101,8 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?ptLabel ;
                   skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?arlatLabel ;
                   skos:inScheme emergelModules:BFRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
