@@ -27,6 +27,25 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?amCountryLabel = setLangTag("ማዳጋስካር", "am")
     LET ?mgCountryLabel = setLangTag("Madagasikara", "mg")
     LET ?mgaltCountryLabel = setLangTag("Repoblikan’i Madagasikara", "mg")
+    LET ?bmCountryLabel = setLangTag("Madagaskar", "bm")
+    LET ?bmaltCountryLabel = setLangTag("Madagaskar ka Fasojamana", "bm")
+    LET ?snCountryLabel = setLangTag("Madagascar", "sn")
+    LET ?dvCountryLabel = setLangTag("މަޑަގަސްކަރަ", "dv")
+    LET ?zuCountryLabel = setLangTag("IMadagasika", "zu")
+    LET ?kwCountryLabel = setLangTag("Madagaskar", "kw")
+    LET ?rwCountryLabel = setLangTag("Madagasikari", "rw")
+    LET ?lnCountryLabel = setLangTag("Madagasikari", "ln")
+    LET ?lgCountryLabel = setLangTag("Madagascar", "lg")
+    LET ?omCountryLabel = setLangTag("Madagaskaar", "om")
+    LET ?omaltCountryLabel = setLangTag("Rippabiliika Madagaskaar", "om")
+    LET ?sgCountryLabel = setLangTag("Madagaskära", "sg")
+    LET ?stCountryLabel = setLangTag("Madagascar", "st")
+    LET ?nsoCountryLabel = setLangTag("Madagascar", "nso")
+    LET ?ssCountryLabel = setLangTag("IMadagasikha", "ss")
+    LET ?soCountryLabel = setLangTag("Madagaskar", "so")
+    LET ?soaltCountryLabel = setLangTag("jamhuuriyadda madagaskar", "so")
+    LET ?woCountryLabel = setLangTag("Madagaskaar", "wo")
+    LET ?tsCountryLabel = setLangTag("Madagascar", "ts")
 
   LET ?frLabel = setLangTag(?region, "fr")
   LET ?enLabel = setLangTag(?enlabel, "en")
@@ -122,11 +141,30 @@ CONSTRUCT {
   
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?swCountryLabel ;
+               skos:prefLabel ?snCountryLabel ;
+               skos:prefLabel ?dvCountryLabel ;
                skos:altLabel ?swaltCountryLabel ;
+               skos:prefLabel ?bmCountryLabel ;
+               skos:altLabel ?bmaltCountryLabel ;
                skos:prefLabel ?amCountryLabel ;
                skos:prefLabel ?mgCountryLabel ;
                skos:altLabel ?mgaltCountryLabel ;
-               skos:prefLabel ?kgCountryLabel .
+               skos:prefLabel ?kgCountryLabel ;
+               skos:prefLabel ?zuCountryLabel ;
+               skos:prefLabel ?kwCountryLabel ;
+               skos:prefLabel ?lnCountryLabel ;
+               skos:prefLabel ?lgCountryLabel ;
+               skos:prefLabel ?omCountryLabel ;
+               skos:altLabel ?omaltCountryLabel ;
+               skos:altLabel ?soaltCountryLabel ;
+               skos:prefLabel ?sgCountryLabel ;
+               skos:prefLabel ?stCountryLabel ;
+               skos:prefLabel ?nsoCountryLabel ;
+               skos:prefLabel ?ssCountryLabel ;
+               skos:prefLabel ?soCountryLabel ;
+               skos:prefLabel ?woCountryLabel ;
+               skos:prefLabel ?tsCountryLabel ;
+               skos:prefLabel ?rwCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
