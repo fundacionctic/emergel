@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?PCCode,?region,?frlabel,?ptlabel,?mglabel,?rulabel,?zhlabel,?arlabel,?pop2001,?pop1993,?areakm2,?areami2,?oldname] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?PCCode,?region,?frlabel,?ptlabel,?mglabel,?rulabel,?zhlabel,?arlabel,?swlabel,?pop2001,?pop1993,?areakm2,?areami2,?oldname] IN horizontal 
     
   LET ?regionResource = resource(concat("MG_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MG_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -21,18 +21,21 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionPCCodeResource = resource(concat("MG_DIVISION_LEVEL_1_POSTAL_CODE_",replace(?PCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
         /*name of the country in local languages*/
-    LET ?swCountryLabel = setLangTag("Gambia", "sw")
-    LET ?kgCountryLabel = setLangTag("Gambia", "kg")
-    LET ?amCountryLabel = setLangTag("ጋምቢያ", "am")
-    LET ?yoCountryLabel = setLangTag("Gámbíà", "yo")
+    LET ?swCountryLabel = setLangTag("Madagaska", "sw")
+    LET ?swaltCountryLabel = setLangTag("Jamhuri ya Madagaska", "sw")
+    LET ?kgCountryLabel = setLangTag("Malagasi", "kg")
+    LET ?amCountryLabel = setLangTag("ማዳጋስካር", "am")
+    LET ?mgCountryLabel = setLangTag("Madagasikara", "mg")
+    LET ?mgaltCountryLabel = setLangTag("Repoblikan’i Madagasikara", "mg")
 
-  LET ?enLabel = setLangTag(?region, "en")
-  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?frLabel = setLangTag(?region, "fr")
+  LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?ptLabel = setLangTag(?ptlabel, "pt")
   LET ?mgLabel = setLangTag(?mglabel, "mg")
   LET ?ruLabel = setLangTag(?rulabel, "ru")
   LET ?zhLabel = setLangTag(?zhlabel, "zh")
   LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?swLabel = setLangTag(?swlabel, "sw")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
@@ -55,8 +58,10 @@ CONSTRUCT {
                               skos:prefLabel "马达加斯加的省份"@zh ;
                               rdfs:label "محافظات مدغشقر"@ar ;
                               skos:prefLabel "محافظات مدغشقر"@ar ;
-                              rdfs:label "Provinces de la Madagascar"@fr ;
-                              skos:prefLabel "Provinces de la Madagascar"@fr .
+                              rdfs:label "Mikoa ya Madagaska"@sw ;
+                              skos:prefLabel "Mikoa ya Madagaska"@sw ;
+                              rdfs:label "Provinces de Madagascar"@fr ;
+                              skos:prefLabel "Provinces de Madagascar"@fr .
   
   emergelModules:MGRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Madagascar"@en ;
@@ -106,6 +111,7 @@ CONSTRUCT {
                   skos:prefLabel ?zhLabel ;
                   skos:prefLabel ?mgLabel ;
                   skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?swLabel ;
                   skos:inScheme emergelModules:MGRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
@@ -116,8 +122,10 @@ CONSTRUCT {
   
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?swCountryLabel ;
+               skos:altLabel ?swaltCountryLabel ;
                skos:prefLabel ?amCountryLabel ;
-               skos:prefLabel ?yoCountryLabel ;
+               skos:prefLabel ?mgCountryLabel ;
+               skos:altLabel ?mgaltCountryLabel ;
                skos:prefLabel ?kgCountryLabel .
   
   ?regionCodeResource a skos:Concept;
