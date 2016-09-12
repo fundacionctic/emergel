@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?PCCode,?region,?frlabel,?ptlabel,?mglabel,?rulabel,?zhlabel,?pop2001,?pop1993,?areakm2,?areami2,?oldname] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?PCCode,?region,?frlabel,?ptlabel,?mglabel,?rulabel,?zhlabel,?arlabel,?pop2001,?pop1993,?areakm2,?areami2,?oldname] IN horizontal 
     
   LET ?regionResource = resource(concat("MG_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MG_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -32,6 +32,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?mgLabel = setLangTag(?mglabel, "mg")
   LET ?ruLabel = setLangTag(?rulabel, "ru")
   LET ?zhLabel = setLangTag(?zhlabel, "zh")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
@@ -52,6 +53,8 @@ CONSTRUCT {
                               skos:prefLabel "Административное деление Мадагаскара: провинций"@ru ;
                               rdfs:label "马达加斯加的省份"@zh ;
                               skos:prefLabel "马达加斯加的省份"@zh ;
+                              rdfs:label "محافظات مدغشقر"@ar ;
+                              skos:prefLabel "محافظات مدغشقر"@ar ;
                               rdfs:label "Provinces de la Madagascar"@fr ;
                               skos:prefLabel "Provinces de la Madagascar"@fr .
   
@@ -102,6 +105,7 @@ CONSTRUCT {
                   skos:prefLabel ?ruLabel ;
                   skos:prefLabel ?zhLabel ;
                   skos:prefLabel ?mgLabel ;
+                  skos:prefLabel ?arLabel ;
                   skos:inScheme emergelModules:MGRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
