@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?swaltlabel,?enlabel,?ptlabel,?pop2007,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?swaltlabel,?enlabel,?ptlabel,?delabel,?pop2007,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("TZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("TZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -27,6 +27,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?ptLabel = setLangTag(?ptlabel, "pt")
   LET ?swaltLabel = setLangTag(?swaltlabel, "sw")
+  LET ?deLabel = setLangTag(?delabel, "de")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
@@ -41,6 +42,8 @@ CONSTRUCT {
                               skos:prefLabel "Regions of Tanzania"@en ;
                               rdfs:label "Regiões da Tanzânia"@pt ;
                               skos:prefLabel "Regiões da Tanzânia"@pt ;
+                              rdfs:label "Verwaltungsregionen in Tansania"@de ;
+                              skos:prefLabel "Verwaltungsregionen in Tansania"@de ;
                               rdfs:label "Mikoa ya Tanzania"@sw ;
                               skos:prefLabel "Mikoa ya Tanzania"@sw .
   
@@ -74,6 +77,7 @@ CONSTRUCT {
                   skos:prefLabel ?swLabel ; 
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?deLabel ;
                   skos:altLabel ?swaltLabel ;
                   skos:inScheme emergelModules:TZRegionList;
                   emergel:hasCode ?regionCodeResource ;
