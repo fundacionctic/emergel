@@ -1,0 +1,177 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/CDprovinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/CDprovinces/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?UPUCode,?region,?enlabel,?ptlabel,?kglabel,?lnlabel,?lnaltlabel,?lualabel,?rwlabel,?swlabel,?swaltlabel,?arlabel,?rulabel,?pop1998,?areakm2,?areami2,?capital,?formername] IN horizontal 
+    
+  LET ?regionResource = resource(concat("CD_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("CD_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("CD_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("CD_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?regionUPUCodeResource = resource(concat("CD_DIVISION_LEVEL_1_UPU_CODE_",replace(?UPUCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?lnCountryLabel = setLangTag("Republíki ya Kongó", "ln")
+    LET ?lnaltCountryLabel = setLangTag("Kongó-Kinsásá", "ln")
+    LET ?kgCountryLabel = setLangTag("Repubilika ya Kongo ya Dimokalasi", "kg")
+    LET ?swCountryLabel = setLangTag("Republíki ya Kongó", "sw")
+
+  LET ?frLabel = setLangTag(?region, "fr")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
+  LET ?swLabel = setLangTag(?swlabel, "sw")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?lnLabel = setLangTag(?lnlabel, "ln")
+  LET ?lnaltLabel = setLangTag(?lnaltlabel, "ln")
+  LET ?kgLabel = setLangTag(?kglabel, "kg")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+{
+WHEN not matches(?lnaltlabel,"") do
+LET ?lnaltLangLabel = setLangTag(?lnaltlabel, "ln")
+;
+WHEN not matches(?lualabel,"") do
+LET ?luaLangLabel = setLangTag(?lualabel, "lua")
+;
+WHEN not matches(?rwlabel,"") do
+LET ?rwLangLabel = setLangTag(?rwlabel, "rw")
+;
+WHEN not matches(?swaltlabel,"") do
+LET ?swaltLangLabel = setLangTag(?swaltlabel, "sw")
+}
+
+CONSTRUCT {
+  
+  emergelModules:CDRegionList a emergelModules:Country;
+                              rdfs:label "Provinces of the Democratic Republic of the Congo" ;
+                              skos:prefLabel "Provinces of the Democratic Republic of the Congo" ;
+                              rdfs:label "Provinces of the Democratic Republic of the Congo"@en ;
+                              skos:prefLabel "Provinces of the Democratic Republic of the Congo"@en ;
+                              rdfs:label "قائمة مقاطعات جمهورية الكونغو الديمقراطية"@ar ;
+                              skos:prefLabel "قائمة مقاطعات جمهورية الكونغو الديمقراطية"@ar ;
+                              rdfs:label "Административное деление Демократической Республики Конго: провинций"@ru ;
+                              skos:prefLabel "Административное деление Демократической Республики Конго: провинций"@ru ;
+                              rdfs:label "Provinces de la République démocratique du Congo"@fr ;
+                              skos:prefLabel "Provinces de la République démocratique du Congo"@fr ;
+                              rdfs:label "Bizunga ya Repubilika ya Kongo ya Dimokalasi"@kg ;
+                              skos:prefLabel "Bizunga ya Repubilika ya Kongo ya Dimokalasi"@kg ;
+                              rdfs:label "Mikoa ya Jamhuri ya Kidemokrasia ya Kongo"@sw ;
+                              skos:prefLabel "Mikoa ya Jamhuri ya Kidemokrasia ya Kongo"@sw ;
+                              rdfs:label "Bitúká bya Kongó-Kinsásá"@ln ;
+                              skos:prefLabel "Bitúká bya Kongó-Kinsásá"@ln .
+  
+  emergelModules:CDRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of the Democratic Republic of the Congo"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of the Democratic Republic of the Congo"@en ;
+                                   rdfs:label "ISO codes for the provinces of the Democratic Republic of the Congo" ;
+                                   skos:prefLabel "ISO codes for the provinces of the Democratic Republic of the Congo" ;
+                                   rdfs:label "Codes ISO des provinces de la République démocratique du Congo"@fr ;
+                                   skos:prefLabel "Codes ISO des provinces de la République démocratique du Congo"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:CDRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of the Democratic Republic of the Congo"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of the Democratic Republic of the Congo"@en ;
+                                   rdfs:label "FIPS codes for the provinces of the Democratic Republic of the Congo" ;
+                                   skos:prefLabel "FIPS codes for the provinces of the Democratic Republic of the Congo" ;
+                                   rdfs:label "Codes FIPS des provinces de la République démocratique du Congo"@fr ;
+                                   skos:prefLabel "Codes FIPS des provinces de la République démocratique du Congo"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:CDRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of the Democratic Republic of the Congo" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of the Democratic Republic of the Congo" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of the Democratic Republic of the Congo"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of the Democratic Republic of the Congo"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des provinces de la République démocratique du Congo"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des provinces de la République démocratique du Congo"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:CDRegionUPUCodeList a emergelModules:Country;
+                                   rdfs:label "UPU (Universal Postal Union) codes for the provinces of the Democratic Republic of the Congo"@en ;
+                                   skos:prefLabel "UPU (Universal Postal Union) codes for the provinces of the Democratic Republic of the Congo"@en ;
+                                   rdfs:label "UPU (Universal Postal Union) codes for the provinces of the Democratic Republic of the Congo" ;
+                                   skos:prefLabel "UPU (Universal Postal Union) codes for the provinces of the Democratic Republic of the Congo" ;
+                                   rdfs:label "Codes UPU (Union Postale Universale) des provinces de la République démocratique du Congo"@fr ;
+                                   skos:prefLabel "Codes UPU (Union Postale Universale) des provinces de la République démocratique du Congo"@fr .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?lnLabel ;
+                  skos:altLabel ?lnaltLabel ;
+                  skos:prefLabel ?kgLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?swLabel ;
+                  skos:inScheme emergelModules:CDRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  emergel:hasCode ?regionUPUCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?lnCountryLabel ;
+               skos:prefLabel ?swCountryLabel ;
+               skos:altLabel ?lnaltCountryLabel ;
+               skos:prefLabel ?kgCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:CDRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:CDRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:CDRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionUPUCodeResource a skos:Concept;
+                  rdfs:label ?UPUCode ;
+                  skos:prefLabel ?UPUCode ; 
+                  skos:inScheme emergelModules:CDRegionUPUCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?lnaltLangLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?swaltLangLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?rwLangLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?luaLangLabel .
+}
