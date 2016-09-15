@@ -1,0 +1,265 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/INprovinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/INprovinces/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?UPUCode,?SCCode,?VEHCode,?PINCode,?region,?noteen,?ptlabel,?notept,?talabel,?noteta,?mrlabel,?notemr,?urlabel,?noteur,?rulabel,?noteru,?zhlabel,?notezh,?thlabel,?noteth,?hilabel,?notehi,?aslabel,?noteas,?frlabel,?notefr,?arlabel,?gulabel,?salabel,?pop2011,?areakm2,?areami2,?capital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("IN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("IN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("IN_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("IN_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?regionSCCodeResource = resource(concat("IN_DIVISION_LEVEL_1_SC_CODE_",replace(?SCCode,"-","_")),emergelModules)
+  LET ?regionPINCodeResource = resource(concat("IN_DIVISION_LEVEL_1_PIN_CODE_",replace(?PINCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?saCountryLabel = setLangTag("भारतम्", "sa")
+    LET ?guCountryLabel = setLangTag("ભારત", "gu")
+    LET ?hiCountryLabel = setLangTag("भारत", "hi")
+    LET ?mrCountryLabel = setLangTag("भारत", "mr")
+
+  LET ?enLabel = setLangTag(?region, "en")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
+  LET ?mrLabel = setLangTag(?mrlabel, "mr")
+  LET ?urLabel = setLangTag(?urlabel, "ur")
+  LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?zhLabel = setLangTag(?zhlabel, "zh")
+  LET ?taLabel = setLangTag(?talabel, "ta")
+  LET ?asLabel = setLangTag(?aslabel, "as")
+  LET ?thLabel = setLangTag(?thlabel, "th")
+  LET ?hiLabel = setLangTag(?hilabel, "hi")
+  LET ?ennoteLabel = setLangTag(?noteen, "en")
+  LET ?ptnoteLabel = setLangTag(?notept, "pt")
+  LET ?frnoteLabel = setLangTag(?notefr, "fr")
+  LET ?urnoteLabel = setLangTag(?noteur, "ur")
+  LET ?runoteLabel = setLangTag(?noteru, "ru")
+  LET ?tanoteLabel = setLangTag(?noteta, "ta")
+  LET ?mrnoteLabel = setLangTag(?notemr, "mr")
+  LET ?thnoteLabel = setLangTag(?noteth, "th")
+  LET ?hinoteLabel = setLangTag(?notehi, "hi")
+  LET ?asnoteLabel = setLangTag(?noteas, "as")
+  LET ?zhnoteLabel = setLangTag(?notezh, "zh")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+{
+   WHEN NOT MATCHES (?UPUCode,"") DO
+  LET ?regionUPUCodeResource = resource(concat("IN_DIVISION_LEVEL_1_UPU_CODE_",replace(?UPUCode,"-","_")),emergelModules)
+;
+ WHEN NOT MATCHES (?VEHCode,"") DO
+  LET ?regionVEHCodeResource = resource(concat("IN_DIVISION_LEVEL_1_VEH_CODE_",replace(?VEHCode,"-","_")),emergelModules)
+;
+WHEN NOT MATCHES (?salabel,"") DO
+LET ?saLabel = setLangTag(?salabel, "sa")
+;
+WHEN NOT MATCHES (?gulabel,"") DO
+LET ?guLabel = setLangTag(?gulabel, "gu")
+}
+
+CONSTRUCT {
+  
+  emergelModules:INRegionList a emergelModules:Country;
+                              rdfs:label "States and Union Territories of India" ;
+                              skos:prefLabel "States and Union Territories of India" ;
+                              rdfs:label "States and Union Territories of India"@en ;
+                              skos:prefLabel "States and Union Territories of India"@en ;
+                              rdfs:label "ولايات الهند ومناطقها"@ar ;
+                              skos:prefLabel "ولايات الهند ومناطقها"@ar ;
+                              rdfs:label "Штаты и территории Индии"@ru ;
+                              skos:prefLabel "Штаты и территории Индии"@ru ;
+                              rdfs:label "États et territoires de l'Inde"@fr ;
+                              skos:prefLabel "États et territoires de l'Inde"@fr ;
+                              rdfs:label "Estados e territórios da Índia"@pt ;
+                              skos:prefLabel "Estados e territórios da Índia"@pt ;
+                              rdfs:label "بھارت کی ریاستیں اور عملداریاں"@ur ;
+                              skos:prefLabel "بھارت کی ریاستیں اور عملداریاں"@ur ;
+                              rdfs:label "இந்தியாவின் மாநிலங்களும் ஆட்சிப்பகுதிகளும்"@ta ;
+                              skos:prefLabel "இந்தியாவின் மாநிலங்களும் ஆட்சிப்பகுதிகளும்"@ta ;
+                              rdfs:label "भारतस्य राज्यानि"@sa ;
+                              skos:prefLabel "भारतस्य राज्यानि"@sa ;
+                              rdfs:label "ભારતનાં રાજ્યો અને કેન્દ્રશાસિત પ્રદેશો"@gu ;
+                              skos:prefLabel "ભારતનાં રાજ્યો અને કેન્દ્રશાસિત પ્રદેશો"@gu ;
+                              rdfs:label "భారతదేశం యొక్క రాష్ట్రాలు మరియు కేంద్రపాలిత ప్రాంతాలు"@te ;
+                              skos:prefLabel "భారతదేశం యొక్క రాష్ట్రాలు మరియు కేంద్రపాలిత ప్రాంతాలు"@te ;
+                              rdfs:label "ভারতের রাজ্য ও কেন্দ্রশাসিত অঞ্চল"@bn ;
+                              skos:prefLabel "ভারতের রাজ্য ও কেন্দ্রশাসিত অঞ্চল"@bn ;
+                              rdfs:label "印度的邦和中央直辖区"@zh ;
+                              skos:prefLabel "印度的邦和中央直辖区"@zh ;
+                              rdfs:label "भारताची राज्ये आणि प्रदेश"@mr ;
+                              skos:prefLabel "भारताची राज्ये आणि प्रदेश"@mr ;
+                              rdfs:label "ভাৰতৰ ৰাজ্য আৰু কেন্দ্ৰীয়শাসিত অঞ্চলসমূহ"@as ;
+                              skos:prefLabel "ভাৰতৰ ৰাজ্য আৰু কেন্দ্ৰীয়শাসিত অঞ্চলসমূহ"@as ;
+                              rdfs:label "भारत के राज्य तथा केन्द्र-शासित प्रदेश"@hi ;
+                              skos:prefLabel "भारत के राज्य तथा केन्द्र-शासित प्रदेश"@hi .
+  
+  emergelModules:INRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the states and the Union Territories of India"@en ;
+                                   skos:prefLabel "ISO codes for the states and the Union Territories of India"@en ;
+                                   rdfs:label "ISO codes for the states and the Union Territories of India" ;
+                                   skos:prefLabel "ISO codes for the states and the Union Territories of India" ;
+                                   rdfs:label "Codes ISO des états et des territoires de l'Inde"@fr ;
+                                   skos:prefLabel "Codes ISO des états et des territoires de l'Inde"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:INRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the states and the Union Territories of India"@en ;
+                                   skos:prefLabel "FIPS codes for the states and the Union Territories of India"@en ;
+                                   rdfs:label "FIPS codes for the states and the Union Territories of India" ;
+                                   skos:prefLabel "FIPS codes for the states and the Union Territories of India" ;
+                                   rdfs:label "Codes FIPS des états et des territoires de l'Inde"@fr ;
+                                   skos:prefLabel "Codes FIPS des états et des territoires de l'Inde"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:INRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the states and the Union Territories of India" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the states and the Union Territories of India" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the states and the Union Territories of India"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the states and the Union Territories of India"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des états et des territoires de l'Inde"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des états et des territoires de l'Inde"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:INRegionUPUCodeList a emergelModules:Country;
+                                   rdfs:label "UPU (Universal Postal Union) codes for the states and the Union Territories of India"@en ;
+                                   skos:prefLabel "UPU (Universal Postal Union) codes for the states and the Union Territories of India"@en ;
+                                   rdfs:label "UPU (Universal Postal Union) codes for the states and the Union Territories of India" ;
+                                   skos:prefLabel "UPU (Universal Postal Union) codes for the states and the Union Territories of India" ;
+                                   rdfs:label "Codes UPU (Union Postale Universale) des états et des territoires de l'Inde"@fr ;
+                                   skos:prefLabel "Codes UPU (Union Postale Universale) des états et des territoires de l'Inde"@fr .
+
+  emergelModules:INRegionSCCodeList a emergelModules:Country;
+                                   rdfs:label "Census State Codes (SC) for the states and the Union Territories of India"@en ;
+                                   skos:prefLabel "Census State Codes (SC) codes for the states and the Union Territories of India"@en ;
+                                   rdfs:label "Census State Codes (SC) codes for the states and the Union Territories of India" ;
+                                   skos:prefLabel "Census State Codes (SC) codes for the states and the Union Territories of India" ;
+                                   rdfs:label "Codes d'état (SC) du census des états et des territoires de l'Inde"@fr ;
+                                   skos:prefLabel "Codes d'état (SC) du census des états et des territoires de l'Inde"@fr .
+
+  emergelModules:INRegionPINCodeList a emergelModules:Country;
+                                   rdfs:label "UPU (Universal Postal Union) codes for the states and the Union Territories of India"@en ;
+                                   skos:prefLabel "UPU (Universal Postal Union) codes for the states and the Union Territories of India"@en ;
+                                   rdfs:label "UPU (Universal Postal Union) codes for the states and the Union Territories of India" ;
+                                   skos:prefLabel "UPU (Universal Postal Union) codes for the states and the Union Territories of India" ;
+                                   rdfs:label "Codes UPU (Union Postale Universale) des états et des territoires de l'Inde"@fr ;
+                                   skos:prefLabel "Codes UPU (Union Postale Universale) des états et des territoires de l'Inde"@fr .
+
+  emergelModules:INRegionVEHCodeList a emergelModules:Country;
+                                   rdfs:label "Car plate codes for the states and the Union Territories of India"@en ;
+                                   skos:prefLabel "Car plate codes for the states and the Union Territories of India"@en ;
+                                   rdfs:label "Car plate codes for the states and the Union Territories of India" ;
+                                   skos:prefLabel "Car plate codes for the states and the Union Territories of India" ;
+                                   rdfs:label "Codes d'état pour les plaques d'immatriculation des états et des territoires de l'Inde"@fr ;
+                                   skos:prefLabel "Codes d'état pour les plaques d'immatriculation des états et des territoires de l'Inde"@fr .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?zhLabel ;
+                  skos:prefLabel ?urLabel ;
+                  skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?guLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?taLabel ;
+                  skos:prefLabel ?thLabel ;
+                  skos:prefLabel ?asLabel ;
+                  skos:prefLabel ?hiLabel ;
+                  skos:prefLabel ?mrLabel ;
+                  skos:note ?ennoteLabel ;
+                  skos:note ?ptnoteLabel ;
+                  skos:note ?frnoteLabel ;
+                  skos:note ?urnoteLabel ;
+                  skos:note ?runoteLabel ;
+                  skos:note ?tanoteLabel ;
+                  skos:note ?mrnoteLabel ;
+                  skos:note ?thnoteLabel ;
+                  skos:note ?hinoteLabel ;
+                  skos:note ?asnoteLabel ;
+                  skos:note ?zhnoteLabel ;
+                  skos:inScheme emergelModules:INRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  emergel:hasCode ?regionSCCodeResource ;
+                  emergel:hasCode ?regionPINCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?saCountryLabel ;
+               skos:prefLabel ?guCountryLabel ;
+               skos:PREFLabel ?hiCountryLabel ;
+               skos:prefLabel ?mrCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:INRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:INRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:INRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionUPUCodeResource a skos:Concept;
+                  rdfs:label ?UPUCode ;
+                  skos:prefLabel ?UPUCode ; 
+                  skos:inScheme emergelModules:INRegionUPUCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionUPUCodeResource .
+
+  ?regionUPUCodeResource a skos:Concept;
+                  rdfs:label ?UPUCode ;
+                  skos:prefLabel ?UPUCode ; 
+                  skos:inScheme emergelModules:INRegionUPUCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionVEHCodeResource .
+
+  ?regionVEHCodeResource a skos:Concept;
+                  rdfs:label ?VEHCode ;
+                  skos:prefLabel ?VEHCode ; 
+                  skos:inScheme emergelModules:INRegionVEHCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+?regionResource skos:prefLabel ?saLabel .
+}
+
+CONSTRUCT {
+?regionResource skos:prefLabel ?guLabel .
+}
