@@ -16,6 +16,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   
 	LET	?stationResource = resource (concat("POWER_STATION_",replace(?station,"[^a-zA-Z0-9]","")),emergelModules)
  	LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?enLangLabel = setLangTag(?station, "en")
 
 {
 WHEN not matches(?reactorUnits, "") DO
@@ -149,6 +150,7 @@ CONSTRUCT {
   ?stationResource a skos:Concept ;
                    rdfs:label ?station;
                    skos:prefLabel ?station ;
+                   skos:prefLabel ?enLangLabel ;
                    skos:inScheme emergelModules:PowerStationList ;
                    skos:inScheme emergelModules:NuclearPowerStationList ;
                    emergel:inCountry ?ISOResource ;
