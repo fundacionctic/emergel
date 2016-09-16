@@ -227,10 +227,16 @@ CONSTRUCT {
                   skos:inScheme emergelModules:INRegionHASCCodeList;
                   emergel:codeOf ?regionResource .
 
-  ?regionUPUCodeResource a skos:Concept;
-                  rdfs:label ?UPUCode ;
-                  skos:prefLabel ?UPUCode ; 
-                  skos:inScheme emergelModules:INRegionUPUCodeList;
+  ?regionSCCodeResource a skos:Concept;
+                  rdfs:label ?SCCode ;
+                  skos:prefLabel ?SCCode ; 
+                  skos:inScheme emergelModules:INRegionSCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionPINCodeResource a skos:Concept;
+                  rdfs:label ?PINCode ;
+                  skos:prefLabel ?PINCode ; 
+                  skos:inScheme emergelModules:INRegionPINCodeList;
                   emergel:codeOf ?regionResource .
 }
 
