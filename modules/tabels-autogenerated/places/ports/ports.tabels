@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?HTSUSCode,?MSINGAWPICode,?ESADUCode,?FRADOUCode,?EUCUSTCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?gu,?hi,?mr,?ta,?te,?mg,?sw,?yo,?ta,?si,?lb,?vls,?li,?am,?wa,?ceb,?ur,?tl,?vi,?ht,?gd,?he,?ja,?ko,?zh,?fa,?ar,?ab,?el,?tr,?ka,?ga,?lt,?lv,?ru,?uk,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?gl,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4,?enalt1,?enalt2] IN horizontal 
+    MATCH [?ISOCode,?geodivision1,?geodivision2,?port,?portCode,?HTSUSCode,?MSINGAWPICode,?ESADUCode,?FRADOUCode,?EUCUSTCode,?lat_long,?timeZone,?note,?URL,?NATOWaterbodyCode,?NATOWaterbodyCode2,?bn,?gu,?hi,?ml,?mr,?ta,?te,?mg,?sw,?yo,?ta,?si,?lb,?vls,?li,?am,?wa,?ceb,?ur,?tl,?vi,?ht,?gd,?he,?ja,?ko,?zh,?fa,?ar,?ab,?el,?tr,?ka,?ga,?lt,?lv,?ru,?uk,?sv,?fi,?sl,?lij,?nap,?sc,?sdc,?scn,?nl,?et,?de,?oc,?nrm,?br,?fralt,?fr,?pl,?it,?ast,?gl,?eu,?pt,?mt,?ro,?bg,?ca,?es,?da,?hr,?sq,?sr,?sk,?geodivision3,?geodivision4,?enalt1,?enalt2] IN horizontal 
 when not matches(?rowId, "")do
 LET ?portResource = resource(concat("SEAPORT_",?portCode),emergelModules)
 LET ?portCodeResource = resource(concat("SEAPORT_UN_LOCODE_",?portCode),emergelModules)
@@ -260,6 +260,9 @@ LET ?guLangLabel = setLangTag(?gu,"gu")
 WHEN not matches(?hi,"") DO
 LET ?hiLangLabel = setLangTag(?hi,"hi")
  ;
+WHEN not matches(?ml,"") DO
+LET ?mlLangLabel = setLangTag(?ml,"ml")
+ ;
 WHEN not matches(?mr,"") DO
 LET ?mrLangLabel = setLangTag(?mr,"mr")
  ;
@@ -268,6 +271,9 @@ LET ?taLangLabel = setLangTag(?ta,"ta")
  ;
 WHEN not matches(?te,"") DO
 LET ?teLangLabel = setLangTag(?te,"te")
+ ;
+WHEN not matches(?bn,"") DO
+LET ?bnLangLabel = setLangTag(?bn,"bn")
 }
 
 CONSTRUCT {
@@ -745,6 +751,10 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
+  ?portResource skos:prefLabel ?mlLangLabel  .
+}
+
+CONSTRUCT {
   ?portResource skos:prefLabel ?mrLangLabel  .
 }
 
@@ -754,4 +764,8 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?portResource skos:prefLabel ?teLangLabel  .
+}
+
+CONSTRUCT {
+  ?portResource skos:prefLabel ?bnLangLabel  .
 }
