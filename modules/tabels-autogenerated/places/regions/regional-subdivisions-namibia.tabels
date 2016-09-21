@@ -13,7 +13,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
 WHEN not matches(?rowId,"") DO
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?delabel,?aflabel,?pop2011,?pop2001,?pop1991,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?delabel,?aflabel,?swlabel,?pop2011,?pop2001,?pop1991,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("NA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("NA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -38,6 +38,7 @@ WHEN not matches(?rowId,"") DO
   LET ?enLabel = setLangTag(?region, "en")
   LET ?deLabel = setLangTag(?delabel, "de")
   LET ?afLabel = setLangTag(?aflabel, "af")
+  LET ?swLabel = setLangTag(?swlabel, "sw")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
@@ -53,6 +54,8 @@ CONSTRUCT {
                               skos:prefLabel "Regions of Namibia"@en ;
                               rdfs:label "Regionen von Namibia"@de ;
                               skos:prefLabel "Regionen von Namibia"@de ;
+                              rdfs:label "Mikoa ya Namibia"@sw ;
+                              skos:prefLabel "Mikoa ya Namibia"@sw ;
                               rdfs:label "Streke van Namibië"@af ;
                               skos:prefLabel "Streke van Namibië"@af .
   
@@ -92,6 +95,7 @@ CONSTRUCT {
                   skos:prefLabel ?deLabel ; 
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?afLabel ;
+                  skos:prefLabel ?swLabel ;
                   skos:inScheme emergelModules:NARegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
