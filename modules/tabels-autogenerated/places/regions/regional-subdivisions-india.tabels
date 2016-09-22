@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?UPUCode,?SCCode,?VEHCode,?PINCode,?region,?noteen,?ptlabel,?notept,?talabel,?noteta,?mrlabel,?notemr,?urlabel,?noteur,?rulabel,?noteru,?zhlabel,?notezh,?thlabel,?noteth,?hilabel,?notehi,?aslabel,?noteas,?frlabel,?notefr,?arlabel,?gulabel,?salabel,?knlabel,?mllabel,?orlabel,?palabel,?silabel,?nelabel,?pop2011,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?UPUCode,?SCCode,?VEHCode,?PINCode,?region,?noteen,?ptlabel,?notept,?talabel,?noteta,?mrlabel,?notemr,?urlabel,?noteur,?rulabel,?noteru,?zhlabel,?notezh,?thlabel,?noteth,?hilabel,?notehi,?aslabel,?noteas,?frlabel,?notefr,?arlabel,?gulabel,?salabel,?knlabel,?mllabel,?orlabel,?palabel,?silabel,?nelabel,?falabel,?pslabel,?siplabel,?pop2011,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("IN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -47,6 +47,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?paLabel = setLangTag(?palabel, "pa")
   LET ?siLabel = setLangTag(?silabel, "si")
   LET ?neLabel = setLangTag(?nelabel, "ne")
+  LET ?faLabel = setLangTag(?falabel, "fa")
   LET ?ennoteLabel = setLangTag(?noteen, "en")
   LET ?ptnoteLabel = setLangTag(?notept, "pt")
   LET ?frnoteLabel = setLangTag(?notefr, "fr")
@@ -69,6 +70,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 ;
  WHEN NOT MATCHES (?VEHCode,"") DO
   LET ?regionVEHCodeResource = resource(concat("IN_DIVISION_LEVEL_1_VEH_CODE_",replace(?VEHCode,"-","_")),emergelModules)
+;
+  WHEN not matches(?pslabel,"") DO
+  LET ?psLangLabel = setLangTag(?pslabel, "ps")
+ ;
+  WHEN not matches(?siplabel,"") DO
+  LET ?sipLangLabel = setLangTag(?siplabel, "sip")
+;
 }
 
 CONSTRUCT {
@@ -100,6 +108,10 @@ CONSTRUCT {
                               skos:prefLabel "ভারতের রাজ্য ও কেন্দ্রশাসিত অঞ্চল"@bn ;
                               rdfs:label "印度的邦和中央直辖区"@zh ;
                               skos:prefLabel "印度的邦和中央直辖区"@zh ;
+                              rdfs:label "ایالت‌ها و قلمروهای هند"@fa ;
+                              skos:prefLabel "ایالت‌ها و قلمروهای هند"@fa ;
+                              rdfs:label "د هند رياستونه"@ps ;
+                              skos:prefLabel "د هند رياستونه"@ps ;
                               rdfs:label "भारतका राज्य तथा केन्द्र शासित प्रदेशहरू"@ne ;
                               skos:prefLabel "भारतका राज्य तथा केन्द्र शासित प्रदेशहरू"@ne ;
                               rdfs:label "ඉන්දියාවේ ප්‍රාන්ත හා මධ්‍යම රාජ්‍ය පාලන ප්‍රදේශ"@si ;
@@ -205,6 +217,7 @@ CONSTRUCT {
                   skos:prefLabel ?paLabel ;
                   skos:prefLabel ?siLabel ;
                   skos:prefLabel ?neLabel ;
+                  skos:prefLabel ?faLabel ;
                   skos:note ?ennoteLabel ;
                   skos:note ?ptnoteLabel ;
                   skos:note ?frnoteLabel ;
@@ -282,4 +295,12 @@ CONSTRUCT {
                   skos:prefLabel ?VEHCode ; 
                   skos:inScheme emergelModules:INRegionVEHCodeList;
                   emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?psLangLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?sipLangLabel  .
 }
