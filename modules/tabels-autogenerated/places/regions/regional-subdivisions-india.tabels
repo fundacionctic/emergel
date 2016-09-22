@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?UPUCode,?SCCode,?VEHCode,?PINCode,?region,?noteen,?ptlabel,?notept,?talabel,?noteta,?mrlabel,?notemr,?urlabel,?noteur,?rulabel,?noteru,?zhlabel,?notezh,?thlabel,?noteth,?hilabel,?notehi,?aslabel,?noteas,?frlabel,?notefr,?arlabel,?gulabel,?salabel,?knlabel,?pop2011,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?UPUCode,?SCCode,?VEHCode,?PINCode,?region,?noteen,?ptlabel,?notept,?talabel,?noteta,?mrlabel,?notemr,?urlabel,?noteur,?rulabel,?noteru,?zhlabel,?notezh,?thlabel,?noteth,?hilabel,?notehi,?aslabel,?noteas,?frlabel,?notefr,?arlabel,?gulabel,?salabel,?knlabel,?mllabel,?pop2011,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("IN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -42,6 +42,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?thLabel = setLangTag(?thlabel, "th")
   LET ?hiLabel = setLangTag(?hilabel, "hi")
   LET ?knLabel = setLangTag(?knlabel, "kn")
+  LET ?mlLabel = setLangTag(?mllabel, "ml")
   LET ?ennoteLabel = setLangTag(?noteen, "en")
   LET ?ptnoteLabel = setLangTag(?notept, "pt")
   LET ?frnoteLabel = setLangTag(?notefr, "fr")
@@ -95,6 +96,8 @@ CONSTRUCT {
                               skos:prefLabel "ভারতের রাজ্য ও কেন্দ্রশাসিত অঞ্চল"@bn ;
                               rdfs:label "印度的邦和中央直辖区"@zh ;
                               skos:prefLabel "印度的邦和中央直辖区"@zh ;
+                              rdfs:label "ഇന്ത്യയിലെ സംസ്ഥാനങ്ങളും കേന്ദ്രഭരണപ്രദേശങ്ങളും"@ml ;
+                              skos:prefLabel "ഇന്ത്യയിലെ സംസ്ഥാനങ്ങളും കേന്ദ്രഭരണപ്രദേശങ്ങളും"@ml ;
                               rdfs:label "भारताची राज्ये आणि प्रदेश"@mr ;
                               skos:prefLabel "भारताची राज्ये आणि प्रदेश"@mr ;
                               rdfs:label "ಭಾರತದ ರಾಜ್ಯಗಳು ಮತ್ತು ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶಗಳು"@kn ;
@@ -185,6 +188,7 @@ CONSTRUCT {
                   skos:prefLabel ?hiLabel ;
                   skos:prefLabel ?mrLabel ;
                   skos:prefLabel ?knLabel ;
+                  skos:prefLabel ?mlLabel ;
                   skos:note ?ennoteLabel ;
                   skos:note ?ptnoteLabel ;
                   skos:note ?frnoteLabel ;
