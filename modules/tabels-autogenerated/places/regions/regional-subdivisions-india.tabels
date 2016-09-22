@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?UPUCode,?SCCode,?VEHCode,?PINCode,?region,?noteen,?ptlabel,?notept,?talabel,?noteta,?mrlabel,?notemr,?urlabel,?noteur,?rulabel,?noteru,?zhlabel,?notezh,?thlabel,?noteth,?hilabel,?notehi,?aslabel,?noteas,?frlabel,?notefr,?arlabel,?gulabel,?salabel,?knlabel,?mllabel,?orlabel,?palabel,?pop2011,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?UPUCode,?SCCode,?VEHCode,?PINCode,?region,?noteen,?ptlabel,?notept,?talabel,?noteta,?mrlabel,?notemr,?urlabel,?noteur,?rulabel,?noteru,?zhlabel,?notezh,?thlabel,?noteth,?hilabel,?notehi,?aslabel,?noteas,?frlabel,?notefr,?arlabel,?gulabel,?salabel,?knlabel,?mllabel,?orlabel,?palabel,?silabel,?pop2011,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("IN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -45,6 +45,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?mlLabel = setLangTag(?mllabel, "ml")
   LET ?orLabel = setLangTag(?orlabel, "or")
   LET ?paLabel = setLangTag(?palabel, "pa")
+  LET ?siLabel = setLangTag(?silabel, "si")
   LET ?ennoteLabel = setLangTag(?noteen, "en")
   LET ?ptnoteLabel = setLangTag(?notept, "pt")
   LET ?frnoteLabel = setLangTag(?notefr, "fr")
@@ -98,6 +99,8 @@ CONSTRUCT {
                               skos:prefLabel "ভারতের রাজ্য ও কেন্দ্রশাসিত অঞ্চল"@bn ;
                               rdfs:label "印度的邦和中央直辖区"@zh ;
                               skos:prefLabel "印度的邦和中央直辖区"@zh ;
+                              rdfs:label "ඉන්දියාවේ ප්‍රාන්ත හා මධ්‍යම රාජ්‍ය පාලන ප්‍රදේශ"@si ;
+                              skos:prefLabel "ඉන්දියාවේ ප්‍රාන්ත හා මධ්‍යම රාජ්‍ය පාලන ප්‍රදේශ"@si ;
                               rdfs:label "ਭਾਰਤੀ ਸੂਬੇ ਅਤੇ ਕੇਂਦਰੀ ਸ਼ਾਸ਼ਤ ਪ੍ਰਦੇਸ"@pa ;
                               skos:prefLabel "ਭਾਰਤੀ ਸੂਬੇ ਅਤੇ ਕੇਂਦਰੀ ਸ਼ਾਸ਼ਤ ਪ੍ਰਦੇਸ"@pa ;
                               rdfs:label "ଭାରତର ରାଜ୍ୟ ଓ କେନ୍ଦ୍ରଶାସିତ ଅଞ୍ଚଳ"@or ;
@@ -197,6 +200,7 @@ CONSTRUCT {
                   skos:prefLabel ?mlLabel ;
                   skos:prefLabel ?orLabel ;
                   skos:prefLabel ?paLabel ;
+                  skos:prefLabel ?siLabel ;
                   skos:note ?ennoteLabel ;
                   skos:note ?ptnoteLabel ;
                   skos:note ?frnoteLabel ;
