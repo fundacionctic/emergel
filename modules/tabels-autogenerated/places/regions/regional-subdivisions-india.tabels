@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?UPUCode,?SCCode,?VEHCode,?PINCode,?region,?noteen,?ptlabel,?notept,?talabel,?noteta,?mrlabel,?notemr,?urlabel,?noteur,?rulabel,?noteru,?zhlabel,?notezh,?thlabel,?noteth,?hilabel,?notehi,?aslabel,?noteas,?frlabel,?notefr,?arlabel,?gulabel,?salabel,?knlabel,?mllabel,?orlabel,?palabel,?silabel,?nelabel,?falabel,?pslabel,?siplabel,?pop2011,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?UPUCode,?SCCode,?VEHCode,?PINCode,?region,?noteen,?ptlabel,?notept,?talabel,?noteta,?mrlabel,?notemr,?urlabel,?noteur,?rulabel,?noteru,?zhlabel,?notezh,?thlabel,?noteth,?hilabel,?notehi,?aslabel,?noteas,?frlabel,?notefr,?arlabel,?gulabel,?salabel,?knlabel,?mllabel,?orlabel,?palabel,?silabel,?nelabel,?falabel,?pslabel,?siplabel,?sdlabel,?pop2011,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("IN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -76,6 +76,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
  ;
   WHEN not matches(?siplabel,"") DO
   LET ?sipLangLabel = setLangTag(?siplabel, "sip")
+ ;
+  WHEN not matches(?sdlabel,"") DO
+  LET ?sdLangLabel = setLangTag(?sdlabel, "sd")
 }
 
 CONSTRUCT {
@@ -302,4 +305,8 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:prefLabel ?sipLangLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?sdLangLabel  .
 }
