@@ -76,7 +76,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
  ;
   WHEN not matches(?siplabel,"") DO
   LET ?sipLangLabel = setLangTag(?siplabel, "sip")
-;
 }
 
 CONSTRUCT {
