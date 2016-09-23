@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?UPUCode,?SCCode,?VEHCode,?PINCode,?region,?noteen,?ptlabel,?notept,?talabel,?noteta,?mrlabel,?notemr,?urlabel,?noteur,?rulabel,?noteru,?zhlabel,?notezh,?thlabel,?noteth,?hilabel,?notehi,?aslabel,?noteas,?frlabel,?notefr,?arlabel,?gulabel,?salabel,?knlabel,?mllabel,?orlabel,?palabel,?silabel,?nelabel,?falabel,?pslabel,?siplabel,?sdlabel,?bhlabel,?bpylabel,?pop2011,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?UPUCode,?SCCode,?VEHCode,?PINCode,?region,?noteen,?ptlabel,?notept,?talabel,?noteta,?mrlabel,?notemr,?urlabel,?noteur,?rulabel,?noteru,?zhlabel,?notezh,?thlabel,?noteth,?hilabel,?notehi,?aslabel,?noteas,?frlabel,?notefr,?arlabel,?gulabel,?salabel,?knlabel,?mllabel,?orlabel,?palabel,?silabel,?nelabel,?falabel,?pslabel,?siplabel,?sdlabel,?bhlabel,?bpylabel,?newlabel,?pop2011,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("IN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -49,6 +49,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?neLabel = setLangTag(?nelabel, "ne")
   LET ?faLabel = setLangTag(?falabel, "fa")
   LET ?bhLabel = setLangTag(?bhlabel, "bh")
+  LET ?newLabel = setLangTag(?newlabel, "new")
   LET ?bpyLabel = setLangTag(?bpylabel, "bpy")
   LET ?ennoteLabel = setLangTag(?noteen, "en")
   LET ?ptnoteLabel = setLangTag(?notept, "pt")
@@ -112,6 +113,8 @@ CONSTRUCT {
                               skos:prefLabel "ভারতের রাজ্য ও কেন্দ্রশাসিত অঞ্চল"@bn ;
                               rdfs:label "印度的邦和中央直辖区"@zh ;
                               skos:prefLabel "印度的邦和中央直辖区"@zh ;
+                              rdfs:label "भारतया राज्यतेगु धलः"@new ;
+                              skos:prefLabel "भारतया राज्यतेगु धलः"@new ;
                               rdfs:label "ভারতর রাজ্য বারো কেন্দ্রশাসিত অঞ্চলহানি"@bpy ;
                               skos:prefLabel "ভারতর রাজ্য বারো কেন্দ্রশাসিত অঞ্চলহানি"@bpy ;
                               rdfs:label "भारत के राज्य अउरी संघ राज्यक्षेत्र"@bh ;
@@ -228,6 +231,7 @@ CONSTRUCT {
                   skos:prefLabel ?faLabel ;
                   skos:prefLabel ?bhLabel ;
                   skos:prefLabel ?bpyLabel ;
+                  skos:prefLabel ?newLabel ;
                   skos:note ?ennoteLabel ;
                   skos:note ?ptnoteLabel ;
                   skos:note ?frnoteLabel ;
