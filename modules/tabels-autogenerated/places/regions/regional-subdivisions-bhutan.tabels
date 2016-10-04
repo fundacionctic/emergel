@@ -19,6 +19,16 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionFIPSCodeResource = resource(concat("BT_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?regionHASCCodeResource = resource(concat("BT_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
+      /*name of the country in local languages*/
+      LET ?dzCountryLabel = setLangTag("འབྲུག་རྒྱལ་ཁབ་", "dz")
+      LET ?dzlatCountryLabel = setLangTag("druk gyal khap", "dz-Latn")
+      LET ?hiCountryLabel = setLangTag("भूटान", "hi")
+      LET ?guCountryLabel = setLangTag("ભૂતાન", "gu")
+      LET ?asCountryLabel = setLangTag("ভূটান", "as")
+      LET ?neCountryLabel = setLangTag("भूटान", "ne")
+      LET ?newCountryLabel = setLangTag("भुटान", "new")
+      LET ?boCountryLabel = setLangTag("འབྲུག་ཡུལ།", "bo")
+      LET ?bnCountryLabel = setLangTag("ভূটান", "bn")
 
   LET ?enLabel = setLangTag(?region, "en")
   LET ?dzLabel = setLangTag(?dzlabel, "dz")
@@ -120,7 +130,16 @@ CONSTRUCT {
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?dzCountryLabel ;
+               skos:prefLabel ?dzlatCountryLabel ;
+               skos:prefLabel ?hiCountryLabel ;
+               skos:prefLabel ?guCountryLabel ;
+               skos:prefLabel ?neCountryLabel ;
+               skos:prefLabel ?boCountryLabel ;
+               skos:prefLabel ?bnCountryLabel ;
+               skos:prefLabel ?newCountryLabel ;
+               skos:prefLabel ?asCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
