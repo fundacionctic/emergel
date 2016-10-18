@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?enlabel,?ptlabel,?rulabel,?arlabel,?arlatlabel,?pop2006,?pop1996,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?enlabel,?ptlabel,?rulabel,?arlabel,?arlatlabel,?bmlabel,?pop2006,?pop1996,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("BF_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BF_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -38,6 +38,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ruLabel = setLangTag(?rulabel, "ru")
   LET ?ptLabel = setLangTag(?ptlabel, "pt")
   LET ?arLabel = setLangTag(?arlabel, "ar")
+  LET ?bmLabel = setLangTag(?bmlabel, "bm")
   LET ?arlatLabel = setLangTag(?arlatlabel, "ar-Latn")
 
 
@@ -62,7 +63,9 @@ CONSTRUCT {
                               rdfs:label "Области Буркина-Фасо"@ru ;
                               skos:prefLabel "Области Буркина-Фасо"@ru ;
                               rdfs:label "Régions du Burkina Faso"@fr ;
-                              skos:prefLabel "Régions du Burkina Faso"@fr .
+                              skos:prefLabel "Régions du Burkina Faso"@fr ;
+                              rdfs:label "Burukina Faso ka dugu"@bm ;
+                              skos:prefLabel "Burukina Faso ka dugu"@bm .
   
   emergelModules:BFRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the regions of Burkina Faso"@en ;
@@ -102,6 +105,7 @@ CONSTRUCT {
                   skos:prefLabel ?ptLabel ;
                   skos:prefLabel ?ruLabel ;
                   skos:prefLabel ?arLabel ;
+                  skos:prefLabel ?bmLabel ;
                   skos:prefLabel ?arlatLabel ;
                   skos:inScheme emergelModules:BFRegionList;
                   emergel:hasCode ?regionCodeResource ;
