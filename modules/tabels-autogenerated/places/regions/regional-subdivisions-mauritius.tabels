@@ -52,7 +52,7 @@ WHEN not matches(?rowId,"") DO
   LET ?fraltLangLabel = setLangTag(?fraltlabel, "fr")
   ;
   WHEN NOT MATCHES (?LOCode,"") DO
-  LET ?regionLOCodeResource = resource(concat("MU_PLACE_LOCODE_",replace(?LOCode,"-","_")),emergelModules)
+  LET ?regionLOCodeResource = resource(concat("MU_PLACE_LOCODE_",replace(?LOCode," ","_"))
 }
 
 
