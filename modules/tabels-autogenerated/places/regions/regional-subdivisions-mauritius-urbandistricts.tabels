@@ -1,0 +1,109 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/MUurbandistricts/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/MUurbandistricts/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?provinceCode,?FIPSCode,?LOCode,?province,?frlabel,?nllabel,?ennote,?frnote,?nlnote] IN horizontal 
+    
+  LET ?regionResource = resource(concat("MU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?provinceResource = resource(concat("MU_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("MU_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceFIPSCodeResource = resource(concat("MU_DIVISION_LEVEL_2_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?provinceLOCodeResource = resource(concat("MU_PLACE_LOCODE_",replace(?LOCode," ","_")),emergelModules)
+
+  LET ?enLabel = setLangTag(?province, "en")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?nlLabel = setLangTag(?nllabel, "nl")
+  LET ?enNoteLangLabel = setLangTag(?ennote, "en")
+  LET ?frNoteLangLabel = setLangTag(?frnote, "fr")
+  LET ?nlNoteLangLabel = setLangTag(?nlnote, "nl")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:MUProvinceList a emergelModules:Country;
+                              rdfs:label "Urban districts of Mauritius" ;
+                              skos:prefLabel "Urban districts of Mauritius" ;
+                              rdfs:label "Urban districts of Mauritius"@en ;
+                              skos:prefLabel "Urban districts of Mauritius"@en ;
+                              rdfs:label "Stedelijke districten van Mauritius"@nl ;
+                              skos:prefLabel "Stedelijke districten van Mauritius"@nl ;
+                              rdfs:label "Districts urbains du Maurice"@fr ;
+                              skos:prefLabel "Districts urbains du Maurice"@fr .
+  
+  emergelModules:MUProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the urban districts of Mauritius"@en ;
+                                   skos:prefLabel "ISO codes for the urban districts of Mauritius"@en ;
+                                   rdfs:label "ISO codes for the urban districts of Mauritius" ;
+                                   skos:prefLabel "ISO codes for the urban districts of Mauritius" ;
+                                   rdfs:label "Codes ISO des districts urbains du Maurice"@fr ;
+                                   skos:prefLabel "Codes ISO des districts urbains du Maurice"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:MUProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the urban districts of Mauritius"@en ;
+                                   skos:prefLabel "FIPS codes for the urban districts of Mauritius"@en ;
+                                   rdfs:label "FIPS codes for the urban districts of Mauritius" ;
+                                   skos:prefLabel "FIPS codes for the urban districts of Mauritius" ;
+                                   rdfs:label "Codes FIPS des districts urbains du Maurice"@fr ;
+                                   skos:prefLabel "Codes FIPS des districts urbains du Maurice"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+  
+  emergelModules:MUPlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for places in Mauritius"@en ;
+                                   skos:prefLabel "UN/LOCODEs for places in Mauritius"@en ;
+                                   rdfs:label "LOCODEs des lieux de Maurice"@fr ;
+                                   skos:prefLabel "LOCODEs des lieux de Maurice"@fr ;
+                                   dct:publisher ?UNPublisher .
+
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?nlLabel ;
+                  skos:note ?enNoteLangLabel ;
+                  skos:note ?frNoteLangLabel ;
+                  skos:note ?nlNoteLangLabel ;
+                  skos:inScheme emergelModules:MUProvinceList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?provinceFIPSCodeResource ;
+                  emergel:hasCode ?provinceLOCodeResource ;
+                  skos:notation ?provinceCode ;
+                  skos:broader ?regionResource .
+
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:MUProvinceISOCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:MUProvinceFIPSCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceLOCodeResource a skos:Concept;
+                  rdfs:label ?LOCode ;
+                  skos:prefLabel ?LOCode ; 
+                  skos:inScheme emergelModules:MUPlacesLOCODEList;
+                  emergel:codeOf ?provinceResource .
+}
