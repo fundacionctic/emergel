@@ -38,6 +38,7 @@ WHEN not matches(?rowId,"") DO
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?CSOMUPublisher = resource("STANDARDIZATION_ORGANIZATION_CSOMU",emergelModules)
+  LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
 
 
 {
@@ -49,6 +50,9 @@ WHEN not matches(?rowId,"") DO
   ;
   WHEN not matches(?fraltlabel,"") DO
   LET ?fraltLangLabel = setLangTag(?fraltlabel, "fr")
+  ;
+  WHEN NOT MATCHES (?LOCode,"") DO
+  LET ?regionLOCodeResource = resource(concat("MU_PLACE_LOCODE_",replace(?LOCode,"-","_")),emergelModules)
 }
 
 
@@ -99,6 +103,13 @@ CONSTRUCT {
                                    rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des districts de Maurice"@fr ;
                                    skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des districts de Maurice"@fr ;
                                    dct:publisher ?HASCPublisher .
+  
+  emergelModules:MUPlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for places in Mauritius"@en ;
+                                   skos:prefLabel "UN/LOCODEs for places in Mauritius"@en ;
+                                   rdfs:label "LOCODEs des lieux de Maurice"@fr ;
+                                   skos:prefLabel "LOCODEs des lieux de Maurice"@fr ;
+                                   dct:publisher ?UNPublisher .
 
 }
 
@@ -154,6 +165,16 @@ CONSTRUCT {
                   emergel:codeOf ?regionResource .
 
   ?regionResource emergel:hasCode ?regionCSOMUCodeResource .
+}
+
+CONSTRUCT {
+  ?regionLOCodeResource a skos:Concept;
+                  rdfs:label ?LOCode ;
+                  skos:prefLabel ?LOCode ; 
+                  skos:inScheme emergelModules:MUPlacesLOCODEList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionResource emergel:hasCode ?regionLOCodeResource .
 }
 
 CONSTRUCT {
