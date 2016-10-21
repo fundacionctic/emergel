@@ -13,12 +13,13 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?FIPSCode, ?IRNICCode, ?HASCCode, ?district, ?region, ?faaltlabel, ?faaltlabel1, ?azlabel, ?azaltlabel, ?kalabel, ?kulabel, ?ckblabel, ?tklabel, ?enlabel, ?capital, ?capitalCode, ?timezone, ?timezonesummer, ?trlabel, ?arlabel, ?mznlabel, ?glklabel, ?lrclabel, ?pslabel, ?urlabel] IN horizontal 
+    MATCH [?regionCode, ?FIPSCode, ?IRNICCode, ?HASCCode, ?AMARCode, ?region, ?faaltlabel, ?faaltlabel1, ?azlabel, ?azaltlabel, ?kalabel, ?kulabel, ?ckblabel, ?tklabel, ?enlabel, ?capital, ?capitalCode, ?timezone, ?timezonesummer, ?trlabel, ?arlabel, ?mznlabel, ?glklabel, ?lrclabel, ?pslabel, ?urlabel, ?one, ?two, ?three, ?four, ?five] IN horizontal 
     
   LET ?regionResource = resource(concat("IR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("IR_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?HASCCodeResource = resource(concat("IR_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?AMARCodeResource = resource(concat("IR_DIVISION_LEVEL_1_AMAR_CODE_",replace(?AMARCode,"-","_")),emergelModules)
   LET ?ISOResource = resource("IRN",euCountry)
   /*name of the country in local languages*/
   LET ?arcCountryLabel = setLangTag("ܐܝܪܐܢ", "arc")
@@ -39,12 +40,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?tkCountryLabel = setLangTag("Eýran", "tk")
   LET ?urCountryLabel = setLangTag("ایران", "ur")
 
-  LET ?regionADMCodeResource = resource(concat("IR_ADMINISTRATIVE_REGIONS_",?district),emergelModules)
-
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?IRNICPublisher = resource("STANDARDIZATION_ORGANIZATION_IRNIC",emergelModules)
+  LET ?AMARPublisher = resource("STANDARDIZATION_ORGANIZATION_AMAR",emergelModules)
   
   LET ?faLabel = setLangTag(?region, "fa")
   LET ?faaltLangLabel = setLangTag(?faaltlabel, "fa-Latn")
@@ -85,6 +85,21 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 ;
   WHEN not matches(?pslabel,"") DO
   LET ?psLangLabel = setLangTag(?pslabel, "ps")
+;
+  WHEN matches(?one, "yes") DO
+    LET ?oneSchema = ?regionResource
+;
+  WHEN matches(?two, "yes") DO
+    LET ?twoSchema = ?regionResource
+;
+  WHEN matches(?three, "yes") DO
+    LET ?threeSchema = ?regionResource
+;
+  WHEN matches(?four, "yes") DO
+    LET ?fourSchema = ?regionResource
+;
+  WHEN matches(?five, "yes") DO
+    LET ?fiveSchema = ?regionResource
  }   
 
 CONSTRUCT {
@@ -162,12 +177,79 @@ CONSTRUCT {
                                    skos:prefLabel "IRNIC - ایران کے صوبے"@ur ;
                                    dct:publisher ?IRNICPublisher .
 
+  emergelModules:IRProvinceLevelDivisionAMARCodeList a emergelModules:Country;
+                                   rdfs:label "AMAR codes for the provinces of Iran"@en ;
+                                   skos:prefLabel "AMAR codes for the provinces of Iran"@en ;
+                                   rdfs:label "AMAR - محافظات إيران"@ar ;
+                                   skos:prefLabel "AMAR - محافظات إيران"@ar ;
+                                   rdfs:label "AMAR - mhafzat ayran"@ar-Latn ;
+                                   skos:prefLabel "AMAR - mhafzat ayran"@ar-Latn ;
+                                   rdfs:label "AMAR - astan‌hafa afaran"@fa-Latn ;
+                                   skos:prefLabel "AMAR - astan‌hafa afaran"@fa-Latn ;
+                                   rdfs:label "AMAR - İran ostanları"@az ;
+                                   skos:prefLabel "AMAR - İran ostanları"@az ; 
+                                   rdfs:label "AMAR - یران ایالت‌لری"@az-Arab ;
+                                   skos:prefLabel "AMAR - یران ایالت‌لری"@az-Arab ;
+                                   rdfs:label "AMAR - ایران کے صوبے"@ur ;
+                                   skos:prefLabel "AMAR - ایران کے صوبے"@ur ;
+                                   dct:publisher ?AMARPublisher .
+
   emergelModules:IRProvinceLevelDivisionHASCCodeList a emergelModules:Country;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Iran" ;
                                    skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Iran" ;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Iran"@en ;
                                    skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Iran"@en ;
                                    dct:publisher ?HASCPublisher .
+  
+  emergelModules:IRoneRegionList a emergelModules:Country;
+                              rdfs:label "Administrative regions of Iran: Region 1" ;
+                              skos:prefLabel "Administrative regions of Iran: Region 1" ;
+                              rdfs:label "Administrative regions of Iran: Region 1"@en ;
+                              skos:prefLabel "Administrative regions of Iran: Region 1"@en ;
+                              rdfs:label "ایران کے علاقے: علاقہ 1"@ur ;
+                              skos:prefLabel "ایران کے علاقے: علاقہ 1"@ur ;
+                              rdfs:label "منطقه‌بندی استان‌های ایران: منطقه ۱"@fa ;
+                              skos:prefLabel "منطقه‌بندی استان‌های ایران: منطقه ۱"@fa .
+  
+  emergelModules:IRtwoRegionList a emergelModules:Country;
+                              rdfs:label "Administrative regions of Iran: Region 2" ;
+                              skos:prefLabel "Administrative regions of Iran: Region 2" ;
+                              rdfs:label "Administrative regions of Iran: Region 2"@en ;
+                              skos:prefLabel "Administrative regions of Iran: Region 2"@en ;
+                              rdfs:label "ایران کے علاقے: علاقہ 2"@ur ;
+                              skos:prefLabel "ایران کے علاقے: علاقہ 2"@ur ;
+                              rdfs:label "منطقه‌بندی استان‌های ایران: منطقه ۲"@fa ;
+                              skos:prefLabel "منطقه‌بندی استان‌های ایران: منطقه ۲"@fa .
+  
+  emergelModules:IRthreeRegionList a emergelModules:Country;
+                              rdfs:label "Administrative regions of Iran: Region 3" ;
+                              skos:prefLabel "Administrative regions of Iran: Region 3" ;
+                              rdfs:label "Administrative regions of Iran: Region 3"@en ;
+                              skos:prefLabel "Administrative regions of Iran: Region 3"@en ;
+                              rdfs:label "ایران کے علاقے: علاقہ 3"@ur ;
+                              skos:prefLabel "ایران کے علاقے: علاقہ 3"@ur ;
+                              rdfs:label "منطقه‌بندی استان‌های ایران: منطقه ۳"@fa ;
+                              skos:prefLabel "Aمنطقه‌بندی استان‌های ایران: منطقه ۳"@fa .
+  
+  emergelModules:IRfourRegionList a emergelModules:Country;
+                              rdfs:label "Administrative regions of Iran: Region 4" ;
+                              skos:prefLabel "Administrative regions of Iran: Region 4" ;
+                              rdfs:label "Administrative regions of Iran: Region 4"@en ;
+                              skos:prefLabel "Administrative regions of Iran: Region 4"@en ;
+                              rdfs:label "ایران کے علاقے: علاقہ 4"@ur ;
+                              skos:prefLabel "ایران کے علاقے: علاقہ 4"@ur ;
+                              rdfs:label "منطقه‌بندی استان‌های ایران: منطقه ۴"@fa ;
+                              skos:prefLabel "منطقه‌بندی استان‌های ایران: منطقه ۴"@fa .
+  
+  emergelModules:IRfiveRegionList a emergelModules:Country;
+                              rdfs:label "Administrative regions of Iran: Region 5" ;
+                              skos:prefLabel "Administrative regions of Iran: Region 5" ;
+                              rdfs:label "Administrative regions of Iran: Region 5"@en ;
+                              skos:prefLabel "Administrative regions of Iran: Region 5"@en ;
+                              rdfs:label "ایران کے علاقے: علاقہ 5"@ur ;
+                              skos:prefLabel "ایران کے علاقے: علاقہ 5"@ur ;
+                              rdfs:label "منطقه‌بندی استان‌های ایران: منطقه ۵"@fa ;
+                              skos:prefLabel "منطقه‌بندی استان‌های ایران: منطقه ۵"@fa .
   
   emergelModules:IRPlacesList a emergelModules:Country;
                                    rdfs:label "Places in Iran"@en ;
@@ -197,8 +279,8 @@ CONSTRUCT {
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
                   emergel:hasCode ?HASCCodeResource ;
+                  emergel:hasCode ?AMARCodeResource ;
                   skos:notation ?regionCode ;
-                  skos:broader ?regionADMCodeResource ;
                   skos:broader ?ISOResource ;
                   emergel:capital ?capitalResource ;
                   skos:narrower ?capitalResource .
@@ -239,6 +321,12 @@ CONSTRUCT {
                   rdfs:label ?HASCCode ;
                   skos:prefLabel ?HASCCode ; 
                   skos:inScheme emergelModules:IRProvinceLevelDivisionHASCCodeList ;
+                  emergel:codeOf ?regionResource .
+  
+  ?AMARCodeResource a skos:Concept;
+                  rdfs:label ?AMARCode ;
+                  skos:prefLabel ?AMARCode ; 
+                  skos:inScheme emergelModules:IRProvinceLevelDivisionAMARCodeList ;
                   emergel:codeOf ?regionResource .
   
   ?capitalResource a skos:Concept ;
@@ -290,4 +378,29 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:prefLabel ?psLangLabel  .
+}
+
+CONSTRUCT {
+  
+  ?oneSchema skos:inScheme emergelModules:IRoneRegionList .
+}
+
+CONSTRUCT {
+  
+  ?twoSchema skos:inScheme emergelModules:IRtwoRegionList .
+}
+
+CONSTRUCT {
+  
+  ?threeSchema skos:inScheme emergelModules:IRthreeRegionList .
+}
+
+CONSTRUCT {
+  
+  ?fourSchema skos:inScheme emergelModules:IRfourRegionList .
+}
+
+CONSTRUCT {
+  
+  ?fiveSchema skos:inScheme emergelModules:IRfiveRegionList .
 }
