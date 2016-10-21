@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?INECLCode,?ISOCode,?region,?esalt,?esalt1,?NOTATIONCode,?Note,?esnote,?denote,?en,?de,?qu,?qualt] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?INECLCode,?HASCCode,?ISOCode,?region,?esalt,?esalt1,?NOTATIONCode,?Note,?esnote,?denote,?en,?de,?qu,?qualt] IN horizontal 
     
   LET ?regionResource = resource(concat("CL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("CL_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("CL_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
   LET ?INECLCodeResource = resource(concat("CL_DIVISION_LEVEL_1_INECL_CODE_",?INECLCode),emergelModules)
   LET ?NOTATIONCodeResource = resource(concat("CL_DIVISION_LEVEL_1_IFAM_CODE_",?NOTATIONCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
@@ -34,6 +35,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?INECLPublisher = resource("STANDARDIZATION_ORGANIZATION_INECL",emergelModules)
     
 
@@ -76,7 +78,16 @@ CONSTRUCT {
                                    skos:prefLabel "INE (National Institute for Statistics of Chile) codes for the regions of Chile"@en ;
                                    rdfs:label "Códigos del INE (Instituto Nacional de Estadísticas de Chile) de las regiones de Chile"@es ;
                                    skos:prefLabel "Códigos del INE (Instituto Nacional de Estadísticas de Chile) de las regiones de Chile"@es ;
-                                   dct:publisher ?INECLPublisher . 
+                                   dct:publisher ?INECLPublisher .
+
+  emergelModules:CLRegionsHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Chile" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Chile" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Chile"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Chile"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de las regiones de Chile"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de las regiones de Chile"@es ;
+                                   dct:publisher ?HASCPublisher .  
 
   emergelModules:CLRegionsNOTATIONCodeList a emergelModules:Country;
                                    rdfs:label "Roman numeral codes for the regions of Chile" ;
@@ -106,6 +117,7 @@ CONSTRUCT {
                   emergel:hasCode ?regionCodeResource ;
                   skos:notation ?regionCode ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
                   emergel:hasCode ?INECLCodeResource ;
                   emergel:hasCode ?NOTATIONCodeResource ;
                   skos:broader ?ISOResource .
@@ -122,6 +134,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:CLRegionsFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:CLRegionsHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?INECLCodeResource a skos:Concept;
