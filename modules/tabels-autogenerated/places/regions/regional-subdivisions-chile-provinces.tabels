@@ -16,7 +16,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?provinceResource = resource(concat("CL_DIVISION_LEVEL_2_",replace(?INECLCode,"[^0-9]","_")),emergelModules)
   LET ?INECLprovinceCodeResource = resource(concat("CL_DIVISION_LEVEL_2_INECL_CODE_",replace(?INECLCode,"[^0-9]","_")),emergelModules)
-  
+  LET ?CLprovinceHASCCodeResource = resource(concat("CL_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+
   LET ?regionResource = resource(concat("CL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
 
   LET ?esLabel = setLangTag(?province, "es")
@@ -25,6 +26,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enaltLabel = setLangTag(?enalt, "en")
 
   LET ?INECLPublisher = resource("STANDARDIZATION_ORGANIZATION_INECL",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
     
 
 CONSTRUCT {
@@ -45,7 +47,16 @@ CONSTRUCT {
                                    skos:prefLabel "INE (Instituto Nacional de Estadísticas de Chile) codes for the provinces of Chile"@en ;
                                    rdfs:label "Códigos INE (Instituto Nacional de Estadísticas de Chile) de las provincias de Chile"@es ;
                                    skos:prefLabel "Códigos INE (Instituto Nacional de Estadísticas de Chile) de las provincias de Chile"@es ;
-                                   dct:publisher ?INECLPublisher .                                
+                                   dct:publisher ?INECLPublisher .
+
+  emergelModules:CLProvincesHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Chile" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Chile" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Chile"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Chile"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de las provincias de Chile"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de las provincias de Chile"@es ;
+                                   dct:publisher ?HASCPublisher .                            
 }
 
 CONSTRUCT {
@@ -57,6 +68,7 @@ CONSTRUCT {
                   skos:altLabel ?enaltLabel ;
                   skos:inScheme emergelModules:CLProvincesList;
                   emergel:hasCode ?INECLprovinceCodeResource ;
+                  emergel:hasCode ?CLprovinceHASCCodeResource ;
                   skos:notation ?INECLCode ;
                   skos:broader ?regionResource .
   
@@ -66,5 +78,11 @@ CONSTRUCT {
                   rdfs:label ?INECLCode ;
                   skos:prefLabel ?INECLCode ; 
                   skos:inScheme emergelModules:CLProvincesINECLCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?CLprovinceHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:CLProvincesHASCCodeList;
                   emergel:codeOf ?provinceResource .
 }

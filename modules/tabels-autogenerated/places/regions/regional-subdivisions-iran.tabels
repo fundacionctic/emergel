@@ -13,11 +13,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?FIPSCode, ?IRNICCode, ?district, ?region, ?faaltlabel, ?faaltlabel1, ?azlabel, ?azaltlabel, ?kalabel, ?kulabel, ?ckblabel, ?tklabel, ?enlabel, ?capital, ?capitalCode, ?timezone, ?timezonesummer, ?trlabel, ?arlabel, ?mznlabel, ?glklabel, ?lrclabel, ?pslabel, ?urlabel] IN horizontal 
+    MATCH [?regionCode, ?FIPSCode, ?IRNICCode, ?HASCCode, ?district, ?region, ?faaltlabel, ?faaltlabel1, ?azlabel, ?azaltlabel, ?kalabel, ?kulabel, ?ckblabel, ?tklabel, ?enlabel, ?capital, ?capitalCode, ?timezone, ?timezonesummer, ?trlabel, ?arlabel, ?mznlabel, ?glklabel, ?lrclabel, ?pslabel, ?urlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("IR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("IR_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?HASCCodeResource = resource(concat("IR_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?ISOResource = resource("IRN",euCountry)
   /*name of the country in local languages*/
   LET ?arcCountryLabel = setLangTag("ܐܝܪܐܢ", "arc")
@@ -39,6 +40,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?urCountryLabel = setLangTag("ایران", "ur")
 
   LET ?regionADMCodeResource = resource(concat("IR_ADMINISTRATIVE_REGIONS_",?district),emergelModules)
+
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?IRNICPublisher = resource("STANDARDIZATION_ORGANIZATION_IRNIC",emergelModules)
   
   LET ?faLabel = setLangTag(?region, "fa")
   LET ?faaltLangLabel = setLangTag(?faaltlabel, "fa-Latn")
@@ -119,7 +125,8 @@ CONSTRUCT {
                                    rdfs:label "ISO 3166-2:IR - یران ایالت‌لری"@az-Arab ;
                                    skos:prefLabel "ISO 3166-2:IR - یران ایالت‌لری"@az-Arab ;
                                    rdfs:label "ISO 3166-2:IR - ایران کے صوبے"@ur ;
-                                   skos:prefLabel "ISO 3166-2:IR - ایران کے صوبے"@ur .
+                                   skos:prefLabel "ISO 3166-2:IR - ایران کے صوبے"@ur ;
+                                   dct:publisher ?ISOPublisher .
   
   emergelModules:IRProvinceLevelDivisionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the provinces of Iran"@en ;
@@ -135,7 +142,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS - یران ایالت‌لری"@az-Arab ;
                                    skos:prefLabel "FIPS - یران ایالت‌لری"@az-Arab ;
                                    rdfs:label "FIPS - ایران کے صوبے"@ur ;
-                                   skos:prefLabel "FIPS - ایران کے صوبے"@ur .
+                                   skos:prefLabel "FIPS - ایران کے صوبے"@ur ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:IRProvinceLevelDivisionIRNICCodeList a emergelModules:Country;
                                    rdfs:label "IRNIC codes for the provinces of Iran"@en ;
@@ -151,7 +159,15 @@ CONSTRUCT {
                                    rdfs:label "IRNIC - یران ایالت‌لری"@az-Arab ;
                                    skos:prefLabel "IRNIC - یران ایالت‌لری"@az-Arab ;
                                    rdfs:label "IRNIC - ایران کے صوبے"@ur ;
-                                   skos:prefLabel "IRNIC - ایران کے صوبے"@ur .
+                                   skos:prefLabel "IRNIC - ایران کے صوبے"@ur ;
+                                   dct:publisher ?IRNICPublisher .
+
+  emergelModules:IRProvinceLevelDivisionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Iran" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Iran" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Iran"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Iran"@en ;
+                                   dct:publisher ?HASCPublisher .
   
   emergelModules:IRPlacesList a emergelModules:Country;
                                    rdfs:label "Places in Iran"@en ;
@@ -180,6 +196,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:IRProvinceLevelDivisionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?regionADMCodeResource ;
                   skos:broader ?ISOResource ;
@@ -216,6 +233,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:IRProvinceLevelDivisionFIPSCodeList ;
+                  emergel:codeOf ?regionResource .
+  
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:IRProvinceLevelDivisionHASCCodeList ;
                   emergel:codeOf ?regionResource .
   
   ?capitalResource a skos:Concept ;
