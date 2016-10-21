@@ -35,7 +35,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
-  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?INECLPublisher = resource("STANDARDIZATION_ORGANIZATION_INECL",emergelModules)
     
 
