@@ -12,12 +12,13 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?svlabel,?enlabel,?rulabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?RCCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?svlabel,?enlabel,?rulabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?HASCCode,?RCCode,?ISO2Code,?ISO3Code] IN horizontal 
     
   LET ?regionResource = resource(concat("FI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("FI_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("FI_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?regionRCCodeResource = resource(concat("FI_DIVISION_LEVEL_1_REGIONAL_COUNCIL_CODE_",replace(?RCCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("FI_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?fiLabel = setLangTag(?region, "fi")
   LET ?svLangLabel = setLangTag(?svlabel, "sv")
@@ -26,6 +27,14 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
+
+{
+ WHEN not matches(?ISO2Code,"") DO
+ LET ?regionISO2CodeResource = resource(concat("ISO_ALPHA_2_COUNTRY_CODE_",?ISO2Code),emergelModules)
+ ;
+ WHEN not matches(?ISO3Code,"") DO
+ LET ?regionISO3CodeResource = resource(concat("ISO_ALPHA_3_COUNTRY_CODE_",?ISO3Code),emergelModules)
+  }
 
 CONSTRUCT {
   
@@ -59,6 +68,19 @@ CONSTRUCT {
                                    rdfs:label "Koodit FIPS - Suomen maakunnat"@fi ;
                                    skos:prefLabel "Koodit FIPS - Suomen maakunnat"@fi .
 
+  emergelModules:FIRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Finland"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Finland"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de las regiones de Finlandia"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de las regiones de Finlandia"@es ;
+                                   rdfs:label "Codis HASC (Hierarchical administrative subdivision codes) de les regions de Finlàndia"@ca ;
+                                   skos:prefLabel "Codis HASC (Hierarchical administrative subdivision codes) de les regions de Finlàndia"@ca ;
+                                   rdfs:label "HASC (Hierarchical administrative subdivision codes) koder - Norges fylkeskommunen"@no ;
+                                   skos:prefLabel "HASC (Hierarchical administrative subdivision codes) koder - Norges fylkeskommunen"@no ;
+                                   rdfs:label "Koodit HASC (Hierarchical administrative subdivision codes) - Suomen maakunnat"@fi ;
+                                   skos:prefLabel "Koodit HASC (Hierarchical administrative subdivision codes) - Suomen maakunnat"@fi ;
+                                   dct:publisher ?HASCPublisher .
+
   emergelModules:FIRegionRCCodeList a emergelModules:Country;
                                    rdfs:label "Ministry of the Interior's (Suomen sisäministeri) codes for the regions of Finland" ;
                                    skos:prefLabel "Ministry of the Interior's (Suomen sisäministeri) codes for the regions of Finland" ;
@@ -78,7 +100,34 @@ CONSTRUCT {
   emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
+
+  emergelModules:ISOALPHA2CountryClassification a emergelModules:Country ;
+                                   skos:prefLabel "ISO-3166 alpha-2 designators for countries, dependent territories and special areas of geographical interest" ;
+                                   rdfs:label "ISO-3166 alpha-2 designators for countries, dependent territories and special areas of geographical interest" ;
+                                   skos:prefLabel "ISO-3166 alpha-2 designators for countries, dependent territories and special areas of geographical interest"@en ;
+                                   rdfs:label "ISO-3166 alpha-2 designators for countries, dependent territories and special areas of geographical interest"@en ;
+                                   skos:prefLabel "Codes pays ISO-3166 alpha-2"@fr ;
+                                   rdfs:label "Codes pays ISO-3166 alpha-2"@fr ;
+                                   skos:prefLabel "Codici di paesi ISO-3166 alpha-2"@it ;
+                                   rdfs:label "Codici di paesi ISO-3166 alpha-2"@it ;
+                                   skos:prefLabel "Codis de país ISO-3166 alpha-2"@ca ;
+                                   rdfs:label "Codis de país ISO-3166 alpha-2"@ca ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:ISOALPHA3CountryClassification a emergelModules:Country ;
+                                   skos:prefLabel "ISO-3166 alpha-3 designators for countries, dependent territories and special areas of geographical interest" ;
+                                   rdfs:label "ISO-3166 alpha-3 designators for countries, dependent territories and special areas of geographical interest" ;
+                                   skos:prefLabel "ISO-3166 alpha-3 designators for countries, dependent territories and special areas of geographical interest"@en ;
+                                   rdfs:label "ISO-3166 alpha-3 designators for countries, dependent territories and special areas of geographical interest"@en ;
+                                   skos:prefLabel "Codes pays ISO-3166 alpha-3"@fr ;
+                                   rdfs:label "Codes pays ISO-3166 alpha-3"@fr ;
+                                   skos:prefLabel "Codici di paesi ISO-3166 alpha-3"@it ;
+                                   rdfs:label "Codici di paesi ISO-3166 alpha-3"@it ;
+                                   skos:prefLabel "Codis de país ISO-3166 alpha-3"@ca ;
+                                   rdfs:label "Codis de país ISO-3166 alpha-3"@ca ;
+                                   dct:publisher ?ISOPublisher .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -90,6 +139,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:FIRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   emergel:hasCode ?regionRCCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource ;
@@ -125,9 +175,37 @@ CONSTRUCT {
                   skos:inScheme emergelModules:FIRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
 
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:FIRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+
   ?regionRCCodeResource a skos:Concept;
                   rdfs:label ?RCCode ;
                   skos:prefLabel ?RCCode ; 
                   skos:inScheme emergelModules:FIRegionRCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionISO2CodeResource .
+
+  ?regionISO2CodeResource a skos:Concept;
+                  rdfs:label ?ISO2Code ;
+                  skos:prefLabel ?ISO2Code ;
+                  skos:inScheme emergelModules:ISOALPHA2CountryClassification;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionISO3CodeResource .
+
+  ?regionISO3CodeResource a skos:Concept;
+                  rdfs:label ?ISO3Code ;
+                  skos:prefLabel ?ISO3Code ;
+                  skos:inScheme emergelModules:ISOALPHA3CountryClassification;
                   emergel:codeOf ?regionResource .
 }
