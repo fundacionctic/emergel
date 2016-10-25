@@ -28,6 +28,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
 
+  
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
 {
  WHEN not matches(?ISO2Code,"") DO
  LET ?regionISO2CodeResource = resource(concat("ISO_ALPHA_2_COUNTRY_CODE_",?ISO2Code),emergelModules)
@@ -56,7 +61,8 @@ CONSTRUCT {
                                    rdfs:label "Koodit ISO 3166-2:FI"@fi ;
                                    skos:prefLabel "Koodit ISO 3166-2:FI"@fi ;
                                    rdfs:label "ISO 3166-2:FI-koder"@sv ;
-                                   skos:prefLabel "ISO 3166-2:FI-koder"@sv .
+                                   skos:prefLabel "ISO 3166-2:FI-koder"@sv ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:FIRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the regions of Finland" ;
@@ -66,7 +72,8 @@ CONSTRUCT {
                                    rdfs:label "FIPS-koder - Landskapsförbund i Finland"@sv ;
                                    skos:prefLabel "FIPS-koder - Landskapsförbund i Finland"@sv ;
                                    rdfs:label "Koodit FIPS - Suomen maakunnat"@fi ;
-                                   skos:prefLabel "Koodit FIPS - Suomen maakunnat"@fi .
+                                   skos:prefLabel "Koodit FIPS - Suomen maakunnat"@fi ;
+                                   dct:publisher ?FIPSPublisher .
 
   emergelModules:FIRegionHASCCodeList a emergelModules:Country;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Finland"@en ;
