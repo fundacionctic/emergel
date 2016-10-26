@@ -12,16 +12,21 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?eolabel,?ISOCode] IN horizontal 
+    MATCH [?eolabel,?ISOCode,?eoaltlabel] IN horizontal 
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?eoLangLabel = setLangTag(?eolabel, "eo")
   
-
+  WHEN not matches(?eoaltlabel,"") DO
+   LET ?eoaltLangLabel = setLangTag(?eoaltlabel, "eo")
     
 
 
 CONSTRUCT {
   
   ?ISOResource skos:prefLabel ?eoLangLabel .
+}
+
+CONSTRUCT {
+  ?ISOResource skos:altLabel ?eoaltLangLabel .
 }
