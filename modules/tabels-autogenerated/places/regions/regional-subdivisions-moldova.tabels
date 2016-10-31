@@ -12,11 +12,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?note_en,?ISOCode,?bglabel,?gaglabel,?molabel,?rulabel,?uklabel,?ro_alt_label1,?tldCode,?enlabel,?ro_alt_label,?FIPSCode] IN horizontal 
+    MATCH [?regionCode,?region,?note_en,?ISOCode,?bglabel,?gaglabel,?molabel,?rulabel,?uklabel,?ro_alt_label1,?tldCode,?enlabel,?ro_alt_label,?FIPSCode,?CARPLATECode,?HASCCode,?CUATMCode] IN horizontal 
     
   LET ?regionResource = resource(concat("MD_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MD_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("MD_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("MD_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
           /*name of the country in local languages*/
       LET ?moaltCountryLabel = setLangTag("Република Молдова", "mo")
@@ -26,17 +27,25 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?roLabel = setLangTag(?region, "ro")
   LET ?moLangLabel = setLangTag(?molabel, "mo")
+  LET ?bgLangLabel = setLangTag(?bglabel, "bg")
   LET ?ruLangLabel = setLangTag(?rulabel, "ru")
   LET ?ukLangLabel = setLangTag(?uklabel, "uk")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?roaltLangLabel = setLangTag(?ro_alt_label, "ro")
   LET ?ro_lang_label1 = setLangTag(?ro_alt_label1, "ro")
   LET ?note_enLang = setLangTag(?note_en, "en")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   
 {
-  WHEN not matches(?bglabel,"") DO
-  LET ?bgLangLabel = setLangTag(?bglabel, "bg")
-;
+  WHEN not matches(?CUATMCode,"") DO
+  LET ?regionCUATMCodeResource = resource(concat("MD_DIVISION_LEVEL_1_CUATM_CODE_",replace(?CUATMCode,"-","_")),emergelModules)
+  ;
+  WHEN not matches(?CARPLATECode,"") DO
+  LET ?regionCARPLATECodeResource = resource(concat("MD_DIVISION_LEVEL_1_CARPLATE_CODE_",replace(?CARPLATECode,"-","_")),emergelModules)
+  ;
   WHEN not matches(?gaglabel,"") DO
   LET ?gagLangLabel = setLangTag(?gaglabel, "gag")
 }
@@ -55,18 +64,18 @@ CONSTRUCT {
                               skos:prefLabel "Административно-территориальное деление Молдавии"@ru ;
                               rdfs:label "Райоанеле Републичий Молдова"@mo ;
                               skos:prefLabel "Райоанеле Републичий Молдова"@mo ;
-                              rdfs:label "Административно деление на Молдова"@bg ;
-                              skos:prefLabel "Административно деление на Молдова"@bg .
+                              rdfs:label "Административно деление на Молдова: Райони"@bg ;
+                              skos:prefLabel "Административно деление на Молдова: Райони"@bg .
   
   emergelModules:MDDistrictISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the districts of Moldova"@en ;
                                    skos:prefLabel "ISO codes for the districts of Moldova"@en ;
                                    rdfs:label "ISO codes for the districts of Moldova" ;
                                    skos:prefLabel "ISO codes for the districts of Moldova" ;
-                                   rdfs:label "Listă de coduri ISO 3166-2:MD - Moldova"@ro ;
-                                   skos:prefLabel "Listă de coduri ISO 3166-2:MD - Moldova"@ro ;
-                                   rdfs:label "Листэ де кодури ISO 3166-2:MD - Молдова"@mo ;
-                                   skos:prefLabel "Листэ де кодури ISO 3166-2:MD - Молдова"@mo ;
+                                   rdfs:label "Listă de coduri ISO 3166-2:MD - Raioanele Republicii Moldova"@ro ;
+                                   skos:prefLabel "Listă de coduri ISO 3166-2:MD - Raioanele Republicii Moldova"@ro ;
+                                   rdfs:label "Листэ де кодури ISO 3166-2:MD - Райоанеле Републичий Молдова"@mo ;
+                                   skos:prefLabel "Листэ де кодури ISO 3166-2:MD - Райоанеле Републичий Молдова"@mo ;
                                    rdfs:label "Геокоди по стандарту ISO 3166-2:MD - Молдова"@uk ;
                                    skos:prefLabel "Геокоди по стандарту ISO 3166-2:MD - Молдова"@uk .
 
@@ -75,18 +84,55 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the districts of Moldova"@en ;
                                    rdfs:label "FIPS codes for the districts of Moldova" ;
                                    skos:prefLabel "FIPS codes for the districts of Moldova" ;
-                                   rdfs:label "Listă de coduri FIPS - Moldova"@ro ;
-                                   skos:prefLabel "Listă de coduri FIPS - Moldova"@ro ;
-                                   rdfs:label "Листэ де кодури ФИПС/FIPS - Молдова"@mo ;
-                                   skos:prefLabel "Листэ де кодури ФИПС/FIPS - Молдова"@mo ;
+                                   rdfs:label "Listă de coduri FIPS - Raioanele Republicii Moldova"@ro ;
+                                   skos:prefLabel "Listă de coduri FIPS - Raioanele Republicii Moldova"@ro ;
+                                   rdfs:label "Листэ де кодури ФИПС/FIPS - Райоанеле Републичий Молдова"@mo ;
+                                   skos:prefLabel "Листэ де кодури ФИПС/FIPS - Райоанеле Републичий Молдова"@mo ;
                                    rdfs:label "Геокоди по стандарту FIPS - Молдова"@uk ;
                                    skos:prefLabel "Геокоди по стандарту FIPS - Молдова"@uk .
+
+  emergelModules:MDDistrictHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Moldova" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Moldova" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Moldova"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Moldova"@en ;
+                                   rdfs:label "Listă de coduri HASC (Hierarchical administrative subdivision codes) - Raioanele Republicii Moldova"@ro ;
+                                   skos:prefLabel "Listă de coduri HASC (Hierarchical administrative subdivision codes) - Raioanele Republicii Moldova"@ro ;
+                                   rdfs:label "Földrajzi kódokat HASC (Hierarchical administrative subdivision codes) - Megyék"@hu ;
+                                   skos:prefLabel "Földrajzi kódokat HASC (Hierarchical administrative subdivision codes) - Megyék"@hu ;
+                                   rdfs:label "Листэ де кодури ХАСК/HASC (Hierarchical administrative subdivision codes) - Райоанеле Републичий Молдова"@mo ;
+                                   skos:prefLabel "Листэ де кодури ХАСК/HASC (Hierarchical administrative subdivision codes) - Райоанеле Републичий Молдова"@mo ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:MDDistrictCUATMCodeList a emergelModules:Country;
+                                   rdfs:label "CUATM2013 codes for the districts of Moldova"@en ;
+                                   skos:prefLabel "CUATM2013 codes for the districts of Moldova"@en ;
+                                   rdfs:label "CUATM2013 codes for the districts of Moldova" ;
+                                   skos:prefLabel "CUATM2013 codes for the districts of Moldova" ;
+                                   rdfs:label "Listă de coduri CUATM2013 - Raioanele Republicii Moldova"@ro ;
+                                   skos:prefLabel "Listă de coduri CUATM2013 - Raioanele Republicii Moldova"@ro ;
+                                   rdfs:label "Листэ де кодури CUATM2013 - Райоанеле Републичий Молдова"@mo ;
+                                   skos:prefLabel "Листэ де кодури CUATM2013 - Райоанеле Републичий Молдова"@mo ;
+                                   rdfs:label "Геокоди по стандарту CUATM2013 - Молдова"@uk ;
+                                   skos:prefLabel "Геокоди по стандарту CUATM2013 - Молдова"@uk .
+
+  emergelModules:MDDistrictCARPLATECodeList a emergelModules:Country;
+                                   rdfs:label "Car plate codes for the districts of Moldova"@en ;
+                                   skos:prefLabel "Car plate codes for the districts of Moldova"@en ;
+                                   rdfs:label "Car plate codes for the districts of Moldova" ;
+                                   skos:prefLabel "Car plate codes for the districts of Moldova" ;
+                                   rdfs:label "Listă de coduri de înmatriculare auto în Republica Moldova - Raioanele Republicii Moldova"@ro ;
+                                   skos:prefLabel "Listă de coduri de înmatriculare auto în Republica Moldova - Raioanele Republicii Moldova"@ro ;
+                                   rdfs:label "Листэ де кодури де ынматрикуларе ауто ын Република Молдова - Райоанеле Републичий Молдова"@mo ;
+                                   skos:prefLabel "Листэ де кодури де ынматрикуларе ауто ын Република Молдова - Райоанеле Републичий Молдова"@mo .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?roLabel ;
+                  skos:prefLabel ?bgLangLabel ;
                   skos:note ?note_enLang ;
                   skos:prefLabel ?moLangLabel ;
                   skos:prefLabel ?roaltLangLabel ;
@@ -97,6 +143,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:MDDistrictList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
@@ -122,11 +169,28 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?regionResource skos:prefLabel ?bgLangLabel. 
+  ?regionResource skos:prefLabel ?gagLangLabel . 
   
 }
 
 CONSTRUCT {
-  ?regionResource skos:prefLabel ?gagLangLabel. 
-  
+
+  ?regionResource emergel:hasCode ?regionCARPLATECodeResource .
+
+  ?regionCARPLATECodeResource a skos:Concept;
+                  rdfs:label ?CARPLATECode ;
+                  skos:prefLabel ?CARPLATECode ; 
+                  skos:inScheme emergelModules:MDDistrictCARPLATECodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionCUATMCodeResource .
+
+  ?regionCUATMCodeResource a skos:Concept;
+                  rdfs:label ?CUATMCode ;
+                  skos:prefLabel ?CUATMCode ; 
+                  skos:inScheme emergelModules:MDDistrictCUATMCodeList;
+                  emergel:codeOf ?regionResource .
 }
