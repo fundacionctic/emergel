@@ -1,0 +1,74 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/ERsubregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/ERsubregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?CGPRegionCode,?provinceCode,?province,?tilabel,?capital,?pop1997] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("ER_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("ER_DIVISION_LEVEL_2_CGP_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?regionResource = resource(concat("ER_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+
+  LET ?enLabel = setLangTag(?province, "en")
+
+WHEN not matches(?tilabel,"") DO
+LET ?tiLabel = setLangTag(?tilabel, "ti")
+
+
+CONSTRUCT {
+  
+  emergelModules:ERSubregionList a emergelModules:Country;
+                              rdfs:label "Subregions of Eritrea" ;
+                              skos:prefLabel "Subregions of Eritrea" ;
+                              rdfs:label "Subregions of Eritrea"@en ;
+                              skos:prefLabel "Subregions of Eritrea"@en ;
+                              rdfs:label "Districts de l'Érythrée"@fr ;
+                              skos:prefLabel "Districts de l'Érythrée"@fr ;
+                              rdfs:label "የኤርትራ ንኡስ ዞባ"@am ;
+                              skos:prefLabel "የኤርትራ ንኡስ ዞባ"@am .
+
+  emergelModules:ERSubregionCGPCodeList a emergelModules:Country;
+                                   rdfs:label "የኤርትራ ክልሎች - CGP ኮዶች"@am ;
+                                   skos:prefLabel "የኤርትራ ክልሎች - CGP ኮዶች"@am ;
+                                   rdfs:label "CGP (Commissariat General du Plan) codes for the subregions of Eritrea"@en ;
+                                   skos:prefLabel "CGP (Commissariat General du Plan) codes for the subregions of Eritrea"@en ;
+                                   rdfs:label "CGP (Commissariat General du Plan) codes for the subregions of Eritrea" ;
+                                   skos:prefLabel "CGP (Commissariat General du Plan) codes for the subregions of Eritrea" ;
+                                   rdfs:label "Codes CGP (Commissariat General du Plan) des districts de l'Érythrée"@fr ;
+                                   skos:prefLabel "Codes CGP (Commissariat General du Plan) des districts de l'Érythrée"@fr ;
+                                   rdfs:label "የኤርትራ ንኡስ ዞባ - CGP"@ti ;
+                                   skos:prefLabel "የኤርትራ ንኡስ ዞባ - CGP"@ti .
+
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:inScheme emergelModules:ERSubregionList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  skos:notation ?provinceCode ;
+                  skos:broader ?regionResource .
+
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:ERSubregionCGPCodeList;
+                  emergel:codeOf ?provinceResource .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?tiLabel .
+}
