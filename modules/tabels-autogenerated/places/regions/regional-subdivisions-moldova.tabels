@@ -166,6 +166,12 @@ CONSTRUCT {
                skos:prefLabel ?FIPSCode ; 
                skos:inScheme emergelModules:MDDistrictFIPSCodeList ;
                emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+               rdfs:label ?HASCCode ;
+               skos:prefLabel ?HASCCode ; 
+               skos:inScheme emergelModules:MDDistrictHASCCodeList ;
+               emergel:codeOf ?regionResource .
 }
 
 CONSTRUCT {
