@@ -12,11 +12,13 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?altLabel, ?ISOCode, ?region, ?alblabel, ?bs, ?bg, ?el, ?en, ?hr, ?sh, ?sr, ?nuts1, ?nuts2, ?nuts3, ?Eastern, ?Northeastern, ?Pelagonia, ?Polog, ?Skopje, ?Southeastern, ?Southwestern, ?Vardar, ?FIPSCode] IN horizontal 
+    MATCH [?regionCode, ?altLabel, ?HASCCode, ?STATMAKCode, ?ISOCode, ?region, ?alblabel, ?bs, ?bg, ?el, ?en, ?hr, ?sh, ?sr, ?nuts1, ?nuts2, ?nuts3, ?Eastern, ?Northeastern, ?Pelagonia, ?Polog, ?Skopje, ?Southeastern, ?Southwestern, ?Vardar, ?FIPSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("MK_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MK_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("MK_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("MK_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?regionSTATMAKCodeResource = resource(concat("MK_DIVISION_LEVEL_1_STATMAK_CODE_",replace(?STATMAKCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
         /*name of the country in local languages*/
       LET ?shCountryLabel = setLangTag("Makedonija", "sh")
@@ -36,8 +38,14 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nut1Res = resource(concat("NUTS1_CODE_LIST_",?nuts1), emergelModules)
   LET ?nut2Res = resource(concat("NUTS2_CODE_LIST_",?nuts2), emergelModules)
   LET ?nut3Res = resource(concat("NUTS3_CODE_LIST_",?nuts3), emergelModules)
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?STATMAKPublisher = resource("STANDARDIZATION_ORGANIZATION_STATMAK",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
   
-  {
+{
   WHEN matches(?Eastern, "yes") DO
     LET ?easternSchema = ?regionResource
 ;
@@ -90,16 +98,36 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the municipalities of Macedonia" ;
                                    rdfs:label "ISO codes for the municipalities of Macedonia"@en ;
                                    skos:prefLabel "ISO codes for the municipalities of Macedonia"@en ;
-                                   rdfs:label "Кодови ISO за Република Македонија (ISO 3166-2:MK)"@mk ;
-                                   skos:prefLabel "Кодови ISO за Република Македонија (ISO 3166-2:MK)"@mk .
+                                   rdfs:label "Кодови ИСО/ISO за Република Македонија (ISO 3166-2:MK)"@mk ;
+                                   skos:prefLabel "Кодови ИСО/ISO за Република Македонија (ISO 3166-2:MK)"@mk ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:MKRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the municipalities of Macedonia" ;
                                    skos:prefLabel "FIPS codes for the municipalities of Macedonia" ;
                                    rdfs:label "FIPS codes for the municipalities of Macedonia"@en ;
                                    skos:prefLabel "FIPS codes for the municipalities of Macedonia"@en ;
-                                   rdfs:label "Кодови FIPS за Република Македонија"@mk ;
-                                   skos:prefLabel "Кодови FIPS за Република Македонија"@mk .
+                                   rdfs:label "Кодови ФИПС/FIPS за Република Македонија"@mk ;
+                                   skos:prefLabel "Кодови ФИПС/FIPS за Република Македонија"@mk ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:MKRegionSTATMAKCodeList a emergelModules:Country;
+                                   rdfs:label "STATMAK codes for the municipalities of Macedonia" ;
+                                   skos:prefLabel "STATMAK codes for the municipalities of Macedonia" ;
+                                   rdfs:label "STATMAK codes for the municipalities of Macedonia"@en ;
+                                   skos:prefLabel "STATMAK codes for the municipalities of Macedonia"@en ;
+                                   rdfs:label "Кодови СТАТМАК за Република Македонија"@mk ;
+                                   skos:prefLabel "Кодови СТАТМАК за Република Македонија"@mk ;
+                                   dct:publisher ?STATMAKPublisher .
+
+  emergelModules:MKRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities of Macedonia" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the municipalities of Macedonia" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities of Macedonia"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the municipalities of Macedonia"@en ;
+                                   rdfs:label "Кодови ХАСК/HASC (Hierarchical administrative subdivision codes) за Република Македонија"@mk ;
+                                   skos:prefLabel "Кодови ХАСК/HASC (Hierarchical administrative subdivision codes) за Република Македонија"@mk ;
+                                   dct:publisher ?HASCPublisher .
   
   emergelModules:MKEasternRegionList a emergelModules:Country;
                               rdfs:label "Eastern municipalities of Macedonia" ;
@@ -171,7 +199,8 @@ CONSTRUCT {
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
                                    rdfs:label "Номенклатурата на територијални статистички единици (NUTS) кодови степен 1"@mk ;
-                                   skos:prefLabel "Номенклатурата на територијални статистички единици (NUTS) кодови степен 1"@mk .
+                                   skos:prefLabel "Номенклатурата на територијални статистички единици (NUTS) кодови степен 1"@mk ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes" ;
@@ -179,7 +208,8 @@ CONSTRUCT {
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
                                    rdfs:label "Номенклатурата на територијални статистички единици (NUTS) кодови степен 2"@mk ;
-                                   skos:prefLabel "Номенклатурата на територијални статистички единици (NUTS) кодови степен 2"@mk .
+                                   skos:prefLabel "Номенклатурата на територијални статистички единици (NUTS) кодови степен 2"@mk ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS3CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes" ;
@@ -187,8 +217,10 @@ CONSTRUCT {
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
                                    rdfs:label "Номенклатурата на територијални статистички единици (NUTS) кодови степен 3"@mk ;
-                                   skos:prefLabel "Номенклатурата на територијални статистички единици (NUTS) кодови степен 3"@mk .
+                                   skos:prefLabel "Номенклатурата на територијални статистички единици (NUTS) кодови степен 3"@mk ;
+                                   dct:publisher ?EurostatPublisher .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -205,15 +237,15 @@ CONSTRUCT {
                   skos:inScheme emergelModules:MKRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  emergel:hasCode ?regionSTATMAKCodeResource ;
                   skos:notation ?regionCode ;
-                  skos:broader ?ISOResource ;
-                  emergel:hasCode ?nut3Res.
+                  skos:broader ?ISOResource .
 
   ?nut3Res a skos:Concept;
            emergel:codeOf ?regionResource ;
            skos:inScheme emergelModules:NUTS3CodeList ;
-           skos:broader ?nut2Res ;
-           skos:broader ?nut1Res .
+           skos:broader ?nut2Res .
   
   ?nut2Res a skos:Concept;
            skos:narrower ?nut3Res ;
@@ -221,7 +253,6 @@ CONSTRUCT {
            skos:broader ?nut1Res .
 
   ?nut1Res a skos:Concept;
-           skos:narrower ?nut3Res ;
            skos:inScheme emergelModules:NUTS1CodeList ;
            skos:narrower ?nut2Res .
   
@@ -239,6 +270,18 @@ CONSTRUCT {
                   skos:inScheme emergelModules:MKRegionFIPSCodeList;
                   emergel:codeOf ?regionResource .
 
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:MKRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionSTATMAKCodeResource a skos:Concept;
+                  rdfs:label ?STATMAKCode ;
+                  skos:prefLabel ?STATMAKCode ; 
+                  skos:inScheme emergelModules:MKRegionSTATMAKCodeList;
+                  emergel:codeOf ?regionResource .
+
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?shCountryLabel ;
                skos:prefLabel ?shcyrlCountryLabel ;
@@ -248,40 +291,48 @@ CONSTRUCT {
 
 CONSTRUCT {
   
-  ?easternSchema skos:inScheme emergelModules:MKEasternRegionList .
+  ?easternSchema skos:inScheme emergelModules:MKEasternRegionList ;
+                 emergel:hasCode ?nut3Res .
 }
 
 CONSTRUCT {
   
-  ?northeasternSchema skos:inScheme emergelModules:MKNortheasternRegionList .
+  ?northeasternSchema skos:inScheme emergelModules:MKNortheasternRegionList ;
+                      emergel:hasCode ?nut3Res .
 }
 
 CONSTRUCT {
   
-  ?pelagoniaSchema skos:inScheme emergelModules:MKPelagoniaRegionList .
+  ?pelagoniaSchema skos:inScheme emergelModules:MKPelagoniaRegionList ;
+                      emergel:hasCode ?nut3Res .
 }
 
 CONSTRUCT {
   
-  ?pologSchema skos:inScheme emergelModules:MKPologRegionList .
+  ?pologSchema skos:inScheme emergelModules:MKPologRegionList ;
+                      emergel:hasCode ?nut3Res .
 }
 
 CONSTRUCT {
   
-  ?skopjeSchema skos:inScheme emergelModules:MKSkopjeRegionList .
+  ?skopjeSchema skos:inScheme emergelModules:MKSkopjeRegionList ;
+                      emergel:hasCode ?nut3Res .
 }
 
 CONSTRUCT {
   
-  ?southeasternSchema skos:inScheme emergelModules:MKSoutheasternRegionList .
+  ?southeasternSchema skos:inScheme emergelModules:MKSoutheasternRegionList ;
+                      emergel:hasCode ?nut3Res .
 }
 
 CONSTRUCT {
   
-  ?southwesternSchema skos:inScheme emergelModules:MKSouthwesternRegionList .
+  ?southwesternSchema skos:inScheme emergelModules:MKSouthwesternRegionList ;
+                      emergel:hasCode ?nut3Res .
 }
 
 CONSTRUCT {
   
-  ?vardarSchema skos:inScheme emergelModules:MKVardarnRegionList .
+  ?vardarSchema skos:inScheme emergelModules:MKVardarnRegionList ;
+                emergel:hasCode ?nut3Res .
 }
