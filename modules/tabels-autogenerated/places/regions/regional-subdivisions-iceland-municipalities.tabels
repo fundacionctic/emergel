@@ -1,0 +1,100 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/municipalitiesIS/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/municipalitiesIS/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?municipality,?enlabel,?regionCode,?HASCCode,?STATISLANDCode,?PCCode,?pop2005,?areakm] IN horizontal 
+    
+  LET ?municipalityResource = resource(concat("IS_DIVISION_LEVEL_2_",replace(?STATISLANDCode,"-","_")),emergelModules)
+  LET ?HASCCodeResource = resource(concat("IS_DIVISION_LEVEL_2_HASC_CODE_",?HASCCode),emergelModules)
+  LET ?STATISLANDCodeResource = resource(concat("IS_DIVISION_LEVEL_2_STATISLAND_CODE_",?STATISLANDCode),emergelModules)
+  LET ?PCCodeResource = resource(concat("IS_DIVISION_LEVEL_2_POSTAL_CODE_",?PCCode),emergelModules)
+
+  LET ?regionResource = resource(concat("IS_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?isLabel = setLangTag(?municipality, "is")
+
+  LET ?STATISLANDPublisher = resource("STANDARDIZATION_ORGANIZATION_STATISLAND",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:ISMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities of Iceland"@en ;
+                              skos:prefLabel "Municipalities of Iceland"@en ;
+                              rdfs:label "Municipalities of Iceland" ;
+                              skos:prefLabel "Municipalities of Iceland" ;
+                              rdfs:label "Sveitarfélög Íslands"@is ;
+                              skos:prefLabel "Sveitarfélög Íslands"@is .
+
+  emergelModules:ISMunicipalityHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities of Iceland"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the municipalities of Iceland"@en ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities of Iceland" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the municipalities of Iceland" ;
+                                   rdfs:label "Kjördæmi HASC (Hierarchical administrative subdivision codes) -  Sveitarfélög"@is ;
+                                   skos:prefLabel "Kjördæmi HASC (Hierarchical administrative subdivision codes) -  Sveitarfélög"@is ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:ISMunicipalitySTATISLANDCodeList a emergelModules:Country;
+                                   rdfs:label "STATÍSLAND codes for the municipalities of Iceland"@en ;
+                                   skos:prefLabel "STATÍSLAND codes for the municipalities of Iceland"@en ;
+                                   rdfs:label "STATÍSLAND codes for the municipalities of Iceland" ;
+                                   skos:prefLabel "STATÍSLAND codes for the municipalities of Iceland" ;
+                                   rdfs:label "Kjördæmi STATÍSLAND -  Sveitarfélög"@is ;
+                                   skos:prefLabel "Kjördæmi STATÍSLAND - Sveitarfélög"@is ;
+                                   dct:publisher ?STATISLANDPublisher .
+
+  emergelModules:ISMunicipalityPCCodeList a emergelModules:Country;
+                                   rdfs:label "Postal codes for the municipalities of Iceland"@en ;
+                                   skos:prefLabel "Postal codes for the municipalities of Iceland"@en ;
+                                   rdfs:label "Postal codes for the municipalities of Iceland" ;
+                                   skos:prefLabel "Postal codes for the municipalities of Iceland" ;
+                                   rdfs:label "Listi yfir íslensk póstnúmer"@is ;
+                                   skos:prefLabel "Listi yfir íslensk póstnúmer"@is .
+}
+
+
+CONSTRUCT {
+  ?municipalityResource a skos:Concept;
+                  rdfs:label ?municipality ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?isLabel ;
+                  skos:prefLabel ?municipality ;
+                  skos:inScheme emergelModules:ISCantonList;
+                  emergel:hasCode ?HASCCodeResource ;
+                  emergel:hasCode ?STATISLANDCodeResource ;
+                  emergel:hasCode ?PCCodeResource ;
+                  skos:notation ?STATISLANDCode ;
+                  skos:broader ?regionResource .
+  
+  ?regionResource skos:narrower ?municipalityResource .
+
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:ISMunicipalityHASCCodeList;
+                  emergel:codeOf ?municipalityResource .
+
+  ?STATISLANDCodeResource a skos:Concept;
+                  rdfs:label ?STATISLANDCode ;
+                  skos:prefLabel ?STATISLANDCode ; 
+                  skos:inScheme emergelModules:ISMunicipalitySTATISLANDCodeList;
+                  emergel:codeOf ?municipalityResource .
+
+  ?PCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:ISMunicipalityPCCodeList;
+                  emergel:codeOf ?municipalityResource .
+}
