@@ -14,9 +14,10 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?nuts3,?region,?enlabel,?nuts2,?nuts1,?ISOregionCode] IN horizontal 
+    MATCH [?CBSCode,?nuts3,?region,?enlabel,?nuts2,?nuts1,?ISOregionCode] IN horizontal 
     
   LET ?regionResource = resource(concat("NL_DIVISION_LEVEL_2_",replace(?nuts3,"-","_")),emergelModules)
+  LET ?regionCBSCodeResource = resource(concat("NL_DIVISION_LEVEL_2_CBS_CODE_",replace(?CBSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(concat("NL_DIVISION_LEVEL_1_",replace(?ISOregionCode,"-","_")),emergelModules)
 
   LET ?nlLangLabel = setLangTag(?region, "nl")
@@ -61,6 +62,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLangLabel ;
                   skos:inScheme emergelModules:NLCOROPRegionenList;
                   emergel:hasCode ?nut3Res ;
+                  emergel:hasCode ?regionCBSCodeResource ;
                   skos:notation ?nuts3 ;
                   skos:broader ?ISOResource .
 
@@ -74,5 +76,11 @@ CONSTRUCT {
   ?nut2Res a skos:Concept;
            skos:inScheme emergelModules:NUTS2CodeList ;
            skos:narrower ?nut3Res .
+  
+  ?regionCBSCodeResource a skos:Concept;
+                  rdfs:label ?CBSCode ;
+                  skos:prefLabel ?CBSCode ; 
+                  skos:inScheme emergelModules:NLCOROPRegionenCBSCodeList;
+                  emergel:codeOf ?regionResource .
 
   }
