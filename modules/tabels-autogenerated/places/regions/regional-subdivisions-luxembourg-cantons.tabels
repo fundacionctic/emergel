@@ -20,7 +20,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionResource = resource(concat("LU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
 
   LET ?enLabel = setLangTag(?canton, "en")
-  LET ?enLabel = setLangTag(?canton, "en")
   LET ?frLabel = setLangTag(?fr, "fr")
   LET ?lbLabel = setLangTag(?lb, "lb")
   LET ?deLabel = setLangTag(?de, "de")
