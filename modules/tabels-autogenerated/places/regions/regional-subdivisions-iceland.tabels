@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?no,?en,?da,?fo] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?HASCCode,?ROADCode,?no,?en,?da,?fo] IN horizontal 
     
   LET ?regionResource = resource(concat("IS_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IS_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -23,9 +23,22 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?daLabel = setLangTag(?da, "da")
   LET ?foLabel = setLangTag(?fo, "fo")
 
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
+{
  WHEN NOT MATCHES (?FIPSCode,"") DO
   LET ?regionFIPSCodeResource = resource(concat("IS_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
-    
+;
+ WHEN NOT MATCHES (?HASCCode,"") DO
+  LET ?regionHASCCodeResource = resource(concat("IS_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+;
+
+ WHEN NOT MATCHES (?ROADCode,"") DO
+  LET ?regionROADCodeResource = resource(concat("IS_DIVISION_LEVEL_1_HIGHWAYREGION_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+}
 
 CONSTRUCT {
   
@@ -49,7 +62,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the regions of Iceland"@en ;
                                    skos:prefLabel "ISO codes for the regions of Iceland"@en ;
                                    rdfs:label "Kjördæmi Íslands - ISO 3166-2:IS"@is ;
-                                   skos:prefLabel "Kjördæmi Íslands - ISO 3166-2:IS"@is .
+                                   skos:prefLabel "Kjördæmi Íslands - ISO 3166-2:IS"@is ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:ISRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the regions of Iceland" ;
@@ -57,8 +71,27 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the regions of Iceland"@en ;
                                    skos:prefLabel "FIPS codes for the regions of Iceland"@en ;
                                    rdfs:label "Kjördæmi Íslands - FIPS"@is ;
-                                   skos:prefLabel "Kjördæmi Íslands - FIPS"@is .
+                                   skos:prefLabel "Kjördæmi Íslands - FIPS"@is ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:ISRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Iceland" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Iceland" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Iceland"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Iceland"@en ;
+                                   rdfs:label "Kjördæmi Íslands - HASC (Hierarchical administrative subdivision codes)"@is ;
+                                   skos:prefLabel "Kjördæmi Íslands - HASC (Hierarchical administrative subdivision codes)"@is ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:ISRegionROADCodeList a emergelModules:Country;
+                                   rdfs:label "Highway region codes for the regions of Iceland" ;
+                                   skos:prefLabel "Highway region codes for the regions of Iceland" ;
+                                   rdfs:label "Highway region codes for the regions of Iceland"@en ;
+                                   skos:prefLabel "Highway region codes for the regions of Iceland"@en ;
+                                   rdfs:label "Kjördæmi Íslands - þjóðvegur svæðisnúmeri"@is ;
+                                   skos:prefLabel "Kjördæmi Íslands - þjóðvegur svæðisnúmeri"@is .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -90,5 +123,27 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:ISRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionHASCCodeResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:ISRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionROADCodeResource .
+
+  ?regionROADCodeResource a skos:Concept;
+                  rdfs:label ?ROADCode ;
+                  skos:prefLabel ?ROADCode ; 
+                  skos:inScheme emergelModules:ISRegionROADCodeList;
                   emergel:codeOf ?regionResource .
 }
