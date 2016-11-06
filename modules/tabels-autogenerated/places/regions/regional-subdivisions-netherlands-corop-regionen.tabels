@@ -14,31 +14,40 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?CBSCode,?nuts3,?region,?enlabel,?nuts2,?nuts1,?ISOregionCode] IN horizontal 
+    MATCH [?CBSCode,?nuts3,?province,?enlabel,?nuts2,?nuts1,?ISOregionCode] IN horizontal 
     
-  LET ?regionResource = resource(concat("NL_DIVISION_LEVEL_2_",replace(?nuts3,"-","_")),emergelModules)
-  LET ?regionCBSCodeResource = resource(concat("NL_DIVISION_LEVEL_2_CBS_CODE_",replace(?CBSCode,"-","_")),emergelModules)
+  LET ?provinceResource = resource(concat("NL_DIVISION_LEVEL_2_",replace(?CBSCode,"-","_")),emergelModules)
+  LET ?provinceCBSCodeResource = resource(concat("NL_DIVISION_LEVEL_2_CBS_CODE_",replace(?CBSCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(concat("NL_DIVISION_LEVEL_1_",replace(?ISOregionCode,"-","_")),emergelModules)
 
-  LET ?nlLangLabel = setLangTag(?region, "nl")
+  LET ?nlLangLabel = setLangTag(?province, "nl")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
 
   LET ?nut1Res = resource(?nuts1, nuts)
   LET ?nut2Res = resource(?nuts2, nuts)
   LET ?nut3Res = resource(?nuts3, nuts)
-
+  LET ?CBSNLPublisher = resource("STANDARDIZATION_ORGANIZATION_CBSNL",emergelModules)
 
     
 
 CONSTRUCT {
   
-  emergelModules:NLCOROPRegionenList a emergelModules:Country;
-                              rdfs:label "COROP Regions of the Netherlands" ;
-                              skos:prefLabel "COROP Regions of the Netherlands" ;
-                              rdfs:label "COROP Regions of the Netherlands"@en ;
-                              skos:prefLabel "COROP Regions of the Netherlands"@en ;
-                              rdfs:label "COROP-Regionen"@nl ;
-                              skos:prefLabel "COROP-Regionen"@nl .
+  emergelModules:NLCOROPRegionList a emergelModules:Country;
+                              rdfs:label "COROP (Coördinatiecommissie Regionaal Onderzoeksprogramma) Regions of the Netherlands" ;
+                              skos:prefLabel "COROP (Coördinatiecommissie Regionaal Onderzoeksprogramma) Regions of the Netherlands" ;
+                              rdfs:label "COROP (Coördinatiecommissie Regionaal Onderzoeksprogramma) Regions of the Netherlands"@en ;
+                              skos:prefLabel "COROP (Coördinatiecommissie Regionaal Onderzoeksprogramma) Regions of the Netherlands"@en ;
+                              rdfs:label "COROP-gebieden (Coördinatiecommissie Regionaal Onderzoeksprogramma)"@nl ;
+                              skos:prefLabel "COROP-gebieden (Coördinatiecommissie Regionaal Onderzoeksprogramma)"@nl .
+
+  emergelModules:NLCOROPRegionCBSCodeList a emergelModules:Country;
+                                   rdfs:label "CBS (Centraal Bureau voor de Statistiek) codes for the COROP Regions of the Netherlands"@en ;
+                                   skos:prefLabel "CBS (Centraal Bureau voor de Statistiek) codes for the COROP Regions of the Netherlands"@en ;
+                                   rdfs:label "CBS (Centraal Bureau voor de Statistiek) codes for the COROP Regions of the Netherlands" ;
+                                   skos:prefLabel "CBS (Centraal Bureau voor de Statistiek) codes for the COROP Regions of the Netherlands" ;
+                                   rdfs:label "CBS-Codes voor Nederland: COROP-gebieden"@nl ;
+                                   skos:prefLabel "CBS-Codes voor Nederland: COROP-gebieden"@nl ;
+                                   dct:publisher ?CBSNLPublisher .
   
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
@@ -55,32 +64,33 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?regionResource a skos:Concept;
-                  rdfs:label ?region ;
-                  skos:prefLabel ?region ; 
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ; 
                   skos:prefLabel ?nlLangLabel ;
                   skos:prefLabel ?enLangLabel ;
                   skos:inScheme emergelModules:NLCOROPRegionenList;
                   emergel:hasCode ?nut3Res ;
-                  emergel:hasCode ?regionCBSCodeResource ;
-                  skos:notation ?nuts3 ;
+                  emergel:hasCode ?provinceCBSCodeResource ;
+                  skos:notation ?provinceCBSCodeResource ;
                   skos:broader ?ISOResource .
 
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?provinceResource .
 
 
   ?nut3Res a skos:Concept;
            skos:inScheme emergelModules:NUTS3CodeList ;
+           emergel:codeOf ?provinceResource ;
            skos:broader ?nut2Res .
 
   ?nut2Res a skos:Concept;
            skos:inScheme emergelModules:NUTS2CodeList ;
            skos:narrower ?nut3Res .
   
-  ?regionCBSCodeResource a skos:Concept;
+  ?provinceCBSCodeResource a skos:Concept;
                   rdfs:label ?CBSCode ;
                   skos:prefLabel ?CBSCode ; 
-                  skos:inScheme emergelModules:NLCOROPRegionenCBSCodeList;
-                  emergel:codeOf ?regionResource .
+                  skos:inScheme emergelModules:NLCOROPRegionCBSCodeList;
+                  emergel:codeOf ?provinceResource .
 
   }
