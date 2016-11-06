@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?en,?es,?fr,?pt,?oc,?CPCode,?HASCCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?en,?es,?fr,?pt,?oc,?CPCode,?HASCCode,?DEANDCode] IN horizontal 
     
   LET ?regionResource = resource(concat("AD_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AD_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -20,6 +20,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionCPCodeResource = resource(concat("AD_CP_CODE_",replace(?CPCode,"-","_")),emergelModules)
   LET ?regionNotationResource = resource(concat("AD_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionHASCCodeResource = resource(concat("AD_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?regionDEANDCodeResource = resource(concat("AD_DIVISION_LEVEL_1_DEAND_CODE_",replace(?DEANDCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     /*name of the country in local languages*/
     LET ?ocCountryLabel = setLangTag("Andòrra", "oc")
@@ -30,6 +31,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?CPPublisher = resource("STANDARDIZATION_ORGANIZATION_CP",emergelModules)
+  LET ?DEANDPublisher = resource("STANDARDIZATION_ORGANIZATION_DEAND",emergelModules)
 
   LET ?caLabel = setLangTag(?region, "ca")
   LET ?enLabel = setLangTag(?en, "en")
@@ -100,6 +102,17 @@ CONSTRUCT {
                                    rdfs:label "Codis HASC (Hierarchical administrative subdivision codes) de les parròquies d'Andorra"@ca ;
                                    skos:prefLabel "Codis HASC (Hierarchical administrative subdivision codes) de les parròquies d'Andorra"@ca ;
                                    dct:publisher ?HASCPublisher .
+  
+  emergelModules:ADParishDEANDCodeList a emergelModules:Country;
+                                   rdfs:label "DE (Departament d'Estadística) codes for the parishes of Andorra" ;
+                                   skos:prefLabel "DE (Departament d'Estadística) codes for the parishes of Andorra" ;
+                                   rdfs:label "DE (Departament d'Estadística) codes for the parishes of Andorra"@en ;
+                                   skos:prefLabel "DE (Departament d'Estadística) codes for the parishes of Andorra"@en ;
+                                   rdfs:label "Codis DE (Departament d'Estadística) de les parròquies d'Andorra"@ca ;
+                                   skos:prefLabel "Codis DE (Departament d'Estadística) de les parròquies d'Andorra"@ca ;
+                                   rdfs:label "Codes DE (Departament d'Estadística) des paroisses d'Andorra"@fr ;
+                                   skos:prefLabel "Codes DE (Departament d'Estadística) des paroisses d'Andorra"@fr ;
+                                   dct:publisher ?DEANDPublisher .
 
 }
 
@@ -118,6 +131,7 @@ CONSTRUCT {
                   emergel:hasCode ?regionFIPSCodeResource ;
                   emergel:hasCode ?regionHASCCodeResource ;
                   emergel:hasCode ?regionCPCodeResource ;
+                  emergel:hasCode ?regionDEANDCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
 
@@ -137,6 +151,12 @@ CONSTRUCT {
                   rdfs:label ?CPCode ;
                   skos:prefLabel ?CPCode ;
                   skos:inScheme emergelModules:ADRegionCPCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionDEANDCodeResource a skos:Concept;
+                  rdfs:label ?DEANDCode ;
+                  skos:prefLabel ?DEANDCode ;
+                  skos:inScheme emergelModules:ADRegionDEANDCodeList;
                   emergel:codeOf ?regionResource .
   
   ?ISOResource skos:narrower ?regionResource ;
