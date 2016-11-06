@@ -1,0 +1,159 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/NLgemeente/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/NLgemeente/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?provinceCode,?municipalityCode,?HASCCode,?municipality,?enlabel,?fylabel,?zealabel,?lilabel,?capital,?areasqkm,?pop2004,?pop2010,?pop2015,?nlaltlabel,?enaltlabel,?ennote,?nlnote,?fynote,?linote,?zeanote] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("NL_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?municipalityResource = resource(concat("NL_DIVISION_LEVEL_3_",replace(?municipalityCode,"-","_")),emergelModules)
+  LET ?municipalityCodeResource = resource(concat("NL_DIVISION_LEVEL_3_CBS_CODE_",replace(?municipalityCode,"-","_")),emergelModules)
+  LET ?municipalityHASCCodeResource = resource(concat("NL_DIVISION_LEVEL_3_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+
+  LET ?nlLabel = setLangTag(?municipality, "nl")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+
+{
+  WHEN not matches (?fylabel, "") DO
+  LET ?fyLabel = setLangTag(?fylabel, "fy")
+;
+  WHEN not matches (?lilabel, "") DO
+  LET ?liLabel = setLangTag(?lilabel, "li")
+;
+  WHEN not matches (?zealabel, "") DO
+  LET ?zeaLabel = setLangTag(?zealabel, "zea")
+;
+  WHEN not matches (?nlaltlabel, "") DO
+  LET ?nlaltLabel = setLangTag(?nlaltlabel, "nl")
+;
+  WHEN not matches (?enaltlabel, "") DO
+  LET ?enaltLabel = setLangTag(?enaltlabel, "en")
+;
+  WHEN not matches (?ennote, "") DO
+  LET ?enNoteLabel = setLangTag(?ennote, "en")
+;
+  WHEN not matches (?nlnote, "") DO
+  LET ?nlNoteLabel = setLangTag(?nlnote, "nl")
+;
+  WHEN not matches (?fynote, "") DO
+  LET ?fyNoteLabel = setLangTag(?fynote, "fy")
+;
+  WHEN not matches (?linote, "") DO
+  LET ?liNoteLabel = setLangTag(?linote, "li")
+;
+  WHEN not matches (?zeanote, "") DO
+  LET ?zeaNoteLabel = setLangTag(?zeanote, "zea")
+}
+
+  LET ?CBSNLPublisher = resource("STANDARDIZATION_ORGANIZATION_CBSNL",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:NLmunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities of the Netherlands" ;
+                              skos:prefLabel "Municipalities of the Netherlands" ;
+                              rdfs:label "Municipalities of the Netherlands"@en ;
+                              skos:prefLabel "Municipalities of the Netherlands"@en ;
+                              rdfs:label "Nederlandse gemeenten"@nl ;
+                              skos:prefLabel "Nederlandse gemeenten"@nl ;
+                              rdfs:label "Nederlandse gemeênten"@zea ;
+                              skos:prefLabel "Nederlandse gemeênten"@zea ;
+                              rdfs:label "Nederlandse gemeintes"@li ;
+                              skos:prefLabel "Nederlandse gemeintes"@li .
+
+  emergelModules:NLmunicipalityCBSCodeList a emergelModules:Country;
+                                   rdfs:label "CBS (Centraal Bureau voor de Statistiek) codes for the municipalities of the Netherlands"@en ;
+                                   skos:prefLabel "CBS (Centraal Bureau voor de Statistiek) codes for the municipalities of the Netherlands"@en ;
+                                   rdfs:label "CBS (Centraal Bureau voor de Statistiek) codes for the municipalities of the Netherlands" ;
+                                   skos:prefLabel "CBS (Centraal Bureau voor de Statistiek) codes for the municipalities of the Netherlands" ;
+                                   rdfs:label "CBS-Codes voor Nederland: Gemeenten"@nl ;
+                                   skos:prefLabel "CBS-Codes voor Nederland: Gemeenten"@nl ;
+                                   dct:publisher ?CBSNLPublisher .
+
+  emergelModules:NLmunicipalityHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities of the Netherlands" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the municipalities of the Netherlands" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities of the Netherlands"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the municipalities of the Netherlands"@en ;
+                                   rdfs:label "HASC-Codes (Statistics Belgium) voor Nederland: Gemeenten"@nl ;
+                                   skos:prefLabel "HASC-Codes (Statistics Belgium) voor Nederland: Gemeenten"@nl ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?municipalityResource a skos:Concept;
+                  rdfs:label ?municipality ;
+                  skos:prefLabel ?municipality ; 
+                  skos:prefLabel ?nlLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:inScheme emergelModules:NLmunicipalityList;
+                  emergel:hasCode ?municipalityCodeResource ;
+                  emergel:hasCode ?municipalityHASCCodeResource ;
+                  skos:notation ?municipalityCode ;
+                  skos:broader ?provinceResource .
+
+  ?provinceResource skos:narrower ?municipalityResource .
+  
+  ?municipalityCodeResource a skos:Concept;
+                  rdfs:label ?municipalityCode ;
+                  skos:prefLabel ?municipalityCode ; 
+                  skos:inScheme emergelModules:NLmunicipalityCBSCodeList;
+                  emergel:codeOf ?municipalityResource .
+
+  ?municipalityHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:NLmunicipalityHASCCodeList;
+                  emergel:codeOf ?municipalityResource .
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?liLabel .
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?zeaLabel .
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?fyLabel .
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:altLabel ?nlaltLabel .
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:altLabel ?enaltLabel .
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:note ?enNoteLabel .
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:note ?nlNoteLabel .
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:note ?fyNoteLabel .
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:note ?liNoteLabel .
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:note ?zeaNoteLabel .
+}
