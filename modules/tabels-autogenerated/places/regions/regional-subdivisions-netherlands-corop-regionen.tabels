@@ -72,7 +72,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:NLCOROPRegionenList;
                   emergel:hasCode ?nut3Res ;
                   emergel:hasCode ?provinceCBSCodeResource ;
-                  skos:notation ?provinceCBSCodeResource ;
+                  skos:notation ?provinceCBSCode ;
                   skos:broader ?ISOResource .
 
   ?ISOResource skos:narrower ?provinceResource .

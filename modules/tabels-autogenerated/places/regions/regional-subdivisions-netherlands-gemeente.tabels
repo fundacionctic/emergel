@@ -100,7 +100,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:NLmunicipalityList;
                   emergel:hasCode ?municipalityCodeResource ;
                   emergel:hasCode ?municipalityHASCCodeResource ;
-                  skos:notation ?municipalityCodeResource ;
+                  skos:notation ?municipalityCode ;
                   skos:broader ?provinceResource .
 
   ?provinceResource skos:narrower ?municipalityResource .
