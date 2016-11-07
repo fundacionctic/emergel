@@ -1,0 +1,86 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/parishesCV/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/parishesCV/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?provinceCode,?parishCode,?parish,?ptalt,?en,?HASCCode,?areasqkm,?capital] IN horizontal 
+    
+  LET ?parishResource = resource(concat("CV_DIVISION_LEVEL_2_",replace(?parishCode,"-","_")),emergelModules)
+  LET ?parishCodeResource = resource(concat("CV_DIVISION_LEVEL_2_CGNCV_CODE_",replace(?parishCode,"-","_")),emergelModules)
+  LET ?HASCCodeResource = resource(concat("CV_DIVISION_LEVEL_2_HASC_CODE_",?HASCCode),emergelModules)
+  LET ?provinceResource = resource(concat("CV_DIVISION_LEVEL_1_CV_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?ptLabel = setLangTag(?parish, "pt")
+  LET ?ptaltLabel = setLangTag(?ptalt, "pt")
+  LET ?enLabel = setLangTag(?en, "en")
+
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?CNGCVPublisher = resource("STANDARDIZATION_ORGANIZATION_CNGCV",emergelModules)
+    
+
+CONSTRUCT {
+  
+  emergelModules:CVParishList a emergelModules:Country;
+                              rdfs:label "Parishes of Cabo Verde"@en ;
+                              skos:prefLabel "Parishes of Cabo Verde"@en ;
+                              rdfs:label "Parishes of Cabo Verde" ;
+                              skos:prefLabel "Parishes of Cabo Verde" ;
+                              rdfs:label "Freguesias de Cabo Verde"@pt ;
+                              skos:prefLabel "Freguesias of Cabo Verde"@pt ;
+                              rdfs:label "Freguesias di Kau Verdi"@kea ;
+                              skos:prefLabel "Freguesias di Kau Verdi"@kea .
+  
+  emergelModules:CVParishCNGCodeList a emergelModules:Country;
+                                   rdfs:label "CNG (Código Nacional Geográfico) codes for the parishes of Cabo Verde" ;
+                                   skos:prefLabel "CNG (Código Nacional Geográfico) codes for the parishes of Cabo Verde" ;
+                                   rdfs:label "CNG (Código Nacional Geográfico) codes for the parishes of Cabo Verde"@en ;
+                                   skos:prefLabel "CNG (Código Nacional Geográfico) codes for the parishes of Cabo Verde"@en ;
+                                   rdfs:label "Códigos CNG (Código Nacional Geográfico) das freguesias de Cabo Verde"@pt ;
+                                   skos:prefLabel "Códigos CNG (Código Nacional Geográfico) das freguesias de Cabo Verde"@pt ;
+                                   dct:publisher ?CNGCVPublisher .
+
+  emergelModules:CVParishHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the parishes of Cabo Verde" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the parishes of Cabo Verde" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the parishes of Cabo Verde"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the parishes of Cabo Verde"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) das freguesias de Cabo Verde"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) das freguesias de Cabo Verde"@pt ;
+                                   dct:publisher ?HASCPublisher .
+}
+
+CONSTRUCT {
+  ?parishResource a skos:Concept;
+                  rdfs:label ?parish ;
+                  skos:prefLabel ?parish ; 
+                  skos:prefLabel ?ptLabel ;
+                  skos:altLabel ?ptaltLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:inScheme emergelModules:CVParishList;
+                  emergel:hasCode ?parishCodeResource ;
+                  skos:notation ?parishCode ;
+                  emergel:hasCode ?HASCCodeResource ;
+                  skos:broader ?provinceResource .
+
+  ?provinceResource skos:narrower ?parishResource .
+  
+  ?parishCodeResource a skos:Concept;
+                  rdfs:label ?parishCode ;
+                  skos:prefLabel ?parishCode ; 
+                  skos:inScheme emergelModules:CVParishCNGCodeList;
+                  emergel:codeOf ?parishResource .
+
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:CVParishHASCCodeList;
+                  emergel:codeOf ?parishResource .
+}
