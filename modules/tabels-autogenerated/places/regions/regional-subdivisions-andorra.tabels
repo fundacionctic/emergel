@@ -70,7 +70,7 @@ CONSTRUCT {
                                    skos:prefLabel "Codes ISO des paroisses d'Andorra"@fr ;
                                    dct:publisher ?ISOPublisher .
 
-  emergelModules:ADRegionFIPSCodeList a emergelModules:Country;
+  emergelModules:ADParishFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the parishes of Andorra" ;
                                    skos:prefLabel "FIPS codes for the parishes of Andorra" ;
                                    rdfs:label "FIPS codes for the parishes of Andorra"@en ;
@@ -81,7 +81,7 @@ CONSTRUCT {
                                    skos:prefLabel "Codes FIPS des paroisses d'Andorra"@fr ;
                                    dct:publisher ?FIPSPublisher .
 
-  emergelModules:ADRegionCPCodeList a emergelModules:Country;
+  emergelModules:ADParishCPCodeList a emergelModules:Country;
                                    rdfs:label "Postal codes for the parishes of Andorra" ;
                                    skos:prefLabel "Postal codes for the parishes of Andorra" ;
                                    rdfs:label "Postal codes for the parishes of Andorra"@en ;
@@ -92,7 +92,7 @@ CONSTRUCT {
                                    skos:prefLabel "Codes postaux des paroisses d'Andorra"@fr ;
                                    dct:publisher ?CPPublisher .
 
-  emergelModules:ADRegionHASCCodeList a emergelModules:Country;
+  emergelModules:ADParishHASCCodeList a emergelModules:Country;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the parishes of Andorra" ;
                                    skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the parishes of Andorra" ;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the parishes of Andorra"@en ;
@@ -138,25 +138,25 @@ CONSTRUCT {
   ?regionFIPSCodeResource a skos:Concept;
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ;
-                  skos:inScheme emergelModules:ADRegionFIPSCodeList;
+                  skos:inScheme emergelModules:ADParishFIPSCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionHASCCodeResource a skos:Concept;
                   rdfs:label ?HASCCode ;
                   skos:prefLabel ?HASCCode ;
-                  skos:inScheme emergelModules:ADRegionHASCCodeList;
+                  skos:inScheme emergelModules:ADParishHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionCPCodeResource a skos:Concept;
                   rdfs:label ?CPCode ;
                   skos:prefLabel ?CPCode ;
-                  skos:inScheme emergelModules:ADRegionCPCodeList;
+                  skos:inScheme emergelModules:ADParishCPCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionDEANDCodeResource a skos:Concept;
                   rdfs:label ?DEANDCode ;
                   skos:prefLabel ?DEANDCode ;
-                  skos:inScheme emergelModules:ADRegionDEANDCodeList;
+                  skos:inScheme emergelModules:ADParishDEANDCodeList;
                   emergel:codeOf ?regionResource .
   
   ?ISOResource skos:narrower ?regionResource ;
