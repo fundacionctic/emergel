@@ -14,12 +14,12 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?provinceCode,?CGNCVCode,?HASCCode,?province,?regionCode,?ISOCode,?kealabel,?FIPSCode,?en] IN horizontal 
     
-  LET ?provinceResource = resource(concat("CV_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
-  LET ?provinceCodeResource = resource(concat("CV_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
-  LET ?FIPSCodeResource = resource(concat("CV_DIVISION_LEVEL_2_FIPS_CODE_",?FIPSCode),emergelModules)
-  LET ?CGNCVCodeResource = resource(concat("CV_DIVISION_LEVEL_2_CGNCV_CODE_",?CGNCVCode),emergelModules)
-  LET ?HASCCodeResource = resource(concat("CV_DIVISION_LEVEL_2_HASC_CODE_",?HASCCode),emergelModules)
-  LET ?regionResource = resource(concat("CV_DIVISION_LEVEL_1_CV_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?provinceResource = resource(concat("CV_DIVISION_LEVEL_1_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("CV_DIVISION_LEVEL_1_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("CV_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?CGNCVCodeResource = resource(concat("CV_DIVISION_LEVEL_1_CGNCV_CODE_",?CGNCVCode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("CV_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
+  LET ?regionResource = resource(concat("CV_DIVISION_LEVEL_0_CV_",replace(?regionCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?ptLabel = setLangTag(?province, "pt")
   LET ?keaLabel = setLangTag(?kealabel, "kea")
