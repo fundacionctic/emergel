@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?de,?dealt,?fr,?it,?rm,?en,?enalt,?nuts1,?nuts2,?nuts3,?FIPSCode,?HASCCode,?gsw,?SSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?de,?dealt,?fr,?fralt,?it,?italt,?rm,?rmalt,?en,?enalt,?nuts1,?nuts2,?nuts3,?FIPSCode,?HASCCode,?gsw,?SSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("CH_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("CH_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -32,6 +32,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLangLabel = setLangTag(?en, "en")
   LET ?enaltLangLabel = setLangTag(?enalt, "en")
   LET ?dealtLangLabel = setLangTag(?dealt, "de")
+  LET ?fraltLangLabel = setLangTag(?fralt, "fr")
+  LET ?italtLangLabel = setLangTag(?italt, "it")
+  LET ?rmaltLangLabel = setLangTag(?rmalt, "rm")
   LET ?gswLangLabel = setLangTag(?gsw, "gsw")
 
   LET ?nuts1Res = resource(?nuts1, nuts)
@@ -141,6 +144,9 @@ CONSTRUCT {
                   skos:prefLabel ?enLangLabel ;
                   skos:altLabel ?enaltLangLabel ;
                   skos:altLabel ?dealtLangLabel ;
+                  skos:altLabel ?fraltLangLabel ;
+                  skos:altLabel ?italtLangLabel ;
+                  skos:altLabel ?rmaltLangLabel ;
                   skos:prefLabel ?gswLangLabel ;
                   skos:inScheme emergelModules:CHCantonList;
                   emergel:hasCode ?regionCodeResource ;
