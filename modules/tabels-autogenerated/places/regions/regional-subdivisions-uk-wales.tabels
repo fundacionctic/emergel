@@ -13,7 +13,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-  MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?HASCCode,?BSIALTCode,?province,?cyalt,?en,?enalt,?note_en,?regionCode,?ISOCode,?cor,?kw] IN horizontal 
+  MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?HASCCode,?BSIALTCode,?province,?cyalt,?en,?enalt,?note_en,?regionCode,?ISOCode,?cor,?kw,?FRS1,?FRS2,?FRS3] IN horizontal 
 
   LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -47,6 +47,27 @@ LET ?corLangLabel = setLangTag(?cor, "cor")
   ;
 WHEN not matches(?kw,"") DO
 LET ?kwLangLabel = setLangTag(?kw, "kw")
+ ;
+WHEN matches(?FRS1, "yes") DO
+LET ?FRS1Schema = ?regionResource
+;
+WHEN matches(?FRS2, "yes") DO
+LET ?FRS2Schema = ?regionResource
+;
+WHEN matches(?FRS3, "yes") DO
+LET ?FRS3Schema = ?regionResource
+ ;
+WHEN matches(?PF1, "yes") DO
+LET ?PF1Schema = ?regionResource
+;
+WHEN matches(?PF2, "yes") DO
+LET ?PF2Schema = ?regionResource
+;
+WHEN matches(?PF3, "yes") DO
+LET ?PF3Schema = ?regionResource
+;
+WHEN matches(?PF4, "yes") DO
+LET ?PF4Schema = ?regionResource
 }
 
 
@@ -95,6 +116,62 @@ CONSTRUCT {
   emergelModules:GB_WLSProvinceBSIALTCodeList a emergelModules:Country;
                                    rdfs:label "BSI alternative codes for the unitary authorities in Wales"@en ;
                                    skos:prefLabel "BSI alternative codes for the unitary authorities in Wales"@en .
+  
+  emergelModules:GB_WLSFRS1RegionList a emergelModules:Country;
+                              rdfs:label "North Wales Fire and Rescue Service" ;
+                              skos:prefLabel "North Wales Fire and Rescue Service" ;
+                              rdfs:label "North Wales Fire and Rescue Service"@en ;
+                              skos:prefLabel "North Wales Fire and Rescue Service"@en ;
+                              rdfs:label "Gwasanaeth Tân ac Achub Gogledd Cymru"@cy ;
+                              skos:prefLabel "Gwasanaeth Tân ac Achub Gogledd Cymru"@cy .
+  
+  emergelModules:GB_WLSFRS2RegionList a emergelModules:Country;
+                              rdfs:label "Mid and West Wales Fire and Rescue Service" ;
+                              skos:prefLabel "Mid and West Wales Fire and Rescue Service" ;
+                              rdfs:label "Mid and West Wales Fire and Rescue Service"@en ;
+                              skos:prefLabel "Mid and West Wales Fire and Rescue Service"@en ;
+                              rdfs:label "Gwasanaeth Tân ac Achub Canolbarth a Gorllewin Cymru"@cy ;
+                              skos:prefLabel "Gwasanaeth Tân ac Achub Canolbarth a Gorllewin Cymru"@cy .
+  
+  emergelModules:GB_WLSFRS3RegionList a emergelModules:Country;
+                              rdfs:label "South Wales Fire and Rescue Service" ;
+                              skos:prefLabel "South Wales Fire and Rescue Service" ;
+                              rdfs:label "South Wales Fire and Rescue Service"@en ;
+                              skos:prefLabel "South Wales Fire and Rescue Service"@en ;
+                              rdfs:label "Gwasanaeth Tân ac Achub De Cymru"@cy ;
+                              skos:prefLabel "Gwasanaeth Tân ac Achub De Cymru"@cy .
+  
+  emergelModules:GB_WLSPF1RegionList a emergelModules:Country;
+                              rdfs:label "North Wales Police Area" ;
+                              skos:prefLabel "North Wales Police Area" ;
+                              rdfs:label "North Wales Police Area"@en ;
+                              skos:prefLabel "North Wales Police Area"@en ;
+                              rdfs:label "Heddlu Gogledd Cymru"@cy ;
+                              skos:prefLabel "Heddlu Gogledd Cymru"@cy .
+  
+  emergelModules:GB_WLSPF2RegionList a emergelModules:Country;
+                              rdfs:label "Dyfed-Powys Police Area" ;
+                              skos:prefLabel "Dyfed-Powys Police Area" ;
+                              rdfs:label "Dyfed-Powys Police Area"@en ;
+                              skos:prefLabel "Dyfed-Powys Police Area"@en ;
+                              rdfs:label "Heddlu Dyfed-Powys"@cy ;
+                              skos:prefLabel "Heddlu Dyfed-Powys"@cy .
+  
+  emergelModules:GB_WLSPF3RegionList a emergelModules:Country;
+                              rdfs:label "South Wales Police Area" ;
+                              skos:prefLabel "South Wales Police Area" ;
+                              rdfs:label "South Wales Police Area"@en ;
+                              skos:prefLabel "South Wales Police Area"@en ;
+                              rdfs:label "Heddlu De Cymru"@cy ;
+                              skos:prefLabel "Heddlu De Cymru"@cy .
+  
+  emergelModules:GB_WLSPF4RegionList a emergelModules:Country;
+                              rdfs:label "Gwent Police Area" ;
+                              skos:prefLabel "Gwent Police Area" ;
+                              rdfs:label "Gwent Police Area"@en ;
+                              skos:prefLabel "Gwent Police Area"@en ;
+                              rdfs:label "Heddlu Gwent"@cy ;
+                              skos:prefLabel "Heddlu Gwent"@cy .
 }
 
 CONSTRUCT {
@@ -195,4 +272,39 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?provinceResource skos:prefLabel ?kwLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?FRS1Schema skos:inScheme emergelModules:GB_WLSFRS1RegionList .
+}
+
+CONSTRUCT {
+  
+  ?FRS2Schema skos:inScheme emergelModules:GB_WLSFRS2RegionList .
+}
+
+CONSTRUCT {
+  
+  ?FRS3Schema skos:inScheme emergelModules:GB_WLSFRS3RegionList .
+}
+
+CONSTRUCT {
+  
+  ?PF1Schema skos:inScheme emergelModules:GB_WLSPF1RegionList .
+}
+
+CONSTRUCT {
+  
+  ?PF2Schema skos:inScheme emergelModules:GB_WLSPF2RegionList .
+}
+
+CONSTRUCT {
+  
+  ?PF3Schema skos:inScheme emergelModules:GB_WLSPF3RegionList .
+}
+
+CONSTRUCT {
+  
+  ?PF4Schema skos:inScheme emergelModules:GB_WLSPF4RegionList .
 }
