@@ -49,25 +49,25 @@ WHEN not matches(?kw,"") DO
 LET ?kwLangLabel = setLangTag(?kw, "kw")
  ;
 WHEN matches(?FRS1, "yes") DO
-LET ?FRS1Schema = ?regionResource
+LET ?FRS1Schema = ?provinceResource
 ;
 WHEN matches(?FRS2, "yes") DO
-LET ?FRS2Schema = ?regionResource
+LET ?FRS2Schema = ?provinceResource
 ;
 WHEN matches(?FRS3, "yes") DO
-LET ?FRS3Schema = ?regionResource
+LET ?FRS3Schema = ?provinceResource
  ;
 WHEN matches(?PF1, "yes") DO
-LET ?PF1Schema = ?regionResource
+LET ?PF1Schema = ?provinceResource
 ;
 WHEN matches(?PF2, "yes") DO
-LET ?PF2Schema = ?regionResource
+LET ?PF2Schema = ?provinceResource
 ;
 WHEN matches(?PF3, "yes") DO
-LET ?PF3Schema = ?regionResource
+LET ?PF3Schema = ?provinceResource
 ;
 WHEN matches(?PF4, "yes") DO
-LET ?PF4Schema = ?regionResource
+LET ?PF4Schema = ?provinceResource
 }
 
 
