@@ -117,7 +117,7 @@ CONSTRUCT {
                                    rdfs:label "BSI alternative codes for the unitary authorities in Wales"@en ;
                                    skos:prefLabel "BSI alternative codes for the unitary authorities in Wales"@en .
   
-  emergelModules:GB_WLSFRS1RegionList a emergelModules:Country;
+  emergelModules:GB_WLSFRSaRegionList a emergelModules:Country;
                               rdfs:label "North Wales Fire and Rescue Service" ;
                               skos:prefLabel "North Wales Fire and Rescue Service" ;
                               rdfs:label "North Wales Fire and Rescue Service"@en ;
@@ -125,7 +125,7 @@ CONSTRUCT {
                               rdfs:label "Gwasanaeth Tân ac Achub Gogledd Cymru"@cy ;
                               skos:prefLabel "Gwasanaeth Tân ac Achub Gogledd Cymru"@cy .
   
-  emergelModules:GB_WLSFRS2RegionList a emergelModules:Country;
+  emergelModules:GB_WLSFRSbRegionList a emergelModules:Country;
                               rdfs:label "Mid and West Wales Fire and Rescue Service" ;
                               skos:prefLabel "Mid and West Wales Fire and Rescue Service" ;
                               rdfs:label "Mid and West Wales Fire and Rescue Service"@en ;
@@ -133,7 +133,7 @@ CONSTRUCT {
                               rdfs:label "Gwasanaeth Tân ac Achub Canolbarth a Gorllewin Cymru"@cy ;
                               skos:prefLabel "Gwasanaeth Tân ac Achub Canolbarth a Gorllewin Cymru"@cy .
   
-  emergelModules:GB_WLSFRS3RegionList a emergelModules:Country;
+  emergelModules:GB_WLSFRScRegionList a emergelModules:Country;
                               rdfs:label "South Wales Fire and Rescue Service" ;
                               skos:prefLabel "South Wales Fire and Rescue Service" ;
                               rdfs:label "South Wales Fire and Rescue Service"@en ;
@@ -141,7 +141,7 @@ CONSTRUCT {
                               rdfs:label "Gwasanaeth Tân ac Achub De Cymru"@cy ;
                               skos:prefLabel "Gwasanaeth Tân ac Achub De Cymru"@cy .
   
-  emergelModules:GB_WLSPF1RegionList a emergelModules:Country;
+  emergelModules:GB_WLSPFaRegionList a emergelModules:Country;
                               rdfs:label "North Wales Police Area" ;
                               skos:prefLabel "North Wales Police Area" ;
                               rdfs:label "North Wales Police Area"@en ;
@@ -149,7 +149,7 @@ CONSTRUCT {
                               rdfs:label "Heddlu Gogledd Cymru"@cy ;
                               skos:prefLabel "Heddlu Gogledd Cymru"@cy .
   
-  emergelModules:GB_WLSPF2RegionList a emergelModules:Country;
+  emergelModules:GB_WLSPFbRegionList a emergelModules:Country;
                               rdfs:label "Dyfed-Powys Police Area" ;
                               skos:prefLabel "Dyfed-Powys Police Area" ;
                               rdfs:label "Dyfed-Powys Police Area"@en ;
@@ -157,7 +157,7 @@ CONSTRUCT {
                               rdfs:label "Heddlu Dyfed-Powys"@cy ;
                               skos:prefLabel "Heddlu Dyfed-Powys"@cy .
   
-  emergelModules:GB_WLSPF3RegionList a emergelModules:Country;
+  emergelModules:GB_WLSPFcRegionList a emergelModules:Country;
                               rdfs:label "South Wales Police Area" ;
                               skos:prefLabel "South Wales Police Area" ;
                               rdfs:label "South Wales Police Area"@en ;
@@ -165,7 +165,7 @@ CONSTRUCT {
                               rdfs:label "Heddlu De Cymru"@cy ;
                               skos:prefLabel "Heddlu De Cymru"@cy .
   
-  emergelModules:GB_WLSPF4RegionList a emergelModules:Country;
+  emergelModules:GB_WLSPFdRegionList a emergelModules:Country;
                               rdfs:label "Gwent Police Area" ;
                               skos:prefLabel "Gwent Police Area" ;
                               rdfs:label "Gwent Police Area"@en ;
@@ -276,35 +276,35 @@ CONSTRUCT {
 
 CONSTRUCT {
   
-  ?FRS1Schema skos:inScheme emergelModules:GB_WLSFRS1RegionList .
+  ?FRS1Schema skos:inScheme emergelModules:GB_WLSFRSaRegionList .
 }
 
 CONSTRUCT {
   
-  ?FRS2Schema skos:inScheme emergelModules:GB_WLSFRS2RegionList .
+  ?FRS2Schema skos:inScheme emergelModules:GB_WLSFRSbRegionList .
 }
 
 CONSTRUCT {
   
-  ?FRS3Schema skos:inScheme emergelModules:GB_WLSFRS3RegionList .
+  ?FRS3Schema skos:inScheme emergelModules:GB_WLSFRScRegionList .
 }
 
 CONSTRUCT {
   
-  ?PF1Schema skos:inScheme emergelModules:GB_WLSPF1RegionList .
+  ?PF1Schema skos:inScheme emergelModules:GB_WLSPFaRegionList .
 }
 
 CONSTRUCT {
   
-  ?PF2Schema skos:inScheme emergelModules:GB_WLSPF2RegionList .
+  ?PF2Schema skos:inScheme emergelModules:GB_WLSPFbRegionList .
 }
 
 CONSTRUCT {
   
-  ?PF3Schema skos:inScheme emergelModules:GB_WLSPF3RegionList .
+  ?PF3Schema skos:inScheme emergelModules:GB_WLSPFcRegionList .
 }
 
 CONSTRUCT {
   
-  ?PF4Schema skos:inScheme emergelModules:GB_WLSPF4RegionList .
+  ?PF4Schema skos:inScheme emergelModules:GB_WLSPFdRegionList .
 }
