@@ -8,12 +8,14 @@ PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX emergelModules: <http://purl.org/emergel/modules#> 
 PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX provo: <http://www.w3.org/ns/prov#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?TGNCode,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?note_es,?note_ca,?FIPSCode,?INEESCode,?ISO2Code,?ptlabel,?mwllabel,?enlabel,?arlabel,?arlatlabel,?ber1label,?ber2label,?frlabel,?codenoteEn,?codenoteEs,?codenoteCa,?HASCCode,?pop2011,?areakm,?areami] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?TGNCode,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?extlabel,?ladlabel,?note_en,?note_es,?note_ca,?FIPSCode,?INEESCode,?ISO2Code,?ptlabel,?mwllabel,?enlabel,?arlabel,?arlatlabel,?ber1label,?ber2label,?frlabel,,?ipaeslabel,?codenoteEn,?codenoteEs,?codenoteCa,?HASCCode,?pop2011,?areakm,?areami] IN horizontal 
     
   LET ?regionResource = resource(concat("ES_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("ES_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -39,6 +41,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?ocLangLabel = setLangTag(?oclabel, "oc")
     LET ?ptLangLabel = setLangTag(?ptlabel, "pt")
     LET ?frLangLabel = setLangTag(?frlabel, "fr")
+    LET ?ipaesLangLabel = setLangTag(?ipaeslabel, "es-ES-fonipa")
     LET ?enLangLabel = setLangTag(?enlabel, "en")
     LET ?extLangLabel = setLangTag(?extlabel, "ext")
     LET ?ladLangLabel = setLangTag(?ladlabel, "lad")
@@ -88,6 +91,8 @@ CONSTRUCT {
                               skos:prefLabel "Autonomous communities of Spain"@en ;
                               rdfs:label "Comunidades autónomas de España"@es ;
                               skos:prefLabel "Comunidades autónomas de España"@es ;
+                              rdfs:label "ko mu ni 'ða ðes aw 'to no maz ðe es 'pa ɲa"@es-ES-ES-fonipa ;
+                              skos:prefLabel "Comunidades autónomas de Espaɲa"@es-ES-fonipa ;
                               rdfs:label "Comunitats autònomes d'Espanya"@ca ;
                               skos:prefLabel "Comunitats autònomes d'Espanya"@ca ;
                               rdfs:label "Comunidades autónomes d'España"@ast ;
@@ -201,7 +206,9 @@ CONSTRUCT {
                   skos:prefLabel ?mwlLangLabel ;
                   skos:prefLabel ?arLangLabel ;
                   skos:prefLabel ?frLangLabel ;
+                  skos:prefLabel ?ipaesLangLabel ;
                   skos:prefLabel ?arlatLangLabel ;
+                  ontolex:phoneticRep ?ipaesLangLabel
                   skos:note ?note_enLang ;
                   skos:note ?note_esLang ;
                   skos:note ?note_caLang ;
