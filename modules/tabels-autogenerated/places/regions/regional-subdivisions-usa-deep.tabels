@@ -13,19 +13,19 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?stateCode, ?stateFIPSCode, ?countyFIPSCode, ?entityFIPScode, ?ANSICode, ?region, ?description] IN horizontal 
-    
-  LET ?stateResource = resource(concat("US_DIVISION_LEVEL_1_",replace(?stateCode,"-","_")),emergelModules)
+  
+  LET ?stateResource = resource(concat("US_DIVISION_LEVEL_1_US_",replace(?stateCode,"-","_")),emergelModules)
   LET ?stateFIPSCodeResource = resource(concat("US_DIVISION_LEVEL_1_FIPS_CODE_",replace(?stateFIPSCode,"-","_")),emergelModules)
 
   LET ?enLangLabel = setLangTag(?region, "en")
   LET ?enNoteLangLabel = setLangTag(?description, "en")
 
-  LET ?countyResource = resource(concat("US_DIVISION_LEVEL_2_",concat(?stateCode,"_",?countyFIPSCode)),emergelModules)
+  LET ?countyResource = resource(concat("US_DIVISION_LEVEL_2_US_",concat(?stateCode,"_",?countyFIPSCode)),emergelModules)
   
 
   {
   WHEN matches(?entityFIPScode, "00000") DO
-    LET ?countyFIPSCodeResource = resource(concat("US_DIVISION_LEVEL_2_FIPS_CODE_",concat(?stateCode,"_",?countyFIPSCode)),emergelModules)
+    LET ?countyFIPSCodeResource = resource(concat("US_DIVISION_LEVEL_2_FIPS_CODE_US_",concat(?stateCode,"_",?countyFIPSCode)),emergelModules)
     LET ?countyCodeResource = resource(concat("US_DIVISION_LEVEL_2_ANSI_CODE_",replace(?ANSICode,"-","_")),emergelModules)
       
   ;
@@ -33,7 +33,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   WHEN not matches(?entityFIPScode, "00000") DO
     LET ?entityResource = resource(concat("US_DIVISION_LEVEL_3_",replace(?ANSICode,"-","_")),emergelModules)
     LET ?entityCodeResource = resource(concat("US_DIVISION_LEVEL_3_ANSI_CODE_",replace(?ANSICode,"-","_")),emergelModules)
-    LET ?regionFIPSCodeResource = resource(concat("US_DIVISION_LEVEL_3_FIPS_CODE_",concat(?stateCode,"_",?entityFIPScode)),emergelModules)
+    LET ?regionFIPSCodeResource = resource(concat("US_DIVISION_LEVEL_3_FIPS_CODE_US_",concat(?stateCode,"_",?entityFIPScode)),emergelModules)
   }
   
 
