@@ -15,7 +15,7 @@ PREFIX nuts: <http://nuts.geovocab.org/id/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?HASCCode,?province,?regionCode,?ISOCode,?nuts2,?nuts3,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?note_en,?INECode,?PCCode,?TGNCode,?ptlabel,?enlabel,?arlabel,?arlatlabel,?pop2011,?areakm2,?extlabel,?frlabel,?ipaeslabel] IN horizontal 
+    MATCH [?provinceCode,?HASCCode,?province,?regionCode,?ISOCode,?nuts2,?nuts3,?eslabel,?astlabel,?calabel,?eulabel,?gllabel,?anlabel,?oclabel,?note_en,?INECode,?PCCode,?TGNCode,?ptlabel,?enlabel,?arlabel,?arlatlabel,?pop2011,?areakm2,?extlabel,?frlabel,?ipaeslabel,?ipacactlabel,?ipacavclabel,?ipaeupvlabel,?ipaeunclabel,?ipaastlabel] IN horizontal 
     
   WHEN not matches (?provinceCode,"") do
   LET ?provinceResource = resource(concat("ES_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
@@ -48,6 +48,22 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
     
+{
+    WHEN not matches(?ipacactlabel,"") DO
+    LET ?ipacactLangLabel = setLangTag(?ipacactlabel, "ca-ES-CT-fonipa")
+    ;
+    WHEN not matches(?ipacavclabel,"") DO
+    LET ?ipacavcLangLabel = setLangTag(?ipacavclabel, "ca-ES-VC-fonipa")
+    ;
+    WHEN not matches(?ipaeupvlabel,"") DO
+    LET ?ipaeupvLangLabel = setLangTag(?ipaeupvlabel, "eu-ES-PV-fonipa")
+    ;
+    WHEN not matches(?ipaeunclabel,"") DO
+    LET ?ipaeuncLangLabel = setLangTag(?ipaeunclabel, "eu-ES-NC-fonipa")
+    ;
+    WHEN not matches(?ipaastlabel,"") DO
+    LET ?ipaastLangLabel = setLangTag(?ipaastlabel, "ast-ES-AS-fonipa")
+}
 
 CONSTRUCT {
   
@@ -139,6 +155,7 @@ CONSTRUCT {
                                    rdfs:label "Codis TGN (Getty Thesaurus of Geographic Names) de les províncies d'Espanya"@ca ;
                                    skos:prefLabel "Codis TGN (Getty Thesaurus of Geographic Names) de les províncies  d'Espanya"@ca .
 }
+
 CONSTRUCT {
   ?provinceResource a skos:Concept;
                   rdfs:label ?province ;
@@ -212,4 +229,28 @@ CONSTRUCT {
                   skos:inScheme emergelModules:ESProvinceTGNCodeList;
                   emergel:codeOf ?regionResource .
 }
- 
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?ipacactLangLabel ;
+                    ontolex:phoneticRep ?ipacactLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?ipacavcLangLabel ;
+                    ontolex:phoneticRep ?ipacavcLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?ipaeupvLangLabel ;
+                    ontolex:phoneticRep ?ipaeupvLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?ipaeuncLangLabel ;
+                    ontolex:phoneticRep ?ipaeuncLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?ipaastLangLabel ;
+                    ontolex:phoneticRep ?ipaastLangLabel .
+}
