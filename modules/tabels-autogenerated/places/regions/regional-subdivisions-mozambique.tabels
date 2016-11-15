@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?HASCCode,?noteen,?notept,?FIPSCode,?en,?sw,?ptalt] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?HASCCode,?noteen,?notept,?FIPSCode,?en,?sw,?ru,?ptalt,?ipapt] IN horizontal 
     
   LET ?regionResource = resource(concat("MZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -24,6 +24,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ptLabel = setLangTag(?region, "pt")
   LET ?enLabel = setLangTag(?en, "en")
   LET ?swLabel = setLangTag(?sw, "sw")
+  LET ?ruLabel = setLangTag(?ru, "ru")
+  LET ?ipaptLabel = setLangTag(?ipapt, "pt-MZ-fonipa")
   LET ?ptaltLabel = setLangTag(?ptalt, "pt")
   LET ?enNoteLabel = setLangTag(?noteen, "en")
   LET ?ptNoteLabel = setLangTag(?notept, "pt")
@@ -42,6 +44,10 @@ CONSTRUCT {
                               skos:prefLabel "Provinces of Mozambique"@en ;
                               rdfs:label "Províncias de Moçambique"@pt ;
                               skos:prefLabel "Províncias de Moçambique"@pt ;
+                              rdfs:label "pru ˈvĩ sjɐʒ də mu sɐ̃ ˈbi kɨ"@pt-MZ-fonipa ;
+                              skos:prefLabel "pru ˈvĩ sjɐʒ də mu sɐ̃ ˈbi kɨ"@pt-MZ-fonipa ;
+                              rdfs:label "Провинций Мозамбика"@ru ;
+                              skos:prefLabel "Провинций Мозамбика"@ru ;
                               rdfs:label "Mikoa ya Msumbiji"@sw ;
                               skos:prefLabel "Mikoa ya Msumbiji"@sw .
   
@@ -82,6 +88,9 @@ CONSTRUCT {
                   skos:prefLabel ?ptLabel ;
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?swLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?ipaptLabel ;
+                  ontolex:phoneticRep ?ipaptLabel ;
                   skos:prefLabel ?ptaltLabel ;
                   skos:note ?ptNoteLabel ;
                   skos:note ?enNoteLabel ;
