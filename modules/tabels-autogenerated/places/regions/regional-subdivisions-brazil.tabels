@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?gnlabel,?ISOCode,?Note,?esnote,?frnote,?gnnote,?FIPSCode,?en,?es,?fr,?de,?notation,?IBGECode,?northregion,?northeastregion,?centralwestregion,?southeastregion,?southregion] IN horizontal 
+    MATCH [?regionCode,?region,?gnlabel,?ISOCode,?Note,?esnote,?frnote,?gnnote,?FIPSCode,?en,?es,?fr,?de,?ipapt,?notation,?IBGECode,?northregion,?northeastregion,?centralwestregion,?southeastregion,?southregion] IN horizontal 
     
   LET ?regionResource = resource(concat("BR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -27,6 +27,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?esLabel = setLangTag(?es, "es")
   LET ?frLabel = setLangTag(?fr, "fr")
   LET ?deLabel = setLangTag(?de, "de")
+  LET ?ipaptLabel = setLangTag(?ipapt, "pt-BR-fonipa")
 
   LET ?NoteLabel = setLangTag(?Note,"en")
   LET ?esNoteLabel = setLangTag(?esnote,"es")
@@ -63,7 +64,9 @@ CONSTRUCT {
                               rdfs:label "States of Brazil"@en ;
                               skos:prefLabel "States of Brazil"@en ;
                               rdfs:label "Estados do Brasil"@pt ;
-                              skos:prefLabel "Estados do Brasil"@pt ;                              
+                              skos:prefLabel "Estados do Brasil"@pt ;
+                              rdfs:label "es ˈta dus du bɾa ˈziw"@pt-BR-fonipa ;
+                              skos:prefLabel "es ˈta dus du bɾa ˈziw"@pt-BR-fonipa ;                             
                               rdfs:label "Tetãvorekuéra Vrasilgui"@gn ;
                               skos:prefLabel "Tetãvorekuéra Vrasilgui"@gn ;                              
                               rdfs:label "Estados del Brasil"@es ;
@@ -173,6 +176,8 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?frLabel ;
                   skos:prefLabel ?deLabel ;
+                  skos:prefLabel ?ipaptLabel ;
+                  ontolex:phoneticRep ?ipaptLabel ;
                   skos:note ?NoteLabel ;
                   skos:note ?esNoteLabel ;
                   skos:note ?gnNoteLabel ;
