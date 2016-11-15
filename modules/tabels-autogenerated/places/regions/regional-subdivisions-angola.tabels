@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?HASCCode,?FIPSCode,?kglabel,?enlabel,?fralt,?ptalt,?kgalt1,?kgalt2,?kgalt3,?ru,?zh,?INEAOCode,?ptalt1,?ptalt2,?capital,?capitalCode,?area,?pop2014] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?HASCCode,?FIPSCode,?kglabel,?enlabel,?fralt,?ipapt,?ptalt,?kgalt1,?kgalt2,?kgalt3,?ru,?zh,?INEAOCode,?ptalt1,?ptalt2,?capital,?capitalCode,?area,?pop2014] IN horizontal 
     
   LET ?regionResource = resource(concat("AO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -36,6 +36,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?ruLabel = setLangTag(?ru, "ru")
   LET ?zhLabel = setLangTag(?zh, "zh")
+  LET ?ipaptLabel = setLangTag(?ipapt, "pt-AO-fonipa")
   LET ?ptaltLabel = setLangTag(?ptalt, "pt")
   LET ?fraltLabel = setLangTag(?fralt, "fr")
   LET ?kgalt1Label = setLangTag(?kgalt1, "kg")
@@ -72,6 +73,8 @@ CONSTRUCT {
                               skos:prefLabel "Провинции Анголы"@ru ;
                               rdfs:label "Províncias de Angola"@pt ;
                               skos:prefLabel "Províncias de Angola"@pt ;
+                              rdfs:label "pru ˈvĩ sjɐʒ də ɐ̃ ˈɡɔ lɐ"@pt-AO-fonipa ;
+                              skos:prefLabel "pru ˈvĩ sjɐʒ də ɐ̃ ˈɡɔ lɐ"@pt-AO-fonipa ;
                               rdfs:label "Provinces d'Angola"@fr ;
                               skos:prefLabel "Provinces d'Angola"@fr ;
                               rdfs:label "Bizunga ya Ngola"@kg ;
@@ -149,6 +152,8 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:prefLabel ?ruLabel ;
                   skos:prefLabel ?zhLabel ;
+                  skos:prefLabel ?ipaptLabel ;
+                  ontolex:phoneticRep ?ipaptLabel ;
                   skos:altLabel ?ptaltLabel ;
                   skos:altLabel ?fraltLabel ;
                   skos:altLabel ?kgalt1Label ;
