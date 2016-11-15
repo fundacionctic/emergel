@@ -11,6 +11,8 @@ PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/countries/sweden/counties/>
 PREFIX nuts: <http://nuts.geovocab.org/id/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
