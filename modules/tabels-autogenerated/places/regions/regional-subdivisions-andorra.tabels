@@ -9,10 +9,12 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX emergelModules: <http://purl.org/emergel/modules#> 
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?en,?es,?fr,?pt,?oc,?CPCode,?HASCCode,?DEANDCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?FIPSCode,?en,?es,?fr,?pt,?oc,?CPCode,?HASCCode,?DEANDCode,?ipaca] IN horizontal 
     
   LET ?regionResource = resource(concat("AD_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AD_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -39,6 +41,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?frLabel = setLangTag(?fr, "fr")
   LET ?ptLabel = setLangTag(?pt, "pt")
   LET ?ocLabel = setLangTag(?oc, "oc")
+  LET ?ipacaLabel = setLangTag(?ipaca, "ca-AD-fonipa")
     
 
 CONSTRUCT {
@@ -56,6 +59,8 @@ CONSTRUCT {
                               skos:prefLabel "Parroquias de Andorra"@es ;
                               rdfs:label "Paróquias de Andorra"@pt ;
                               skos:prefLabel "Paróquias de Andorra"@pt ;
+                              rdfs:label "pə ˈrɔ ki əz ðən ˈdɔ rə"@ca-AD-fonipa ;
+                              skos:prefLabel "pə ˈrɔ ki əz ðən ˈdɔ rə"@ca-AD-fonipa ;
                               rdfs:label "Parròquias d'Andòrra"@oc ;
                               skos:prefLabel "Parròquias d'Andòrra"@oc .
   
@@ -113,7 +118,6 @@ CONSTRUCT {
                                    rdfs:label "Codes DE (Departament d'Estadística) des paroisses d'Andorra"@fr ;
                                    skos:prefLabel "Codes DE (Departament d'Estadística) des paroisses d'Andorra"@fr ;
                                    dct:publisher ?DEANDPublisher .
-
 }
 
 CONSTRUCT {
@@ -126,6 +130,8 @@ CONSTRUCT {
                   skos:prefLabel ?frLabel ;
                   skos:prefLabel ?ptLabel ;
                   skos:prefLabel ?ocLabel ;
+                  skos:prefLabel ?ipacaLangLabel ;
+                  ontolex:phoneticRep ?ipacaLangLabel ;
                   skos:inScheme emergelModules:ADParishList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
