@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?HASCCode,?region,?ptaltlabel,?ISOCode,?nuts1,?nuts2,?note_en,?note_pt,?note_es,?note_mwl,?enlabel,?mwllabel,?mwlaltlabel,?eslabel,?FIPSCode,?INEptCode] IN horizontal 
+    MATCH [?regionCode,?HASCCode,?region,?ptaltlabel,?ISOCode,?nuts1,?nuts2,?note_en,?note_pt,?note_es,?note_mwl,?enlabel,?mwllabel,?mwlaltlabel,?eslabel,?FIPSCode,?INEptCode,?ipaptlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("PT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -32,6 +32,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?mwlLangLabel = setLangTag(?mwllabel, "mwl")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?esLangLabel = setLangTag(?eslabel, "es")
+  LET ?ipaptLangLabel = setLangTag(?ipaptlabel, "pt-PT-fonipa")
   LET ?ptaltLangLabel = setLangTag(?ptaltlabel, "pt")
   LET ?mwlaltLangLabel = setLangTag(?mwlaltlabel, "mwl")
   LET ?note_enLang = setLangTag(?note_en, "en")
@@ -47,6 +48,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:PTRegionList a emergelModules:Country;
+                              rdfs:label "Districts and regions of Portugal" ;
+                              skos:prefLabel "Districts and regions of Portugal" ;
+                              rdfs:label "dəʃ ˈtrituʒ i ʀəˈʒjõj̃ʃ də puɾ tu ˈɣaɫ"@pt-PT-fonipa ;
+                              skos:prefLabel "dəʃ ˈtrituʒ i ʀəˈʒjõj̃ʃ də puɾ tu ˈɣaɫ"@pt-PT-fonipa ;
                               rdfs:label "Districts and regions of Portugal"@en ;
                               skos:prefLabel "Districts and regions of Portugal"@en ;
                               rdfs:label "Distritos e regiões de Portugal"@pt ;
@@ -117,6 +122,8 @@ CONSTRUCT {
                   skos:prefLabel ?mwlLangLabel ;
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?esLangLabel ;
+                  skos:prefLabel ?ipaptLangLabel ;
+                  ontolex:phoneticRep ?ipaptLangLabel ;
                   skos:note ?note_enLang ;
                   skos:note ?note_esLang ;
                   skos:note ?note_ptLang ;
