@@ -14,17 +14,23 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?INEAOPROVCode,?provinceCode,?province,?ptalt,?enlabel,?frlabel,?capital,?area,?pop2014] IN horizontal 
+    MATCH [?regionCode,?INEAOPROVCode,?provinceCode,?HASCCode,?province,?ptalt,?enlabel,?frlabel,?capital,?area,?pop2014] IN horizontal 
     
   LET ?provinceResource = resource(concat("AO_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
-  LET ?provinceCodeResource = resource(concat("AO_DIVISION_LEVEL_2_INE_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("AO_DIVISION_LEVEL_2_INEAO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("AO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?ptLabel = setLangTag(?province, "pt")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?frLabel = setLangTag(?frlabel, "fr")
   LET ?ptaltLabel = setLangTag(?ptalt, "pt")
 
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?INEAOPublisher = resource("STANDARDIZATION_ORGANIZATION_INEAO",emergelModules)
+
+{
+   WHEN NOT MATCHES (?HASCCode,"") DO
+  LET ?provinceHASCCodeResource = resource(concat("AO_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+}
 
 CONSTRUCT {
   
@@ -46,8 +52,21 @@ CONSTRUCT {
                                    rdfs:label "Códigos do INE (Instituto Nacional de Estatística da República de Angola) dos municípios de Angola"@pt ;
                                    skos:prefLabel "Códigos do INE (Instituto Nacional de Estatística da República de Angola) dos municípios de Angola"@pt ;
                                    rdfs:label "Codes de l'INE (Instituto Nacional de Estatística da República de Angola) des municipalités d'Angola"@fr ;
-                                   skos:prefLabel "Codes de l'INE (Instituto Nacional de Estatística da República de Angola) des municipalités d'Angola"@fr .
+                                   skos:prefLabel "Codes de l'INE (Instituto Nacional de Estatística da República de Angola) des municipalités d'Angola"@fr ;
+                                   dct:publisher ?INEAOPublisher .
+
+  emergelModules:AOMunicipalityHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities of Angola" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the municipalities of Angola" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the municipalities of Angola"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Angola"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des municipalités d'Angola"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des municipalités d'Angola"@fr ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) dos municípios de Angola"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) dos municípios de Angola"@pt ;
+                                   dct:publisher ?HASCPublisher .
 }
+
 CONSTRUCT {
   ?provinceResource a skos:Concept;
                   rdfs:label ?province ;
@@ -60,9 +79,6 @@ CONSTRUCT {
                   emergel:hasCode ?provinceCodeResource ;
                   skos:notation ?provinceCode ;
                   skos:broader ?regionResource .
-                 // skos:broader ?ISOResource .
-  
-  // ?ISOResource skos:narrower ?provinceResource .
 
   ?regionResource skos:narrower ?provinceResource .
   
@@ -70,5 +86,16 @@ CONSTRUCT {
                   rdfs:label ?provinceCode ;
                   skos:prefLabel ?provinceCode ; 
                   skos:inScheme emergelModules:AOMunicipalityINEAOCodeList;
+                  emergel:codeOf ?provinceResource .
+}
+
+CONSTRUCT {
+
+  ?provinceResource emergel:hasCode ?provinceHASCCodeResource .
+
+  ?provinceHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:AOMunicipalityHASCCodeList;
                   emergel:codeOf ?provinceResource .
 }
