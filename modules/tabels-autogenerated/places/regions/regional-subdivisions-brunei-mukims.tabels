@@ -1,5 +1,5 @@
-PREFIX project: <http://idi.fundacionctic.org/tabels/project/BNdistricts/>
-PREFIX my: <http://idi.fundacionctic.org/tabels/project/BNdistricts/resource/>
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/BNmukims/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/BNmukims/resource/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
@@ -35,7 +35,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 CONSTRUCT {
   
-  emergelModules:BNRegionList a emergelModules:Country;
+  emergelModules:BNProvinceList a emergelModules:Country;
                               rdfs:label "Mukims of Brunei" ;
                               skos:prefLabel "Mukims of Brunei" ;
                               rdfs:label "Mukims of Brunei"@en ;
@@ -89,7 +89,7 @@ CONSTRUCT {
                   skos:prefLabel ?idLabel ;
                   skos:prefLabel ?viLabel ;
                   skos:prefLabel ?fiLabel ;
-                  skos:inScheme emergelModules:BNRegionList;
+                  skos:inScheme emergelModules:BNProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?provincePCCodeResource ;
                   skos:notation ?provinceCode ;
