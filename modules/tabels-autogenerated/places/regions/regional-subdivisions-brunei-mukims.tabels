@@ -101,11 +101,11 @@ CONSTRUCT {
                   rdfs:label ?provinceCode ;
                   skos:prefLabel ?provinceCode ; 
                   skos:inScheme emergelModules:BNProvinceHASCCodeList;
-                  emergel:codeOf ?regionResource .
+                  emergel:codeOf ?provinceResource .
 
   ?provincePCCodeResource a skos:Concept;
                   rdfs:label ?PCCode ;
                   skos:prefLabel ?PCCode ; 
                   skos:inScheme emergelModules:BNProvincePCCodeList;
-                  emergel:codeOf ?regionResource .
+                  emergel:codeOf ?provinceResource .
 }
