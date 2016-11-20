@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?PCCode,?region,?msaltlabel,?ptlabel,?enlabel,?zhlabel,?rulabel,?idlabel,?vilabel,?filabel,?pop2011,?areakm2,?areami2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?PCCode,?region,?msaltlabel,?ptlabel,?enlabel,?zhlabel,?rulabel,?idlabel,?vilabel,?filabel,?frlabel,?pop2011,?areakm2,?areami2,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("BN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -37,6 +37,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?idLabel = setLangTag(?idlabel, "id")
   LET ?viLabel = setLangTag(?vilabel, "vi")
   LET ?fiLabel = setLangTag(?filabel, "fi")
+  LET ?jaLabel = setLangTag(?jalabel, "ja")
+  LET ?tlLabel = setLangTag(?tllabel, "tl")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
 
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
@@ -46,10 +49,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:BNRegionList a emergelModules:Country;
-                              rdfs:label "Provinces of Brunei" ;
-                              skos:prefLabel "Provinces of Brunei" ;
-                              rdfs:label "Provinces of Brunei"@en ;
-                              skos:prefLabel "Provinces of Brunei"@en ;
+                              rdfs:label "Districts of Brunei" ;
+                              skos:prefLabel "Districts of Brunei" ;
+                              rdfs:label "Districts of Brunei"@en ;
+                              skos:prefLabel "Districts of Brunei"@en ;
+                              rdfs:label "Districts de Brunei"@fr ;
+                              skos:prefLabel "Districts de Brunei"@fr ;
                               rdfs:label "Distritos de Brunei"@pt ;
                               skos:prefLabel "Distritos de Brunei"@pt ;
                               rdfs:label "文莱行政区划"@zh ;
@@ -120,6 +125,9 @@ CONSTRUCT {
                   skos:prefLabel ?idLabel ;
                   skos:prefLabel ?viLabel ;
                   skos:prefLabel ?fiLabel ;
+                  skos:prefLabel ?jaLabel ;
+                  skos:prefLabel ?tlLabel ;
+                  skos:prefLabel ?frLabel ;
                   skos:altLabel ?msaltLabel ;
                   skos:inScheme emergelModules:BNRegionList;
                   emergel:hasCode ?regionCodeResource ;
@@ -152,9 +160,9 @@ CONSTRUCT {
                   skos:inScheme emergelModules:BNRegionHASCCodeList;
                   emergel:codeOf ?regionResource .
 
-  ?regionFIPSCodeResource a skos:Concept;
-                  rdfs:label ?FIPSCode ;
-                  skos:prefLabel ?FIPSCode ; 
-                  skos:inScheme emergelModules:BNRegionFIPSCodeList;
+  ?regionPCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:BNRegionPCCodeList;
                   emergel:codeOf ?regionResource .
 }
