@@ -1,0 +1,138 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/BNdistricts/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/BNdistricts/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX provo: <http://www.w3.org/ns/prov#>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?PCCode,?region,?msaltlabel,?ptlabel,?enlabel,?zhlabel,?rulabel,?pop2011,?areakm2,?areami2,?capital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("BN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("BN_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("BN_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?regionPCCodeResource = resource(concat("BN_DIVISION_LEVEL_1_POST_CODE_",replace(?PCCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("BN_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+        /*name of the country in local languages*/
+    LET ?msCountryLabel = setLangTag("Brunei", "ms")
+    LET ?msaltCountryLabel = setLangTag("Negara Brunei Darussalam", "ms")
+    LET ?msjawiCountryLabel = setLangTag("نڬارا بروني دارالسلام", "ms-Arab")
+
+
+  LET ?msLabel = setLangTag(?region, "ms")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
+  LET ?msaltLabel = setLangTag(?msaltlabel, "ms")
+  LET ?zhLabel = setLangTag(?zhlabel, "sw")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:BNRegionList a emergelModules:Country;
+                              rdfs:label "Provinces of Brunei" ;
+                              skos:prefLabel "Provinces of Brunei" ;
+                              rdfs:label "Provinces of Brunei"@en ;
+                              skos:prefLabel "Provinces of Brunei"@en ;
+                              rdfs:label "Distritos de Brunei"@pt ;
+                              skos:prefLabel "Distritos de Brunei"@pt ;
+                              rdfs:label "Провинции Бурунди"@ru ;
+                              skos:prefLabel "Провинции Бурунди"@ru .
+  
+  emergelModules:BNRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the districts of Brunei"@en ;
+                                   skos:prefLabel "ISO codes for the districts of Brunei"@en ;
+                                   rdfs:label "ISO codes for the districts of Brunei" ;
+                                   skos:prefLabel "ISO codes for the districts of Brunei" ;
+                                   rdfs:label "Codes ISO des districts du Brunei"@fr ;
+                                   skos:prefLabel "Codes ISO des districts du Brunei"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:BNRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the districts of Brunei"@en ;
+                                   skos:prefLabel "FIPS codes for the districts of Brunei"@en ;
+                                   rdfs:label "FIPS codes for the districts of Brunei" ;
+                                   skos:prefLabel "FIPS codes for the districts of Brunei" ;
+                                   rdfs:label "Codes FIPS des districts du Brunei"@fr ;
+                                   skos:prefLabel "Codes FIPS des districts du Brunei"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:BNRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Brunei" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Brunei" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Brunei"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Brunei"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des districts du Brunei"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des districts du Brunei"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:BNRegionPCCodeList a emergelModules:Country;
+                                   rdfs:label "Postcodes for the districts of Brunei"@en ;
+                                   skos:prefLabel "Postcodes for the districts of Brunei"@en ;
+                                   rdfs:label "Postcodes for the districts of Brunei" ;
+                                   skos:prefLabel "Postcodes for the districts of Brunei" ;
+                                   rdfs:label "Codes postaux des districts du Brunei"@fr ;
+                                   skos:prefLabel "Codes postaux des districts du Brunei"@fr .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?msLabel ;
+                  skos:prefLabel ?zhLabel ;
+                  skos:altLabel ?msaltLabel ;
+                  skos:inScheme emergelModules:BNRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  emergel:hasCode ?regionPCCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?msCountryLabel ;
+               skos:altLabel ?msaltCountryLabel ;
+               skos:prefLabel ?msjawiCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:BNRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:BNRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:BNRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:BNRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+}
