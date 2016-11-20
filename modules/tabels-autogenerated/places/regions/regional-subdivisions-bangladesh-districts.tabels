@@ -1,0 +1,140 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/BDdistricts/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/BDdistricts/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX provo: <http://www.w3.org/ns/prov#>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?provinceCode,?HASCCode,?FIPSCode,?PCCode,?enlabel,?province,?ptlabel,?frlabel,?rulabel,?zhlabel,?urlabel,?pop2011,?areasqkm] IN horizontal 
+    
+  LET ?regionResource = resource(concat("BD_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?provinceResource = resource(concat("BD_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("BD_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceHASCCodeResource = resource(concat("BD_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?provinceFIPSCodeResource = resource(concat("BD_DIVISION_LEVEL_2_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?provincePCCodeResource = resource(concat("BD_DIVISION_LEVEL_2_POST_CODE_",replace(?PCCode,"-","_")),emergelModules)
+
+  LET ?bnLabel = setLangTag(?province, "bn")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?zhLabel = setLangTag(?zhlabel, "zh")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?urLabel = setLangTag(?urlabel, "ur")
+
+
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:BDProvinceList a emergelModules:Country;
+                              rdfs:label "Districts of Bangladesh" ;
+                              skos:prefLabel "Districts of Bangladesh" ;
+                              rdfs:label "Districts of Bangladesh"@en ;
+                              skos:prefLabel "Districts of Bangladesh"@en ;
+                              rdfs:label "Districts de Bangladesh"@fr ;
+                              skos:prefLabel "Districts de Bangladesh"@fr ;
+                              rdfs:label "Distritos de Bangladesh"@pt ;
+                              skos:prefLabel "Distritos de Bangladesh"@pt ;
+                              rdfs:label "孟加拉国区"@zh ;
+                              skos:prefLabel "孟加拉国区"@zh ;
+                              rdfs:label "বাংলাদেশের জেলাসমূহ"@bn ;
+                              skos:prefLabel "বাংলাদেশের জেলাসমূহ"@bn ;
+                              rdfs:label "Округа Бангладеш"@ru ;
+                              skos:prefLabel "Округа Бангладеш"@ru ;
+                              rdfs:label "بنگلہ دیش کے اضلاع"@ur ;
+                              skos:prefLabel "بنگلہ دیش کے اضلاع"@ur .
+
+  emergelModules:BDProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Bangladesh" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Bangladesh" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Bangladesh"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Bangladesh"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des districts du Bangladesh"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des districts du Bangladesh"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:BDProvincePCCodeList a emergelModules:Country;
+                                   rdfs:label "Postcodes for the districts of Bangladesh"@en ;
+                                   skos:prefLabel "Postcodes for the districts of Bangladesh"@en ;
+                                   rdfs:label "Postcodes for the districts of Bangladesh" ;
+                                   skos:prefLabel "Postcodes for the districts of Bangladesh" ;
+                                   rdfs:label "Codes postaux des districts du Bangladesh"@fr ;
+                                   skos:prefLabel "Codes postaux des districts du Bangladesh"@fr .
+  
+  emergelModules:BDProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the districts of Bangladesh" ;
+                                   skos:prefLabel "ISO codes for the districts of Bangladesh" ;
+                                   rdfs:label "ISO codes for the districts of Bangladesh"@en ;
+                                   skos:prefLabel "ISO codes for the districts of Bangladesh"@en ;
+                                   rdfs:label "Codes ISO des districts de Bangladesh"@fr ;
+                                   skos:prefLabel "Codes ISO des districts de Bangladesh"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:BDProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the districts of Bangladesh" ;
+                                   skos:prefLabel "FIPS codes for the districts of Bangladesh" ;
+                                   rdfs:label "FIPS codes for the districts of Bangladesh"@en ;
+                                   skos:prefLabel "FIPS codes for the districts of Bangladesh"@en ;
+                                   rdfs:label "Codes FIPS des districts de Bangladesh"@fr ;
+                                   skos:prefLabel "Codes FIPS des districts de Bangladesh"@fr ;
+                                   dct:publisher ?FIPSPublisher .
+
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?bnLabel ;
+                  skos:prefLabel ?zhLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?frLabel ;
+                  skos:prefLabel ?urLabel ;
+                  skos:inScheme emergelModules:BDProvinceList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?provincePCCodeResource ;
+                  emergel:hasCode ?provinceHASCCodeResource ;
+                  emergel:hasCode ?provinceFIPSCodeResource ;
+                  skos:notation ?provinceCode ;
+                  skos:broader ?regionResource .
+  
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:BDProvinceISOCodeList;
+                  emergel:codeOf ?provinceResource .
+  
+  ?provinceFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:BDProvinceFIPSCodeList;
+                  emergel:codeOf ?provinceResource .
+  
+  ?provinceHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:BDProvinceHASCCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provincePCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:BDProvincePCCodeList;
+                  emergel:codeOf ?provinceResource .
+}
