@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?provinceCode,?HASCCode,?FIPSCode,?PCCode,?enlabel,?province,?ptlabel,?frlabel,?rulabel,?zhlabel,?urlabel,?pop2011,?areasqkm] IN horizontal 
+    MATCH [?regionCode,?provinceCode,?HASCCode,?FIPSCode,?PCCode,?enlabel,?hilabel,?province,?ptlabel,?frlabel,?rulabel,?zhlabel,?urlabel,?pop2011,?areasqkm] IN horizontal 
     
   LET ?regionResource = resource(concat("BD_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?provinceResource = resource(concat("BD_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
@@ -30,6 +30,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ruLabel = setLangTag(?rulabel, "ru")
   LET ?frLabel = setLangTag(?frlabel, "fr")
   LET ?urLabel = setLangTag(?urlabel, "ur")
+  LET ?hiLabel = setLangTag(?hilabel, "hi")
 
 
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
@@ -53,6 +54,8 @@ CONSTRUCT {
                               skos:prefLabel "বাংলাদেশের জেলাসমূহ"@bn ;
                               rdfs:label "Округа Бангладеш"@ru ;
                               skos:prefLabel "Округа Бангладеш"@ru ;
+                              rdfs:label "बांग्लादेश के जिले"@hi ;
+                              skos:prefLabel "बांग्लादेश के जिले"@hi ;
                               rdfs:label "بنگلہ دیش کے اضلاع"@ur ;
                               skos:prefLabel "بنگلہ دیش کے اضلاع"@ur .
 
@@ -104,6 +107,7 @@ CONSTRUCT {
                   skos:prefLabel ?ruLabel ;
                   skos:prefLabel ?frLabel ;
                   skos:prefLabel ?urLabel ;
+                  skos:prefLabel ?hiLabel ;
                   skos:inScheme emergelModules:BDProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
                   emergel:hasCode ?provincePCCodeResource ;
