@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?NSOPHCode,?NSOPHfullCode,?region,?tlaltlabel,?mslabel,?enlabel,?enaltlabel,?enalt1label,?noteen,?ilolabel,?iloaltlabel,?bcllabel,?bclaltlabel,?btolabel,?ceblabel,?cebaltlabel,?pamlabel,?pamaltlabel,?paglabel,?warlabel,?waraltlabel,?hillabel,?ibglabel,?vilabel,?vialtlabel,?arlabel,?araltlabel,?zhlabel,?jalabel,?rulabel,?rualtlabel,?Luzon,?Visayas,?Mindanao] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?NSOPHCode,?NSOPHfullCode,?region,?tlaltlabel,?filabel,?fialtlabel,?mslabel,?enlabel,?enaltlabel,?enalt1label,?noteen,?ilolabel,?iloaltlabel,?bcllabel,?bclaltlabel,?btolabel,?ceblabel,?cebaltlabel,?pamlabel,?pamaltlabel,?paglabel,?warlabel,?waraltlabel,?hillabel,?ibglabel,?vilabel,?vialtlabel,?arlabel,?araltlabel,?zhlabel,?jalabel,?rulabel,?rualtlabel,?Luzon,?Visayas,?Mindanao] IN horizontal 
     
   LET ?regionResource = resource(concat("PH_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PH_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -24,6 +24,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     /*name of the country in local languages*/
     LET ?tlCountryLabel = setLangTag("Pilipinas", "tl")
+    LET ?fiCountryLabel = setLangTag("Pilipinas", "fi")
     LET ?iloCountryLabel = setLangTag("Filipinas", "ilo")
     LET ?bclCountryLabel = setLangTag("Filipinas", "bcl")
     LET ?cebCountryLabel = setLangTag("Pilipinas", "ceb")
@@ -37,6 +38,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?tlLabel = setLangTag(?region, "tl")
   LET ?tlaltLabel = setLangTag(?tlaltlabel, "tl")
+  LET ?fiLabel = setLangTag(?filabel, "fi")
+  LET ?fialtLabel = setLangTag(?fialtlabel, "fi")
   LET ?msLabel = setLangTag(?mslabel, "ms")
   LET ?enLabel = setLangTag(?enlabel, "en")
   LET ?enaltLabel = setLangTag(?enaltlabel, "en")
@@ -104,6 +107,8 @@ CONSTRUCT {
                               skos:prefLabel "Regions of the Philippines"@en ;
                               rdfs:label "Mga rehiyon ng Pilipinas"@tl ;
                               skos:prefLabel "Mga rehiyon ng Pilipinas"@tl ;
+                              rdfs:label "Mga rehiyon ng Pilipinas"@fi ;
+                              skos:prefLabel "Mga rehiyon ng Pilipinas"@fi ;
                               rdfs:label "Ding Labuad ning Filipinas"@pam ;
                               skos:prefLabel "Ding Labuad ning Filipinas"@pam ;
                               rdfs:label "Mga rehiyon han Pilipinas"@war ;
@@ -186,6 +191,8 @@ CONSTRUCT {
                   skos:prefLabel ?region ;
                   skos:prefLabel ?tlLabel ;
                   skos:altLabel ?tlaltLabel ;
+                  skos:prefLabel ?fiLabel ;
+                  skos:altLabel ?fialtLabel ;
                   skos:prefLabel ?msLabel ;
                   skos:prefLabel ?enLabel ;
                   skos:altLabel ?enaltLabel ;
@@ -215,6 +222,7 @@ CONSTRUCT {
   
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?tlCountryLabel ;
+               skos:prefLabel ?fiCountryLabel ;
                skos:prefLabel ?iloCountryLabel ;
                skos:prefLabel ?bclCountryLabel ;
                skos:prefLabel ?cebCountryLabel ;
