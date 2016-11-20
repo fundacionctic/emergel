@@ -1,0 +1,111 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/BNdistricts/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/BNdistricts/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX provo: <http://www.w3.org/ns/prov#>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?provinceCode,?PCCode,?province,?ptlabel,?enlabel,?enaltlabel,?idlabel,?vilabel,?pamlabel,?tllabel,?filabel,?frlabel] IN horizontal 
+    
+  LET ?regionResource = resource(concat("BN_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?provinceResource = resource(concat("BN_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("BN_DIVISION_LEVEL_2_HASC_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provincePCCodeResource = resource(concat("BN_DIVISION_LEVEL_2_POST_CODE_",replace(?PCCode,"-","_")),emergelModules)
+
+  LET ?msLabel = setLangTag(?province, "ms")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?enaltLabel = setLangTag(?enaltlabel, "en")
+  LET ?idLabel = setLangTag(?idlabel, "id")
+  LET ?viLabel = setLangTag(?vilabel, "vi")
+  LET ?fiLabel = setLangTag(?filabel, "fi")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+
+
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:BNRegionList a emergelModules:Country;
+                              rdfs:label "Mukims of Brunei" ;
+                              skos:prefLabel "Mukims of Brunei" ;
+                              rdfs:label "Mukims of Brunei"@en ;
+                              skos:prefLabel "Mukims of Brunei"@en ;
+                              rdfs:label "Mukims de Brunei"@fr ;
+                              skos:prefLabel "Mukims de Brunei"@fr ;
+                              rdfs:label "Mukims de Brunei"@pt ;
+                              skos:prefLabel "Mukims de Brunei"@pt ;
+                              rdfs:label "文莱行政区划"@zh ;
+                              skos:prefLabel "文莱行政区划"@zh ;
+                              rdfs:label "Mukim di Brunei"@ms ;
+                              skos:prefLabel "Mukim di Brunei"@ms ;
+                              rdfs:label "Mukim di Brunei"@id ;
+                              skos:prefLabel "Mukim di Brunei"@id ;
+                              rdfs:label "Mukim của Brunei"@vi ;
+                              skos:prefLabel "Mukim của Brunei"@vi ;
+                              rdfs:label "Mga mukim ng Brunei"@tl ;
+                              skos:prefLabel "Mga mukim ng Brunei"@tl ;
+                              rdfs:label "Mga mukim ng Brunei"@fi ;
+                              skos:prefLabel "Mga mukim ng Brunei"@fi ;
+                              rdfs:label "Mukim ning Brunei"@pam ;
+                              skos:prefLabel "Mukim ning Brunei"@pam .
+
+  emergelModules:BNProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the mukims of Brunei" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the mukims of Brunei" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the mukims of Brunei"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the mukims of Brunei"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des mukims du Brunei"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des mukims du Brunei"@fr ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:BNProvincePCCodeList a emergelModules:Country;
+                                   rdfs:label "Postcodes for the mukims of Brunei"@en ;
+                                   skos:prefLabel "Postcodes for the mukims of Brunei"@en ;
+                                   rdfs:label "Postcodes for the mukims of Brunei" ;
+                                   skos:prefLabel "Postcodes for the mukims of Brunei" ;
+                                   rdfs:label "Codes postaux des mukims du Brunei"@fr ;
+                                   skos:prefLabel "Codes postaux des mukims du Brunei"@fr .
+
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ;
+                  skos:prefLabel ?enLabel ;
+                  skos:altLabel ?enaltLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?msLabel ;
+                  skos:prefLabel ?idLabel ;
+                  skos:prefLabel ?viLabel ;
+                  skos:prefLabel ?fiLabel ;
+                  skos:inScheme emergelModules:BNRegionList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  emergel:hasCode ?provincePCCodeResource ;
+                  skos:notation ?provinceCode ;
+                  skos:broader ?regionResource .
+  
+  ?regionResource skos:narrower ?provinceResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:BNProvinceHASCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?provincePCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:BNProvincePCCodeList;
+                  emergel:codeOf ?regionResource .
+}
