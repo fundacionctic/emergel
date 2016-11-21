@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?mslabel,?ptlabel,?enlabel,?enaltlabel,?zhlabel,?rulabel,?pop2010,?pop2004,?areakm2,?areami2,?capital,?capitalms] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?mslabel,?idlabel,?ptlabel,?enlabel,?enaltlabel,?zhlabel,?rulabel,?pop2010,?pop2004,?areakm2,?areami2,?capital,?capitalms] IN horizontal 
     
   LET ?regionResource = resource(concat("TL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("TL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -33,6 +33,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?cebCountryLabel = setLangTag("Sidlakang Timor", "ceb")
     LET ?iloCountryLabel = setLangTag("Daya a Timor", "ilo")
     LET ?idCountryLabel = setLangTag("Timor-Leste", "id")
+    LET ?msCountryLabel = setLangTag("Timor Leste", "ms")
+    LET ?tetCountryLabel = setLangTag("Timór Lorosa'e", "tet")
 
   LET ?tetLabel = setLangTag(?region, "tet")
   LET ?enLabel = setLangTag(?enlabel, "en")
@@ -40,6 +42,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ptLabel = setLangTag(?ptlabel, "pt")
   LET ?ruLabel = setLangTag(?rulabel, "ru")
   LET ?zhLabel = setLangTag(?zhlabel, "zh")
+  LET ?idLabel = setLangTag(?idlabel, "id")
+  LET ?msLabel = setLangTag(?mslabel, "ms")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
@@ -61,7 +65,11 @@ CONSTRUCT {
                               rdfs:label "东帝汶行政区划"@zh ;
                               skos:prefLabel "东帝汶行政区划"@zh ;
                               rdfs:label "Daerah di Timor Leste"@ms ;
-                              skos:prefLabel "Daerah di Timor Leste"@ms .
+                              skos:prefLabel "Daerah di Timor Leste"@ms ;
+                              rdfs:label "Munisípiu Timór Lorosa'e nian"@tet ;
+                              skos:prefLabel "Munisípiu Timór Lorosa'e nian"@tet ;
+                              rdfs:label "Daftar distrik di Timor Leste"@id ;
+                              skos:prefLabel "Daftar distrik di Timor Leste"@id .
   
   emergelModules:TLRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the municipalities of Timor-Leste"@en ;
@@ -97,10 +105,13 @@ CONSTRUCT {
                   rdfs:label ?region ;
                   skos:prefLabel ?region ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?tetLabel ;
                   skos:altLabel ?enaltLabel ;
                   skos:prefLabel ?ptLabel ;
                   skos:prefLabel ?ruLabel ;
                   skos:prefLabel ?zhLabel ;
+                  skos:prefLabel ?msLabel ;
+                  skos:prefLabel ?idLabel ;
                   skos:inScheme emergelModules:TLRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
@@ -119,6 +130,8 @@ CONSTRUCT {
                skos:prefLabel ?bclCountryLabel ;
                skos:prefLabel ?cebCountryLabel ;
                skos:prefLabel ?idCountryLabel ;
+               skos:prefLabel ?tetCountryLabel ;
+               skos:prefLabel ?msCountryLabel ;
                skos:prefLabel ?kgCountryLabel .
   
   ?regionCodeResource a skos:Concept;
