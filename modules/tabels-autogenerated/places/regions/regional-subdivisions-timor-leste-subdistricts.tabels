@@ -1,0 +1,75 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/TLsubdistricts/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/TLsubdistricts/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX provo: <http://www.w3.org/ns/prov#>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?regionCode,?provinceCode,?province,?tetlabel,?ptlabel,?enlabel,?idlabel,?pop2004,?capital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("TL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?provinceResource = resource(concat("TL_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("TL_DIVISION_LEVEL_1_HASC_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+
+  LET ?tetLabel = setLangTag(?province, "tet")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?ptLabel = setLangTag(?ptlabel, "pt")
+  LET ?idLabel = setLangTag(?idlabel, "id")
+
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
+
+CONSTRUCT {
+  
+  emergelModules:TLProvinceList a emergelModules:Country;
+                              rdfs:label "Administrative posts of Timor-Leste" ;
+                              skos:prefLabel "Administrative posts of Timor-Leste" ;
+                              rdfs:label "Administrative posts of Timor-Leste"@en ;
+                              skos:prefLabel "Administrative posts of Timor-Leste"@en ;
+                              skos:altLabel "Subdistricts of Timor-Leste"@en ;
+                              rdfs:label "Postos administrativos de Timor-Leste"@pt ;
+                              skos:prefLabel "Postos administrativos de Timor-Leste"@pt ;
+                              rdfs:label "Postu administrativu Timór Lorosa'e nian"@tet ;
+                              skos:prefLabel "Postu administrativu Timór Lorosa'e nian"@tet ;
+                              rdfs:label "Daftar Subdistrik Timor Leste"@id ;
+                              skos:prefLabel "Daftar Subdistrik Timor Leste"@id .
+
+  emergelModules:TLProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the subdistricts of Timor-Leste" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the subdistricts of Timor-Leste" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the subdistricts of Timor-Leste"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the subdistricts of Timor-Leste"@en ;
+                                   skos:altLabel "Hierarchical administrative subdivision codes (HASC) for the subdistricts of Timor-Leste"@en ;
+                                   dct:publisher ?HASCPublisher .
+}
+
+CONSTRUCT {
+  ?provinceResource a skos:Concept;
+                  rdfs:label ?province ;
+                  skos:prefLabel ?province ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?tetLabel ;
+                  skos:prefLabel ?ptLabel ;
+                  skos:prefLabel ?idLabel ;
+                  skos:inScheme emergelModules:TLProvinceList;
+                  emergel:hasCode ?provinceCodeResource ;
+                  skos:notation ?provinceCode ;
+                  skos:broader ?provinceResource .
+  
+  ?regionResource skos:narrower ?regionResource .
+  
+  ?provinceCodeResource a skos:Concept;
+                  rdfs:label ?provinceCode ;
+                  skos:prefLabel ?provinceCode ; 
+                  skos:inScheme emergelModules:TLProvinceHASCCodeList;
+                  emergel:codeOf ?provinceResource .
+}
