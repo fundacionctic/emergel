@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?provinceCode,?province,?tetlabel,?ptlabel,?enlabel,?idlabel,?pop2004,?capital] IN horizontal 
+    MATCH [?regionCode,?provinceCode,?province,?ptlabel,?enlabel,?idlabel,?pop2004,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("TL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?provinceResource = resource(concat("TL_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
