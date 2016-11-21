@@ -18,7 +18,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   LET ?regionResource = resource(concat("TL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?provinceResource = resource(concat("TL_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
-  LET ?provinceCodeResource = resource(concat("TL_DIVISION_LEVEL_1_HASC_CODE_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?provinceCodeResource = resource(concat("TL_DIVISION_LEVEL_2_HASC_CODE_",replace(?provinceCode,"-","_")),emergelModules)
 
   LET ?tetLabel = setLangTag(?province, "tet")
   LET ?enLabel = setLangTag(?enlabel, "en")
@@ -63,7 +63,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:TLProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
                   skos:notation ?provinceCode ;
-                  skos:broader ?provinceResource .
+                  skos:broader ?regionResource .
   
   ?regionResource skos:narrower ?provinceResource .
   
