@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?CSOCode,?provinceCode,?province,?falabel,?pslabel,?prslabel,?ISOCode,?enaltlabel,?tglabel,?tgaltlabel] IN horizontal 
+    MATCH [?regionCode,?CSOCode,?provinceCode,?HASCCode,?enalt1label,?province,?falabel,?pslabel,?prslabel,?ISOCode,?enaltlabel,?tglabel,?tgaltlabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("AF_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("AF_DIVISION_LEVEL_2_CSO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -25,6 +25,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?psLabel = setLangTag(?pslabel, "ps")
   LET ?prsLabel = setLangTag(?prslabel, "prs")
 
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
 {
     WHEN not matches(?tglabel,"") DO
   LET ?tgLabel = setLangTag(?tglabel, "tg")
@@ -34,6 +36,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   ;
     WHEN not matches(?enaltlabel,"") DO
   LET ?enaltLabel = setLangTag(?enaltlabel, "en")
+  ;
+    WHEN not matches(?enalt1label,"") DO
+  LET ?enalt1Label = setLangTag(?enalt1label, "en")
+  ;
+    WHEN not matches(?HASCCode,"") DO
+  LET ?provinceHASCCodeResource = resource(concat("AF_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
 }
 
 CONSTRUCT {
@@ -55,7 +63,15 @@ CONSTRUCT {
                                    skos:prefLabel "CSO (Islamic Republic of Afghanistan's Central Statistics Office)  codes for the districts of Afghanistan" ;
                                    rdfs:label "CSO (Islamic Republic of Afghanistan's Central Statistics Office)  codes for the districts of Afghanistan"@en ;
                                    skos:prefLabel "CSO (Islamic Republic of Afghanistan's Central Statistics Office)  codes for the districts of Afghanistan"@en .
+
+  emergelModules:AFDistrictHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Afghanistan" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Afghanistan" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Afghanistan"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Afghanistan"@en ;
+                                   dct:publisher ?HASCPublisher .
 }
+
 CONSTRUCT {
   ?provinceResource a skos:Concept;
                   rdfs:label ?province ;
@@ -67,9 +83,6 @@ CONSTRUCT {
                   emergel:hasCode ?provinceCodeResource ;
                   skos:notation ?provinceCode ;
                   skos:broader ?regionResource .
-                 // skos:broader ?ISOResource .
-  
-  // ?ISOResource skos:narrower ?provinceResource .
 
   ?regionResource skos:narrower ?provinceResource .
   
@@ -93,4 +106,20 @@ CONSTRUCT {
 CONSTRUCT {
   ?provinceResource skos:altLabel ?enaltLabel .
  
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?enalt1Label .
+ 
+}
+
+CONSTRUCT {
+
+  ?provinceResource emergel:hasCode ?provinceHASCCodeResource .
+
+  ?provinceHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:AFDistrictHASCCodeList;
+                  emergel:codeOf ?provinceResource .
 }
