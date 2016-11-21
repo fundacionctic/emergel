@@ -65,7 +65,7 @@ CONSTRUCT {
                   skos:notation ?provinceCode ;
                   skos:broader ?provinceResource .
   
-  ?regionResource skos:narrower ?regionResource .
+  ?regionResource skos:narrower ?provinceResource .
   
   ?provinceCodeResource a skos:Concept;
                   rdfs:label ?provinceCode ;
