@@ -14,12 +14,15 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?enlabel,?enaltlabel,?frlabel,?fraltlabel,?iulabel,?Note,?frNote,?FIPSCode,?rulabel,?kllabel,?SGCCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?enlabel,?enaltlabel,?frlabel,?fraltlabel,?iulabel,?Note,?frNote,?FIPSCode,?HASCCode,?rulabel,?kllabel,?SGCCode,?MARCCode,?PCCode,?ABBRENCode,?ABBRFRCode,?Timezone,?pop2011,?areakm,?areami,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("CA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?regionCodeResource = resource(concat("CADIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
-  LET ?FIPSCodeResource = resource(concat("CADIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
-  LET ?SGCCodeResource = resource(concat("CADIVISION_LEVEL_1_SGC_CODE_",?SGCCode),emergelModules)
+  LET ?regionCodeResource = resource(concat("CA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?FIPSCodeResource = resource(concat("CA_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("CA_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
+  LET ?SGCCodeResource = resource(concat("CA_DIVISION_LEVEL_1_SGC_CODE_",?SGCCode),emergelModules)
+  LET ?MARCCodeResource = resource(concat("CA_DIVISION_LEVEL_1_MARC_CODE_",?MARCCode),emergelModules)
+  LET ?PCCodeResource = resource(concat("CA_DIVISION_LEVEL_1_POSTCODE_PREFIX_",?PCCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
       LET ?nvCountryLabel = setLangTag("Deeteel Bikéyah", "nv")
@@ -37,10 +40,20 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?frNoteLabel = setLangTag(?frNote,"fr")
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?MARCPublisher = resource("STANDARDIZATION_ORGANIZATION_MARC",emergelModules)
   LET ?STATCANPublisher = resource("STANDARDIZATION_ORGANIZATION_STATCAN",emergelModules)
 
+{
   WHEN not matches(?iulabel,"") DO
     LET ?iuLangLabel = setLangTag(?iulabel, "iu")
+    ;
+  WHEN not matches(?ABBRENCode,"") DO
+LET ?regionABBRENCodeResource = resource(concat("CA_DIVISION_LEVEL_1_ABBREN_CODE_",?ABBRENCode),emergelModules)
+  ;
+  WHEN not matches(?ABBRFRCode,"") DO
+LET ?regionABBRFRCodeResource = resource(concat("CA_DIVISION_LEVEL_1_ABBRFR_CODE_",?ABBRFRCode),emergelModules)
+}
 
  
 CONSTRUCT {
@@ -60,6 +73,8 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the provinces of Canada"@en ;
                                    rdfs:label "Codes ISO des provinces du Canada"@fr ;
                                    skos:prefLabel "Codes ISO des provinces du Canada"@fr ;
+                                   rdfs:label "ISO codes for the provinces of Canada" ;
+                                   skos:prefLabel "ISO codes for the provinces of Canada" ;
                                    dct:publisher ?ISOPublisher .
 
   emergelModules:CAProvinceFIPSCodeList a emergelModules:Country;
@@ -67,15 +82,62 @@ CONSTRUCT {
                                    skos:prefLabel "Codes FIPS des provinces du Canada"@fr ;
                                    rdfs:label "FIPS codes for the provinces of Canada"@en ;
                                    skos:prefLabel "FIPS codes for the provinces of Canada"@en ;
+                                   rdfs:label "FIPS codes for the provinces of Canada" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Canada" ;
                                    dct:publisher ?FIPSPublisher .
+
+  emergelModules:CAProvinceMARCCodeList a emergelModules:Country;
+                                   rdfs:label "Codes MARC (Machine Readable Cataloging codes) des provinces du Canada"@fr ;
+                                   skos:prefLabel "Codes MARC (Machine Readable Cataloging codes) des provinces du Canada"@fr ;
+                                   rdfs:label "Machine Readable Cataloging codes (MARC) for the provinces of Canada"@en ;
+                                   skos:prefLabel "Machine Readable Cataloging codes (MARC) for the provinces of Canada"@en ;
+                                   rdfs:label "Machine Readable Cataloging codes (MARC) for the provinces of Canada" ;
+                                   skos:prefLabel "Machine Readable Cataloging codes (MARC) for the provinces of Canada" ;
+                                   dct:publisher ?MARCPublisher .
+
+  emergelModules:CAProvincePCCodeList a emergelModules:Country;
+                                   rdfs:label "Prefixes de province des codes postaux du Canada"@fr ;
+                                   skos:prefLabel "Prefixes de province des codes postaux du Canada"@fr ;
+                                   rdfs:label "Postcode prefixes for the provinces of Canada"@en ;
+                                   skos:prefLabel "Postcode prefixes for the provinces of Canada"@en ;
+                                   rdfs:label "Postcode prefixes for the provinces of Canada" ;
+                                   skos:prefLabel "Postcode prefixes for the provinces of Canada" .
+
+  emergelModules:CAProvinceABBRENCodeList a emergelModules:Country;
+                                   rdfs:label "Abbreviations conventionales des anglophones canadiens pour les provinces du Canada"@fr ;
+                                   skos:prefLabel "Abbreviations conventionales des anglophones canadiens pour les provinces du Canada"@fr ;
+                                   rdfs:label "Anglophone Canadian conventional abbreviations for the provinces of Canada"@en ;
+                                   skos:prefLabel "Anglophone Canadian conventional abbreviations for the provinces of Canada"@en ;
+                                   rdfs:label "Anglophone Canadian conventional abbreviations for the provinces of Canada" ;
+                                   skos:prefLabel "Anglophone Canadian conventional abbreviations for the provinces of Canada" .
+
+  emergelModules:CAProvinceABBRFRCodeList a emergelModules:Country;
+                                   rdfs:label "Abbreviations conventionales des francophones canadiens pour les provinces du Canada"@fr ;
+                                   skos:prefLabel "Abbreviations conventionales des francophones canadiens pour les provinces du Canada"@fr ;
+                                   rdfs:label "Francophone Canadian conventional abbreviations for the provinces of Canada"@en ;
+                                   skos:prefLabel "Francophone Canadian conventional abbreviations for the provinces of Canada"@en ;
+                                   rdfs:label "Francophone Canadian conventional abbreviations for the provinces of Canada" ;
+                                   skos:prefLabel "Francophone Canadian conventional abbreviations for the provinces of Canada" .
 
   emergelModules:CAProvinceSGCCodeList a emergelModules:Country;
                                    rdfs:label "Codes SGC (Standard Geographical Classification) des provinces du Canada"@fr ;
                                    skos:prefLabel "Codes SGC (Standard Geographical Classification) des provinces du Canada"@fr ;
                                    rdfs:label "SGC (Standard Geographical Classification) codes for the provinces of Canada"@en ;
                                    skos:prefLabel "SGC (Standard Geographical Classification) codes for the provinces of Canada"@en ;
+                                   rdfs:label "SGC (Standard Geographical Classification) codes for the provinces of Canada" ;
+                                   skos:prefLabel "SGC (Standard Geographical Classification) codes for the provinces of Canada" ;
                                    dct:publisher ?STATCANPublisher .
+
+  emergelModules:CAProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Canada" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Canada" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Canada"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Canada"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des provinces du Canada"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des provinces du Canada"@fr ;
+                                   dct:publisher ?HASCPublisher .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -88,7 +150,10 @@ CONSTRUCT {
                   emergel:hasCode ?regionCodeResource ;
                   skos:notation ?regionCode ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
                   emergel:hasCode ?SGCCodeResource ;
+                  emergel:hasCode ?MARCCodeResource ;
+                  emergel:hasCode ?PCCodeResource ;
                   skos:broader ?ISOResource ;
                   skos:note ?frNoteLabel ;
                   skos:note ?NoteLabel .
@@ -110,14 +175,54 @@ CONSTRUCT {
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:CAProvinceFIPSCodeList;
                   emergel:codeOf ?regionResource .
+
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:CAProvinceHASCCodeList;
+                  emergel:codeOf ?regionResource .
                   
   ?SGCCodeResource a skos:Concept;
                   rdfs:label ?SGCCode ;
                   skos:prefLabel ?SGCCode ; 
                   skos:inScheme emergelModules:CAProvinceSGCCodeList;
                   emergel:codeOf ?regionResource .  
+                  
+  ?MARCCodeResource a skos:Concept;
+                  rdfs:label ?MARCCode ;
+                  skos:prefLabel ?MARCCode ; 
+                  skos:inScheme emergelModules:CAProvinceMARCCodeList;
+                  emergel:codeOf ?regionResource . 
+                  
+  ?PCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:CAProvincePCCodeList;
+                  emergel:codeOf ?regionResource . 
 }
 
 CONSTRUCT {
   ?regionResource  skos:prefLabel ?iuLangLabel .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionABBRENCodeResource .
+
+  ?regionABBRENCodeResource a skos:Concept;
+                  rdfs:label ?ABBRENCode ;
+                  skos:prefLabel ?ABBRENCode ; 
+                  skos:inScheme emergelModules:CAProvinceABBRENCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionABBRFRCodeResource .
+
+  ?regionABBRFRCodeResource a skos:Concept;
+                  rdfs:label ?ABBRFRCode ;
+                  skos:prefLabel ?ABBRFRCode ; 
+                  skos:inScheme emergelModules:CAProvinceABBRFRCodeList;
+                  emergel:codeOf ?regionResource .
 }
