@@ -40,22 +40,23 @@ CONSTRUCT {
   emergelModules:CVRegionList a emergelModules:Country;
                               rdfs:label "Regiões geográficas de Cabo Verde"@pt ;
                               skos:prefLabel "Regiões geográficas de Cabo Verde"@pt ;
-                              rdfs:label "Regions of Cabo Verde"@en ;
-                              skos:prefLabel "Regions of Cabo Verde"@en ;
-                              rdfs:label "Regions of Cabo Verde" ;
-                              skos:prefLabel "Regions of Cabo Verde" ;
+                              rdfs:label "Geographical regions of Cabo Verde"@en ;
+                              skos:prefLabel "Geographical regions of Cabo Verde"@en ;
+                              rdfs:label "Geographical regions of Cabo Verde" ;
+                              skos:prefLabel "Geographical regions of Cabo Verde" ;
                               rdfs:label "Regiõs di Cábu Vêrdi"@kea ;
                               skos:prefLabel "Regiõs di Cábu Vêrdi"@kea .
   
   emergelModules:CVRegionISOCodeList a emergelModules:Country;
-                                   rdfs:label "ISO codes for the regions of Cabo Verde"@en ;
-                                   skos:prefLabel "ISO codes for the regions of Cabo Verde"@en ;
-                                   rdfs:label "ISO codes for the regions of Cabo Verde" ;
-                                   skos:prefLabel "ISO codes for the regions of Cabo Verde" ;
+                                   rdfs:label "ISO codes for the geographical regions of Cabo Verde"@en ;
+                                   skos:prefLabel "ISO codes for the geographical regions of Cabo Verde"@en ;
+                                   rdfs:label "ISO codes for the geographical regions of Cabo Verde" ;
+                                   skos:prefLabel "ISO codes for the geographical regions of Cabo Verde" ;
                                    rdfs:label "Códigos ISO das regiões geográficas de Cabo Verde"@pt ;
                                    skos:prefLabel "Códigos ISO das regiões geográficas de Cabo Verde"@pt ;
                                    dct:publisher ?ISOPublisher .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
