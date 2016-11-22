@@ -1,0 +1,117 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/provincesMV/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/provincesMV/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX provo: <http://www.w3.org/ns/prov#>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?enlabel,?region,?dvlabel,?pop2006,?capital,?formercapital] IN horizontal 
+    
+  LET ?regionResource = resource(concat("MV_DIVISION_LEVEL_0_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("MV_DIVISION_LEVEL_0_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("MV_DIVISION_LEVEL_0_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("MV_DIVISION_LEVEL_0_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+          /*name of the country in local languages*/
+      LET ?dvaltCountryLabel = setLangTag("ދިވެހިރާއްޖޭގެ ޖުމްހޫރިއްޔާ", "dv")
+      LET ?dvCountryLabel = setLangTag("ދިވެހިރާއްޖެ", "dv")
+      LET ?dvlatCountryLabel = setLangTag("Dhivehi Raa'jeyge Jumhooriyya", "dv-Latn")
+
+  LET ?dvlatLabel = setLangTag(?region, "dv-Latn")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+
+LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+    
+
+  WHEN not matches(?dvlabel,"") DO
+    LET ?dvLabel = setLangTag(?dvlabel, "dv")
+
+CONSTRUCT {
+  
+  emergelModules:MVRegionList a emergelModules:Country;
+                              rdfs:label "Regiões geográficas de Cabo Verde"@pt ;
+                              skos:prefLabel "Regiões geográficas de Cabo Verde"@pt ;
+                              rdfs:label "Regions of Cabo Verde"@en ;
+                              skos:prefLabel "Regions of Cabo Verde"@en ;
+                              rdfs:label "Regions of Cabo Verde" ;
+                              skos:prefLabel "Regions of Cabo Verde" ;
+                              rdfs:label "Regiõs di Cábu Vêrdi"@kea ;
+                              skos:prefLabel "Regiõs di Cábu Vêrdi"@kea .
+  
+  emergelModules:MVRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of Maldives"@en ;
+                                   skos:prefLabel "ISO codes for the provinces of Maldives"@en ;
+                                   rdfs:label "ISO codes for the provinces of Maldives" ;
+                                   skos:prefLabel "ISO codes for the provinces of Maldives" ;
+                                   rdfs:label "Codes ISO des provinces des Maldives"@fr ;
+                                   skos:prefLabel "Codes ISO des provinces des Maldives"@fr ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:MVRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "Codes FIPS des provinces des Maldives"@fr ;
+                                   skos:prefLabel "Codes FIPS des provinces des Maldives"@fr ;
+                                   rdfs:label "FIPS codes for the provinces of Maldives"@en ;
+                                   skos:prefLabel "FIPS codes for the provinces of Maldives"@en ;
+                                   rdfs:label "FIPS codes for the provinces of Maldives" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Maldives" ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:MVRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Maldives" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Maldives" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Maldives"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Maldives"@en ;
+                                   dct:publisher ?HASCPublisher .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?dvlatLabel ;
+                  skos:prefLabel ?enLabel ;
+                  skos:inScheme emergelModules:MVRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?dvCountryLabel ;
+               skos:prefLabel ?dvlatCountryLabel ;
+               skos:altLabel ?dvaltCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:MVRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:MVRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:MVRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource  skos:prefLabel ?dvLabel .
+}
