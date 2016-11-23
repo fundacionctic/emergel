@@ -1,0 +1,44 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/cctld-codes/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/cctld-codes/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?CCTLDCode,?ISOCode] IN horizontal 
+    
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?CCTLDCodeResource = resource(concat("IANA_CCTLD_CODE_",?CCTLDCode),emergelModules)
+  LET ?IANAPublisher = resource("STANDARDIZATION_ORGANIZATION_IANA",emergelModules)
+ 
+CONSTRUCT {
+   emergelModules:CCTLDCodeList a emergelModules:Country;
+                                   rdfs:label "Internet country code top-level domain codes" ;
+                                   skos:prefLabel "Internet country code top-level domain codes" ;
+                                   rdfs:label "Internet country code top-level domain codes"@en ;
+                                   skos:prefLabel "Internet country code top-level domain codes"@en ;
+                                   rdfs:label "Codes des domaines de premier niveau national d'Internet"@fr ;
+                                   skos:prefLabel "Codes des domaines de premier niveau national d'Internet"@fr ;
+                                   rdfs:label "Códigos dos domínios de topo de código de país de Internet"@pt ;
+                                   skos:prefLabel "Códigos dos domínios de topo de código de país de Internet"@pt ;
+                                   rdfs:label "Codis dels dominis de primer nivell territorial d'Internet"@ca ;
+                                   skos:prefLabel "Codis dels dominis de primer nivell territorial d'Internet"@ca ;
+                                   dct:publisher ?IANAPublisher .
+}
+
+CONSTRUCT {
+   ?CCTLDCodeResource a skos:Concept;
+                  rdfs:label ?CCTLDCode ;
+                  skos:prefLabel ?CCTLDCode ; 
+                  skos:inScheme emergelModules:CCTLDCodeList;
+                  emergel:codeOf ?ISOResource .
+
+   ?ISOResource emergel:hasCode ?CCTLDCodeResource .
+}
