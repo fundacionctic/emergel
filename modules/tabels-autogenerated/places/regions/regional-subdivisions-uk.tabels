@@ -15,10 +15,12 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?GSSCode,?chapmanRegioncode,?nuts1,?ISOCode,?region,?ISOCode,?cylabel,?scolabel,?frlabel,?galabel,?gdlabel,?gvlabel,?kwlabel,?dalabel,?delabel,?folabel,?frrlabel,?fylabel,?stqlabel,?nllabel,?nolabel,?ndslabel,?nrmlabel,?pcdlabel,?brlabel,?noteen] IN horizontal 
+    MATCH [?regionCode,?GSSCode,?chapmanRegioncode,?nuts1,?ISOCode,?region,?MARCCode,?FIFACode,?cylabel,?scolabel,?frlabel,?galabel,?gdlabel,?gvlabel,?kwlabel,?dalabel,?delabel,?folabel,?frrlabel,?fylabel,?stqlabel,?nllabel,?nolabel,?ndslabel,?nrmlabel,?pcdlabel,?brlabel,?noteen] IN horizontal 
     
   LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GB_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIFACodeResource = resource(concat("GB_DIVISION_LEVEL_1_FIFA_CODE_",replace(?FIFACode,"-","_")),emergelModules)
+  LET ?regionMARCCodeResource = resource(concat("GB_DIVISION_LEVEL_1_MARC_CODE_",replace(?MARCCode,"-","_")),emergelModules)
   LET ?regionChapmanCodeResource = resource(concat("GB_DIVISION_LEVEL_1_CHAPMAN_CODE_",replace(?chapmanRegioncode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
@@ -58,6 +60,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?pcdLabel = setLangTag(?pcdlabel, "pcd")
   LET ?brLabel = setLangTag(?brlabel, "br")
 
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIFAPublisher = resource("STANDARDIZATION_ORGANIZATION_FIFA",emergelModules)
+  LET ?MARCPublisher = resource("STANDARDIZATION_ORGANIZATION_MARC",emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
+
 {
   WHEN not matches(?nuts1,"") DO
   LET ?nuts1Res = resource(?nuts1, nuts)
@@ -74,7 +82,8 @@ CONSTRUCT {
   
   emergelModules:GBRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the countries and provinces of the United Kingdom"@en ;
-                                   skos:prefLabel "ISO codes for the countries and provinces of the United Kingdom"@en .
+                                   skos:prefLabel "ISO codes for the countries and provinces of the United Kingdom"@en ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:GBRegionGSSCodeList a emergelModules:Country;
                                    rdfs:label "GSS codes for the countries and provinces of the United Kingdom"@en ;
@@ -86,7 +95,29 @@ CONSTRUCT {
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
+  
+  emergelModules:GBRegionMARCCodeList a emergelModules:Country;
+                                   rdfs:label "MARC (Library of Congress) codes for the countries and provinces of the United Kingdom" ;
+                                   skos:prefLabel "MARC (Library of Congress) codes for the countries and provinces of the United Kingdom" ;
+                                   rdfs:label "MARC (Library of Congress) codes for the countries and provinces of the United Kingdom"@en ;
+                                   skos:prefLabel "MARC (Library of Congress) codes for the countries and provinces of the United Kingdom"@en ;
+                                   dct:publisher ?MARCPublisher .
+
+   emergelModules:FIFACountryCodeList a emergelModules:Country;
+                                   rdfs:label "FIFA (Fédération Internationale de Football Association) codes for countries" ;
+                                   skos:prefLabel "FIFA (Fédération Internationale de Football Association) codes for countries" ;
+                                   rdfs:label "FIFA (Fédération Internationale de Football Association) codes for countries"@en ;
+                                   skos:prefLabel "FIFA (Fédération Internationale de Football Association) codes for countries"@en ;
+                                   dct:publisher ?FIFAPublisher .
+
+   emergelModules:GBRegionFIFACodeList a emergelModules:Country;
+                                   rdfs:label "FIFA (Fédération Internationale de Football Association) codes for the countries and provinces of the United Kingdom" ;
+                                   skos:prefLabel "FIFA (Fédération Internationale de Football Association) codes for the countries and provinces of the United Kingdom" ;
+                                   rdfs:label "FIFA (Fédération Internationale de Football Association) codes for the countries and provinces of the United Kingdom"@en ;
+                                   skos:prefLabel "FIFA (Fédération Internationale de Football Association) codes for the countries and provinces of the United Kingdom"@en ;
+                                   dct:publisher ?FIFAPublisher .
 }
 
 CONSTRUCT {
@@ -116,6 +147,8 @@ CONSTRUCT {
                   skos:prefLabel ?enLabel ;
                   skos:inScheme emergelModules:GBRegionList;
                   emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionMARCCodeResource ;
+                  emergel:hasCode ?regionFIFACodeResource ;
                   emergel:hasCode ?regionChapmanCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
@@ -124,6 +157,19 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:GBRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?regionMARCCodeResource a skos:Concept;
+                  rdfs:label ?MARCCode ;
+                  skos:prefLabel ?MARCCode ; 
+                  skos:inScheme emergelModules:GBRegionMARCCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?regionFIFACodeResource a skos:Concept;
+                  rdfs:label ?FIFACode ;
+                  skos:prefLabel ?FIFACode ; 
+                  skos:inScheme emergelModules:GBRegionFIFACodeList;
+                  skos:inScheme emergelModules:FIFACountryCodeList;
                   emergel:codeOf ?regionResource .
 
   ?regionChapmanCodeResource a skos:Concept;
