@@ -14,11 +14,13 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?stateCode, ?FIPSCode, ?state, ?ennote, ?ISOCode, ?ru, ?runote, ?fr, ?frnote, ?es, ?esnote, ?nl, ?nlnote, ?it, ?itnote, ?sm, ?ch, ?haw, ?nah, ?nahnote, ?nv, ?enalt, ?iu] IN horizontal 
+    MATCH [?stateCode, ?HASCCode, ?FIPSCode, ?MARCCode, ?state, ?ennote, ?ISOCode, ?ru, ?runote, ?fr, ?frnote, ?es, ?esnote, ?nl, ?nlnote, ?it, ?itnote, ?sm, ?ch, ?haw, ?nah, ?nahnote, ?nv, ?enalt, ?iu, ?tz, ?zip, ?ABBRCode] IN horizontal 
     
   LET ?stateResource = resource(concat("US_DIVISION_LEVEL_1_",replace(?stateCode,"-","_")),emergelModules)
   LET ?stateCodeResource = resource(concat("US_DIVISION_LEVEL_1_ISO_CODE_",replace(?stateCode,"-","_")),emergelModules)
   LET ?stateFIPSCodeResource = resource(concat("US_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?stateHASCCodeResource = resource(concat("US_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?stateMARCCodeResource = resource(concat("US_DIVISION_LEVEL_1_MARC_CODE_",replace(?MARCCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
       /*name of the country in local languages*/
       LET ?nvCountryLabel = setLangTag("Wááshindoon Bikéyah Ałhidadiidzooígíí", "nv")
@@ -40,6 +42,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ruNoteLangLabel = setLangTag(?runote, "ru")
   LET ?nlNoteLangLabel = setLangTag(?nlnote, "nl")
   LET ?itNoteLangLabel = setLangTag(?itnote, "it")
+
+
+LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+LET ?MARCPublisher = resource("STANDARDIZATION_ORGANIZATION_MARC",emergelModules)
+LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   
 
 {
@@ -63,6 +71,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 ;
   WHEN not matches(?iu,"") DO
   LET ?iuLangLabel = setLangTag(?iu, "iu")
+;
+  WHEN not matches(?ABBRCode,"") DO
+  LET ?stateABBRCodeResource = resource(concat("US_DIVISION_LEVEL_1_ABBR_CODE_",?ABBRCode),emergelModules)
 }
 
 CONSTRUCT {
@@ -91,13 +102,29 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the administrative divisions of the United States of America" ;
                                    skos:prefLabel "ISO codes for the administrative divisions of the United States of America" ;
                                    rdfs:label "ISO codes for the administrative divisions of the United States of America"@en ;
-                                   skos:prefLabel "ISO codes for the administrative divisions of the United States of America"@en .
+                                   skos:prefLabel "ISO codes for the administrative divisions of the United States of America"@en ;
+                                   dct:publisher ?ISOPublisher .
+  
+  emergelModules:USStateMARCCodeList a emergelModules:Country;
+                                   rdfs:label "MARC (Library of Congress) codes for the administrative divisions of the United States of America" ;
+                                   skos:prefLabel "MARC (Library of Congress) codes for the administrative divisions of the United States of America" ;
+                                   rdfs:label "MARC (Library of Congress) codes for the administrative divisions of the United States of America"@en ;
+                                   skos:prefLabel "MARC (Library of Congress) codes for the administrative divisions of the United States of America"@en ;
+                                   dct:publisher ?MARCPublisher .
 
   emergelModules:USStateFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the administrative divisions of the United States of America" ;
                                    skos:prefLabel "FIPS codes for the administrative divisions of the United States of America" ;
                                    rdfs:label "FIPS codes for the administrative divisions of the United States of America"@en ;
-                                   skos:prefLabel "FIPS codes for the administrative divisions of the United States of America"@en .
+                                   skos:prefLabel "FIPS codes for the administrative divisions of the United States of America"@en ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:USStateHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the administrative divisions of the United States of America" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the administrative divisions of the United States of America" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the administrative divisions of the United States of America"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the administrative divisions of the United States of America"@en ;
+                                   dct:publisher ?HASCPublisher .
 
 }
 
@@ -120,6 +147,8 @@ CONSTRUCT {
                   skos:inScheme emergelModules:USStateList;
                   emergel:hasCode ?stateCodeResource ;
                   emergel:hasCode ?stateFIPSCodeResource ;
+                  emergel:hasCode ?stateHASCCodeResource ;
+                  emergel:hasCode ?stateMARCCodeResource ;
                   skos:notation ?stateCode ;
                   skos:broader ?ISOResource .
   
@@ -141,6 +170,18 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:USStateFIPSCodeList;
+                  emergel:codeOf ?stateResource .
+
+  ?stateHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:USStateHASCCodeList;
+                  emergel:codeOf ?stateResource .
+
+  ?stateMARCCodeResource a skos:Concept;
+                  rdfs:label ?MARCCode ;
+                  skos:prefLabel ?MARCCode ; 
+                  skos:inScheme emergelModules:USStateMARCCodeList;
                   emergel:codeOf ?stateResource .
 }
 
@@ -170,4 +211,15 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?stateResource skos:prefLabel ?iuLangLabel .
+}
+
+CONSTRUCT {
+
+  ?stateResource emergel:hasCode ?stateABBRCodeResource .
+
+  ?stateABBRCodeResource a skos:Concept;
+                  rdfs:label ?ABBRCode ;
+                  skos:prefLabel ?ABBRCode ; 
+                  skos:inScheme emergelModules:USStateABBRCodeList;
+                  emergel:codeOf ?stateResource .
 }
