@@ -1,0 +1,137 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/gemeindeAUT/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/gemeindeAUT/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX provo: <http://www.w3.org/ns/prov#>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?provinceCode,?municipalityCode,?lau2,?municipality,?enlabel,?barlabel,?gswlabel,?hrlabel,?hulabel,?sllabel,?areasqkm,?pop2001,?pop2010,?pop2013] IN horizontal 
+    
+  LET ?provinceResource = resource(concat("AT_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
+  LET ?municipalityResource = resource(concat("AT_DIVISION_LEVEL_3_",replace(?municipalityCode,"-","_")),emergelModules)
+  LET ?municipalityCodeResource = resource(concat("AT_DIVISION_LEVEL_3_",replace(?municipalityCode,"-","_")),emergelModules)
+  LET ?municipalityLAU2CodeResource = resource(concat("AT_DIVISION_LEVEL_3_LAU2_CODE_",replace(?lau2,"-","_")),emergelModules)
+  LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
+  LET ?GKZPublisher = resource("STANDARDIZATION_ORGANIZATION_GKZ",emergelModules)
+  
+  LET ?deLangLabel = setLangTag(?municipality, "de")
+  LET ?enLangLabel = setLangTag(?enlabel, "en")
+
+
+{
+  WHEN not matches(?gswlabel,"") DO
+  LET ?gswLangLabel = setLangTag(?gswlabel, "gsw")
+
+  WHEN not matches(?hrlabel,"") DO
+  LET ?hrLangLabel = setLangTag(?hrlabel,"hr")
+  ;
+  WHEN not matches(?hulabel,"") DO
+  LET ?huLangLabel = setLangTag(?hulabel,"hu")
+  ;
+  WHEN not matches(?sllabel,"") DO
+  LET ?slLangLabel = setLangTag(?sllabel,"sl")
+  ;
+  WHEN not matches(?barlabel,"") DO
+  LET ?barLangLabel = setLangTag(?barlabel,"bar")
+}
+
+CONSTRUCT {
+  
+  emergelModules:ATMunicipalityList a emergelModules:Country;
+                              rdfs:label "Municipalities of Austria" ;
+                              skos:prefLabel "Municipalities of Austria" ;
+                              rdfs:label "Municipalities of Austria"@en ;
+                              skos:prefLabel "Municipalities of Austria"@en ;
+                              rdfs:label "Gmoana in Östareich"@bar ;
+                              skos:prefLabel "Gmoana in Östareich"@bar ;
+                              rdfs:label "Gmeinde in Öschtriich"@gsw ;
+                              skos:prefLabel "Gmeinde in Öschtriich"@gsw ;
+                              rdfs:label "Gemeinden in Österreich"@de ;
+                              skos:prefLabel "Gemeinden in Österreich"@de .
+
+  
+  emergelModules:ATMunicipalityGKZCodeList a emergelModules:Country;
+                                   rdfs:label "GKZ codes for the municipalities of Austria" ;
+                                   skos:prefLabel "GKZ codes for the municipalities of Austria" ;
+                                   rdfs:label "GKZ codes for the municipalities of Austria"@en ;
+                                   skos:prefLabel "GKZ codes for the municipalities of Austria"@en ;
+                                   rdfs:label "Gemeinden Österreichs - Gemeindekennziffern"@de ;
+                                   skos:prefLabel "Gemeinden Österreichs - Gemeindekennziffern"@de ;
+                                   rdfs:label "Gemeindekennziffern fia Gmoana in Deitschland"@bar ;
+                                   skos:prefLabel "Gemeindekennziffern fia Gmoana in Deitschland"@bar ;
+                                   dct:publisher ?GKZPublisher .
+
+   emergelModules:ATMunicipalityLAU2CodeList a emergelModules:Country;
+                                   rdfs:label "LAU-2 codes for the municipalities of Austria" ;
+                                   skos:prefLabel "LAU-2 codes for the municipalities of Austria" ;
+                                   rdfs:label "LAU-2 codes for the municipalities of Austria"@en ;
+                                   skos:prefLabel "LAU-2 codes for the municipalities of Austria"@en ;
+                                   rdfs:label "LAU-2-Codes fia Gmoana in Deitschland"@bar ;
+                                   skos:prefLabel "LAU-2-Codes fia Gmoana in Deitschland"@bar ;
+                                   rdfs:label "Liste der LAU-2-Codes für Gemeinden in Österreich"@de ;
+                                   skos:prefLabel "Liste der LAU-2-Codes für Gemeinden in Österreich"@de ;
+                                   dct:publisher ?EurostatPublisher .
+
+}
+
+CONSTRUCT {
+  ?municipalityResource a skos:Concept;
+                  rdfs:label ?municipality ;
+                  skos:prefLabel ?deLangLabel ;
+                  skos:prefLabel ?municipality ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:inScheme emergelModules:ATMunicipalityList;
+                  emergel:hasCode ?municipalityCodeResource ;
+                  skos:notation ?lau2 ;
+                  emergel:hasCode ?municipalityLAU2CodeResource ;
+                  skos:broader ?provinceResource .
+  
+  ?provinceResource skos:narrower ?municipalityResource .
+  
+  ?municipalityCodeResource a skos:Concept;
+                  rdfs:label ?municipalityCode ;
+                  skos:prefLabel ?municipalityCode ; 
+                  skos:inScheme emergelModules:ATMunicipalityGKZCodeList;
+                  emergel:codeOf ?municipalityResource .
+
+  ?municipalityLAU2CodeResource a skos:Concept;
+                  rdfs:label ?lau2 ;
+                  skos:prefLabel ?lau2 ;
+                  skos:inScheme emergelModules:ATMunicipalityLAU2CodeList;
+                  emergel:codeOf ?municipalityResource .
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?hrLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?huLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?slLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?barLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?gswLangLabel .
+ 
+}
