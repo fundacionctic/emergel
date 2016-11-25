@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?municipalityCode,?lau2,?municipality,?enlabel,?barlabel,?furlabel,?gswlabel,?hrlabel,?hraltlabel,?hulabel,?hualtlabel,?itlabel,?rmnlabel,?sllabel,?slaltlabel,?areasqkm,?pop2001,?pop2010,?pop2013] IN horizontal 
+    MATCH [?provinceCode,?municipalityCode,?lau2,?municipality,?enlabel,?barlabel,?furlabel,?gswlabel,?hrlabel,?hraltlabel,?hulabel,?hualtlabel,?itlabel,?rmnlabel,?sllabel,?slaltlabel,?yilabel,?areasqkm,?pop2001,?pop2010,?pop2013] IN horizontal 
     
   LET ?provinceResource = resource(concat("AT_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?municipalityResource = resource(concat("AT_DIVISION_LEVEL_3_",replace(?municipalityCode,"-","_")),emergelModules)
@@ -61,6 +61,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   ;
   WHEN not matches(?barlabel,"") DO
   LET ?barLangLabel = setLangTag(?barlabel,"bar")
+  ;
+  WHEN not matches(?yilabel,"") DO
+  LET ?yiLangLabel = setLangTag(?yilabel,"yi")
 }
 
 CONSTRUCT {
@@ -181,5 +184,10 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?municipalityResource skos:prefLabel ?furLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?yiLangLabel .
  
 }
