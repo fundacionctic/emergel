@@ -15,11 +15,11 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?municipalityCode,?lau2,?municipality,?enlabel,?barlabel,?gswlabel,?hrlabel,?hulabel,?sllabel,?areasqkm,?pop2001,?pop2010,?pop2013] IN horizontal 
+    MATCH [?provinceCode,?municipalityCode,?lau2,?municipality,?enlabel,?barlabel,?furlabel,?gswlabel,?hrlabel,?hraltlabel,?hulabel,?hualtlabel,?itlabel,?rmnlabel,?sllabel,?slaltlabel,?areasqkm,?pop2001,?pop2010,?pop2013] IN horizontal 
     
   LET ?provinceResource = resource(concat("AT_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?municipalityResource = resource(concat("AT_DIVISION_LEVEL_3_",replace(?municipalityCode,"-","_")),emergelModules)
-  LET ?municipalityCodeResource = resource(concat("AT_DIVISION_LEVEL_3_",replace(?municipalityCode,"-","_")),emergelModules)
+  LET ?municipalityCodeResource = resource(concat("ES_DIVISION_LEVEL_3_GKZ_CODE_",replace(?municipalityCode,"-","_")),emergelModules)
   LET ?municipalityLAU2CodeResource = resource(concat("AT_DIVISION_LEVEL_3_LAU2_CODE_",replace(?lau2,"-","_")),emergelModules)
   LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
   LET ?GKZPublisher = resource("STANDARDIZATION_ORGANIZATION_GKZ",emergelModules)
@@ -31,15 +31,33 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 {
   WHEN not matches(?gswlabel,"") DO
   LET ?gswLangLabel = setLangTag(?gswlabel, "gsw")
-
+  ;
   WHEN not matches(?hrlabel,"") DO
   LET ?hrLangLabel = setLangTag(?hrlabel,"hr")
+  ;
+  WHEN not matches(?furlabel,"") DO
+  LET ?furLangLabel = setLangTag(?furlabel,"fur")
+  ;
+  WHEN not matches(?rmnlabel,"") DO
+  LET ?rmnLangLabel = setLangTag(?rmnlabel,"rmn")
+  ;
+  WHEN not matches(?itlabel,"") DO
+  LET ?itLangLabel = setLangTag(?itlabel,"it")
+  ;
+  WHEN not matches(?hraltlabel,"") DO
+  LET ?hraltLangLabel = setLangTag(?hraltlabel,"hr")
   ;
   WHEN not matches(?hulabel,"") DO
   LET ?huLangLabel = setLangTag(?hulabel,"hu")
   ;
+  WHEN not matches(?hualtlabel,"") DO
+  LET ?hualtLangLabel = setLangTag(?hualtlabel,"hu")
+  ;
   WHEN not matches(?sllabel,"") DO
   LET ?slLangLabel = setLangTag(?sllabel,"sl")
+  ;
+  WHEN not matches(?slaltlabel,"") DO
+  LET ?slaltLangLabel = setLangTag(?slaltlabel,"sl")
   ;
   WHEN not matches(?barlabel,"") DO
   LET ?barLangLabel = setLangTag(?barlabel,"bar")
@@ -117,12 +135,27 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
+  ?municipalityResource skos:altLabel ?hraltLangLabel .
+ 
+}
+
+CONSTRUCT {
   ?municipalityResource skos:prefLabel ?huLangLabel .
  
 }
 
 CONSTRUCT {
+  ?municipalityResource skos:altLabel ?hualtLangLabel .
+ 
+}
+
+CONSTRUCT {
   ?municipalityResource skos:prefLabel ?slLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:altLabel ?slaltLangLabel .
  
 }
 
@@ -133,5 +166,20 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?municipalityResource skos:prefLabel ?gswLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?rmnLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?itLangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?furLangLabel .
  
 }
