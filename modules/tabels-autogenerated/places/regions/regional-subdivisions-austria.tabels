@@ -15,11 +15,14 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?barlabel,?bslabel,?cslabel,?eolabel,?gswlabel,?hrlabel,?hulabel,?shlabel,?sklabel,?sllabel,?srlabel,?nuts1,?nuts2,?FIPSCode,?enlabel,?itlabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?barlabel,?bslabel,?cslabel,?eolabel,?gswlabel,?hrlabel,?hulabel,?shlabel,?sklabel,?sllabel,?srlabel,?nuts1,?nuts2,?FIPSCode,?enlabel,?itlabel,?HASCCode,?UPUCode,?ABBRCode,?pop2011,?aresqkm,?areasqmi,?capital,?PCCode] IN horizontal 
     
   LET ?regionResource = resource(concat("AT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("AT_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("AT_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
+  LET ?regionUPUCodeResource = resource(concat("AT_DIVISION_LEVEL_1_UPU_CODE_",?UPUCode),emergelModules)
+  LET ?regionABBRCodeResource = resource(concat("AT_DIVISION_LEVEL_1_ABBR_CODE_",?ABBRCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   /*name of the country in local languages*/
   LET ?barCountryLabel = setLangTag("Östareich", "bar")
@@ -42,6 +45,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
+
+LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+LET ?UPUPublisher = resource("STANDARDIZATION_ORGANIZATION_UPU",emergelModules)
+LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
 
 CONSTRUCT {
   
@@ -83,7 +92,8 @@ CONSTRUCT {
                                    rdfs:label "ISO codes for the federal lands of Austria"@en ;
                                    skos:prefLabel "ISO codes for the federal lands of Austria"@en ;
                                    rdfs:label "Liste der ISO-3166-2-Codes für Österreich"@de ;
-                                   skos:prefLabel "Liste der ISO-3166-2-Codes für Österreich"@de .
+                                   skos:prefLabel "Liste der ISO-3166-2-Codes für Österreich"@de ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:ATRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the federal lands of Austria" ;
@@ -91,16 +101,50 @@ CONSTRUCT {
                                    rdfs:label "FIPS codes for the federal lands of Austria"@en ;
                                    skos:prefLabel "FIPS codes for the federal lands of Austria"@en ;
                                    rdfs:label "Liste der FIPS-Codes für Österreich"@de ;
-                                   skos:prefLabel "Liste der FIPS-Codes für Österreich"@de .
+                                   skos:prefLabel "Liste der FIPS-Codes für Österreich"@de ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:ATRegionUPUCodeList a emergelModules:Country;
+                                   rdfs:label "UPU (Universal Postal Union) codes for the federal lands of Austria" ;
+                                   skos:prefLabel "UPU (Universal Postal Union) codes for the federal lands of Austria" ;
+                                   rdfs:label "UPU (Universal Postal Union) codes for the federal lands of Austria"@en ;
+                                   skos:prefLabel "UPU (Universal Postal Union) codes for the federal lands of Austria"@en ;
+                                   rdfs:label "Liste der UPU (Universal Postal Union)-Codes für Österreich"@de ;
+                                   skos:prefLabel "Liste der UPU (Universal Postal Union)-Codes für Österreich"@de ;
+                                   rdfs:label "UPU (Universal Postal Union)-Codes fia Östareich"@bar ;
+                                   skos:prefLabel "UPU (Universal Postal Union)-Codes fia Östareich"@bar ;
+                                   dct:publisher ?UPUPublisher .
   
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
 
   emergelModules:NUTS2CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
-                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en .
+                                   skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 2 codes"@en ;
+                                   dct:publisher ?EurostatPublisher .
+
+  emergelModules:ATRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the States of Austria" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the States of Austria" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the States of Austria"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the States of Austria"@en ;
+                                   rdfs:label "Liste der HASC-Codes (Hierarchical administrative subdivision codes) für Österreich"@de ;
+                                   skos:prefLabel "Liste der HASC-Codes (Hierarchical administrative subdivision codes) für Österreich"@de ;
+                                   rdfs:label "HASC-Codes (Hierarchical administrative subdivision codes) fia Östareich"@bar ;
+                                   skos:prefLabel "HASC-Codes (Hierarchical administrative subdivision codes) fia Östareich"@bar ;
+                                   dct:publisher ?HASCPublisher .
+
+  emergelModules:ATRegionABBRCodeList a emergelModules:Country;
+                                   rdfs:label "Conventional abbreviations for the federal lands of Austria" ;
+                                   skos:prefLabel "Conventional abbreviations codes for the federal lands of Austria" ;
+                                   rdfs:label "Conventional abbreviations codes for the federal lands of Austria"@en ;
+                                   skos:prefLabel "Conventional abbreviations codes for the federal lands of Austria"@en ;
+                                   rdfs:label "Herkömmliche Abkürzungen für die Bundesländer Österreichs"@de ;
+                                   skos:prefLabel "Herkömmliche Abkürzungen für die Bundesländer Österreichs"@de .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -122,6 +166,9 @@ CONSTRUCT {
                   skos:inScheme emergelModules:ATRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  emergel:hasCode ?regionUPUCodeResource ;
+                  emergel:hasCode ?regionABBRCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
@@ -139,6 +186,24 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:ATRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:ATRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionUPUCodeResource a skos:Concept;
+                  rdfs:label ?UPUCode ;
+                  skos:prefLabel ?UPUCode ; 
+                  skos:inScheme emergelModules:ATRegionUPUCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionABBRCodeResource a skos:Concept;
+                  rdfs:label ?ABBRCode ;
+                  skos:prefLabel ?ABBRCode ; 
+                  skos:inScheme emergelModules:ATRegionABBRCodeList;
                   emergel:codeOf ?regionResource .
 }
 
