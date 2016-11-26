@@ -19,13 +19,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?SUNATPublisher = resource("STANDARDIZATION_ORGANIZATION_SUNAT",emergelModules)
  
 CONSTRUCT {
-   emergelModules:MIDCountryCodeList a emergelModules:Country;
+   emergelModules:SUNATCountryCodeList a emergelModules:Country;
                                    rdfs:label "SUNAT (Peru's Superintendencia Nacional de Aduanas y de Administración Tributaria) codes for countries" ;
                                    skos:prefLabel "SUNAT (Peru's Superintendencia Nacional de Aduanas y de Administración Tributaria) codes for countries" ;
                                    rdfs:label "SUNAT (Peru's Superintendencia Nacional de Aduanas y de Administración Tributaria) codes for countries"@en ;
                                    skos:prefLabel "SUNAT (Peru's Superintendencia Nacional de Aduanas y de Administración Tributaria) codes for countries"@en ;
-                                   rdfs:label "Códigos SUNAT (Superintendencia Nacional de Aduanas y de Administración Tributaria de Perú) para países"@it ;
-                                   skos:prefLabel "Códigos SUNAT (Superintendencia Nacional de Aduanas y de Administración Tributaria de Perú) para países"@it ;
+                                   rdfs:label "Códigos SUNAT (Superintendencia Nacional de Aduanas y de Administración Tributaria de Perú) para países"@es ;
+                                   skos:prefLabel "Códigos SUNAT (Superintendencia Nacional de Aduanas y de Administración Tributaria de Perú) para países"@es ;
                                    dct:publisher ?SUNATPublisher .
 }
 
