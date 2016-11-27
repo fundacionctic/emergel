@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?barlabel,?bslabel,?cslabel,?eolabel,?gswlabel,?hrlabel,?hulabel,?shlabel,?sklabel,?sllabel,?srlabel,?nuts1,?nuts2,?FIPSCode,?enlabel,?itlabel,?HASCCode,?UPUCode,?ABBRCode,?pop2011,?aresqkm,?areasqmi,?capital,?PCCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?barlabel,?bslabel,?cslabel,?eolabel,?gswlabel,?hrlabel,?hulabel,?shlabel,?sklabel,?sllabel,?srlabel,?nuts1,?nuts2,?FIPSCode,?enlabel,?itlabel,?furlabel,?HASCCode,?UPUCode,?ABBRCode,?pop2011,?aresqkm,?areasqmi,?capital,?PCCode] IN horizontal 
     
   LET ?regionResource = resource(concat("AT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -27,6 +27,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   /*name of the country in local languages*/
   LET ?barCountryLabel = setLangTag("Östareich", "bar")
   LET ?gswCountryLabel = setLangTag("Öschtriich", "gsw")
+  LET ?furCountryLabel = setLangTag("Austrie", "fur")
 
   LET ?deLangLabel = setLangTag(?region, "de")
   LET ?barLangLabel = setLangTag(?barlabel, "bar")
@@ -34,6 +35,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?csLangLabel = setLangTag(?cslabel, "cs")
   LET ?eoLangLabel = setLangTag(?eolabel, "eo")
   LET ?gswLangLabel = setLangTag(?gswlabel, "gsw")
+  LET ?furLangLabel = setLangTag(?furlabel, "fur")
   LET ?hrLangLabel = setLangTag(?hrlabel, "hr")
   LET ?huLangLabel = setLangTag(?hulabel, "hu")
   LET ?shLangLabel = setLangTag(?shlabel, "sh")
@@ -84,7 +86,9 @@ CONSTRUCT {
                               rdfs:label "Аустријске савезне земље"@sr ;
                               skos:prefLabel "Аустријске савезне земље"@sr ;
                               rdfs:label "Stati Federati dell'Austria"@it ;
-                              skos:prefLabel "Stati Federati dell'Austria"@it .
+                              skos:prefLabel "Stati Federati dell'Austria"@it ;
+                              rdfs:label "Stâts federâts austriacs"@fur ;
+                              skos:prefLabel "Stâts federâts austriacs"@fur .
   
   emergelModules:ATRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the federal lands of Austria" ;
@@ -155,6 +159,7 @@ CONSTRUCT {
                   skos:prefLabel ?deLangLabel ;
                   skos:prefLabel ?eoLangLabel ;
                   skos:prefLabel ?gswLangLabel ;
+                  skos:prefLabel ?furLangLabel ;
                   skos:prefLabel ?hrLangLabel ;
                   skos:prefLabel ?huLangLabel ;
                   skos:prefLabel ?shLangLabel ;
@@ -174,7 +179,8 @@ CONSTRUCT {
   
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?barCountryLabel ;
-               skos:prefLabel ?gswCountryLabel .
+               skos:prefLabel ?gswCountryLabel ;
+               skos:prefLabel ?furCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
