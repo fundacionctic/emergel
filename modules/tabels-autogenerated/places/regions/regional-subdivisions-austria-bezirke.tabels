@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-MATCH [?district,?dealtlabel,?ISOLandCode,?AKZCode,?GKZCode,?nuts2,?nuts3,?hasc,?noteen,?notede,?enlabel,?hulabel,?hrlabel,?sllabel] IN horizontal 
+MATCH [?district,?dealtlabel,?ISOLandCode,?AKZCode,?GKZCode,?nuts2,?nuts3,?hasc,?noteen,?notede,?notebar,?barlabel,?baraltlabel,?enlabel,?hulabel,?hrlabel,?sllabel,?gswlabel,?rmnlabel] IN horizontal 
     
   LET ?districtResource = resource(concat("AT_DIVISION_LEVEL_2_",replace(?GKZCode,"-","_")),emergelModules)
   LET ?GKZdistrictCodeResource = resource(concat("AT_DIVISION_LEVEL_2_GKZ_CODE_",replace(?GKZCode,"-","_")),emergelModules)
@@ -34,12 +34,26 @@ MATCH [?district,?dealtlabel,?ISOLandCode,?AKZCode,?GKZCode,?nuts2,?nuts3,?hasc,
 
   LET ?noteenLangLabel = setLangTag(?noteen, "en")
   LET ?notedeLangLabel = setLangTag(?notede, "de")
+  LET ?notebarLangLabel = setLangTag(?notebar, "bar")
 
   LET ?nuts2Res = resource(?nuts2, nuts)
 
+{
 WHEN not matches(?nuts3,"") DO
 LET ?nuts3Res = resource(?nuts3, nuts)
-  
+;
+WHEN not matches(?barlabel,"") DO
+LET ?barLangLabel = setLangTag(?barlabel, "bar")
+;
+WHEN not matches(?baraltlabel,"") DO
+LET ?baraltLangLabel = setLangTag(?baraltlabel, "bar")
+;
+WHEN not matches(?gswlabel,"") DO
+LET ?gswLangLabel = setLangTag(?gswlabel, "gsw")
+;
+WHEN not matches(?rmnlabel,"") DO
+LET ?rmnLangLabel = setLangTag(?rmnlabel, "rmn")
+} 
 
 CONSTRUCT {
   
@@ -52,6 +66,8 @@ CONSTRUCT {
                               skos:prefLabel "Avstrijski okraji"@sl ;
                               rdfs:label "Okruzi Austrije"@hr ;
                               skos:prefLabel "Okruzi Austrije"@hr ;
+                              rdfs:label "Beziake und Statutarstädt im Östareich"@bar ;
+                              skos:prefLabel "Beziake und Statutarstädt im Östareich"@bar ;
                               rdfs:label "Ausztria járásai"@hu ;
                               skos:prefLabel "Ausztria járásai"@hu ;
                               rdfs:label "Politischen Bezirke und Statutarstädte Österreichs"@de ;
@@ -101,6 +117,9 @@ CONSTRUCT {
                   skos:prefLabel ?hrLangLabel ;
                   skos:prefLabel ?slLangLabel ;
                   skos:altLabel ?dealtLangLabel ;
+                  skos:note ?noteenLangLabel ;
+                  skos:note ?notedeLangLabel ;
+                  skos:note ?notebarLangLabel ;
                   skos:inScheme emergelModules:ATDistrictList ;
                   emergel:hasCode ?GKZdistrictCodeResource ;
                   emergel:hasCode ?AKZdistrictCodeResource ;
@@ -139,4 +158,22 @@ CONSTRUCT {
   ?nuts2Res a skos:Concept;
            skos:narrower ?nuts3Res ;
            skos:inScheme emergelModules:NUTS2CodeList .
- } 
+ }
+
+
+
+CONSTRUCT {
+?districtResource skos:prefLabel ?barLangLabel .
+}
+
+CONSTRUCT {
+?districtResource skos:prefLabel ?baraltLangLabel .
+}
+
+CONSTRUCT {
+?districtResource skos:altLabel ?gswLangLabel .
+}
+
+CONSTRUCT {
+?districtResource skos:prefLabel ?rmnLangLabel .
+}
