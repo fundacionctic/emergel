@@ -28,6 +28,8 @@ MATCH [?district,?dealtlabel,?ISOLandCode,?AKZCode,?GKZCode,?nuts2,?nuts3,?hasc,
   LET ?districtLangLabel = setLangTag(?district, "de")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?huLangLabel = setLangTag(?hulabel, "hu")
+  LET ?hrLangLabel = setLangTag(?hrlabel, "hr")
+  LET ?slLangLabel = setLangTag(?sllabel, "sl")
   LET ?dealtLangLabel = setLangTag(?dealtlabel, "de")
 
   LET ?noteenLangLabel = setLangTag(?noteen, "en")
@@ -48,6 +50,8 @@ CONSTRUCT {
                               skos:prefLabel "Districts of Austria" ;
                               rdfs:label "Avstrijski okraji"@sl ;
                               skos:prefLabel "Avstrijski okraji"@sl ;
+                              rdfs:label "Okruzi Austrije"@hr ;
+                              skos:prefLabel "Okruzi Austrije"@hr ;
                               rdfs:label "Ausztria járásai"@hu ;
                               skos:prefLabel "Ausztria járásai"@hu ;
                               rdfs:label "Politischen Bezirke und Statutarstädte Österreichs"@de ;
@@ -94,6 +98,8 @@ CONSTRUCT {
                   skos:prefLabel ?districtLangLabel ; 
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?huLangLabel ;
+                  skos:prefLabel ?hrLangLabel ;
+                  skos:prefLabel ?slLangLabel ;
                   skos:altLabel ?dealtLangLabel ;
                   skos:inScheme emergelModules:ATDistrictList ;
                   emergel:hasCode ?GKZdistrictCodeResource ;
