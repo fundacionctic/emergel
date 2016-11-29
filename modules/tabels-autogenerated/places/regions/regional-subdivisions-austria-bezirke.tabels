@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-MATCH [?district,?dealtlabel,?ISOLandCode,?AKZCode,?GKZCode,?nuts2,?nuts3,?hasc,?noteen,?notede,?notebar,?barlabel,?baraltlabel,?enlabel,?hulabel,?hrlabel,?sllabel,?gswlabel,?rmnlabel] IN horizontal 
+MATCH [?district,?dealtlabel,?ISOLandCode,?AKZCode,?GKZCode,?nuts2,?nuts3,?hasc,?noteen,?notede,?notebar,?barlabel,?baraltlabel,?enlabel,?hulabel,?hrlabel,?sllabel,?gswlabel,?gswaltlabel,?rmnlabel] IN horizontal 
     
   LET ?districtResource = resource(concat("AT_DIVISION_LEVEL_2_",replace(?GKZCode,"-","_")),emergelModules)
   LET ?GKZdistrictCodeResource = resource(concat("AT_DIVISION_LEVEL_2_GKZ_CODE_",replace(?GKZCode,"-","_")),emergelModules)
@@ -51,6 +51,9 @@ LET ?baraltLangLabel = setLangTag(?baraltlabel, "bar")
 WHEN not matches(?gswlabel,"") DO
 LET ?gswLangLabel = setLangTag(?gswlabel, "gsw")
 ;
+WHEN not matches(?gswaltlabel,"") DO
+LET ?gswaltLangLabel = setLangTag(?gswaltlabel, "gsw")
+;
 WHEN not matches(?rmnlabel,"") DO
 LET ?rmnLangLabel = setLangTag(?rmnlabel, "rmn")
 } 
@@ -60,8 +63,6 @@ CONSTRUCT {
   emergelModules:ATDistrictList a emergelModules:Country;
                               rdfs:label "Districts of Austria"@en ;
                               skos:prefLabel "Districts of Austria"@en ;
-                              rdfs:label "Districts of Austria" ;
-                              skos:prefLabel "Districts of Austria" ;
                               rdfs:label "Avstrijski okraji"@sl ;
                               skos:prefLabel "Avstrijski okraji"@sl ;
                               rdfs:label "Okruzi Austrije"@hr ;
@@ -70,6 +71,8 @@ CONSTRUCT {
                               skos:prefLabel "Beziake und Statutarstädt im Östareich"@bar ;
                               rdfs:label "Ausztria járásai"@hu ;
                               skos:prefLabel "Ausztria járásai"@hu ;
+                              rdfs:label "Bezirk z Öschtariich"@gsw ;
+                              skos:prefLabel "Bezirk z Öschtariich"@gsw ;
                               rdfs:label "Politischen Bezirke und Statutarstädte Österreichs"@de ;
                               skos:prefLabel "Politischen Bezirke und Statutarstädte Österreichs"@de .
   
@@ -172,6 +175,10 @@ CONSTRUCT {
 
 CONSTRUCT {
 ?districtResource skos:altLabel ?gswLangLabel .
+}
+
+CONSTRUCT {
+?districtResource skos:altLabel ?gswaltLangLabel .
 }
 
 CONSTRUCT {
