@@ -26,6 +26,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   
   LET ?deLangLabel = setLangTag(?municipality, "de")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
+  LET ?furLangLabel = setLangTag(?furlabel, "fur")
 
 
 {
@@ -81,6 +82,8 @@ CONSTRUCT {
                               skos:prefLabel "Občine Avstriji"@sl ;
                               rdfs:label "Općine Austriji"@hr ;
                               skos:prefLabel "Općine Austriji"@hr ;
+                              rdfs:label "Citâts, comuns cun derit di marcjât, comuns e borcs"@fur ;
+                              skos:prefLabel "Citâts, comuns cun derit di marcjât, comuns e borcs"@fur ;
                               rdfs:label "Gemeinden in Österreich"@de ;
                               skos:prefLabel "Gemeinden in Österreich"@de .
 
@@ -115,6 +118,7 @@ CONSTRUCT {
                   skos:prefLabel ?deLangLabel ;
                   skos:prefLabel ?municipality ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?furLangLabel ;
                   skos:inScheme emergelModules:ATMunicipalityList;
                   emergel:hasCode ?municipalityCodeResource ;
                   skos:notation ?lau2 ;
