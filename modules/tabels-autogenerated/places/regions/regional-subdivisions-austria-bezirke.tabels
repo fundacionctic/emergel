@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-MATCH [?district,?dealtlabel,?ISOLandCode,?AKZCode,?GKZCode,?nuts2,?nuts3,?hasc,?noteen,?notede,?notebar,?barlabel,?baraltlabel,?enlabel,?hulabel,?hrlabel,?sllabel,?gswlabel,?gswaltlabel,?rmnlabel] IN horizontal 
+MATCH [?district,?dealtlabel,?ISOLandCode,?AKZCode,?GKZCode,?nuts2,?nuts3,?hasc,?noteen,?notede,?notebar,?barlabel,?baraltlabel,?enlabel,?hulabel,?hrlabel,?sllabel,?gswlabel,?gswaltlabel,?rmnlabel,?furlabel] IN horizontal 
     
   LET ?districtResource = resource(concat("AT_DIVISION_LEVEL_2_",replace(?GKZCode,"-","_")),emergelModules)
   LET ?GKZdistrictCodeResource = resource(concat("AT_DIVISION_LEVEL_2_GKZ_CODE_",replace(?GKZCode,"-","_")),emergelModules)
@@ -30,6 +30,7 @@ MATCH [?district,?dealtlabel,?ISOLandCode,?AKZCode,?GKZCode,?nuts2,?nuts3,?hasc,
   LET ?huLangLabel = setLangTag(?hulabel, "hu")
   LET ?hrLangLabel = setLangTag(?hrlabel, "hr")
   LET ?slLangLabel = setLangTag(?sllabel, "sl")
+  LET ?furLangLabel = setLangTag(?furlabel, "fur")
   LET ?dealtLangLabel = setLangTag(?dealtlabel, "de")
 
   LET ?noteenLangLabel = setLangTag(?noteen, "en")
@@ -73,6 +74,8 @@ CONSTRUCT {
                               skos:prefLabel "Ausztria járásai"@hu ;
                               rdfs:label "Bezirk z Öschtariich"@gsw ;
                               skos:prefLabel "Bezirk z Öschtariich"@gsw ;
+                              rdfs:label "Distrets e citâts statutariis austriacs"@fur ;
+                              skos:prefLabel "Distrets e citâts statutariis austriacs"@fur ;
                               rdfs:label "Politischen Bezirke und Statutarstädte Österreichs"@de ;
                               skos:prefLabel "Politischen Bezirke und Statutarstädte Österreichs"@de .
   
@@ -119,6 +122,7 @@ CONSTRUCT {
                   skos:prefLabel ?huLangLabel ;
                   skos:prefLabel ?hrLangLabel ;
                   skos:prefLabel ?slLangLabel ;
+                  skos:prefLabel ?furLangLabel ;
                   skos:altLabel ?dealtLangLabel ;
                   skos:note ?noteenLangLabel ;
                   skos:note ?notedeLangLabel ;
