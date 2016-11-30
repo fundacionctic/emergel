@@ -192,8 +192,8 @@ CONSTRUCT {
                skos:prefLabel ?barCountryLabel ;
                skos:prefLabel ?gswCountryLabel ;
                skos:prefLabel ?furCountryLabel ;
-               skos:prefLabel ?baraltCountryLabel ;
-               skos:prefLabel ?gswaltCountryLabel .
+               skos:altLabel ?baraltCountryLabel ;
+               skos:altLabel ?gswaltCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
