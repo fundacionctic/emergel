@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?barlabel,?bslabel,?cslabel,?eolabel,?gswlabel,?hrlabel,?hulabel,?shlabel,?sklabel,?sllabel,?srlabel,?nuts1,?nuts2,?FIPSCode,?enlabel,?itlabel,?furlabel,?HASCCode,?UPUCode,?ABBRCode,?pop2011,?aresqkm,?areasqmi,?capital,?PCCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?barlabel,?baraltlabel,?baralt1label,?bslabel,?cslabel,?eolabel,?gswlabel,?hrlabel,?hulabel,?shlabel,?sklabel,?sllabel,?srlabel,?nuts1,?nuts2,?FIPSCode,?enlabel,?itlabel,?furlabel,?HASCCode,?UPUCode,?ABBRCode,?pop2011,?aresqkm,?areasqmi,?capital,?PCCode] IN horizontal 
     
   LET ?regionResource = resource(concat("AT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -26,7 +26,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   /*name of the country in local languages*/
   LET ?barCountryLabel = setLangTag("Östareich", "bar")
+  LET ?baraltCountryLabel = setLangTag("Estareich", "bar")
   LET ?gswCountryLabel = setLangTag("Öschtriich", "gsw")
+  LET ?gswaltCountryLabel = setLangTag("Öschtrych", "gsw")
   LET ?furCountryLabel = setLangTag("Austrie", "fur")
 
   LET ?deLangLabel = setLangTag(?region, "de")
@@ -53,6 +55,15 @@ LET ?UPUPublisher = resource("STANDARDIZATION_ORGANIZATION_UPU",emergelModules)
 LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
 LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
+
+
+{
+WHEN not matches(?baraltlabel, "") DO
+LET ?baraltLangLabel = setLangTag(?baraltlabel, "bar")
+;
+WHEN not matches(?baralt1label, "") DO
+LET ?baralt1LangLabel = setLangTag(?baralt1label, "bar")
+}
 
 CONSTRUCT {
   
@@ -180,7 +191,9 @@ CONSTRUCT {
   ?ISOResource skos:narrower ?regionResource ;
                skos:prefLabel ?barCountryLabel ;
                skos:prefLabel ?gswCountryLabel ;
-               skos:prefLabel ?furCountryLabel .
+               skos:prefLabel ?furCountryLabel ;
+               skos:prefLabel ?baraltCountryLabel ;
+               skos:prefLabel ?gswaltCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
@@ -224,4 +237,12 @@ CONSTRUCT {
   ?nuts1Res a skos:Concept;
            skos:inScheme emergelModules:NUTS1CodeList ;
            skos:narrower ?nuts2Res .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?baraltLangLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?baralt1LangLabel .
 }
