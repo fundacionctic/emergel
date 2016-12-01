@@ -14,11 +14,12 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?region, ?kolabel1, ?kolabel2 , ?kolabel3, ?en, ?ru, ?ja, ?ennote, ?runote, ?janote, ?ISOCode, ?FIPSCode, ?zh] IN horizontal 
+    MATCH [?regionCode, ?region, ?kolabel1, ?kolabel2 , ?kolabel3, ?en, ?ru, ?ja, ?ennote, ?runote, ?janote, ?ISOCode, ?FIPSCode, ?zh, ?HASCode] IN horizontal 
     
   LET ?regionResource = resource(concat("KP_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("KP_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("KP_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("KP_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
     /*name of the country in local languages*/
   LET ?koCountryLabel = setLangTag("조선민주주의인민공화국", "ko")
@@ -38,6 +39,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?jaNoteLabel = setLangTag(?janote, "ja")
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   
     
 
@@ -48,6 +50,8 @@ CONSTRUCT {
                               skos:prefLabel "Provinces of North Korea" ;
                               rdfs:label "Provinces of North Korea"@en ;
                               skos:prefLabel "Provinces of North Korea"@en ;
+                              rdfs:label "Provinces de la Corée du Nord"@fr ;
+                              skos:prefLabel "Provinces de la Corée du Nord"@fr ;
                               rdfs:label "Административное деление КНДР: Провинции и Города прямого подчинения"@ru ;
                               skos:prefLabel "Административное деление КНДР: Провинции и Города прямого подчинения"@ru ;
                               rdfs:label "朝鮮民主主義人民共和国の地方行政区画"@ja ;
@@ -74,6 +78,17 @@ CONSTRUCT {
                                    rdfs:label "조선민주주의인민공화국의 행정 구역: 식별 부호 FIPS"@ko ;
                                    skos:prefLabel "조선민주주의인민공화국의 행정 구역: 식별 부호 FIPS"@ko ;
                                    dct:publisher ?FIPSPublisher .
+
+  emergelModules:KPProvinceHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of North Korea" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of North Korea" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of North Korea"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of North Korea"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des provinces de la Corée du Nord"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des provinces de la Corée du Nord"@fr ;
+                                   rdfs:label "조선민주주의인민공화국의 행정 구역: 식별 부호 HASC (Hierarchical administrative subdivision codes)"@ko ;
+                                   skos:prefLabel "조선민주주의인민공화국의 행정 구역: 식별 부호 HASC (Hierarchical administrative subdivision codes)"@ko ;
+                                   dct:publisher ?HASCPublisher .
   
  
 }
@@ -94,6 +109,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:KPProvinceList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
 
@@ -113,5 +129,11 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:KPProvinceFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:KPProvinceHASCCodeList;
                   emergel:codeOf ?regionResource .
 }
