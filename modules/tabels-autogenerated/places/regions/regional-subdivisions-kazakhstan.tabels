@@ -17,7 +17,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
   WHEN not matches(?rowId,"") DO
-    MATCH [?regionCode, ?HASCCode, ?FIPSCode, ?region, ?kkaltlabel, ?kkaltlabel1, ?rulabel, ?rualtlabel1, ?rulabel1, ?rualtlabel2, ?rualtlabel3, ?enlabel, ?uzlabel, ?uzlatlabel, ?zhlabel, ?kaalabel, ?notekk, ?noteru, ?noteen, ?ISOCode, ?timezone, ?capital, ?capitalCode, ?prefstyle] IN horizontal 
+    MATCH [?regionCode, ?HASCCode, ?FIPSCode, ?PCCode, ?region, ?kkaltlabel, ?kkaltlabel1, ?rulabel, ?rualtlabel1, ?rulabel1, ?rualtlabel2, ?rualtlabel3, ?enlabel, ?uzlabel, ?uzlatlabel, ?zhlabel, ?kaalabel, ?notekk, ?noteru, ?noteen, ?ISOCode, ?timezone, ?capital, ?capitalCode, ?prefstyle] IN horizontal 
       
     LET ?regionResource = resource(concat("KZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
     LET ?regionCodeResource = resource(concat("KZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -50,10 +50,14 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     
   
     //The province type could be implemented as a scheme, concept type, subclass relation,...
-    
+
+  {
     WHEN not matches(?rulabel1,"") DO
     LET ?ruAltLabel = setLangTag(?rulabel1, "ru")
-     
+    ;
+    WHEN not matches(?PCCode,"") DO
+    LET ?PCCodeResource = resource(concat("KZ_DIVISION_LEVEL_1_POSTCODE_PREFIX_",replace(?PCCode,"-","_")),emergelModules)
+  }
 
 CONSTRUCT {
   
@@ -99,6 +103,12 @@ CONSTRUCT {
                                    rdfs:label "Геокоды России ФИПС/FIPS - Области Казахстана"@ru ;
                                    skos:prefLabel "Геокоды России ФИПС/FIPS - Области Казахстана"@ru ;
                                    dct:publisher ?FIPSPublisher .
+  
+  emergelModules:KZProvinceLevelDivisionPCCodeList a emergelModules:Country;
+                                   rdfs:label "Postcode prefixes for the provinces of Kazakhstan" ;
+                                   skos:prefLabel "Postcode prefixes for the provinces of Kazakhstan" ;
+                                   rdfs:label "Postcode prefixes for the provinces of Kazakhstan"@en ;
+                                   skos:prefLabel "Postcode prefixes for the provinces of Kazakhstan"@en .
 
   emergelModules:KZProvinceLevelDivisionHASCCodeList a emergelModules:Country;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Kazakhstan" ;
@@ -183,4 +193,16 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:altLabel ?ruAltLabel  .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?HASCCodeResource .
+
+  ?PCCodeResource a skos:Concept;
+                  rdfs:label ?PCCode ;
+                  skos:prefLabel ?PCCode ; 
+                  skos:inScheme emergelModules:KZProvinceLevelDivisionPCCodeList ;
+                  emergel:codeOf ?regionResource .
+
 }
