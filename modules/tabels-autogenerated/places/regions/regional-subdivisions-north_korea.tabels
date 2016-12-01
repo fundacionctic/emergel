@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?region, ?kolabel1, ?kolabel2 , ?kolabel3, ?en, ?ru, ?ja, ?ennote, ?runote, ?janote, ?ISOCode, ?FIPSCode, ?zh, ?HASCode] IN horizontal 
+    MATCH [?regionCode, ?region, ?kolabel1, ?kolabel2 , ?kolabel3, ?en, ?ru, ?ja, ?ennote, ?runote, ?janote, ?ISOCode, ?FIPSCode, ?zh, ?HASCCode] IN horizontal 
     
   LET ?regionResource = resource(concat("KP_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("KP_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
