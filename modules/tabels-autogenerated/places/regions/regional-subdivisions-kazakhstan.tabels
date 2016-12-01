@@ -17,11 +17,12 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
   WHEN not matches(?rowId,"") DO
-    MATCH [?regionCode, ?FIPSCode, ?region, ?kkaltlabel, ?kkaltlabel1, ?rulabel, ?rualtlabel1, ?rulabel1, ?rualtlabel2, ?rualtlabel3, ?enlabel, ?notekk, ?noteru, ?noteen, ?ISOCode, ?timezone, ?capital, ?capitalCode, ?prefstyle] IN horizontal 
+    MATCH [?regionCode, ?HASCCode, ?FIPSCode, ?region, ?kkaltlabel, ?kkaltlabel1, ?rulabel, ?rualtlabel1, ?rulabel1, ?rualtlabel2, ?rualtlabel3, ?enlabel, ?uzlabel, ?uzlatlabel, ?zhlabel, ?kaalabel, ?notekk, ?noteru, ?noteen, ?ISOCode, ?timezone, ?capital, ?capitalCode, ?prefstyle] IN horizontal 
       
     LET ?regionResource = resource(concat("KZ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
     LET ?regionCodeResource = resource(concat("KZ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
     LET ?FIPSCodeResource = resource(concat("KZ_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+    LET ?HASCCodeResource = resource(concat("KZ_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource("KAZ",euCountry)
     
     LET ?kkLabel = setLangTag(?region, "kk")
@@ -30,11 +31,18 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?ruLangLabel = setLangTag(?rulabel, "ru")
     LET ?rualt1LangLabel = setLangTag(?rualtlabel1, "ru")
     LET ?enLangLabel = setLangTag(?enlabel, "en")
+    LET ?kaaLangLabel = setLangTag(?kaalabel, "kaa")
+    LET ?uzLangLabel = setLangTag(?uzlabel, "uz")
+    LET ?uzlatLangLabel = setLangTag(?uzlatlabel, "uz-Latn")
     LET ?rualt1AltLangLabel = setLangTag(?rualtlabel2, "ru-Latn")
     LET ?rualt3LangLabel = setLangTag(?rualtlabel3, "ru-Latn")
     LET ?notekkLang = setLangTag(?notekk, "kk")
     LET ?noteruLang = setLangTag(?noteru, "ru")
     LET ?noteenLang = setLangTag(?noteen, "en")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   
     // kk-Arab, kk-Latn, kk-Cyrl
     LET ?capitalResource = resource(concat("KZ_PLACE_",replace(?capitalCode," ","_")),emergelModules)
@@ -54,6 +62,15 @@ CONSTRUCT {
                               skos:prefLabel "Provinces of Kazakhstan" ;
                               rdfs:label "Provinces of Kazakhstan"@en ;
                               skos:prefLabel "Provinces of Kazakhstan"@en ;
+                              skos:altLabel "Regions of Kazakhstan"@en ;
+                              rdfs:label "哈萨克斯坦行政区划"@zh ;
+                              skos:prefLabel "哈萨克斯坦行政区划"@zh ;
+                              rdfs:label "Qazaqstan wa'layatları"@kaa ;
+                              skos:prefLabel "Qazaqstan wa'layatları"@kaa ;
+                              rdfs:label "Қозоғистон ҳудудий бўлиниши"@uz ;
+                              skos:prefLabel "Қозоғистон ҳудудий бўлиниши"@uz ;
+                              rdfs:label "Qozogʻiston hududiy boʻlinishi"@uz-Latn ;
+                              skos:prefLabel "Qozogʻiston hududiy boʻlinishi"@uz-Latn ;
                               rdfs:label "Қазақстан Республикасы"@kk ;
                               skos:prefLabel "Қазақстан Республикасы"@kk ;
                               rdfs:label "Qazaqstan Respwblïkası"@kk-Latn ;
@@ -66,12 +83,31 @@ CONSTRUCT {
                               skos:prefLabel "Administrativnoe delenie Kazahstana - Pervyj uroven’"@ru-Latn .
   
   emergelModules:KZProvinceLevelDivisionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the provinces of Kazakhstan" ;
+                                   skos:prefLabel "ISO codes for the provinces of Kazakhstan" ;
                                    rdfs:label "ISO codes for the provinces of Kazakhstan"@en ;
-                                   skos:prefLabel "ISO codes for the provinces of Kazakhstan"@en .
+                                   skos:prefLabel "ISO codes for the provinces of Kazakhstan"@en ;
+                                   rdfs:label "Геокоды России ИСО/ISO - Области Казахстана"@ru ;
+                                   skos:prefLabel "Геокоды России ИСО/ISO - Области Казахстана"@ru ;
+                                   dct:publisher ?ISOPublisher .
   
   emergelModules:KZProvinceLevelDivisionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the provinces of Kazakhstan" ;
+                                   skos:prefLabel "FIPS codes for the provinces of Kazakhstan" ;
                                    rdfs:label "FIPS codes for the provinces of Kazakhstan"@en ;
-                                   skos:prefLabel "FIPS codes for the provinces of Kazakhstan"@en .
+                                   skos:prefLabel "FIPS codes for the provinces of Kazakhstan"@en ;
+                                   rdfs:label "Геокоды России ФИПС/FIPS - Области Казахстана"@ru ;
+                                   skos:prefLabel "Геокоды России ФИПС/FIPS - Области Казахстана"@ru ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:KZProvinceLevelDivisionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Kazakhstan" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Kazakhstan" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces of Kazakhstan"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces of Kazakhstan"@en ;
+                                   rdfs:label "Геокоды России ХАСК (HASC, Hierarchical administrative subdivision codes) - Области Казахстана"@ru ;
+                                   skos:prefLabel "Геокоды России ХАСК (HASC, Hierarchical administrative subdivision codes) - Области Казахстана"@ru ;
+                                   dct:publisher ?HASCPublisher .
   
   emergelModules:KZPlacesList a emergelModules:Country;
                                    rdfs:label "Places in Kazakhstan"@en ;
@@ -88,7 +124,10 @@ CONSTRUCT {
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?kkLabel ;
                   skos:prefLabel ?enLangLabel ;
-                  skos:altLabel ?ruLangLabel ;
+                  skos:prefLabel ?ruLangLabel ;
+                  skos:prefLabel ?kaaLangLabel ;
+                  skos:prefLabel ?uzLangLabel ;
+                  skos:prefLabel ?uzlatLangLabel ;
                   skos:prefLabel ?rualt1LangLabel ;
                   skos:prefLabel ?kkaltLangLabel ;
                   skos:prefLabel ?kkalt1LangLabel ;
@@ -100,6 +139,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:KZProvinceLevelDivisionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource ;
                   emergel:capital ?capitalResource ;
@@ -118,6 +158,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:KZProvinceLevelDivisionFIPSCodeList ;
+                  emergel:codeOf ?regionResource .
+  
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:KZProvinceLevelDivisionHASCCodeList ;
                   emergel:codeOf ?regionResource .
   
   ?capitalResource a skos:Concept ;
