@@ -14,11 +14,12 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esalt,?en,?Note,?esnote,?INECCode] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esalt,?en,?Note,?esnote,?INECCode,?HASCCode] IN horizontal 
     
   LET ?regionResource = resource(concat("PA_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PA_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?FIPSCodeResource = resource(concat("PA_DIVISION_LEVEL_1_FIPS_CODE_",?FIPSCode),emergelModules)
+  LET ?HASCCodeResource = resource(concat("PA_DIVISION_LEVEL_1_HASC_CODE_",?HASCCode),emergelModules)
   LET ?INECCodeResource = resource(concat("PA_DIVISION_LEVEL_1_INEC_CODE_",?INECCode),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?esLabel = setLangTag(?region, "es")
@@ -31,6 +32,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?INECPublisher = resource("STANDARDIZATION_ORGANIZATION_INEC",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
 CONSTRUCT {
   
@@ -67,7 +69,18 @@ CONSTRUCT {
                                    skos:prefLabel "INEC (National Institut for Statistics and Census) codes for the provinces and indigenous comarcas of Panama"@en ;
                                    rdfs:label "Códigos INEC (Instituto Nacional de Estadística y Censo) de las provincias y comarcas indígenas de Panamá"@es ;
                                    skos:prefLabel "Códigos INEC (Instituto Nacional de Estadística y Censo) de las provincias y comarcas indígenas de Panamá"@es ;
-                                   dct:publisher ?INECPublisher .                          
+                                   dct:publisher ?INECPublisher .   
+
+  emergelModules:PAProvincesHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces and indigenous comarcas of Panama" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces and indigenous comarcas of Panama" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the provinces and indigenous comarcas of Panama"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the provinces and indigenous comarcas of Panama"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) de las provincias y comarcas indígenas de Panamá"@es ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) de las provincias y comarcas indígenas de Panamá"@es ;
+                                   rdfs:label "Codis HASC (Hierarchical administrative subdivision codes) de les províncies de Panamà"@ca ;
+                                   skos:prefLabel "Codis HASC (Hierarchical administrative subdivision codes) de les províncies de Panamà"@ca ;
+                                   dct:publisher ?HASCPublisher .                       
 }
 
 CONSTRUCT {
@@ -81,6 +94,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:PAProvincesList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
                   emergel:hasCode ?INECCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
@@ -97,6 +111,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:PAProvincesFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:PAProvincesHASCCodeList;
                   emergel:codeOf ?regionResource .
 
   ?INECCodeResource a skos:Concept;
