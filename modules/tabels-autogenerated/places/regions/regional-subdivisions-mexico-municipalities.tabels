@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?municipality,?regionCode,?INEGIregionCode,?INEGICode,?hasc1,?HASCCode,?en] IN horizontal 
+    MATCH [?municipality,?regionCode,?INEGIregionCode,?INEGICode,?hasc1,?HASCCode,?en,?nah] IN horizontal 
     
   LET ?municipalityResource = resource(concat("MX_DIVISION_LEVEL_2_",replace(?INEGICode,"-","_")),emergelModules)
   LET ?INEGICodeResource = resource(concat("MX_DIVISION_LEVEL_2_INEGI_CODE_",?INEGICode),emergelModules)
@@ -27,6 +27,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?INEGIPublisher = resource("STANDARDIZATION_ORGANIZATION_INEGI",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
+  WHEN not matches(?nah,"") DO
+  LET ?nahLabel = setLangTag(?nah, "nah")
 
 CONSTRUCT {
   
@@ -60,7 +63,6 @@ CONSTRUCT {
 
 }
 
-
 CONSTRUCT {
   ?municipalityResource a skos:Concept;
                   rdfs:label ?municipality ;
@@ -85,4 +87,8 @@ CONSTRUCT {
                   skos:prefLabel ?HASCCode ; 
                   skos:inScheme emergelModules:MXMunicipalityHASCCodeList;
                   emergel:codeOf ?municipalityResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?nahLabel  .
 }
