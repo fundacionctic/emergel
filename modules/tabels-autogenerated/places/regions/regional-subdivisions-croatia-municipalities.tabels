@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?province,?enlabel,?srlabel,?bslabel,?srlatlabel,?bscyrllabel,?shlabel,?HASCCode,?LAU2Code,?nuts3,?LOCode,?cslabel,?delabel,?dlmlabel,?hulabel,?veclabel,?sklabel,?uklabel,?noteen,?notehr,?tp,?pop2011,?pop2001,?areakm2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?province,?enlabel,?srlabel,?bslabel,?srlatlabel,?bscyrllabel,?shlabel,?kjvlabel,?HASCCode,?LAU2Code,?nuts3,?LOCode,?cslabel,?delabel,?dlmlabel,?hulabel,?veclabel,?ruelabel,?ruolabel,?sklabel,?uklabel,?xillabel,?noteen,?notehr,?tp,?pop2011,?pop2001,?areakm2,?capital] IN horizontal 
     
   LET ?provinceResource = resource(concat("HR_DIVISION_LEVEL_2_",replace(?LAU2Code,"-","_")),emergelModules)
   LET ?provinceHASCCodeResource = resource(concat("HR_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
@@ -31,6 +31,21 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
 
 {
+WHEN not matches(?ipahrlabel, "") DO
+LET ?ipahrLangLabel = setLangTag(?ipahrlabel, "hr-HR-fonipa")
+;
+WHEN not matches(?ruolabel, "") DO
+LET ?ruoLangLabel = setLangTag(?ruolabel, "ruo")
+;
+WHEN not matches(?ruelabel, "") DO
+LET ?rueLangLabel = setLangTag(?ruelabel, "rue")
+;
+WHEN not matches(?xillabel, "") DO
+LET ?xilLangLabel = setLangTag(?xillabel, "xil")
+;
+WHEN not matches(?kjvlabel, "") DO
+LET ?kjvLangLabel = setLangTag(?kjvlabel, "kjv")
+;
 WHEN not matches(?cslabel, "") DO
 LET ?csLangLabel = setLangTag(?cslabel, "cs")
 ;
@@ -178,6 +193,18 @@ CONSTRUCT {
 }
 
 CONSTRUCT{
+  ?provinceResource skos:prefLabel ?ruoLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?rueLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?kjvLangLabel .
+}
+
+CONSTRUCT{
   ?provinceResource skos:prefLabel ?csLangLabel .
 }
 
@@ -203,4 +230,13 @@ CONSTRUCT{
 
 CONSTRUCT{
   ?provinceResource skos:prefLabel ?dlmLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?xilLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?ipahrLangLabel ;
+                  ontolex:phoneticRep ?ipahrLangLabel .
 }
