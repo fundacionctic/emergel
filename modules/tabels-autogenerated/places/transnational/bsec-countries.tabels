@@ -1,5 +1,5 @@
-PREFIX project: <http://idi.fundacionctic.org/tabels/project/asean-countries/>
-PREFIX my: <http://idi.fundacionctic.org/tabels/project/asean-countries/resource/>
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/bsec-countries/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/bsec-countries/resource/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
@@ -13,10 +13,10 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?ISOCode] IN horizontal 
-  LET ?ISOResourceASEAN = resource(?ISOCode,euCountry)
+  LET ?ISOResourceBSEC = resource(?ISOCode,euCountry)
  
 CONSTRUCT {
-   emergelModules:ASEANList a emergelModules:Country;
+   emergelModules:BSECList a emergelModules:Country;
                                    rdfs:label "Organization of the Black Sea Economic Cooperation (BSEC)" ;
                                    skos:prefLabel "Organization of the Black Sea Economic Cooperation (BSEC)" ;
                                    rdfs:label "Organization of the Black Sea Economic Cooperation (BSEC)"@en ;
@@ -46,5 +46,5 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?ISOResourceASEAN skos:inScheme emergelModules:ASEANList
+  ?ISOResourceBSEC skos:inScheme emergelModules:BSECList
 }
