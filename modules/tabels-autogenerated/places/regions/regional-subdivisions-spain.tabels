@@ -66,6 +66,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
  WHEN NOT MATCHES (?FIPSCode,"") DO
  LET ?regionFIPSCodeResource = resource(concat("ES_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
  ;       
+ WHEN NOT MATCHES (?ipaescnlabel,"") DO
+ LET ?ipaescnLangLabel = setLangTag(?ipaescnlabel, "es-cn-fonipa")
+ ;       
+ WHEN NOT MATCHES (?ipaesanlabel,"") DO
+ LET ?ipaesanLangLabel = setLangTag(?ipaesanlabel, "es-an-fonipa")
+ ;       
  WHEN NOT MATCHES (?ipaeulabel,"") DO
  LET ?ipaeuLangLabel = setLangTag(?ipaeulabel, "eu-fonipa")
  ;       
@@ -292,6 +298,16 @@ CONSTRUCT {
                   skos:prefLabel ?ISO2Code ;
                   skos:inScheme emergelModules:ISOALPHA2CountryClassification;
                   emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?ipaescnLangLabel ;
+                  ontolex:phoneticRep ?ipaescnLangLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?ipaesanLangLabel ;
+                  ontolex:phoneticRep ?ipaesanLangLabel .
 }
 
 CONSTRUCT {
