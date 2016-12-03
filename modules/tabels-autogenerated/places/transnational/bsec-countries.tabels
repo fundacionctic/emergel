@@ -1,0 +1,50 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/asean-countries/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/asean-countries/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode] IN horizontal 
+  LET ?ISOResourceASEAN = resource(?ISOCode,euCountry)
+ 
+CONSTRUCT {
+   emergelModules:ASEANList a emergelModules:Country;
+                                   rdfs:label "Organization of the Black Sea Economic Cooperation (BSEC)" ;
+                                   skos:prefLabel "Organization of the Black Sea Economic Cooperation (BSEC)" ;
+                                   rdfs:label "Organization of the Black Sea Economic Cooperation (BSEC)"@en ;
+                                   skos:prefLabel "Organization of the Black Sea Economic Cooperation (BSEC)"@en ;
+                                   rdfs:label "Qara Dəniz İqtisadi Əməkdaşlıq Təşkilatı"@az ;
+                                   skos:prefLabel "Qara Dəniz İqtisadi Əməkdaşlıq Təşkilatı"@az ;
+                                   rdfs:label "Організація Чорноморського економічного співробітництва"@uk ;
+                                   skos:prefLabel "Організація Чорноморського економічного співробітництва"@uk ;
+                                   rdfs:label "Organizația de Cooperare Economică la Marea Neagră"@ro ;
+                                   skos:prefLabel "Organizația de Cooperare Economică la Marea Neagră"@ro ;
+                                   rdfs:label "Организация черноморского экономического сотрудничества (ОЧЭС)"@ru ;
+                                   skos:prefLabel "Организация черноморского экономического сотрудничества (ОЧЭС)"@ru ;
+                                   rdfs:label "Организација за црноморску економску сарадњу"@sr ;
+                                   skos:prefLabel "Организација за црноморску економску сарадњу"@sr ;
+                                   rdfs:label "Karadeniz Ekonomik İşbirliği Örgütü (KEİÖ)"@tr ;
+                                   skos:prefLabel "Karadeniz Ekonomik İşbirliği Örgütü (KEİÖ)"@tr ;
+                                   rdfs:label "შავი ზღვის ეკონომიკური თანამშრომლობის ორგანიზაცია"@ka ;
+                                   skos:prefLabel "შავი ზღვის ეკონომიკური თანამშრომლობის ორგანიზაცია"@ka ;
+                                   rdfs:label "Karadeniz Ekonomika İşbirlii"@gag ;
+                                   skos:prefLabel "Karadeniz Ekonomika İşbirlii"@gah ;
+                                   rdfs:label "Սևծովյան տնտեսական համագործակցություն (ՍԾՏՀ)"@hy ;
+                                   skos:prefLabel "Սևծովյան տնտեսական համագործակցություն (ՍԾՏՀ)"@hy ;
+                                   rdfs:label "Организация за черноморско икономическо сътрудничество"@bg ;
+                                   skos:prefLabel "Организация за черноморско икономическо сътрудничество"@bg ;
+                                   rdfs:label "Οργανισμός Οικονομικής Συνεργασίας του Ευξείνου Πόντου"@el ;
+                                   skos:prefLabel "Οργανισμός Οικονομικής Συνεργασίας του Ευξείνου Πόντου"@el .
+}
+
+CONSTRUCT {
+  ?ISOResourceASEAN skos:inScheme emergelModules:ASEANList
+}
