@@ -1,0 +1,50 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/asean-countries/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/asean-countries/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode] IN horizontal 
+  LET ?ISOResourceASEAN = resource(?ISOCode,euCountry)
+ 
+CONSTRUCT {
+   emergelModules:ASEANList a emergelModules:Country;
+                                   rdfs:label "Association of Southeast Asian Nations (ASEAN)" ;
+                                   skos:prefLabel "Association of Southeast Asian Nations (ASEAN)" ;
+                                   rdfs:label "Association of Southeast Asian Nations (ASEAN)"@en ;
+                                   skos:prefLabel "Association of Southeast Asian Nations (ASEAN)"@en ;
+                                   rdfs:label "Hiệp hội các quốc gia Đông Nam Á"@vi ;
+                                   skos:prefLabel "Hiệp hội các quốc gia Đông Nam Á"@vi ;
+                                   rdfs:label "Samahan ng mga Bansa sa Timog-Silangang Asya"@tl ;
+                                   skos:prefLabel "Samahan ng mga Bansa sa Timog-Silangang Asya"@tl ;
+                                   rdfs:label "សមាគមប្រជាជាតិអាស៊ីអាគ្នេយ៍"@km ;
+                                   skos:prefLabel "សមាគមប្រជាជាតិអាស៊ីអាគ្នេយ៍"@km ;
+                                   rdfs:label "ആസിയാൻ"@ml ;
+                                   skos:prefLabel "ആസിയാൻ"@ml ;
+                                   rdfs:label "Perhimpunan Bangsa-Bangsa Asia Tenggara"@id ;
+                                   skos:prefLabel "Perhimpunan Bangsa-Bangsa Asia Tenggara"@id ;
+                                   rdfs:label "အရှေ့တောင်အာရှနိုင်ငံများအသင်း"@my ;
+                                   skos:prefLabel "အရှေ့တောင်အာရှနိုင်ငံများအသင်း"@my ;
+                                   rdfs:label "Persatuan Negara-negara Asia Tenggara"@ms ;
+                                   skos:prefLabel "Persatuan Negara-negara Asia Tenggara"@ms ;
+                                   rdfs:label "தென்கிழக்காசிய நாடுகளின் கூட்டமைப்பு"@ta ;
+                                   skos:prefLabel "தென்கிழக்காசிய நாடுகளின் கூட்டமைப்பு"@ta ;
+                                   rdfs:label "สมาคมประชาชาติแห่งเอเชียตะวันออกเฉียงใต้"@th ;
+                                   skos:prefLabel "สมาคมประชาชาติแห่งเอเชียตะวันออกเฉียงใต้"@th ;
+                                   rdfs:label "ສະມາຄົມປະຊາຊາດແຫ່ງອາຊີຕາເວັນອອກສຽງໃຕ້"@lo ;
+                                   skos:prefLabel "ສະມາຄົມປະຊາຊາດແຫ່ງອາຊີຕາເວັນອອກສຽງໃຕ້"@lo ;
+                                   rdfs:label "东南亚国家联盟"@zh ;
+                                   skos:prefLabel "东南亚国家联盟"@zh .
+}
+
+CONSTRUCT {
+  ?ISOResourceASEAN skos:inScheme emergelModules:ASEANList
+}
