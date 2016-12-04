@@ -67,10 +67,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
  LET ?regionFIPSCodeResource = resource(concat("ES_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
  ;       
  WHEN NOT MATCHES (?ipaescnlabel,"") DO
- LET ?ipaescnLangLabel = setLangTag(?ipaescnlabel, "es-cn-fonipa")
+ LET ?ipaescnLangLabel = setLangTag(?ipaescnlabel, "es-ES-CN-fonipa")
  ;       
  WHEN NOT MATCHES (?ipaesanlabel,"") DO
- LET ?ipaesanLangLabel = setLangTag(?ipaesanlabel, "es-an-fonipa")
+ LET ?ipaesanLangLabel = setLangTag(?ipaesanlabel, "es-ES-AN-fonipa")
  ;       
  WHEN NOT MATCHES (?ipaeulabel,"") DO
  LET ?ipaeuLangLabel = setLangTag(?ipaeulabel, "eu-fonipa")
