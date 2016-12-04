@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?barlabel,?baraltlabel,?baralt1label,?bslabel,?cslabel,?eolabel,?gswlabel,?hrlabel,?hulabel,?shlabel,?sklabel,?sllabel,?srlabel,?nuts1,?nuts2,?FIPSCode,?enlabel,?itlabel,?furlabel,?HASCCode,?UPUCode,?ABBRCode,?pop2011,?aresqkm,?areasqmi,?capital,?PCCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?barlabel,?baraltlabel,?baralt1label,?bslabel,?cslabel,?eolabel,?gswlabel,?hrlabel,?hulabel,?shlabel,?sklabel,?sllabel,?srlabel,?nuts1,?nuts2,?FIPSCode,?enlabel,?itlabel,?furlabel,?HASCCode,?UPUCode,?ABBRCode,?pop2011,?aresqkm,?areasqmi,?capital,?PCCode,?ipadelabel] IN horizontal 
     
   LET ?regionResource = resource(concat("AT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -46,6 +46,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?srLangLabel = setLangTag(?srlabel, "sr")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?itLangLabel = setLangTag(?itlabel, "it")
+  LET ?ipadeLangLabel = setLangTag(?ipadelabel, "de-AT-fonipa")
 
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
@@ -179,6 +180,8 @@ CONSTRUCT {
                   skos:prefLabel ?srLangLabel ;
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?itLangLabel ;
+                  skos:prefLabel ?ipadeLangLabel ;
+                  ontolex:phoneticRep ?ipadeLangLabel ;
                   skos:inScheme emergelModules:ATRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
