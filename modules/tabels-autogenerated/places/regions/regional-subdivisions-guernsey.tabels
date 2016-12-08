@@ -26,7 +26,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nrfLangLabel = setLangTag(?region, "nrf")
   LET ?enLangLabel = setLangTag(?en, "en")
   LET ?frLangLabel = setLangTag(?fr, "fr")
-  LET ?nrmLangLabel = setLangTag(?nrm, "nrm")
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
 WHEN not matches(?nrfalt,"") do
