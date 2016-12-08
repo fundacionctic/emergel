@@ -19,6 +19,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?regionResource = resource(concat("IM_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IM_DIVISION_LEVEL_1_HASC_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
+  /*name of the country in local languages*/
+  LET ?gvCountryLabel = setLangTag("Ellan Vannin", "gv")
+  LET ?kwCountryLabel = setLangTag("Ynys Manow", "kw")
+  LET ?gaCountryLabel = setLangTag("Oileán Mhanann", "ga")
+
   LET ?gvLangLabel = setLangTag(?region, "gv")
   LET ?enLangLabel = setLangTag(?en, "en")
   LET ?gvaltLangLabel = setLangTag(?gvalt, "gv")
@@ -56,7 +61,10 @@ CONSTRUCT {
                   skos:broader ?ISOResource .
   
   
-  ?ISOResource skos:narrower ?regionResource .
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?gvCountryLabel ;
+               skos:prefLabel ?kwCountryLabel ;
+               skos:prefLabel ?gaCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
