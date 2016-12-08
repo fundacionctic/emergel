@@ -27,7 +27,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?enLangLabel = setLangTag(?en, "en")
   LET ?frLangLabel = setLangTag(?fr, "fr")
   LET ?nrmLangLabel = setLangTag(?nrm, "nrm")
-  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
 
 CONSTRUCT {
