@@ -1,0 +1,67 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/IMprovinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/IMprovinces/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX provo: <http://www.w3.org/ns/prov#>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode, ?en, ?region, ?gvalt, ?regionCode, ?pop2006, ?pop1971, ?aresqkm, ?aresqmi, ?islepart] IN horizontal 
+    
+  LET ?regionResource = resource(concat("IM_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("IM_DIVISION_LEVEL_1_HASC_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?gvLangLabel = setLangTag(?region, "gv")
+  LET ?enLangLabel = setLangTag(?en, "en")
+  LET ?gvaltLangLabel = setLangTag(?gvalt, "gv")
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
+
+CONSTRUCT {
+  
+  emergelModules:IMShearingList a emergelModules:Country;
+                              rdfs:label "Shearings of the Isle of Man" ;
+                              skos:prefLabel "Shearings of the Isle of Man" ;
+                              rdfs:label "Shearings of the Isle of Man"@en ;
+                              skos:prefLabel "Shearings of the Isle of Man"@en ;
+                              rdfs:label "Shearinyn ayns Mannin"@ag ;
+                              skos:prefLabel "Shearinyn ayns Mannin"@ga .
+  
+  emergelModules:IMShearingHASCCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the shearings of the Isle of Man" ;
+                                   skos:prefLabel "ISO codes for the shearings of the Isle of Man" ;
+                                   rdfs:label "ISO codes for the shearings of the Isle of Man"@en ;
+                                   skos:prefLabel "ISO codes for the shearings of the Isle of Man"@en ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?enLangLabel ; 
+                  skos:prefLabel ?gaLangLabel ;
+                  skos:altLabel ?gaaltLangLabel ;
+                  skos:inScheme emergelModules:IMShearingList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:IMShearingHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
