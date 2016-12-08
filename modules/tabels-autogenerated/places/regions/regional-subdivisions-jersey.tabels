@@ -1,0 +1,81 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/JEprovinces/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/JEprovinces/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX provo: <http://www.w3.org/ns/prov#>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode, ?regionCode, ?en, ?fr, ?region, ?nrm, ?pop2011, ?aresqkm, ?aresqmi] IN horizontal 
+    
+  LET ?regionResource = resource(concat("JE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("JE_DIVISION_LEVEL_1_HASC_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+    /*name of the country in local languages*/
+  LET ?nrfCountryLabel = setLangTag("Jèrri", "nrf")
+  LET ?nrmCountryLabel = setLangTag("Jerri", "nrm")
+
+  LET ?nrfLangLabel = setLangTag(?region, "nrf")
+  LET ?enLangLabel = setLangTag(?en, "en")
+  LET ?frLangLabel = setLangTag(?fr, "fr")
+  LET ?nrmLangLabel = setLangTag(?nrm, "nrm")
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+
+
+CONSTRUCT {
+  
+  emergelModules:JEParishList a emergelModules:Country;
+                              rdfs:label "Parishes of Jersey" ;
+                              skos:prefLabel "Parishes of Jersey" ;
+                              rdfs:label "Parishes of Jersey"@en ;
+                              skos:prefLabel "Parishes of Jersey"@en ;
+                              rdfs:label "Paroisses de Jersey"@fr ;
+                              skos:prefLabel "Paroisses de Jersey"@fr ;
+                              rdfs:label "Pâraisses dé Jèrri"@nrf ;
+                              skos:prefLabel "Pâraisses dé Jèrri"@nrf .
+  
+  emergelModules:JEParishHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the parishes of Jersey" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the parishes of Jersey" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the parishes of Jersey"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the parishes of Jersey"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des paroisses de Jersey"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des paroisses de Jersey"@fr ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des pâraisses dé Jèrri"@nrf ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des pâraisses dé Jèrri"@nrf ;
+                                   dct:publisher ?HASCPublisher .
+
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?enLangLabel ; 
+                  skos:prefLabel ?frLangLabel ;
+                  skos:prefLabel ?nrmLangLabel ;
+                  skos:prefLabel ?nrfLangLabel ;
+                  skos:inScheme emergelModules:JEParishList;
+                  emergel:hasCode ?regionCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  
+  ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?nrfCountryLabel ;
+               skos:prefLabel ?nrmCountryLabel .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:JEParishHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
