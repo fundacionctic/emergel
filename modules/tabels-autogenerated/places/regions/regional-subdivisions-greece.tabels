@@ -16,7 +16,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?YPESCode,?region,?ISOCode,?elalt,?FIPSCode,?nuts1,?nuts2,?sqlabel,?bglabel,?enlabel,?mklabel,?trlabel,?itlabel,?grc1label,?grc2label,?capital,?capitalCode] IN horizontal 
+    MATCH [?regionCode,?YPESCode,?region,?ISOCode,?elalt,?FIPSCode,?nuts1,?nuts2,?sqlabel,?bglabel,?enlabel,?mklabel,?trlabel,?itlabel,?grc1label,?grc2label,?noteen,?capital,?capitalCode] IN horizontal 
     
   LET ?regionResource = resource(concat("GR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -50,6 +50,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     ;
     WHEN not matches(?grc2label,"") DO
       LET ?grc2LangLabel = setLangTag(?grc2label, "grc-Latn")
+    ;
+    WHEN not matches(?noteen,"") DO
+      LET ?noteenLangLabel = setLangTag(?noteen, "en")
 }
     
 
@@ -187,5 +190,10 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:prefLabel ?grc2LangLabel .
+ 
+}
+
+CONSTRUCT {
+  ?regionResource skos:note ?noteenLangLabel .
  
 }
