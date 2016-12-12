@@ -14,17 +14,19 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?nuts3,?FIPSCode,?tldCode,?en,?AFSCode] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?nuts3,?FIPSCode,?HASCCode,?en,?AFSCode] IN horizontal 
     
   LET ?regionResource = resource(concat("LI_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("LI_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("LI_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?regionAFSCodeResource = resource(concat("LI_DIVISION_LEVEL_1_AFS_CODE_",replace(?AFSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("LI_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?deLabel = setLangTag(?region, "de")
   LET ?enLabel = setLangTag(?en, "en")
 LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
 LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 LET ?AFSPublisher = resource("STANDARDIZATION_ORGANIZATION_AFS",emergelModules)
 LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
 
@@ -41,6 +43,7 @@ CONSTRUCT {
                               skos:prefLabel "Municipalities of Liechtestein" ;
                               rdfs:label "Municipalities of Liechtestein"@en ;
                               skos:prefLabel "Municipalities of Liechtestein"@en ;
+                              skos:altLabel "Communes of Liechtestein"@en ;
                               rdfs:label "Gemeinden Liechtensteins"@de ;
                               skos:prefLabel "Gemeinden Liechtensteins"@de .
   
@@ -49,6 +52,7 @@ CONSTRUCT {
                                    skos:prefLabel "ISO codes for the municipalities of Liechtestein" ;
                                    rdfs:label "ISO codes for the municipalities of Liechtestein"@en ;
                                    skos:prefLabel "ISO codes for the municipalities of Liechtestein"@en ;
+                                   skos:altLabel "ISO codes for the communes of Liechtestein"@en ;
                                    rdfs:label "Liste der ISO-3166-2-Codes für Gemeinden Liechtensteins"@de ;
                                    skos:prefLabel "Liste der ISO-3166-2-Codes für Gemeinden Liechtensteins"@de ;
                                    dct:publisher ?ISOPublisher .
@@ -58,6 +62,7 @@ CONSTRUCT {
                                    skos:prefLabel "FIPS codes for the municipalities of Liechtestein" ;
                                    rdfs:label "FIPS codes for the municipalities of Liechtestein"@en ;
                                    skos:prefLabel "FIPS codes for the municipalities of Liechtestein"@en ;
+                                   skos:altLabel "FIPS codes for the communes of Liechtestein"@en ;
                                    rdfs:label "Liste der FIPS-Codes für Gemeinden Liechtensteins"@de ;
                                    skos:prefLabel "Liste der FIPS-Codes für Gemeinden Liechtensteins"@de ;
                                    dct:publisher ?FIPSPublisher .
@@ -67,9 +72,19 @@ CONSTRUCT {
                                    skos:prefLabel "AFS (Amt für Statistik) codes for the municipalities of Liechtestein" ;
                                    rdfs:label "AFS (Amt für Statistik) codes for the municipalities of Liechtestein"@en ;
                                    skos:prefLabel "AFS (Amt für Statistik) codes for the municipalities of Liechtestein"@en ;
+                                   skos:altLabel "AFS (Amt für Statistik) codes for the communes of Liechtestein"@en ;
                                    rdfs:label "Liste der AFS-Codes (Amt für Statistik) für Gemeinden Liechtensteins"@de ;
                                    skos:prefLabel "Liste der AFS-Codes (Amt für Statistik) für Gemeinden Liechtensteins"@de ;
                                    dct:publisher ?AFSPublisher .
+
+  emergelModules:LIMunicipalityAFSCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the communes of Liechtestein"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the communes of Liechtestein"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des communes de Liechtestein"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des communes de Liechtestein"@fr ;
+                                   rdfs:label "Liste der HASC-Codes (Hierarchical administrative subdivision codes) für Liechtestein: Gemeinden"@de ;
+                                   skos:prefLabel "Liste der HASC-Codes (Hierarchical administrative subdivision codes) für Liechtestein: Gemeinden"@de ;
+                                   dct:publisher ?HASCPublisher .
 
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
@@ -97,6 +112,7 @@ CONSTRUCT {
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
                   emergel:hasCode ?regionAFSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
@@ -118,6 +134,12 @@ CONSTRUCT {
                   rdfs:label ?AFSCode ;
                   skos:prefLabel ?AFSCode ; 
                   skos:inScheme emergelModules:LIMunicipalityAFSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:LIMunicipalityHASCCodeList;
                   emergel:codeOf ?regionResource .
 }
 
