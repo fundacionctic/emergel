@@ -14,7 +14,7 @@ PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
 PREFIX provo: <http://www.w3.org/ns/prov#>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?HASCCode,?STATBELCode,?province,?regionCode,?ISOCode,?nuts1,?nuts2,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?FIPSCode,?enlabel,?zealabel] IN horizontal 
+    MATCH [?provinceCode,?HASCCode,?STATBELCode,?province,?regionCode,?ISOCode,?nuts1,?nuts2,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?FIPSCode,?enlabel,?zealabel,?ndslabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("BE_DIVISION_LEVEL_2_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("BE_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -40,6 +40,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?liLangLabel = setLangTag(?lilabel, "li")
     LET ?enLangLabel = setLangTag(?enlabel, "en")
     LET ?zeaLangLabel = setLangTag(?zealabel, "zea")
+    LET ?ndsLangLabel = setLangTag(?ndslabel, "nds")
+    LET ?fyLangLabel = setLangTag(?fylabel, "fy")
+    LET ?frrLangLabel = setLangTag(?frrlabel, "frr")
     
 
 CONSTRUCT {
@@ -62,7 +65,13 @@ CONSTRUCT {
                               rdfs:label "Provincies von Belhië"@zea ;
                               skos:prefLabel "Provincies von Belhië"@zea ;
                               rdfs:label "Provincies in Belsj"@li ;
-                              skos:prefLabel "Provincies in Belsj"@li .
+                              skos:prefLabel "Provincies in Belsj"@li ;
+                              rdfs:label "Provinsjes yn Belgje"@fy ;
+                              skos:prefLabel "Provinsjes yn Belgje"@fy ;
+                              rdfs:label "Provinzen in Belgien"@nds ;
+                              skos:prefLabel "Provinzen in Belgien"@nds ;
+                              rdfs:label "Prowinsen uun Belgien"@frr ;
+                              skos:prefLabel "Prowinsen uun Belgien"@frr .
   
   emergelModules:BEProvinceISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the provinces of Belgium"@en ;
@@ -153,6 +162,9 @@ CONSTRUCT {
                   skos:prefLabel ?liLangLabel ;
                   skos:prefLabel ?enLangLabel ;
                   skos:prefLabel ?zeaLangLabel ;
+                  skos:prefLabel ?ndsLangLabel ;
+                  skos:prefLabel ?fyLangLabel ;
+                  skos:prefLabel ?frrLangLabel ;
                   skos:inScheme emergelModules:BEProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
                   skos:notation ?provinceCode ;
@@ -161,9 +173,7 @@ CONSTRUCT {
                   emergel:hasCode ?STATBELCodeResource ;
                   emergel:hasCode ?nuts2Res ;
                   skos:broader ?regionResource .
-                  //skos:broader ?ISOResource .
   
-  //?ISOResource skos:narrower ?provinceResource .
   ?regionResource skos:narrower ?provinceResource .
   
   ?provinceCodeResource a skos:Concept;

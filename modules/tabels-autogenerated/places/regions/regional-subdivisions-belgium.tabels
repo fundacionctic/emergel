@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?enlabel,?zealabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?enlabel,?zealabel,?ndslabel,?fylabel,?frrlabel,?frraltlabel,?pfllabel,?ndslabel] IN horizontal 
   	
 	LET ?regionResource = resource(concat("BE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
 	LET ?regionCodeResource = resource(concat("BE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -53,7 +53,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?zeaLangLabel = setLangTag(?zealabel, "zea")
     LET ?fyLangLabel = setLangTag(?fylabel, "fy")
     LET ?frrLangLabel = setLangTag(?frrlabel, "frr")
+    LET ?frraltLangLabel = setLangTag(?frraltlabel, "frr")
     LET ?pflLangLabel = setLangTag(?pfllabel, "pfl")
+    LET ?ndsLangLabel = setLangTag(?ndslabel, "nds")
         
 
 CONSTRUCT {
@@ -77,8 +79,14 @@ CONSTRUCT {
                               skos:prefLabel "Gewesten in Belhië"@zea ;
                               rdfs:label "Belsch Regiounen"@lb ;
                               skos:prefLabel "Belsch Regiounen"@lb ;
-                              rdfs:label "Geweste in Belsj"@lb ;
-                              skos:prefLabel "Geweste in Belsj"@lb .
+                              rdfs:label "Geweste in Belsj"@li ;
+                              skos:prefLabel "Geweste in Belsj"@li ;
+                              rdfs:label "Gewesten yn Belgje"@fy ;
+                              skos:prefLabel "Gewesten yn Belgje"@fy ;
+                              rdfs:label "Kuntreien in Belgien"@nds ;
+                              skos:prefLabel "Kuntreien in Belgien"@nds ;
+                              rdfs:label "Regiuunen uun Belgien"@frr ;
+                              skos:prefLabel "Regiuunen uun Belgien"@frr .
   
   emergelModules:BERegionISOCodeList a emergelModules:Country;
                               		 rdfs:label "ISO codes for the regions of Belgium" ;
@@ -115,7 +123,9 @@ CONSTRUCT {
                   skos:prefLabel ?zeaLangLabel ;
                   skos:prefLabel ?fyLangLabel ;
                   skos:prefLabel ?frrLangLabel ;
+                  skos:altLabel ?frraltLangLabel ;
                   skos:prefLabel ?pflLangLabel ;
+                  skos:prefLabel ?ndsLangLabel ;
                   skos:inScheme emergelModules:BERegionList;
                   emergel:hasCode ?regionCodeResource ;
                   skos:notation ?regionCode ;
