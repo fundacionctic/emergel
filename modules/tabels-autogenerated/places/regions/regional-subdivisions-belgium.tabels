@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?enlabel,?zealabel,?ndslabel,?fylabel,?frrlabel,?frraltlabel,?pfllabel,?ndslabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?frlabel,?nllabel,?delabel,?walabel,?vlslabel,?lblabel,?lilabel,?enlabel,?enaltlabel,?zealabel,?ndslabel,?fylabel,?frrlabel,?frraltlabel,?pfllabel,?ndslabel] IN horizontal 
   	
 	LET ?regionResource = resource(concat("BE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
 	LET ?regionCodeResource = resource(concat("BE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -50,6 +50,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?lbLangLabel = setLangTag(?lblabel, "lb")
     LET ?liLangLabel = setLangTag(?lilabel, "li")
     LET ?enLangLabel = setLangTag(?enlabel, "en")
+    LET ?enaltLangLabel = setLangTag(?enaltlabel, "en")
     LET ?zeaLangLabel = setLangTag(?zealabel, "zea")
     LET ?fyLangLabel = setLangTag(?fylabel, "fy")
     LET ?frrLangLabel = setLangTag(?frrlabel, "frr")
@@ -120,6 +121,7 @@ CONSTRUCT {
                   skos:prefLabel ?lbLangLabel ;
                   skos:prefLabel ?liLangLabel ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?enaltLangLabel ;
                   skos:prefLabel ?zeaLangLabel ;
                   skos:prefLabel ?fyLangLabel ;
                   skos:prefLabel ?frrLangLabel ;
