@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?HASCCode,?region,?ISOCode,?delabel,?frlabel,?lblabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?tldCode,?enlabel,?lilabel,?pcdlabel,?walabel] IN horizontal 
+    MATCH [?regionCode,?HASCCode,?region,?ISOCode,?delabel,?frlabel,?lblabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?enlabel,?lilabel,?pcdlabel,?walabel] IN horizontal 
   	
 	LET ?regionResource = resource(concat("LU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
 	LET ?regionCodeResource = resource(concat("LU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
