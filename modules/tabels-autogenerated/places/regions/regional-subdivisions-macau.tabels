@@ -14,15 +14,17 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?FIPSCode,?region,?enalt,?pt,?zh,?zhlat,?hasc,?area] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?FIPSCode,?region,?enalt,?pt,?zh,?zhlat,?HASCCode,?area] IN horizontal 
     
   LET ?regionResource = resource(concat("MO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("MO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("MO_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("MO_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
   LET ?enLabel = setLangTag(?region, "en")
   LET ?ptLabel = setLangTag(?pt, "pt")
@@ -58,6 +60,15 @@ CONSTRUCT {
                                    rdfs:label "Códigos FIPS dos concelhos de Macau"@pt ;
                                    skos:prefLabel "Códigos FIPS dos concelhos de Macau"@pt ;
                                    dct:publisher ?FIPSPublisher .
+
+  emergelModules:MORegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Macau" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Macau" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Macau"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Macau"@en ;
+                                   rdfs:label "Códigos HASC (Hierarchical administrative subdivision codes) dos concelhos de Macau"@pt ;
+                                   skos:prefLabel "Códigos HASC (Hierarchical administrative subdivision codes) dos concelhos de Macau"@pt ;
+                                   dct:publisher ?HASCPublisher .
 }
 
 CONSTRUCT {
@@ -71,6 +82,7 @@ CONSTRUCT {
                   skos:inScheme emergelModules:MODistrictList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
 
@@ -86,5 +98,11 @@ CONSTRUCT {
                   rdfs:label ?regionCode ;
                   skos:prefLabel ?regionCode ; 
                   skos:inScheme emergelModules:MODistrictISOCodeList;
+                  emergel:codeOf ?regionResource .
+  
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:MODistrictHASCCodeList;
                   emergel:codeOf ?regionResource .
 }
