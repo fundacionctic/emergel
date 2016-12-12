@@ -23,6 +23,20 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     /*name of the country in local languages*/
     LET ?lbCountryLabel = setLangTag("Lëtzebuerg", "lb")
     LET ?lbaltCountryLabel = setLangTag("Groussherzogtum Lëtzebuerg", "lb")
+    LET ?liCountryLabel = setLangTag("Luxembörg", "li")
+    LET ?lialtCountryLabel = setLangTag("Groethertogdom Luxembörg", "li")
+    LET ?ndsCountryLabel = setLangTag("Luxemborg", "nds")
+    LET ?waCountryLabel = setLangTag("Lussimbork", "wa")
+    LET ?waaltCountryLabel = setLangTag("Grande-Dutcheye do Lussimbork", "wa")
+    LET ?fyCountryLabel = setLangTag("Lúksemboarch", "fy")
+    LET ?frrCountryLabel = setLangTag("Luxemborj", "frr")
+    LET ?pflCountryLabel = setLangTag("Lugsebursch", "pfl")
+    LET ?vlsCountryLabel = setLangTag("Luxemburg", "vls")
+    LET ?vlsaltCountryLabel = setLangTag("Grôotertogdom Luxemburg", "vls")
+    LET ?zeaCountryLabel = setLangTag("Luxemburg", "zea")
+    LET ?zeaaltCountryLabel = setLangTag("Groothertogdom Luxemburg", "zea")
+    LET ?pcdCountryLabel = setLangTag("Lussimbourk", "pcd")
+    LET ?pcdaltCountryLabel = setLangTag("Grand-Duché Lussimbourk", "pcd")
 
 	  LET ?frLangLabel = setLangTag(?frlabel, "fr")
     LET ?lbLangLabel = setLangTag(?lblabel, "lb")
@@ -83,8 +97,22 @@ CONSTRUCT {
                   skos:broader ?ISOResource .
   
   ?ISOResource skos:narrower ?regionResource ;
+               skos:prefLabel ?ndsCountryLabel ;
+               skos:prefLabel ?fyCountryLabel ;
+               skos:prefLabel ?frrCountryLabel ;
+               skos:prefLabel ?pflCountryLabel ;
                skos:prefLabel ?lbCountryLabel ;
-               skos:altLabel ?lbaltCountryLabel .
+               skos:altLabel ?lbaltCountryLabel ;
+               skos:prefLabel ?liCountryLabel ;
+               skos:altLabel ?lialtCountryLabel ;
+               skos:prefLabel ?waCountryLabel ;
+               skos:altLabel ?waaltCountryLabel ;
+               skos:prefLabel ?vlsCountryLabel ;
+               skos:altLabel ?vlsaltCountryLabel ;
+               skos:prefLabel ?pcdCountryLabel ;
+               skos:altLabel ?pcdaltCountryLabel ;
+               skos:prefLabel ?zeaCountryLabel ;
+               skos:altLabel ?zeaaltCountryLabel .
   
   ?regionCodeResource a skos:Concept;
                   rdfs:label ?regionCode ;
