@@ -1,0 +1,51 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/baltic-assembly-countries/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/baltic-assembly-countries/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode] IN horizontal 
+  LET ?ISOResourceBNL = resource(?ISOCode,euCountry)
+ 
+CONSTRUCT {
+   emergelModules:BENELUXList a emergelModules:Country;
+                                   rdfs:label "Benelux Union" ;
+                                   skos:prefLabel "Benelux Union" ;
+                                   skos:altLabel "Benelux" ;
+                                   rdfs:label "Benelux Union"@en ;
+                                   skos:prefLabel "Benelux Union"@en ;
+                                   skos:altLabel "Benelux"@en ;
+                                   rdfs:label "Benelux"@nl ;
+                                   skos:prefLabel "Benelux"@nl ;
+                                   skos:altLabel "Samentrekking van België, Nederland en Luxemburg"@nl ;
+                                   rdfs:label "Benelux"@fr ;
+                                   skos:prefLabel "Benelux"@fr ;
+                                   skos:altLabel "Bénélux"@nl ;
+                                   rdfs:label "Benelux"@de ;
+                                   skos:prefLabel "Benelux"@de ;
+                                   rdfs:label "Benelux"@lb ;
+                                   skos:prefLabel "Benelux"@lb ;
+                                   rdfs:label "Benelux"@li ;
+                                   skos:prefLabel "Benelux"@li ;
+                                   rdfs:label "Benelux"@nds ;
+                                   skos:prefLabel "Benelux"@nds ;
+                                   rdfs:label "Benelúks"@fy ;
+                                   skos:prefLabel "Benelúks"@fy ;
+                                   rdfs:label "Benelux"@frr ;
+                                   skos:prefLabel "Benelux"@frr ;
+                                   skos:altLabel "Be-Ne-Lux-lunen"@frr ;
+                                   rdfs:label "Benelusse"@wa ;
+                                   skos:prefLabel "Benelusse"@wa .
+}
+
+CONSTRUCT {
+  ?ISOResourceBNL skos:inScheme emergelModules:BENELUXList
+}
