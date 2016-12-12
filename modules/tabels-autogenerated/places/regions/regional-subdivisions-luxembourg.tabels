@@ -14,11 +14,12 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?delabel,?frlabel,?lblabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?tldCode,?enlabel] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?delabel,?frlabel,?lblabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?tldCode,?enlabel,?lilabel,?pcdlabel] IN horizontal 
   	
 	LET ?regionResource = resource(concat("LU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
 	LET ?regionCodeResource = resource(concat("LU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionFIPSCodeResource = resource(concat("LU_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("LU_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     /*name of the country in local languages*/
     LET ?lbCountryLabel = setLangTag("Lëtzebuerg", "lb")
@@ -37,11 +38,19 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?zeaaltCountryLabel = setLangTag("Groothertogdom Luxemburg", "zea")
     LET ?pcdCountryLabel = setLangTag("Lussimbourk", "pcd")
     LET ?pcdaltCountryLabel = setLangTag("Grand-Duché Lussimbourk", "pcd")
+    LET ?pcdalt1CountryLabel = setLangTag("Lussimbourq", "pcd")
 
 	  LET ?frLangLabel = setLangTag(?frlabel, "fr")
     LET ?lbLangLabel = setLangTag(?lblabel, "lb")
     LET ?deLangLabel = setLangTag(?delabel, "de")
     LET ?enLangLabel = setLangTag(?enlabel, "en")
+    LET ?liLangLabel = setLangTag(?lilabel, "li")
+    LET ?waLangLabel = setLangTag(?walabel, "wa")
+    LET ?pcdLangLabel = setLangTag(?pcdlabel, "pcd")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
         
 
 CONSTRUCT {
@@ -56,7 +65,13 @@ CONSTRUCT {
                               rdfs:label "Distrikte im Großherzogtum Luxemburg"@de ;
                               skos:prefLabel "Distrikte im Großherzogtum Luxemburg"@de ;
                               rdfs:label "Lëtzebuerger Distrikter"@lb ;
-                              skos:prefLabel "Lëtzebuerger Distrikter"@lb .
+                              skos:prefLabel "Lëtzebuerger Distrikter"@lb ;
+                              rdfs:label "Districte in Luxembörg"@li ;
+                              skos:prefLabel "Districte in Luxembörg"@li ;
+                              rdfs:label "Districts in Lussimbourk"@pcd ;
+                              skos:prefLabel "Districts in Lussimbourk"@pcd ;
+                              rdfs:label "Distriks del Grande-Dutcheye do Lussimbork"@wa ;
+                              skos:prefLabel "Distriks del Grande-Dutcheye do Lussimbork"@wa .
   
   emergelModules:LURegionISOCodeList a emergelModules:Country;
                               		 rdfs:label "ISO codes for the districts of Luxembourg" ;
@@ -68,19 +83,34 @@ CONSTRUCT {
                                    rdfs:label "Liste der ISO-3166-2-Codes für Luxemburg"@de ;
                                    skos:prefLabel "Liste der ISO-3166-2-Codes für Luxemburg"@de ;
                                    rdfs:label "Lëscht vun den ISO 3166-2-Codë fir Lëtzebuerg"@lb ;
-                                   skos:prefLabel "Lëscht vun den ISO 3166-2-Codë fir Lëtzebuerg"@lb .
+                                   skos:prefLabel "Lëscht vun den ISO 3166-2-Codë fir Lëtzebuerg"@lb ;
+                                   dct:publisher ?ISOPublisher .
 
   emergelModules:LURegionFIPSCodeList a emergelModules:Country;
-                                   rdfs:label "FIPS codes for the regions of Luxembourg" ;
-                                   skos:prefLabel "FIPS codes for the regions of Luxembourg" ;
-                                   rdfs:label "FIPS codes for the regions of Luxembourg"@en ;
-                                   skos:prefLabel "FIPS codes for the regions of Luxembourg"@en ;
+                                   rdfs:label "FIPS codes for the districts of Luxembourg" ;
+                                   skos:prefLabel "FIPS codes for the districts of Luxembourg" ;
+                                   rdfs:label "FIPS codes for the districts of Luxembourg"@en ;
+                                   skos:prefLabel "FIPS codes for the districts of Luxembourg"@en ;
                                    rdfs:label "Codes FIPS données pour le Luxembourg"@fr ;
                                    skos:prefLabel "Codes FIPS données pour le Luxembourg"@fr ;
                                    rdfs:label "Liste der FIPS-Codes für Luxemburg"@de ;
                                    skos:prefLabel "Liste der FIPS-Codes für Luxemburg"@de ;
                                    rdfs:label "Lëscht vun den FIPS-Codë fir Lëtzebuerg"@lb ;
-                                   skos:prefLabel "Lëscht vun den FIPS-Codë fir Lëtzebuerg"@lb .
+                                   skos:prefLabel "Lëscht vun den FIPS-Codë fir Lëtzebuerg"@lb ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:LURegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Luxembourg"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the districts of Luxembourg"@en ;
+                                   rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des districts de Luxembourg"@fr ;
+                                   skos:prefLabel "Codes HASC (Hierarchical administrative subdivision codes) des districts de Luxembourg"@fr ;
+                                   rdfs:label "HASC-Codes (Hierarchical administrative subdivision codes) voor Luxemburg: Districten"@nl ;
+                                   skos:prefLabel "HASC-Codes (Hierarchical administrative subdivision codes) voor Luxemburg: Districten"@nl ;
+                                   rdfs:label "Liste der HASC-Codes (Hierarchical administrative subdivision codes) für Großherzogtum Luxemburg: Distrikte"@de ;
+                                   skos:prefLabel "Liste der HASC-Codes (Hierarchical administrative subdivision codes) für Großherzogtum Luxemburg: Distrikte"@de ;
+                                   rdfs:label "Lëscht vun den HASC-Codë (Hierarchical administrative subdivision codes) fir Lëtzebuerg"@lb ;
+                                   skos:prefLabel "Lëscht vun den HASC-Codë (Hierarchical administrative subdivision codes) fir Lëtzebuerg"@lb ;
+                                   dct:publisher ?HASCPublisher .
 }
 CONSTRUCT {
   ?regionResource a skos:Concept;
@@ -89,10 +119,14 @@ CONSTRUCT {
                   skos:prefLabel ?frLangLabel ;
                   skos:prefLabel ?lbLangLabel ;
                   skos:prefLabel ?deLangLabel ;
+                  skos:prefLabel ?liLangLabel ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?waLangLabel ;
+                  skos:prefLabel ?pcdLangLabel ;
                   skos:inScheme emergelModules:LURegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
                   skos:notation ?regionCode ;
                   skos:broader ?ISOResource .
   
@@ -111,6 +145,7 @@ CONSTRUCT {
                skos:altLabel ?vlsaltCountryLabel ;
                skos:prefLabel ?pcdCountryLabel ;
                skos:altLabel ?pcdaltCountryLabel ;
+               skos:altLabel ?pcdalt1CountryLabel ;
                skos:prefLabel ?zeaCountryLabel ;
                skos:altLabel ?zeaaltCountryLabel .
   
@@ -124,6 +159,12 @@ CONSTRUCT {
                   rdfs:label ?FIPSCode ;
                   skos:prefLabel ?FIPSCode ; 
                   skos:inScheme emergelModules:LURegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:LURegionHASCCodeList;
                   emergel:codeOf ?regionResource .
 }
  
