@@ -46,6 +46,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   WHEN NOT MATCHES (?HASCCode,"") DO
   LET ?regionHASCCodeResource = resource(concat("NL_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
 ;
+  WHEN NOT MATCHES (?ABBRCode,"") DO
+  LET ?regionABBRCodeResource = resource(concat("NL_DIVISION_LEVEL_1_ABBR_CODE_",replace(?ABBRCode,"-","_")),emergelModules)
+;
     WHEN matches(?ISOCode,"NLD") DO
     /*name of the country in local languages*/
       LET ?zeaCountryLabel = setLangTag("Nederland", "zea")
@@ -112,6 +115,16 @@ CONSTRUCT {
                                    rdfs:label "FIPS-Codes voor Nederland: Provincies"@nl ;
                                    skos:prefLabel "FIPS-Codes voor Nederland: Provincies"@nl ;
                                    dct:publisher ?FIPSPublisher .
+
+  emergelModules:NLRegionABBRCodeList a emergelModules:Country;
+                                   rdfs:label "Conventional abbreviations used for the provinces of the Netherlands" ;
+                                   skos:prefLabel "Conventional abbreviations used for the provinces of the Netherlands" ;
+                                   rdfs:label "Conventional abbreviations used for the provinces of the Netherlands"@en ;
+                                   skos:prefLabel "Conventional abbreviations used for the provinces of the Netherlands"@en ;
+                                   rdfs:label "Herkömmliche Abkürzungen für die Provinzen der Niederlande"@de ;
+                                   skos:prefLabel "Herkömmliche Abkürzungen für die Provinzen der Niederlande"@de ;
+                                   rdfs:label "Conventionele afkortingen gebruikt voor de provincies van Nederland"@nl ;
+                                   skos:prefLabel "Conventionele afkortingen gebruikt voor de provincies van Nederland"@nl .
   
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -194,6 +207,17 @@ CONSTRUCT {
                   rdfs:label ?HASCCode ;
                   skos:prefLabel ?HASCCode ; 
                   skos:inScheme emergelModules:NLRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+
+  ?regionResource emergel:hasCode ?regionABBRCodeResource .
+
+  ?regionABBRCodeResource a skos:Concept;
+                  rdfs:label ?ABBRCode ;
+                  skos:prefLabel ?ABBRCode ; 
+                  skos:inScheme emergelModules:NLRegionABBRCodeList;
                   emergel:codeOf ?regionResource .
 }
 
