@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?dalabel,?nlLabel,?fylabel,?lilabel,?enlabel,?delabel,?frlabel,?ennote,?FIPSCode,?lblabel,?zealabel,?paplabel,?HASCCode,?ABBRCode,?pop2012,?areakm,?areami,?capital] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?dalabel,?nlLabel,?fylabel,?lilabel,?enlabel,?delabel,?frlabel,?ennote,?FIPSCode,?lblabel,?zealabel,?pcdlabel,?paplabel,?HASCCode,?ABBRCode,?pop2012,?areakm,?areami,?capital] IN horizontal 
     
   LET ?regionResource = resource(concat("NL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("NL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -29,6 +29,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?deLangLabel = setLangTag(?delabel, "de")
   LET ?lbLangLabel = setLangTag(?lblabel, "lb")
   LET ?zeaLangLabel = setLangTag(?zealabel, "zea")
+  LET ?pcdLangLabel = setLangTag(?pcdlabel, "pcd")
   LET ?enLangNote = setLangTag(?ennote, "en")
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
@@ -56,6 +57,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?waCountryLabel = setLangTag("Bas Payis", "wa")
       LET ?ndsCountryLabel = setLangTag("Nedderlannen", "nds")
       LET ?papCountryLabel = setLangTag("Hulanda", "pap")
+      LET ?pcdCountryLabel = setLangTag("Bas-Païs", "pcd")
+      LET ?pcdaltCountryLabel = setLangTag("Bos-Païs", "pcd")
+      LET ?pflCountryLabel = setLangTag("Niedalonde", "pfl")
 ;
     WHEN not matches(?paplabel,"") DO
       LET ?papLangLabel = setLangTag(?paplabel, "pap") 
@@ -80,6 +84,8 @@ CONSTRUCT {
                               skos:prefLabel "Provinsjes yn Nederlân"@fy ;
                               rdfs:label "Nederlandske provinser"@da ;
                               skos:prefLabel "Nederlandske provinser"@da ;
+                              rdfs:label "Prouvinches chés Bas-Paÿs"@pcd ;
+                              skos:prefLabel "Prouvinches chés Bas-Paÿs"@pcd ;
                               rdfs:label "Hollännesch Provënzen"@lb ;
                               skos:prefLabel "Hollännesch Provënzen"@lb ;
                               rdfs:label "Administratieve indeêlienge in Nederland: Provincies"@zea ;
@@ -140,6 +146,7 @@ CONSTRUCT {
                   skos:prefLabel ?deLangLabel ;
                   skos:prefLabel ?frLangLabel ;
                   skos:prefLabel ?zeaLangLabel ;
+                  skos:prefLabel ?pcdLangLabel ;
                   skos:note ?enLangNote ;
                   skos:inScheme emergelModules:NLRegionList;
                   emergel:hasCode ?regionCodeResource ;
@@ -199,6 +206,9 @@ CONSTRUCT {
                skos:prefLabel ?vlsCountryLabel ;
                skos:prefLabel ?waCountryLabel ;
                skos:prefLabel ?papCountryLabel ;
+               skos:prefLabel ?pflCountryLabel ;
+               skos:prefLabel ?pcdCountryLabel ;
+               skos:altLabel ?pcdaltCountryLabel ;
                skos:prefLabel ?ndsCountryLabel .
 }
 
