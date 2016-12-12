@@ -1,0 +1,43 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/baltic-assembly-countries/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/baltic-assembly-countries/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode] IN horizontal 
+  LET ?ISOResourceBA = resource(?ISOCode,euCountry)
+ 
+CONSTRUCT {
+   emergelModules:BalticAssemblyList a emergelModules:Country;
+                                   rdfs:label "Baltic Assembly" ;
+                                   skos:prefLabel "Baltic Assembly" ;
+                                   skos:altLabel "BA" ;
+                                   rdfs:label "Baltic Assembly"@en ;
+                                   skos:prefLabel "Baltic Assembly"@en ;
+                                   skos:altLabel "Baltic Assembly"@en ;
+                                   skos:altLabel "BA"@en ;
+                                   rdfs:label "Balti Assamblee"@et ;
+                                   skos:prefLabel "Balti Assamblee"@et ;
+                                   skos:altLabel "BA"@et ;
+                                   rdfs:label "Baltijas Asambleja"@lv ;
+                                   skos:prefLabel "Baltijas Asambleja"@lv ;
+                                   skos:altLabel "BA"@lv ;
+                                   rdfs:label "Baltijos Asamblėja"@lt ;
+                                   skos:prefLabel "Baltijos Asamblėja"@lt ;
+                                   skos:altLabel "BA"@lt ;
+                                   rdfs:label "Балтийская ассамблея"@ru ;
+                                   skos:prefLabel "Балтийская ассамблея"@ru ;
+                                   skos:altLabel "БА"@hu .
+}
+
+CONSTRUCT {
+  ?ISOResourceBA skos:inScheme emergelModules:BalticAssemblyList
+}
