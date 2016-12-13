@@ -48,8 +48,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:BEProvinceList a emergelModules:Country;
+                              rdfs:label "Provinces of Belgium" ;
+                              skos:prefLabel "Provinces of Belgium" ;
                               rdfs:label "Provinces of Belgium"@en ;
                               skos:prefLabel "Provinces of Belgium"@en ;
+                              rdfs:label "pʁoːvɪntsən bɛlgiːəns"@de-DE-fonipa ;
+                              skos:prefLabel "pʁoːvɪntsən bɛlgiːəns"@de-DE-fonipa ;
+                              ontolex:phoneticRep "pʁoːvɪntsən bɛlgiːəns"@de-DE-fonipa ;
                               rdfs:label "Provinces de la Belgique"@fr ;
                               skos:prefLabel "Provinces de la Belgique"@fr ;
                               rdfs:label "Belsch Provënzen"@lb ;
