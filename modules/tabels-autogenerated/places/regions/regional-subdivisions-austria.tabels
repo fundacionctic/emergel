@@ -15,6 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
+WHEN not matches(?rowId,"") DO
     MATCH [?regionCode,?region,?ISOCode,?barlabel,?baraltlabel,?baralt1label,?bslabel,?cslabel,?eolabel,?gswlabel,?hrlabel,?hulabel,?shlabel,?sklabel,?sllabel,?srlabel,?nuts1,?nuts2,?FIPSCode,?enlabel,?itlabel,?furlabel,?HASCCode,?UPUCode,?ABBRCode,?pop2011,?aresqkm,?areasqmi,?capital,?PCCode,?ipadelabel] IN horizontal 
     
   LET ?regionResource = resource(concat("AT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
