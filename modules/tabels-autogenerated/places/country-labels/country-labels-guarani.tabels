@@ -12,14 +12,14 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?gnlabel,?gnaltlabel,?gnaltlabel1] IN horizontal 
+    MATCH [?ISOCode,?gnlabel,?gnaltlabel,?gnaltaltlabel] IN horizontal 
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?gnLangLabel = setLangTag(?gnlabel, "gn")
   LET ?gnaltLangLabel = setLangTag(?gnaltlabel, "gn")
   
-  WHEN not matches(?gnaltlabel1,"") DO
-   LET ?gnaltLangLabel1 = setLangTag(?gnaltlabel1, "gn")
+  WHEN not matches(?gnaltaltlabel,"") DO
+   LET ?gnaltaltLangLabel = setLangTag(?gnaltaltlabel, "gn")
 
  
     
@@ -28,9 +28,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   ?ISOResource skos:prefLabel ?gnLangLabel ; 
-               skos:altLabel ?gnLangLabel  .
+               skos:altLabel ?gnaltLangLabel  .
 }
 
 CONSTRUCT {
-  ?ISOResource skos:altLabel ?gnaltLangLabel1  .
+  ?ISOResource skos:altLabel ?gnaltaltLangLabel  .
 }
