@@ -17,7 +17,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?prefstyle,?altstyle,?regionCode,?HASCCode,?codeINSEE,?INSEECode,?region,?ISOCode,?nuts1,?nuts2,?note_br,?note_ca,?note_co,?note_fr,?note_en,?note_nl,?note_oc,?brlabel,?calabel,?colabel,?eulabel,?frlabel,?frplabel,?gswlabel,?nllabel,?nrmlabel,?oclabel,?tylabel,?FIPSCode,?lijlabel,?sclabel,?enlabel,?swblabel,?mglabel,?rcflabel,?pcdlabel] IN horizontal 
+    MATCH [?prefstyle,?altstyle,?regionCode,?HASCCode,?codeINSEE,?INSEECode,?region,?ipafrlabel,?ISOCode,?nuts1,?nuts2,?note_br,?note_ca,?note_co,?note_fr,?note_en,?note_nl,?note_oc,?brlabel,?calabel,?colabel,?eulabel,?frlabel,?frplabel,?gswlabel,?nllabel,?nrmlabel,?oclabel,?tylabel,?FIPSCode,?lijlabel,?sclabel,?enlabel,?swblabel,?mglabel,?rcflabel,?pcdlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("FR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("FR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -49,6 +49,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?note_enLang = setLangTag(?note_en, "en")
   LET ?note_nlLang = setLangTag(?note_nl, "nl")
   LET ?note_ocLang = setLangTag(?note_oc, "oc")
+  LET ?ipafrLangLabel = setLangTag(?ipafrlabel, "fr-FR-fonipa")
 
   {
     WHEN not matches(?HASCCode,"") DO
@@ -152,6 +153,9 @@ CONSTRUCT {
                               rdfs:label "fʁantsøːzɪʃən ʁeːgiːoːnən"@de-DE-fonipa ;
                               skos:prefLabel "fʁantsøːzɪʃən ʁeːgiːoːnən"@de-DE-fonipa ;
                               ontolex:phoneticRep "fʁantsøːzɪʃən ʁeːgiːoːnən"@de-DE-fonipa ;
+                              rdfs:label "ʁeʒjɔ̃ də la fʁɑ̃s"@fr-FR-fonipa ;
+                              skos:prefLabel "ʁeʒjɔ̃ də la fʁɑ̃s"@fr-FR-fonipa ;
+                              ontolex:phoneticRep "ʁeʒjɔ̃ də la fʁɑ̃s"@fr-FR-fonipa ;
                               rdfs:label "Règ·ions de la France"@frp ;
                               skos:prefLabel "Règ·ions de la France"@frp ;
                               rdfs:label "Französische Regione"@gsw ;
@@ -376,6 +380,8 @@ CONSTRUCT {
                   skos:prefLabel ?frLangLabel ;
                   skos:prefLabel ?nlLangLabel ;
                   skos:prefLabel ?ocLangLabel ;
+                  skos:prefLabel ?ipafrLangLabel ;
+                  ontolex:phoneticRep ?ipafrLangLabel ;
                   skos:note ?note_brLang ;
                   skos:note ?note_caLang ;
                   skos:note ?note_coLang ;
