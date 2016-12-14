@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-MATCH [?district,?dealtlabel,?ISOLandCode,?AKZCode,?GKZCode,?nuts2,?nuts3,?hasc,?noteen,?notede,?notebar,?barlabel,?baraltlabel,?enlabel,?hulabel,?hrlabel,?sllabel,?gswlabel,?gswaltlabel,?rmnlabel,?furlabel] IN horizontal 
+MATCH [?district,?dealtlabel,?defonipa,?ISOLandCode,?AKZCode,?GKZCode,?nuts2,?nuts3,?hasc,?noteen,?notede,?notebar,?barlabel,?baraltlabel,?enlabel,?hulabel,?hrlabel,?sllabel,?gswlabel,?gswaltlabel,?rmnlabel,?furlabel] IN horizontal 
     
   LET ?districtResource = resource(concat("AT_DIVISION_LEVEL_2_",replace(?GKZCode,"-","_")),emergelModules)
   LET ?GKZdistrictCodeResource = resource(concat("AT_DIVISION_LEVEL_2_GKZ_CODE_",replace(?GKZCode,"-","_")),emergelModules)
@@ -32,6 +32,7 @@ MATCH [?district,?dealtlabel,?ISOLandCode,?AKZCode,?GKZCode,?nuts2,?nuts3,?hasc,
   LET ?slLangLabel = setLangTag(?sllabel, "sl")
   LET ?furLangLabel = setLangTag(?furlabel, "fur")
   LET ?dealtLangLabel = setLangTag(?dealtlabel, "de")
+  LET ?defonipaLangLabel = setLangTag(?defonipalabel, "de-AT-fonipa")
 
   LET ?noteenLangLabel = setLangTag(?noteen, "en")
   LET ?notedeLangLabel = setLangTag(?notede, "de")
@@ -77,7 +78,10 @@ CONSTRUCT {
                               rdfs:label "Distrets e citâts statutariis austriacs"@fur ;
                               skos:prefLabel "Distrets e citâts statutariis austriacs"@fur ;
                               rdfs:label "Politischen Bezirke und Statutarstädte Österreichs"@de ;
-                              skos:prefLabel "Politischen Bezirke und Statutarstädte Österreichs"@de .
+                              skos:prefLabel "Politischen Bezirke und Statutarstädte Österreichs"@de ;
+                              rdfs:label "poːliːtɪʃən bətsɪʁkə ʊnt ʃtatuːtaːɐʃtɛːtə øːstəʁaɪçs"@de-AT-fonipa ;
+                              skos:prefLabel "poːliːtɪʃən bətsɪʁkə ʊnt ʃtatuːtaːɐʃtɛːtə øːstəʁaɪçs"@de-AT-fonipa ;
+                              ontolex:phoneticRep "poːliːtɪʃən bətsɪʁkə ʊnt ʃtatuːtaːɐʃtɛːtə øːstəʁaɪçs"@de-AT-fonipa .
   
 
   emergelModules:ATDistrictGKZdistrictCodeList a emergelModules:Country;
@@ -123,6 +127,8 @@ CONSTRUCT {
                   skos:prefLabel ?hrLangLabel ;
                   skos:prefLabel ?slLangLabel ;
                   skos:prefLabel ?furLangLabel ;
+                  skos:prefLabel ?defonipaLangLabel ;
+                  ontolex:phoneticRep ?defonipaLangLabel ;
                   skos:altLabel ?dealtLangLabel ;
                   skos:note ?noteenLangLabel ;
                   skos:note ?notedeLangLabel ;
