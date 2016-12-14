@@ -17,7 +17,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
 WHEN not matches(?rowId,"") DO
-    MATCH [?prefstyle,?altstyle,?regionCode,?HASCCode,?region,?ISOCode,?destatisCode,?dealtlabel,?gswlabel,?enlabel,?enaltlabel,?barlabel,?dalabel,?dsblabel,?frlabel,?frrlabel,?hsblabel,?kshlabel,?ndslabel,?pfllabel,?pllabel,?stqlabel,?yilabel,?nuts1,?nuts2,?FIPSCode,?cslabel,?csb,?areaKM,?areaMI,?capital,?capitalCode,?landborder,?maritimeborder] IN horizontal 
+    MATCH [?prefstyle,?altstyle,?regionCode,?HASCCode,?region,?ISOCode,?destatisCode,?dealtlabel,?gswlabel,?enlabel,?enaltlabel,?barlabel,?dalabel,?dsblabel,?frlabel,?frrlabel,?hsblabel,?kshlabel,?ndslabel,?pfllabel,?pllabel,?stqlabel,?yilabel,?nuts1,?nuts2,?FIPSCode,?cslabel,?csb,?areaKM,?areaMI,?capital,?capitalCode,?landborder,?maritimeborder,?ipadelabel] IN horizontal 
     
   LET ?regionResource = resource(concat("DE_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("DE_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -70,6 +70,7 @@ WHEN not matches(?rowId,"") DO
   LET ?pflLangLabel = setLangTag(?pfllabel, "pfl")
   LET ?stqLangLabel = setLangTag(?stqlabel, "stq")
   LET ?yiLangLabel = setLangTag(?yilabel, "yi")
+  LET ?ipadeLangLabel = setLangTag(?ipadelabel, "de-DE-fonipa")
 
 LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
 LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
@@ -217,6 +218,8 @@ CONSTRUCT {
                   skos:prefLabel ?pflLangLabel ;
                   skos:prefLabel ?stqLangLabel ;
                   skos:prefLabel ?yiLangLabel ;
+                  skos:prefLabel ?ipadeLangLabel ;
+                  ontolex:phoneticRep ?ipadeLangLabel ;
                   emergel:prefStyle ?prefStyle ;
                   emergel:altStyle ?altStyle ;
                   skos:inScheme emergelModules:DEStateList;
