@@ -17,7 +17,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-MATCH [?PCCode,?municipality,?ptaltlabel,?enlabel,?eslabel,?mwllabel,?mwlaltlabel,?nuts2,?nuts3,?lau1,?lau2,?INEPTmunicipalityCode,?HASCCode,?ISOdistrictCode,?noteen,?notept,?notemwl,?notees] IN horizontal 
+MATCH [?PCCode,?municipality,?ipaptlabel,?ipaptaltlabel,?ptaltlabel,?enlabel,?eslabel,?mwllabel,?mwlaltlabel,?nuts2,?nuts3,?lau1,?lau2,?INEPTmunicipalityCode,?HASCCode,?ISOdistrictCode,?noteen,?notept,?notemwl,?notees] IN horizontal 
     
   LET ?municipalityResource = resource(concat("PT_DIVISION_LEVEL_2_",replace(?INEPTmunicipalityCode,"-","_")),emergelModules)
   LET ?INEPTmunicipalityCodeResource = resource(concat("PT_DIVISION_LEVEL_2_INEPT_CODE_",replace(?INEPTmunicipalityCode,"-","_")),emergelModules)
@@ -47,6 +47,12 @@ MATCH [?PCCode,?municipality,?ptaltlabel,?enlabel,?eslabel,?mwllabel,?mwlaltlabe
   LET ?lau1Res = resource(?lau1, lau1)
 
 {
+WHEN NOT MATCHES (?ipaptlabel,"") DO
+LET ?ipaptLangLabel = setLangTag(?ipaptlabel, "pt-PT-fonipa")
+;       
+WHEN NOT MATCHES (?ipaptaltlabel,"") DO
+LET ?ipaptaltLangLabel = setLangTag(?ipaptaltlabel, "pt-PT-fonipa")
+;
 WHEN not matches(?mwllabel,"") DO
 LET ?mwlLangLabel = setLangTag(?mwllabel, "mwl")
 ;
@@ -200,4 +206,14 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?municipalityResource skos:altLabel ?mwlaltLangLabel .
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:prefLabel ?ipaptLangLabel ;
+                   ontolex:phoneticRep ?ipaptLangLabel .
+}
+
+CONSTRUCT {
+  ?municipalityResource skos:altLabel ?ipaptaltLangLabel ;
+                   ontolex:phoneticRep ?ipaptaltLangLabel .
 }
