@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-MATCH [?district,?dealtlabel,?defonipa,?ISOLandCode,?AKZCode,?GKZCode,?nuts2,?nuts3,?hasc,?noteen,?notede,?notebar,?barlabel,?baraltlabel,?enlabel,?hulabel,?hrlabel,?sllabel,?gswlabel,?gswaltlabel,?rmnlabel,?furlabel] IN horizontal 
+MATCH [?district,?dealtlabel,?defonipalabel,?ISOLandCode,?AKZCode,?GKZCode,?nuts2,?nuts3,?hasc,?noteen,?notede,?notebar,?barlabel,?baraltlabel,?enlabel,?hulabel,?hrlabel,?sllabel,?gswlabel,?gswaltlabel,?rmnlabel,?furlabel] IN horizontal 
     
   LET ?districtResource = resource(concat("AT_DIVISION_LEVEL_2_",replace(?GKZCode,"-","_")),emergelModules)
   LET ?GKZdistrictCodeResource = resource(concat("AT_DIVISION_LEVEL_2_GKZ_CODE_",replace(?GKZCode,"-","_")),emergelModules)
