@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?GUSCode,?HASCCode,?region,?ISOCode,?polishVoivodeshipCode,?nuts1,?nuts2,?altLabel,?csb_label,?cs_label,?de_label,?en_label,?he_label,?lt_label,?sk_label,?ru_label,?rue_label,?uk_label,?yi_label,?FIPSCode,?szl,?sv_label,?da_label,?hy_label] IN horizontal 
+    MATCH [?regionCode,?GUSCode,?HASCCode,?region,?ISOCode,?polishVoivodeshipCode,?nuts1,?nuts2,?altLabel,?csb_label,?cs_label,?de_label,?en_label,?he_label,?lt_label,?sk_label,?ru_label,?rue_label,?uk_label,?yi_label,?FIPSCode,?szl,?sv_label,?da_label,?hy_label,?ipapllabel] IN horizontal 
     
   LET ?regionResource = resource(concat("PL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("PL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -46,7 +46,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ruLangLabel = setLangTag(?ru_label, "ru")
   LET ?rueLangLabel = setLangTag(?rue_label, "rue")
   LET ?yiLangLabel = setLangTag(?yi_label, "yi")
-  LET ?hyLangLabel = setLangTag(?hy_label, "hy")
+  LET ?hyLangLabel = setLangTag(?hy_label, "hy")  
+  LET ?ipaplLangLabel = setLangTag(?ipapllabel, "pl-PL-fonipa")
 
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
@@ -74,6 +75,9 @@ CONSTRUCT {
                               rdfs:label "pɔlnɪʃə voːiːvoːtʃaftɛn"@de-DE-fonipa ;
                               skos:prefLabel "pɔlnɪʃə voːiːvoːtʃaftɛn"@de-DE-fonipa ;
                               ontolex:phoneticRep "pɔlnɪʃə voːiːvoːtʃaftɛn"@de-DE-fonipa ;
+                              rdfs:label "vɔjɛˈvut͡stfa ˈpɔlski"@pl-PL-fonipa ;
+                              skos:prefLabel "vɔjɛˈvut͡stfa ˈpɔlski"@pl-PL-fonipa ;
+                              ontolex:phoneticRep "vɔjɛˈvut͡stfa ˈpɔlski"@pl-PL-fonipa ;
                               rdfs:label "Polnische Woiwodschaften"@de ;
                               skos:prefLabel "Polnische Woiwodschaften"@de ;
                               rdfs:label "Polská vojvodství"@cs ;
@@ -162,6 +166,8 @@ CONSTRUCT {
                   skos:prefLabel ?rueLangLabel ;
                   skos:prefLabel ?yiLangLabel ;
                   skos:prefLabel ?hyLangLabel ;
+                  skos:prefLabel ?ipaplLangLabel ;
+                  ontolex:phoneticRep ?ipaplLangLabel ;
                   skos:inScheme emergelModules:PLRegionList ;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?nuts2Res ;
