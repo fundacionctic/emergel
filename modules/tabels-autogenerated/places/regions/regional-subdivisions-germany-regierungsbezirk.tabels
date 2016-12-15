@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?destatisCode,?regierungsbezirk,?capital,?capitalCode,?regionCode,?ISOCode,?nuts2,?noteen,?en,?bar,?gsw,?ksh,?nl,?pfl] IN horizontal 
+    MATCH [?destatisCode,?regierungsbezirk,?ipade,?capital,?capitalCode,?regionCode,?ISOCode,?nuts2,?noteen,?en,?bar,?gsw,?ksh,?nl,?pfl] IN horizontal 
     
   LET ?regionResource = resource(concat("DE_DIVISION_LEVEL_2_",replace(?destatisCode,"-","_")),emergelModules)
   LET ?regionDestatisCodeResource = resource(concat("DE_DIVISION_LEVEL_2_DESTATIS_CODE_",replace(?destatisCode,"-","_")),emergelModules)
@@ -27,6 +27,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?deLabel = setLangTag(?regierungsbezirk, "de")
   LET ?enLabel = setLangTag(?en, "en")
   LET ?noteLangen = setLangTag(?noteen, "en")
+  LET ?ipadeLangLabel = setLangTag(?ipade, "de-DE-fonipa")
+
   LET ?DestatisPublisher = resource("STANDARDIZATION_ORGANIZATION_Destatis",emergelModules)
   LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
   LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
@@ -98,13 +100,15 @@ CONSTRUCT {
                                    rdfs:label "Liste der NUTS-Regionen 2"@de ;
                                    skos:prefLabel "Liste der NUTS-Regionen 2"@de ;
                                    dct:publisher ?EurostatPublisher .
-
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?regierungsbezirk ;
                   skos:prefLabel ?deLabel ; 
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ipadeLangLabel ;
+                  ontolex:phoneticRep ?ipadeLangLabel ;
                   skos:note ?noteLangen ;
                   skos:inScheme emergelModules:DERegierungsbezirkList;
                   skos:broader ?ISOResource ;
@@ -129,7 +133,6 @@ CONSTRUCT {
                    skos:prefLabel ?capitalCode ;
                    emergel:codeOf ?capitalResource ;
                    skos:inScheme emergelModules:DEPlacesLOCODEList .
-
 
   ?regionDestatisCodeResource a skos:Concept;
                   rdfs:label ?destatisCode ;
