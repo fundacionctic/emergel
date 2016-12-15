@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?IFAMCode,?region,?de,?esalt,?en,?pt,?arn,?gn,?gnalt,?fr,?fralt,?Note,?ptnote,?esnote,?denote,?gnnote,?frnote,?INDECCode,?capital,?area,?pop2001,?pop2010,?pop2014] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?IFAMCode,?region,?ipaesar,?de,?esalt,?en,?pt,?arn,?gn,?gnalt,?fr,?fralt,?Note,?ptnote,?esnote,?denote,?gnnote,?frnote,?INDECCode,?capital,?area,?pop2001,?pop2010,?pop2014] IN horizontal 
     
   LET ?regionResource = resource(concat("AR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -30,6 +30,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?fraltLabel = setLangTag(?fralt, "fr")
   LET ?deLabel = setLangTag(?de, "de")
   LET ?ptLabel = setLangTag(?pt, "pt")
+  LET ?ipaesarLangLabel = setLangTag(?ipaesas, "es-AR-fonipa")
+  LET ?ipaes419LangLabel = setLangTag(?ipaesas, "es-419-fonipa")
 
   LET ?NoteLabel = setLangTag(?Note,"en")
   LET ?esNoteLabel = setLangTag(?esnote,"es")
@@ -134,6 +136,9 @@ CONSTRUCT {
                   skos:prefLabel ?frLabel ;
                   skos:altLabel ?fraltLabel ;
                   skos:prefLabel ?deLabel ;
+                  skos:prefLabel ?ipaesarLangLabel ;
+                  ontolex:phoneticRep ?ipaesarLangLabel ;
+                  ontolex:phoneticRep ?ipaes419LangLabel ;
                   skos:note ?NoteLabel ;
                   skos:note ?esNoteLabel ;
                   skos:note ?gnNoteLabel ;
