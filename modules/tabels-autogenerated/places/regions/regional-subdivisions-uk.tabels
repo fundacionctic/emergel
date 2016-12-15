@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?GSSCode,?chapmanRegioncode,?nuts1,?ISOCode,?region,?MARCCode,?FIFACode,?cylabel,?scolabel,?frlabel,?galabel,?gdlabel,?gvlabel,?kwlabel,?dalabel,?delabel,?folabel,?frrlabel,?fylabel,?stqlabel,?nllabel,?nolabel,?ndslabel,?nrmlabel,?pcdlabel,?brlabel,?noteen] IN horizontal 
+    MATCH [?regionCode,?GSSCode,?chapmanRegioncode,?nuts1,?ISOCode,?region,?ipaenuklabel,?ipaenuslabel,?MARCCode,?FIFACode,?cylabel,?scolabel,?frlabel,?galabel,?gdlabel,?gvlabel,?kwlabel,?dalabel,?delabel,?folabel,?frrlabel,?fylabel,?stqlabel,?nllabel,?nolabel,?ndslabel,?nrmlabel,?pcdlabel,?brlabel,?noteen] IN horizontal 
     
   LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("GB_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -59,6 +59,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nrmLabel = setLangTag(?nrmlabel, "nrm")
   LET ?pcdLabel = setLangTag(?pcdlabel, "pcd")
   LET ?brLabel = setLangTag(?brlabel, "br")
+  LET ?ipaenusLangLabel = setLangTag(?ipaenuklabel, "en-GB-fonipa")
+  LET ?ipaenukLangLabel = setLangTag(?ipaenuslabel, "en-US-fonipa")
 
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
@@ -77,19 +79,33 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 CONSTRUCT {
   
   emergelModules:GBRegionList a emergelModules:Country;
+                              rdfs:label "Countries and Provinces of the United Kingdom" ;
+                              skos:prefLabel "Countries and Provinces of the United Kingdom" ;
                               rdfs:label "Countries and Provinces of the United Kingdom"@en ;
-                              skos:prefLabel "Countries and Provinces of the United Kingdom"@en .
+                              skos:prefLabel "Countries and Provinces of the United Kingdom"@en ;
+                              rdfs:label "Pays et provinces du Royaume Uni"@fr ;
+                              skos:prefLabel "Pays et provinces du Royaume Uni"@fr ;
+                              rdfs:label "ˈkʌntriz ænd ˈprɑvənsəz ʌv ðə juˈnaɪtəd ˈkɪŋdəm"@en-US-fonipa ;
+                              skos:prefLabel "ˈkʌntriz ænd ˈprɑvənsəz ʌv ðə juˈnaɪtəd ˈkɪŋdəm"@en-US-fonipa ;
+                              rdfs:label "ˈkʌntriz ænd ˈprɒvɪnsɪz ɒv ðə jʊˈnaɪtɪd ˈkɪŋdəm"@en-UK-fonipa ;
+                              skos:prefLabel "ˈkʌntriz ænd ˈprɒvɪnsɪz ɒv ðə jʊˈnaɪtɪd ˈkɪŋdəm"@en-UK-fonipa .
   
   emergelModules:GBRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the countries and provinces of the United Kingdom" ;
+                                   skos:prefLabel "ISO codes for the countries and provinces of the United Kingdom" ;
                                    rdfs:label "ISO codes for the countries and provinces of the United Kingdom"@en ;
                                    skos:prefLabel "ISO codes for the countries and provinces of the United Kingdom"@en ;
                                    dct:publisher ?ISOPublisher .
 
   emergelModules:GBRegionGSSCodeList a emergelModules:Country;
+                                   rdfs:label "GSS codes for the countries and provinces of the United Kingdom" ;
+                                   skos:prefLabel "GSS codes for the countries and provinces of the United Kingdom" ;
                                    rdfs:label "GSS codes for the countries and provinces of the United Kingdom"@en ;
                                    skos:prefLabel "GSS codes for the countries and provinces of the United Kingdom"@en .
 
   emergelModules:GBRegionChapmanCodeList a emergelModules:Country;
+                                   rdfs:label "Chapman codes for the countries and provinces of the United Kingdom" ;
+                                   skos:prefLabel "Chapman codes for the countries and provinces of the United Kingdom" ;
                                    rdfs:label "Chapman codes for the countries and provinces of the United Kingdom"@en ;
                                    skos:prefLabel "Chapman codes for the countries and provinces of the United Kingdom"@en .
 
@@ -138,6 +154,10 @@ CONSTRUCT {
                   skos:prefLabel ?nrmLabel ;
                   skos:prefLabel ?scoLabel ;
                   skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ipaenukLangLabel ;
+                  ontolex:phoneticRep ?ipaenukLangLabel ;
+                  skos:prefLabel ?ipaenusLangLabel ;
+                  ontolex:phoneticRep ?ipaenusLangLabel ;
                   skos:inScheme emergelModules:GBRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionMARCCodeResource ;
