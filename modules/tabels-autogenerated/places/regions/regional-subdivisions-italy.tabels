@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?HASCCode,?region,?ISOCode,?ca,?de,?fr,?frp,?fur,?lij,?lmo,?nap,?oc,?pms,?sc,?scn,?sq,?vec,?FIPSCode,?nuts1,?nuts2,?en,?sl,?hr,?sh,?sr,?mt,?mtalt,?roatara,?ISTATCode] IN horizontal 
+    MATCH [?regionCode,?HASCCode,?region,?ipait,?ipalij,?ipalmo,?ipasc,?ISOCode,?ca,?de,?fr,?frp,?fur,?lij,?lmo,?nap,?oc,?pms,?sc,?scn,?sq,?vec,?FIPSCode,?nuts1,?nuts2,?en,?sl,?hr,?sh,?sr,?mt,?mtalt,?roatara,?ISTATCode] IN horizontal 
     
   LET ?regionResource = resource(concat("IT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -65,12 +65,24 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?scnLangLabel = setLangTag(?scn, "scn")
   LET ?sqLangLabel = setLangTag(?sq, "sq")
   LET ?vecLangLabel = setLangTag(?vec, "vec")
+  LET ?ipaitLangLabel = setLangTag(?ipait, "it-IT-fonipa")
 
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?ISTATPublisher = resource("STANDARDIZATION_ORGANIZATION_ISTAT",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
+
+  {
+    WHEN not matches(?ipalij,"") DO
+    LET ?ipalijLangLabel = setLangTag(?ipalij, "lij-IT-fonipa")
+    ;
+    WHEN not matches(?ipalmo,"") DO
+    LET ?ipalmoLangLabel = setLangTag(?ipalmo, "lmo-IT-fonipa")
+    ;
+    WHEN not matches(?ipasc,"") DO
+    LET ?ipascLangLabel = setLangTag(?ipasc, "sc-IT-fonipa")
+}
 
 CONSTRUCT {
   
@@ -265,6 +277,8 @@ CONSTRUCT {
                   skos:prefLabel ?mtLangLabel ;
                   skos:prefLabel ?vecLangLabel ;
                   skos:altLabel ?mtaltLangLabel ;
+                  skos:prefLabel ?ipaitLangLabel ;
+                  ontolex:phoneticRep ?ipaitLangLabel ;
                   skos:inScheme emergelModules:ITRegionList;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionFIPSCodeResource ;
@@ -325,4 +339,19 @@ CONSTRUCT {
   ?nuts1Res a skos:Concept;
            skos:inScheme emergelModules:NUTS1CodeList ;
            skos:narrower ?nuts2Res .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?ipalijLangLabel ;
+                    ontolex:phoneticRep ?ipacactLangLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?ipalmoLangLabel ;
+                    ontolex:phoneticRep ?ipacactLangLabel .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?ipascLangLabel ;
+                    ontolex:phoneticRep ?ipacactLangLabel .
 }
