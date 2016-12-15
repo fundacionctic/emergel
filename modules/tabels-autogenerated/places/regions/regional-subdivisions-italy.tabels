@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?HASCCode,?region,?ipait,?ipalij,?ipalmo,?ipasc,?ISOCode,?ca,?de,?fr,?frp,?fur,?lij,?lmo,?nap,?oc,?pms,?sc,?scn,?sq,?vec,?FIPSCode,?nuts1,?nuts2,?en,?sl,?hr,?sh,?sr,?mt,?mtalt,?roatara,?ISTATCode] IN horizontal 
+    MATCH [?regionCode,?HASCCode,?region,?ipait,?ipaitalt,?ipalij,?ipalmo,?ipasc,?ISOCode,?ca,?de,?fr,?frp,?fur,?lij,?lmo,?nap,?oc,?pms,?sc,?scn,?sq,?vec,?FIPSCode,?nuts1,?nuts2,?en,?sl,?hr,?sh,?sr,?mt,?mtalt,?roatara,?ISTATCode] IN horizontal 
     
   LET ?regionResource = resource(concat("IT_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("IT_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -74,6 +74,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
 
   {
+    WHEN not matches(?ipaitalt,"") DO
+    LET ?ipaitaltLangLabel = setLangTag(?ipaitalt, "it-IT-fonipa")
+    ;
     WHEN not matches(?ipalij,"") DO
     LET ?ipalijLangLabel = setLangTag(?ipalij, "lij-IT-fonipa")
     ;
@@ -339,6 +342,11 @@ CONSTRUCT {
   ?nuts1Res a skos:Concept;
            skos:inScheme emergelModules:NUTS1CodeList ;
            skos:narrower ?nuts2Res .
+}
+
+CONSTRUCT {
+  ?regionResource skos:altLabel ?ipaitaltLangLabel ;
+                    ontolex:phoneticRep ?ipaitaltLangLabel .
 }
 
 CONSTRUCT {
