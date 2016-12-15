@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-MATCH [?ISOCode,?regionCode,?FIPSCode,?region,?ipaenau,?ennote,?MARCCode,?ABBRCode,?HASCCode,?area] IN horizontal 
+MATCH [?ISOCode,?regionCode,?FIPSCode,?region,?ipaengb,?ennote,?MARCCode,?ABBRCode,?HASCCode,?area] IN horizontal 
     
   LET ?regionResource = resource(concat("AU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("AU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -30,7 +30,7 @@ MATCH [?ISOCode,?regionCode,?FIPSCode,?region,?ipaenau,?ennote,?MARCCode,?ABBRCo
         LET ?ISOResource = resource(?ISOCode,euCountry)
 
   LET ?enLabel = setLangTag(?region, "en")
-  LET ?ipaenauLabel = setLangTag(?ipaenau, "en-AU-fonipa")
+  LET ?ipaengbLabel = setLangTag(?ipaengb, "en-GB-fonipa")
     
 
 CONSTRUCT {
@@ -38,9 +38,9 @@ CONSTRUCT {
   emergelModules:AURegionList a emergelModules:Country;
                               rdfs:label "States and territories of Australia" ;
                               skos:prefLabel "States and territories of Australia" ;
-                              rdfs:label "steɪts ænd ˈtɛrɪtəriz ɒv ɒˈstreɪliːə"@en-AU-fonipa ;
-                              skos:prefLabel "steɪts ænd ˈtɛrɪtəriz ɒv ɒˈstreɪliːə"@en-AU-fonipa ;
-                              ontolex:prefLabel "steɪts ænd ˈtɛrɪtəriz ɒv ɒˈstreɪliːə"@en-AU-fonipa ;
+                              rdfs:label "steɪts ænd ˈtɛrɪtəriz ɒv ɒˈstreɪliːə"@en-GB-fonipa ;
+                              skos:prefLabel "steɪts ænd ˈtɛrɪtəriz ɒv ɒˈstreɪliːə"@en-GB-fonipa ;
+                              ontolex:prefLabel "steɪts ænd ˈtɛrɪtəriz ɒv ɒˈstreɪliːə"@en-GB-fonipa ;
                               rdfs:label "States and territories of Australia"@en ;
                               skos:prefLabel "States and territories of Australia"@en .
   
@@ -83,8 +83,8 @@ CONSTRUCT {
                   rdfs:label ?region ;
                   skos:prefLabel ?region ;
                   skos:prefLabel ?enLabel ;
-                  skos:prefLabel ?ipaenauLabel ;
-                  ontolex:phoneticRep ?ipaenauLabel ;
+                  skos:prefLabel ?ipaengbLabel ;
+                  ontolex:phoneticRep ?ipaengbLabel ;
                   skos:inScheme emergelModules:AURegionList ;
                   emergel:hasCode ?regionCodeResource ;
                   emergel:hasCode ?regionABBRCodeResource ;
