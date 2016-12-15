@@ -16,7 +16,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?departmentCode,?HASCCode,?codeINSEE,?INSEECode,?region,?regionCode,?ISOCode,?nuts1,?nuts2,?nuts3,?brlabel,?calabel,?colabel,?delabel,?eulabel,?frplabel,?gswlabel,?nllabel,?oclabel,?mglabel,?swblabel,?rcflabel,?enlabel,?pcdlabel] IN horizontal 
+    MATCH [?departmentCode,?HASCCode,?codeINSEE,?INSEECode,?region,?ipafrlabel,?regionCode,?ISOCode,?nuts1,?nuts2,?nuts3,?brlabel,?calabel,?colabel,?delabel,?eulabel,?frplabel,?gswlabel,?nllabel,?oclabel,?mglabel,?swblabel,?rcflabel,?enlabel,?pcdlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("FR_DIVISION_LEVEL_2_",replace(?departmentCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("FR_DIVISION_LEVEL_2_ISO_CODE_",replace(?departmentCode,"-","_")),emergelModules)
@@ -37,7 +37,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?frpLangLabel = setLangTag(?frplabel, "frp")
     LET ?nlLangLabel = setLangTag(?nllabel, "nl")
     LET ?ocLangLabel = setLangTag(?oclabel, "oc")
-    LET ?pcdLangLabel = setLangTag(?pcdlabel, "pcd")
+    LET ?pcdLangLabel = setLangTag(?pcdlabel, "pcd")    
+    LET ?ipafrLangLabel = setLangTag(?ipafrlabel, "fr-FR-fonipa")
 
     LET ?nut2Res = resource(?nuts2, nuts)
     LET ?nut3Res = resource(?nuts3, nuts)
@@ -92,7 +93,10 @@ CONSTRUCT {
                               rdfs:label "Französische Départements"@gsw ;
                               skos:prefLabel "Französische Départements"@gsw ;
                               rdfs:label "Départémints del républike franchoèse"@pcd ;
-                              skos:prefLabel "Départémints del républike franchoèse"@pcd .
+                              skos:prefLabel "Départémints del républike franchoèse"@pcd ;
+                              rdfs:label "depaʁtəmɑ̃ fʁɑ̃sɛ"@fr-FR-fonipa ;
+                              skos:prefLabel "depaʁtəmɑ̃ fʁɑ̃sɛ"@fr-FR-fonipa ;
+                              ontolex:phoneticRep "depaʁtəmɑ̃ fʁɑ̃sɛ"@fr-FR-fonipa .
   
   emergelModules:FRDepartmentISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the departments of France" ;
@@ -223,6 +227,8 @@ CONSTRUCT {
                   skos:prefLabel ?nlLangLabel ;
                   skos:prefLabel ?ocLangLabel ;
                   skos:prefLabel ?pcdLangLabel ;
+                  skos:prefLabel ?ipafrLangLabel ;
+                  ontolex:phoneticRep ?ipafrLangLabel ;
                   skos:inScheme emergelModules:FRDepartmentList;
                   emergel:hasCode ?regionCodeResource ;
                   skos:notation ?regionCode ;
