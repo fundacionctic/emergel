@@ -1,5 +1,5 @@
-PREFIX project: <http://idi.fundacionctic.org/tabels/project/ipaenCountryLabels/>
-PREFIX my: <http://idi.fundacionctic.org/tabels/project/ipaenCountryLabels/resource/>
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/multiipaCountryLabels/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/multiipaCountryLabels/resource/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?enlabel,?ipaengb,?ipaenus,?ipaengbalt,?ipaenusalt,?iso2,?ISOCode,?isonum,?isosub] IN horizontal 
+    MATCH [?enlabel,?ipaengb,?ipaenus,?ipaengbalt,?ipaenusalt,?ipapt,?ipaca,?iso2,?ISOCode,?isonum,?isosub] IN horizontal 
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
    LET ?ipaengbLangLabel = setLangTag(?ipaengb, "en-GB-fonipa")
@@ -24,6 +24,12 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     ;
   WHEN not matches(?ipaenusalt,"") DO
    LET ?ipaenusaltLangLabel = setLangTag(?ipaenusalt, "en-US-fonipa")
+    ;
+  WHEN not matches(?ipapt,"") DO
+   LET ?ipaptLangLabel = setLangTag(?ipapt, "pt-fonipa")
+    ;
+  WHEN not matches(?ipaca,"") DO
+   LET ?ipacaLangLabel = setLangTag(?ipaca, "ca-fonipa")
 }
 
 CONSTRUCT {
@@ -40,4 +46,14 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?ISOResource skos:altLabel ?ipaenusaltLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?ISOResource skos:prefLabel ?ipaptLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?ISOResource skos:prefLabel ?ipacaLangLabel .
 }
