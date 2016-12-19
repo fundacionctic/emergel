@@ -12,7 +12,7 @@ PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?enlabel,?ipaengb,?ipaenus,?ipaengbalt,?ipaenusalt,?ipapt,?ipaca,?iso2,?ISOCode,?isonum,?isosub] IN horizontal 
+    MATCH [?enlabel,?ipaengb,?ipaenus,?ipaengbalt,?ipaenusalt,?ipapt,?ipaca,?ipait,?iso2,?ISOCode,?isonum,?isosub] IN horizontal 
     
   LET ?ISOResource = resource(?ISOCode,euCountry)
    LET ?ipaengbLangLabel = setLangTag(?ipaengb, "en-GB-fonipa")
@@ -30,6 +30,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     ;
   WHEN not matches(?ipaca,"") DO
    LET ?ipacaLangLabel = setLangTag(?ipaca, "ca-fonipa")
+    ;
+  WHEN not matches(?ipait,"") DO
+   LET ?ipaitLangLabel = setLangTag(?ipait, "it-IT-fonipa")
 }
 
 CONSTRUCT {
@@ -56,4 +59,9 @@ CONSTRUCT {
 CONSTRUCT {
   
   ?ISOResource skos:prefLabel ?ipacaLangLabel .
+}
+
+CONSTRUCT {
+  
+  ?ISOResource skos:prefLabel ?ipaitLangLabel .
 }
