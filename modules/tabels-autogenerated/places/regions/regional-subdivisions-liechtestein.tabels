@@ -77,7 +77,7 @@ CONSTRUCT {
                                    skos:prefLabel "Liste der AFS-Codes (Amt für Statistik) für Gemeinden Liechtensteins"@de ;
                                    dct:publisher ?AFSPublisher .
 
-  emergelModules:LIMunicipalityAFSCodeList a emergelModules:Country;
+  emergelModules:LIMunicipalityHASCCodeList a emergelModules:Country;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the communes of Liechtestein"@en ;
                                    skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the communes of Liechtestein"@en ;
                                    rdfs:label "Codes HASC (Hierarchical administrative subdivision codes) des communes de Liechtestein"@fr ;
@@ -102,6 +102,7 @@ CONSTRUCT {
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
                                    dct:publisher ?EurostatPublisher .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
