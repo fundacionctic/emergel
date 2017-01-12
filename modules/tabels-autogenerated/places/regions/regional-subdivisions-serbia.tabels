@@ -53,7 +53,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
   LET ?nuts1Res = resource(?nuts1, nuts)
 
-  { WHEN not matches(?skaltlabel,"") DO
+  {
+  WHEN not matches(?ipasrlabel, "") DO
+  LET ?ipasrLangLabel = setLangTag(?ipasrlabel, "sr-SR-fonipa")
+  ;
+  WHEN not matches(?skaltlabel,"") DO
     LET ?skaltLangLabel = setLangTag(?skaltlabel, "sk")
   ;
   WHEN not matches(?ruelabel,"") DO
@@ -259,4 +263,11 @@ CONSTRUCT {
                   skos:prefLabel ?RZSCode ; 
                   skos:inScheme emergelModules:RSDistrictRZSCodeList;
                   emergel:codeOf ?regionResource .
+}
+
+
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?ipasrLangLabel ;
+                  ontolex:phoneticRep ?ipasrLangLabel .
 }
