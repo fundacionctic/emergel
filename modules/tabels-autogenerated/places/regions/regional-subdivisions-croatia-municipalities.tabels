@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionCode,?province,?enlabel,?srlabel,?bslabel,?srlatlabel,?bscyrllabel,?shlabel,?kjvlabel,?ipahrlabel,?HASCCode,?LAU2Code,?nuts3,?LOCode,?cslabel,?delabel,?dlmlabel,?hulabel,?veclabel,?ruelabel,?ruolabel,?sklabel,?uklabel,?xillabel,?noteen,?notehr,?tp,?pop2011,?pop2001,?areakm2,?capital] IN horizontal 
+    MATCH [?ISOCode,?regionCode,?province,?enlabel,?srlabel,?bslabel,?srlatlabel,?bscyrllabel,?shlabel,?kjvlabel,?ipahrlabel,?ipashlabel,?HASCCode,?LAU2Code,?nuts3,?LOCode,?cslabel,?delabel,?dlmlabel,?hulabel,?veclabel,?ruelabel,?ruolabel,?sklabel,?uklabel,?xillabel,?noteen,?notehr,?tp,?pop2011,?pop2001,?areakm2,?capital] IN horizontal 
     
   LET ?provinceResource = resource(concat("HR_DIVISION_LEVEL_2_",replace(?LAU2Code,"-","_")),emergelModules)
   LET ?provinceHASCCodeResource = resource(concat("HR_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
@@ -31,6 +31,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
 
 {
+WHEN not matches(?ipashlabel, "") DO
+LET ?ipashLangLabel = setLangTag(?ipashlabel, "sh-HR-fonipa")
+;
 WHEN not matches(?ipahrlabel, "") DO
 LET ?ipahrLangLabel = setLangTag(?ipahrlabel, "hr-HR-fonipa")
 ;
@@ -239,4 +242,9 @@ CONSTRUCT{
 CONSTRUCT{
   ?provinceResource skos:prefLabel ?ipahrLangLabel ;
                   ontolex:phoneticRep ?ipahrLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?ipashLangLabel ;
+                  ontolex:phoneticRep ?ipashLangLabel .
 }
