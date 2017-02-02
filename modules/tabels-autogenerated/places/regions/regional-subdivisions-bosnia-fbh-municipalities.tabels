@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?AZSCode,?region,?bscyrl,?hr,?sralt,?sr,?sh,?mk,?sl,?regionSupCode,?ISOCode,?en,?LOCode,?HASCCode,?areakm2,?pop2013] IN horizontal 
+    MATCH [?AZSCode,?region,?bscyrl,?hr,?sralt,?sr,?sh,?mk,?sl,?regionSupCode,?ISOCode,?en,?LOCode,?HASCCode,?areakm2,?pop2013,?ipabslabel,?ipashlabel,?ipasrlabel] IN horizontal 
     
   LET ?regionResource = resource(concat("BA_DIVISION_LEVEL_3_",replace(?AZSCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("BA_DIVISION_LEVEL_3_ISO_CODE_",replace(?AZSCode,"-","_")),emergelModules)
@@ -36,6 +36,15 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?AZSPublisher = resource("STANDARDIZATION_ORGANIZATION_AZS",emergelModules)
     
 {
+WHEN not matches(?ipabslabel, "") DO
+LET ?ipabsLangLabel = setLangTag(?ipabslabel, "bs-BA-fonipa")
+;
+WHEN not matches(?ipasrlabel, "") DO
+LET ?ipasrLangLabel = setLangTag(?ipasrlabel, "sr-BA-fonipa")
+;
+WHEN not matches(?ipashlabel, "") DO
+LET ?ipashLangLabel = setLangTag(?ipashlabel, "sh-BA-fonipa")
+;
 WHEN not matches(?LOCode,"") DO
 LET ?regionLOCodeResource = resource(concat("BA_PLACE_LOCODE_",replace(?LOCode," ","_")),emergelModules)
 ;
@@ -242,4 +251,19 @@ CONSTRUCT {
                   emergel:codeOf ?regionResource .
 
 ?regionResource emergel:hasCode ?regionHASCCodeResource .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?ipashLangLabel ;
+                  ontolex:phoneticRep ?ipashLangLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?ipasrLangLabel ;
+                  ontolex:phoneticRep ?ipasrLangLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?ipabsLangLabel ;
+                  ontolex:phoneticRep ?ipabsLangLabel .
 }
