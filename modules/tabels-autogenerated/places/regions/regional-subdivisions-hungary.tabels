@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?HASCCode,?FIPSCode,?KSHCode,?LOCode,?region,?ISOCode,?ennote,?denote,?hunote,?sknote,?uknote,?hrnote,?shnote,?srnote,?ronote,?nuts1,?nuts2,?nuts3,?en,?de,?hr,?sh,?sk,?sl,?sr,?ro,?uk,?rmy,?huhung,?hy] IN horizontal 
+    MATCH [?regionCode,?HASCCode,?FIPSCode,?KSHCode,?LOCode,?region,?ISOCode,?ennote,?denote,?hunote,?sknote,?uknote,?hrnote,?shnote,?srnote,?ronote,?nuts1,?nuts2,?nuts3,?en,?de,?hr,?sh,?sk,?sl,?sr,?ro,?uk,?rmy,?huhung,?hy,?ipahulabel] IN horizontal 
     
   LET ?regionResource = resource(concat("HU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("HU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -56,6 +56,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?EurostatPublisher = resource("STANDARDIZATION_ORGANIZATION_Eurostat",emergelModules)
 
 {
+WHEN not matches(?ipahulabel, "") DO
+LET ?ipahuLangLabel = setLangTag(?ipahulabel, "hu-HU-fonipa")
+;
 WHEN not matches(?rmy,"") DO
 LET ?rmyLabel = setLangTag(?rmy, "rmy")  
 ;
@@ -270,4 +273,9 @@ CONSTRUCT {
                   emergel:codeOf ?regionResource .
 
 ?regionResource emergel:hasCode ?regionLOCodeResource .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?ipahuLangLabel ;
+                  ontolex:phoneticRep ?ipahuLangLabel .
 }
