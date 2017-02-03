@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?PCCode,?HASCCode,?region,?note_en,?ISOCode,?bglabel,?delabel,?hulabel,?srlabel,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?uklabel,?rmylabel,?kalabel,?roaltlabel] IN horizontal 
+    MATCH [?regionCode,?PCCode,?HASCCode,?region,?note_en,?ISOCode,?bglabel,?delabel,?hulabel,?srlabel,?enlabel,?nuts1,?nuts2,?nuts3,?FIPSCode,?uklabel,?rmylabel,?kalabel,?roaltlabel,?iparolabel] IN horizontal 
     
   LET ?regionResource = resource(concat("RO_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("RO_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -36,6 +36,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ukLangLabel = setLangTag(?uklabel, "uk")
   LET ?kaLangLabel = setLangTag(?kalabel, "ka")
   LET ?roaltLangLabel = setLangTag(?roaltlabel, "ro")
+  LET ?iparoLangLabel = setLangTag(?iparolabel, "ro-RO-fonipa")
   LET ?note_enLang = setLangTag(?note_en, "en")
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
@@ -45,6 +46,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
 {
+  WHEN not matches(?ipahulabel, "") DO
+  LET ?ipahuLangLabel = setLangTag(?ipahulabel, "hu-RO-fonipa")
+ ;
   WHEN not matches (?delabel, "") DO
   LET ?deLangLabel = setLangTag(?delabel, "de")
  ;   
@@ -123,6 +127,7 @@ CONSTRUCT {
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en ;
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
@@ -133,6 +138,8 @@ CONSTRUCT {
                   skos:prefLabel ?ukLangLabel ;
                   skos:prefLabel ?kaLangLabel ;
                   skos:altLabel ?roaltLangLabel ;
+                  skos:prefLabel ?iparoLangLabel ;
+                  ontolex:phoneticRep ?iparoLangLabel ;
                   skos:note ?note_enLang ;
                   skos:prefLabel ?huLangLabel ;
                   skos:prefLabel ?srLangLabel ;
@@ -198,4 +205,9 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource skos:prefLabel ?rmyLangLabel .
+}
+
+CONSTRUCT{
+  ?provinceResource skos:prefLabel ?ipahuLangLabel ;
+                  ontolex:phoneticRep ?ipahuLangLabel .
 }
