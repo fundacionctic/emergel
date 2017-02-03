@@ -48,6 +48,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?huNoteLangLabel = setLangTag(?hunote, "hu")
   LET ?mkNoteLangLabel = setLangTag(?mknote, "mk")
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?RZSPublisher = resource("STANDARDIZATION_ORGANIZATION_RZS",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
 
@@ -154,7 +155,7 @@ CONSTRUCT {
                                    skos:prefLabel "Kódy RZS (Republika Srbija Republički zavod za statistiku) - Obvody Srbska"@sk ;
                                    rdfs:label "RZS (Republika Srbija Republički zavod za statistiku) - Rrethet e Serbisë"@sq ;
                                    skos:prefLabel "RZS (Republika Srbija Republički zavod za statistiku) - Rrethet e Serbisë"@sq ;
-                                   dct:publisher ?ISOPublisher .
+                                   dct:publisher ?RZSPublisher .
 
   emergelModules:RSDistrictHASCCodeList a emergelModules:Country;
                                    rdfs:label "Hierarchical administrative subdivision codes (HASC) for the districts of Serbia" ;
