@@ -1,0 +1,192 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/TJregions/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/TJregions/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX provo: <http://www.w3.org/ns/prov#>
+
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+  WHEN not matches(?rowId,"") DO
+    MATCH [?ISOCode, ?regionCode, ?HASCCode, ?FIPSCode, ?enlabel, ?enaltlabel, ?rulabel, ?arlabel, ?falabel, ?falatlabel, ?prslabel, ?urlabel, ?region, ?tglatlabel, ?uzlabel, ?uzlatlabel, ?zhlabel, ?kaalabel, ?kylabel, ?pop2012, ?pop2000, ?areasqkm, ?areasqmi, ?capital, ?capitalCode] IN horizontal 
+      
+    LET ?regionResource = resource(concat("TJ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?regionCodeResource = resource(concat("TJ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+    LET ?FIPSCodeResource = resource(concat("TJ_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+    LET ?HASCCodeResource = resource(concat("TJ_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource("TJK",euCountry)
+    
+    LET ?tgLabel = setLangTag(?region, "tg")
+    LET ?ruLangLabel = setLangTag(?rulabel, "ru")
+    LET ?enLangLabel = setLangTag(?enlabel, "en")
+    LET ?zhLangLabel = setLangTag(?zhlabel, "zh")
+    LET ?uzLangLabel = setLangTag(?uzlabel, "uz")
+    LET ?uzlatLangLabel = setLangTag(?uzlatlabel, "uz-Latn")
+    LET ?tglatLangLabel = setLangTag(?tglatlabel, "tg-Latn")
+    LET ?faLangLabel = setLangTag(?falabel, "fa")
+    LET ?urLangLabel = setLangTag(?urlabel, "ur")
+    LET ?arLangLabel = setLangTag(?arlabel, "ar")
+    LET ?prsLangLabel = setLangTag(?prslabel, "prs")
+
+   
+  {
+    WHEN not matches(?enaltlabel,"") DO
+    LET ?enaltLabel = setLangTag(?enaltlabel, "en")
+    ;  
+    WHEN not matches(?falatlabel,"") DO
+    LET ?falatLabel = setLangTag(?falatlabel, "fa-Latn")
+    ;  
+    WHEN not matches(?kaalabel,"") DO
+    LET ?kaaLabel = setLangTag(?kaalabel, "kaa")
+    ;
+    WHEN not matches(?kylabel,"") DO
+    LET ?kyLabel = setLangTag(?kylabel, "ky")
+    ;
+   WHEN not matches(?capitalCode,"") do
+   LET ?capitalResource = resource(concat("TJ_PLACE_",replace(?capitalCode," ","_")),emergelModules)
+   LET ?capitalCodeResource = resource(concat("TJ_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+  }
+
+CONSTRUCT {
+  
+  emergelModules:TJRegionList a emergelModules:Country;
+                              rdfs:label "Regions of Tajikistan" ;
+                              skos:prefLabel "Regions of Tajikistan" ;
+                              rdfs:label "Regions of Tajikistan"@en ;
+                              skos:prefLabel "Regions of Tajikistan"@en ;
+                              skos:altLabel "Provinces of Tajikistan"@en ;
+                              rdfs:label "تاجکستان کے صوبے"@ur ;
+                              skos:prefLabel "تاجکستان کے صوبے"@ur ;
+                              rdfs:label "Вилоятҳои Тоҷикистон"@tg ;
+                              skos:prefLabel "Вилоятҳои Тоҷикистон"@tg ;
+                              rdfs:label "Tacikistan'ın illeri"@tr ;
+                              skos:prefLabel "Tacikistan'ın illeri"@tr ;
+                              rdfs:label "塔吉克斯坦行政区划"@zh ;
+                              skos:prefLabel "塔吉克斯坦行政区划"@zh ;
+                              rdfs:label "استان‌های تاجیکستان"@fa ;
+                              skos:prefLabel "استان‌های تاجیکستان"@fa ;
+                              rdfs:label "ạstạn‌hạy̰ tạjy̰ḵstạn"@fa-Latn ;
+                              skos:prefLabel "ạstạn‌hạy̰ tạjy̰ḵstạn"@fa-Latn ;
+                              rdfs:label "استان‌های تاجیکستان"@prs ;
+                              skos:prefLabel "استان‌های تاجیکستان"@prs ;
+                              rdfs:label "Tojikistonning maʼmuriy boʻlinishi"@uz ;
+                              skos:prefLabel "Tojikistonning maʼmuriy boʻlinishi"@uz ;
+                              rdfs:label "ولايات طاجيكستان"@ar ;
+                              skos:prefLabel "ولايات طاجيكستان"@ar ;
+                              rdfs:label "Административно-территориальное деление Таджикистана - Области, автономная область и столица"@ru ;
+                              skos:prefLabel "Административно-территориальное деление Таджикистана - Области, автономная область и столица"@ru ;
+                              rdfs:label "塔吉克斯坦行政区划"@zh ;
+                              skos:prefLabel "塔吉克斯坦行政区划"@zh ;
+                              rdfs:label "Тәжікстан Республикасы"@kk ;
+                              skos:prefLabel "Тәжікстан Республикасы"@kk ;
+                              rdfs:label "Täjikstan Respwblïkası"@kk-Latn ;
+                              skos:prefLabel "Täjikstan Respwblïkası"@kk-Latn .
+  
+  emergelModules:TJRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the regions of Tajikistan"@en ;
+                                   skos:prefLabel "ISO codes for the regions of Tajikistan"@en ;
+                                   skos:altLabel "ISO codes for the provinces of Tajikistan"@en .
+  
+  emergelModules:TJRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the regions of Tajikistan"@en ;
+                                   skos:prefLabel "FIPS codes for the regions of Tajikistan"@en ;
+                                   skos:altLabel "FIPS codes for the provinces of Tajikistan"@en .
+  
+  emergelModules:TJPlacesList a emergelModules:Country;
+                                   rdfs:label "Places in Tajikistan"@en ;
+                                   skos:prefLabel "Places in Tajikistan"@en .
+  
+  emergelModules:TJPlacesLOCODEList a emergelModules:Country;
+                                   rdfs:label "UN/LOCODEs for places in Tajikistan"@en ;
+                                   skos:prefLabel "UN/LOCODEs for places in Tajikistan"@en .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?tgLabel ;
+                  skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?ruLangLabel ;
+                  skos:prefLabel ?arLangLabel ;
+                  skos:prefLabel ?tglatLangLabel ;
+                  skos:prefLabel ?uzLangLabel ;
+                  skos:prefLabel ?uzlatLangLabel ;
+                  skos:prefLabel ?urLangLabel ;
+                  skos:prefLabel ?zhLangLabel ;  
+                  skos:prefLabel ?prsLangLabel ;
+                  skos:prefLabel ?faLangLabel ;
+                  skos:inScheme emergelModules:TJRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?FIPSCodeResource ;
+                  emergel:hasCode ?HASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource ;
+                  emergel:capital ?capitalResource ;
+                  skos:narrower ?capitalResource .
+
+    
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:TJRegionISOCodeList ;
+                  emergel:codeOf ?regionResource .
+  
+  ?FIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:TJRegionFIPSCodeList ;
+                  emergel:codeOf ?regionResource .
+  
+  ?HASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:TJRegionHASCCodeList ;
+                  emergel:codeOf ?regionResource .
+                     
+}
+
+CONSTRUCT {
+  ?regionResource skos:altLabel ?enaltLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?falatLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?kaaLabel  .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?kyLabel  .
+}
+
+CONSTRUCT{  
+   ?regionResource emergel:capital ?capitalResource ;
+                   skos:narrower ?capitalResource .
+  
+  ?capitalResource a skos:Concept ;
+                   rdfs:label ?capital ;
+                   skos:prefLabel ?capital ;
+                   emergel:hasCode ?capitalCodeResource ;
+                   skos:inScheme emergelModules:TJPlacesList ;
+                   skos:broader ?regionResource .
+  
+  ?capitalCodeResource a skos:Concept ;
+                   rdfs:label ?capitalCode ;
+                   skos:prefLabel ?capitalCode ;
+                   emergel:codeOf ?capitalResource ;
+                   skos:inScheme emergelModules:TJPlacesLOCODEList .
+                     
+}
