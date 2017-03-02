@@ -1,0 +1,112 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/KWgovernorates/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/KWgovernorates/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX provo: <http://www.w3.org/ns/prov#>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionCode,?HASCCode,?FIPSCode,?region,?arlatlabel,?arlat2label,?enlabel,?enaltlabel,?rulabel,?frlabel,?pop2005,?areakm2,?areami2] IN horizontal 
+    
+  LET ?regionResource = resource(concat("KW_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionCodeResource = resource(concat("KW_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
+  LET ?regionFIPSCodeResource = resource(concat("KW_DIVISION_LEVEL_1_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
+  LET ?regionHASCCodeResource = resource(concat("KW_DIVISION_LEVEL_1_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+    LET ?ISOResource = resource(?ISOCode,euCountry)
+
+  LET ?arLabel = setLangTag(?region, "ar")
+  LET ?ruLabel = setLangTag(?rulabel, "ru")
+  LET ?frLabel = setLangTag(?frlabel, "fr")
+  LET ?enLabel = setLangTag(?enlabel, "en")
+  LET ?enaltLabel = setLangTag(?enaltlabel, "en")
+  LET ?arlatLabel = setLangTag(?arlatlabel, "ar-Latn")
+  LET ?arlat2Label = setLangTag(?arlat2label, "ar-Latn")
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
+CONSTRUCT {
+  
+  emergelModules:KWRegionList a emergelModules:Country;
+                              rdfs:label "Governorates of Kuwait" ;
+                              skos:prefLabel "Governorates of Kuwait" ;
+                              rdfs:label "Governorates of Kuwait"@en ;
+                              skos:prefLabel "Governorates of Kuwait"@en ;
+                              rdfs:label "Gouvernorats du Koweït"@fr ;
+                              skos:prefLabel "Gouvernorats du Koweït"@fr ;
+                              rdfs:label "Провинции (мухафазы) Кувейта"@ru ;
+                              skos:prefLabel "Провинции (мухафазы) Кувейта"@ru ;
+                              rdfs:label "قائمة محافظات الكويت"@ar ;
+                              skos:prefLabel "قائمة محافظات الكويت"@ar ;
+                              rdfs:label "qạỷmẗ mḥạfẓạt ạlkwyt"@ar-Latn ;
+                              skos:prefLabel "qạỷmẗ mḥạfẓạt ạlkwyt"@ar-Latn .
+  
+  emergelModules:KWRegionISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the governorates of Kuwait"@en ;
+                                   skos:prefLabel "ISO codes for the governorates of Kuwait"@en ;
+                                   rdfs:label "ISO codes for the governorates of Kuwait" ;
+                                   skos:prefLabel "ISO codes for the governorates of Kuwait" ;
+                                   dct:publisher ?ISOPublisher .
+
+  emergelModules:KWRegionFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the governorates of Kuwait"@en ;
+                                   skos:prefLabel "FIPS codes for the governorates of Kuwait"@en ;
+                                   rdfs:label "FIPS codes for the governorates of Kuwait" ;
+                                   skos:prefLabel "FIPS codes for the governorates of Kuwait" ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:KWRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the governorates of Kuwait" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the governorates of Kuwait" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the governorates of Kuwait"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the governorates of Kuwait"@en ;
+                                   dct:publisher ?HASCPublisher .
+}
+
+CONSTRUCT {
+  ?regionResource a skos:Concept;
+                  rdfs:label ?region ;
+                  skos:prefLabel ?region ; 
+                  skos:prefLabel ?arLabel ; 
+                  skos:altLabel ?arlat2Label ; 
+                  skos:altLabel ?arlatLabel ; 
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?ruLabel ;
+                  skos:prefLabel ?frLabel ;
+                  skos:altLabel ?enaltLabel ;
+                  skos:inScheme emergelModules:KWRegionList;
+                  emergel:hasCode ?regionCodeResource ;
+                  emergel:hasCode ?regionFIPSCodeResource ;
+                  emergel:hasCode ?regionHASCCodeResource ;
+                  skos:notation ?regionCode ;
+                  skos:broader ?ISOResource .
+  
+  ?ISOResource skos:narrower ?regionResource .
+  
+  ?regionCodeResource a skos:Concept;
+                  rdfs:label ?regionCode ;
+                  skos:prefLabel ?regionCode ; 
+                  skos:inScheme emergelModules:KWRegionISOCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:KWRegionFIPSCodeList;
+                  emergel:codeOf ?regionResource .
+
+  ?regionHASCCodeResource a skos:Concept;
+                  rdfs:label ?HASCCode ;
+                  skos:prefLabel ?HASCCode ; 
+                  skos:inScheme emergelModules:KWRegionHASCCodeList;
+                  emergel:codeOf ?regionResource .
+}
