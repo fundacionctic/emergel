@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?PCAREACode,?FIPSCode,?HASCCode,?province,?note_en,?regionCode,?ISOCode,?enalt] IN horizontal 
+    MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?PCAREACode,?FIPSCode,?HASCCode,?province,?note_en,?regionCode,?ISOCode,?enalt,?enalt1,?ipaen] IN horizontal 
 
   LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -31,7 +31,14 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?note_enLang = setLangTag(?note_en, "en")
   LET ?nuts1Res = resource(?nuts1, nuts)
   LET ?nuts2Res = resource(?nuts2, nuts)
-   
+
+  {
+    WHEN not matches(?enalt1,"") DO
+    LET ?enalt1Label = setLangTag(?enalt1, "en")
+    ;  
+    WHEN not matches(?ipaen,"") DO
+    LET ?ipaenLangLabel = setLangTag(?ipaen, "en-GB-fonipa")
+  }
 
 CONSTRUCT {
   
@@ -150,4 +157,13 @@ CONSTRUCT {
   ?nuts1Res a skos:Concept;
            skos:narrower ?nuts2Res ;
            skos:inScheme emergelModules:NUTS1CodeList .
- } 
+ }
+
+ CONSTRUCT {
+  ?provinceResource skos:altLabel ?enalt1Label  .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?ipaenLangLabel ;
+                    ontolex:phoneticRep ?ipaenLangLabel .
+}
