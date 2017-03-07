@@ -16,7 +16,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
   WHEN not matches(?rowId,"") DO
-    MATCH [?ISOCode, ?regionCode, ?HASCCode, ?FIPSCode, ?enlabel, ?enaltlabel, ?rulabel, ?arlabel, ?falabel, ?falatlabel, ?prslabel, ?urlabel, ?region, ?tglatlabel, ?uzlabel, ?uzlatlabel, ?zhlabel, ?kaalabel, ?kylabel, ?pop2012, ?pop2000, ?areasqkm, ?areasqmi, ?capital, ?capitalCode] IN horizontal 
+    MATCH [?ISOCode, ?regionCode, ?HASCCode, ?FIPSCode, ?enlabel, ?enaltlabel, ?rulabel, ?arlabel, ?falabel, ?falatlabel, ?prslabel, ?urlabel, ?region, ?tglatlabel, ?uzlabel, ?uzlatlabel, ?zhlabel, ?kaalabel, ?ISOregionname, ?kylabel, ?pop2012, ?pop2000, ?areasqkm, ?areasqmi, ?capital, ?capitalCode] IN horizontal 
       
     LET ?regionResource = resource(concat("TJ_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
     LET ?regionCodeResource = resource(concat("TJ_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -25,6 +25,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?ISOResource = resource("TJK",euCountry)
     
     LET ?tgLabel = setLangTag(?region, "tg")
+    LET ?tgISOLabel = setLangTag(?ISOregionname, "tg")
     LET ?ruLangLabel = setLangTag(?rulabel, "ru")
     LET ?enLangLabel = setLangTag(?enlabel, "en")
     LET ?zhLangLabel = setLangTag(?zhlabel, "zh")
@@ -111,7 +112,7 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?regionResource a skos:Concept;
-                  rdfs:label ?region ;
+                  rdfs:label ?ISOregionname ;
                   skos:prefLabel ?region ; 
                   skos:prefLabel ?tgLabel ;
                   skos:prefLabel ?enLangLabel ;
