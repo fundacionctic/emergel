@@ -37,6 +37,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     LET ?arLangLabel = setLangTag(?arlabel, "ar")
     LET ?prsLangLabel = setLangTag(?prslabel, "prs")
 
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?UNPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
+  LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
+  LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
+
    
   {
     WHEN not matches(?enaltlabel,"") DO
@@ -94,12 +99,25 @@ CONSTRUCT {
   emergelModules:TJRegionISOCodeList a emergelModules:Country;
                                    rdfs:label "ISO codes for the regions of Tajikistan"@en ;
                                    skos:prefLabel "ISO codes for the regions of Tajikistan"@en ;
-                                   skos:altLabel "ISO codes for the provinces of Tajikistan"@en .
+                                   skos:altLabel "ISO codes for the provinces of Tajikistan"@en ;
+                                   rdfs:label "ISO codes for the regions of Tajikistan" ;
+                                   skos:prefLabel "ISO codes for the regions of Tajikistan" ;
+                                   dct:publisher ?ISOPublisher .
   
   emergelModules:TJRegionFIPSCodeList a emergelModules:Country;
                                    rdfs:label "FIPS codes for the regions of Tajikistan"@en ;
                                    skos:prefLabel "FIPS codes for the regions of Tajikistan"@en ;
-                                   skos:altLabel "FIPS codes for the provinces of Tajikistan"@en .
+                                   skos:altLabel "FIPS codes for the provinces of Tajikistan"@en ;
+                                   rdfs:label "FIPS codes for the regions of Tajikistan" ;
+                                   skos:prefLabel "FIPS codes for the regions of Tajikistan" ;
+                                   dct:publisher ?FIPSPublisher .
+
+  emergelModules:TJRegionHASCCodeList a emergelModules:Country;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Tajikistan" ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Tajikistan" ;
+                                   rdfs:label "Hierarchical administrative subdivision codes (HASC) for the regions of Tajikistan"@en ;
+                                   skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the regions of Tajikistan"@en ;
+                                   dct:publisher ?HASCPublisher .
   
   emergelModules:TJPlacesList a emergelModules:Country;
                                    rdfs:label "Places in Tajikistan"@en ;
@@ -107,7 +125,8 @@ CONSTRUCT {
   
   emergelModules:TJPlacesLOCODEList a emergelModules:Country;
                                    rdfs:label "UN/LOCODEs for places in Tajikistan"@en ;
-                                   skos:prefLabel "UN/LOCODEs for places in Tajikistan"@en .
+                                   skos:prefLabel "UN/LOCODEs for places in Tajikistan"@en ;
+                                   dct:publisher ?UNPublisher .
 }
 
 CONSTRUCT {
