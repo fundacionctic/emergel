@@ -38,9 +38,6 @@ LET ?nuts3Res = resource(?nuts3, nuts)
   ;
 WHEN not matches (?OSGRIDCode,"") DO
 LET ?provinceOSGRIDCodeResource = resource(concat("GB_DIVISION_LEVEL_2_OSGRID_CODE_",replace(?OSGRIDCode,"-","_")),emergelModules)
-;
-WHEN not matches(?enalt1,"") DO
-LET ?enalt1Label = setLangTag(?enalt1, "en")
 ;  
 WHEN not matches(?ipaen,"") DO
 LET ?ipaenLangLabel = setLangTag(?ipaen, "en-GB-fonipa")
