@@ -42,6 +42,9 @@ LET ?provinceOSGRIDCodeResource = resource(concat("GB_DIVISION_LEVEL_2_OSGRID_CO
 WHEN not matches(?enalt1,"") DO
 LET ?enalt1Label = setLangTag(?enalt1, "en")
 ;  
+WHEN not matches(?ipaen,"") DO
+LET ?ipaenLangLabel = setLangTag(?ipaen, "en-GB-fonipa")
+;  
 WHEN not matches(?ipaenalt,"") DO
 LET ?ipaenaltLangLabel = setLangTag(?ipaenalt, "en-GB-fonipa")
 ;  

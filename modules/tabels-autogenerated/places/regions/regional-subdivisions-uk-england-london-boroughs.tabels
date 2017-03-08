@@ -36,6 +36,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     WHEN not matches(?enalt1,"") DO
     LET ?enalt1Label = setLangTag(?enalt1, "en")
     ;  
+    WHEN not matches(?ipaen,"") DO
+    LET ?ipaenLangLabel = setLangTag(?ipaen, "en-GB-fonipa")
+    ;  
     WHEN not matches(?ipaenalt,"") DO
     LET ?ipaenaltLangLabel = setLangTag(?ipaenalt, "en-GB-fonipa")
     ;  
@@ -190,7 +193,7 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?provinceResource skos:altLabel ?ipaenaltLangLabel ;
-                    ontolex:phoneticRep ?ipaenLangLabel .
+                    ontolex:phoneticRep ?ipaenaltLangLabel .
 }
 
 CONSTRUCT {
