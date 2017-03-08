@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?PCAREACode,?FIPSCode,?HASCCode,?province,?note_en,?regionCode,?ISOCode,?enalt,?enalt1,?ipaen] IN horizontal 
+    MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?PCAREACode,?FIPSCode,?HASCCode,?province,?note_en,?regionCode,?ISOCode,?enalt,?enalt1,?ipaen,?ipaenalt,?ipaenalt1,?ipaenalt2] IN horizontal 
 
   LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -36,29 +36,45 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     WHEN not matches(?enalt1,"") DO
     LET ?enalt1Label = setLangTag(?enalt1, "en")
     ;  
-    WHEN not matches(?ipaen,"") DO
-    LET ?ipaenLangLabel = setLangTag(?ipaen, "en-GB-fonipa")
+    WHEN not matches(?ipaenalt,"") DO
+    LET ?ipaenaltLangLabel = setLangTag(?ipaenalt, "en-GB-fonipa")
+    ;  
+    WHEN not matches(?ipaenalt1,"") DO
+    LET ?ipaenalt1LangLabel = setLangTag(?ipaenalt1, "en-GB-fonipa")
+    ;  
+    WHEN not matches(?ipaenalt2,"") DO
+    LET ?ipaenalt2LangLabel = setLangTag(?ipaenalt2, "en-GB-fonipa")
   }
 
 CONSTRUCT {
   
   emergelModules:GB_ENGLondonBoroughProvinceList a emergelModules:Country;
+                              rdfs:label "London boroughs in England" ;
+                              skos:prefLabel "London boroughs in England" ;
                               rdfs:label "London boroughs in England"@en ;
                               skos:prefLabel "London boroughs in England"@en .
 
   emergelModules:GB_ENGProvinceList a emergelModules:Country;
+                              rdfs:label "First-level subdivisions of England" ;
+                              skos:prefLabel "First-level subdivisions of England" ;
                               rdfs:label "First-level subdivisions of England"@en ;
                               skos:prefLabel "First-level subdivisions of England"@en .
   
   emergelModules:GB_ENGProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the London boroughs in England" ;
+                                   skos:prefLabel "ISO codes for the London boroughs in England" ;
                                    rdfs:label "ISO codes for the London boroughs in England"@en ;
                                    skos:prefLabel "ISO codes for the London boroughs in England"@en .
   
   emergelModules:GB_ENGProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the London boroughs in England" ;
+                                   skos:prefLabel "FIPS codes for the London boroughs in England" ;
                                    rdfs:label "FIPS codes for the London boroughs in England"@en ;
                                    skos:prefLabel "FIPS codes for the London boroughs in England"@en .
 
   emergelModules:GB_ENGProvinceONSCodeList a emergelModules:Country;
+                                   rdfs:label "ONS (United Kingdom's Office for National Statistics) codes for the London boroughs in England" ;
+                                   skos:prefLabel "ONS (United Kingdom's Office for National Statistics) codes for the London boroughs in England" ;
                                    rdfs:label "ONS (United Kingdom's Office for National Statistics) codes for the London boroughs in England"@en ;
                                    skos:prefLabel "ONS (United Kingdom's Office for National Statistics) codes for the London boroughs in England"@en .
 
@@ -69,10 +85,14 @@ CONSTRUCT {
                                    skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the London boroughs in England"@en .
 
   emergelModules:GB_ENGProvinceGSSCodeList a emergelModules:Country;
+                                   rdfs:label "GSS (United Kingdom's Government Statistical Service) codes for the London boroughs in England" ;
+                                   skos:prefLabel "GSS (United Kingdom's Government Statistical Service) codes for the London boroughs in England" ;
                                    rdfs:label "GSS (United Kingdom's Government Statistical Service) codes for the London boroughs in England"@en ;
                                    skos:prefLabel "GSS (United Kingdom's Government Statistical Service) codes for the London boroughs in England"@en .
 
   emergelModules:GBRegionPCAREACodeList a emergelModules:Country;
+                                   rdfs:label "Postcode areas of the United Kingdom" ;
+                                   skos:prefLabel "Postcode areas of the United Kingdom" ;
                                    rdfs:label "Postcode areas of the United Kingdom"@en ;
                                    skos:prefLabel "Postcode areas of the United Kingdom"@en .
 
@@ -165,5 +185,20 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?provinceResource skos:prefLabel ?ipaenLangLabel ;
+                    ontolex:phoneticRep ?ipaenLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?ipaenaltLangLabel ;
+                    ontolex:phoneticRep ?ipaenLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?ipaenalt1LangLabel ;
+                    ontolex:phoneticRep ?ipaenLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?ipaenalt2LangLabel ;
                     ontolex:phoneticRep ?ipaenLangLabel .
 }
