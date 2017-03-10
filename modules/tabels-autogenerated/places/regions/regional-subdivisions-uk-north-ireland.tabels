@@ -15,12 +15,13 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-  MATCH [?provinceCode,?ONSCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?HASCCode,?province,?enalt,?ga,?sco,?note_en,?regionCode,?ISOCode] IN horizontal 
+  MATCH [?provinceCode,?ONSCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?FIPSCode,?HASCCode,?province,?enalt1,?enalt,?ga,?sco,?note_en,?regionCode,?ISOCode,?ipaen,?ipaga,?ipaenalt] IN horizontal 
 
   LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceONSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ONS_CODE_",replace(?ONSCode,"-","_")),emergelModules)
   LET ?provinceHASCCodeResource = resource(concat("GB_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?provinceFIPSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_GB_",replace(?regionCode,"-","_")),emergelModules)
   LET ?provincePCAREACodeResource = resource(concat("GB_POSTCODE_AREA_",replace(?PCAREACode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
@@ -39,6 +40,18 @@ LET ?scoLangLabel = setLangTag(?sco, "sco")
     ;
 WHEN not matches(?enalt,"") DO
 LET ?enaltLangLabel = setLangTag(?enalt, "en")
+    ;
+WHEN not matches(?enalt1,"") DO
+LET ?enalt1LangLabel = setLangTag(?enalt1, "en")
+;
+WHEN not matches(?ipaen,"") DO
+LET ?ipaenLangLabel = setLangTag(?ipaen, "en")
+;
+WHEN not matches(?ipaga,"") DO
+LET ?ipagaLangLabel = setLangTag(?ipaga, "ga")
+;
+WHEN not matches(?ipaenalt,"") DO
+LET ?ipaenaltLangLabel = setLangTag(?ipaenalt, "en")
 }
 
 
@@ -92,6 +105,7 @@ CONSTRUCT {
                   emergel:hasCode ?provinceONSCodeResource ;
                   emergel:hasCode ?provincePCAREACodeResource ;
                   emergel:hasCode ?provinceHASCCodeResource ;
+                  emergel:hasCode ?provinceFIPSCodeResource ;
                   skos:notation ?provinceCode ;
                   skos:broader ?regionResource .
 
@@ -99,6 +113,12 @@ CONSTRUCT {
                   rdfs:label ?provinceCode ;
                   skos:prefLabel ?provinceCode ; 
                   skos:inScheme emergelModules:GB_NIRProvinceISOCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:GB_NIRProvinceFIPSCodeList;
                   emergel:codeOf ?provinceResource .
 
   ?provinceONSCodeResource a skos:Concept;
@@ -151,4 +171,20 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?provinceResource skos:altLabel ?enaltLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?enalt1LangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?ipaenLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?ipagaLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?ipaenaltLangLabel .
 }
