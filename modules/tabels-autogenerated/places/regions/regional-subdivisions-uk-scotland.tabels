@@ -138,6 +138,7 @@ CONSTRUCT {
   ?provinceResource a skos:Concept;
                   rdfs:label ?province ;
                   skos:prefLabel ?province ; 
+                  skos:prefLabel ?enLangLabel ; 
                   skos:prefLabel ?scoLangLabel ;
                   skos:prefLabel ?gdLangLabel ;
                   skos:altLabel ?enaltLangLabel ;
