@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-  MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?FIPSCode,?HASCCode,?ChapmanCode,?province,?enalt,?enalt1,?sco,?scoalt,?scoalt1,?gd,?gdalt,?note_en,?regionCode,?ISOCode] IN horizontal 
+  MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?FIPSCode,?HASCCode,?ChapmanCode,?province,?enalt,?enalt1,?ipaen,?ipaenalt,?ipagd,?ipagdalt,?sco,?scoalt,?scoalt1,?gd,?gdalt,?note_en,?regionCode,?ISOCode] IN horizontal 
 
   LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -52,6 +52,18 @@ LET ?scoalt1LangLabel = setLangTag(?scoalt1, "sco")
     ;
 WHEN not matches(?gdalt,"") DO
 LET ?gdaltLangLabel = setLangTag(?gdalt, "gd")
+    ;
+WHEN not matches(?ipaen,"") DO
+LET ?ipaenLangLabel = setLangTag(?ipaen, "en-GB-fonipa")
+    ;
+WHEN not matches(?ipaenalt,"") DO
+LET ?ipaenaltLangLabel = setLangTag(?ipaenalt, "en-GB-fonipa")
+    ;
+WHEN not matches(?ipagd,"") DO
+LET ?ipagdLangLabel = setLangTag(?ipagd, "gd-GB-fonipa")
+    ;
+WHEN not matches(?ipagdalt,"") DO
+LET ?ipagdaltLangLabel = setLangTag(?ipagdalt, "gd-GB-fonipa")
 }
 
 
@@ -117,7 +129,7 @@ CONSTRUCT {
 
   emergelModules:GB_SCTProvinceCHAPMANCodeList a emergelModules:Country;
                                    rdfs:label "Chapman codes for the counties/regions of Scotland" ;
-                                   skos:prefLabel "Chapman codes for the counties/regions of Scotland" .
+                                   skos:prefLabel "Chapman codes for the counties/regions of Scotland" ;
                                    rdfs:label "Chapman codes for the counties/regions of Scotland"@en ;
                                    skos:prefLabel "Chapman codes for the counties/regions of Scotland"@en .
 }
@@ -228,4 +240,24 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?provinceResource skos:altLabel ?gdaltLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?ipaenLangLabel ;
+                    ontolex:phoneticRep ?ipaenLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?ipaenaltLangLabel ;
+                    ontolex:phoneticRep ?ipaenaltLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?ipagdLangLabel ;
+                    ontolex:phoneticRep ?ipagdLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?ipagdaltLangLabel ;
+                    ontolex:phoneticRep ?ipagdaltLangLabel .
 }

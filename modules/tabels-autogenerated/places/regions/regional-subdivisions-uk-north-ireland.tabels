@@ -178,13 +178,16 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?provinceResource skos:prefLabel ?ipaenLangLabel .
+  ?provinceResource skos:prefLabel ?ipaenLangLabel ;
+                    ontolex:phoneticRep ?ipaenLangLabel .
 }
 
 CONSTRUCT {
-  ?provinceResource skos:prefLabel ?ipagaLangLabel .
+  ?provinceResource skos:prefLabel ?ipagaLangLabel ;
+                    ontolex:phoneticRep ?ipagaLangLabel .
 }
 
 CONSTRUCT {
-  ?provinceResource skos:prefLabel ?ipaenaltLangLabel .
+  ?provinceResource skos:prefLabel ?ipaenaltLangLabel ;
+                    ontolex:phoneticRep ?ipaenaltLangLabel .
 }
