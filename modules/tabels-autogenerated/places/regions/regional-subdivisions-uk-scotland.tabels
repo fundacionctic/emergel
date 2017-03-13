@@ -15,17 +15,19 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-  MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?HASCCode,?ChapmanCode,?province,?enalt,?enalt1,?sco,?scoalt,?scoalt1,?gd,?gdalt,?note_en,?regionCode,?ISOCode] IN horizontal 
+  MATCH [?provinceCode,?ONSCode,?GSSCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?FIPSCode,?HASCCode,?ChapmanCode,?province,?enalt,?enalt1,?sco,?scoalt,?scoalt1,?gd,?gdalt,?note_en,?regionCode,?ISOCode] IN horizontal 
 
   LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
   LET ?provinceONSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ONS_CODE_",replace(?ONSCode,"-","_")),emergelModules)
   LET ?provinceGSSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_GSS_CODE_",replace(?GSSCode,"-","_")),emergelModules)
   LET ?provinceHASCCodeResource = resource(concat("GB_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?provinceFIPSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?provincePCAREACodeResource = resource(concat("GB_POSTCODE_AREA__",replace(?PCAREACode,"-","_")),emergelModules)
   LET ?regionResource = resource(concat("GB_DIVISION_LEVEL_1_GB_",replace(?regionCode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     LET ?enLangLabel = setLangTag(?province, "en")
+    LET ?enaltLangLabel = setLangTag(?enalt, "en")
     LET ?scoLangLabel = setLangTag(?sco, "sco")
     LET ?gdLangLabel = setLangTag(?gd, "gd")
     LET ?note_enLang = setLangTag(?note_en, "en")
@@ -38,9 +40,6 @@ LET ?nuts3Res = resource(?nuts3, nuts)
   ;
 WHEN not matches (?ChapmanCode,"") DO
 LET ?provinceCHAPMANCodeResource = resource(concat("GB_DIVISION_LEVEL_2_CHAPMAN_CODE_",replace(?ChapmanCode,"-","_")),emergelModules)
-  ;
-WHEN not matches(?enalt,"") DO
-LET ?enaltLangLabel = setLangTag(?enalt, "en")
     ;
 WHEN not matches(?enalt1,"") DO
 LET ?enalt1LangLabel = setLangTag(?enalt1, "en")
@@ -61,14 +60,24 @@ CONSTRUCT {
   emergelModules:GB_SCTProvinceList a emergelModules:Country;
                               rdfs:label "Council areas of Scotland"@en ;
                               skos:prefLabel "Council areas of Scotland"@en ;
+                              rdfs:label "Council areas of Scotland" ;
+                              skos:prefLabel "Council areas of Scotland" ;
                               rdfs:label "Comhairlean na h-Alba"@gd ;
                               skos:prefLabel "Comhairlean na h-Alba"@gd ;
                               rdfs:label "Cooncil auries o Scotland"@sco ;
                               skos:prefLabel "Cooncil auries o Scotland"@sco .
   
   emergelModules:GB_SCTProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the council areas of Scotland" ;
+                                   skos:prefLabel "ISO codes for the council areas of Scotland" ;
                                    rdfs:label "ISO codes for the council areas of Scotland"@en ;
                                    skos:prefLabel "ISO codes for the council areas of Scotland"@en .
+  
+  emergelModules:GB_SCTProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the council areas of Scotland" ;
+                                   skos:prefLabel "FIPS codes for the council areas of Scotland" ;
+                                   rdfs:label "FIPS codes for the council areas of Scotland"@en ;
+                                   skos:prefLabel "FIPS codes for the council areas of Scotland"@en .
 
   emergelModules:NUTS1CodeList a emergelModules:Country;
                                    rdfs:label "Nomenclature of Territorial Units for Statistics (NUTS) level 1 codes"@en ;
@@ -83,10 +92,14 @@ CONSTRUCT {
                                    skos:prefLabel "Nomenclature of Territorial Units for Statistics (NUTS) level 3 codes"@en .
 
   emergelModules:GB_SCTProvinceONSCodeList a emergelModules:Country;
+                                   rdfs:label "ONS (United Kingdom's Office for National Statistics) codes for the council areas of Scotland" ;
+                                   skos:prefLabel "ONS (United Kingdom's Office for National Statistics) codes for the council areas of Scotland" ;
                                    rdfs:label "ONS (United Kingdom's Office for National Statistics) codes for the council areas of Scotland"@en ;
                                    skos:prefLabel "ONS (United Kingdom's Office for National Statistics) codes for the council areas of Scotland"@en .
 
   emergelModules:GB_SCTProvinceGSSCodeList a emergelModules:Country;
+                                   rdfs:label "GSS (United Kingdom's Government Statistical Service) codes for the council areas of Scotland" ;
+                                   skos:prefLabel "GSS (United Kingdom's Government Statistical Service) codes for the council areas of Scotland" ;
                                    rdfs:label "GSS (United Kingdom's Government Statistical Service) codes for the council areas of Scotland"@en ;
                                    skos:prefLabel "GSS (United Kingdom's Government Statistical Service) codes for the council areas of Scotland"@en .
 
@@ -97,10 +110,14 @@ CONSTRUCT {
                                    skos:prefLabel "Hierarchical administrative subdivision codes (HASC) for the council areas of Scotland"@en .
 
   emergelModules:GBRegionPCAREACodeList a emergelModules:Country;
+                                   rdfs:label "Postcode areas of the United Kingdom" ;
+                                   skos:prefLabel "Postcode areas of the United Kingdom" ;
                                    rdfs:label "Postcode areas of the United Kingdom"@en ;
                                    skos:prefLabel "Postcode areas of the United Kingdom"@en .
 
   emergelModules:GB_SCTProvinceCHAPMANCodeList a emergelModules:Country;
+                                   rdfs:label "Chapman codes for the counties/regions of Scotland" ;
+                                   skos:prefLabel "Chapman codes for the counties/regions of Scotland" .
                                    rdfs:label "Chapman codes for the counties/regions of Scotland"@en ;
                                    skos:prefLabel "Chapman codes for the counties/regions of Scotland"@en .
 }
@@ -111,6 +128,7 @@ CONSTRUCT {
                   skos:prefLabel ?province ; 
                   skos:prefLabel ?scoLangLabel ;
                   skos:prefLabel ?gdLangLabel ;
+                  skos:altLabel ?enaltLangLabel ;
                   skos:note ?note_enLang ;
                   skos:inScheme emergelModules:GB_SCTProvinceList;
                   emergel:hasCode ?provinceCodeResource ;
@@ -118,6 +136,7 @@ CONSTRUCT {
                   emergel:hasCode ?provinceGSSCodeResource ;
                   emergel:hasCode ?provincePCAREACodeResource ;
                   emergel:hasCode ?provinceHASCCodeResource ;
+                  emergel:hasCode ?provinceFIPSCodeResource ;
                   skos:notation ?provinceCode ;
                   skos:broader ?regionResource .
 
@@ -125,6 +144,12 @@ CONSTRUCT {
                   rdfs:label ?provinceCode ;
                   skos:prefLabel ?provinceCode ; 
                   skos:inScheme emergelModules:GB_SCTProvinceISOCodeList;
+                  emergel:codeOf ?provinceResource .
+
+  ?provinceFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:GB_SCTProvinceFIPSCodeList;
                   emergel:codeOf ?provinceResource .
 
   ?provinceGSSCodeResource a skos:Concept;
@@ -195,10 +220,6 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?provinceResource skos:altLabel ?scoalt1LangLabel .
-}
-
-CONSTRUCT {
-  ?provinceResource skos:altLabel ?enaltLangLabel .
 }
 
 CONSTRUCT {
