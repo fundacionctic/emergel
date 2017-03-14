@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esaltlabel,?enlabel,?delabel,?ptlabel,?gnlabel,?Note,?esnote,?ptnote,?gnnote,?denote,?PLATECode,?PCCode] IN horizontal 
+    MATCH [?regionCode,?FIPSCode,?ISOCode,?region,?esaltlabel,?enlabel,?delabel,?ptlabel,?gnlabel,?Note,?esnote,?ptnote,?gnnote,?denote,?PLATECode,?PCCode,?ipaes] IN horizontal 
     
   LET ?regionResource = resource(concat("UY_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("UY_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -33,7 +33,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ptnoteLabel = setLangTag(?ptnote,"pt")
   LET ?gnnoteLabel = setLangTag(?gnnote,"gn")
   LET ?denoteLabel = setLangTag(?denote,"de")
-    
+  
+
+WHEN not matches(?ipaes,"") DO
+LET ?ipaesLangLabel = setLangTag(?ipaes, "es-UY-fonipa")
 
 CONSTRUCT {
   
@@ -135,4 +138,9 @@ CONSTRUCT {
                   skos:prefLabel ?PCCode ; 
                   skos:inScheme emergelModules:UYDepartmentsPCCodeList;
                   emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:prefLabel ?ipaesLangLabel ;
+                    ontolex:phoneticRep ?ipaesLangLabel .
 }
