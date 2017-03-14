@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?region, ?kolabel1, ?kolabel2 , ?kolabel3, ?en, ?zh, ?ru, ?ja, ?ennote, ?runote, ?ISOCode, ?FIPSCode, ?KOSTATCode, ?HASCCode] IN horizontal 
+    MATCH [?regionCode, ?region, ?kolabel1, ?kolabel2 , ?kolabel3, ?en, ?zh, ?ru, ?ja, ?ennote, ?runote, ?ISOCode, ?FIPSCode, ?KOSTATCode, ?HASCCode, ?ipako, ?ipakoalt] IN horizontal 
     
   LET ?regionResource = resource(concat("KR_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("KR_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -32,6 +32,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ko2LangLabel = setLangTag(?kolabel2, "ko-Latn")
   LET ?ko3LangLabel = setLangTag(?kolabel3, "ko-Latn")
   LET ?enLangLabel = setLangTag(?en, "en")
+  LET ?ipakoLangLabel = setLangTag(?ipako, "ko-KR-fonipa")
   LET ?jaLangLabel = setLangTag(?ja, "ja")
   LET ?ruLangLabel = setLangTag(?ru, "ru")
   LET ?zhLangLabel = setLangTag(?zh, "zh")
@@ -43,7 +44,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?KOSTATPublisher = resource("STANDARDIZATION_ORGANIZATION_KOSTAT",emergelModules)
   LET ?HASCPublisher = resource("STANDARDIZATION_ORGANIZATION_HASC",emergelModules)
   
-    
+  
+WHEN not matches(?ipakoalt,"") DO
+LET ?ipakoaltLangLabel = setLangTag(?ipakoalt, "ko-KR-fonipa")
 
 CONSTRUCT {
   
@@ -100,7 +103,6 @@ CONSTRUCT {
                                    rdfs:label "대한민국의 행정 구역: 식별 부호 HASC (Hierarchical administrative subdivision codes)"@ko ;
                                    skos:prefLabel "대한민국의 행정 구역: 식별 부호 HASC (Hierarchical administrative subdivision codes)"@ko ;
                                    dct:publisher ?HASCPublisher .
- 
 }
 
 CONSTRUCT {
@@ -114,6 +116,8 @@ CONSTRUCT {
                   skos:prefLabel ?ruLangLabel ;
                   skos:prefLabel ?jaLangLabel ;
                   skos:prefLabel ?zhLangLabel ;
+                  skos:prefLabel ?ipakoLangLabel ;
+                  ontolex:phoneticRep ?ipakoLangLabel ;
                   skos:note ?enNoteLabel ;
                   skos:note ?ruNoteLabel ;
                   skos:inScheme emergelModules:KRProvinceList;
@@ -153,4 +157,9 @@ CONSTRUCT {
                   skos:prefLabel ?KOSTATCode ; 
                   skos:inScheme emergelModules:KRProvinceKOSTATCodeList;
                   emergel:codeOf ?regionResource .
+}
+
+CONSTRUCT {
+  ?regionResource skos:altLabel ?ipakoaltLangLabel ;
+                    ontolex:phoneticRep ?ipakoaltLangLabel .
 }
