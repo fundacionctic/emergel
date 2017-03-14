@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?provinceCode,?ONSCode,?GSSCode,?OSGRIDCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?HASCCode,?province,?note_en,?regionCode,?ISOCode,?cor,?kw,?enalt] IN horizontal 
+    MATCH [?provinceCode,?ONSCode,?GSSCode,?OSGRIDCode,?nuts1,?nuts2,?nuts3,?PCAREACode,?FIPSCode,?HASCCode,?province,?note_en,?regionCode,?ISOCode,?ipaen,?ipaenalt,?ipaenalt1,?ipakw,?cor,?kw,?enalt,?enalt1,?enalt2] IN horizontal 
 
   LET ?provinceResource = resource(concat("GB_DIVISION_LEVEL_2_",replace(?provinceCode,"[^a-zA-Z0-9]","_")),emergelModules)
   LET ?provinceCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ISO_CODE_",replace(?provinceCode,"-","_")),emergelModules)
@@ -23,6 +23,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?provinceGSSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_GSS_CODE_",replace(?GSSCode,"-","_")),emergelModules)
   LET ?provinceONSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_ONS_CODE_",replace(?ONSCode,"-","_")),emergelModules)
   LET ?provinceHASCCodeResource = resource(concat("GB_DIVISION_LEVEL_2_HASC_CODE_",replace(?HASCCode,"-","_")),emergelModules)
+  LET ?provinceFIPSCodeResource = resource(concat("GB_DIVISION_LEVEL_2_FIPS_CODE_",replace(?FIPSCode,"-","_")),emergelModules)
   LET ?provincePCAREACodeResource = resource(concat("GB_POSTCODE_AREA_",replace(?PCAREACode,"-","_")),emergelModules)
     LET ?ISOResource = resource(?ISOCode,euCountry)
     LET ?enLangLabel = setLangTag(?province, "en")
@@ -45,36 +46,74 @@ LET ?enaltLangLabel = setLangTag(?enalt, "en")
 ;
 WHEN not matches (?OSGRIDCode,"") DO
 LET ?provinceOSGRIDCodeResource = resource(concat("GB_DIVISION_LEVEL_2_OSGRID_CODE_",replace(?OSGRIDCode,"-","_")),emergelModules)
+  ;
+WHEN not matches(?ipaen,"") DO
+LET ?ipaenLangLabel = setLangTag(?ipaen, "en-GB-fonipa")
+  ;
+WHEN not matches(?ipaenalt,"") DO
+LET ?ipaenaltLangLabel = setLangTag(?ipaenalt, "en-GB-fonipa")
+  ;
+WHEN not matches(?ipaenalt1,"") DO
+LET ?ipaenalt1LangLabel = setLangTag(?ipaenalt1, "en-GB-fonipa")
+  ;
+WHEN not matches(?ipakw,"") DO
+LET ?ipakwLangLabel = setLangTag(?ipakw, "kw-GB-fonipa")
+  ;
+WHEN not matches(?enalt1,"") DO
+LET ?enalt1LangLabel = setLangTag(?enalt1, "en")
+  ;
+WHEN not matches(?enalt2,"") DO
+LET ?enalt2LangLabel = setLangTag(?enalt2, "en")
 }
     
 
 CONSTRUCT {
   
   emergelModules:GB_ENGUnitaryAuthorityProvinceList a emergelModules:Country;
+                              rdfs:label "Unitary authorities of England" ;
+                              skos:prefLabel "Unitary authorities of England" ;
                               rdfs:label "Unitary authorities of England"@en ;
                               skos:prefLabel "Unitary authorities of England"@en .
 
   emergelModules:GB_ENGProvinceList a emergelModules:Country;
+                              rdfs:label "First-level subdivisions of England" ;
+                              skos:prefLabel "First-level subdivisions of England" ;
                               rdfs:label "First-level subdivisions of England"@en ;
                               skos:prefLabel "First-level subdivisions of England"@en .
   
   emergelModules:GB_ENGProvinceISOCodeList a emergelModules:Country;
+                                   rdfs:label "ISO codes for the unitary authorities of England" ;
+                                   skos:prefLabel "ISO codes for the unitary authorities of England" ;
                                    rdfs:label "ISO codes for the unitary authorities of England"@en ;
                                    skos:prefLabel "ISO codes for the unitary authorities of England"@en .
+  
+  emergelModules:GB_ENGProvinceFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the unitary authorities of England" ;
+                                   skos:prefLabel "FIPS codes for the unitary authorities of England" ;
+                                   rdfs:label "FIPS codes for the unitary authorities of England"@en ;
+                                   skos:prefLabel "FIPS codes for the unitary authorities of England"@en .
 
   emergelModules:GB_ENGProvinceONSCodeList a emergelModules:Country;
+                                   rdfs:label "ONS (United Kingdom's Office for National Statistics) codes for the unitary authorities of England" ;
+                                   skos:prefLabel "ONS (United Kingdom's Office for National Statistics) codes for the unitary authorities of England" ;
                                    rdfs:label "ONS (United Kingdom's Office for National Statistics) codes for the unitary authorities of England"@en ;
                                    skos:prefLabel "ONS (United Kingdom's Office for National Statistics) codes for the unitary authorities of England"@en .
 
   emergelModules:GB_ENGProvinceGSSCodeList a emergelModules:Country;
+                                   rdfs:label "GSS (United Kingdom's Government Statistical Service) codes for the unitary authorities of England" ;
+                                   skos:prefLabel "GSS (United Kingdom's Government Statistical Service) codes for the unitary authorities of England" ;
                                    rdfs:label "GSS (United Kingdom's Government Statistical Service) codes for the unitary authorities of England"@en ;
                                    skos:prefLabel "GSS (United Kingdom's Government Statistical Service) codes for the unitary authorities of England"@en .
 
   emergelModules:GBRegionPCAREACodeList a emergelModules:Country;
+                                   rdfs:label "Postcode areas of the United Kingdom" ;
+                                   skos:prefLabel "Postcode areas of the United Kingdom" ;
                                    rdfs:label "Postcode areas of the United Kingdom"@en ;
                                    skos:prefLabel "Postcode areas of the United Kingdom"@en .
 
   emergelModules:GB_ENGProvinceOSGRIDReferenceCodeList a emergelModules:Country;
+                                   rdfs:label "Ordnance Survey National Grid reference codes for the metropolitan districts of England" ;
+                                   skos:prefLabel "Ordnance Survey National Grid reference codes for the metropolitan districts of England" ;
                                    rdfs:label "Ordnance Survey National Grid reference codes for the metropolitan districts of England"@en ;
                                    skos:prefLabel "Ordnance Survey National Grid reference codes for the metropolitan districts of England"@en .
 
@@ -110,6 +149,7 @@ CONSTRUCT {
                   emergel:hasCode ?provinceONSCodeResource ;
                   emergel:hasCode ?provincePCAREACodeResource ;
                   emergel:hasCode ?provinceHASCCodeResource ;
+                  emergel:hasCode ?provinceFIPSCodeResource ;
                   skos:notation ?provinceCode ;
                   skos:broader ?regionResource .
   
@@ -119,6 +159,12 @@ CONSTRUCT {
                   rdfs:label ?provinceCode ;
                   skos:prefLabel ?provinceCode ; 
                   skos:inScheme emergelModules:GB_ENGProvinceISOCodeList;
+                  emergel:codeOf ?provinceResource .
+  
+  ?provinceFIPSCodeResource a skos:Concept;
+                  rdfs:label ?FIPSCode ;
+                  skos:prefLabel ?FIPSCode ; 
+                  skos:inScheme emergelModules:GB_ENGProvinceFIPSCodeList;
                   emergel:codeOf ?provinceResource .
 
   ?provinceGSSCodeResource a skos:Concept;
@@ -189,4 +235,32 @@ CONSTRUCT {
                   emergel:codeOf ?provinceResource .
    
   ?provinceResource emergel:hasCode ?provinceOSGRIDCodeResource .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?enalt2LangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?enalt1LangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?ipaenLangLabel ;
+                    ontolex:phoneticRep ?ipaenLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:prefLabel ?ipakwLangLabel ;
+                    ontolex:phoneticRep ?ipakwLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?ipaenaltLangLabel ;
+                    ontolex:phoneticRep ?ipaenaltLangLabel .
+}
+
+CONSTRUCT {
+  ?provinceResource skos:altLabel ?ipaenalt1LangLabel ;
+                    ontolex:phoneticRep ?ipaenalt1LangLabel .
 }
