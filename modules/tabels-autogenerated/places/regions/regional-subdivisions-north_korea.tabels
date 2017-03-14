@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?region, ?kolabel1, ?kolabel2 , ?kolabel3, ?en, ?ru, ?ja, ?ennote, ?runote, ?janote, ?ISOCode, ?FIPSCode, ?zh, ?HASCCode] IN horizontal 
+    MATCH [?regionCode, ?region, ?kolabel1, ?kolabel2 , ?kolabel3, ?en, ?ru, ?ja, ?ennote, ?runote, ?janote, ?ISOCode, ?FIPSCode, ?zh, ?HASCCode, ?ipako] IN horizontal 
     
   LET ?regionResource = resource(concat("KP_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("KP_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -34,6 +34,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?jaLangLabel = setLangTag(?ja, "ja")
   LET ?ruLangLabel = setLangTag(?ru, "ru")
   LET ?zhLangLabel = setLangTag(?zh, "zh")
+  LET ?ipakoLangLabel = setLangTag(?ipako, "ko-KP-fonipa")
   LET ?enNoteLabel = setLangTag(?ennote, "en")
   LET ?ruNoteLabel = setLangTag(?runote, "ru")
   LET ?jaNoteLabel = setLangTag(?janote, "ja")
@@ -103,6 +104,8 @@ CONSTRUCT {
                   skos:prefLabel ?ruLangLabel ;
                   skos:prefLabel ?jaLangLabel ;
                   skos:prefLabel ?zhLangLabel ;
+                  skos:prefLabel ?ipakoLangLabel ;
+                  ontolex:phoneticRep ?ipakoLangLabel ;
                   skos:note ?enNoteLabel ;
                   skos:note ?ruNoteLabel ;
                   skos:note ?jaNoteLabel ;
