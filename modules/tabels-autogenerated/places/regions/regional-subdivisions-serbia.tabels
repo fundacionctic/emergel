@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode, ?HASCCode, ?RZSCode, ?region, ?sraltlabel, ?bslabel , ?hrlabel, ?hulabel, ?mklabel, ?shlabel, ?sqlabel, ?sklabel, ?skaltlabel, ?ruelabel, ?ipasrlabel, ?ennote, ?srnote, ?bsnote, ?hrnote, ?hunote, ?mknote, ?shnote, ?inregion1, ?inregion2, ?ISOCode, ?nuts1, ?nuts2, ?nuts3, ?rolabel, ?enlabel, ?pop2011, ?pop2002,?areakm2, ?areami2, ?capital] IN horizontal 
+    MATCH [?regionCode, ?HASCCode, ?RZSCode, ?region, ?sraltlabel, ?bslabel , ?hrlabel, ?hulabel, ?mklabel, ?shlabel, ?sqlabel, ?sklabel, ?skaltlabel, ?ruelabel, ?ipasrlabel, ?ennote, ?srnote, ?bsnote, ?hrnote, ?hunote, ?mknote, ?shnote, ?inregion1, ?inregion2, ?ISOCode, ?nuts1, ?nuts2, ?nuts3, ?rolabel, ?enlabel, ?pop2011, ?pop2002,?areakm2, ?areami2, ?capital, ?ipa] IN horizontal 
     
   LET ?regionResource = resource(concat("RS_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("RS_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -40,6 +40,10 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?roLangLabel = setLangTag(?rolabel, "ro")
   LET ?enLangLabel = setLangTag(?enlabel, "en")
   LET ?sqLangLabel = setLangTag(?sqlabel, "sq")
+  LET ?ipasrLangLabel = setLangTag(?ipa, "sr-RS-fonipa")
+  LET ?ipashLangLabel = setLangTag(?ipa, "sh-RS-fonipa")
+  LET ?ipahrLangLabel = setLangTag(?ipa, "hr-RS-fonipa")
+  LET ?ipabsLangLabel = setLangTag(?ipa, "bs-RS-fonipa")
   LET ?enNoteLangLabel = setLangTag(?ennote, "en")
   LET ?srNoteLangLabel = setLangTag(?srnote, "sr")
   LET ?shNoteLangLabel = setLangTag(?shnote, "sh")
@@ -55,9 +59,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?nuts1Res = resource(?nuts1, nuts)
 
   {
-  WHEN not matches(?ipasrlabel, "") DO
-  LET ?ipasrLangLabel = setLangTag(?ipasrlabel, "sr-SR-fonipa")
-  ;
   WHEN not matches(?skaltlabel,"") DO
     LET ?skaltLangLabel = setLangTag(?skaltlabel, "sk")
   ;
@@ -203,6 +204,14 @@ CONSTRUCT {
                   skos:prefLabel ?mkLangLabel ;
                   skos:prefLabel ?roLangLabel ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?ipasrLangLabel ;
+                  ontolex:phoneticRep ?ipasrLangLabel ;
+                  skos:prefLabel ?ipashLangLabel ;
+                  ontolex:phoneticRep ?ipashLangLabel ;
+                  skos:prefLabel ?ipahrLangLabel ;
+                  ontolex:phoneticRep ?ipahrLangLabel ;
+                  skos:prefLabel ?ipabsLangLabel ;
+                  ontolex:phoneticRep ?ipabsLangLabel ;
                   skos:note ?bsNoteLangLabel ;
                   skos:note ?shNoteLangLabel ;
                   skos:note ?hrNoteLangLabel ;
@@ -264,11 +273,4 @@ CONSTRUCT {
                   skos:prefLabel ?RZSCode ; 
                   skos:inScheme emergelModules:RSDistrictRZSCodeList;
                   emergel:codeOf ?regionResource .
-}
-
-
-
-CONSTRUCT{
-  ?regionResource skos:prefLabel ?ipasrLangLabel ;
-                  ontolex:phoneticRep ?ipasrLangLabel .
 }
