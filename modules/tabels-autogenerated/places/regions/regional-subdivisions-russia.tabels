@@ -16,7 +16,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 SET Sheets "subdivisions"
 FOR ?rowId IN rows FILTER and(get-row(?rowId),not matches(?rowId,""))
-  MATCH [?regionCode, ?FIPSCode, ?HASCCode, ?OKATOCode, ?OKTMOCode, ?SUBIEKTACode, ?district, ?TGNCode, ?region, ?altLabel1, ?altLabel2, ?altLabel3, ?capital, ?capitalCode, ?ady, ?adyalt, ?alt, ?altalt, ?ba, ?baalt, ?be, ?bxr, ?bxralt, ?ce, ?cu, ?cv, ?en, ?eo, ?et, ?fi, ?he, ?inh, ?inhalt, ?ja, ?ka, ?kbd, ?kjh, ?kk, ?ko, ?krc, ?krl, ?kv, ?lt, ?lv, ?mdf, ?mhr, ?mn, ?mrj, ?myv, ?no, ?os, ?pl, ?sah, ?sahalt, ?sv, ?tt, ?ttalt, ?tyv, ?udm, ?uk, ?uz, ?uzlat, ?vep, ?xal, ?xalalt, ?yi, ?yialt, ?yialt1, ?yialt2, ?zh, ?ennote, ?countrycode, ?timezone, ?prefstyle, ?ro, ?centralregion, ?centralblackregion, ?eastsiberian, ?fareastern, ?northern, ?northcaucasus, ?northwestern, ?volga, ?urals, ?volgavyatka, ?westsiberian, ?kaliningrad] IN horizontal 
+  MATCH [?regionCode, ?FIPSCode, ?HASCCode, ?OKATOCode, ?OKTMOCode, ?SUBIEKTACode, ?district, ?TGNCode, ?region, ?altLabel1, ?altLabel2, ?altLabel3, ?iparu, ?iparualt, ?ipasah, ?ipaos, ?ipamn, ?capital, ?capitalCode, ?ady, ?adyalt, ?alt, ?altalt, ?ba, ?baalt, ?be, ?bxr, ?bxralt, ?ce, ?cu, ?cv, ?en, ?eo, ?et, ?fi, ?he, ?inh, ?inhalt, ?ja, ?ka, ?kbd, ?kjh, ?kk, ?ko, ?krc, ?krl, ?kv, ?lt, ?lv, ?mdf, ?mhr, ?mn, ?mrj, ?myv, ?no, ?os, ?pl, ?sah, ?sahalt, ?sv, ?tt, ?ttalt, ?tyv, ?udm, ?uk, ?uz, ?uzlat, ?vep, ?xal, ?xalalt, ?yi, ?yialt, ?yialt1, ?yialt2, ?zh, ?ennote, ?countrycode, ?timezone, ?prefstyle, ?ro, ?centralregion, ?centralblackregion, ?eastsiberian, ?fareastern, ?northern, ?northcaucasus, ?northwestern, ?volga, ?urals, ?volgavyatka, ?westsiberian, ?kaliningrad] IN horizontal 
     
   LET ?regionResource = resource(concat("RU_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("RU_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -79,6 +79,22 @@ FOR ?rowId IN rows FILTER and(get-row(?rowId),not matches(?rowId,""))
   When not matches(?capitalCode,"") do
    LET ?capitalResource = resource(concat("RU_PLACE_",replace(?capitalCode," ","_")),emergelModules)
    LET ?capitalCodeResource = resource(concat("RU_PLACE_LOCODE_",replace(?capitalCode," ","_")),emergelModules)
+
+  ;WHEN not matches(?iparu,"") DO
+  LET ?iparuLangLabel = setLangTag(?iparu, "ru-RU-fonipa")
+   
+  ;WHEN not matches(?iparualt,"") DO
+  LET ?iparualtLangLabel = setLangTag(?iparualt, "ru-RU-fonipa")
+   
+  ;WHEN not matches(?ipasah,"") DO
+  LET ?ipasahLangLabel = setLangTag(?ipasah, "sah-RU-fonipa")
+   
+  ;WHEN not matches(?ipaos,"") DO
+  LET ?ipaosLangLabel = setLangTag(?ipaos, "os-RU-fonipa")
+   
+  ;WHEN not matches(?ipamn,"") DO
+  LET ?ipamnLangLabel = setLangTag(?ipamn, "mn-RU-fonipa")
+
   ;WHEN not matches(?ady,"") DO
   LET ?adyLangLabel = setLangTag(?ady, "ady")
   
@@ -537,4 +553,29 @@ CONSTRUCT {
 }
 CONSTRUCT {
   ?regionEastSiberianResource skos:inScheme emergelModules:RUEastSiberianEconomicRegionList  .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?iparuLangLabel ;
+                  ontolex:phoneticRep ?iparuLangLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:altLabel ?iparualtLangLabel ;
+                  ontolex:phoneticRep ?iparualtLangLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?ipasahLangLabel ;
+                  ontolex:phoneticRep ?ipasahLangLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?ipaosLangLabel ;
+                  ontolex:phoneticRep ?ipaosLangLabel .
+}
+
+CONSTRUCT{
+  ?regionResource skos:prefLabel ?ipamnLangLabel ;
+                  ontolex:phoneticRep ?ipamnLangLabel .
 }
