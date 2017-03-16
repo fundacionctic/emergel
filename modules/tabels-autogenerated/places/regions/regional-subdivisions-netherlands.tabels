@@ -72,7 +72,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     WHEN not matches(?ipafy,"") DO
       LET ?ipafyLangLabel = setLangTag(?ipafy, "fy-NL-fonipa") 
 ;
-    WHEN not matches(?ipafy,"") DO
+    WHEN not matches(?ipands,"") DO
       LET ?ipandsLangLabel = setLangTag(?ipands, "nds-NL-fonipa") 
 ;
     WHEN not matches(?ipazea,"") DO
