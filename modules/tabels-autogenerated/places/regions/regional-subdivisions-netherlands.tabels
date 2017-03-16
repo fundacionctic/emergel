@@ -15,7 +15,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?dalabel,?nlLabel,?fylabel,?lilabel,?enlabel,?delabel,?frlabel,?ipanl,?ipafy,?ipands,?ipazea,?ennote,?FIPSCode,?lblabel,?zealabel,?pcdlabel,?paplabel,?HASCCode,?ABBRCode,?pop2012,?areakm,?areami,?capital] IN horizontal 
+    MATCH [?regionCode,?region,?ISOCode,?nuts1,?nuts2,?dalabel,?nlLabel,?fylabel,?lilabel,?enlabel,?delabel,?frlabel,?ipanl,?ipafy,?ipands,?ipazea,?ennote,?FIPSCode,?lblabel,?zealabel,?pcdlabel,?paplabel,?HASCCode,?ABBRCode,?pop2012,?areakm,?areami,?capital,?ndslabel] IN horizontal 
     
   LET ?regionResource = resource(concat("NL_DIVISION_LEVEL_1_",replace(?regionCode,"-","_")),emergelModules)
   LET ?regionCodeResource = resource(concat("NL_DIVISION_LEVEL_1_ISO_CODE_",replace(?regionCode,"-","_")),emergelModules)
@@ -31,6 +31,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?lbLangLabel = setLangTag(?lblabel, "lb")
   LET ?zeaLangLabel = setLangTag(?zealabel, "zea")
   LET ?pcdLangLabel = setLangTag(?pcdlabel, "pcd")
+  LET ?ndsLangLabel = setLangTag(?ndslabel, "nds")
   LET ?enLangNote = setLangTag(?ennote, "en")
   LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
   LET ?FIPSPublisher = resource("STANDARDIZATION_ORGANIZATION_FIPS",emergelModules)
@@ -66,7 +67,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?pflCountryLabel = setLangTag("Niedalonde", "pfl")
 ;
     WHEN not matches(?paplabel,"") DO
-      LET ?papLangLabel = setLangTag(?paplabel, "pap") 
+      LET ?papLangLabel = setLangTag(?paplabel, "pap")
 ;
     WHEN not matches(?ipafy,"") DO
       LET ?ipafyLangLabel = setLangTag(?ipafy, "fy-NL-fonipa") 
@@ -170,6 +171,7 @@ CONSTRUCT {
                   skos:prefLabel ?frLangLabel ;
                   skos:prefLabel ?zeaLangLabel ;
                   skos:prefLabel ?pcdLangLabel ;
+                  skos:prefLabel ?ndsLangLabel ;
                   skos:note ?enLangNote ;
                   skos:inScheme emergelModules:NLRegionList;
                   emergel:hasCode ?regionCodeResource ;
