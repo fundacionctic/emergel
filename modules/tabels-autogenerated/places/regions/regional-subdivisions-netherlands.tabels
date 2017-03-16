@@ -65,6 +65,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
       LET ?pcdaltCountryLabel = setLangTag("Bos-Païs", "pcd")
       LET ?pflCountryLabel = setLangTag("Niedalonde", "pfl")
 ;
+    WHEN not matches(?paplabel,"") DO
+      LET ?papLangLabel = setLangTag(?paplabel, "pap") 
+;
     WHEN not matches(?ipafy,"") DO
       LET ?ipafyLangLabel = setLangTag(?ipafy, "fy-NL-fonipa") 
 ;
