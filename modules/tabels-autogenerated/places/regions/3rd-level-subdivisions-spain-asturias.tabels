@@ -14,7 +14,7 @@ PREFIX provo: <http://www.w3.org/ns/prov#>
 
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?regionCode,?provinceCode,?INERegionCode,?INEMunicipalityCode,?ISOcode,?astLabel,?esLabel,?enLabel,?nuts2,?nuts3,?lau2,?HASCCode,?astaltLabel,?capital,?capitalast,?capitales,?capitalCode] IN horizontal 
+    MATCH [?regionCode,?provinceCode,?INERegionCode,?INEMunicipalityCode,?ISOcode,?astLabel,?esLabel,?enLabel,?nuts2,?nuts3,?lau2,?HASCCode,?astaltLabel,?capital,?capitalast,?capitales,?capitalCode,?ipaastlabel] IN horizontal 
     
   LET ?provinceResource = resource(concat("ES_DIVISION_LEVEL_2_ES_",replace(?provinceCode,"[^a-zA-Z0-9]","")),emergelModules)
   LET ?municipalityResource = resource(concat("ES_DIVISION_LEVEL_3_",replace(?INEMunicipalityCode,"-","_")),emergelModules)
@@ -28,6 +28,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?esLangLabel = setLangTag(?esLabel, "es")
   LET ?astLangLabel = setLangTag(?astLabel, "ast")
   LET ?enLangLabel = setLangTag(?enLabel, "en")
+  LET ?ipaastLangLabel = setLangTag(?ipaastlabel, "ast-ES-fonipa")
 
 {
   WHEN not matches(?capitalCode,"") do
@@ -63,7 +64,9 @@ CONSTRUCT {
                               skos:prefLabel "Asturiasko udalerrien zerrenda"@eu ;*/
 
                               rdfs:label "Conceyos d'Asturies"@ast ;
-                              skos:prefLabel "Conceyos d'Asturies"@ast 
+                              skos:prefLabel "Conceyos d'Asturies"@ast ;
+                              rdfs:label "kon̪ˈθejos ðasˈtuɾjes"@ast-ES-fonipa ;
+                              skos:prefLabel "kon̪ˈθejos ðasˈtuɾjes"@ast-ES-fonipa 
                             
                              /* rdfs:label "Municipios d'Asturias"@an ;
                               skos:prefLabel "Municipios d'Asturias"@an ;
@@ -118,14 +121,16 @@ CONSTRUCT {
   emergelModules:PlacesLOCODEList a emergelModules:Country;
                                    rdfs:label "UN/LOCODE Code List by Country"@en ;
                                    skos:prefLabel "UN/LOCODE Code List by Country"@en .
-
 }
+
 CONSTRUCT {
   ?municipalityResource a skos:Concept;
                   rdfs:label ?astLabel ;
                   skos:prefLabel ?esLangLabel ;
                   skos:prefLabel ?astLangLabel ;
                   skos:prefLabel ?enLangLabel ;
+                  skos:prefLabel ?ipaastLangLabel ;
+                  ontolex:phoneticRep ?ipaastLangLabel ;
                   skos:inScheme emergelModules:ESASOMunicipalityList;
                   skos:inScheme emergelModules:ESMunicipalityList;
                   emergel:hasCode ?municipalityLauCodeResource ;
@@ -181,8 +186,6 @@ CONSTRUCT {
   ?municipalityResource skos:altLabel ?astaltLangLabel .
  
 }
-
-
 
 CONSTRUCT {
   ?capitalResource skos:prefLabel ?CapitalLangEn .
