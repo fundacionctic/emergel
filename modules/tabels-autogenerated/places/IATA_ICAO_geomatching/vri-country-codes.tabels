@@ -17,8 +17,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ISOResource = resource(?ISOCode,euCountry)
 
 {
-WHEN not matches(?DSCode,"") DO
-  LET ?VRICodeResource = resource(concat("VRI_COUNTRY_CODE_",?DSCode),emergelModules)
+WHEN not matches(?VRICode,"") DO
+  LET ?VRICodeResource = resource(concat("VRI_COUNTRY_CODE_",?VRICode),emergelModules)
 }
 
   LET ?VRIPublisher = resource("STANDARDIZATION_ORGANIZATION_UN",emergelModules)
