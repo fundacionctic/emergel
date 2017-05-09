@@ -1,0 +1,324 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/eaa-federation/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/eaa-federation/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?IAAFRegionCode,?IOCCode,?federation,?enalt,?fr,?sq,?ca,?hy,?de,?az,?be,?ru,?uk,?it,?ka,?el,?fi,?sv,?sr,?srlat,?hr,?bs,?sh,?da,?bg,?es,?lb,?nl,?et,?hu,?is,?he,?lv,?lt,?mk,?mklat,?ro,?no,?pl,?pt,?cs,?sk,?sl,?tr] IN horizontal 
+
+  LET ?IAAFPublisher = resource("STANDARDIZATION_ORGANIZATION_IAAF",emergelModules)
+  LET ?federationResource = resource(concat("EAA_FEDERATION_",replace(?IOCCode,"-","_")),emergelModules)
+  LET ?federationCodeResource = resource(concat("EAA_FEDERATION_CODE_",replace(?IOCCode,"-","_")),emergelModules)
+ LET ?IAAFRegionResource = resource(concat("IAAF_CONTINENTAL_REGION_",replace(?IAAFRegionCode,"-","_")), emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?enLabel = setLangTag(?federation, "en")
+
+{
+WHEN not matches(?enalt,"") DO
+LET ?enaltLabel = setLangTag(?enalt, "en")
+;
+WHEN not matches(?fr,"") DO
+LET ?frLabel = setLangTag(?fr, "fr")
+;
+WHEN not matches(?sq,"") DO
+LET ?sqLabel = setLangTag(?sq, "sq")
+;
+WHEN not matches(?ca,"") DO
+LET ?caLabel = setLangTag(?ca, "ca")
+;
+WHEN not matches(?hy,"") DO
+LET ?hyLabel = setLangTag(?hy, "hy")
+;
+WHEN not matches(?de,"") DO
+LET ?deLabel = setLangTag(?de, "de")
+;
+WHEN not matches(?az,"") DO
+LET ?azLabel = setLangTag(?az, "az")
+;
+WHEN not matches(?be,"") DO
+LET ?beLabel = setLangTag(?be, "be")
+;
+WHEN not matches(?ru,"") DO
+LET ?ruLabel = setLangTag(?ru, "ru")
+;
+WHEN not matches(?uk,"") DO
+LET ?ukLabel = setLangTag(?uk, "uk")
+;
+WHEN not matches(?it,"") DO
+LET ?itLabel = setLangTag(?it, "it")
+;
+WHEN not matches(?ka,"") DO
+LET ?kaLabel = setLangTag(?ka, "ka")
+;
+WHEN not matches(?el,"") DO
+LET ?elLabel = setLangTag(?el, "el")
+;
+WHEN not matches(?fi,"") DO
+LET ?fiLabel = setLangTag(?fi, "fi")
+;
+WHEN not matches(?sv,"") DO
+LET ?svLabel = setLangTag(?sv, "sv")
+;
+WHEN not matches(?sr,"") DO
+LET ?srLabel = setLangTag(?sr, "sr")
+;
+WHEN not matches(?srlat,"") DO
+LET ?srlatLabel = setLangTag(?srlat, "sr-Latn")
+;
+WHEN not matches(?hr,"") DO
+LET ?hrLabel = setLangTag(?hr, "hr")
+;
+WHEN not matches(?bs,"") DO
+LET ?bsLabel = setLangTag(?bs, "bs")
+;
+WHEN not matches(?sh,"") DO
+LET ?shLabel = setLangTag(?sh, "sh")
+;
+WHEN not matches(?da,"") DO
+LET ?daLabel = setLangTag(?da, "da")
+;
+WHEN not matches(?bg,"") DO
+LET ?bgLabel = setLangTag(?bg, "bg")
+;
+WHEN not matches(?es,"") DO
+LET ?esLabel = setLangTag(?es, "es")
+;
+WHEN not matches(?lb,"") DO
+LET ?lbLabel = setLangTag(?lb, "lb")
+;
+WHEN not matches(?nl,"") DO
+LET ?nlLabel = setLangTag(?nl, "nl")
+;
+WHEN not matches(?et,"") DO
+LET ?etLabel = setLangTag(?et, "et")
+;
+WHEN not matches(?hu,"") DO
+LET ?huLabel = setLangTag(?hu, "hu")
+;
+WHEN not matches(?is,"") DO
+LET ?isLabel = setLangTag(?is, "is")
+;
+WHEN not matches(?he,"") DO
+LET ?heLabel = setLangTag(?he, "he")
+;
+WHEN not matches(?lv,"") DO
+LET ?lvLabel = setLangTag(?lv, "lv")
+;
+WHEN not matches(?lt,"") DO
+LET ?ltLabel = setLangTag(?lt, "lt")
+;
+WHEN not matches(?mk,"") DO
+LET ?mkLabel = setLangTag(?mk, "mk")
+;
+WHEN not matches(?mklat,"") DO
+LET ?mklatLabel = setLangTag(?mk, "mk-Latn")
+;
+WHEN not matches(?ro,"") DO
+LET ?roLabel = setLangTag(?ro, "ro")
+;
+WHEN not matches(?no,"") DO
+LET ?noLabel = setLangTag(?no, "no")
+;
+WHEN not matches(?pl,"") DO
+LET ?plLabel = setLangTag(?pl, "pl")
+;
+WHEN not matches(?pt,"") DO
+LET ?ptLabel = setLangTag(?pt, "pt")
+;
+WHEN not matches(?cs,"") DO
+LET ?csLabel = setLangTag(?cs, "cs")
+;
+WHEN not matches(?sk,"") DO
+LET ?skLabel = setLangTag(?sk, "sk")
+;
+WHEN not matches(?sl,"") DO
+LET ?slLabel = setLangTag(?sl, "sl")
+;
+WHEN not matches(?tr,"") DO
+LET ?trLabel = setLangTag(?tr, "tr")
+}
+
+
+CONSTRUCT {
+   emergelModules:EAAFederationsList a emergelModules:Country;
+                                   rdfs:label "Membres of the European Athletics Association" ;
+                                   skos:prefLabel "Membres of the European Athletics Association" ;
+                                   rdfs:label "Membres of the European Athletics Association"@en ;
+                                   skos:prefLabel "Membres of the European Athletics Association"@en ;
+                                   skos:altLabel "Membres of the EAA"@en ;
+                                   rdfs:label "Membres de l'Associació Europea d'Atletisme"@ca ;
+                                   skos:prefLabel "Membres de l'Associació Europea d'Atletisme"@ca ;
+                                   rdfs:label "Membros da Associação Europeia de Atletismo"@pt ;
+                                   skos:prefLabel "Membros da Associação Europeia de Atletismo"@pt ;
+                                   rdfs:label "Membres de l'Association européenne d'athlétisme"@fr ;
+                                   skos:prefLabel "Membres de l'Association européenne d'athlétisme"@fr ;
+                                   skos:altLabel "Membres de l'AEA"@fr ;
+                                   rdfs:label "Европейская легкоатлетическая ассоциация"@ru ;
+                                   skos:prefLabel "Европейская легкоатлетическая ассоциация"@ru ;
+                                   rdfs:label "ヨーロッパ陸上競技連盟"@ja ;
+                                   skos:prefLabel "ヨーロッパ陸上競技連盟"@ja ;
+                                   rdfs:label "Europäischer Leichtathletikverband"@de ;
+                                   skos:prefLabel "Europäischer Leichtathletikverband"@de ;
+                                   rdfs:label "Membri dell'Associazione europea di atletica leggera"@it ;
+                                   skos:prefLabel "Membri dell'Associazione europea di atletica leggera"@it ;
+                                   rdfs:label "الاتحاد الأوروبي لألعاب القوى"@ar ;
+                                   skos:prefLabel "الاتحاد الأوروبي لألعاب القوى"@ar .
+
+  emergelModules:EAAFederationCodeList a emergelModules:GeographicalArea ;
+                                       skos:prefLabel "Codes for the federations of the EAA" ;
+                                       rdfs:label "Codes for the federations of the EAA" ;
+                                       dct:publisher ?IAAFPublisher.  
+}
+
+CONSTRUCT {
+  ?federationResource a skos:Concept;
+                  rdfs:label ?federation ;
+                  skos:prefLabel ?federation ; 
+                  skos:prefLabel ?enLabel ; 
+                  skos:inScheme emergelModules:EAAFederationsList;
+                  emergel:hasCode ?federationCodeResource ;
+                  emergel:inCountry ?ISOResource ;
+                  skos:notation ?IOCCode ;
+                  skos:broader ?IAAFRegionResource .
+  
+  ?federationCodeResource a skos:Concept;
+                  rdfs:label ?IOCCode ;
+                  skos:prefLabel ?IOCCode ; 
+                  skos:inScheme emergelModules:EAAFederationCodeList;
+                  emergel:codeOf ?federationResource .
+}
+
+CONSTRUCT {
+  ?federationResource skos:altLabel ?enaltLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?frLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?sqLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?caLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?hyLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?deLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?azLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?beLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?ruLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?ukLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?itLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?kaLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?elLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?fiLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?svLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?srLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?srlatLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?hrLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?bsLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?shLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?elLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?daLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?bgLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?esLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?lbLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?nlLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?etLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?huLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?isLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?heLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?lvLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?ltLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?mkLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?mklatLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?roLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?noLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?plLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?ptLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?csLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?skLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?slLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?trLabel .
+}

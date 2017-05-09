@@ -1,0 +1,95 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/eaa-countries/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/eaa-countries/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?IAAFRegionCode,?regionlabel,?ar,?de,?es,?fr,?it,?pt,?ru,?zh,?ca,?ast,?gl] IN horizontal 
+
+LET ?IAAFPublisher = resource("STANDARDIZATION_ORGANIZATION_IAAF",emergelModules)
+LET ?iaafResource = resource("IAAF",emergelModules)
+LET ?iaafCodeResource = resource("IAAF_TOPLEVEL_CODE_IAAF",emergelModules)
+
+LET ?IAAFRegionResource = resource(concat("IAAF_CONTINENTAL_REGION_",replace(?IAAFRegionCode,"-","_")), emergelModules)
+LET ?IAAFRegionCodeResource = resource(concat("IAAF_CONTINENTAL_REGION_CODE_",?IAAFRegionCode), emergelModules)
+  LET ?enLabel = setLangTag(?regionlabel, "en")
+  LET ?frLabel = setLangTag(?fr, "fr")
+  LET ?ptLabel = setLangTag(?pt, "pt")
+  LET ?zhLabel = setLangTag(?zh, "zh")
+  LET ?esLabel = setLangTag(?es, "es")
+  LET ?caLabel = setLangTag(?ca, "ca")
+  LET ?ruLabel = setLangTag(?ru, "ru")
+  LET ?arLabel = setLangTag(?ar, "ar")
+  LET ?itLabel = setLangTag(?it, "it")
+  LET ?astLabel = setLangTag(?ast, "ast")
+  LET ?deLabel = setLangTag(?de, "de")
+  LET ?glLabel = setLangTag(?gl, "gl")
+
+
+CONSTRUCT{
+  emergelModules:IAAFRegionCodeList a emergelModules:GeographicalArea ;
+                                       skos:prefLabel "IAAF region codes" ;
+                                       rdfs:label "IAAF region codes" ;
+                                       dct:publisher ?IAAFPublisher.  
+  
+  emergelModules:IAAFRegions a emergelModules:GeographicalArea ;
+                                       skos:prefLabel "IAAF's continental regions" ;
+                                       rdfs:label "IAAF's continental regions" ;
+                                       skos:prefLabel "IAAF's continental regions"@en ;
+                                       rdfs:label "IAAF's continental regions"@en ;
+                                       skos:prefLabel "Régions continentales de l'IAAF"@fr ;
+                                       rdfs:label "Régions continentales de l'IAAF"@fr ;
+                                       skos:prefLabel "Regions continentals de la IAAF"@ca ;
+                                       rdfs:label "Regions continentals de la IAAF"@ca ;
+                                       skos:prefLabel "Regiões continentais da IAAF"@pt ;
+                                       rdfs:label "Regiões continentais da IAAF"@pt ;
+                                       skos:prefLabel "Regiones continentales de la IAAF"@es ;
+                                       rdfs:label "Regiones continentales de la IAAF"@es ;
+                                       skos:prefLabel "Regioni continentali dalla IAAF"@it ;
+                                       rdfs:label "Regioni continentali dalla IAAF"@it ;
+                                       dct:publisher ?IAAFPublisher.    
+}
+
+CONSTRUCT{
+  ?IAAFRegionResource emergel:hasCode ?IAAFRegionCodeResource ;
+                           skos:inScheme emergelModules:IAAFRegions ;
+                           skos:prefLabel ?regionlabel ;
+                           skos:prefLabel ?frLabel ;
+                           skos:prefLabel ?enLabel ;
+                           skos:prefLabel ?ptLabel ;
+                           skos:prefLabel ?zhLabel ;
+                           skos:prefLabel ?ruLabel ;
+                           skos:prefLabel ?arLabel ;
+                           skos:prefLabel ?esLabel ;
+                           skos:prefLabel ?caLabel ;
+                           skos:prefLabel ?itLabel ;
+                           skos:prefLabel ?deLabel ;
+                           skos:prefLabel ?astLabel ;
+                           skos:prefLabel ?glLabel ;
+                           rdfs:label ?regionlabel ;
+                           skos:broader ?iaafResource ;
+                           a skos:Concept .
+  
+    ?IAAFRegionCodeResource a skos:Concept ;
+                           skos:inScheme emergelModules:IAAFRegionCodeList ;
+                           skos:prefLabel ?IAAFRegionCode;
+                           rdfs:label ?IAAFRegionCode ;
+                           emergel:codeOf ?IAAFRegionResource .
+
+    ?iaafResource a skos:Concept ;
+                   emergel:hasCode ?iaafCodeResource;
+                   skos:inScheme emergelModules:IAAFRegions ; 
+                   skos:narrower ?IAAFRegionResource . 
+
+    ?iaafCodeResource emergel:codeOf ?iaafResource ;
+                       skos:inScheme emergelModules:IAAFRegionCode .                    
+
+}
