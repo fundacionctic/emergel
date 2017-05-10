@@ -1,0 +1,191 @@
+﻿PREFIX project: <http://idi.fundacionctic.org/tabels/project/caa-federations/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/caa-federations/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?IAAFRegionCode,?IOCCode,?federation,?en,?ar,?es,?fr,?pt,?ru,?sw,?sahara,?niger,?nile,?congo,?kalahari] IN horizontal 
+
+  LET ?IAAFPublisher = resource("STANDARDIZATION_ORGANIZATION_IAAF",emergelModules)
+  LET ?federationResource = resource(concat("CAA_FEDERATION_",replace(?IOCCode,"-","_")),emergelModules)
+  LET ?federationCodeResource = resource(concat("CAA_FEDERATION_CODE_",replace(?IOCCode,"-","_")),emergelModules)
+  LET ?IAAFRegionResource = resource(concat("IAAF_CONTINENTAL_REGION_",replace(?IAAFRegionCode,"-","_")), emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?frLabel = setLangTag(?fr, "fr")
+  LET ?ruLabel = setLangTag(?ru, "ru")
+
+{
+
+WHEN not matches(?ar,"") DO
+LET ?arLabel = setLangTag(?ar, "ar")
+;
+WHEN not matches(?es,"") DO
+LET ?esLabel = setLangTag(?es, "es")
+;
+WHEN not matches(?pt,"") DO
+LET ?ptLabel = setLangTag(?pt, "pt")
+;
+WHEN matches(?sahara, "yes") DO
+    LET ?saharaSchema = ?IAAFRegionResource
+;
+WHEN matches(?niger, "yes") DO
+    LET ?nigerSchema = ?IAAFRegionResource
+;
+WHEN matches(?nile, "yes") DO
+    LET ?nileSchema = ?IAAFRegionResource
+;
+WHEN matches(?congo, "yes") DO
+    LET ?congoSchema = ?IAAFRegionResource
+;
+WHEN matches(?kalahari, "yes") DO
+    LET ?kalahariSchema = ?IAAFRegionResource
+}
+
+CONSTRUCT {
+   emergelModules:CAAFederationsList a emergelModules:Country;
+                                   rdfs:label "National federations of the Confederation of African Athletics (CAA)" ;
+                                   skos:prefLabel "National federations of the Confederation of African Athletics (CAA)" ;
+                                   rdfs:label "National federations of the Confederation of African Athletics (CAA)"@en ;
+                                   skos:prefLabel "National federations of the Confederation of African Athletics (CAA)"@en ;
+                                   skos:altLabel "National federations of the CAA"@en ;
+                                   rdfs:label "Federacions nacionals de la Confederació africana d'atletisme (CAA)"@ca ;
+                                   skos:prefLabel "Federacions nacionals de la Confederació africana d'atletisme (CAA)"@ca ;
+                                   rdfs:label "Federações nacionais da Confederação Africana de Atletismo (CAA)"@pt ;
+                                   skos:prefLabel "Federações nacionais da Confederação Africana de Atletismo (CAA)"@pt ;
+                                   rdfs:label "Fédérations nationales de la Confédération africaine d'athlétisme (CAA)"@fr ;
+                                   skos:prefLabel "Fédérations nationales de la Confédération africaine d'athlétisme (CAA)"@fr ;
+                                   skos:altLabel "Fédérations nationales de la CAA"@fr ;
+                                   rdfs:label "Легкоатлетическая конфедерация Африки (Члены)"@ru ;
+                                   skos:prefLabel "Легкоатлетическая конфедерация Африки (Члены)"@ru ;
+                                   rdfs:label "アフリカ陸上競技連盟"@ja ;
+                                   skos:prefLabel "アフリカ陸上競技連盟"@ja ;
+                                   rdfs:label "Kontinentalverband der afrikanischen Leichtathletik-Landesverbände"@de ;
+                                   skos:prefLabel "Kontinentalverband der afrikanischen Leichtathletik-Landesverbände"@de ;
+                                   rdfs:label "Federazioni nazionali della Confederazione africana di atletica leggera (CAA)"@it ;
+                                   skos:prefLabel "Federazioni nazionali della Confederazione africana di atletica leggera (CAA)"@it ;
+                                   rdfs:label "الاتحاد الأفريقي لألعاب القوى"@ar ;
+                                   skos:prefLabel "الاتحاد الأفريقي لألعاب القوى"@ar .
+
+  emergelModules:CAAFederationCodeList a emergelModules:GeographicalArea ;
+                                       skos:prefLabel "Codes for the federations of the CAA" ;
+                                       rdfs:label "Codes for the federations of the CAA" ;
+                                       dct:publisher ?IAAFPublisher.
+
+  emergelModules:CAAsaharaRegionList a emergelModules:Country;
+                              rdfs:label "National federations from the Northern region (Sahara) of the Confederation of African Athletics (CAA)" ;
+                              skos:prefLabel "National federations from the Northern region (Sahara) of the Confederation of African Athletics (CAA)" ;
+                              rdfs:label "National federations from the Northern region (Sahara) of the Confederation of African Athletics (CAA)"@en ;
+                              skos:prefLabel "National federations from the Northern region (Sahara) of the Confederation of African Athletics (CAA)"@en ;
+                              rdfs:label "Легкоатлетическая конфедерация Африки - Члены (Северный регион)"@ru ;
+                              skos:prefLabel "Легкоатлетическая конфедерация Африки - Члены (Северный регион)"@ru ;
+                              rdfs:label "المنطقة الشمالية - الاتحاد الأفريقي لألعاب القوى"@ar ;
+                              skos:prefLabel "المنطقة الشمالية - الاتحاد الأفريقي لألعاب القوى"@ar ;
+                              rdfs:label "Fédérations nationales dans la région septentrionale (Sahara) de la Confédération africaine d'athlétisme (CAA)"@fr ;
+                              skos:prefLabel "Fédérations nationales dans la région septentrionale (Sahara) de la Confédération africaine d'athlétisme (CAA)"@fr .
+
+  emergelModules:CAAnigerRegionList a emergelModules:Country;
+                              rdfs:label "National federations from the Western region (Niger) of the Confederation of African Athletics (CAA)" ;
+                              skos:prefLabel "National federations from the Western region (Niger) of the Confederation of African Athletics (CAA)" ;
+                              rdfs:label "National federations from the Western region (Niger) of the Confederation of African Athletics (CAA)"@en ;
+                              skos:prefLabel "National federations from the Western region (Niger) of the Confederation of African Athletics (CAA)"@en ;
+                              rdfs:label "Легкоатлетическая конфедерация Африки - Члены (Западный регион)"@ru ;
+                              skos:prefLabel "Легкоатлетическая конфедерация Африки - Члены (Западный регион)"@ru ;
+                              rdfs:label "Fédérations nationales dans la région occidentale (Niger) de la Confédération africaine d'athlétisme (CAA)"@fr ;
+                              skos:prefLabel "Fédérations nationales dans la région occidentale (Niger) de la Confédération africaine d'athlétisme (CAA)"@fr .
+
+  emergelModules:CAAnileRegionList a emergelModules:Country;
+                              rdfs:label "National federations from the Eastern region (Nile) of the Confederation of African Athletics (CAA)" ;
+                              skos:prefLabel "National federations from the Eastern region (Nile) of the Confederation of African Athletics (CAA)" ;
+                              rdfs:label "National federations from the Eastern region (Nile) of the Confederation of African Athletics (CAA)"@en ;
+                              skos:prefLabel "National federations from the Eastern region (Nile) of the Confederation of African Athletics (CAA)"@en ;
+                              rdfs:label "Легкоатлетическая конфедерация Африки - Члены (Восточный регион)"@ru ;
+                              skos:prefLabel "Легкоатлетическая конфедерация Африки - Члены (Восточный регион)"@ru ;
+                              rdfs:label "Fédérations nationales dans la région orientale (Nile) de la Confédération africaine d'athlétisme (CAA)"@fr ;
+                              skos:prefLabel "Fédérations nationales dans la région orientale (Nile) de la Confédération africaine d'athlétisme (CAA)"@fr .
+
+  emergelModules:CAAcongoRegionList a emergelModules:Country;
+                              rdfs:label "National federations from the Central region (Congo) of the Confederation of African Athletics (CAA)" ;
+                              skos:prefLabel "National federations from the Central region (Congo) of the Confederation of African Athletics (CAA)" ;
+                              rdfs:label "National federations from the Central region (Congo) of the Confederation of African Athletics (CAA)"@en ;
+                              skos:prefLabel "National federations from the Central region (Congo) of the Confederation of African Athletics (CAA)"@en ;
+                              rdfs:label "Легкоатлетическая конфедерация Африки - Члены (Центральный регион)"@ru ;
+                              skos:prefLabel "Легкоатлетическая конфедерация Африки - Члены (Центральный регион)"@ru ;
+                              rdfs:label "Fédérations nationales dans la région centrale (Congo) de la Confédération africaine d'athlétisme (CAA)"@fr ;
+                              skos:prefLabel "Fédérations nationales dans la région centrale (Congo) de la Confédération africaine d'athlétisme (CAA)"@fr .
+
+  emergelModules:CAAkalahariRegionList a emergelModules:Country;
+                              rdfs:label "National federations from the Southern region (Kalahari) of the Confederation of African Athletics (CAA)" ;
+                              skos:prefLabel "National federations from the Southern region (Kalahari) of the Confederation of African Athletics (CAA)" ;
+                              rdfs:label "National federations from the Southern region (Kalahari) of the Confederation of African Athletics (CAA)"@en ;
+                              skos:prefLabel "National federations from the Southern region (Kalahari) of the Confederation of African Athletics (CAA)"@en ;
+                              rdfs:label "Легкоатлетическая конфедерация Африки - Члены (Южный регион)"@ru ;
+                              skos:prefLabel "Легкоатлетическая конфедерация Африки - Члены (Южный регион)"@ru ;
+                              rdfs:label "Fédérations nationales dans la région méridionale (Kalahari) de la Confédération africaine d'athlétisme (CAA)"@fr ;
+                              skos:prefLabel "Fédérations nationales dans la région méridionale (Kalahari) de la Confédération africaine d'athlétisme (CAA)"@fr .
+}
+
+CONSTRUCT {
+  ?federationResource a skos:Concept;
+                  rdfs:label ?federation ;
+                  skos:prefLabel ?federation ; 
+                  skos:prefLabel ?enLabel ; 
+                  skos:prefLabel ?frLabel ;  
+                  skos:prefLabel ?ruLabel ; 
+                  skos:inScheme emergelModules:CAAFederationsList;
+                  emergel:hasCode ?federationCodeResource ;
+                  emergel:inCountry ?ISOResource ;
+                  skos:notation ?IOCCode ;
+                  skos:broader ?IAAFRegionResource .
+
+  ?IAAFRegionResource skos:narrower ?federationResource .
+  
+  ?federationCodeResource a skos:Concept;
+                  rdfs:label ?IOCCode ;
+                  skos:prefLabel ?IOCCode ; 
+                  skos:inScheme emergelModules:CAAFederationCodeList;
+                  emergel:codeOf ?federationResource .
+}
+
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?esLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?ptLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?arLabel .
+}
+
+CONSTRUCT {
+  
+  ?saharaSchema skos:inScheme emergelModules:CAAsaharaRegionList .
+}
+
+CONSTRUCT {
+  
+  ?nigerSchema skos:inScheme emergelModules:CAAnigerRegionList .
+}
+
+CONSTRUCT {
+  
+  ?nileSchema skos:inScheme emergelModules:CAAnileRegionList .
+}
+
+CONSTRUCT {
+  
+  ?congoSchema skos:inScheme emergelModules:CAAcongoRegionList .
+}
+
+CONSTRUCT {
+  
+  ?kalahariSchema skos:inScheme emergelModules:CAAkalahariRegionList .
+}
