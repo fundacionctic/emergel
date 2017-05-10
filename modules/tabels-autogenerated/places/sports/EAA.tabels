@@ -20,13 +20,11 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
  LET ?IAAFRegionResource = resource(concat("IAAF_CONTINENTAL_REGION_",replace(?IAAFRegionCode,"-","_")), emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?enLabel = setLangTag(?federation, "en")
+  LET ?frLabel = setLangTag(?fr, "fr")
 
 {
 WHEN not matches(?enalt,"") DO
 LET ?enaltLabel = setLangTag(?enalt, "en")
-;
-WHEN not matches(?fr,"") DO
-LET ?frLabel = setLangTag(?fr, "fr")
 ;
 WHEN not matches(?sq,"") DO
 LET ?sqLabel = setLangTag(?sq, "sq")
@@ -183,6 +181,7 @@ CONSTRUCT {
                   rdfs:label ?federation ;
                   skos:prefLabel ?federation ; 
                   skos:prefLabel ?enLabel ; 
+                  skos:prefLabel ?frLabel ; 
                   skos:inScheme emergelModules:EAAFederationsList;
                   emergel:hasCode ?federationCodeResource ;
                   emergel:inCountry ?ISOResource ;
@@ -200,9 +199,6 @@ CONSTRUCT {
 
 CONSTRUCT {
   ?federationResource skos:altLabel ?enaltLabel .
-}
-CONSTRUCT {
-  ?federationResource skos:prefLabel ?frLabel .
 }
 CONSTRUCT {
   ?federationResource skos:prefLabel ?sqLabel .
