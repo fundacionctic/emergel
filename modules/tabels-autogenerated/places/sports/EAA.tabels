@@ -188,6 +188,8 @@ CONSTRUCT {
                   emergel:inCountry ?ISOResource ;
                   skos:notation ?IOCCode ;
                   skos:broader ?IAAFRegionResource .
+
+  ?IAAFRegionResource skos:broader ?federationResource .
   
   ?federationCodeResource a skos:Concept;
                   rdfs:label ?IOCCode ;
