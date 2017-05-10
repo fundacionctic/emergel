@@ -10,7 +10,6 @@ PREFIX emergelModules: <http://purl.org/emergel/modules#>
 PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
-
 FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?ISOCode,?IAAFRegionCode,?IOCCode,?federation,?en,?ar,?es,?fr,?pt,?ru,?sw,?sahara,?niger,?nile,?congo,?kalahari] IN horizontal 
 
@@ -24,7 +23,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?ruLabel = setLangTag(?ru, "ru")
 
 {
-
 WHEN not matches(?ar,"") DO
 LET ?arLabel = setLangTag(?ar, "ar")
 ;
