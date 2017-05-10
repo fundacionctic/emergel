@@ -189,7 +189,7 @@ CONSTRUCT {
                   skos:notation ?IOCCode ;
                   skos:broader ?IAAFRegionResource .
 
-  ?IAAFRegionResource skos:broader ?federationResource .
+  ?IAAFRegionResource skos:narrower ?federationResource .
   
   ?federationCodeResource a skos:Concept;
                   rdfs:label ?IOCCode ;
