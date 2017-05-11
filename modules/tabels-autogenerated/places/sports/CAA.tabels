@@ -32,6 +32,9 @@ LET ?esLabel = setLangTag(?es, "es")
 WHEN not matches(?pt,"") DO
 LET ?ptLabel = setLangTag(?pt, "pt")
 ;
+WHEN not matches(?sw,"") DO
+LET ?swLabel = setLangTag(?sw, "sw")
+;
 WHEN matches(?sahara, "yes") DO
     LET ?saharaSchema = ?IAAFRegionResource
 ;
@@ -161,6 +164,9 @@ CONSTRUCT {
 }
 CONSTRUCT {
   ?federationResource skos:prefLabel ?arLabel .
+}
+CONSTRUCT {
+  ?federationResource skos:prefLabel ?swLabel .
 }
 
 CONSTRUCT {
