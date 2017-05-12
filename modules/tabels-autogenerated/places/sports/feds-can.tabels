@@ -1,0 +1,63 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/ca-federations/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/ca-federations/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?regionISO1,?IOCCode,?federationCode,?federation,?en,?fr,?url] IN horizontal 
+
+  LET ?IAAFPublisher = resource("STANDARDIZATION_ORGANIZATION_IAAF",emergelModules)
+  LET ?federationResource = resource(concat("CAN_REGIONAL_ATHLETICS_FEDERATION_",replace(?federationCode,"-","_")),emergelModules)
+  LET ?federationCodeResource = resource(concat("CAN_REGIONAL_ATHLETICS_FEDERATION_CODE_",replace(?federationCode,"-","_")),emergelModules)
+  LET ?federationSupResource = resource(concat("EEA_NATIONAL_FEDERATION_",replace(?IOCCode,"-","_")),emergelModules)
+  LET ?regionISO1Resource = resource(concat(substring-before(?regionISO1, "-"),"_DIVISION_LEVEL_1_",replace(?regionISO1,"-","_")), emergelModules) 
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?enLabel = setLangTag(?en, "en")
+  LET ?frLabel = setLangTag(?fr, "fr")
+
+CONSTRUCT {
+   emergelModules:CAFederationsList a emergelModules:Country;
+                                   rdfs:label "Regional federations of the Royal Spanish Athletics Federation (RFEA)" ;
+                                   skos:prefLabel "Regional federations of the Royal Spanish Athletics Federation (RFEA)" ;
+                                   rdfs:label "Regional federations of the Royal Spanish Athletics Federation (RFEA)"@en ;
+                                   skos:prefLabel "Regional federations of the Royal Spanish Athletics Federation (RFEA)"@en ;
+                                   rdfs:label "Fédérations régionales de la Fédération royale espagnole d'athlétisme (RFEA)"@fr ;
+                                   skos:prefLabel "Fédérations régionales de la Fédération royale espagnole d'athlétisme (RFEA)"@fr .
+
+  emergelModules:CAFederationCodeList a emergelModules:GeographicalArea ;
+                                       skos:prefLabel "Codes for the regional athletics federations of Spain" ;
+                                       rdfs:label "Codes for the regional athletics federations of Spain" ;
+                                       skos:prefLabel "Codes for the regional athletics federations of Spain"@en ;
+                                       rdfs:label "Codes for the regional athletics federations of Spain"@en ;
+                                       skos:prefLabel "Codes des fédérations d'athlétisme régionales d'Éspagne"@fr ;
+                                       rdfs:label "Codes des fédérations d'athlétisme régionales d'Éspagne"@fr ;
+                                       dct:publisher ?IAAFPublisher.
+}
+
+CONSTRUCT {
+  ?federationResource a skos:Concept;
+                  rdfs:label ?federation ;
+                  skos:prefLabel ?enLabel ;
+                  skos:prefLabel ?frLabel ;
+                  skos:inScheme emergelModules:CAFederationsList;
+                  emergel:hasCode ?federationCodeResource ;
+                  emergel:country ?ISOResource ;
+                  emergel:geoDivision ?regionISO1Resource ;
+                  skos:notation ?IOCCode ;
+                  skos:broader ?federationSupResource .
+
+  ?federationSupResource skos:narrower ?federationResource .
+  
+  ?federationCodeResource a skos:Concept;
+                  rdfs:label ?federationCode ;
+                  skos:prefLabel ?federationCode ; 
+                  skos:inScheme emergelModules:CAFederationCodeList;
+                  emergel:codeOf ?federationResource .
+}
