@@ -15,8 +15,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?ISOCode,?IAAFRegionCode,?IOCCode,?federation,?enalt,?fr,?sq,?ca,?hy,?de,?az,?be,?ru,?uk,?it,?ka,?el,?fi,?sv,?sr,?srlat,?hr,?bs,?sh,?da,?bg,?es,?lb,?nl,?et,?hu,?is,?he,?lv,?lt,?mk,?mklat,?ro,?no,?pl,?pt,?cs,?sk,?sl,?tr] IN horizontal 
 
   LET ?IAAFPublisher = resource("STANDARDIZATION_ORGANIZATION_IAAF",emergelModules)
-  LET ?federationResource = resource(concat("EAA_NATIONAL_FEDERATION_",replace(?IOCCode,"-","_")),emergelModules)
-  LET ?federationCodeResource = resource(concat("EAA_NATIONAL_FEDERATION_CODE_",replace(?IOCCode,"-","_")),emergelModules)
+  LET ?nationalFederationResource = resource(concat("EAA_NATIONAL_FEDERATION_",replace(?IOCCode,"-","_")),emergelModules)
+  LET ?nationalFederationCodeResource = resource(concat("EAA_NATIONAL_FEDERATION_CODE_",replace(?IOCCode,"-","_")),emergelModules)
  LET ?IAAFRegionResource = resource(concat("IAAF_CONTINENTAL_REGION_",replace(?IAAFRegionCode,"-","_")), emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?enLabel = setLangTag(?federation, "en")
@@ -177,146 +177,146 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?federationResource a skos:Concept;
+  ?nationalFederationResource a skos:Concept;
                   rdfs:label ?federation ;
                   skos:prefLabel ?federation ; 
                   skos:prefLabel ?enLabel ; 
                   skos:prefLabel ?frLabel ; 
                   skos:inScheme emergelModules:EAAFederationsList;
-                  emergel:hasCode ?federationCodeResource ;
+                  emergel:hasCode ?nationalFederationCodeResource ;
                   emergel:country ?ISOResource ;
                   skos:notation ?IOCCode ;
                   skos:broader ?IAAFRegionResource .
 
-  ?IAAFRegionResource skos:narrower ?federationResource .
+  ?IAAFRegionResource skos:narrower ?nationalFederationResource .
   
-  ?federationCodeResource a skos:Concept;
+  ?nationalFederationCodeResource a skos:Concept;
                   rdfs:label ?IOCCode ;
                   skos:prefLabel ?IOCCode ; 
                   skos:inScheme emergelModules:EAAFederationCodeList;
-                  emergel:codeOf ?federationResource .
+                  emergel:codeOf ?nationalFederationResource .
 }
 
 CONSTRUCT {
-  ?federationResource skos:altLabel ?enaltLabel .
+  ?nationalFederationResource skos:altLabel ?enaltLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?sqLabel .
+  ?nationalFederationResource skos:prefLabel ?sqLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?caLabel .
+  ?nationalFederationResource skos:prefLabel ?caLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?hyLabel .
+  ?nationalFederationResource skos:prefLabel ?hyLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?deLabel .
+  ?nationalFederationResource skos:prefLabel ?deLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?azLabel .
+  ?nationalFederationResource skos:prefLabel ?azLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?beLabel .
+  ?nationalFederationResource skos:prefLabel ?beLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?ruLabel .
+  ?nationalFederationResource skos:prefLabel ?ruLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?ukLabel .
+  ?nationalFederationResource skos:prefLabel ?ukLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?itLabel .
+  ?nationalFederationResource skos:prefLabel ?itLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?kaLabel .
+  ?nationalFederationResource skos:prefLabel ?kaLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?elLabel .
+  ?nationalFederationResource skos:prefLabel ?elLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?fiLabel .
+  ?nationalFederationResource skos:prefLabel ?fiLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?svLabel .
+  ?nationalFederationResource skos:prefLabel ?svLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?srLabel .
+  ?nationalFederationResource skos:prefLabel ?srLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?srlatLabel .
+  ?nationalFederationResource skos:prefLabel ?srlatLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?hrLabel .
+  ?nationalFederationResource skos:prefLabel ?hrLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?bsLabel .
+  ?nationalFederationResource skos:prefLabel ?bsLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?shLabel .
+  ?nationalFederationResource skos:prefLabel ?shLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?elLabel .
+  ?nationalFederationResource skos:prefLabel ?elLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?daLabel .
+  ?nationalFederationResource skos:prefLabel ?daLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?bgLabel .
+  ?nationalFederationResource skos:prefLabel ?bgLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?esLabel .
+  ?nationalFederationResource skos:prefLabel ?esLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?lbLabel .
+  ?nationalFederationResource skos:prefLabel ?lbLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?nlLabel .
+  ?nationalFederationResource skos:prefLabel ?nlLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?etLabel .
+  ?nationalFederationResource skos:prefLabel ?etLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?huLabel .
+  ?nationalFederationResource skos:prefLabel ?huLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?isLabel .
+  ?nationalFederationResource skos:prefLabel ?isLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?heLabel .
+  ?nationalFederationResource skos:prefLabel ?heLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?lvLabel .
+  ?nationalFederationResource skos:prefLabel ?lvLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?ltLabel .
+  ?nationalFederationResource skos:prefLabel ?ltLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?mkLabel .
+  ?nationalFederationResource skos:prefLabel ?mkLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?mklatLabel .
+  ?nationalFederationResource skos:prefLabel ?mklatLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?roLabel .
+  ?nationalFederationResource skos:prefLabel ?roLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?noLabel .
+  ?nationalFederationResource skos:prefLabel ?noLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?plLabel .
+  ?nationalFederationResource skos:prefLabel ?plLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?ptLabel .
+  ?nationalFederationResource skos:prefLabel ?ptLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?csLabel .
+  ?nationalFederationResource skos:prefLabel ?csLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?skLabel .
+  ?nationalFederationResource skos:prefLabel ?skLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?slLabel .
+  ?nationalFederationResource skos:prefLabel ?slLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?trLabel .
+  ?nationalFederationResource skos:prefLabel ?trLabel .
 }

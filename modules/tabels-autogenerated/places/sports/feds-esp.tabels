@@ -11,12 +11,12 @@ PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?regionISO1,?IOCCode,?federationCode,?federation,?ast,?ca,?gl,?en,?es,?eu,?fr,?pt] IN horizontal 
+    MATCH [?ISOCode,?regionISO1,?IOCCode,?regionalFederationCode,?regionalFederation,?ast,?ca,?gl,?en,?es,?eu,?fr,?pt] IN horizontal 
 
   LET ?IAAFPublisher = resource("STANDARDIZATION_ORGANIZATION_IAAF",emergelModules)
-  LET ?federationResource = resource(concat("ES_REGIONAL_ATHLETICS_FEDERATION_",replace(?federationCode,"-","_")),emergelModules)
-  LET ?federationCodeResource = resource(concat("ES_REGIONAL_ATHLETICS_FEDERATION_CODE_",replace(?federationCode,"-","_")),emergelModules)
-  LET ?federationSupResource = resource(concat("EEA_NATIONAL_FEDERATION_",replace(?IOCCode,"-","_")),emergelModules)
+  LET ?regionalFederationResource = resource(concat("ES_REGIONAL_ATHLETICS_FEDERATION_",replace(?regionalFederationCode,"-","_")),emergelModules)
+  LET ?regionalFederationCodeResource = resource(concat("ES_REGIONAL_ATHLETICS_FEDERATION_CODE_",replace(?regionalFederationCode,"-","_")),emergelModules)
+  LET ?nationalFederationResource = resource(concat("EEA_NATIONAL_FEDERATION_",replace(?IOCCode,"-","_")),emergelModules)
   LET ?regionISO1Resource = resource(concat(substring-before(?regionISO1, "-"),"_DIVISION_LEVEL_1_",replace(?regionISO1,"-","_")), emergelModules) 
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?enLabel = setLangTag(?en, "en")
@@ -70,37 +70,37 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?federationResource a skos:Concept;
-                  rdfs:label ?federation ;
+  ?regionalFederationResource a skos:Concept;
+                  rdfs:label ?regionalFederation ;
                   skos:prefLabel ?enLabel ;  
                   skos:prefLabel ?esLabel ; 
                   skos:prefLabel ?ptLabel ;
                   skos:prefLabel ?frLabel ;
                   skos:inScheme emergelModules:ESFederationsList;
-                  emergel:hasCode ?federationCodeResource ;
+                  emergel:hasCode ?regionalFederationCodeResource ;
                   emergel:country ?ISOResource ;
                   emergel:geoDivision ?regionISO1Resource ;
-                  skos:notation ?federationCodeResource ;
-                  skos:broader ?federationSupResource .
+                  skos:notation ?regionalFederationCodeResource ;
+                  skos:broader ?nationalFederationResource .
 
-  ?federationSupResource skos:narrower ?federationResource .
+  ?nationalFederationResource skos:narrower ?regionalFederationResource .
   
-  ?federationCodeResource a skos:Concept;
-                  rdfs:label ?federationCode ;
-                  skos:prefLabel ?federationCode ; 
+  ?regionalFederationCodeResource a skos:Concept;
+                  rdfs:label ?regionalFederationCode ;
+                  skos:prefLabel ?regionalFederationCode ; 
                   skos:inScheme emergelModules:ESFederationCodeList;
-                  emergel:codeOf ?federationResource .
+                  emergel:codeOf ?regionalFederationResource .
 }
 
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?astLabel .
+  ?regionalFederationResource skos:prefLabel ?astLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?caLabel .
+  ?regionalFederationResource skos:prefLabel ?caLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?euLabel .
+  ?regionalFederationResource skos:prefLabel ?euLabel .
 }
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?glLabel .
+  ?regionalFederationResource skos:prefLabel ?glLabel .
 }

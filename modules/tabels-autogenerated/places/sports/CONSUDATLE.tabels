@@ -14,8 +14,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?prefstyle,?ISOCode,?IAAFRegionCode,?IOCCode,?federation,?en,?enalt,?es,?esalt,?fr,?fralt,?nl,?pt,?ptalt] IN horizontal 
 
   LET ?IAAFPublisher = resource("STANDARDIZATION_ORGANIZATION_IAAF",emergelModules)
-  LET ?federationResource = resource(concat("CONSUDATLE_FEDERATION_",replace(?IOCCode,"-","_")),emergelModules)
-  LET ?federationCodeResource = resource(concat("CONSUDATLE_FEDERATION_CODE_",replace(?IOCCode,"-","_")),emergelModules)
+  LET ?nationalFederationResource = resource(concat("CONSUDATLE_NATIONAL_FEDERATION_",replace(?IOCCode,"-","_")),emergelModules)
+  LET ?nationalFederationCodeResource = resource(concat("CONSUDATLE_NATIONAL_FEDERATION_CODE_",replace(?IOCCode,"-","_")),emergelModules)
   LET ?IAAFRegionResource = resource(concat("IAAF_CONTINENTAL_REGION_",replace(?IAAFRegionCode,"-","_")), emergelModules)
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?enLabel = setLangTag(?en, "en")
@@ -54,7 +54,7 @@ CONSTRUCT {
 }
 
 CONSTRUCT {
-  ?federationResource a skos:Concept;
+  ?nationalFederationResource a skos:Concept;
                   rdfs:label ?federation ;
                   skos:prefLabel ?enLabel ; 
                   skos:prefLabel ?frLabel ;  
@@ -65,20 +65,20 @@ CONSTRUCT {
                   skos:altLabel ?esaltLabel ; 
                   skos:altLabel ?fraltLabel ; 
                   skos:inScheme emergelModules:CONSUDATLEFederationsList;
-                  emergel:hasCode ?federationCodeResource ;
+                  emergel:hasCode ?nationalFederationCodeResource ;
                   emergel:country ?ISOResource ;
                   skos:notation ?IOCCode ;
                   skos:broader ?IAAFRegionResource .
 
-  ?IAAFRegionResource skos:narrower ?federationResource .
+  ?IAAFRegionResource skos:narrower ?nationalFederationResource .
   
-  ?federationCodeResource a skos:Concept;
+  ?nationalFederationCodeResource a skos:Concept;
                   rdfs:label ?IOCCode ;
                   skos:prefLabel ?IOCCode ; 
                   skos:inScheme emergelModules:CONSUDATLEFederationCodeList;
-                  emergel:codeOf ?federationResource .
+                  emergel:codeOf ?nationalFederationResource .
 }
 
 CONSTRUCT {
-  ?federationResource skos:prefLabel ?nlLabel .
+  ?nationalFederationResource skos:prefLabel ?nlLabel .
 }
