@@ -80,7 +80,7 @@ CONSTRUCT {
                   emergel:hasCode ?federationCodeResource ;
                   emergel:country ?ISOResource ;
                   emergel:geoDivision ?regionISO1Resource ;
-                  skos:notation ?IOCCode ;
+                  skos:notation ?federationCodeResource ;
                   skos:broader ?federationSupResource .
 
   ?federationSupResource skos:narrower ?federationResource .
