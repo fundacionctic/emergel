@@ -16,7 +16,7 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?IAAFPublisher = resource("STANDARDIZATION_ORGANIZATION_IAAF",emergelModules)
   LET ?regionalFederationResource = resource(concat("ES_REGIONAL_ATHLETICS_FEDERATION_",replace(?regionalFederationCode,"-","_")),emergelModules)
   LET ?regionalFederationCodeResource = resource(concat("ES_REGIONAL_ATHLETICS_FEDERATION_CODE_",replace(?regionalFederationCode,"-","_")),emergelModules)
-  LET ?nationalFederationResource = resource(concat("EEA_NATIONAL_FEDERATION_",replace(?IOCCode,"-","_")),emergelModules)
+  LET ?nationalFederationResource = resource(concat("EAA_NATIONAL_FEDERATION_",replace(?IOCCode,"-","_")),emergelModules)
   LET ?regionISO1Resource = resource(concat(substring-before(?regionISO1, "-"),"_DIVISION_LEVEL_1_",replace(?regionISO1,"-","_")), emergelModules) 
   LET ?ISOResource = resource(?ISOCode,euCountry)
   LET ?enLabel = setLangTag(?en, "en")
@@ -80,7 +80,7 @@ CONSTRUCT {
                   emergel:hasCode ?regionalFederationCodeResource ;
                   emergel:country ?ISOResource ;
                   emergel:geoDivision ?regionISO1Resource ;
-                  skos:notation ?regionalFederationCodeResource ;
+                  skos:notation ?regionalFederationCode ;
                   skos:broader ?nationalFederationResource .
 
   ?nationalFederationResource skos:narrower ?regionalFederationResource .
