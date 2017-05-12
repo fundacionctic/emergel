@@ -11,7 +11,7 @@ PREFIX emergel: <http://purl.org/emergel/core#>
 PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-    MATCH [?ISOCode,?IAAFRegionCode,?IOCCode,?federation,?en,?enalt,?es,?esalt,?fr,?fralt,?nl,?pt,?ptalt] IN horizontal 
+    MATCH [?prefstyle,?ISOCode,?IAAFRegionCode,?IOCCode,?federation,?en,?enalt,?es,?esalt,?fr,?fralt,?nl,?pt,?ptalt] IN horizontal 
 
   LET ?IAAFPublisher = resource("STANDARDIZATION_ORGANIZATION_IAAF",emergelModules)
   LET ?federationResource = resource(concat("CONSUDATLE_FEDERATION_",replace(?IOCCode,"-","_")),emergelModules)
