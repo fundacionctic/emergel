@@ -14,8 +14,8 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
     MATCH [?ISOCode,?regionISO1,?IOCCode,?federationCode,?federation,?ast,?ca,?gl,?en,?es,?eu,?fr,?pt] IN horizontal 
 
   LET ?IAAFPublisher = resource("STANDARDIZATION_ORGANIZATION_IAAF",emergelModules)
-  LET ?federationResource = resource(concat("ESP_REGIONAL_ATHLETICS_FEDERATION_",replace(?federationCode,"-","_")),emergelModules)
-  LET ?federationCodeResource = resource(concat("ESP_REGIONAL_ATHLETICS_FEDERATION_CODE_",replace(?federationCode,"-","_")),emergelModules)
+  LET ?federationResource = resource(concat("ES_REGIONAL_ATHLETICS_FEDERATION_",replace(?federationCode,"-","_")),emergelModules)
+  LET ?federationCodeResource = resource(concat("ES_REGIONAL_ATHLETICS_FEDERATION_CODE_",replace(?federationCode,"-","_")),emergelModules)
   LET ?federationSupResource = resource(concat("EEA_NATIONAL_FEDERATION_",replace(?IOCCode,"-","_")),emergelModules)
   LET ?regionISO1Resource = resource(concat(substring-before(?regionISO1, "-"),"_DIVISION_LEVEL_1_",replace(?regionISO1,"-","_")), emergelModules) 
   LET ?ISOResource = resource(?ISOCode,euCountry)
