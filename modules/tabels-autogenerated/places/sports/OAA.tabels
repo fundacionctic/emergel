@@ -1,0 +1,115 @@
+﻿PREFIX project: <http://idi.fundacionctic.org/tabels/project/oaa-federations/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/oaa-federations/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX euCountry:<http://publications.europa.eu/resource/authority/country/>
+
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+    MATCH [?ISOCode,?IAAFRegionCode,?IOCCode,?FEDCode,?federation,?fr,?western,?eastern] IN horizontal 
+
+  LET ?IAAFPublisher = resource("STANDARDIZATION_ORGANIZATION_IAAF",emergelModules)
+  LET ?IOCPublisher = resource("STANDARDIZATION_ORGANIZATION_IOC",emergelModules)
+  LET ?federationResource = resource(concat("OAA_FEDERATION_",replace(?IOCCode,"-","_")),emergelModules)
+  LET ?federationCodeResource = resource(concat("OAA_FEDERATION_CODE_",replace(?FEDCode,"-","_")),emergelModules)
+  LET ?IAAFRegionResource = resource(concat("IAAF_CONTINENTAL_REGION_",replace(?IAAFRegionCode,"-","_")), emergelModules)
+  LET ?ISOResource = resource(?ISOCode,euCountry)
+  LET ?enLabel = setLangTag(?federation, "en")
+  LET ?frLabel = setLangTag(?fr, "fr")
+
+{
+
+WHEN not matches(?IOCCode, "") DO
+LET ?federationIOCCodeResource = resource(concat("OAA_FEDERATION_IOC_CODE_",replace(?IOCCode,"-","_")),emergelModules)
+;
+WHEN matches(?western, "yes") DO
+    LET ?westernSchema = ?regionResource
+;
+WHEN matches(?eastern, "yes") DO
+    LET ?easternSchema = ?regionResource
+}
+
+CONSTRUCT {
+   emergelModules:OAAFederationsList a emergelModules:Country;
+                                   rdfs:label "National federations of the Oceania Athletics Association (OAA)" ;
+                                   skos:prefLabel "National federations of the Oceania Athletics Association (OAA)" ;
+                                   rdfs:label "National federations of the Oceania Athletics Association (OAA)"@en ;
+                                   skos:prefLabel "National federations of the Oceania Athletics Association (OAA)"@en ;
+                                   skos:altLabel "National federations of the OAA"@en ;
+                                   rdfs:label "Fédérations nationales de l'Association océanienne d'athlétisme (OAA)"@fr ;
+                                   skos:prefLabel "Fédérations nationales de l'Association océanienne d'athlétisme (OAA)"@fr ;
+                                   skos:altLabel "Fédérations nationales de l'OAA"@fr .
+
+  emergelModules:OAAFederationCodeList a emergelModules:GeographicalArea ;
+                                       skos:prefLabel "Codes for the federations of the OAA" ;
+                                       rdfs:label "Codes for the federations of the OAA" ;
+                                       dct:publisher ?IAAFPublisher.
+
+  emergelModules:OAAFederationIOCCodeList a emergelModules:GeographicalArea ;
+                                       skos:prefLabel "IOC codes for the federations of the OAA" ;
+                                       rdfs:label "IOC codes for the federations of the OAA" ;
+                                       dct:publisher ?IOCPublisher.
+
+  emergelModules:OAAeasternRegionList a emergelModules:Country;
+                              rdfs:label "National federations from the Eastern region of the Oceania Athletics Association (OAA)" ;
+                              skos:prefLabel "National federations from the Eastern region of the Oceania Athletics Association (OAA)" ;
+                              rdfs:label "National federations from the Eastern region of the Oceania Athletics Association (OAA)"@en ;
+                              skos:prefLabel "National federations from the Eastern region of the Oceania Athletics Association (OAA)"@en ;
+                              rdfs:label "Fédérations nationales dans la région occidentale de l'Association océanienne d'athlétisme (OAA)"@fr ;
+                              skos:prefLabel "Fédérations nationales dans la région occidentale de l'Association océanienne d'athlétisme (OAA)"@fr .
+
+  emergelModules:OAAwesternRegionList a emergelModules:Country;
+                              rdfs:label "National federations from the Western region of the Oceania Athletics Association (OAA)" ;
+                              skos:prefLabel "National federations from the Western region of the Oceania Athletics Association (OAA)" ;
+                              rdfs:label "National federations from the Western region of the Oceania Athletics Association (OAA)"@en ;
+                              skos:prefLabel "National federations from the Western region of the Oceania Athletics Association (OAA)"@en ;
+                              rdfs:label "Fédérations nationales dans la région occidentale de l'Association océanienne d'athlétisme (OAA)"@fr ;
+                              skos:prefLabel "Fédérations nationales dans la région occidentale de l'Association océanienne d'athlétisme (OAA)"@fr .
+}
+
+CONSTRUCT {
+  ?federationResource a skos:Concept;
+                  rdfs:label ?federation ;
+                  skos:prefLabel ?federation ; 
+                  skos:prefLabel ?enLabel ; 
+                  skos:prefLabel ?frLabel ; 
+                  skos:inScheme emergelModules:OAAFederationsList;
+                  emergel:hasCode ?federationCodeResource ;
+                  emergel:inCountry ?ISOResource ;
+                  skos:notation ?FEDCode ;
+                  skos:broader ?IAAFRegionResource .
+
+  ?IAAFRegionResource skos:narrower ?federationResource .
+  
+  ?federationCodeResource a skos:Concept;
+                  rdfs:label ?FEDCode ;
+                  skos:prefLabel ?FEDCode ; 
+                  skos:inScheme emergelModules:OAAFederationCodeList;
+                  emergel:codeOf ?federationResource .
+}
+
+CONSTRUCT {
+  ?federationIOCCodeResource a skos:Concept;
+                  rdfs:label ?IOCCode ;
+                  skos:prefLabel ?IOCCode ; 
+                  skos:inScheme emergelModules:OAAFederationIOCCodeList;
+                  emergel:codeOf ?federationResource .
+
+  ?federationResource emergel:hasCode ?federationIOCCodeResource .
+}
+
+CONSTRUCT {
+  
+  ?westernSchema skos:inScheme emergelModules:OAAwesternRegionList .
+}
+
+CONSTRUCT {
+  
+  ?easternSchema skos:inScheme emergelModules:OAAeasternRegionList .
+}
