@@ -29,10 +29,10 @@ WHEN not matches(?IOCCode, "") DO
 LET ?federationIOCCodeResource = resource(concat("OAA_FEDERATION_IOC_CODE_",replace(?IOCCode,"-","_")),emergelModules)
 ;
 WHEN matches(?western, "yes") DO
-    LET ?westernSchema = ?regionResource
+    LET ?westernSchema = ?IAAFRegionResource
 ;
 WHEN matches(?eastern, "yes") DO
-    LET ?easternSchema = ?regionResource
+    LET ?easternSchema = ?IAAFRegionResource
 }
 
 CONSTRUCT {
