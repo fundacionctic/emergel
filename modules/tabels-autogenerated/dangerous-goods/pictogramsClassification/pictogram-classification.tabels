@@ -12,7 +12,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/pictograms/>
 
 SET sheets "Hoja1"
     FOR ?rowId IN rows
-        MATCH [?pictogram,?label,?classification,?pictureFolder,?rawCode,?status,?deLabel] IN horizontal
+        MATCH [?pictogram,?label,?classification,?pictureFolder,?rawCode,?status,?deLabel,?frLabel] IN horizontal
         LET ?resourceConcept = resource(replace(concat(?classification,"_CONCEPT_CLASSIFICATION_",?label),"[ .,&/]",""),emergelModules)
         LET ?resourceConceptClassification = resource(replace(concat(?classification,"ConceptClassification"),"[ .,&/]",""), emergelModules)
         LET ?listConceptLabel = setLangTag(concat(?classification," hazards"),"en")
@@ -30,6 +30,9 @@ SET sheets "Hoja1"
         ;
         WHEN not matches(?deLabel, "") DO
           LET ?deLangLabel = setLangTag(?deLabel,"de")
+        ;
+        WHEN not matches(?frLabel, "") DO
+          LET ?frLangLabel = setLangTag(?frLabel,"fr")
         }
   
 CONSTRUCT {
@@ -45,9 +48,15 @@ CONSTRUCT {
                                    skos:prefLabel ?listConceptLabel ;
                                    rdfs:label ?listConceptLabel . 
 }
+
 CONSTRUCT {
         
     ?resourceConcept skos:prefLabel ?deLangLabel . 
+}
+
+CONSTRUCT {
+        
+    ?resourceConcept skos:prefLabel ?frLangLabel . 
 }
 
 CONSTRUCT {
