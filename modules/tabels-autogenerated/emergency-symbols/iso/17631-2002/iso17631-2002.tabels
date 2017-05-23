@@ -24,6 +24,18 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 
   {
+  WHEN not matches(?ca,"") DO
+   LET ?calangLabel = setLangTag(?ca, "ca")
+  ;  
+  WHEN not matches(?fr,"") DO
+   LET ?frlangLabel = setLangTag(?fr, "fr")
+  ;  
+  WHEN not matches(?hr,"") DO
+   LET ?hrlangLabel = setLangTag(?hr, "hr")
+  ;  
+  WHEN not matches(?sh,"") DO
+   LET ?shlangLabel = setLangTag(?sh, "sh")
+  ;  
   WHEN not matches(?pl,"") DO
    LET ?pllangLabel = setLangTag(?pl, "pl")
   ;    
@@ -95,4 +107,20 @@ CONSTRUCT{
 
 CONSTRUCT {
     ?resourceIMOClass skos:prefLabel ?pllangLabel .
+}
+
+CONSTRUCT {
+    ?resourceIMOClass skos:prefLabel ?calangLabel .
+}
+
+CONSTRUCT {
+    ?resourceIMOClass skos:prefLabel ?frlangLabel .
+}
+
+CONSTRUCT {
+    ?resourceIMOClass skos:prefLabel ?hrlangLabel .
+}
+
+CONSTRUCT {
+    ?resourceIMOClass skos:prefLabel ?shlangLabel .
 }
