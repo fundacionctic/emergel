@@ -1,0 +1,98 @@
+PREFIX project: <http://idi.fundacionctic.org/tabels/project/HAZMAT/>
+PREFIX my: <http://idi.fundacionctic.org/tabels/project/HAZMAT/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX emergelModules: <http://purl.org/emergel/modules#> 
+PREFIX emergel: <http://purl.org/emergel/core#>
+PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/pictograms/imo/>
+
+  LET ?ISOPublisher = resource("STANDARDIZATION_ORGANIZATION_ISO",emergelModules)
+  LET ?IMOPublisher = resource("STANDARDIZATION_ORGANIZATION_IMO",emergelModules)
+
+FOR ?rowId IN rows FILTER get-row(?rowId)
+  MATCH [?IMOnotation,?IMOPictogram,?IMOaltPictogram,?classLabel,?pl,?it,?ca,?fr,?hr,?sh,?pt,?note] IN horizontal 
+  LET ?IMOClass = replace(?IMOnotation,"","")
+  LET ?resourceIMOClass = resource(concat("IMO_CLASS_CODE_",?IMOClass),emergelModules)
+  LET ?langLabel = setLangTag(?classLabel, "en")
+  LET ?itlangLabel = setLangTag(?it, "it")
+  LET ?resourceIMOPictogram = resource(?IMOPictogram,symbol)
+
+
+  {
+  WHEN not matches(?pl,"") DO
+   LET ?pllangLabel = setLangTag(?pl, "pl")
+  ;    
+  WHEN not matches(?IMOaltPictogram,"") DO
+    LET ?IMOalt = resource(?IMOaltPictogram,symbol)
+  ;    
+  WHEN not matches(?note,"") DO
+    LET ?noteLiteral = setLangTag(?note,"en")
+  }    
+    
+                                     
+    
+
+CONSTRUCT {
+    emergelModules:IMOClassClassification a emergelModules:EmergencySymbol ;
+                       skos:prefLabel "IMO classes" ;
+                       rdfs:label "IMO classes" ;
+                       dct:publisher ?ISOPublisher ;
+                       dct:publisher ?IMOPublisher .   
+  
+    emergelModules:ISO176312002Classification a emergelModules:EmergencySymbol ;
+                       skos:prefLabel "ISO17631-2002 classes" ;
+                       rdfs:label "ISO17631-2002 classes" ;
+                       dct:publisher ?ISOPublisher ;
+                       dct:publisher ?IMOPublisher .
+    
+    emergelModules:IMOPictogramClassification a emergelModules:EmergencySymbol ;
+                       skos:prefLabel "IMO pictograms" ;
+                       rdfs:label "IMO pictograms" ;
+                       dct:publisher ?ISOPublisher ;
+                       dct:publisher ?IMOPublisher . 
+}
+
+CONSTRUCT {
+    ?resourceIMOClass a skos:Concept ;
+                         skos:notation ?IMOnotation ;
+                         rdfs:label ?langLabel ;
+                         skos:prefLabel ?langLabel ;
+                         skos:prefLabel ?itlangLabel ;
+                         skos:inScheme emergelModules:IMOClassClassification ;
+                         skos:inScheme emergelModules:ISO176312002Classification ;
+                         emergel:prefStyle ?resourceIMOPictogram.
+}
+
+CONSTRUCT {
+    ?resourceIMOClass    emergel:altStyle ?IMOalt.
+}
+
+CONSTRUCT {
+    ?resourceIMOClass    skos:note ?noteLiteral .
+}
+
+CONSTRUCT{
+    ?resourceIMOPictogram a emergel:Style ;
+                          skos:prefLabel ?langLabel ;
+                          rdfs:label ?langLabel ;
+                          skos:inScheme emergelModules:IMOPictogramClassification .
+}
+CONSTRUCT{
+    ?resourceIMOPictogram skos:note ?noteLiteral .
+}
+
+CONSTRUCT{
+    ?IMOalt a emergel:Style ;
+                          skos:prefLabel ?langLabel ;
+                          rdfs:label ?langLabel ;
+                          skos:inScheme emergelModules:IMOPictogramClassification .
+}
+
+CONSTRUCT {
+    ?resourceIMOClass skos:preflabel ?pllangLabel .
+}
