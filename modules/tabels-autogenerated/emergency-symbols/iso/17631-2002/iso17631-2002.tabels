@@ -15,7 +15,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/pictograms/imo/>
   LET ?IMOPublisher = resource("STANDARDIZATION_ORGANIZATION_IMO",emergelModules)
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-  MATCH [?IMOnotation,?IMOPictogram,?IMOaltPictogram,?classLabel,?pl,?it,?ca,?fr,?hr,?sh,?pt,?note] IN horizontal 
+  MATCH [?IMOnotation,?IMOPictogram,?IMOaltPictogram,?classLabel,?pl,?it,?ca,?fr,?hr,?sh,?sr,?pt,?note] IN horizontal 
   LET ?IMOClass = replace(?IMOnotation,"","")
   LET ?resourceIMOClass = resource(concat("IMO_CLASS_CODE_",?IMOClass),emergelModules)
   LET ?langLabel = setLangTag(?classLabel, "en")
@@ -35,6 +35,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   ;  
   WHEN not matches(?sh,"") DO
    LET ?shlangLabel = setLangTag(?sh, "sh")
+  ;  
+  WHEN not matches(?sr,"") DO
+   LET ?srlangLabel = setLangTag(?sr, "sr")
   ;  
   WHEN not matches(?pl,"") DO
    LET ?pllangLabel = setLangTag(?pl, "pl")
@@ -123,4 +126,8 @@ CONSTRUCT {
 
 CONSTRUCT {
     ?resourceIMOClass skos:prefLabel ?shlangLabel .
+}
+
+CONSTRUCT {
+    ?resourceIMOClass skos:prefLabel ?srlangLabel .
 }
