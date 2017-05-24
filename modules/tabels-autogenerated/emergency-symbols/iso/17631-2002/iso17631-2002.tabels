@@ -79,6 +79,12 @@ CONSTRUCT {
                        rdfs:label "IMO pictograms" ;
                        dct:publisher ?ISOPublisher ;
                        dct:publisher ?IMOPublisher . 
+    
+    emergelModules:IMOClasseCodeList a emergelModules:EmergencySymbol ;
+                       skos:prefLabel "IMO symbol codes" ;
+                       rdfs:label "IMO symbol codes" ;
+                       dct:publisher ?ISOPublisher ;
+                       dct:publisher ?IMOPublisher . 
 }
 
 CONSTRUCT {
@@ -86,7 +92,6 @@ CONSTRUCT {
                          skos:notation ?IMOnotation ;
                          rdfs:label ?langLabel ;
                          skos:prefLabel ?langLabel ;
-                         skos:prefLabel ?itlangLabel ;
                          skos:inScheme emergelModules:IMOClassClassification ;
                          skos:inScheme emergelModules:ISO176312002Classification ;
                          emergel:prefStyle ?resourceIMOPictogram.
