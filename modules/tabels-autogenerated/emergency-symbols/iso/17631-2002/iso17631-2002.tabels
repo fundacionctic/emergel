@@ -19,7 +19,6 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   LET ?IMOClass = replace(?IMOnotation,"","")
   LET ?resourceIMOClass = resource(concat("IMO_CLASS_CODE_",?IMOClass),emergelModules)
   LET ?langLabel = setLangTag(?classLabel, "en")
-  LET ?itlangLabel = setLangTag(?it, "it")
   LET ?resourceIMOPictogram = resource(?IMOPictogram,symbol)
 
 
@@ -33,6 +32,9 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
   ;  
   WHEN not matches(?ca,"") DO
    LET ?calangLabel = setLangTag(?ca, "ca")
+  ;  
+  WHEN not matches(?it,"") DO
+   LET ?itlangLabel = setLangTag(?it, "it")
   ;  
   WHEN not matches(?fr,"") DO
    LET ?frlangLabel = setLangTag(?fr, "fr")
@@ -137,6 +139,10 @@ CONSTRUCT {
 
 CONSTRUCT {
     ?resourceIMOClass skos:prefLabel ?srlangLabel .
+}
+
+CONSTRUCT {
+    ?resourceIMOClass skos:prefLabel ?itlangLabel .
 }
 
 CONSTRUCT {
