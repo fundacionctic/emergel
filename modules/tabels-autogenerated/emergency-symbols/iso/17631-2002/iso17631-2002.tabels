@@ -15,7 +15,7 @@ PREFIX symbol: <http://idi.fundacionctic.org/map-styles/symbols/pictograms/imo/>
   LET ?IMOPublisher = resource("STANDARDIZATION_ORGANIZATION_IMO",emergelModules)
 
 FOR ?rowId IN rows FILTER get-row(?rowId)
-  MATCH [?IMOnotation,?IMOPictogram,?IMOaltPictogram,?classLabel,?pl,?it,?ca,?fr,?hr,?sh,?sr,?pt,?note] IN horizontal 
+  MATCH [?IMOCode,?IMOnotation,?IMOPictogram,?IMOaltPictogram,?classLabel,?enalt,?pl,?it,?ca,?fr,?hr,?sh,?sr,?pt,?note] IN horizontal 
   LET ?IMOClass = replace(?IMOnotation,"","")
   LET ?resourceIMOClass = resource(concat("IMO_CLASS_CODE_",?IMOClass),emergelModules)
   LET ?langLabel = setLangTag(?classLabel, "en")
@@ -24,6 +24,13 @@ FOR ?rowId IN rows FILTER get-row(?rowId)
 
 
   {
+  WHEN not matches(?IMOCode,"") DO
+   LET ?IMOClasseCodeResource = resource(concat("IMO_CLASS_ALTCODE_",replace(?IMOCode,"-","_")),emergelModules)
+
+  ;  
+  WHEN not matches(?enalt,"") DO
+   LET ?enaltlangLabel = setLangTag(?enalt, "en")
+  ;  
   WHEN not matches(?ca,"") DO
    LET ?calangLabel = setLangTag(?ca, "ca")
   ;  
@@ -130,4 +137,19 @@ CONSTRUCT {
 
 CONSTRUCT {
     ?resourceIMOClass skos:prefLabel ?srlangLabel .
+}
+
+CONSTRUCT {
+    ?resourceIMOClass skos:altLabel ?enaltlangLabel .
+}
+
+CONSTRUCT {
+
+  ?resourceIMOClass emergel:hasCode ?IMOClasseCodeResource .
+
+  ?IMOClasseCodeResource a skos:Concept;
+                  rdfs:label ?IMOCode ;
+                  skos:prefLabel ?IMOCode ; 
+                  skos:inScheme emergelModules:IMOClasseCodeList;
+                  emergel:codeOf ?resourceIMOClass .
 }
