@@ -98,6 +98,8 @@ CONSTRUCT {
                                    dct:publisher ?ISOPublisher .
 
   emergelModules:BAEntityFIPSCodeList a emergelModules:Country;
+                                   rdfs:label "FIPS codes for the territorial entities of Bosnia and Herzegovina" ;
+                                   skos:prefLabel "FIPS codes for the territorial entities of Bosnia and Herzegovina" ;
                                    rdfs:label "FIPS codes for the territorial entities of Bosnia and Herzegovina"@en ;
                                    skos:prefLabel "FIPS codes for the territorial entities of Bosnia and Herzegovina"@en ;
                                    rdfs:label "Codes FIPS des entités de la Bosnie"@fr ;
@@ -133,6 +135,7 @@ CONSTRUCT {
                                    skos:prefLabel "Кодови ХАСЦ/HASC (Hierarchical administrative subdivision codes) - Upravna podjela Bosne i Hercegovine"@bs-Cyrl ;
                                    dct:publisher ?HASCPublisher .                              
 }
+
 CONSTRUCT {
   ?regionResource a skos:Concept;
                   rdfs:label ?region ;
