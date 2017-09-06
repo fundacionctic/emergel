@@ -62,7 +62,7 @@ CONSTRUCT {
                   skos:prefLabel ?enLangLabel ;
                   skos:inScheme emergelModules:DKMunicipalityList;
                   emergel:hasCode ?kommuneCodeResource ;
-                  skos:notation ?kommuneCodeResource ;
+                  skos:notation ?kommuneCode ;
                   skos:broader ?provinceResource .
 
   ?provinceResource skos:narrower ?kommuneResource .
